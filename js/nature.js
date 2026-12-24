@@ -2,7 +2,7 @@
 // shows trees), so they are typical, not surveyed. Every plant is planned once per 64 m square and then shown in one of three ways:
 // a full model near the viewer, a light model to 150 m, and one picture that faces the viewer out to nature.reach.
 import * as THREE from 'three';
-import { W, height, hash, wall, coverAt, clamp, smooth } from './world.js';
+import { W, height, hash, wall, coverAt, clamp, smooth, river } from './world.js';
 import { Kit, hex } from './kit.js';
 import { city } from './city.js';
 import { lit, Q } from './light.js';
@@ -18,7 +18,7 @@ function roadGap(x, z, bridges = true) {
   const S = W.seg, B = W.segB, c = B.cell(x, z); if (c < 0) return -9; let best = 40; const [O, E] = W.old, ex = E[0] - O[0], ez = E[1] - O[1], u = clamp(((x - O[0]) * ex + (z - O[1]) * ez) / (ex * ex + ez * ez), 0, 1); if (bridges) best = Math.min(best, Math.hypot(x - O[0] - u * ex, z - O[1] - u * ez) - 5);
   for (let q = B.start[c]; q < B.start[c + 1]; q++) { const s = B.items[q], o = W.ways[S.way[s]]; if (o.bridge && !bridges) continue; const dx = S.bx[s] - S.ax[s], dz = S.bz[s] - S.az[s], t = clamp(((x - S.ax[s]) * dx + (z - S.az[s]) * dz) / (S.len[s] ** 2), 0, 1), d = Math.hypot(x - S.ax[s] - t * dx, z - S.az[s] - t * dz) - o.hw; if (d < best) best = d; } return best;
 }
-function riverGap(x, z) { const B = W.rvB, c = B.cell(x, z); let best = 40; if (c >= 0) for (let q = B.start[c]; q < B.start[c + 1]; q++) { const r = W.rv[B.items[q]], dx = r[2] - r[0], dz = r[3] - r[1], t = clamp(((x - r[0]) * dx + (z - r[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1), d = Math.hypot(x - r[0] - t * dx, z - r[1] - t * dz) - r[4]; if (d < best) best = d; } return best; }
+function riverGap(x, z) { const r = river(x, z); return !r ? 40 : r.d < 1.5 && height(x, z) < r.y + .1 ? Math.min(r.d, 0) : Math.min(r.d, 40); }   // low ground at the edge is under water too
 const TURN = .35, cs = Math.cos(TURN), sn = Math.sin(TURN);
 // the points of one city-wide staggered planting grid that fall in square i, j, shaken by up to jit
 function rows(i, j, step, salt, jit, f) {
@@ -41,7 +41,7 @@ const grove = (x, z) => smooth(vn(x / 230 + 31, z / 230) * 2.2 - .55);
 function tall(i, j) {
   const out = [], f = (x, z, h) => {
     const r = hash(h, 3), q = hash(h, 4), t = hash(h, 5), c = coverAt(x, z), lawn = c === 2 && land(x, z) === 11, y0 = W.dem[clamp(Math.floor((z - W.z0) / W.pz), 0, W.dh - 1) * W.dw + clamp(Math.floor((x - W.x0) / W.px), 0, W.dw - 1)], high = smooth((y0 - 430) / 330), town = c === 4 ? smooth(1 - (Math.hypot(x, z) - 500) / 700) : 0;
-    let p = [0, .97, .05, .02, mix(.26, .09, town), .04, 0][c]; const river = riverGap(x, z); if (river < .6) return; if (c === 1) p -= .5 * smooth(vn(x / 90, z / 90 + 57) * 5 - 3.7) * (1 - high); else if (river < 9 && c < 4) p = .8;
+    let p = [0, .97, .05, .02, mix(.26, .09, town), .04, 0][c]; const river = riverGap(x, z); if (river < 1.3) return; if (c === 1) p -= .5 * smooth(vn(x / 90, z / 90 + 57) * 5 - 3.7) * (1 - high); else if (river < 9 && c < 4) p = .8;
     else if (lawn) p = .1; else if (c === 2 || c === 3) for (const [a, b] of [[13, 0], [-13, 0], [0, 13], [0, -13]]) if (coverAt(x + a, z + b) === 1) { p = .5; break; }                             // tree lines along the edges of the fields
     if (r > p) return; const g = grove(x, z), coco = (c === 1 ? mix(.24, .86, g) : c === 4 ? .34 : .55) * (1 - high) * (river < 9 ? .4 : 1);
     const m = q < coco ? pick(t, [1, .36], [2, .33], [3, .17], [0, .14]) : river < 10 && t < .5 ? 12 + (h & 1) : pick(t, [4, .17], [5, .15], [6, .12], [7, .15], [8, .15], [9, .13], [10, high ? .02 : .035], [11, .035], [12, high ? 0 : .04], [13, high ? 0 : .025]);
