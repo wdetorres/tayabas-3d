@@ -1,0 +1,25 @@
+// Pictures and frame times of the fixed views, from a separate headless browser.
+//   node tools/shot.mjs out-folder [views=street,rural,...] [size=1920x1080] [dpr=1] [ui=1] [q=low|med|high] [url=http://localhost:8137/] [day=night] [time=0] [eval=js]
+import { spawn } from 'node:child_process'; import { mkdtempSync, mkdirSync, writeFileSync, readdirSync, rmSync } from 'node:fs'; import { homedir, tmpdir } from 'node:os'; import { join } from 'node:path';
+const [out, ...rest] = process.argv.slice(2), o = Object.fromEntries(rest.map(a => [a.slice(0, a.indexOf('=')), a.slice(a.indexOf('=') + 1)])); if (!out) throw new Error('give an output folder');
+const cache = join(homedir(), 'Library/Caches/ms-playwright'), v = readdirSync(cache).filter(d => /^chromium-\d+$/.test(d)).sort().pop(), base = join(cache, v), mac = readdirSync(base).find(d => d.startsWith('chrome-mac')), app = readdirSync(join(base, mac)).find(d => d.endsWith('.app')), exe = join(base, mac, app, 'Contents/MacOS', app.replace('.app', ''));
+const [w, h] = (o.size || '1920x1080').split('x').map(Number), dpr = +(o.dpr || 1), dir = mkdtempSync(join(tmpdir(), 'shot-')); mkdirSync(out, { recursive: true });
+const p = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--disable-gpu-vsync', '--disable-frame-rate-limit', '--no-first-run', '--hide-scrollbars', `--window-size=${w},${h}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+const done = c => { p.kill(); setTimeout(() => { try { rmSync(dir, { recursive: true, force: true }); } catch {} process.exit(c); }, 300); }; const limit = setTimeout(() => { console.error('timed out'); done(2); }, +(o.limit || 280) * 1000);
+try {
+  const port = await new Promise((r, j) => { let s = ''; p.stderr.on('data', d => { s += d; const m = s.match(/DevTools listening on ws:\/\/[^:]+:(\d+)/); if (m) r(m[1]); }); p.on('exit', () => j(new Error('browser closed: ' + s.slice(-400)))); });
+  const tab = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === 'page'), ws = new WebSocket(tab.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
+  let id = 0; const jobs = new Map(), logs = []; ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id) { const [r, j] = jobs.get(m.id); jobs.delete(m.id); m.error ? j(new Error(m.error.message)) : r(m.result); } else if (m.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(m.params.type)) logs.push(m.params.args.map(a => a.value || a.description || '').join(' ').slice(0, 1500)); else if (m.method === 'Runtime.exceptionThrown') logs.push('EXCEPTION ' + (m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text)); };
+  const send = (method, params = {}) => new Promise((r, j) => { jobs.set(++id, [r, j]); ws.send(JSON.stringify({ id, method, params })); }), run = async expression => { const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
+  await send('Runtime.enable'); await send('Page.enable'); await send('Network.enable'); await send('Network.setCacheDisabled', { cacheDisabled: true }); await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: dpr, mobile: false });
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: o.motion ? 'no-preference' : 'reduce' }] });
+  const t0 = Date.now(); await send('Page.navigate', { url: (o.url || 'http://localhost:8137/') + (o.q ? `?q=${o.q}` : '') });
+  try { await run(`new Promise(r=>{const f=()=>document.readyState==='complete'?r():setTimeout(f,100);f()}).then(()=>import('/tools/shots.js')).then(async s=>{window.S=s;await s.ready();return 1})`); } catch (e) { console.log(logs.join('\n')); throw e; }
+  console.log('loaded in', ((Date.now() - t0) / 1000).toFixed(1), 's; GPU', await run(`(()=>{const g=document.createElement('canvas').getContext('webgl2'),e=g.getExtension('WEBGL_debug_renderer_info');return g.getParameter(e.UNMASKED_RENDERER_WEBGL)})()`));
+  for (const name of (o.views || 'street,basilica,rural,river,banahaw,town,city').split(',')) {
+    await run(`S.go('${name}',{ui:${+(o.ui || 0)},day:${o.day ? `'${o.day}'` : 'undefined'},cam:${+(o.cam || 0)}})`); if (o.eval) console.log('eval:', JSON.stringify(await run(`(async()=>{${o.eval}})()`)));
+    const m = o.time === '0' ? {} : await run('S.measure()'); await run('S.go.redraw?.(),new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+    const s = await send('Page.captureScreenshot', { format: 'jpeg', quality: 90 }); writeFileSync(join(out, name + '.jpg'), Buffer.from(s.data, 'base64')); console.log(name.padEnd(10), JSON.stringify(m));
+  }
+  if (logs.length) console.log('PAGE LOG\n' + [...new Set(logs)].slice(0, 12).join('\n')); clearTimeout(limit); done(0);
+} catch (e) { console.error(e.message); done(1); }

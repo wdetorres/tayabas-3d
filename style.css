@@ -1,0 +1,134 @@
+:root { color-scheme: light; --sign: #0a5c3e; --sign-dark: #074530; --ink: #16241d; --soft: #52635a; --line: #d3ddd6; --panel: #ffffff; --wash: #edf3ef; --red: #c23327; --red-dark: #9f271d; --gap: 14px; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #bcd0d3; color: var(--ink); font: 400 16px/1.45 Barlow, "Segoe UI", system-ui, sans-serif; }
+[hidden] { display: none !important; }
+h1, h2, h3, p, ul { margin: 0; }
+button { font: 600 16px/1 Barlow, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--panel); border: 0; min-height: 44px; min-width: 44px; padding: 0 14px; cursor: pointer; touch-action: manipulation; }
+button:hover { background: var(--wash); }
+:focus-visible { outline: 3px solid #1d6fd1; outline-offset: 2px; }
+#view:focus-visible { outline-offset: -3px; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+#north svg { stroke: none; width: 26px; height: 26px; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#view:active { cursor: grabbing; }
+
+/* a Philippine guide sign: green sheet, white line set in from the edge */
+.sign { background: var(--sign); color: #fff; border-radius: 10px; padding: 14px 18px 15px; position: relative; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
+.sign::after { content: ""; position: absolute; inset: 4px; border: 2px solid #fff; border-radius: 7px; pointer-events: none; }
+.sign h1 { font-size: 38px; font-weight: 700; line-height: 1; letter-spacing: -.005em; }
+.sign p { font-size: 19px; font-weight: 500; margin-top: 4px; }
+.go { background: var(--red); color: #fff; border-radius: 10px; min-height: 48px; padding: 0 20px; font-size: 17px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.go:hover { background: var(--red-dark); }
+
+#panel { position: fixed; left: var(--gap); top: var(--gap); width: 312px; max-height: calc(100% - 2 * var(--gap)); display: flex; flex-direction: column; gap: 8px; z-index: 1; }
+#search { background: var(--panel); border-radius: 10px; padding: 12px; position: relative; z-index: 4; }
+#search label { display: block; font-weight: 500; font-size: 15px; margin-bottom: 6px; }
+#find { width: 100%; height: 44px; border: 1.5px solid #8fa197; border-radius: 7px; padding: 0 12px; font: 400 16px Barlow, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #fff; }
+#find::placeholder { color: #66776d; }
+#results { list-style: none; padding: 4px 0 0; margin: 0; max-height: 45vh; overflow: auto; }
+#results li { padding: 9px 12px; border-radius: 7px; cursor: pointer; min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 10px; line-height: 1.2; }
+#results li span { color: var(--soft); font-size: 14px; flex: none; }
+#results li[aria-selected="true"], #results li:hover { background: var(--wash); }
+#results li.none { cursor: default; color: var(--soft); background: none; }
+#places { background: var(--panel); border-radius: 10px; padding: 12px 6px 6px; flex: 0 100 auto; min-height: 140px; display: flex; flex-direction: column; }
+#places h2 { font-size: 15px; font-weight: 500; padding: 0 6px 6px; }
+#place-list { overflow: auto; min-height: 0; overscroll-behavior: contain; }
+#place-list button { display: block; width: 100%; text-align: left; font-weight: 500; border-radius: 7px; padding: 0 8px; background: none; }
+#place-list button:hover { background: var(--wash); }
+#place-list button[aria-current="true"] { background: var(--sign); color: #fff; }
+
+#tools { position: fixed; right: var(--gap); top: var(--gap); display: flex; border-radius: 10px; overflow: hidden; background: var(--panel); }
+#tools button { border-left: 1px solid var(--line); display: grid; place-items: center; }
+#tools button:first-child { border-left: 0; }
+#tools button:focus-visible { outline-offset: -3px; }
+#card { position: relative; flex: 0 1 auto; min-height: 120px; background: var(--panel); border-radius: 10px; padding: 16px; overflow: auto; }
+#card h2 { font: 600 27px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; padding-right: 40px; text-wrap: balance; }
+#card-sub { color: var(--soft); font-weight: 500; margin-top: 4px; text-wrap: balance; }
+#card-body { margin-top: 10px; }
+#card-note { margin-top: 10px; font-size: 14px; color: var(--soft); border-top: 1px solid var(--line); padding-top: 9px; }
+#card p:empty { display: none; }
+#card .go { width: 100%; margin-top: 14px; }
+#card-close { position: absolute; right: 6px; top: 6px; padding: 0; display: grid; place-items: center; border-radius: 7px; }
+#drive-start { position: fixed; bottom: calc(22px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); min-height: 58px; padding: 0 26px 0 22px; font-size: 20px; }
+#drive-start svg { width: 28px; height: 28px; stroke-width: 2; }
+
+#credit { position: fixed; right: 56px; bottom: 0; padding: 4px 8px; font-size: 13px; line-height: 1.3; background: rgba(255,255,255,.86); border-radius: 8px 8px 0 0; }
+a { color: #0a5c3e; }
+
+#labels { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+#labels div { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; transition: opacity .18s; will-change: transform; user-select: none; -webkit-user-select: none; }
+#labels div.on { opacity: 1; }
+.l-place { font: 600 16px/1 "Barlow Condensed", "Arial Narrow", sans-serif; color: #fff; background: var(--sign); padding: 5px 9px 6px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.75); }
+.l-place::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 12px; margin-left: -1px; background: var(--sign); }
+.l-area { font: 600 17px/1 "Barlow Condensed", "Arial Narrow", sans-serif; color: #fff; text-shadow: 0 0 3px #10281d, 0 0 3px #10281d, 0 0 6px #10281d; padding: 4px; }
+.l-area.pick { font-size: 24px; }
+.l-road { font: 500 14px/1 Barlow, "Segoe UI", sans-serif; color: #1b2a22; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; }
+.l-pin { width: 20px; height: 20px; border-radius: 50%; background: var(--red); border: 4px solid #fff; }
+
+/* while driving the street is the page: plain white type on the picture, and what is not needed fades away */
+#drive-ui { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.75), 0 0 14px rgba(0,0,0,.45); font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
+#street-sign { position: fixed; right: calc(var(--gap) + 8px); bottom: calc(78px + env(safe-area-inset-bottom)); max-width: min(460px, 60%); text-align: right; transition: opacity .6s; }
+#street-sign strong { display: block; font-size: 30px; font-weight: 600; line-height: 1.05; text-wrap: balance; }
+#street-sign span { display: block; font-size: 19px; font-weight: 500; }
+#drive-tools { position: fixed; right: var(--gap); top: var(--gap); display: flex; border-radius: 10px; overflow: hidden; background: var(--panel); text-shadow: none; transition: opacity .5s; }
+#drive-tools button + button { border-left: 1px solid var(--line); }
+#drive-tools button:focus-visible { outline-offset: -3px; }
+#street-sign.off, #drive-tools.off:not(:focus-within) { opacity: 0; }
+body.clean #drive-ui > :not(#pads):not(#drive-tools:focus-within), body.clean #labels { opacity: 0; }
+#leave { color: var(--red-dark); }
+#mini { position: fixed; left: calc(var(--gap) + 4px); bottom: calc(var(--gap) + 4px + env(safe-area-inset-bottom)); width: 156px; height: 156px; border-radius: 10px; }
+#speed { position: fixed; right: calc(var(--gap) + 8px); bottom: calc(var(--gap) + 6px + env(safe-area-inset-bottom)); text-align: right; }
+#speed strong { font-size: 44px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+#speed span { font-size: 19px; font-weight: 500; margin-left: 6px; }
+#help { color: var(--ink); text-shadow: none; font-family: Barlow, "Segoe UI", system-ui, sans-serif; position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: min(560px, calc(100% - 420px)); background: var(--panel); border-radius: 10px; padding: 11px 16px; text-align: center; transition: opacity .4s; }
+#help.off { opacity: 0; pointer-events: none; }
+#pads { display: none; } #pads button { text-shadow: none; }
+
+dialog { border: 0; border-radius: 12px; padding: 24px; width: min(600px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; color: var(--ink); background: #fff; }
+dialog::backdrop { background: rgba(10, 30, 22, .5); }
+dialog h2 { font: 700 32px/1.05 "Barlow Condensed", "Arial Narrow", sans-serif; margin-bottom: 10px; }
+dialog h3 { font-size: 17px; font-weight: 600; margin: 16px 0 6px; }
+dialog ul { padding-left: 20px; } dialog li { margin: 5px 0; } dialog ul + p { margin: 14px 0; }
+
+#say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#about-title:focus { outline: none; }
+#loader { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: #bcd0d3; padding: 20px; transition: opacity .5s; }
+#loader.off { opacity: 0; pointer-events: none; }
+#loader .sign { width: min(400px, 100%); padding: 26px 28px 28px; }
+#loader h1 { font-size: 50px; }
+#load-text { font-variant-numeric: tabular-nums; }
+#bar { height: 8px; background: var(--sign-dark); margin-top: 16px; border-radius: 4px; overflow: hidden; }
+#bar i { display: block; height: 100%; width: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+
+@media (max-height: 700px) and (min-width: 861px) { #card:not([hidden]) + #places { display: none; } }
+@media (max-width: 860px) {
+  :root { --gap: 10px; }
+  #panel { width: calc(100% - 20px); max-height: none; pointer-events: none; } #panel > * { pointer-events: auto; }
+  #title-sign { align-self: flex-start; padding: 9px 14px 10px; } #title-sign h1 { font-size: 25px; } #title-sign p { font-size: 16px; margin-top: 1px; }
+  #search { padding: 0; } #search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #find { border: 0; height: 48px; border-radius: 10px; } #results { padding: 0 4px 4px; }
+  #places { position: fixed; left: 0; right: 0; bottom: 0; min-height: 0; border-radius: 0; padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); } #places h2 { display: none; }
+  #place-list { display: flex; gap: 6px; overflow-x: auto; padding: 0 10px; scrollbar-width: none; } #place-list button { flex: none; width: auto; border: 1.5px solid #a9b9af; padding: 0 13px; }
+  #tools { top: auto; right: 10px; bottom: calc(136px + env(safe-area-inset-bottom)); flex-direction: column; } #tools button { border-left: 0; border-top: 1px solid var(--line); font-size: 14px; padding: 0 6px; width: 62px; line-height: 1.1; } #tools button:first-child { border-top: 0; }
+  #card { position: fixed; top: auto; right: 10px; left: 10px; width: auto; bottom: calc(72px + env(safe-area-inset-bottom)); max-height: 46%; z-index: 3; }
+  #panel:has(#card:not([hidden])) ~ #tools { display: none; }
+  #credit { top: 22px; bottom: auto; right: 10px; max-width: 160px; border-radius: 8px; }
+  #drive-start { bottom: calc(76px + env(safe-area-inset-bottom)); min-height: 52px; font-size: 18px; }
+  #street-sign strong { font-size: 25px; } #street-sign span { font-size: 17px; }
+  #drive-tools { left: 10px; right: 10px; } #drive-tools button { flex: 1; padding: 0 6px; }
+  #mini { width: 116px; height: 116px; bottom: auto; top: 66px; } #speed { bottom: auto; top: 62px; } #street-sign { bottom: auto; top: 112px; } #speed strong { font-size: 40px; } #speed span { font-size: 17px; }
+  #help { bottom: calc(120px + env(safe-area-inset-bottom)); max-width: calc(100% - 20px); }
+}
+@media (max-width: 860px) and (pointer: fine) { #place-list { scrollbar-width: thin; } #places { padding-bottom: 2px; } }
+@media (pointer: coarse) {
+  #pads { display: contents; }
+  #pads button { position: fixed; bottom: calc(18px + env(safe-area-inset-bottom)); width: 74px; height: 84px; border-radius: 14px; background: rgba(255,255,255,.88); display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; padding: 0; } #pads button.held { background: #bfe0cf; } #pads svg { width: 34px; height: 34px; }
+  #pads [data-k=left] { left: 12px; } #pads [data-k=right] { left: 94px; } #pads [data-k=down] { right: 98px; width: 76px; } #pads [data-k=up] { right: 12px; background: var(--sign); color: #fff; width: 78px; height: 104px; } #pads [data-k=up].held { background: var(--sign-dark); }
+}
+@media (pointer: coarse) and (min-width: 861px), (pointer: coarse) and (max-height: 520px) {
+  #mini { bottom: auto; top: 14px; width: 116px; height: 116px; } #speed { bottom: auto; top: 64px; } #street-sign { bottom: auto; top: 112px; } #help { bottom: 120px; }
+}
+@media (max-height: 520px) and (min-width: 600px) {
+  #places { display: none; } #panel:has(#card:not([hidden])) ~ #tools { display: flex; } #card { position: fixed; max-height: calc(100% - 80px); top: 64px; right: 10px; left: auto; width: 320px; bottom: auto; } #tools { flex-direction: row; bottom: auto; top: 10px; } #tools button { border-top: 0; } #credit { top: auto; bottom: 0; right: 56px; max-width: none; border-radius: 8px 8px 0 0; } #panel { width: 250px; } #drive-start { bottom: 12px; }
+  #drive-tools { left: auto; right: 10px; } #drive-tools button { flex: none; padding: 0 12px; white-space: nowrap; } #mini { top: 10px; bottom: auto; } #speed { top: 60px; bottom: auto; } #street-sign { top: 108px; bottom: auto; } #help { bottom: 16px; max-width: calc(100% - 400px); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

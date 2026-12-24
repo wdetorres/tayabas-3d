@@ -1,0 +1,152 @@
+// The city as numbers: ground height, roads, rivers, buildings, barangays. No drawing here.
+// Metres; x east, z south, y up. Origin is the church plaza (14.0256 N, 121.5913 E).
+export const LO = 121.5913, LA = 14.0256, KX = 108021.95, KY = 110638.86;
+export const CLASS = ['Highway', 'Primary road', 'Secondary road', 'Tertiary road', 'Local road', 'Residential street', 'Service road', 'Farm track', 'Footpath'];
+export const PATH = 8;
+export const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+export const smooth = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+export const hash = (a, b = 0) => { let h = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
+export const W = {};
+
+// ---- buckets: which items touch each 64 m square
+const CELL = 64;
+function buckets(n, box) {
+  const nx = Math.ceil((W.x1 - W.x0) / CELL), nz = Math.ceil((W.z1 - W.z0) / CELL), count = new Uint32Array(nx * nz + 1);
+  const each = (i, f) => {
+    const [a, b, c, d] = box(i);
+    const i0 = clamp(Math.floor((a - W.x0) / CELL), 0, nx - 1), i1 = clamp(Math.floor((c - W.x0) / CELL), 0, nx - 1);
+    const j0 = clamp(Math.floor((b - W.z0) / CELL), 0, nz - 1), j1 = clamp(Math.floor((d - W.z0) / CELL), 0, nz - 1);
+    for (let j = j0; j <= j1; j++) for (let k = i0; k <= i1; k++) f(j * nx + k);
+  };
+  for (let i = 0; i < n; i++) each(i, c => count[c + 1]++);
+  for (let i = 1; i < count.length; i++) count[i] += count[i - 1];
+  const at = count.slice(), items = new Uint32Array(count[count.length - 1]);
+  for (let i = 0; i < n; i++) each(i, c => items[at[c]++] = i);
+  return { nx, nz, start: count, items, cell: (x, z) => { const i = Math.floor((x - W.x0) / CELL), j = Math.floor((z - W.z0) / CELL); return i < 0 || j < 0 || i >= nx || j >= nz ? -1 : j * nx + i; } };
+}
+
+const unrle = rows => { const [w, h] = rows[0], out = new Uint8Array(w * h); let p = 0; for (let j = 1; j <= h; j++) { const r = rows[j]; for (let i = 0; i < r.length; i += 2) { out.fill(r[i], p, p + r[i + 1]); p += r[i + 1]; } } return { w, h, a: out }; };
+const gridAt = (g, x, z) => { const i = Math.floor((x - W.x0) / (W.x1 - W.x0) * g.w), j = Math.floor((z - W.z0) / (W.z1 - W.z0) * g.h); return i < 0 || j < 0 || i >= g.w || j >= g.h ? 0 : g.a[j * g.w + i]; };
+
+export function build(D) {
+  // ground
+  const [w, h, x0, z0, px, pz] = D.terrain[0], dem = new Float32Array(w * h);
+  for (let j = 0; j < h; j++) { let v = 0; const r = D.terrain[j + 1]; for (let i = 0; i < w; i++) { v += r[i]; dem[j * w + i] = v / 10; } }
+  Object.assign(W, { dem, dw: w, dh: h, x0, z0, px, pz, x1: x0 + w * px, z1: z0 + h * pz });
+  W.ids = unrle(D['grid-barangay']); W.cover = unrle(D['grid-cover']); W.barangays = D.barangays; W.footprints = D.footprints;
+
+  // roads: one row per street, split into straight pieces
+  const names = D.roads[0]; let n = 0;
+  W.ways = D.roads.slice(1).map((r, id) => {
+    const p = new Float32Array((r.length - 6)); let x = 0, z = 0, y = 0;
+    for (let i = 6, k = 0; i < r.length; i += 3) { x += r[i]; z += r[i + 1]; y += r[i + 2]; p[k++] = x / 10; p[k++] = z / 10; p[k++] = y / 10; }
+    const way = { id, c: r[0], name: names[r[1]], hw: r[2] / 20, one: r[3], bridge: r[4], paved: r[5], p, first: n, len: 0 }; n += p.length / 3 - 1; return way;
+  });
+  // a main-road bridge is as wide as the road that meets it, or the outer lane would run off the end of the deck
+  const wide = new Map(), end = (o, i) => Math.round(o.p[i] * 10) + ',' + Math.round(o.p[i + 1] * 10), ends = o => [end(o, 0), end(o, o.p.length - 3)];
+  for (const o of W.ways) if (!o.bridge && o.c < PATH) for (const e of ends(o)) wide.set(e, Math.max(o.hw, wide.get(e) || 0));
+  for (const o of W.ways) if (o.bridge && o.c < 4) o.hw = Math.max(o.hw, ...ends(o).map(e => wide.get(e) || 0));
+  const S = W.seg = { n, ax: new Float32Array(n), az: new Float32Array(n), ay: new Float32Array(n), bx: new Float32Array(n), bz: new Float32Array(n), by: new Float32Array(n), len: new Float32Array(n), s: new Float32Array(n), way: new Uint32Array(n) };
+  for (const o of W.ways) for (let i = 0, k = o.first; i + 3 < o.p.length; i += 3, k++) {
+    const p = o.p; S.ax[k] = p[i]; S.az[k] = p[i + 1]; S.ay[k] = p[i + 2]; S.bx[k] = p[i + 3]; S.bz[k] = p[i + 4]; S.by[k] = p[i + 5];
+    S.len[k] = Math.max(Math.hypot(p[i + 3] - p[i], p[i + 4] - p[i + 1]), .01); S.s[k] = o.len; o.len += S.len[k]; S.way[k] = o.id;
+  }
+  const segBox = (A, m) => i => [Math.min(A.ax[i], A.bx[i]) - m, Math.min(A.az[i], A.bz[i]) - m, Math.max(A.ax[i], A.bx[i]) + m, Math.max(A.az[i], A.bz[i]) + m];
+  W.segB = buckets(n, segBox(S, 24));
+
+  // how many street pieces meet at each point: more than two is a junction
+  const key = (x, z) => Math.round(x * 10) * 400000 + Math.round(z * 10); W.deg = new Map(); W.key = key;
+  for (const o of W.ways) if (o.c < PATH) for (let i = 0; i < o.p.length; i += 3) { const k = key(o.p[i], o.p[i + 1]); W.deg.set(k, (W.deg.get(k) || 0) + (i && i + 3 < o.p.length ? 2 : 1)); }
+
+  // rivers
+  const R = []; W.rivers = D.rivers.map(r => ({ kind: r[0], name: r[1], hw: r[2] / 2, p: r.slice(3) }));
+  for (const r of W.rivers) for (let i = 0; i + 3 < r.p.length; i += 2) R.push([r.p[i], r.p[i + 1], r.p[i + 2], r.p[i + 3], r.hw, [4.6, 1.6, .9][r.kind]]);
+  W.rv = R; W.rvB = buckets(R.length, i => { const r = R[i], m = r[4] + 7; return [Math.min(r[0], r[2]) - m, Math.min(r[1], r[3]) - m, Math.max(r[0], r[2]) + m, Math.max(r[1], r[3]) + m]; });
+
+  // buildings: every footprint as a ring of corners
+  const add = (kind, h, floors, ring, rect) => W.bld.push({ kind, h, floors, ring, rect, x: 0, z: 0 });
+  W.bld = [];
+  for (const r of D.buildings) {
+    if (r.length === 8) {
+      const x = r[3] / 10, z = r[4] / 10, a = r[5] / 20, b = r[6] / 20, t = r[7] * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+      add(r[0], r[1] / 10, r[2], [x - a * c + b * s, z - a * s - b * c, x + a * c + b * s, z + a * s - b * c, x + a * c - b * s, z + a * s + b * c, x - a * c - b * s, z - a * s + b * c], [x, z, a, b, t]);
+    } else { const q = []; let x = 0, z = 0; for (let i = 3; i < r.length; i += 2) { x += r[i]; z += r[i + 1]; q.push(x / 10, z / 10); } add(r[0], r[1] / 10, r[2], q, null); }
+  }
+  // the old Malagonlong bridge is closed to vehicles: its deck line, and one solid block from end to end
+  const A = [2744.5, 1331.1], Z = [2765.1, 1436.6], ux = (Z[0] - A[0]) / 107.5, uz = (Z[1] - A[1]) / 107.5; W.old = [[...A, 0], [...Z, 0]];
+  const bar = m => { const x = A[0] + ux * m, z = A[1] + uz * m; return [x + uz * 3.2, z - ux * 3.2, x + uz * 3.2 + ux * .5, z - ux * 3.2 + uz * .5, x - uz * 3.2 + ux * .5, z + ux * 3.2 + uz * .5, x - uz * 3.2, z + ux * 3.2]; };
+  W.solid = W.bld.map(b => b.ring).concat(Object.entries(D.footprints).filter(([k]) => k !== 'bandstand').map(([, r]) => r.flat()), [[...bar(3).slice(0, 2), ...bar(104).slice(2, 6), ...bar(3).slice(6)]]);
+  for (const b of W.bld) { let x = 0, z = 0; for (let i = 0; i < b.ring.length; i += 2) { x += b.ring[i]; z += b.ring[i + 1]; } b.x = 2 * x / b.ring.length; b.z = 2 * z / b.ring.length; }
+  W.bldB = buckets(W.solid.length, i => { const r = W.solid[i]; let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let k = 0; k < r.length; k += 2) { a = Math.min(a, r[k]); c = Math.max(c, r[k]); b = Math.min(b, r[k + 1]); d = Math.max(d, r[k + 1]); } return [a - 3, b - 3, c + 3, d + 3]; });
+  for (const e of W.old) e[2] = height(e[0], e[1]);
+  return W;
+}
+
+// ---- ground height
+// smooth (quadratic) surface through the 25 m elevation grid
+export function ground(x, z) {
+  const { dem, dw, dh } = W; const fx = clamp((x - W.x0) / W.px - .5, 0, dw - 1), fz = clamp((z - W.z0) / W.pz - .5, 0, dh - 1);
+  const i = Math.round(fx), j = Math.round(fz), u = fx - i, v = fz - j;
+  const u0 = .5 * (.5 - u) ** 2, u1 = .75 - u * u, u2 = .5 * (.5 + u) ** 2, v0 = .5 * (.5 - v) ** 2, v1 = .75 - v * v, v2 = .5 * (.5 + v) ** 2;
+  const a = i ? i - 1 : 0, c = i < dw - 1 ? i + 1 : i, J0 = (j ? j - 1 : 0) * dw, J1 = j * dw, J2 = (j < dh - 1 ? j + 1 : j) * dw;
+  return v0 * (u0 * dem[J0 + a] + u1 * dem[J0 + i] + u2 * dem[J0 + c]) + v1 * (u0 * dem[J1 + a] + u1 * dem[J1 + i] + u2 * dem[J1 + c]) + v2 * (u0 * dem[J2 + a] + u1 * dem[J2 + i] + u2 * dem[J2 + c]);
+}
+// ground with river beds cut in and road beds levelled
+export function height(x, z) {
+  let y = ground(x, z), c = W.rvB.cell(x, z); if (c < 0) return y;
+  let cut = 0; const RB = W.rvB;
+  for (let k = RB.start[c]; k < RB.start[c + 1]; k++) {
+    const r = W.rv[RB.items[k]], dx = r[2] - r[0], dz = r[3] - r[1], t = clamp(((x - r[0]) * dx + (z - r[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1), d = Math.hypot(x - r[0] - t * dx, z - r[1] - t * dz);
+    const q = r[5] * (1 - smooth((d - r[4] * .6) / (r[4] * .4 + 5))); if (q > cut) cut = q;
+  }
+  y -= cut;
+  const S = W.seg, B = W.segB; let sw = 0, sy = 0, best = 0, cap = 1e9;
+  for (let k = B.start[c]; k < B.start[c + 1]; k++) {
+    const i = B.items[k], o = W.ways[S.way[i]]; if (o.c === PATH) continue;
+    const dx = S.bx[i] - S.ax[i], dz = S.bz[i] - S.az[i], L = S.len[i], t0 = ((x - S.ax[i]) * dx + (z - S.az[i]) * dz) / (L * L), t = t0 < 0 ? 0 : t0 > 1 ? 1 : t0;
+    const d = Math.hypot(x - S.ax[i] - t * dx, z - S.az[i] - t * dz); if (d > o.hw + 12) continue; const yr = S.ay[i] + t * (S.by[i] - S.ay[i]);
+    if (o.bridge) {                                   // keep the ground below a bridge deck, except at its two ends
+      if (t0 < -.02 || t0 > 1.02 || d > o.hw + 5) continue; const s = S.s[i] + t * L, e = Math.min(s, o.len - s); cap = Math.min(cap, yr - clamp(o.len * .12, 1.7, 4.6) * smooth(e / Math.min(o.len * .3, 9)) + Math.max(0, d - o.hw - 2)); continue;
+    }
+    const w = 1 - smooth((d - o.hw - .9) / 10); if (w <= 0) continue; const w4 = w * w * w * w; sw += w4; sy += w4 * yr; if (w > best) best = w;
+  }
+  if (sw > 0) y += (sy / sw - y) * best;
+  return y < cap ? y : cap;
+}
+// what a wheel stands on: the ground, or a bridge deck when the wheel is not underneath it
+export function surface(x, z, from = 1e9) {
+  let y = height(x, z); const c = W.segB.cell(x, z); if (c < 0) return y; const S = W.seg, B = W.segB;
+  for (let k = B.start[c]; k < B.start[c + 1]; k++) {
+    const i = B.items[k], o = W.ways[S.way[i]]; if (!o.bridge) continue; const dx = S.bx[i] - S.ax[i], dz = S.bz[i] - S.az[i], L = S.len[i], t = ((x - S.ax[i]) * dx + (z - S.az[i]) * dz) / (L * L);
+    if (t < -.5 / L || t > 1 + .5 / L || Math.hypot(x - S.ax[i] - t * dx, z - S.az[i] - t * dz) > o.hw + .4) continue; const d = S.ay[i] + clamp(t, 0, 1) * (S.by[i] - S.ay[i]);   // half a metre of overlap closes the gap where a deck bends
+    if (d > y && from > d - .2) y = d;
+  }
+  return y;
+}
+// nearest street within r metres: {way, seg, t, d, x, z, y, dx, dz}
+export function nearestRoad(x, z, r = 60, max = PATH - 1, test) {
+  const S = W.seg, B = W.segB, n = Math.ceil(r / CELL); let hit = null, best = r;
+  for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) {
+    const c = B.cell(x + i * CELL, z + j * CELL); if (c < 0) continue;
+    for (let k = B.start[c]; k < B.start[c + 1]; k++) {
+      const s = B.items[k], o = W.ways[S.way[s]]; if (o.c > max || test && !test(o)) continue; const dx = S.bx[s] - S.ax[s], dz = S.bz[s] - S.az[s], L = S.len[s], t = clamp(((x - S.ax[s]) * dx + (z - S.az[s]) * dz) / (L * L), 0, 1), px = S.ax[s] + t * dx, pz = S.az[s] + t * dz, d = Math.hypot(x - px, z - pz);
+      if (d < best) { best = d; hit = { way: o, seg: s, t, d, x: px, z: pz, y: S.ay[s] + t * (S.by[s] - S.ay[s]), dx: dx / L, dz: dz / L }; }
+    }
+  }
+  return hit;
+}
+export const barangayAt = (x, z) => gridAt(W.ids, x, z);         // 0 is outside the city, else index + 1
+export const coverAt = (x, z) => gridAt(W.cover, x, z);          // 1 trees 2 grass 3 crops 4 built 5 bare 6 water
+// distance from a point to the closest wall; negative inside a building. dir points out of the wall.
+export function wall(x, z) {
+  const B = W.bldB, c = B.cell(x, z), out = { d: 1e9, nx: 0, nz: 0 }; if (c < 0) return out;
+  for (let k = B.start[c]; k < B.start[c + 1]; k++) {
+    const r = W.solid[B.items[k]], n = r.length; let inside = false, d = 1e9, nx = 0, nz = 0;
+    for (let i = 0, j = n - 2; i < n; j = i, i += 2) {
+      const ax = r[j], az = r[j + 1], bx = r[i], bz = r[i + 1], ex = bx - ax, ez = bz - az; if (az > z !== bz > z && x < ex * (z - az) / ez + ax) inside = !inside;
+      const t = clamp(((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1), 0, 1), qx = x - ax - t * ex, qz = z - az - t * ez, q = Math.hypot(qx, qz); if (q < d) { d = q; nx = qx / (q || 1); nz = qz / (q || 1); }
+    }
+    if (inside) { d = -d; nx = -nx; nz = -nz; } if (d < out.d) { out.d = d; out.nx = nx; out.nz = nz; }
+  }
+  return out;
+}
