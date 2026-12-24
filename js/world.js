@@ -30,8 +30,10 @@ const gridAt = (g, x, z) => { const i = Math.floor((x - W.x0) / (W.x1 - W.x0) * 
 
 export function build(D) {
   // ground
+  // the elevation data has the basilica itself in it, as a hill 6 m high: inside its block the ground follows the streets round it, which climb 1 in 27 towards the back
+  const block = (x, z, y) => { const a = x + 36.4, b = z + 28.3, X = a * .5878 - b * .809, Z = a * .809 + b * .5878; return Math.abs(X) < 62 && Z > -135 && Z < 45 ? Math.min(y, 199.15 - .037 * Math.min(Z, 0)) : y; };
   const [w, h, x0, z0, px, pz] = D.terrain[0], dem = new Float32Array(w * h);
-  for (let j = 0; j < h; j++) { let v = 0; const r = D.terrain[j + 1]; for (let i = 0; i < w; i++) { v += r[i]; dem[j * w + i] = v / 10; } }
+  for (let j = 0; j < h; j++) { let v = 0; const r = D.terrain[j + 1]; for (let i = 0; i < w; i++) { v += r[i]; dem[j * w + i] = block(x0 + (i + .5) * px, z0 + (j + .5) * pz, v / 10); } }
   Object.assign(W, { dem, dw: w, dh: h, x0, z0, px, pz, x1: x0 + w * px, z1: z0 + h * pz });
   W.ids = unrle(D['grid-barangay']); W.cover = unrle(D['grid-cover']); W.barangays = D.barangays; W.footprints = D.footprints;
 
@@ -39,7 +41,7 @@ export function build(D) {
   const names = D.roads[0]; let n = 0;
   W.ways = D.roads.slice(1).map((r, id) => {
     const p = new Float32Array((r.length - 6)); let x = 0, z = 0, y = 0;
-    for (let i = 6, k = 0; i < r.length; i += 3) { x += r[i]; z += r[i + 1]; y += r[i + 2]; p[k++] = x / 10; p[k++] = z / 10; p[k++] = y / 10; }
+    for (let i = 6, k = 0; i < r.length; i += 3) { x += r[i]; z += r[i + 1]; y += r[i + 2]; p[k++] = x / 10; p[k++] = z / 10; p[k++] = block(x / 10, z / 10, y / 10); }
     const way = { id, c: r[0], name: names[r[1]], hw: r[2] / 20, one: r[3], bridge: r[4], paved: r[5], p, first: n, len: 0 }; n += p.length / 3 - 1; return way;
   });
   // a main-road bridge is as wide as the road that meets it, or the outer lane would run off the end of the deck
@@ -75,9 +77,9 @@ export function build(D) {
   // the old Malagonlong bridge is closed to vehicles: its deck line, and one solid block from end to end
   const A = [2744.5, 1331.1], Z = [2765.1, 1436.6], ux = (Z[0] - A[0]) / 107.5, uz = (Z[1] - A[1]) / 107.5; W.old = [[...A, 0], [...Z, 0]];
   const bar = m => { const x = A[0] + ux * m, z = A[1] + uz * m; return [x + uz * 3.2, z - ux * 3.2, x + uz * 3.2 + ux * .5, z - ux * 3.2 + uz * .5, x - uz * 3.2 + ux * .5, z + ux * 3.2 + uz * .5, x - uz * 3.2, z + ux * 3.2]; };
-  // what stands in the basilica's patio, as boxes in the church's own axes: terrace and steps, convento terrace, bandstand, statue, patio wall, gate piers (PATIO in js/basilica.js)
-  const patio = [[-9.6, 18.4, -1, 13.9], [-46.2, -9.6, -1, 1.6], [-15, -9.6, -1, 3.7], [-15, -8.4, 29.7, 36.3], [4.8, 8.4, 48.2, 51.8], [15.4, 16, 23.7, 57.7], [-15.8, -13.2, 63.9, 64.9], [-6.8, -4.2, 63.9, 64.9]].map(([a, b, c, d]) => [[a, c], [b, c], [b, d], [a, d]].flatMap(([x, z]) => [-36.4 + x * .5878 + z * .809, -28.3 - x * .809 + z * .5878]));
-  W.solid = W.bld.map(b => b.ring).concat(Object.entries(D.footprints).filter(([k]) => k !== 'bandstand').map(([, r]) => r.flat()), [[...bar(3).slice(0, 2), ...bar(104).slice(2, 6), ...bar(3).slice(6)]], patio);
+  // what stands in the basilica's patio, as boxes in the church's own axes: terrace and steps, convento terrace, bandstand, statue, patio wall, gate piers (PATIO in js/basilica.js); the school beside it stands where its model does
+  const box = ([a, b, c, d]) => [[a, c], [b, c], [b, d], [a, d]].flatMap(([x, z]) => [-36.4 + x * .5878 + z * .809, -28.3 - x * .809 + z * .5878]), patio = [[-9.6, 19.4, -1, 11.2], [-46.2, -9.6, -1, 1.6], [-15, -9.6, -1, 3.7], [-15, -8.4, 29.7, 36.3], [4.8, 8.4, 48.2, 51.8], [15.4, 16, 23.7, 57.7], [-15.8, -11.85, 63.9, 64.9], [-8.15, -4.2, 63.9, 64.9]].map(box);
+  W.solid = W.bld.map((b, i) => i === 16915 ? box([24.5, 33, -41.5, 14.8]) : b.ring).concat(Object.entries(D.footprints).filter(([k]) => k !== 'bandstand').map(([, r]) => r.flat()), [[...bar(3).slice(0, 2), ...bar(104).slice(2, 6), ...bar(3).slice(6)]], patio);
   for (const b of W.bld) { let x = 0, z = 0; for (let i = 0; i < b.ring.length; i += 2) { x += b.ring[i]; z += b.ring[i + 1]; } b.x = 2 * x / b.ring.length; b.z = 2 * z / b.ring.length; }
   W.bldB = buckets(W.solid.length, i => { const r = W.solid[i]; let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let k = 0; k < r.length; k += 2) { a = Math.min(a, r[k]); c = Math.max(c, r[k]); b = Math.min(b, r[k + 1]); d = Math.max(d, r[k + 1]); } return [a - 3, b - 3, c + 3, d + 3]; });
   for (const e of W.old) e[2] = height(e[0], e[1]);

@@ -9,7 +9,7 @@ import { basilica } from './basilica.js';
 import { landmarks } from './landmarks.js';
 import { Q } from './light.js';
 export const at = (lat, lon) => [(lon - LO) * KX, -(lat - LA) * KY];
-const TAKEN = new Set([16909, 16910]);                      // buildings in the map data that a landmark model replaces
+const TAKEN = new Set([16909, 16910, 16915]);                      // buildings in the map data that a landmark model replaces
 export const city = { group: new THREE.Group(), cells: new Map(), mat: null, far: null };
 
 // ---------- colours, with how often each one is seen

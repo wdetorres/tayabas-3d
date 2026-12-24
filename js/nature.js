@@ -32,7 +32,8 @@ function rows(i, j, step, salt, jit, f) {
 const FA = .5, fc = Math.cos(FA), fs = Math.sin(FA);
 function crop(x, z) { const n = vn(x / 70, z / 70 + 5) * 9, u = (x * fc + z * fs + n) / 44, v = (z * fc - x * fs - n) / 29, i = Math.floor(u), j = Math.floor(v), q = hash(i * 7 + 3, j), du = Math.min(u - i, 1 - u + i) * 44, dv = Math.min(v - j, 1 - v + j) * 29; return q < .16 || du < .75 || dv < .75 ? 2 : 7 + Math.floor(hash(i, j * 5 + 1) ** 1.3 * 3.99); }
 // what the land is for the plants: satellite cover, but fields split into paddies, and the town centre paved (5) or mown (11)
-export function land(x, z) { const g = coverAt(x, z); return g === 3 ? crop(x, z) : (g === 4 || g === 2) && x * x + z * z < 5e5 ? (g === 4 ? 5 : 11) : g; }
+const patio = (x, z) => Math.hypot(x + 12, z + 14) < 33;                                                 // in front of the basilica: a mown lawn, without trees or utility poles
+export function land(x, z) { const g = patio(x, z) ? 2 : coverAt(x, z); return g === 3 ? crop(x, z) : (g === 4 || g === 2) && x * x + z * z < 5e5 ? (g === 4 ? 5 : 11) : g; }
 const pick = (r, ...w) => { for (const [i, p] of w) if ((r -= p) < 0) return i; return w[0][0]; };
 const GAP = [2.4, 1.7, 1.5, 1.5, 2.6, 2.4, 2.8, 2, 2.2, 1.8, 2.4, 2.2, 2.4, 2.2], ROOM = [3.4, 1.5, 1.2, 1.2, 4.2, 3.6, 5, 2.9, 3.2, 3, 5, 4, 2.4, 2];   // free ground a trunk needs beside a road, and beside a wall
 const marks = new Set(), spot = (x, z) => (x >> 1) * 65536 + (z >> 1);                            // where the landmarks stand: some of them, like the kiosks of the plaza, are not in wall()
@@ -41,7 +42,7 @@ const grove = (x, z) => smooth(vn(x / 230 + 31, z / 230) * 2.2 - .55);
 function tall(i, j) {
   const out = [], f = (x, z, h) => {
     const r = hash(h, 3), q = hash(h, 4), t = hash(h, 5), c = coverAt(x, z), lawn = c === 2 && land(x, z) === 11, y0 = W.dem[clamp(Math.floor((z - W.z0) / W.pz), 0, W.dh - 1) * W.dw + clamp(Math.floor((x - W.x0) / W.px), 0, W.dw - 1)], high = smooth((y0 - 430) / 330), town = c === 4 ? smooth(1 - (Math.hypot(x, z) - 500) / 700) : 0;
-    let p = [0, .97, .05, .02, mix(.26, .09, town), .04, 0][c]; const river = riverGap(x, z); if (river < 1.3) return; if (c === 1) p -= .5 * smooth(vn(x / 90, z / 90 + 57) * 5 - 3.7) * (1 - high); else if (river < 9 && c < 4) p = .8;
+    let p = [0, .97, .05, .02, mix(.26, .09, town), .04, 0][c]; const river = riverGap(x, z); if (river < 1.3 || patio(x, z)) return; if (c === 1) p -= .5 * smooth(vn(x / 90, z / 90 + 57) * 5 - 3.7) * (1 - high); else if (river < 9 && c < 4) p = .8;
     else if (lawn) p = .1; else if (c === 2 || c === 3) for (const [a, b] of [[13, 0], [-13, 0], [0, 13], [0, -13]]) if (coverAt(x + a, z + b) === 1) { p = .5; break; }                             // tree lines along the edges of the fields
     if (r > p) return; const g = grove(x, z), coco = (c === 1 ? mix(.24, .86, g) : c === 4 ? .34 : .55) * (1 - high) * (river < 9 ? .4 : 1);
     const m = q < coco ? pick(t, [1, .36], [2, .33], [3, .17], [0, .14]) : river < 10 && t < .5 ? 12 + (h & 1) : pick(t, [4, .17], [5, .15], [6, .12], [7, .15], [8, .15], [9, .13], [10, high ? .02 : .035], [11, .035], [12, high ? 0 : .04], [13, high ? 0 : .025]);
@@ -68,7 +69,7 @@ const poleMaterial = () => lit(new THREE.MeshLambertMaterial(), s => { s.vertexS
 const STEP = 42;
 function poleAt(o, k) { let s = k * STEP; if (s > o.len) return null; for (let i = 0, q = o.first; i + 3 < o.p.length; i += 3, q++) { const L = W.seg.len[q]; if (s <= L) { const t = s / L, dx = (o.p[i + 3] - o.p[i]) / L, dz = (o.p[i + 4] - o.p[i + 1]) / L, e = o.id & 1 ? 1 : -1, x = o.p[i] + dx * s - dz * e * (o.hw + 1.3), z = o.p[i + 1] + dz * s + dx * e * (o.hw + 1.3); return { x, z, y: height(x, z), a: Math.atan2(dx, dz) }; } s -= L; } return null; }
 function lines(i, j) {
-  const out = { k: [], w: [] }, S = W.seg, B = W.segB, x0 = i * C, z0 = j * C, free = p => wall(p.x, p.z).d >= .4 && roadGap(p.x, p.z) >= .6, c = B.cell(x0 + C / 2, z0 + C / 2);
+  const out = { k: [], w: [] }, S = W.seg, B = W.segB, x0 = i * C, z0 = j * C, free = p => !patio(p.x, p.z) && wall(p.x, p.z).d >= .4 && roadGap(p.x, p.z) >= .6, c = B.cell(x0 + C / 2, z0 + C / 2);
   if (c >= 0) for (let q = B.start[c]; q < B.start[c + 1]; q++) {
     const s = B.items[q], o = W.ways[S.way[s]]; if (o.c > 6 || o.c < 1 || !o.paved || o.bridge || o.len < 60) continue;
     for (let k = Math.ceil(S.s[s] / STEP); k * STEP < S.s[s] + S.len[s]; k++) { const p = poleAt(o, k); if (!p || p.x < x0 || p.z < z0 || p.x >= x0 + C || p.z >= z0 + C || !free(p)) continue; out.k.push([p.x, p.y, p.z, p.a]); const n = poleAt(o, k + 1); if (n && free(n)) for (const e of [-.8, .8]) { const ax = p.x + Math.cos(p.a) * e, az = p.z - Math.sin(p.a) * e, bx = n.x + Math.cos(n.a) * e, bz = n.z - Math.sin(n.a) * e; let P = [ax, p.y + 7.8, az]; for (let u = 1; u <= 4; u++) { const t = u / 4, Q = [ax + (bx - ax) * t, p.y + (n.y - p.y) * t + 7.8 - 2.4 * t * (1 - t), az + (bz - az) * t]; out.w.push(...P, ...Q); P = Q; } } }

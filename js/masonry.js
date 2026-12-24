@@ -3,6 +3,7 @@
 // Local axes after at(): X = the viewer's right when facing the front, Y = up, Z = out of the wall towards the viewer.
 // yaw is the direction of Z on the map: Z points to (cos yaw, sin yaw) in world x,z. Sizes are metres, colours are sRGB [r,g,b] (hex()).
 // new Mason(true) builds the far version from the same calls: columns become posts, openings become dark shapes, small things vanish.
+// Set before drawing: m.age 0..1, m.ground = height of the soil and m.damp = metres of moss above it, m.flood = floodlights that wash the walls at night.
 import * as THREE from 'three';
 import { Q, lit } from './light.js';
 
@@ -40,18 +41,18 @@ export function masonryMaterial() {
   if (shared) return shared; const M = Q.low ? THREE.MeshLambertMaterial : THREE.MeshStandardMaterial;
   return shared = lit(new M({ shadowSide: THREE.DoubleSide }), s => {
     Object.assign(s.uniforms, MAP);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 tint, face; varying vec4 vC, vFc; varying vec3 vWn;').replace('#include <project_vertex>', '#include <project_vertex>\nvC=tint; vFc=face; vWn=normal;');
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 tint, face; attribute float flood; varying vec4 vC, vFc; varying vec3 vWn; varying float vFl;').replace('#include <project_vertex>', '#include <project_vertex>\nvC=tint; vFc=face; vWn=normal; vFl=flood;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec4 vC, vFc; varying vec3 vWn; uniform sampler2D uBlk, uGrn; uniform float uWet, uNight; vec2 bump=vec2(0.); float ruf=.93; vec3 glow=vec3(0.);
+      varying vec4 vC, vFc; varying vec3 vWn; varying float vFl; uniform sampler2D uBlk, uGrn; uniform float uWet, uNight; vec2 bump=vec2(0.); float ruf=.93; vec3 glow=vec3(0.);
       float bar(float x,float p,float w){ float f=fwidth(x)/p, d=abs(fract(x/p)-.5)*p; return (1.-smoothstep(w,w+fwidth(x)+.002,d))*(1.-smoothstep(.25,.7,f)); }`)
       .replace('#include <color_fragment>', `{
         float ty=floor(vFc.z+.02), age=clamp((fract(vFc.z+.02)-.02)/.9,0.,1.), wear=vC.a, moss=vFc.w, up=smoothstep(.4,.85,vWn.y); vec2 q=vFc.xy; vec3 k=vC.rgb;
-        vec4 g1=texture2D(uGrn,q*.42), g2=texture2D(uGrn,q.yx*.061+.37), g3=texture2D(uGrn,vec2(q.x*.31+.016*g1.b,q.y*.083)), g4=texture2D(uGrn,q*1.9+.21); float blo=g2.b, fin=g4.b, mid=g1.b*.72+fin*.28, st=mix(g3.a,g1.a*.4+mid*.6,max(up,.6*step(1.5,ty)*step(ty,2.5)));
+        vec4 g1=texture2D(uGrn,q*.42), g2=texture2D(uGrn,q.yx*.061+.37), g3=texture2D(uGrn,vec2(q.x*.31+.016*g1.b,q.y*.083)), g4=texture2D(uGrn,q*1.9+.21); float blo=g2.b, fin=g4.b, mid=g1.b*.72+fin*.28, st=mix(g3.a,g1.a*.4+mid*.6,max(up,.2*step(1.5,ty)*step(ty,2.5)));
         vec4 b=texture2D(uBlk,q/5.2); vec2 gb=(b.rg-.5)*2., gg=(g1.rg-.5)*1.3+(g4.rg-.5)*1.1;
         vec3 rock=mix(vec3(.47,.45,.41),vec3(.63,.60,.54),b.a); rock=mix(rock,vec3(.55,.46,.37),step(.86,b.a)*.45); rock=mix(rock,vec3(.40,.39,.37),step(b.a,.14)*.7);
         bool old=ty<2.5||ty>6.5&&ty<7.5;
         if(ty<.5){ k*=.93+.11*mid; k=mix(k,vec3(dot(k,vec3(.33)))*vec3(.94,.90,.82),.7*smoothstep(.40,.75,blo*.8+mid*.2)); k*=.94+.12*fin; k*=.88+.2*smoothstep(.2,.7,g3.b);
-          float f=blo*.55+st*.25+mid*.32+wear*.10-1.+age*.62, fl=smoothstep(.0,.035,f), rim=smoothstep(-.05,.0,f)*(1.-fl); vec3 bare=mix(vec3(.70,.68,.63)*(.75+.35*mid),mix(vec3(.60,.585,.55),rock,.45)*(.62+.5*mid),b.b);
+          float f=blo*.55+st*.07+mid*.50+wear*.10-1.+age*.62, fl=smoothstep(.0,.035,f), rim=smoothstep(-.05,.0,f)*(1.-fl); vec3 bare=mix(vec3(.70,.68,.63)*(.75+.35*mid),mix(vec3(.60,.585,.55),rock,.45)*(.62+.5*mid),b.b);
           k*=1.-.42*smoothstep(.35,.8,age); k=mix(k,bare,fl); k=mix(k,k*1.12+.03,rim*.6); bump=gg*.35+gb*.9*fl; }
         else if(ty<1.5){ k=mix(mix(vec3(.70,.68,.62),vec3(.24,.23,.21),age)*(.8+.3*mid),k*(rock/vec3(.55,.52,.47))*(.78+.34*mid),b.b); k*=.9+.2*blo; k=mix(k,vec3(.74,.73,.66),.35*smoothstep(.72,.85,mid*.6+st*.5)); bump=gb*1.15+gg*.45; }
         else if(ty<2.5){ k*=.80+.34*mid; k=mix(k,k*vec3(.86,.88,.90),smoothstep(.4,.7,blo)); bump=gg*.55; }
@@ -59,18 +60,18 @@ export function masonryMaterial() {
         else if(ty<4.5){ float w=q.x*6.2831853/.09, f=1.-smoothstep(.8,2.4,fwidth(w)); bump=vec2(-cos(w)*.55*f,0.)+gg*.08; k*=.92+.12*sin(w)*f; float seam=bar(q.x,.82,.008)+bar(q.y,2.35,.012); k*=1.-.2*min(seam,1.); k*=.93+.12*fract(sin(floor(q.x/.82)*17.3+floor(q.y/2.35)*51.7)*437.5);
           float r=smoothstep(.58,.95,blo*.45+st*.3+mid*.25+age*.4-.14+.06*seam); k=mix(k,mix(vec3(.33,.21,.15),vec3(.46,.33,.24),mid),r*.85); ruf=mix(.55,.92,r); }
         else if(ty<5.5){ vec2 c=floor(q/.095); float t=fract(sin(dot(c,vec2(12.9,78.2)))*437.5), fr=max(bar(q.x,.095,.009),bar(q.y,.095,.009)); k=mix(vec3(.80,.78,.70)*(.72+.3*t),k,fr); glow=vec3(1.,.62,.26)*(1.-fr)*(.7+.5*t)*step(.01,age); ruf=.45; }
-        else if(ty<6.5){ k*=.35+.3*mid; glow=vec3(1.,.60,.28)*.6*age*(.25+.55*blo+.45*mid); }
+        else if(ty<6.5){ k*=.35+.3*mid; glow=vec3(1.,.55,.22)*.6*age*(.25+.55*blo+.45*mid); }
         else if(ty<7.5){ k=mix(k*.5,k*(rock/vec3(.55,.52,.47))*(.75+.4*mid),b.b); bump=gb*.8+gg*.35; }
         else if(ty<8.5){ k*=.88+.18*mid; bump=gg*.12; ruf=.7; }
         else glow=vec3(1.,.74,.42)*4.*age;
-        if(old||ty>7.5&&ty<8.5||ty>2.5&&ty<3.5){ float d=smoothstep(.93-.66*wear,1.30-.70*wear,st*.62+blo*.14+mid*.12+fin*.20+(ty>6.5&&ty<7.5?0.:up*.30*wear)); k=mix(k,vec3(.135,.122,.105)*(.6+.8*fin),min(d*1.1,1.)*(.62+.28*mid));
+        if(old||ty>7.5&&ty<8.5||ty>2.5&&ty<3.5){ float d=smoothstep(.93-.66*wear,1.30-.70*wear,st*.50+blo*.54+fin*.05+(ty>6.5&&ty<7.5?0.:up*.30*wear)); k=mix(k,vec3(.118,.107,.092)*(.6+.8*fin),min(d*1.1,1.)*(.62+.28*mid));
           float ms=old?smoothstep(.66,1.05,moss*.70+blo*.36+mid*.26+up*wear*.22-.08):0.; k=mix(k,mix(vec3(.15,.165,.08),vec3(.35,.37,.17),mid*mid),ms*.75); bump*=1.-.4*ms; }
         #ifdef STANDARD
-          float wet=uWet*(ty>3.5&&ty<4.5?1.:.55+.45*up); ruf=mix(ruf,mix(.42,.12,up),wet);
+          float wet=uWet*(ty>3.5&&ty<4.5?1.:.55+.45*up); ruf=mix(ruf,mix(.5,.62-.44*smoothstep(.48,.80,blo*.7+mid*.3),up),wet);   // water stands in patches
         #endif
         k*=mix(vec3(1.),vec3(.97,.97,1.14),smoothstep(.3,.9,-vWn.y));        // the light thrown up from the ground is green-gold; here it comes off grey paving
         k*=1.-.32*uWet*step(ty,8.5)*(ty>3.5&&ty<4.5?.3:1.);
-        diffuseColor.rgb=pow(max(k,0.),vec3(2.2))*.82; glow*=uNight; }`);
+        diffuseColor.rgb=pow(max(k,0.),vec3(2.2))*.82; glow=uNight*(glow+diffuseColor.rgb*vFl*step(.5,abs(ty-6.))*(1.+.8*bump.y)*vec3(1.,.70,.40)*.9); }`);
     if (!Q.low) s.fragmentShader = s.fragmentShader.replace('#include <roughnessmap_fragment>', 'float roughnessFactor=ruf;')
       .replace('#include <normal_fragment_maps>', `{ vec3 n=normalize(vWn), t=abs(n.y)>.75?vec3(1.,0.,0.):normalize(vec3(n.z,0.,-n.x)), u=cross(n,t); if(abs(n.y)>.75) u=vec3(0.,0.,1.); normal=normalize((viewMatrix*vec4(normalize(n-t*bump.x-u*bump.y),0.)).xyz)*(gl_FrontFacing?1.:-1.); }`);
     s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=glow;');
@@ -100,7 +101,7 @@ export const chamfer = (x0, x1, z0, z1, c) => [[x0 + c, z1], [x1 - c, z1], [x1, 
 export const cornice = (h, o) => [[0, 0], [.2, .06], [.24, .24], [.62, .42], [.88, .5], [.88, .74], [1, .8], [1, .92], [0, 1.12]].map(p => [p[0] * o, p[1] * h]);
 
 export class Mason {
-  constructor(lo = false) { this.lo = lo; this.nv = this.ni = 0; this.F = new Float32Array(1 << 15); this.B = new Uint8Array(1 << 16); this.I = new Uint32Array(1 << 13); this.age = 0; this.ground = -1e9; this.damp = 4; this.at(0, 0, 0, 0); }
+  constructor(lo = false) { this.lo = lo; this.nv = this.ni = 0; this.F = new Float32Array(1 << 15); this.B = new Uint8Array(1 << 16); this.I = new Uint32Array(1 << 13); this.age = 0; this.ground = -1e9; this.damp = 4; this.flood = null; this.at(0, 0, 0, 0); }
   // moves the local axes; at() with a parent frame: m.in(x, y, z, turn) places a child frame inside the present one, m.out() goes back
   at(x, y, z, yaw) { this.o = [x, y, z, yaw]; this.c = Math.cos(yaw); this.s = Math.sin(yaw); this.stack ??= []; return this; }
   in(x, y, z, turn = 0) { this.stack.push(this.o); return this.at(...this.world(x, y, z), this.o[3] + turn); }
@@ -108,6 +109,10 @@ export class Mason {
   world(x, y, z) { return [this.o[0] + x * this.s + z * this.c, this.o[1] + y, this.o[2] - x * this.c + z * this.s]; }
   // works in the frame of a wall running from plan point p to q ([x, z], outside on the right when standing in front: p is the viewer's left); fn(length)
   along(p, q, fn, y = 0) { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), nx = -(q[1] - p[1]) / l, nz = (q[0] - p[0]) / l; this.in(p[0], y, p[1], Math.atan2(-nx, nz)); fn(l); this.out(); }
+  // light on a world point from the floodlights m.flood = [[x, y, z, reach], ...] (world metres), 0..127; the shader adds it at night
+  wash(x, y, z, nx, ny, nz) { let s = 0; for (const [a, b, c, r] of this.flood) { const dx = a - x, dy = b - y, dz = c - z, d = Math.hypot(dx, dy, dz); s += Math.max(0, (dx * nx + dy * ny + dz * nz) / d) / (1 + (d / r) ** 4); } return Math.min(1, s * .7) * 127; }
+  // what fn draws can be seen from behind as well (leaves, cloth, open ends, walls seen from within); all else shows its outside only, which saves a quarter of the cost
+  twice(fn) { const was = this.both; this.both = !this.lo; fn(); this.both = was; }
   // four corners anticlockwise seen from outside. wear 0..1 = black streaks (one number or one per corner); N = normals per corner for round things; uv in metres, else taken from the place
   quad(a, b, c, d, col, type = LIME, wear = 0, N = null, uv = null) {
     if (this.nv * 7 + 28 > this.F.length) { const f = new Float32Array(this.F.length * 2), e = new Uint8Array(this.B.length * 2); f.set(this.F); e.set(this.B); this.F = f; this.B = e; } if (this.ni + 6 > this.I.length) { const i = new Uint32Array(this.I.length * 2); i.set(this.I); this.I = i; }
@@ -117,9 +122,10 @@ export class Mason {
       const p = P[j], m = N ? N[j] : n, x = o[0] + p[0] * s + p[2] * C, y = o[1] + p[1], z = o[2] - p[0] * C + p[2] * s, nx = m[0] * s + m[2] * C, ny = m[1], nz = -m[0] * C + m[2] * s, i = (k + j) * 7, e = (k + j) * 8;
       F[i] = x; F[i + 1] = y; F[i + 2] = z; if (uv) { F[i + 3] = uv[j][0]; F[i + 4] = uv[j][1]; } else if (flat) { F[i + 3] = x; F[i + 4] = z; } else { F[i + 3] = x * tx + z * tz; F[i + 4] = y; }
       F[i + 5] = tag; F[i + 6] = Math.min(1, Math.max(0, 1 - (y - this.ground) / this.damp));
-      B[e] = nx * 127; B[e + 1] = ny * 127; B[e + 2] = nz * 127; B[e + 3] = 0; B[e + 4] = col[0]; B[e + 5] = col[1]; B[e + 6] = col[2]; B[e + 7] = Math.min(1, Array.isArray(wear) ? wear[j] : wear) * 255;
+      B[e] = nx * 127; B[e + 1] = ny * 127; B[e + 2] = nz * 127; B[e + 3] = this.flood ? this.wash(x, y, z, nx, ny, nz) : 0; B[e + 4] = col[0]; B[e + 5] = col[1]; B[e + 6] = col[2]; B[e + 7] = Math.min(1, Array.isArray(wear) ? wear[j] : wear) * 255;
     }
-    this.nv += 4; I.set(d === c ? [k, k + 1, k + 2] : [k, k + 1, k + 2, k, k + 2, k + 3], this.ni); this.ni += d === c ? 3 : 6;
+    this.nv += 4; this.I.set(d === c ? [k, k + 1, k + 2] : [k, k + 1, k + 2, k, k + 2, k + 3], this.ni); this.ni += d === c ? 3 : 6;
+    if (this.both) { this.both = false; const t = v => v && [v[1], v[0], v[3], v[2]]; this.quad(b, a, d === c ? c : d, c, col, type, Array.isArray(wear) ? t(wear) : wear, N && t(N).map(v => v.map(q => -q)), t(uv)); this.both = true; }
   }
   // box between two corners; faces: f front, b back, l left, r right, t top, u under
   box(x0, x1, y0, y1, z0, z1, col, type = TRIM, wear = .3, faces = 'flrt') {
@@ -127,7 +133,7 @@ export class Mason {
       : f === 'l' ? this.quad([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], col, type, wear) : f === 'r' ? this.quad([x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], col, type, wear)
       : f === 't' ? this.quad([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], col, type, wear) : this.quad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], col, type, wear);
   }
-  // upright wall in the plane z with real openings cut through it. y0 and y1 may be functions of x (curved pediment, sloping ground). Streaks run down from the top by `wear`. N0, N1 = normals at its ends and u0 = metres so far, for walls made of short pieces round a curve.
+  // upright wall in the plane z with real openings cut through it, side by side; for windows above each other build one wall on another. y0 and y1 may be functions of x (curved pediment, sloping ground). Streaks run down from the top by `wear`. N0, N1 = normals at its ends and u0 = metres so far, for walls made of short pieces round a curve.
   wall(x0, x1, y0, y1, z, col, type = LIME, { holes = [], wear = .5, N0 = null, N1 = null, u0 = 0 } = {}) {
     const lo = curve(y0), hi = curve(y1), bent = typeof y1 === 'function' || typeof y0 === 'function', L = x1 - x0, W = (x, y) => wear * lerp(.22, 1, Math.max(0, Math.min(1, (y - lo(x)) / (hi(x) - lo(x) || 1)))), nn = x => { const t = (x - x0) / L, n = [lerp(N0[0], N1[0], t), 0, lerp(N0[2], N1[2], t)]; return n; };
     const f = (xa, xb, ya, yb, yc, yd) => { if (yc - yb > 1e-4 || yd - ya > 1e-4) this.quad([xa, ya, z], [xb, yb, z], [xb, yc, z], [xa, yd, z], col, type, [W(xa, ya), W(xb, yb), W(xb, yc), W(xa, yd)], N0 && [nn(xa), nn(xb), nn(xb), nn(xa)], N0 && [[xa, ya], [xb, yb], [xb, yc], [xa, yd]].map(p => [u0 + p[0], this.o[1] + p[1]])); };
@@ -170,7 +176,7 @@ export class Mason {
     if (this.lo) { this.quad([x - r, y0, z + r], [x + r, y0, z + r], [x + r, y1, z + r], [x - r, y1, z + r], col, TRIM, wear); return; } const h = y1 - y0, c = h - r * 3.1;
     this.box(x - r * 1.55, x + r * 1.55, y0, y0 + r * .7, z - r * 1.55, z + r * 1.55, col, TRIM, wear);
     this.lathe(x, y0, z, [[r * 1.5, r * .7], [r * 1.55, r * .95], [r * 1.35, r * 1.2], [r * 1.12, r * 1.35], [r * 1.25, r * 1.6], [r * 1.02, r * 1.85], [r, h * .4], [r * .9, c - r * .3], [r * 1.12, c - r * .15], [r * 1.12, c], [r * .92, c + r * .1], [r * 1.0, c + r * 1.2], [r * 1.45, c + r * 2.4]], col, TRIM, 12, wear);
-    for (let k = 0; k < 2; k++) for (let i = 0; i < 6; i++) { const a = (i + k * .5) * 1.0472, S = Math.sin(a), C = Math.cos(a), w = r * .42, P = (o, u, y) => [x + S * o + C * u, y0 + c + y, z + C * o - S * u], b = r * (.15 + k * .95), t = b + r * 1.1; this.quad(P(r * .98, -w, b), P(r * .98, w, b), P(r * 1.2, w * .9, t), P(r * 1.2, -w * .9, t), col, TRIM, wear); this.quad(P(r * 1.52, -w * .3, t - r * .12), P(r * 1.52, w * .3, t - r * .12), P(r * 1.2, w * .9, t), P(r * 1.2, -w * .9, t), col, TRIM, .1); }
+    this.twice(() => { for (let k = 0; k < 2; k++) for (let i = 0; i < 6; i++) { const a = (i + k * .5) * 1.0472, S = Math.sin(a), C = Math.cos(a), w = r * .42, P = (o, u, y) => [x + S * o + C * u, y0 + c + y, z + C * o - S * u], b = r * (.15 + k * .95), t = b + r * 1.1; this.quad(P(r * .98, -w, b), P(r * .98, w, b), P(r * 1.2, w * .9, t), P(r * 1.2, -w * .9, t), col, TRIM, wear); this.quad(P(r * 1.52, -w * .3, t - r * .12), P(r * 1.52, w * .3, t - r * .12), P(r * 1.2, w * .9, t), P(r * 1.2, -w * .9, t), col, TRIM, .1); } });
     this.box(x - r * 1.6, x + r * 1.6, y1 - r * .7, y1, z - r * 1.6, z + r * 1.6, col, TRIM, wear, 'flrtu');
   }
   // turned baluster of height h and greatest radius r
@@ -198,7 +204,7 @@ export class Mason {
   volute(x, y, r, z0, z1, col, dir = 1, wear = .6) {
     if (this.lo) { this.slab(Array.from({ length: 6 }, (_, i) => [x + Math.cos(i * 1.047) * r, y + Math.sin(i * 1.047) * r]), z0, z1, col, TRIM, wear); return; }
     this.slab(Array.from({ length: 18 }, (_, i) => [x + Math.cos(i * .349) * r, y + Math.sin(i * .349) * r]), z0, z1, col, TRIM, wear, true);
-    this.sweep(Array.from({ length: 34 }, (_, i) => { const a = i * .36, R = r * (1 - i / 34 * .9); return [x + dir * Math.cos(a) * R, y - Math.sin(a) * R]; }), [[-.07 * r, 0], [-.05 * r, .13 * r], [.05 * r, .13 * r], [.07 * r, 0]].map(p => [p[0] * dir, p[1]]), z1, col, TRIM, { face: true, wear });
+    this.twice(() => this.sweep(Array.from({ length: 34 }, (_, i) => { const a = i * .36, R = r * (1 - i / 34 * .9); return [x + dir * Math.cos(a) * R, y - Math.sin(a) * R]; }), [[-.07 * r, 0], [-.05 * r, .13 * r], [.05 * r, .13 * r], [.07 * r, 0]].map(p => [p[0] * dir, p[1]]), z1, col, TRIM, { face: true, wear }));
   }
   // straight flight descending towards the viewer: top edge at z, n steps of rise dy and run dz
   steps(x0, x1, y, z, n, dy, dz, col, type = PAVE, wear = .3) { for (let i = 0; i <= n; i++) this.box(x0, x1, y - n * dy - .4, y - i * dy, z + (i - 1) * dz, z + i * dz, col, type, wear, !i ? 'f' : this.lo ? 'ft' : 'flrt'); }
@@ -220,19 +226,20 @@ export class Mason {
       if (fascia) this.quad([p[0], y - f, p[1]], [q[0], y - f, q[1]], [q[0], y + .02, q[1]], [p[0], y + .02, p[1]], fascia[1], PAINT, .3); if (!this.lo) this.quad([r[0], y - f, r[1]], [s[0], y - f, s[1]], [q[0], y - f, q[1]], [p[0], y - f, p[1]], soffit, TRIM, .25); }
   }
   // little fern or weed rooted on a ledge, leaning towards +Z
-  fern(x, y, z, s = .4, seed = 1) { if (this.lo) return; const r = k => { const v = Math.sin(seed * 12.9 + k * 78.2) * 43758.5; return v - Math.floor(v); }; for (let i = 0; i < 11; i++) { const a = (i / 11 - .5) * 3.6 + r(i) - .5, l = s * (.45 + .6 * r(i + 9)), S = Math.sin(a), C = Math.cos(a) * .7 + .3, w = l * .075, g = [62 + 50 * r(i + 20), 88 + 46 * r(i + 30), 34 + 20 * r(i + 40)], P = (t, h, k) => [x + S * l * t + C * w * k, y + l * h, z + C * l * t - S * w * k]; this.quad(P(0, 0, -.3), P(0, 0, .3), P(.55, .62, 1), P(.55, .62, -1), g, PAINT); this.quad(P(.55, .62, -1), P(.55, .62, 1), P(1.05, .45, .1), P(1.05, .45, -.1), g.map(v => v * 1.12), PAINT); } }
-  // robed figure of height h (saints, archangels): robe and skin colours, wings if given a colour
-  figure(x, y, z, h, robe, skin = robe, wings = null, wear = .3) {
+  fern(x, y, z, s = .4, seed = 1) { if (this.lo) return; const r = k => { const v = Math.sin(seed * 12.9 + k * 78.2) * 43758.5; return v - Math.floor(v); }; this.twice(() => { for (let i = 0; i < 11; i++) { const a = (i / 11 - .5) * 3.6 + r(i) - .5, l = s * (.45 + .6 * r(i + 9)), S = Math.sin(a), C = Math.cos(a) * .7 + .3, w = l * .075, g = [62 + 50 * r(i + 20), 88 + 46 * r(i + 30), 34 + 20 * r(i + 40)], P = (t, h, k) => [x + S * l * t + C * w * k, y + l * h, z + C * l * t - S * w * k]; this.quad(P(0, 0, -.3), P(0, 0, .3), P(.55, .62, 1), P(.55, .62, -1), g, PAINT); this.quad(P(.55, .62, -1), P(.55, .62, 1), P(1.05, .45, .1), P(1.05, .45, -.1), g.map(v => v * 1.12), PAINT); } }); }
+  // robed figure of height h (saints, archangels): robe and skin colours, wings if given a colour; open = arms held wide
+  figure(x, y, z, h, robe, skin = robe, wings = null, wear = .3, open = false) {
     const u = h / 1.8; if (this.lo) { if (h > 1.2) this.box(x - .24 * u, x + .24 * u, y, y + h, z - .15 * u, z + .15 * u, robe, PAINT, wear); return; }
     const S = p => p.map(q => [q[0] * u, q[1] * u]), f = (a, h) => (1 - .24 * Math.abs(Math.cos(a))) * (1 + Math.max(0, 1 - h / u) * .13 * Math.cos(a * 7 + h / u * 1.5) + .03 * Math.cos(a * 11 + h / u * 9));
     this.lathe(x, y, z, S([[.36, 0], [.37, .04], [.32, .3], [.27, .65], [.24, .95], [.27, 1.18], [.29, 1.34], [.22, 1.45], [.1, 1.5], [.085, 1.56]]), robe, PAINT, 22, wear, f);
     this.lathe(x, y + 1.53 * u, z + .02 * u, S([[.05, 0], [.085, .04], [.1, .11], [.1, .17], [.075, .24], [.01, .27]]), skin, PAINT, 10, wear); this.lathe(x, y + 1.6 * u, z - .015 * u, S([[.11, 0], [.115, .1], [.085, .2], [.01, .225]]), robe.map(v => v * .7), PAINT, 9, wear, a => Math.cos(a) > .3 ? .8 : 1);
-    for (const e of [-1, 1]) { const j = [[.24, 1.36, 0, .085], [.33, 1.1, .05, .095], [.2, 1.02, .24, .075], [.07, 1.1, .33, .05]]; for (let k = 0; k < 3; k++) for (let i = 0; i < 6; i++) { const P = (q, a) => [x + e * (q[0] + Math.cos(a) * q[3] * .8) * u, y + (q[1] + Math.sin(a) * q[3]) * u, z + (q[2] + (k ? Math.cos(a) * q[3] * .6 : Math.sin(a) * q[3] * .3)) * u], a = i * 1.0472, b = a + 1.0472, c = [P(j[k], a), P(j[k], b), P(j[k + 1], b), P(j[k + 1], a)]; e > 0 ? this.quad(c[3], c[2], c[1], c[0], robe, PAINT, wear) : this.quad(...c, robe, PAINT, wear); }
+    for (const e of [-1, 1]) { const j = open ? [[.2, 1.36, 0, .1], [.42, 1.24, .1, .13], [.62, 1.36, .2, .1], [.76, 1.5, .26, .045]] : [[.24, 1.36, 0, .085], [.33, 1.1, .05, .095], [.2, 1.02, .24, .075], [.07, 1.1, .33, .05]]; this.twice(() => { for (let k = 0; k < 3; k++) for (let i = 0; i < 6; i++) { const P = (q, a) => [x + e * (q[0] + Math.cos(a) * q[3] * .8) * u, y + (q[1] + Math.sin(a) * q[3]) * u, z + (q[2] + (k ? Math.cos(a) * q[3] * .6 : Math.sin(a) * q[3] * .3)) * u], a = i * 1.0472, b = a + 1.0472, c = [P(j[k], a), P(j[k], b), P(j[k + 1], b), P(j[k + 1], a)]; this.quad(...c, robe, PAINT, wear); } });
+      if (open) this.lathe(x + e * .77 * u, y + 1.47 * u, z + .27 * u, S([[.03, 0], [.05, .06], [.045, .13], [.01, .2]]), skin, PAINT, 6, wear);
       if (wings) this.slab([[.05, 1.28], [.2, 1.62], [.42, 1.72], [.54, 1.5], [.5, 1.1], [.38, .72], [.24, .45], [.14, .85]].map(p => [x + e * p[0] * u, y + p[1] * u]), z - .2 * u, z - .12 * u, wings, PAINT, wear, true); }
   }
   geometry() {
     const g = new THREE.BufferGeometry(), a = new THREE.InterleavedBuffer(this.F.slice(0, this.nv * 7), 7), b = new THREE.InterleavedBuffer(this.B.slice(0, this.nv * 8), 8), A = (n, s, i, o, z) => g.setAttribute(n, new THREE.InterleavedBufferAttribute(i, s, o, z));
-    A('position', 3, a, 0, false); A('face', 4, a, 3, false); A('tint', 4, b, 4, true); const s = new THREE.InterleavedBuffer(new Int8Array(b.array.buffer), 8); A('normal', 3, s, 0, true); g.setIndex(new THREE.BufferAttribute(this.nv > 65535 ? this.I.slice(0, this.ni) : Uint16Array.from(this.I.subarray(0, this.ni)), 1)); return g;
+    A('position', 3, a, 0, false); A('face', 4, a, 3, false); A('tint', 4, b, 4, true); const s = new THREE.InterleavedBuffer(new Int8Array(b.array.buffer), 8); A('normal', 3, s, 0, true); A('flood', 1, s, 3, true); g.setIndex(new THREE.BufferAttribute(this.nv > 65535 ? this.I.slice(0, this.ni) : Uint16Array.from(this.I.subarray(0, this.ni)), 1)); return g;
   }
   mesh() { const m = new THREE.Mesh(this.geometry(), masonryMaterial()); m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; return m; }
 }
