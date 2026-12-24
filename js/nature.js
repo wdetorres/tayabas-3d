@@ -1,70 +1,201 @@
-// Coconut palms, broadleaf trees and power lines around the viewer. Positions are generated from the
-// satellite land cover (trees only where the map shows trees), so they are typical, not surveyed.
+// Trees, bushes, grass and power lines around the viewer. Places come from the satellite land cover (trees only where the map
+// shows trees), so they are typical, not surveyed. Every plant is planned once per 64 m square and then shown in one of three ways:
+// a full model near the viewer, a light model to 150 m, and one picture that faces the viewer out to nature.reach.
 import * as THREE from 'three';
-import { W, height, hash, wall, coverAt, clamp } from './world.js';
+import { W, height, hash, wall, coverAt, clamp, smooth } from './world.js';
 import { Kit, hex } from './kit.js';
-import { lit } from './light.js';
-export const nature = { group: new THREE.Group(), reach: 620, focus: { value: new THREE.Vector4() }, time: { value: 0 }, dens: 18, near: false };
-const C = 64, cells = new Map(); let palms, trees, bushes, poles, wires, MAX, last = '';
+import { city } from './city.js';
+import { lit, Q } from './light.js';
+import { MODELS, LIVE, WIND, corners, buildModels, drawPlants, leafMaterial, leafShadow, farMaterial, farShadow, bladePatch, tuftPatch, weedPatch } from './plants.js';
+export const nature = { group: new THREE.Group(), reach: 1500, time: LIVE.uT, near: false };
+const C = 64, BLOCK = 12, cells = new Map(), blocks = new Map(), focus = { value: new THREE.Vector4() }, id = (i, j) => (i + 4096) * 8192 + j + 4096;
+let poles, wires, farMat, farDepth, near, lows, eye, renderer, R0, R1, LOW, CAST;
 
-function palm() {
-  const k = new Kit(), t = hex('#8d7f69'), f = [hex('#4f7a34'), hex('#5f8a3a'), hex('#6d9440')]; let x = 0, z = 0;
-  for (let i = 0; i < 4; i++) { const r = .19 - i * .025, y = i * 2.6, X = x + .12 * (i + 1) * .8; for (let j = 0; j < 5; j++) { const a = j * 1.2566, b = (j + 1) * 1.2566, q = (cx, R, h, u) => [cx + Math.cos(u) * R, h, z + Math.sin(u) * R]; k.quad(q(x, r, y, b), q(x, r, y, a), q(X, r - .025, y + 2.6, a), q(X, r - .025, y + 2.6, b), t); } x = X; }
-  const top = 10.4; for (let i = 0; i < 11; i++) { const a = i * 2.39996, dr = .3 + (i % 4) * .22, L = 3.9 - (i % 3) * .35, c = f[i % 3], q = (r, w, y) => [x + Math.cos(a) * r - Math.sin(a) * w, top + y, z + Math.sin(a) * r + Math.cos(a) * w]; const y1 = .9 - dr * .8, y2 = .4 - dr * 3.2; for (const e of [-1, 1]) { k.quad(q(0, 0, 0), q(L * .5, 0, y1), q(L * .5, .62 * e, y1 - .34), q(L * .12, .3 * e, -.02), c); k.quad(q(L * .5, 0, y1), q(L, 0, y2), q(L, .06 * e, y2 - .05), q(L * .5, .62 * e, y1 - .34), c); } }
-  k.dome(x, z, top - .55, .42, .35, hex('#7f8a3c'), 6); return k.geometry();
+// ---------- what grows where
+const vn = (x, z) => { const i = Math.floor(x), j = Math.floor(z), f = smooth(x - i), g = smooth(z - j), a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1); return a + (b - a) * f + (c - a) * g + (a - b - c + d) * f * g; };
+// metres from a point to the nearest road edge, and to the nearest river's water
+function roadGap(x, z, bridges = true) {
+  const S = W.seg, B = W.segB, c = B.cell(x, z); if (c < 0) return -9; let best = 40; const [O, E] = W.old, ex = E[0] - O[0], ez = E[1] - O[1], u = clamp(((x - O[0]) * ex + (z - O[1]) * ez) / (ex * ex + ez * ez), 0, 1); if (bridges) best = Math.min(best, Math.hypot(x - O[0] - u * ex, z - O[1] - u * ez) - 5);
+  for (let q = B.start[c]; q < B.start[c + 1]; q++) { const s = B.items[q], o = W.ways[S.way[s]]; if (o.bridge && !bridges) continue; const dx = S.bx[s] - S.ax[s], dz = S.bz[s] - S.az[s], t = clamp(((x - S.ax[s]) * dx + (z - S.az[s]) * dz) / (S.len[s] ** 2), 0, 1), d = Math.hypot(x - S.ax[s] - t * dx, z - S.az[s] - t * dz) - o.hw; if (d < best) best = d; } return best;
 }
-function broad() {
-  const k = new Kit(), g = [hex('#3f6a2f'), hex('#4c7836'), hex('#38602c')]; k.cyl(0, 0, 0, 3.4, .28, .18, hex('#6e5d49'), 6);
-  for (const [i, [x, y, z, r]] of [[0, 4.6, 0, 2.7], [1.5, 3.9, .7, 1.9], [-1.4, 4.1, .5, 2], [.2, 6.1, -.4, 2], [-.3, 4, -1.6, 1.8]].entries()) { const ico = new THREE.IcosahedronGeometry(r, i ? 0 : 1).attributes.position; for (let j = 0; j < ico.count; j += 3) { const v = n => { const a = ico.getX(j + n), b = ico.getY(j + n), c = ico.getZ(j + n), s = .86 + .28 * hash(Math.round(a * 50) + i * 99, Math.round(b * 50) * 7 + Math.round(c * 50)); return [x + a * s, y + b * s * .85, z + c * s]; }; k.tri(v(0), v(1), v(2), g[i % 3]); } }
-  return k.geometry();
+function riverGap(x, z) { const B = W.rvB, c = B.cell(x, z); let best = 40; if (c >= 0) for (let q = B.start[c]; q < B.start[c + 1]; q++) { const r = W.rv[B.items[q]], dx = r[2] - r[0], dz = r[3] - r[1], t = clamp(((x - r[0]) * dx + (z - r[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1), d = Math.hypot(x - r[0] - t * dx, z - r[1] - t * dz) - r[4]; if (d < best) best = d; } return best; }
+const TURN = .35, cs = Math.cos(TURN), sn = Math.sin(TURN);
+// the points of one city-wide staggered planting grid that fall in square i, j, shaken by up to jit
+function rows(i, j, step, salt, jit, f) {
+  const x0 = i * C, z0 = j * C, u = (x0 + C / 2) * cs + (z0 + C / 2) * sn, v = -(x0 + C / 2) * sn + (z0 + C / 2) * cs, sv = step * .866, r = 46 + jit;
+  for (let b = Math.floor((v - r) / sv); b <= (v + r) / sv; b++) for (let a = Math.floor((u - r) / step); a <= (u + r) / step; a++) {
+    const h = Math.imul(a, 7919) + Math.imul(b, 104729) + salt, U = (a + (b & 1) * .5) * step, V = b * sv, gx = U * cs - V * sn, gz = U * sn + V * cs, k = typeof jit === 'number' ? jit : 0, wild = f.wild ? f.wild(gx, gz) : 1, x = gx + (hash(h, 1) - .5) * 2 * k * wild, z = gz + (hash(h, 2) - .5) * 2 * k * wild;
+    if (x >= x0 && x < x0 + C && z >= z0 && z < z0 + C) f(x, z, h);
+  }
 }
-function bush() { const k = new Kit(), c = [hex('#6f9a3e'), hex('#7ea548')]; for (let i = 0; i < 8; i++) { const a = i * .785, q = (r, w, y) => [Math.cos(a) * r - Math.sin(a) * w, y, Math.sin(a) * r + Math.cos(a) * w]; k.quad(q(.1, -.12, .2), q(.1, .12, .2), q(.9, .34, 2.2), q(.9, -.34, 2.2), c[i & 1]); k.quad(q(.9, -.34, 2.2), q(.9, .34, 2.2), q(1.8, .05, 1.7), q(1.8, -.05, 1.7), c[i & 1]); } return k.geometry(); }
+// crop land is cut into rice fields with low grass banks between them: 7 to 10 = rice from young to ripe, 2 = bank or resting field
+const FA = .5, fc = Math.cos(FA), fs = Math.sin(FA);
+function crop(x, z) { const n = vn(x / 70, z / 70 + 5) * 9, u = (x * fc + z * fs + n) / 44, v = (z * fc - x * fs - n) / 29, i = Math.floor(u), j = Math.floor(v), q = hash(i * 7 + 3, j), du = Math.min(u - i, 1 - u + i) * 44, dv = Math.min(v - j, 1 - v + j) * 29; return q < .16 || du < .75 || dv < .75 ? 2 : 7 + Math.floor(hash(i, j * 5 + 1) ** 1.3 * 3.99); }
+// what the land is for the plants: satellite cover, but fields split into paddies, and the town centre paved (5) or mown (11)
+export function land(x, z) { const g = coverAt(x, z); return g === 3 ? crop(x, z) : (g === 4 || g === 2) && x * x + z * z < 5e5 ? (g === 4 ? 5 : 11) : g; }
+const pick = (r, ...w) => { for (const [i, p] of w) if ((r -= p) < 0) return i; return w[0][0]; };
+const GAP = [2.4, 1.7, 1.5, 1.5, 2.6, 2.4, 2.8, 2, 2.2, 1.8, 2.4, 2.2, 2.4, 2.2], ROOM = [3.4, 1.5, 1.2, 1.2, 4.2, 3.6, 5, 2.9, 3.2, 3, 5, 4, 2.4, 2];   // free ground a trunk needs beside a road, and beside a wall
+const marks = new Set(), spot = (x, z) => (x >> 1) * 65536 + (z >> 1);                            // where the landmarks stand: some of them, like the kiosks of the plaza, are not in wall()
+const onMark = (x, z, r) => { for (let j = -r; j <= r; j += 2) for (let i = -r; i <= r; i += 2) if (marks.has(spot(x + i, z + j))) return true; return false; };
+const grove = (x, z) => smooth(vn(x / 230 + 31, z / 230) * 2.2 - .55);
+function tall(i, j) {
+  const out = [], f = (x, z, h) => {
+    const r = hash(h, 3), q = hash(h, 4), t = hash(h, 5), c = coverAt(x, z), lawn = c === 2 && land(x, z) === 11, y0 = W.dem[clamp(Math.floor((z - W.z0) / W.pz), 0, W.dh - 1) * W.dw + clamp(Math.floor((x - W.x0) / W.px), 0, W.dw - 1)], high = smooth((y0 - 430) / 330), town = c === 4 ? smooth(1 - (Math.hypot(x, z) - 500) / 700) : 0;
+    let p = [0, .97, .05, .02, mix(.26, .09, town), .04, 0][c]; const river = riverGap(x, z); if (river < .6) return; if (c === 1) p -= .5 * smooth(vn(x / 90, z / 90 + 57) * 5 - 3.7) * (1 - high); else if (river < 9 && c < 4) p = .8;
+    else if (lawn) p = .1; else if (c === 2 || c === 3) for (const [a, b] of [[13, 0], [-13, 0], [0, 13], [0, -13]]) if (coverAt(x + a, z + b) === 1) { p = .5; break; }                             // tree lines along the edges of the fields
+    if (r > p) return; const g = grove(x, z), coco = (c === 1 ? mix(.24, .86, g) : c === 4 ? .34 : .55) * (1 - high) * (river < 9 ? .4 : 1);
+    const m = q < coco ? pick(t, [1, .36], [2, .33], [3, .17], [0, .14]) : river < 10 && t < .5 ? 12 + (h & 1) : pick(t, [4, .17], [5, .15], [6, .12], [7, .15], [8, .15], [9, .13], [10, high ? .02 : .035], [11, .035], [12, high ? 0 : .04], [13, high ? 0 : .025]);
+    const s = (m < 4 ? .84 : .74) + .42 * hash(h, 6) + high * .2; if (roadGap(x, z) < GAP[m] || wall(x, z).d < ROOM[m] * s || onMark(x, z, ROOM[m] * s + 1.5)) return; out.push(x, height(x, z) - .1, z, s, hash(h, 7) * 6.2832, hash(h, 8), c === 1 ? .55 : .9, m);
+  };
+  f.wild = (x, z) => 1 - .8 * grove(x, z); rows(i, j, 8.4, 11, 3.6, f); return new Float32Array(out);
+}
+// what grows below the trees and beside houses; only needed close by
+function short(i, j) {
+  const out = [], put = (x, z, h, m, s, shade) => out.push(x, height(x, z) - .06, z, s, hash(h, 7) * 6.2832, hash(h, 8), shade, m);
+  rows(i, j, 4.1, 77, 2, (x, z, h) => {
+    const c = land(x, z), r = hash(h, 3), t = hash(h, 4), road = roadGap(x, z); if (c > 6 && c < 11 || road < 1.7 || riverGap(x, z) < .3) return; const side = road < 11 ? 1 - Math.abs(road - 4.5) / 9 : 0, clump = vn(x / 19, z / 19 + 9), w = c ? wall(x, z).d : 9; if (w < .7 || onMark(x, z, 2)) return;
+    if (w < 3.4 && c !== 1 || w < 2.2) { if (r < (c === 5 ? .1 : .34)) put(x, z, h, pick(t, [20, .3], [21, .3], [17, .14], [18, .1], [15, .1], [14, .06]), .75 + .4 * hash(h, 6), .9); return; }
+    if (r > [0, .34 + .6 * side, .06 + .4 * side, .015 + .25 * side, .10, .03, 0][c] || c === 11) return; const m = clump > .62 && road > 2.6 && w > 2.4 && hash(h, 9) < .62 ? (h & 1 ? 14 : 16) : pick(t, [15, .24], [17, .28], [18, .2], [19, c === 1 ? .1 : .4], [0, 0]);
+    put(x, z, h, m, (m === 14 || m === 16 ? .8 : .62) + .55 * hash(h, 6), c === 1 ? .6 : .95);
+  }); return new Float32Array(out);
+}
+const mix = (a, b, t) => a + (b - a) * t;
+export const plantsAt = (i, j) => ({ t: tall(i, j), l: short(i, j) });                    // everything planned for one square, for tools/check_nature.js
+
+// ---------- power lines
 function pole() { const k = new Kit(), g = hex('#aaa79e'); k.cyl(0, 0, -1, 8.4, .16, .1, g, 6); k.box(0, 7.7, 0, 1.7, .1, .1, 0, g); k.box(0, 6.4, .16, .4, .6, .34, 0, hex('#8b8f90')); return k.geometry(); }
-
-function material(sway) {
-  return lit(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), s => {
-    s.uniforms.uF = nature.focus; s.uniforms.uT = nature.time;
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 tint; varying vec3 vT; uniform vec4 uF; uniform float uT;')
-      .replace('#include <begin_vertex>', `vec3 o=instanceMatrix[3].xyz; float grow=1.-smoothstep(uF.w*.82,uF.w*.99,distance(o.xz,uF.xz)); float r=fract(sin(dot(o.xz,vec2(12.9,78.2)))*43758.5); vec3 transformed=position*grow; ${sway ? 'float b=position.y*.012; transformed.x+=sin(uT*1.1+o.x*.05)*b*grow; transformed.z+=cos(uT*.9+o.z*.05)*b*grow;' : ''} vT=tint*(.82+.36*r);`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vT;').replace('#include <color_fragment>', 'diffuseColor.rgb=pow(vT,vec3(2.2))*.75;');
-  }, 'nature' + sway);
-}
-function shadowMaterial() {                              // shadows shrink with the trees that cast them
-  const m = new THREE.MeshDepthMaterial(); m.onBeforeCompile = s => { s.uniforms.uF = nature.focus; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform vec4 uF;').replace('#include <begin_vertex>', 'vec3 transformed=position*(1.-smoothstep(uF.w*.82,uF.w*.99,distance(instanceMatrix[3].xz,uF.xz)));'); }; return m;
-}
-export function initNature(max) {
-  MAX = max; const m = material(true), dm = shadowMaterial(), add = (g, n, mt) => { const i = new THREE.InstancedMesh(g, mt, n); i.count = 0; i.frustumCulled = false; i.castShadow = true; i.receiveShadow = false; i.customDepthMaterial = dm; nature.group.add(i);
-    i.onBeforeShadow = () => { i.all = i.count; if (nature.near) i.count = Math.min(i.count, i.near); }; i.onAfterShadow = () => { i.count = i.all; }; return i; };   // driving: only the trees near the small shadow box
-  palms = add(palm(), max, m); trees = add(broad(), max, m); bushes = add(bush(), max >> 1, m); poles = add(pole(), 900, material(false)); bushes.castShadow = false;
-  wires = new THREE.LineSegments(new THREE.BufferGeometry(), lit(new THREE.LineBasicMaterial({ color: 0x1b1b1a, transparent: true, opacity: .6 }), null, 'wire')); wires.frustumCulled = false; nature.group.add(wires);
-}
+const poleMaterial = () => lit(new THREE.MeshLambertMaterial(), s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 tint; varying vec3 vT;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvT=tint;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vT;').replace('#include <color_fragment>', 'diffuseColor.rgb=pow(vT,vec3(2.2))*.75;'); }, 'pole');
 const STEP = 42;
 function poleAt(o, k) { let s = k * STEP; if (s > o.len) return null; for (let i = 0, q = o.first; i + 3 < o.p.length; i += 3, q++) { const L = W.seg.len[q]; if (s <= L) { const t = s / L, dx = (o.p[i + 3] - o.p[i]) / L, dz = (o.p[i + 4] - o.p[i + 1]) / L, e = o.id & 1 ? 1 : -1, x = o.p[i] + dx * s - dz * e * (o.hw + 1.3), z = o.p[i + 1] + dz * s + dx * e * (o.hw + 1.3); return { x, z, y: height(x, z), a: Math.atan2(dx, dz) }; } s -= L; } return null; }
-function plant(i, j) {
-  const out = { p: [], t: [], b: [], k: [], w: [] }, S = W.seg, B = W.segB, x0 = i * C, z0 = j * C;
-  const [O, E] = W.old, near = (x, z, m) => {
-    const c = B.cell(x, z); if (c < 0) return true; const ex = E[0] - O[0], ez = E[1] - O[1], u = clamp(((x - O[0]) * ex + (z - O[1]) * ez) / (ex * ex + ez * ez), 0, 1); if (Math.hypot(x - O[0] - u * ex, z - O[1] - u * ez) < 7) return true;
-    for (let q = B.start[c]; q < B.start[c + 1]; q++) { const s = B.items[q], o = W.ways[S.way[s]], dx = S.bx[s] - S.ax[s], dz = S.bz[s] - S.az[s], t = clamp(((x - S.ax[s]) * dx + (z - S.az[s]) * dz) / (S.len[s] ** 2), 0, 1); if (Math.hypot(x - S.ax[s] - t * dx, z - S.az[s] - t * dz) < o.hw + m) return true; } return false; };
-  for (let n = 0; n < nature.dens; n++) {
-    const id = Math.imul(i, 7919) + Math.imul(j, 104729), x = x0 + hash(id, n * 5 + 1) * C, z = z0 + hash(id, n * 5 + 2) * C, r = hash(id, n * 5 + 3), q = hash(id, n * 5 + 4), c = coverAt(x, z);
-    if (r > [0, .95, .16, .13, .20, .03, 0][c] || near(x, z, 2.4) || wall(x, z).d < 2.6) continue; const y = height(x, z), hi = y > 620;
-    const s = hi ? .8 + q * .4 : .72 + q * .55, a = q * 40, e = [x, y - .15, z, s, a]; if (!hi && r < (c === 1 ? .55 : .1)) out.p.push(e); else if (r % .1 < .025 && !hi) out.b.push(e); else out.t.push(e);
-  }
-  const free = p => wall(p.x, p.z).d >= .4 && !near(p.x, p.z, .6), c = B.cell(x0 + C / 2, z0 + C / 2); if (c >= 0) for (let q = B.start[c]; q < B.start[c + 1]; q++) {
+function lines(i, j) {
+  const out = { k: [], w: [] }, S = W.seg, B = W.segB, x0 = i * C, z0 = j * C, free = p => wall(p.x, p.z).d >= .4 && roadGap(p.x, p.z) >= .6, c = B.cell(x0 + C / 2, z0 + C / 2);
+  if (c >= 0) for (let q = B.start[c]; q < B.start[c + 1]; q++) {
     const s = B.items[q], o = W.ways[S.way[s]]; if (o.c > 6 || o.c < 1 || !o.paved || o.bridge || o.len < 60) continue;
-    for (let k = Math.ceil(S.s[s] / STEP); k * STEP < S.s[s] + S.len[s]; k++) { const p = poleAt(o, k); if (!p || p.x < x0 || p.z < z0 || p.x >= x0 + C || p.z >= z0 + C || !free(p)) continue; out.k.push([p.x, p.y, p.z, 1, p.a]); const n = poleAt(o, k + 1); if (n && free(n)) for (const e of [-.8, .8]) { const ax = p.x + Math.cos(p.a) * e, az = p.z - Math.sin(p.a) * e, bx = n.x + Math.cos(n.a) * e, bz = n.z - Math.sin(n.a) * e; let P = [ax, p.y + 7.8, az]; for (let u = 1; u <= 4; u++) { const t = u / 4, Q = [ax + (bx - ax) * t, p.y + (n.y - p.y) * t + 7.8 - 2.4 * t * (1 - t), az + (bz - az) * t]; out.w.push(...P, ...Q); P = Q; } } }
+    for (let k = Math.ceil(S.s[s] / STEP); k * STEP < S.s[s] + S.len[s]; k++) { const p = poleAt(o, k); if (!p || p.x < x0 || p.z < z0 || p.x >= x0 + C || p.z >= z0 + C || !free(p)) continue; out.k.push([p.x, p.y, p.z, p.a]); const n = poleAt(o, k + 1); if (n && free(n)) for (const e of [-.8, .8]) { const ax = p.x + Math.cos(p.a) * e, az = p.z - Math.sin(p.a) * e, bx = n.x + Math.cos(n.a) * e, bz = n.z - Math.sin(n.a) * e; let P = [ax, p.y + 7.8, az]; for (let u = 1; u <= 4; u++) { const t = u / 4, Q = [ax + (bx - ax) * t, p.y + (n.y - p.y) * t + 7.8 - 2.4 * t * (1 - t), az + (bz - az) * t]; out.w.push(...P, ...Q); P = Q; } } }
   }
   return out;
 }
-const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), V = new THREE.Vector3(), SC = new THREE.Vector3();
-export function updateNature(x, z, on, budget = 4) {
-  nature.group.visible = on; if (!on) return 0; nature.focus.value.set(x, 0, z, nature.reach);
-  const ci = Math.floor(x / C), cj = Math.floor(z / C), R = Math.ceil(nature.reach / C), t0 = performance.now(), list = []; let missing = 0;
-  for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) if (i * i + j * j <= R * R) list.push([i * i + j * j, ci + i, cj + j]); list.sort((a, b) => a[0] - b[0]);
-  const have = []; for (const [, i, j] of list) { const k = i + ',' + j; let c = cells.get(k); if (!c) { if (performance.now() - t0 > budget) { missing++; continue; } cells.set(k, c = plant(i, j)); } have.push(c); }
-  const sig = ci + ',' + cj + ',' + have.length; if (sig === last) return missing; if (missing && have.length % 24 && last) return missing; last = sig;
-  const fill = (mesh, key, cap) => { let n = 0, near = 0; for (const [q, c] of have.entries()) { if (q === 81) near = n; for (const e of c[key]) { if (n >= cap) break; M.compose(V.set(e[0], e[1], e[2]), Q.setFromAxisAngle(UP, e[4]), SC.setScalar(e[3])); mesh.setMatrixAt(n++, M); } } mesh.count = n; mesh.near = have.length > 81 ? near : n; mesh.instanceMatrix.needsUpdate = true; };
-  fill(palms, 'p', MAX); fill(trees, 't', MAX); fill(bushes, 'b', MAX >> 1); fill(poles, 'k', 900); const w = have.flatMap(c => c.w); wires.geometry.dispose(); wires.geometry = new THREE.BufferGeometry(); wires.geometry.setAttribute('position', new THREE.Float32BufferAttribute(w, 3));
-  if (cells.size > 2600) for (const k of cells.keys()) { const [i, j] = k.split(',').map(Number); if (Math.hypot(i - ci, j - cj) > R * 2) cells.delete(k); }
-  return missing;
+
+// ---------- near plants: every frame the ones in view are sorted into full and light models; a third set only casts shadows
+const uCast = { value: new THREE.Vector4() }, sharp = s => s.right < 160;                  // is this the finer of the sun's two shadow maps?
+const DYN = (n, usage = THREE.DynamicDrawUsage) => { const b = new THREE.InstancedInterleavedBuffer(new Float32Array(n * 8), 8); b.setUsage(usage); return b; };
+const plants = (g, b) => { g.setAttribute('aI', new THREE.InterleavedBufferAttribute(b, 4, 0)); g.setAttribute('aJ', new THREE.InterleavedBufferAttribute(b, 4, 4)); return g; };
+const share = g => { const o = new THREE.InstancedBufferGeometry(); for (const k in g.attributes) o.setAttribute(k, g.attributes[k]); o.setIndex(g.index); o.instanceCount = 0; return o; };
+function mesh(g, m, n, order, cast) { const b = DYN(n), o = new THREE.Mesh(plants(share(g), b), m); o.frustumCulled = false; o.matrixAutoUpdate = false; o.receiveShadow = true; o.castShadow = !!cast; o.a = b.array; o.n = 0; o.max = n; o.b = b; o.renderOrder = order; nature.group.add(o); if (cast) { o.customDepthMaterial = cast; o.onBeforeShadow = (r, q, c, s) => { o.geometry.instanceCount = sharp(s) ? o.n : 0; }; o.onAfterShadow = () => { o.geometry.instanceCount = 0; }; } return o; }
+const store = (o, a, k, big = 1) => { if (o.n < o.max) { const t = o.a, q = o.n++ * 8; for (let i = 0; i < 8; i++) t[q + i] = a[k + i]; t[q + 3] *= big; } };
+const TWIN = { 3: 2, 5: 4, 6: 4, 8: 7, 11: 10, 13: 12 };                                      // these cast the shadow of a look-alike at their own height: six drawings fewer
+const flush = o => { o.b.clearUpdateRanges(); if (o.n) { o.b.addUpdateRange(0, o.n * 8); o.b.needsUpdate = true; } };
+const steps = Array.from({ length: 40 }, () => []);                                            // plants by distance, 5 m a step: drawn front to back, hidden leaves cost far less
+const frustum = new THREE.Frustum(), M = new THREE.Matrix4(), ball = new THREE.Sphere();
+function sortNear(camera) {
+  frustum.setFromProjectionMatrix(M.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); const e = LIVE.uEye.value.copy(camera.position); for (const m of near) for (const o of m) if (o) o.n = 0;
+  const ci = Math.floor(e.x / C), cj = Math.floor(e.z / C), n = Math.ceil(R1 * 1.07 / C);
+  for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) { const c = cells.get(id(ci + i, cj + j)); if (c) for (const a of [c.t, c.l]) if (a) for (let k = 0; k < a.length; k += 8) {
+    const dx = a[k] - e.x, dy = a[k + 1] + 4 - e.y, dz = a[k + 2] - e.z, m = a[k + 7], small = m > 13, d = Math.sqrt(dx * dx + dy * dy + dz * dz); if (d > R1 * 1.07 || small && d > LOW * 1.07) continue;
+    const o = MODELS[m], like = small && o.row >= 0 ? o.row : m; const twin = TWIN[like] ?? like; if (d < CAST && near[twin][2]) store(near[twin][2], a, k, MODELS[like].top / MODELS[twin].top); const s = a[k + 3], r = Math.max(o.w, o.top * .5) * s + 1; ball.center.set(a[k], a[k + 1] + o.top * .5 * s, a[k + 2]); ball.radius = r * 1.15; if (!frustum.intersectsSphere(ball)) continue;
+    steps[Math.min(39, d / 5 | 0)].push(a, k, d);
+  } }
+  for (const s of steps) { for (let i = 0; i < s.length; i += 3) { const a = s[i], k = s[i + 1], d = s[i + 2], m = a[k + 7], o = MODELS[m], like = m > 13 && o.row >= 0 ? o.row : m; if (near[m][0] && (d < R0 * 1.07 || o.row < 0)) store(near[m][0], a, k); if (d > R0 * .74 && o.row >= 0) store(near[like][1], a, k); } s.length = 0; }
+  for (const m of near) for (const o of m) if (o) { flush(o); if (!o.castShadow) { o.geometry.instanceCount = o.n; o.visible = o.n > 0; } }
+}
+
+// ---------- far plants: blocks of 768 m, one drawing each, made once when the viewer comes near
+const QUAD = new THREE.InstancedBufferGeometry(); QUAD.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); QUAD.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(12), 3)); QUAD.setIndex([0, 1, 2, 0, 2, 3]);
+function farMesh(b, n) { const o = new THREE.Mesh(plants(share(QUAD), b), farMat); o.geometry.instanceCount = n; o.customDepthMaterial = farDepth; o.castShadow = o.receiveShadow = true; o.renderOrder = 4; o.onBeforeShadow = (r, q, c, s) => { const d = sharp(s) ? CAST : 24; uCast.value.set(d - .5, d, 1e8, 1e9); farDepth.uniformsNeedUpdate = true; }; o.matrixAutoUpdate = false; nature.group.add(o); return o; }
+function finish(b) {
+  let n = 0; for (const c of b.cells) n += c.t.length; const buf = DYN(n / 8, THREE.StaticDrawUsage); let at = 0, lo = 1e9, hi = -1e9; for (const c of b.cells) { buf.array.set(c.t, at); at += c.t.length; } for (let k = 1; k < n; k += 8) { lo = Math.min(lo, buf.array[k]); hi = Math.max(hi, buf.array[k]); }
+  b.cells = null; b.mesh = farMesh(buf, n / 8); const s = BLOCK * C; if (n) b.mesh.geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3((b.i + .5) * s, (lo + hi) / 2 + 10, (b.j + .5) * s), Math.hypot(s * .72, (hi - lo) / 2 + 14)); else b.mesh.visible = false;
+}
+
+// ---------- grass: patches of blades and tufts that are laid out anew around the viewer every frame. Height of the ground, free
+// space and land cover come from one small table of numbers that slides along with the viewer
+const N = 256, TX = 1.25, table = new Uint16Array(N * N * 4), field = { ox: 1e9, oz: 1e9, todo: [], tex: null };
+function sample(i, j) {
+  const x = i * TX, z = j * TX, k = ((j & N - 1) * N + (i & N - 1)) * 4, c = land(x, z), road = roadGap(x, z, false), free = Math.min(road, riverGap(x, z) - .2, wall(x, z).d - .1);
+  table[k] = clamp((height(x, z) + 50) * 28, 0, 65535); table[k + 1] = (clamp(free, -5, 40) + 5) * 100; table[k + 2] = (clamp(road, -5, 40) + 5) * 100; table[k + 3] = c;
+}
+function slide(x, z, budget) {
+  const t0 = performance.now(), ox = Math.round(x / TX) - N / 2, oz = Math.round(z / TX) - N / 2; let did = false;
+  if (Math.abs(ox - field.ox) > 60 || Math.abs(oz - field.oz) > 60) { Object.assign(field, { ox, oz }); for (let k = 1; k < table.length; k += 4) table[k] = 0; field.todo = Array.from({ length: N }, (_, j) => j).sort((a, b) => Math.abs(b - N / 2) - Math.abs(a - N / 2)); did = true; }
+  while (performance.now() - t0 < budget) {
+    if (field.todo.length) { const j = field.oz + field.todo.pop(); for (let i = 0; i < N; i++) sample(field.ox + i, j); }
+    else if (field.ox !== ox) { const s = Math.sign(ox - field.ox), i = s > 0 ? field.ox + N : field.ox - 1; for (let j = 0; j < N; j++) sample(i, field.oz + j); field.ox += s; }
+    else if (field.oz !== oz) { const s = Math.sign(oz - field.oz), j = s > 0 ? field.oz + N : field.oz - 1; for (let i = 0; i < N; i++) sample(field.ox + i, j); field.oz += s; }
+    else break; did = true;
+  }
+  if (did) field.tex.needsUpdate = true; return field.todo.length;
+}
+const FIELD = `uniform highp usampler2D uField; vec4 spot(ivec2 i){ uvec4 q=texelFetch(uField,i&${N - 1},0); return vec4(float(q.r)/28.-50.,float(q.g)*.01-5.,float(q.b)*.01-5.,float(q.a)); }
+  vec4 field(vec2 w){ vec2 g=w/${TX}, b=floor(g), f=g-b; ivec2 i=ivec2(b); vec4 a=spot(i), c=spot(i+ivec2(1,0)), d=spot(i+ivec2(0,1)), e=spot(i+1), r=mix(mix(a,c,f.x),mix(d,e,f.x),f.y); r.w=f.x<.5?(f.y<.5?a.w:d.w):(f.y<.5?c.w:e.w); return r; }
+  float h1(vec2 p){ return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5); } float vn1(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y); }`;
+const PATCH = `attribute vec2 aO; attribute vec4 root; uniform vec4 uRing; uniform vec3 uEye; uniform float uT; varying vec2 vU; varying vec4 vC; varying float vF;\n${FIELD}\n${WIND}`;
+// what a patch plant does with that table: land = how willing the ground is, verge = 0 at the cut edge of a road, 1 beyond it
+const GROUND = `vec2 w=aO+root.xy; vec4 f=field(w); float r=root.z, q=root.w, n=vn1(w*.16), dE=distance(uEye,vec3(w.x,f.x,w.y)), verge=smoothstep(.9,2.6,f.z); bool pad=f.w>6.5&&f.w<10.5; float age=f.w-7.; if(f.w>10.5) verge=0.; vec3 cr=normalize(vec3(uEye.z-w.y,0.,w.x-uEye.x)+1e-5);
+  float land=f.w<.5?0.:f.w<1.5?mix(.12,.95,smoothstep(.22,.62,n)):f.w<2.5?1.:f.w<3.5||f.w>6.5?1.:f.w<4.5?.7*smoothstep(.40,.66,n):f.w<5.5?.06:0.; if(f.z<4.&&(f.w<3.5||pad)) land=max(land,.95*(1.-smoothstep(2.4,4.,f.z))); land*=smoothstep(.05,1.1,f.y+.35*r); if(!pad&&verge<1.) land*=mix(smoothstep(.36,.66,vn1(w*1.6+9.)),1.,verge); float low=f.w>3.5&&f.w<5.5?.45:1.;
+  if(pad){ mat2 fr=mat2(${fc.toFixed(5)},${(-fs).toFixed(5)},${fs.toFixed(5)},${fc.toFixed(5)}); vec2 g=fr*w; g.x=(floor(g.x/.44)+.5+(r-.5)*.24)*.44; w=g*fr; }`;
+const GREEN = `vec3 green(float n,float r,bool pad,float age){ vec3 c=mix(vec3(.050,.066,.022),vec3(.096,.116,.042),n*.55+r*.45); if(fract(r*17.)<.13) c=vec3(.125,.115,.055); return pad?mix(mix(vec3(.066,.118,.018),vec3(.048,.082,.016),min(age*.5,1.)),vec3(.165,.135,.042),step(2.5,age))*(.75+.5*r):c; }`;
+const BLADE = `${GROUND} float kind=position.z, t=position.y, a=r*47., tallness=(pad?.20+.17*min(age,2.)+.12*r:mix(.10+.15*r,mix(.13,.40,n)*(.55+.9*r),verge)*low)*(1.-smoothstep(uRing.x*(.45+.4*r),uRing.x*(.6+.4*r),dE)); vec3 di=vec3(cos(a),0.,sin(a)), si=normalize(mix(vec3(-di.z,0.,di.x),cr,.6)), transformed=vec3(0.), objectNormal=vec3(0.,1.,0.);
+  if(kind<.5){ if(q<land&&tallness>.01){ 
+      float b=(.15+.45*fract(r*9.))*t*t; transformed=vec3(w.x,f.x-.03,w.y)+tallness*(di*b+vec3(0.,t*(1.-.35*b),0.)+vec3(.8,0.,.6)*t*t*(.10*sin(uT*1.6+w.x*.3+w.y*.2)+.05*sin(uT*3.7+r*40.)))+si*position.x*(.0028+.0022*r)*(1.+dE*.17)*(1.-.5*t); objectNormal=normalize(vec3(di.x*.45,1.,di.z*.45)+si*position.x*.4); } vC=vec4(green(n,r,pad,age)*(.68+.55*t),mix(.7,1.,t)); }
+  else { if(f.w==1.&&q<.9*smoothstep(.75,.45,n)+.35*(1.-verge)&&f.y>-.4*r&&dE<uRing.x*(.6+.4*r)){ vec3 s2=vec3(-di.z,0.,di.x); float z=.022+.033*fract(r*31.); transformed=vec3(w.x,f.x+.012+.02*q,w.y)+(di*(t-.5)*2.2+s2*position.x*.55+vec3(0.,(t-.5)*(q-.5)*.9,0.))*z; } vC=vec4(mix(vec3(.10,.06,.028),vec3(.20,.135,.065),fract(r*53.))*(fract(r*7.)<.2?.5:1.),.8); }`;
+const TUFT = `${GROUND} float far=smoothstep(12.,45.,dE), a=r*47., z=(pad?.26+.2*min(age,2.):f.w>10.5?.13:mix(.27,mix(.38,.85,n)*(.7+.6*r),verge)*low)*uRing.z, on=step(q,land*mix(1.,.42,smoothstep(uRing.x*.2,uRing.x*.7,dE)))*smoothstep(uRing.y*(.6+.5*r),uRing.y*(1.1+.5*r),dE)*(1.-smoothstep(uRing.x*(.62+.25*r),uRing.x*(.74+.25*r),dE)); if(pad&&uv.x>.8) on=0.;
+  z*=pad?.85+.3*r:1.; vec3 si=normalize(mix(vec3(cos(a),0.,sin(a)),cr,.75*far+.1)), objectNormal=normalize(vec3(cos(a)*.3,1.,sin(a)*.3)); float t=position.y; vec3 transformed=on>0.?vec3(w.x,f.x-.04,w.y)+(si*position.x*1.15*(1.+uRing.z*.25)+vec3(0.,t,0.)+vec3(.8,0.,.6)*t*t*(.07*sin(uT*1.6+w.x*.3+w.y*.2)+.15*(r-.5)))*z*(.4+.6*on):vec3(0.);
+  vF=on; vU=uv; vec3 g=green(n,r,pad,age); vC=vec4(g*vec3(6.6,6.,11.)*(.76+.24*t),mix(.62,1.,t));`;
+const WEED = `${GROUND} float a=r*47., cT=cos(a), sT=sin(a), on=step(q,(f.w==1.?.95:f.w==2.?.4:f.w>10.5?0.:f.w==4.?.3*smoothstep(.45,.6,n):f.w==5.?.02:.1)*verge*smoothstep(.5,1.4,f.y))*(1.-smoothstep(uRing.x*(.7+.2*r),uRing.x*(.8+.2*r),dE)), z=(.7+.75*fract(r*13.))*(.6+.4*on); mat3 spin=mat3(cT,0.,sT,0.,1.,0.,-sT,0.,cT);
+  vec3 objectNormal=spin*normal, transformed=on>0.?vec3(w.x,f.x-.04,w.y)+blow(spin*position*z,vec3(w.x,0.,w.y),aux.xyz,z):vec3(0.); vF=on; vU=uv; vC=vec4(tint.rgb*2.*mix(vec3(.75,.85,.8),vec3(1.2,1.1,.85),fract(r*5.)),tint.a*.9);`;
+const grassMaterial = u => lit(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), s => {
+  Object.assign(s.uniforms, LIVE, u); s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${PATCH}\n${GREEN}`).replace('#include <beginnormal_vertex>', BLADE).replace('#include <begin_vertex>', '');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vC; uniform float uWet;').replace('#include <color_fragment>', 'diffuseColor.rgb=vC.rgb*(1.-.3*uWet);').replace('#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal), nonPerturbedNormal=normal;')
+    .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n{ float b=max(dot(-normalize(vViewPosition),(viewMatrix*vec4(uSun,0.)).xyz),0.); reflectedLight.directDiffuse*=1.+1.1*b*b*b; reflectedLight.indirectDiffuse*=vC.a; }'); corners(s, true);
+}, 'blade');
+let rings = [];
+function ring(g, size, R, start, grow, max, make) {
+  const u = { uField: { value: field.tex }, uRing: { value: new THREE.Vector4(R, start, grow, 0) } }, o = new THREE.Mesh(g, make(u)), b = new THREE.InstancedBufferAttribute(new Float32Array(max * 2), 2); b.setUsage(THREE.DynamicDrawUsage); g.setAttribute('aO', b); g.instanceCount = 0; o.frustumCulled = false; o.matrixAutoUpdate = false; o.receiveShadow = true; o.renderOrder = 2; nature.group.add(o);
+  const at = [], k = Math.ceil(R / size); for (let j = -k; j <= k; j++) for (let i = -k; i <= k; i++) { const near = Math.hypot(Math.max(Math.abs(i) - 1, 0), Math.max(Math.abs(j) - 1, 0)) * size; if (near < R) at.push([i, j, Math.hypot(i, j)]); } at.sort((p, q) => p[2] - q[2]); rings.push({ o, b, size, R, at, max });
+}
+function layRings(up) {
+  const e = LIVE.uEye.value; for (const { o, b, size, R, at, max } of rings) {
+    let n = 0; if (up < R) { const ci = Math.floor(e.x / size), cj = Math.floor(e.z / size); for (const [i, j] of at) { if (n >= max) break; const x = (ci + i) * size, z = (cj + j) * size; ball.center.set(x + size / 2, height(x + size / 2, z + size / 2) + .5, z + size / 2); ball.radius = size * .75 + 1; if (frustum.intersectsSphere(ball)) { b.array[n * 2] = x; b.array[n * 2 + 1] = z; n++; } } }
+    b.clearUpdateRanges(); b.addUpdateRange(0, n * 2); b.needsUpdate = n > 0; o.geometry.instanceCount = n; o.visible = n > 0;
+  }
+}
+
+// ---------- the two calls main.js makes
+export function initNature(max, r) {
+  renderer = r; const L = Q.low, P = city.marks.geometry.attributes.position; for (let i = 0; i < P.count; i++) marks.add(spot(P.getX(i), P.getZ(i))); [R0, R1, LOW, CAST] = L ? [0, 75, 60, 40] : [32, 150, 100, 60]; buildModels(); drawPlants(r);
+  const fade = (a, b, c, d) => ({ uFade: { value: new THREE.Vector4(a, b, c, d) } }), m0 = leafMaterial('plant', fade(-2, -1, R0 * .86, R0)), m1 = leafMaterial('plant', fade(L ? -2 : R0 * .76, L ? -1 : R0 * .86, R1 * .9, R1), true), l0 = leafMaterial('plant', fade(-2, -1, LOW * .5, LOW * .6)), l1 = leafMaterial('plant', fade(L ? -2 : R0 * .76, L ? -1 : R0 * .86, LOW * .88, LOW), true), cast = leafShadow(fade(-2, -1, 1e8, 1e9));
+  const uBox = { value: MODELS.filter(m => m.pic === true).map(m => new THREE.Vector4(...m.box, 0)) }; farMat = farMaterial({ ...fade(R1 * .82, R1 * .9, 1e8, 1e9), uFocus: focus, uBox }); farDepth = farShadow({ uFade: uCast, uFocus: focus, uBox });
+  near = MODELS.map((m, i) => { const low = i > 13; return [L && m.row >= 0 ? null : mesh(m.g[0], m.row < 0 ? l0 : m0, 96, 1), m.row !== i ? null : mesh(m.g[1], low ? l1 : m1, max >> 3, 3), L || m.row !== i || i in TWIN ? null : mesh(m.g[1], m1, 128, 0, cast)]; });
+  lows = L ? null : farMesh(DYN(14000), 0); if (lows) { lows.frustumCulled = false; lows.material = farMaterial({ ...fade(LOW * .8, LOW * .88, 230, 290), uFocus: focus, uBox }); lows.castShadow = false; }
+  poles = new THREE.InstancedMesh(pole(), poleMaterial(), 900); poles.count = 0; poles.frustumCulled = false; poles.castShadow = true; nature.group.add(poles);
+  wires = new THREE.LineSegments(new THREE.BufferGeometry(), lit(new THREE.LineBasicMaterial({ color: 0x1b1b1a, transparent: true, opacity: .6 }), null, 'wire')); wires.frustumCulled = false; nature.group.add(wires);
+  field.tex = new THREE.DataTexture(table, N, N, THREE.RGBAIntegerFormat, THREE.UnsignedShortType); field.tex.internalFormat = 'RGBA16UI';
+  const tufts = u => leafMaterial('tuft', u, true, PATCH + GREEN, '', TUFT), weeds = u => leafMaterial('weed', u, true, PATCH + 'attribute vec4 aux,tint;', '', WEED);
+  if (L) ring(tuftPatch(8, 3), 8, 38, 0, 1.1, 40, tufts); else { ring(bladePatch(4, 190), 4, 23, 0, 1, 70, grassMaterial); ring(tuftPatch(10, 7), 10, 78, 2, 1, 110, tufts); ring(tuftPatch(26, 1.6), 26, 158, 52, 2, 70, tufts); ring(weedPatch(9, 42), 9, 88, 0, 1, 170, weeds); }
+}
+export function redrawNature() { drawPlants(renderer); field.tex.needsUpdate = true; }
+let want = [], due = [], at = '', stale = true;
+function plan(ci, cj) {                                    // which blocks and squares are needed, nearest first
+  const R = focus.value.w, s = BLOCK * C, x = focus.value.x, z = focus.value.z, bi = Math.floor(x / s), bj = Math.floor(z / s), n = Math.ceil(R / s), near = (i, j) => Math.hypot(Math.max(i * s - x, 0, x - (i + 1) * s), Math.max(j * s - z, 0, z - (j + 1) * s));
+  want = []; due = []; for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) if (near(bi + i, bj + j) < R) { const k = id(bi + i, bj + j); if (!blocks.has(k)) blocks.set(k, { i: bi + i, j: bj + j, mesh: null, cells: null }); }
+  for (const [k, b] of blocks) { const d = near(b.i, b.j); if (d > R + s) { if (b.mesh) { nature.group.remove(b.mesh); b.mesh.geometry.dispose(); } blocks.delete(k); continue; } if (b.mesh) continue; due.push(b); for (let j = 0; j < BLOCK; j++) for (let i = 0; i < BLOCK; i++) { const I = b.i * BLOCK + i, J = b.j * BLOCK + j; if (!cells.get(id(I, J))?.t) want.push([Math.hypot(I - ci, J - cj), I, J, 't']); } }
+  const r = Math.ceil(620 / C), e = eye, ei = Math.floor(e.x / C), ej = Math.floor(e.z / C); for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const h = Math.hypot(i, j); if (h > r) continue; const c = cells.get(id(ei + i, ej + j)); if (!Q.low && h < 5.6 && !c?.l || Q.low && h < 1.6 && !c?.l) want.push([h - 2, ei + i, ej + j, 'l']); if (h < 3.5 && !c?.t) want.push([h - 9, ei + i, ej + j, 't']); if (!c?.k) want.push([h, ei + i, ej + j, 'k']); }
+  want.sort((a, b) => b[0] - a[0]); for (const [k, c] of cells) if (Math.max(Math.abs(c.i - ci), Math.abs(c.j - cj)) > R / C + 24) cells.delete(k);
+}
+const AROUND = []; for (let j = -10; j <= 10; j++) for (let i = -10; i <= 10; i++) AROUND.push([i, j, Math.hypot(i, j)]); AROUND.sort((a, b) => a[2] - b[2]);
+function refresh(ei, ej) {                                 // what is redone when the viewer enters another square: low far plants, poles, wires
+  let n = 0, p = 0; const w = [], a = lows?.geometry.attributes.aI.data; for (const [i, j, d] of AROUND) { const c = cells.get(id(ei + i, ej + j)); if (!c) continue;
+    if (c.l && a && d < 5.6) for (let k = 0; k < c.l.length; k += 8) { const row = MODELS[c.l[k + 7]].row; if (row < 0 || n >= 14000) continue; for (let q = 0; q < 7; q++) a.array[n * 8 + q] = c.l[k + q]; a.array[n * 8 + 7] = row; n++; }
+    if (c.k) { for (const e of c.k.k) if (p < 900) { M.makeRotationY(e[3]).setPosition(e[0], e[1], e[2]); poles.setMatrixAt(p++, M); } w.push(...c.k.w); } }
+  if (a) { a.clearUpdateRanges(); a.addUpdateRange(0, n * 8); a.needsUpdate = n > 0; lows.geometry.instanceCount = n; } poles.count = p; poles.instanceMatrix.needsUpdate = true; wires.geometry.dispose(); wires.geometry = new THREE.BufferGeometry(); wires.geometry.setAttribute('position', new THREE.Float32BufferAttribute(w, 3)); wires.visible = w.length > 0;
+}
+export function updateNature(x, z, on, budget = 4, camera) {
+  nature.group.visible = on; if (!on) return 0; const t0 = performance.now(), left = () => budget - performance.now() + t0; eye = camera.position; const up = eye.y - height(eye.x, eye.z), R = nature.reach * (nature.near ? 1 : 1 + .2 * clamp(Math.round(up / 180) - 2, 0, 4)); focus.value.set(x, nature.near ? 1 : 1 - smooth((Math.hypot(x - eye.x, up, z - eye.z) - 1800) / 700), z, R);
+  const ci = Math.floor(x / C), cj = Math.floor(z / C), here = [ci, cj, Math.floor(eye.x / C), Math.floor(eye.z / C), R].join(); if (here !== at) { at = here; stale = true; plan(ci, cj); }
+  const rows = up < 160 ? slide(eye.x, eye.z, budget * .4) : 0;
+  if (stale && !want.some(q => q[3] !== 't')) { stale = false; refresh(Math.floor(eye.x / C), Math.floor(eye.z / C)); }      // a frame after the planning, so the two never add up
+  while (want.length && left() > 0) { const [h, i, j, what] = want.pop(), k = id(i, j); let c = cells.get(k); if (!c) cells.set(k, c = { i, j }); c[what] ??= what === 't' ? tall(i, j) : what === 'l' ? short(i, j) : lines(i, j); }
+  for (let q = 0; q < due.length && left() > 0; q++) { const b = due[q], list = []; for (let j = 0; j < BLOCK && list; j++) for (let i = 0; i < BLOCK; i++) { const t = cells.get(id(b.i * BLOCK + i, b.j * BLOCK + j)); if (!t?.t) { list.length = 0; j = BLOCK; break; } list.push(t); } if (list.length === BLOCK * BLOCK) { b.cells = list; finish(b); due.splice(q--, 1); } }
+  const cast = Math.max(Q.reach, up * 2.1) + 60; for (const b of blocks.values()) if (b.mesh) { const s = b.mesh.geometry.boundingSphere; b.mesh.castShadow = !!s && s.center.distanceTo(eye) < s.radius + cast; }
+  sortNear(camera); layRings(up); return want.length + due.length + rows + stale;
 }

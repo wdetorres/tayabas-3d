@@ -7,24 +7,27 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 
 const deg = Math.PI / 180, v3 = (r = 0, g = 0, b = 0) => ({ value: new THREE.Vector3(r, g, b) });
 export const Q = { low: false, ao: true, shadow: 2048, reach: 300, sky: [4096, 1024], pixels: 2.8e6 };         // picture quality, set once at the start
-export const AIR = { uSun: v3(0, 1, 0), uSunCol: v3(), uZen: v3(), uHz: v3(), uHzSun: v3(), uAir: { value: new THREE.Vector4(2.6e-4, 700, 198, 0) }, uTime: { value: 0 }, uWet: { value: 0 }, uNight: { value: 0 } };
-export const NOW = { el: 24, az: 238, cover: .52, haze: 2.6e-4, hazeH: 700, gloom: 0, wet: 0 };                  // the weather and hour being shown
+export const AIR = { uSun: v3(0, 1, 0), uSunCol: v3(), uZen: v3(), uHz: v3(), uHzSun: v3(), uAir: { value: new THREE.Vector4(2.6e-4, 700, 198, 0) }, uTime: { value: 0 }, uWet: { value: 0 }, uNight: { value: 0 },
+  uLamp: { value: Array.from({ length: 14 }, () => new THREE.Vector4()) }, uBeam: { value: new THREE.Vector4() }, uBeamDir: v3(0, 0, -1) };      // street lamps near the player: place and strength; the headlights: place and strength, then direction
+export const NOW = { el: 24, az: 238, cover: .52, haze: 2.6e-4, hazeH: 700, gloom: 0, wet: 0, falling: 0 };      // the weather and hour being shown
 export const DAYS = {
   morning: { el: 38, az: 118, cover: .46, haze: 2.2e-4, hazeH: 700, gloom: 0, wet: 0 }, noon: { el: 66, az: 172, cover: .50, haze: 1.8e-4, hazeH: 800, gloom: 0, wet: 0 },
   afternoon: { el: 24, az: 238, cover: .52, haze: 2.6e-4, hazeH: 700, gloom: 0, wet: 0 }, golden: { el: 7, az: 246, cover: .50, haze: 3.0e-4, hazeH: 650, gloom: 0, wet: 0 },
-  overcast: { el: 34, az: 200, cover: .95, haze: 4.5e-4, hazeH: 450, gloom: .85, wet: 0 }, rain: { el: 30, az: 210, cover: 1, haze: 8e-4, hazeH: 500, gloom: 1, wet: 1 }, night: { el: -12, az: 250, cover: .42, haze: 2.4e-4, hazeH: 500, gloom: 0, wet: 0 },
+  overcast: { el: 34, az: 200, cover: .95, haze: 4.5e-4, hazeH: 450, gloom: .85, wet: 0 }, rain: { el: 30, az: 210, cover: 1, haze: 9e-4, hazeH: 500, gloom: 1, wet: 1, falling: 1 }, after: { el: 13, az: 242, cover: .60, haze: 4.2e-4, hazeH: 420, gloom: .12, wet: .85 }, night: { el: -12, az: 250, cover: .42, haze: 2.4e-4, hazeH: 500, gloom: 0, wet: 0 },
 };
 // what a clear sky looks like at each sun height: sun colour, sun strength, sky overhead, sky at the horizon, horizon on the sun's side, exposure
 const HOURS = [
   [-12, [.50, .66, 1], .34, [.006, .011, .028], [.020, .028, .050], [.026, .030, .046], 2.3], [-5, [.75, .55, .6], .30, [.035, .062, .16], [.20, .17, .21], [.70, .32, .16], 1.7], [0, [1, .36, .13], 1.3, [.10, .17, .36], [.52, .42, .42], [2.0, .86, .30], 1.2],
-  [7, [1, .57, .28], 5.6, [.19, .33, .66], [.95, .86, .80], [2.4, 1.42, .72], 1], [15, [1, .71, .45], 8, [.23, .43, .86], [1.14, 1.16, 1.18], [2.2, 1.72, 1.15], .95], [24, [1, .81, .60], 9.5, [.25, .50, 1.0], [1.25, 1.36, 1.44], [2.0, 1.80, 1.46], .95],
-  [40, [1, .92, .81], 9.8, [.27, .55, 1.08], [1.32, 1.47, 1.58], [1.8, 1.78, 1.66], .95], [90, [1, .97, .92], 10.2, [.26, .55, 1.10], [1.32, 1.48, 1.60], [1.6, 1.64, 1.62], .95],
+  [7, [1, .57, .28], 5.6, [.19, .33, .66], [.95, .86, .80], [2.4, 1.42, .72], 1], [15, [1, .71, .45], 8, [.21, .42, .92], [1.14, 1.16, 1.18], [2.2, 1.72, 1.15], .95], [24, [1, .81, .60], 9.5, [.22, .49, 1.08], [1.25, 1.36, 1.44], [2.0, 1.80, 1.46], .95],
+  [40, [1, .92, .81], 9.8, [.23, .53, 1.16], [1.32, 1.47, 1.58], [1.8, 1.78, 1.66], .95], [90, [1, .97, .92], 10.2, [.22, .53, 1.18], [1.32, 1.48, 1.60], [1.6, 1.64, 1.62], .95],
 ];
 const mix = (a, b, t) => Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * t) : a + (b - a) * t;
 function hour(el) { let i = 0; while (i < HOURS.length - 2 && el > HOURS[i + 1][0]) i++; const a = HOURS[i], b = HOURS[i + 1], t = Math.min(1, Math.max(0, (el - a[0]) / (b[0] - a[0]))); return a.map((v, k) => mix(v, b[k], t)); }
 
 // ---------- shader text shared by the sky and by everything seen through the air
-const AIRGL = `uniform vec3 uSun,uSunCol,uZen,uHz,uHzSun; uniform vec4 uAir; uniform float uTime;
+const LAMPS = 14, AIRGL = `
+#define LAMPS ${LAMPS}
+uniform vec4 uLamp[LAMPS],uBeam; uniform vec3 uBeamDir,uSun,uSunCol,uZen,uHz,uHzSun; uniform vec4 uAir; uniform float uTime;
 vec3 skyLight(vec3 d){ float h=max(d.y,0.), m=max(dot(d,uSun),0.), a=max(dot(normalize(d.xz+1e-5),normalize(uSun.xz+1e-5)),0.);
   vec3 hz=mix(uHz,uHzSun,.75*a*a*a*exp(-h*3.)); vec3 c=mix(uZen,hz,.82*exp(-h*7.)+.18*exp(-h*1.7));
   return c+uSunCol*(.022*pow(m,6.)+.05*pow(m,60.)); }
@@ -39,7 +42,16 @@ C.lights_fragment_begin = C.lights_fragment_begin.replace('RE_Direct( directLigh
   #ifdef USE_FOG
     if(uAir.w>0.){ vec3 w=((vec4(geometryPosition,1.)-viewMatrix[3])*viewMatrix).xyz; vec2 q=(w.xz-uSun.xz/max(uSun.y,.15)*w.y)/1500.+uTime*.004; directLight.color*=1.-uAir.w*smoothstep(400.,1800.,length(geometryPosition))*smoothstep(.50,.66,cn(q)*.62+cn(q*2.7+9.)*.38); }
   #endif
-    RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );\n\t}\n\t#pragma unroll_loop_end\n#endif\n#if ( NUM_DIR_LIGHTS`);
+    RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );\n\t}\n\t#pragma unroll_loop_end\n#endif
+#if defined( USE_FOG ) && defined( RE_Direct )
+  if(uLamp[0].w>0.){ vec3 w=((vec4(geometryPosition,1.)-viewMatrix[3])*viewMatrix).xyz; IncidentLight lampLight; lampLight.visible=true;
+    for(int i=0;i<LAMPS;i++){ vec3 v=uLamp[i].xyz-w; float d=dot(v,v); if(uLamp[i].w<=0.) break; if(d>784.) continue; float k=1.-d*d/614656.; lampLight.direction=normalize((viewMatrix*vec4(v,0.)).xyz); lampLight.color=vec3(1.,.74,.44)*uLamp[i].w*k*k*(.05+.95*smoothstep(.1,.95,v.y*inversesqrt(d)))/(d+2.); RE_Direct( lampLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight ); }
+  }
+  if(uBeam.w>0.){ IncidentLight lampLight; lampLight.visible=true; vec3 q=((vec4(geometryPosition,1.)-viewMatrix[3])*viewMatrix).xyz-uBeam.xyz; float f=dot(q,uBeamDir); if(f>.4){ vec3 s=normalize(vec3(-uBeamDir.z,0.,uBeamDir.x)); float a=dot(q,s), y=(q.y-uBeamDir.y*f)/f, g=f+1.2;
+    float two=exp(-pow(abs(a-.66-f*.05)/(.32*g),2.))+exp(-pow(abs(a+.66+f*.05)/(.32*g),2.)); lampLight.color=vec3(1.,.83,.60)*uBeam.w*smoothstep(.4,5.,f)*(two*smoothstep(.045,-.02,y)*smoothstep(-1.1,-.35,y)*34./(1.+f*.16+f*f*.006)+.5*exp(-f*.1)*smoothstep(.5,.0,y));
+    lampLight.direction=normalize((viewMatrix*vec4(vec3(0.,1.+f*.22,0.)-q,0.)).xyz); lampLight.visible=true; RE_Direct( lampLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight ); } }
+#endif
+#if ( NUM_DIR_LIGHTS`);
 C.tonemapping_pars_fragment = C.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', `
 vec3 CustomToneMapping(vec3 c){
   #ifdef CUSTOM_TONE_MAPPING
@@ -47,7 +59,7 @@ vec3 CustomToneMapping(vec3 c){
   #endif
   c=pow(AgXToneMapping(max(c,0.)),vec3(1.22)); float y=dot(c,vec3(.2126,.7152,.0722)); c=clamp(mix(vec3(y),c,1.2),0.,1.);
   return c+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)*(.0012+.012*sqrt(y))*.55; }`);
-for (const [k, t] of [['lights_fragment_begin', 'uAir.w'], ['tonemapping_pars_fragment', '.06711056']]) if (!C[k].includes(t)) throw new Error('three.js changed: ' + k);
+for (const [k, t] of [['lights_fragment_begin', 'uAir.w'], ['lights_fragment_begin', 'uBeamDir'], ['tonemapping_pars_fragment', '.06711056']]) if (!C[k].includes(t)) throw new Error('three.js changed: ' + k);
 // all materials pass here: adds the air, then the material's own shader edits
 export function lit(m, edit, key = '') { m.onBeforeCompile = s => { Object.assign(s.uniforms, AIR); edit?.(s); }; m.customProgramCacheKey = () => key + (edit || ''); return m; }
 
@@ -92,9 +104,10 @@ const cloudMat = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false,
     float n3(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.); return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
     float puff(vec3 p){ return 1.-abs(n3(p)*2.-1.); }
     const float B=.95, T=1.75;                                                                                         // cloud base and depth, km
+    const mat3 M=mat3(0.,.8,.6,-.8,.36,-.48,-.6,-.48,.64);                                                            // turning each layer hides the noise grid
     float dens(vec3 p,bool fine){ float h=(p.y-B)/T; if(h<0.||h>1.) return 0.; vec2 w=p.xz; float c=n3(vec3(w*.33,3.))*.55+n3(vec3(w*.83,8.))*.30+n3(vec3(w*2.1,1.))*.15; c=smoothstep(.70-uCover*.42,.98-uCover*.42,c);
       if(c<=0.) return 0.; float top=mix(.25,1.,c)*mix(1.,.5,uGloom), s=c*smoothstep(0.,.05,h)*(1.-smoothstep(top*.45,top,h)); if(s<=.02) return 0.;
-      float e=n3(p*2.3)*.5+puff(p*4.7+3.)*.27; if(fine) e+=puff(p*10.5)*.14+puff(p*23.)*.09; else e+=.115; return clamp((s*1.25-e*mix(.92,.7,h)+.10)*2.6,0.,1.); }
+      vec3 a=M*p; float e=n3(a*2.3)*.48+puff(M*a*4.9+3.)*.25; if(fine){ a=M*(M*a); e+=puff(a*10.7)*.13+puff(M*a*22.)*.085+puff(M*(M*a)*47.)*.055; } else e+=.135; return clamp((s*1.25-e*mix(.92,.7,h)+.10)*2.6,0.,1.); }
     float hg(float c,float g){ return .0795775*(1.-g*g)/pow(1.+g*g-2.*g*c,1.5); }
     void main(){ float az=(q.x-.5)*6.2831853, el=q.y*q.y*1.5707963; vec3 d=vec3(sin(az)*cos(el),sin(el),-cos(az)*cos(el)); float sy=max(d.y,.0025), RE=6371.;
       float b=RE*sy, t0=sqrt(b*b+2.*RE*B)-b, t1=sqrt(b*b+2.*RE*(B+T))-b; t1=min(t1,t0+14.); float n=clamp((t1-t0)/.045,uSteps,uSteps*4.), ds=(t1-t0)/n, t=t0+ds*h3(vec3(gl_FragCoord.xy,7.)); vec3 L=vec3(0.); float A=1., mu=dot(d,uSun), ph=mix(hg(mu,.72),hg(mu,-.18),.42)*3.2+.045; float seen=0., sw=0.;
@@ -113,7 +126,7 @@ function bakeEnv() {
 }
 // set the hour and the weather: a name from DAYS, or any of its values
 export function day(p) {
-  Object.assign(NOW, typeof p === 'string' ? DAYS[p] : p); const g = NOW.gloom, [, col, power, zen, hz, hzs, ex] = hour(NOW.el), night = Math.min(1, Math.max(0, -NOW.el / 8)), el = Math.max(NOW.el < -4 ? 42 : NOW.el, 2.5) * deg, az = (NOW.el < -4 ? NOW.az - 150 : NOW.az) * deg;   // after dusk the moon takes over
+  Object.assign(NOW, typeof p === 'string' ? { falling: 0, ...DAYS[p] } : p); const g = NOW.gloom, [, col, power, zen, hz, hzs, ex] = hour(NOW.el), night = Math.min(1, Math.max(0, -NOW.el / 8)), el = Math.max(NOW.el < -4 ? 42 : NOW.el, 2.5) * deg, az = (NOW.el < -4 ? NOW.az - 150 : NOW.az) * deg;   // after dusk the moon takes over
   AIR.uSun.value.set(Math.cos(el) * Math.sin(az), Math.sin(el), -Math.cos(el) * Math.cos(az)); const lum = power * (1 - .9 * g), grey = a => { const y = (a[0] * .2 + a[1] * .7 + a[2] * .1) * (1 - .12 * g); return mix(a, [y * .95, y, y * 1.05], g); };
   AIR.uSunCol.value.set(...col).multiplyScalar(power); AIR.uZen.value.set(...mix(grey(zen), grey(hz).map(v => v * .72), g)); AIR.uHz.value.set(...grey(hz)); AIR.uHzSun.value.set(...mix(hzs, grey(hz), g)); AIR.uNight.value = night; AIR.uWet.value = NOW.wet;
   sun.color.setRGB(...mix(col, [.92, .96, 1], g)); sun.intensity = lum; sun.position.copy(AIR.uSun.value); R.toneMappingExposure = ex * (1 + .15 * g);
@@ -125,8 +138,14 @@ export const bakeSky = () => { while (job >= 0) skyStep(4); }, skyBusy = () => j
 function skyStep(n) { for (let i = 0; i < n && job >= 0; i++) { strip(job); if (++job === STRIPS) { job = -1; bakeEnv(); } } }
 // once per frame, before drawing: d = how far the map camera is, low = metres above the ground
 export function updateLight(driving, d, low, time) {
-  if (job >= 0) skyStep(Q.low ? 1 : 3); const a = AIR.uAir.value, up = Math.min(1, Math.max(0, (low - 25) / 380)), k = up * up * (3 - 2 * up); a.x = NOW.haze * (1 - k * .86); a.y = NOW.hazeH * (1 + k * .6); a.w = (1 - NOW.gloom) * .62; AIR.uTime.value = time;
+  if (job >= 0) skyStep(Q.low ? 1 : 3); const a = AIR.uAir.value, up = Math.min(1, Math.max(0, (low - 25) / 380)), k = up * up * (3 - 2 * up); a.x = NOW.haze * (1 - k * .86); a.y = NOW.hazeH * (1 + k * .6); a.w = (1 - NOW.gloom) * .62; AIR.uTime.value = time; if (!driving) AIR.uBeam.value.w = 0;
   const far = driving ? Q.reach : Math.min(4200, Math.max(Q.reach, d * 2.1)), show = driving || d < 3600; sun.shadow.camera.far = far; sun.shadow.intensity = show ? 1 : 0; sun.shadow.autoUpdate = show;
+}
+// lamps: heads as [x, y, z]; the nearest ones light the street, and the farthest of those fade so none pops on
+export function lampLight(list, x, z) {
+  const on = AIR.uNight.value, L = AIR.uLamp.value;
+  if (!on) { L[0].w = 0; return; } const near = list.map(p => [(p[0] - x) ** 2 + (p[2] - z) ** 2, p]).sort((a, b) => a[0] - b[0]), end = near.length > LAMPS ? Math.sqrt(near[LAMPS][0]) : 1e4;
+  L.forEach((v, i) => { const n = near[i]; if (n) v.set(...n[1], 62 * on * Math.min(1, Math.max(0, (end - Math.sqrt(n[0])) / 14))); else v.w = 0; });
 }
 export function lostContext() { clouds.dispose(); env = null; job = 0; }                                                 // redraw what only lived on the graphics card
 export const parts = () => ({ gtao, bloom, sun });

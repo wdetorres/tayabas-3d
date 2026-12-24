@@ -10,19 +10,49 @@ export const VIEWS = {
   town: { map: { x: 0, z: 0, d: 650, el: 32 * deg, from: 160 * deg }, sun: [36.1, 255.8] },
   city: { map: { x: 2300, z: 1300, d: 25500, el: 42 * deg, from: 160 * deg } },
   baguio: { drive: [-387, 611, 0] }, calumpang: { drive: [-3566, 5248, 0] }, forest: { drive: [4496, 4158, 0] }, paddy: { drive: [4883, -3598, 0] },
-  plaza: { drive: [57, -127, 3.77] }, night: { drive: [57, -127, 3.77], day: 'night' }, rain: { drive: [57, -127, 3.77], day: 'rain' },
+  plaza: { drive: [57, -127, 3.77] }, night: { drive: [57, -127, 3.77], day: 'night' }, rain: { drive: [57, -127, 3.77], day: 'rain' }, after: { drive: [57, -127, 3.77], day: 'after' },
+  sky: { drive: [13, 7, 0], eye: [13, 7, 9], look: [-60, -60, 45], fov: 60, day: 'afternoon' }, sky2: { drive: [3077, 1584, 294 * deg], eye: [3077, 1584, 8], look: [2900, 1660, 60], fov: 62, day: 'golden' },
+  // close to the ground: eye height views of road, junction, verge, field, river bank and bridge deck
+  near_street: { drive: [40, -100, 3.77], eye: [57.5, -127, 1.6], look: [64, -137, 0], fov: 60, sun: [38.6, 136] }, near_road: { drive: [-3541, 5210, 0], eye: [-3560.7, 5239.8, 1.6], look: [-3555, 5231, 0], fov: 60 }, near_lane: { drive: [4474, 4118, 0], eye: [4490, 4149, 1.6], look: [4484, 4140, 0], fov: 60 },
+  near_paddy: { drive: [4883, -3598, 0], eye: [4893, -3606, 1.7], look: [4912, -3625, 0], fov: 60 }, near_river: { drive: [2714, 1413, 0], eye: [2734, 1402, 1.7], look: [2755, 1384, 0], fov: 60 }, deck: { drive: [3960, 1950, 0], eye: [3991, 1969, 1.7], look: [3981, 1962, 0], fov: 60, sun: [16.1, 240] },
+  stone: { drive: [-1160, 1778, 2], eye: [-1095, 1777, 2], look: [-1114, 1748, 3], fov: 60 }, alitao: { drive: [-141, 51, .8], eye: [-104, 60, 2], look: [-128, 37, 2], fov: 60 }, concrete: { drive: [2790, 1618, 1.7], eye: [2806, 1660, 2], look: [2818, 1625, 4], fov: 60 },
+  cross: { drive: [57, -127, 3.77], eye: [0, -40, 14], look: [0, -80, 0], fov: 60, sun: [38.6, 136] },
+  // plants close up: a coconut grove floor, a palm crown from below, a field edge, the garden plants of a street, a grove from the air
+  leaves: { drive: [4496, 4158, 0], eye: [4499.5, 4150, 1.5], look: [4506, 4138, 1.2], fov: 50 }, crowns: { drive: [4496, 4158, 0], eye: [4496, 4150, 1.6], look: [4490, 4115, 13], fov: 55 }, rows: { drive: [4883, -3598, 0], eye: [4887, -3600, 1.6], look: [4920, -3622, 1], fov: 55 }, grove: { map: { x: 4496, z: 4158, d: 260, el: 24 * deg, from: 200 * deg } },
+  // houses: at eye height, walls close enough to touch
+  wall1: { drive: [57, -127, 3.77], eye: [57, -127, 1.65], look: [40, -122, 2.2], fov: 50, sun: [38.6, 136] }, wall2: { drive: [57, -127, 3.77], eye: [57, -127, 1.65], look: [70, -112, 2.6], fov: 50, sun: [38.6, 136] },
+  roofs: { drive: [57, -127, 3.77], eye: [57, -127, 26], look: [-60, 40, 6], fov: 45, sun: [38.6, 136] }, village: { drive: [-387, 611, 0], eye: [-387, 611, 1.65], look: [-365, 600, 2.4], fov: 55 },
+  porch3: { drive: [-7456.3, 2138.7, 0], eye: [-7456.3, 2138.7, 1.65], look: [-7450.5, 2133.9, 2.2], fov: 60, sun: [40, 299] },
+  farm0: { drive: [-6721.7, 181.8, 0], eye: [-6721.7, 181.8, 1.65], look: [-6713.7, 186.7, 1.6], fov: 60, sun: [40, 2] },
+  shed0: { drive: [-4891.8, 6492.7, 0], eye: [-4891.8, 6492.7, 1.65], look: [-4893.6, 6510, 1.8], fov: 60, sun: [40, 110] },
+  sari0: { drive: [-1496.1, -1808.3, 0], eye: [-1496.1, -1808.3, 1.65], look: [-1498.5, -1801, 2], fov: 60, sun: [40, 83] },
+  row22: { drive: [-154, 179.1, 0], eye: [-154, 179.1, 1.65], look: [-149, 170.9, 3.9], fov: 60, sun: [40, 277] },
+  main1: { drive: [476.2, -67.5, 0], eye: [476.2, -67.5, 1.65], look: [469, -69.3, 3.8], fov: 60, sun: [40, 170] },
+  // the jeepney from close by: car = [right, up, back] of the eye, look = the same for the point looked at
+  jrear: { drive: [3986, 1965, 4.71], car: [2.6, 1.9, 7.6], look: [0, 1.1, 2], fov: 42 }, jback: { drive: [57, -127, 3.77], sun: [38.6, 136], car: [0, 1.7, 7.4], look: [0, 1.2, 3], fov: 38 }, jfront: { drive: [3986, 1965, 4.71], car: [-3.6, 1.5, -5.4], look: [0, 1.05, -.6], fov: 44 }, jnose: { drive: [57, -127, 3.77], sun: [38.6, 136], car: [.9, 1.4, -5.6], look: [0, 1.1, -2], fov: 40 },
+  jside: { drive: [57, -127, 3.77], sun: [38.6, 136], car: [-4.6, 1.5, .8], look: [0, 1.15, .7], fov: 62 }, jwheel: { drive: [57, -127, 3.77], sun: [38.6, 136], car: [2.5, .9, 3.2], look: [.8, .6, 1.8], fov: 50 }, jin: { drive: [57, -127, 3.77], sun: [38.6, 136], car: [0, 1.62, 4.7], look: [-.1, 1.3, 0], fov: 55 }, jroof: { drive: [57, -127, 3.77], sun: [38.6, 136], car: [2.4, 4.2, 6.4], look: [0, 1.9, 1.4], fov: 40 }, jlow: { drive: [3986, 1965, 4.71], car: [1.4, .5, 7], look: [0, .8, 3], fov: 40 },
+  jdriver: { drive: [57, -127, 3.77], sun: [38.6, 136], car: [-1.9, 1.75, -1.2], look: [-.38, 1.5, -.05], fov: 30 }, jseat: { drive: [57, -127, 3.77], sun: [38.6, 136], car: [.1, 1.72, 1.8], look: [-.3, 1.5, -.1], fov: 40 }, jlamp: { drive: [3986, 1965, 4.71], car: [-1.7, 1.3, -4.6], look: [-.45, .95, -2.5], fov: 30 },
+  // people: rows of outfits in the open, seen from eye height; row: [first, last + 1, pose, turned by]
+  face: { drive: [13, 7, 0], row: [0, 4, 'stand', 0], gap: .5, eye: [4, 2.9, 1.5], look: [4, 1, 1.42], fov: 40 }, face2: { drive: [13, 7, 0], row: [4, 8, 'stand', 0], gap: .5, eye: [4, 2.9, 1.5], look: [4, 1, 1.42], fov: 40 }, face3: { drive: [13, 7, 0], row: [8, 12, 'stand', 0], gap: .5, eye: [4, 2.9, 1.5], look: [4, 1, 1.42], fov: 40 },
+  poses: { drive: [13, 7, 0], line: ['stand', 'folded', 'hips', 'phone', 'talk', 'listen', 'lean', 'sit', 'behind'], turn: .5, eye: [4, 6.4, 1.5], look: [4, 1, .85], fov: 52 }, back: { drive: [13, 7, 0], row: [0, 12, 'stand', 3.14], gap: .7, eye: [4, 7.4, 1.5], look: [4, 1, .85], fov: 52 }, side: { drive: [13, 7, 0], row: [0, 12, 'stand', 1.57], gap: .7, eye: [4, 7.4, 1.5], look: [4, 1, .85], fov: 52 },
+  gait: { drive: [13, 7, 0], row: [0, 8, 'stand', 1.57], gap: 1.05, eye: [4, 6.6, 1.1], look: [4, 1, .85], fov: 48 }, gait2: { drive: [13, 7, 0], row: [0, 8, 'stand', 0], eye: [4, 6.6, 1.1], look: [4, 1, .85], fov: 48 }, gait3: { drive: [13, 7, 0], row: [0, 8, 'stand', 3.14], eye: [4, 6.6, 1.1], look: [4, 1, .85], fov: 48 },
+  hands: { drive: [13, 7, 0], row: [0, 4, 'stand', .5], gap: .5, eye: [4, 2.7, 1.1], look: [4, 1, .82], fov: 36 }, feet: { drive: [13, 7, 0], row: [4, 8, 'stand', .5], gap: .5, eye: [4, 2.7, .8], look: [4, 1, .22], fov: 36 },
+  folk: { drive: [13, 7, 0], row: [0, 12, 'stand', 0], eye: [4, 9.4, 1.5], look: [4, 1, .75], fov: 42 }, man: { drive: [13, 7, 0], row: [0, 3, 'stand', 0], eye: [4, 5.2, 1.4], look: [4, 1, .95], fov: 38 }, man2: { drive: [13, 7, 0], row: [3, 6, 'stand', 0], eye: [4, 5.2, 1.4], look: [4, 1, .95], fov: 38 },
+  woman: { drive: [13, 7, 0], row: [6, 9, 'stand', 0], eye: [4, 5.2, 1.4], look: [4, 1, .95], fov: 38 }, woman2: { drive: [13, 7, 0], row: [9, 12, 'stand', 0], eye: [4, 5.2, 1.4], look: [4, 1, .95], fov: 38 },
 };
 const frame = () => new Promise(r => requestAnimationFrame(r)), wait = ms => new Promise(r => setTimeout(r, ms));
-const main = await import('../js/main.js'), drive = await import('../js/drive.js'), W = await import('../js/world.js');
+const main = await import('../js/main.js'), drive = await import('../js/drive.js'), W = await import('../js/world.js'), folk = await import('../js/people.js').catch(() => null);
 export async function ready() { for (let i = 0; i < 400; i++) { const m = main.inside(); if (m.renderer && m.controls && !document.getElementById('loader')) return true; await wait(150); } throw new Error('the map did not finish loading'); }
 export async function go(name, opt = {}) {
   await ready(); const v = typeof name === 'string' ? VIEWS[name] : name, m = main.inside();
-  if (m.day) { m.day(opt.day || v.day || 'afternoon'); if (v.sun && !opt.day) m.day({ el: v.sun[0], az: v.sun[1] }); }
+  if (m.hold) m.hold(null); if (m.day) { m.day(opt.day || v.day || 'afternoon'); if (v.sun && !opt.day) m.day({ el: v.sun[0], az: v.sun[1] }); }
   if (v.drive) { const [x, z, h] = v.drive; if (document.getElementById('map-ui').hidden) drive.place(x, z, h); else m.startDrive(x, z, null, h); drive.view.mode = opt.cam || 0; drive.view.fresh = true; }
   else { if (!document.getElementById('drive-ui').hidden) m.leaveDrive(); m.setPose(v.map); m.controls.update(); }
   let calm = 0; const t0 = performance.now(); while (calm < 40 && performance.now() - t0 < 25000) { await frame(); m.controls.dispatchEvent({ type: 'change' }); calm = performance.now() - t0 < 1500 || (m.busy && m.busy()) ? 0 : calm + 1; }
   document.getElementById('labels').style.visibility = opt.ui ? '' : 'hidden'; for (const id of ['drive-ui', 'map-ui']) document.getElementById(id).style.visibility = opt.ui ? '' : 'hidden';
-  m.still = null; if (v.eye) { const [x, z, up] = v.eye, y = W.height(x, z) + up, L = v.lookAt || [v.look[0], y - up + v.look[2], v.look[1]]; m.hold({ p: [x, y, z], look: L, fov: v.fov }); } else if (m.hold) m.hold(null);
+  go.clear?.(); if (v.row || v.line) { const [a, b, pose, turn] = v.row || [0, v.line.length, 0, v.turn], n = b - a; go.clear = folk.placePeople(Array.from({ length: n }, (_, i) => ({ x: 4 + (i - (n - 1) / 2) * (v.gap || .92), z: 1, h: Math.PI + turn, look: a + i, pose: pose || v.line[i], stool: v.line?.[i] === 'sit' }))); await wait(900); }
+  m.still = null; if (v.car) { const { car } = drive, s = Math.sin(car.h), c = Math.cos(car.h), at = ([r, u, b]) => [car.x + c * r - s * b, car.y + u, car.z + s * r + c * b]; m.hold({ p: at(v.car), look: at(v.look), fov: v.fov }); car.body.visible = true; }
+  else if (v.eye) { const [x, z, up] = v.eye, y = W.surface(x, z) + up, L = v.lookAt || [v.look[0], y - up + v.look[2], v.look[1]]; m.hold({ p: [x, y, z], look: L, fov: v.fov }); } else if (m.hold) m.hold(null);
   for (let i = 0; i < 4; i++) { m.controls.dispatchEvent({ type: 'change' }); await frame(); }
   return true;
 }

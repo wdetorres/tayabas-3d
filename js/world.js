@@ -60,8 +60,8 @@ export function build(D) {
 
   // rivers
   const R = []; W.rivers = D.rivers.map(r => ({ kind: r[0], name: r[1], hw: r[2] / 2, p: r.slice(3) }));
-  for (const r of W.rivers) for (let i = 0; i + 3 < r.p.length; i += 2) R.push([r.p[i], r.p[i + 1], r.p[i + 2], r.p[i + 3], r.hw, [4.6, 1.6, .9][r.kind]]);
-  W.rv = R; W.rvB = buckets(R.length, i => { const r = R[i], m = r[4] + 7; return [Math.min(r[0], r[2]) - m, Math.min(r[1], r[3]) - m, Math.max(r[0], r[2]) + m, Math.max(r[1], r[3]) + m]; });
+  levels(); for (const r of W.rivers) for (let i = 0; i + 3 < r.p.length; i += 2) R.push([r.p[i], r.p[i + 1], r.p[i + 2], r.p[i + 3], r.hw, r.kind ? .45 : 1.1, r.y[i / 2], r.y[i / 2 + 1]]);
+  W.rv = R; W.rvB = buckets(R.length, i => { const r = R[i], m = r[4] + 15; return [Math.min(r[0], r[2]) - m, Math.min(r[1], r[3]) - m, Math.max(r[0], r[2]) + m, Math.max(r[1], r[3]) + m]; });
 
   // buildings: every footprint as a ring of corners
   const add = (kind, h, floors, ring, rect) => W.bld.push({ kind, h, floors, ring, rect, x: 0, z: 0 });
@@ -82,6 +82,20 @@ export function build(D) {
   return W;
 }
 
+// ---- water level at every point of a river: below both banks, falling all the way down, and never under the river it runs into
+function levels() {
+  const key = (x, z) => Math.round(x) * 1e5 + Math.round(z), at = new Map(), list = W.rivers.slice().sort((a, b) => ground(b.p[0], b.p[1]) - ground(a.p[0], a.p[1]));
+  for (const r of list) {
+    const p = r.p, n = p.length / 2, low = new Array(n).fill(1e9); r.y = [];
+    for (let i = 0; i + 1 < n; i++) {
+      const x = p[2 * i], z = p[2 * i + 1], dx = p[2 * i + 2] - x, dz = p[2 * i + 3] - z, L = Math.hypot(dx, dz) || 1, m = Math.max(1, Math.ceil(L / 8));
+      for (let k = 0; k <= m; k++) for (const o of [-1, 0, 1]) { const w = o * (r.hw + 2) / L, g = ground(x + dx * k / m - dz * w, z + dz * k / m + dx * w), j = 2 * k < m ? i : i + 1; low[j] = Math.min(low[j], g); }
+    }
+    for (let i = 0; i < n; i++) { const g = low[i] - (r.kind ? .5 : 1.1), k = key(p[2 * i], p[2 * i + 1]), up = i ? r.y[i - 1] + .004 * Math.hypot(p[2 * i] - p[2 * i - 2], p[2 * i + 1] - p[2 * i - 1]) : at.get(k) ?? 1e9; r.y[i] = Math.max(Math.min(g, up), g - 9); if (i === n - 1) at.set(k, Math.min(r.y[i], at.get(k) ?? 1e9)); }
+  }
+  const mid = new Map(); for (const r of list) for (let i = 1; i + 1 < r.y.length; i++) mid.set(key(r.p[2 * i], r.p[2 * i + 1]), r.y[i]);
+  for (const r of list) { const n = r.y.length, end = mid.get(key(r.p[2 * n - 2], r.p[2 * n - 1])); if (end != null) for (let i = 0; i < n; i++) r.y[i] = Math.max(r.y[i], end); }
+}
 // ---- ground height
 // smooth (quadratic) surface through the 25 m elevation grid
 export function ground(x, z) {
@@ -94,12 +108,12 @@ export function ground(x, z) {
 // ground with river beds cut in and road beds levelled
 export function height(x, z) {
   let y = ground(x, z), c = W.rvB.cell(x, z); if (c < 0) return y;
-  let cut = 0; const RB = W.rvB;
+  const RB = W.rvB; let bed = 1e9;
   for (let k = RB.start[c]; k < RB.start[c + 1]; k++) {
-    const r = W.rv[RB.items[k]], dx = r[2] - r[0], dz = r[3] - r[1], t = clamp(((x - r[0]) * dx + (z - r[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1), d = Math.hypot(x - r[0] - t * dx, z - r[1] - t * dz);
-    const q = r[5] * (1 - smooth((d - r[4] * .6) / (r[4] * .4 + 5))); if (q > cut) cut = q;
+    const r = W.rv[RB.items[k]], dx = r[2] - r[0], dz = r[3] - r[1], t = clamp(((x - r[0]) * dx + (z - r[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1), u = Math.hypot(x - r[0] - t * dx, z - r[1] - t * dz) / r[4];
+    const q = r[6] + t * (r[7] - r[6]) + (u < 1 ? r[5] * (u * u * u * u - 1) : (u - 1) * r[4] * .8); if (q < bed) bed = q;           // a rounded bed under the water, then banks
   }
-  y -= cut;
+  if (bed < y + 1) { const h = 1 - Math.min(1, Math.abs(y - bed)); y = Math.min(y, bed) - h * h * .25; }
   const S = W.seg, B = W.segB; let sw = 0, sy = 0, best = 0, cap = 1e9;
   for (let k = B.start[c]; k < B.start[c + 1]; k++) {
     const i = B.items[k], o = W.ways[S.way[i]]; if (o.c === PATH) continue;
@@ -112,6 +126,14 @@ export function height(x, z) {
   }
   if (sw > 0) y += (sy / sw - y) * best;
   return y < cap ? y : cap;
+}
+// nearest river: metres outside its edge (negative in the water) and the height of its water; null when none is near
+export function river(x, z) {
+  const B = W.rvB, c = B.cell(x, z); let hit = null; if (c < 0) return hit;
+  for (let k = B.start[c]; k < B.start[c + 1]; k++) {
+    const r = W.rv[B.items[k]], dx = r[2] - r[0], dz = r[3] - r[1], t = clamp(((x - r[0]) * dx + (z - r[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1), d = Math.hypot(x - r[0] - t * dx, z - r[1] - t * dz) - r[4]; if (!hit || d < hit.d) hit = { d, y: r[6] + t * (r[7] - r[6]) };
+  }
+  return hit;
 }
 // what a wheel stands on: the ground, or a bridge deck when the wheel is not underneath it
 export function surface(x, z, from = 1e9) {

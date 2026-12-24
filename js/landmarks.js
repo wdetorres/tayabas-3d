@@ -56,7 +56,7 @@ export function landmarks(k) {
   { // malagonlong: deck between the mapped ends, five openings with the recorded widths
     const a = W.old[0], b = W.old[1], s = hex('#8c8578'), P = [[a[0], a[2], a[1]], [(a[0] + b[0]) / 2, (a[2] + b[2]) / 2 + .6, (a[1] + b[1]) / 2], [b[0], b[2], b[1]]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), w = [5.5, 5, 4.75, 4.55, 2.75], gap = 3.6, tot = w.reduce((q, v) => q + v * 2, 0) + gap * 4; let c = (L - tot) / 2 + 4; const list = w.map(h => { const o = [c + h, h]; c += h * 2 + gap; return o; });
     arches(k, P, 3.1, list, s, 1.3); beam(k, P, -3.1, -2.65, -.1, 1, s, STONE); beam(k, P, 2.65, 3.1, -.1, 1, s, STONE); beam(k, P, -2.7, 2.7, -.4, 0, hex('#9a937f'), STONE);
-    const dx = (b[0] - a[0]) / L, dz = (b[1] - a[1]) / L, t = Math.atan2(dz, dx); for (let i = 0; i < 6; i++) { const m = i ? (i < 5 ? (list[i - 1][0] + list[i - 1][1] + list[i][0] - list[i][1]) / 2 : list[4][0] + list[4][1] + 2) : list[0][0] - list[0][1] - 2; for (const e of [-1, 1]) { const x = a[0] + dx * m - dz * e * 3.9, z = a[1] + dz * m + dx * e * 3.9, y = a[2] + (b[2] - a[2]) * m / L + .5, g = Math.min(height(x, z), y - 2) - 1; k.box(x, g, z, 3, y - g, 1.7, t, s, STONE); k.box(x, y, z, 3.2, .8, 1.9, t, s, STONE); } }
+    const dx = (b[0] - a[0]) / L, dz = (b[1] - a[1]) / L;                  // arches() builds the piers
     for (const m of [3, L - 3]) for (const e of [-1.5, 0, 1.5]) k.cyl(a[0] + dx * m - dz * e, a[1] + dz * m + dx * e, a[2] + (b[2] - a[2]) * m / L, a[2] + (b[2] - a[2]) * m / L + 1.1, .16, .16, hex('#c2362b'), 8);
   }
 }

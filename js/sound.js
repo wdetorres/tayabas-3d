@@ -1,0 +1,70 @@
+// Every sound is made in code: a four-cylinder diesel, tyres, wind, horn, birds, crickets, rain, the church bell and passing traffic.
+let A = null, out, S = {}, muted = false, birdAt = 0, bellAt = 0, jointAt = 0, seed = 7;
+const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const RPM = [750, 1500, 2800], RATE = 24000, TAU = Math.PI * 2;
+function engine(rpm, load, cyl = [1, .93, 1.05, .97], pipe = 118, turns = 8) {   // whole crank cycles, so the loop has no seam; uneven cylinders give the lumpy idle
+  const T = 120 / rpm, n = Math.round(T * turns * RATE), o = new Float32Array(n), N = cyl.length; let peak = 0;
+  for (let c = 0; c < turns; c++) for (let k = 0; k < N; k++) {
+    const s0 = Math.floor((c + k / N + (cyl[k] - 1) * .05) * T * RATE), a = cyl[k] * (.55 + .45 * load) * (1 + .12 * (rnd() - .5)), len = Math.floor(Math.min(.09, T) * RATE); let lp = 0;
+    for (let i = 0; i < len; i++) {
+      const t = i / RATE; lp += (rnd() * 2 - 1 - lp) * .45;
+      o[(s0 + i + n) % n] += a * (Math.sin(TAU * 62 * t * (1 - 1.6 * t)) * Math.exp(-t * 38) + Math.sin(TAU * pipe * t) * Math.exp(-t * 30) * .5 + (Math.sin(TAU * 1450 * t) * .5 + lp) * Math.exp(-t * 420) * (.55 - .25 * load));
+    }
+  }
+  const whine = Math.round(rpm / 60 * 11 * T * turns) / (T * turns);
+  for (let i = 0; i < n; i++) { o[i] += .03 * Math.sin(TAU * whine * i / RATE); peak = Math.max(peak, Math.abs(o[i])); }
+  for (let i = 0; i < n; i++) o[i] *= .8 / peak; return o;
+}
+function noise(seconds, brown) {                             // the end is blended into the start, so the loop has no click
+  const n = Math.floor(seconds * RATE), f = 2400, o = new Float32Array(n + f); let b = 0;
+  for (let i = 0; i < n + f; i++) { const w = rnd() * 2 - 1; b += (w - b) * .06; o[i] = brown ? b * 3.2 : w * .5; }
+  for (let i = 0; i < f; i++) o[i] = o[i] * (i / f) + o[n + i] * (1 - i / f); return o.subarray(0, n);
+}
+const buffer = data => { const b = A.createBuffer(1, data.length, RATE); b.copyToChannel(data, 0); return b; };
+const gain = (v, to = out) => { const g = A.createGain(); g.gain.value = v; g.connect(to); return g; };
+const filter = (type, f, q, to) => { const n = A.createBiquadFilter(); n.type = type; n.frequency.value = f; n.Q.value = q; n.connect(to); return n; };
+const play = (buf, to, off = 0) => { const s = A.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(to); s.start(0, off); return s; };
+const glide = (p, v, t = .05) => p.setTargetAtTime(v, A.currentTime, t);
+
+export function buildSound(ctx) {
+  A = ctx; S = {}; birdAt = bellAt = 0; const press = A.createDynamicsCompressor(); press.threshold.value = -18; press.ratio.value = 4; press.connect(A.destination);
+  out = A.createGain(); out.gain.value = muted ? 0 : .7; out.connect(press); const hiss = buffer(noise(3.1)), rumble = buffer(noise(4.3, true));
+  S.tone = filter('lowpass', 1200, .5, gain(.36)); const body = filter('peaking', 145, 1.1, S.tone); body.gain.value = 6; S.engine = [];
+  for (const rpm of RPM) for (const load of [0, 1]) { const g = gain(0, body); S.engine.push({ rpm, load, g, s: play(buffer(engine(rpm, load)), g) }); }
+  S.tyre = gain(0); S.tyreBand = filter('bandpass', 900, .7, S.tyre); play(hiss, S.tyreBand); S.skid = gain(0); play(hiss, filter('bandpass', 1180, 9, S.skid)); play(hiss, filter('bandpass', 1710, 11, S.skid), 1);
+  S.wind = gain(0); S.windLow = filter('lowpass', 300, .4, S.wind); play(rumble, S.windLow); S.air = gain(.02); play(rumble, filter('lowpass', 420, .3, S.air), 2);
+  S.rain = gain(0); play(hiss, filter('highpass', 1700, .3, filter('lowpass', 7000, .3, S.rain)), 1.4); S.roof = gain(0); play(hiss, filter('bandpass', 2600, 1.6, S.roof), .6);
+  const c = new Float32Array(RATE * 2); for (let i = 0; i < c.length; i++) { const t = i / RATE, p = t * 5 % 1; c[i] = p < .42 ? Math.sin(TAU * 4600 * t) * Math.sin(p / .42 * Math.PI) * (.5 + .5 * Math.sin(TAU * 40 * t)) * .3 : 0; } S.crickets = gain(0); play(buffer(c), S.crickets);
+  S.horn = gain(0); for (const f of [392, 494]) { const o = A.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(filter('lowpass', 2400, 1.2, S.horn)); o.start(); }
+  const small = buffer(engine(2600, 1, [1, .94], 210, 12)), big = buffer(engine(1500, 1));                         // passing traffic: the nearest four vehicles each get a voice
+  S.voices = Array.from({ length: 4 }, () => { const pan = A.createStereoPanner(), g = gain(0, pan), f = filter('lowpass', 1800, .4, g), a = gain(0, f), b = gain(0, f); pan.connect(out); return { pan, g, a, b, sa: play(small, a, rnd() * .3), sb: play(big, b, rnd() * .3) }; });
+}
+function chirp(near) {                                       // a short run of rising or falling whistles
+  let t = A.currentTime + .02; const p = A.createStereoPanner(), base = 2500 + rnd() * 2300, n = 1 + Math.floor(rnd() * 5), up = rnd() < .5 ? 1.25 : .78, vol = (.012 + .03 * rnd()) * near, len = .05 + rnd() * .11; p.pan.value = rnd() * 1.8 - .9; p.connect(out);
+  for (let i = 0; i < n; i++, t += len * (1.3 + rnd() * .5)) {
+    const o = A.createOscillator(), g = gain(0, p); o.frequency.setValueAtTime(base * (1 + rnd() * .08), t); o.frequency.exponentialRampToValueAtTime(base * up, t + len);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + len * .25); g.gain.linearRampToValueAtTime(0, t + len); o.connect(g); o.start(t); o.stop(t + len + .02); if (i === n - 1) o.onended = () => p.disconnect();
+  }
+}
+function bell(d) {                                           // the strike arrives later the farther you are
+  const t = A.currentTime + d / 343, v = .16 / (1 + d / 120), f = filter('lowpass', clamp(5000 - d * 6, 700, 5000), .3, out);
+  for (const [k, a, s] of [[.5, .5, 7], [1, 1, 5], [1.2, .6, 3.6], [1.5, .35, 2.8], [2, .5, 2.2], [2.67, .25, 1.4]]) { const o = A.createOscillator(), g = gain(0, f); o.frequency.value = 208 * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + .006); g.gain.exponentialRampToValueAtTime(1e-4, t + s); o.connect(g); o.start(t); o.stop(t + s + .1); if (k === .5) o.onended = () => f.disconnect(); }
+}
+function thump(v) { const o = A.createOscillator(), g = gain(0), t = A.currentTime; o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(38, t + .12); g.gain.setValueAtTime(clamp(v, .001, .5), t); g.gain.exponentialRampToValueAtTime(1e-4, t + .16); o.connect(g); o.start(t); o.stop(t + .18); o.onended = () => g.disconnect(); }
+const TYRE = { asphalt: [900, .8], concrete: [700, 1], dirt: [420, 1.5], grass: [330, 1.1] };
+// car: rpm, load, slip, speed, bump. at: road is asphalt, concrete, dirt or grass; trees, night and rain run from 0 to 1; bell is metres to the church; others is [{ d, side, v, small }], nearest first
+export function updateSound(car, at, horn, dt) {
+  if (!A) return; const now = A.currentTime, v = Math.abs(car.speed), rpm = clamp(car.rpm || 750, 650, 3900), load = clamp(car.load || 0, 0, 1), L = Math.log(rpm), [hz, q] = TYRE[at.road], slip = car.slip || 0;
+  for (const e of S.engine) { const i = RPM.indexOf(e.rpm), l = Math.log(e.rpm), w = L < l ? (i ? (L - Math.log(RPM[i - 1])) / (l - Math.log(RPM[i - 1])) : 1) : i < 2 ? (Math.log(RPM[i + 1]) - L) / (Math.log(RPM[i + 1]) - l) : 1; glide(e.s.playbackRate, rpm / e.rpm, .04); glide(e.g.gain, Math.sin(clamp(w, 0, 1) * Math.PI / 2) * Math.sqrt(e.load ? load : 1 - load) * (.62 + .38 * load), .04); }
+  glide(S.tone.frequency, 850 + 2500 * load + rpm * .12, .06); glide(S.tyreBand.frequency, hz + v * 14 + at.rain * 1500, .2); glide(S.tyre.gain, Math.min(.5, (v / 22) ** 1.3 * .2 * q * (1 + at.rain)), .08);
+  glide(S.skid.gain, v > 2 && slip > .6 && at.road !== 'grass' ? clamp((slip - .6) * .5, 0, .28) : 0, .06); glide(S.wind.gain, Math.min(.5, (v / 26) ** 2 * .4), .2); glide(S.windLow.frequency, 250 + 35 * v, .2);
+  glide(S.rain.gain, at.rain * .11, .5); glide(S.roof.gain, at.rain * .035, .5); glide(S.crickets.gain, at.night * (.015 + .05 * at.trees) * (1 - at.rain), 1); glide(S.air.gain, .015 + .05 * at.trees, 1); glide(S.horn.gain, horn ? .16 : 0, .012);
+  if (at.road === 'concrete' && v > 2 && (jointAt += v * dt) > 4.5) { jointAt = 0; thump(.02 + v * .004); } if (car.bump > .25 && now > (S.hit || 0)) { S.hit = now + .12; thump(car.bump * .35); }
+  if (now > birdAt) { birdAt = now + (.35 + rnd() * 3.2) / (.25 + at.trees); if (at.night < .3 && at.rain < .5 && at.trees > .05) chirp(.4 + .6 * at.trees); }
+  if (at.bell < 700 && now > bellAt) { bellAt = now + 240; bell(at.bell); }
+  S.voices.forEach((o, i) => { const c = at.others[i]; if (!c) return glide(o.g.gain, 0, .2); glide(o.g.gain, .34 / (1 + (c.d / 7) ** 1.6), .1); glide(o.pan.pan, clamp(c.side, -.9, .9), .1); glide(o.a.gain, c.small ? 1 : 0, .1); glide(o.b.gain, c.small ? 0 : 1, .1); glide(o.sa.playbackRate, .55 + c.v / 13, .15); glide(o.sb.playbackRate, .55 + c.v / 16, .15); });
+}
+// browsers allow sound only after a click, so this is called from one
+export function startSound() { try { if (!A) buildSound(new AudioContext()); A.resume().catch(() => {}); } catch { A = null; } }
+export const stopSound = () => A?.suspend().catch(() => {});
+export const mute = (on = !muted) => { muted = on; if (A) glide(out.gain, on ? 0 : .7, .03); return muted; };
