@@ -105,12 +105,13 @@ const cloudMat = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false,
     float puff(vec3 p){ return 1.-abs(n3(p)*2.-1.); }
     const float B=.95, T=1.75;                                                                                         // cloud base and depth, km
     const mat3 M=mat3(0.,.8,.6,-.8,.36,-.48,-.6,-.48,.64);                                                            // turning each layer hides the noise grid
-    float dens(vec3 p,bool fine){ float h=(p.y-B)/T; if(h<0.||h>1.) return 0.; vec2 w=p.xz; float c=n3(vec3(w*.33,3.))*.55+n3(vec3(w*.83,8.))*.30+n3(vec3(w*2.1,1.))*.15; c=smoothstep(.70-uCover*.42,.98-uCover*.42,c);
+    float dens(vec3 p,bool fine){ float h=(p.y-B)/T; if(h<0.||h>1.) return 0.; vec2 w=mat2(.8,.6,-.6,.8)*p.xz; w+=.5*vec2(n3(vec3(w*1.1,21.)),n3(vec3(w*1.1,27.)));   // bent, or the outlines run along the noise grid
+      float c=n3(vec3(w*.33,3.))*.55+n3(vec3(w*.83,8.))*.30+n3(vec3(w*2.1,1.))*.15; c=smoothstep(.70-uCover*.42,.98-uCover*.42,c);
       if(c<=0.) return 0.; float top=mix(.25,1.,c)*mix(1.,.5,uGloom), s=c*smoothstep(0.,.05,h)*(1.-smoothstep(top*.45,top,h)); if(s<=.02) return 0.;
       vec3 a=M*p; float e=n3(a*2.3)*.48+puff(M*a*4.9+3.)*.25; if(fine){ a=M*(M*a); e+=puff(a*10.7)*.13+puff(M*a*22.)*.085+puff(M*(M*a)*47.)*.055; } else e+=.135; return clamp((s*1.25-e*mix(.92,.7,h)+.10)*2.6,0.,1.); }
     float hg(float c,float g){ return .0795775*(1.-g*g)/pow(1.+g*g-2.*g*c,1.5); }
     void main(){ float az=(q.x-.5)*6.2831853, el=q.y*q.y*1.5707963; vec3 d=vec3(sin(az)*cos(el),sin(el),-cos(az)*cos(el)); float sy=max(d.y,.0025), RE=6371.;
-      float b=RE*sy, t0=sqrt(b*b+2.*RE*B)-b, t1=sqrt(b*b+2.*RE*(B+T))-b; t1=min(t1,t0+14.); float n=clamp((t1-t0)/.045,uSteps,uSteps*4.), ds=(t1-t0)/n, t=t0+ds*h3(vec3(gl_FragCoord.xy,7.)); vec3 L=vec3(0.); float A=1., mu=dot(d,uSun), ph=mix(hg(mu,.72),hg(mu,-.18),.42)*3.2+.045; float seen=0., sw=0.;
+      float b=RE*sy, t0=sqrt(b*b+2.*RE*B)-b, t1=sqrt(b*b+2.*RE*(B+T))-b; t1=min(t1,t0+14.); float n=clamp((t1-t0)/.045,uSteps,uSteps*4.), ds=(t1-t0)/n, t=t0+ds*h3(vec3(gl_FragCoord.xy,7.)); vec3 L=vec3(0.); float A=1., mu=dot(d,uSun), ph=min(mix(hg(mu,.72),hg(mu,-.18),.42)*3.2+.045,.85); float seen=0., sw=0.;
       vec3 sunL=uSunCol*mix(1.,.05,uGloom); vec3 up=mix(uZen,uHz,.45);
       if(t0<90.) for(float i=0.;i<n;i++,t+=ds){ vec3 p=vec3(d.x*t,d.y*t+t*t*(1.-d.y*d.y)/(2.*RE),d.z*t); float r=dens(p,true); if(r<=0.) continue;
         float l=0., s=.05; for(int j=0;j<6;j++){ l+=dens(p+uSun*s*1.4,j<2)*s; s*=1.75; } float h=(p.y-B)/T, od=l*15.; float beam=exp(-od)*.75+exp(-od*.22)*.25;

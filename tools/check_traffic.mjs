@@ -1,17 +1,21 @@
-// node tools/check_traffic.mjs : ten minutes of traffic in three places, then a player parked in the lane. Fails on jams, overlaps, bad numbers or cars driving into the player.
+// node tools/check_traffic.mjs : ten minutes of traffic in three places, then a player parked in the lane. Fails on jams, overlaps, bad numbers, sideways sliding, turning on the spot or cars driving into the player.
 import fs from 'fs'; import assert from 'assert';
 import * as M from '../js/world.js'; import * as T from '../js/traffic.js';
 const D = {}; for (const f of ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover']) D[f] = JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
 const W = M.build(D); let t0 = performance.now(); T.initTraffic(); console.log('lanes built in', Math.round(performance.now() - t0), 'ms');
+const cpu = () => process.cpuUsage().user / 1000;            // own time only, so that other programs do not spoil the measurement
+// how deep the outlines of two vehicles lie in each other, along the axis that separates them best
+const depth = (a, b) => { const X = b.sx - a.sx, Z = b.sz - a.sz; if (X * X + Z * Z > 64) return 0; let best = 9; for (const h of [a.sh, a.sh + Math.PI / 2, b.sh, b.sh + Math.PI / 2]) { const u = Math.sin(h), v = -Math.cos(h), r = q => Math.abs(u * Math.sin(q.sh) - v * Math.cos(q.sh)) * q.len / 2 + Math.abs(u * Math.cos(q.sh) + v * Math.sin(q.sh)) * q.kind.wide / 2; best = Math.min(best, r(a) + r(b) - Math.abs(X * u + Z * v)); } return best; };
 const away = (x, z) => ({ x, z, h: 0, vx: 0, vz: 0, speed: 0 }), dt = 1 / 30;
 for (const [place, x, z] of [['plaza', 0, 0], ['Calumpang', -3200, 7300], ['rural', 3986, 2045]]) {
-  const real = away(x, z), n = T.wanted(real, false, 1); T.fillTraffic(real, n); let jam = 0, seen = 0, over = 0, speed = 0, worst = 0, cost = 0, bad = 0;
+  const real = away(x, z), n = T.wanted(real, false, 1); T.fillTraffic(real, n); let jam = 0, seen = 0, over = 0, speed = 0, worst = 0, cost = 0, bad = 0, slide = 0, all = 0; const axle = new Map();
   for (let k = 0; k < 30 * 600; k++) {
-    real.x = x; real.z = z; const a = performance.now(); T.updateTraffic(dt, real, n); const c = performance.now() - a; cost += c; worst = Math.max(worst, c);
-    if (k % 30 === 0) for (const g of T.agents) { seen++; speed += g.v; if (g.wait > 15) jam++; if (!Number.isFinite(g.sx + g.sz + g.sh + g.y)) bad++; for (const h of T.agents) if (h !== g && Math.hypot(h.x - g.x, h.z - g.z) < Math.min(g.len, h.len) * .45) over++; }
+    real.x = x; real.z = z; const a = cpu(); T.updateTraffic(dt, real, n); const c = cpu() - a; cost += c; worst = Math.max(worst, c);
+    for (const g of T.agents) { const s = Math.sin(g.sh), e = Math.cos(g.sh), m = g.len * .3, X = g.sx - s * m, Z = g.sz + e * m, o = axle.get(g); all++; if (o && (Math.abs((X - o[0]) * e + (Z - o[1]) * s) / dt > .8 || Math.abs(Math.atan2(Math.sin(g.sh - o[2]), Math.cos(g.sh - o[2]))) / dt > 1.2 + g.v)) slide++; axle.set(g, [X, Z, g.sh]); }   // the rear axle may only roll forward
+    if (k % 30 === 0) for (const g of T.agents) { seen++; speed += g.v; if (g.wait > 15) jam++; if (!Number.isFinite(g.sx + g.sz + g.sh + g.y)) bad++; for (const h of T.agents) if (h !== g && depth(g, h) > .1) over++; }
   }
-  console.log(place, { wanted: n, running: T.agents.length, kmh: +(speed / seen * 3.6).toFixed(1), waiting: (100 * jam / seen).toFixed(1) + '%', overlapping: (100 * over / seen).toFixed(2) + '%', msPerFrame: +(cost / 18000).toFixed(3), worstMs: +worst.toFixed(1), bad });
-  assert(!bad && T.agents.length >= n * .7 && jam / seen < .1 && over / seen < .03 && cost / 18000 < .6);
+  console.log(place, { wanted: n, running: T.agents.length, kmh: +(speed / seen * 3.6).toFixed(1), waiting: (100 * jam / seen).toFixed(1) + '%', overlapping: (100 * over / seen).toFixed(2) + '%', sliding: (100 * slide / all).toFixed(3) + '%', msPerFrame: +(cost / 18000).toFixed(3), worstMs: +worst.toFixed(1), bad });
+  assert(!bad && T.agents.length >= n * .7 && jam / seen < .1 && over / seen < .005 && slide / all < .001 && cost / 18000 < .6);
 }
 // a parked player: traffic must queue behind, not drive through
 let hit = 0, frames = 0, stuck = 0, all = 0; const street = W.ways.filter(o => o.c < 6 && !o.one && o.len > 60 && Math.hypot(o.p[0], o.p[1]) < 700);

@@ -162,7 +162,7 @@ function layRings(up) {
 
 // ---------- the two calls main.js makes
 export function initNature(max, r) {
-  renderer = r; const L = Q.low, P = city.marks.geometry.attributes.position; for (let i = 0; i < P.count; i++) marks.add(spot(P.getX(i), P.getZ(i))); [R0, R1, LOW, CAST] = L ? [0, 75, 60, 40] : [32, 150, 100, 60]; buildModels(); drawPlants(r);
+  renderer = r; const L = Q.low, p = new THREE.Vector3(); for (const o of [city.marks, ...city.sights]) { o.updateMatrixWorld(true); o.traverse(m => { const P = m.geometry?.attributes.position; if (P && !m.isInstancedMesh) for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); marks.add(spot(p.x, p.z)); } }); } [R0, R1, LOW, CAST] = L ? [0, 75, 60, 40] : [32, 150, 100, 60]; buildModels(); drawPlants(r);
   const fade = (a, b, c, d) => ({ uFade: { value: new THREE.Vector4(a, b, c, d) } }), m0 = leafMaterial('plant', fade(-2, -1, R0 * .86, R0)), m1 = leafMaterial('plant', fade(L ? -2 : R0 * .76, L ? -1 : R0 * .86, R1 * .9, R1), true), l0 = leafMaterial('plant', fade(-2, -1, LOW * .5, LOW * .6)), l1 = leafMaterial('plant', fade(L ? -2 : R0 * .76, L ? -1 : R0 * .86, LOW * .88, LOW), true), cast = leafShadow(fade(-2, -1, 1e8, 1e9));
   const uBox = { value: MODELS.filter(m => m.pic === true).map(m => new THREE.Vector4(...m.box, 0)) }; farMat = farMaterial({ ...fade(R1 * .82, R1 * .9, 1e8, 1e9), uFocus: focus, uBox }); farDepth = farShadow({ uFade: uCast, uFocus: focus, uBox });
   near = MODELS.map((m, i) => { const low = i > 13; return [L && m.row >= 0 ? null : mesh(m.g[0], m.row < 0 ? l0 : m0, 96, 1), m.row !== i ? null : mesh(m.g[1], low ? l1 : m1, max >> 3, 3), L || m.row !== i || i in TWIN ? null : mesh(m.g[1], m1, 128, 0, cast)]; });

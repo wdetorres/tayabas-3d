@@ -13,17 +13,6 @@ const insert = ([x, z], y) => [x, y, z];
 
 export function landmarks(k) {
   const fp = W.footprints, ring = r => r.flat();
-  { // basilica: the real key-shaped outline, nave roof, crossing dome, one tower on the facade's right
-    const r = fp.basilica, y = lowest(r), s = hex('#cfc5a5'), dk = hex('#4a4a42'), red = hex('#7a1f1f'), rf = hex('#7a3b32'), F = frame(-36.4, -28.3, 126), C = frame(-99.4, -73, 126);
-    k.walls(ring(r), y - 2, y + 13.5, s, CHURCH, .9, y, 5.2); k.cap(ring(r), y + 13.5, rf);
-    const mid = F.p(-38.5); k.roof(mid[0], mid[1], 38.5, 8.6, F.t, y + 13.5, 5, rf, s, 0, .3); k.roof(-99.4, -73, 23, 8.6, F.t, y + 13.5, 5, rf, s, 1, .3); k.roof(-99.4, -73, 25, 8.2, F.t + Math.PI / 2, y + 13.5, 4.8, rf, s, 1, .3);
-    k.cyl(-99.4, -73, y + 15, y + 21, 7.6, 7.6, s, 16); k.cyl(-99.4, -73, y + 20.6, y + 21.3, 8.2, 8.2, dk, 16); k.dome(-99.4, -73, y + 21.3, 7.7, 5.6, rf); k.cyl(-99.4, -73, y + 26.6, y + 28.6, 1.3, 1.3, s, 8); k.cyl(-99.4, -73, y + 28.6, y + 30, 1.5, 0, rf, 8);
-    const q = (f, w, h0, h, d, c, t = PLAIN) => k.box(...insert(F.p(f, w), y + h0), d, h, 0, F.t, c, t), B = (f, side, h0, d, h, w, c, t = PLAIN) => k.box(...insert(F.p(f, side), y + h0), d, h, w, F.t, c, t);
-    B(.2, 0, -1.5, 1.6, 17.5, 17.2, s, STONE); for (const h of [6, 11.2, 15.8]) B(.5, 0, h, 1.7, .55, 18, dk); pediment(k, F, .2, y + 16.3, 7.6, 5.4, s, STONE);
-    B(1.06, 0, 0, .12, 4.4, 2.8, red); for (const e of [-5, 0, 5]) { B(1.06, e, 7.3, .12, 2.6, 1.5, red); if (e) B(1.06, e, 1.4, .12, 2.6, 1.3, dk); B(1.06, e, 12.6, .12, 2, 1.1, dk); } B(1.06, 0, 17.3, .12, 2.2, 1.2, dk); B(.2, 0, 21.5, .25, 2, .25, dk); B(.2, 0, 22.6, .25, .25, 1.2, dk);
-    const T = -12.6; B(-5, T, -1.5, 12, 9, 8.4, s, STONE); B(-3.6, T, 7.5, 8.2, 6, 7.8, s, STONE); B(-3.6, T, 13.5, 7.2, 6.3, 7, s, STONE); for (const h of [7.3, 13.3, 19.6]) B(-3.6, T, h, 8.7, .45, 8.4, dk);
-    B(1.05, T, 2, .12, 2.6, 1.4, red); B(.55, T, 9, .12, 2.6, 1.4, red); for (const e of [-1.7, 1.7]) { B(.05, T + e, 14.6, .15, 3.6, 1.6, hex('#23211d')); B(-3.6 + e, T - 3.55, 14.6, 1.6, 3.6, .15, hex('#23211d')); } const tp = F.p(-3.6, T); k.roof(tp[0], tp[1], 3.6, 3.6, F.t, y + 20, 5.6, hex('#b9b4a3'), s, 1, .5); k.box(tp[0], y + 25.4, tp[1], .2, 2, .2, 0, dk);
-  }
   { // casa comunidad: stone below, wide wooden storey above
     const r = fp.casa, y = lowest(r), F = frame(...middle(r), 40), M = middle(r); k.walls(ring(r), y - 2, y + 4.6, hex('#a89a7c'), STONE); k.box(M[0], y + 4.5, M[1], 34.6, .5, 28.4, F.t, hex('#6e3b2a')); k.box(M[0], y + 5, M[1], 34.2, 3.6, 28, F.t, hex('#efe6d2'));
     for (const e of [-1, 1]) for (let i = 0; i < 5; i++) { const f = -13.4 + i * 6.7; k.box(...insert(F.p(f, e * 14.05), y + 5.8), 3.6, 2.1, .16, F.t, hex('#8fb8b2')); k.box(...insert(F.p(f, e * 14.5), y + 7.9), 4, .16, 1, F.t, hex('#5fa9a8')); k.box(...insert(F.p(f, e * 14.05), y + 5.2), 3.6, .6, .2, F.t, hex('#5fa9a8')); for (const g of [-1, 1]) k.box(...insert(F.p(f + g * 1.4, e * 14.42), y + 1.6), 1, 1.5, .2, F.t, hex('#6b2e22')); }
@@ -38,7 +27,6 @@ export function landmarks(k) {
     const [x, z] = at(14.02527, 121.59274), y = height(x, z); k.box(x, y - .4, z, 7, .8, 7, turn(38), hex('#c9c3b2')); k.box(x, y + .4, z, 5, .5, 5, turn(38), hex('#2f4a3c')); k.box(x, y + .9, z, 2.6, 3.6, 2.6, turn(38), hex('#e6a92b')); k.box(x, y + 4.5, z, 3, .3, 3, turn(38), hex('#2f4a3c')); k.box(x, y + 4.8, z, 1.7, .9, 1.7, turn(38), hex('#e6a92b')); figure(k, x, y + 5.7, z, hex('#b07a45'), 2.3);
     for (const [a, b] of [[14.02497, 121.59282], [14.02525, 121.59304], [14.02527, 121.59245], [14.02553, 121.59267]]) { const [u, v] = at(a, b), g = height(u, v); k.cyl(u, v, g - .5, g + .3, 2.6, 2.6, hex('#c9c3b2'), 12); for (let i = 0; i < 6; i++) k.cyl(u + Math.cos(i * 1.047) * 2.2, v + Math.sin(i * 1.047) * 2.2, g + .3, g + 2.9, .11, .11, hex('#efe9dc'), 6); k.cyl(u, v, g + 2.9, g + 4.4, 3.1, 0, hex('#9b3a2e'), 12, ROOF); }
     const [u, v] = at(14.0252, 121.59268); k.cyl(u, v, height(u, v), height(u, v) + 11, .09, .06, hex('#dcdcdc'), 6);
-    const b = middle(fp.bandstand), g = height(...b); k.cyl(...b, g - .4, g + .7, 3.9, 3.9, hex('#cfc5a5'), 8); for (let i = 0; i < 8; i++) k.cyl(b[0] + Math.cos(i * .785 + .39) * 3.4, b[1] + Math.sin(i * .785 + .39) * 3.4, g + .7, g + 3.7, .14, .14, hex('#efe9dc'), 6); k.cyl(...b, g + 3.7, g + 5.6, 4.4, .1, hex('#7a3b32'), 8, ROOF);
   }
   { // santuario: bare stone chapel, scrolled front facing north-west
     const r = fp.santuario, y = lowest(r), M = middle(r), F = frame(M[0], M[1], 315), s = hex('#a79c82'), red = hex('#7a2a22'); k.walls(ring(r), y - 2, y + 7.6, s, STONE); k.roof(M[0], M[1], 13.6, 6.5, F.t, y + 7.6, 3.6, hex('#8c3b32'), s, 0, .35); const B = (f, e, h0, d, h, w, c, t = PLAIN) => k.box(...insert(F.p(f, e), y + h0), d, h, w, F.t, c, t);

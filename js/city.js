@@ -5,9 +5,11 @@ import { W, height, hash, clamp, barangayAt, LO, LA, KX, KY } from './world.js';
 import { Kit, hex, PLAIN, ROOF, SIGN, METAL, HOUSE, SHOP, CHURCH, SCHOOL, SHED, PLASTER, CONCRETE, BLOCK, BOARDS, PLANKS, SHEET, WOVEN, BLANK, FRONT, OLD, FULL } from './kit.js';
 import { solidMaterial, gone } from './facade.js';
 import { bridges } from './bridges.js';
+import { basilica } from './basilica.js';
 import { landmarks } from './landmarks.js';
 import { Q } from './light.js';
 export const at = (lat, lon) => [(lon - LO) * KX, -(lat - LA) * KY];
+const TAKEN = new Set([16909, 16910]);                      // buildings in the map data that a landmark model replaces
 export const city = { group: new THREE.Group(), cells: new Map(), mat: null, far: null };
 
 // ---------- colours, with how often each one is seen
@@ -266,7 +268,7 @@ let SIZE = 800; const PART = 100, small = { cells: new Map(), live: [], mat: nul
 export function initCity() {
   if (Q.low) SIZE = 300;                                   // smaller cells: fewer walls drawn a second time for the shadows
   city.mat = solidMaterial(); city.far = solidMaterial(false, true); small.mat = solidMaterial(true); gone.value = Q.low ? 55 : 170; census(); const put = (map, size, b, i) => { const x = Math.floor(b.x / size), z = Math.floor(b.z / size), key = x * 4096 + z; let c = map.get(key); if (!c) map.set(key, c = { x: (x + .5) * size, z: (z + .5) * size, y: 0, list: [], mesh: null, kit: null, i: 0 }); c.list.push(i); };
-  W.bld.forEach((b, i) => { put(city.cells, SIZE, b, i); put(small.cells, PART, b, i); });
+  W.bld.forEach((b, i) => { if (TAKEN.has(i)) return; put(city.cells, SIZE, b, i); put(small.cells, PART, b, i); });
   for (const m of [city.cells, small.cells]) for (const c of m.values()) c.y = height(c.x, c.z);
 }
 // carries on with a cell where the last frame stopped; true when it is finished
@@ -284,4 +286,5 @@ export function updateCity(cam, reach, budget = 6) {
   for (const [, c, part] of todo) { if (!work(c, part ? details : shell, part ? small.mat : city.mat, end)) break; if (part) small.live.push(c); left--; if (performance.now() > end) break; }
   return left;
 }
-export function buildLandmarks() { const k = new Kit(4096); bridges(k); landmarks(k); const m = k.mesh(city.mat); m.frustumCulled = false; city.group.add(m); city.marks = m; }
+const SIGHTS = [basilica];                                 // each returns a group with its near and far versions
+export function buildLandmarks() { city.sights = SIGHTS.map(f => f()); city.group.add(...city.sights); const k = new Kit(4096); bridges(k); landmarks(k); const m = k.mesh(city.mat); m.frustumCulled = false; city.group.add(m); city.marks = m; }

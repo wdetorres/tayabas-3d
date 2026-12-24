@@ -75,7 +75,9 @@ export function build(D) {
   // the old Malagonlong bridge is closed to vehicles: its deck line, and one solid block from end to end
   const A = [2744.5, 1331.1], Z = [2765.1, 1436.6], ux = (Z[0] - A[0]) / 107.5, uz = (Z[1] - A[1]) / 107.5; W.old = [[...A, 0], [...Z, 0]];
   const bar = m => { const x = A[0] + ux * m, z = A[1] + uz * m; return [x + uz * 3.2, z - ux * 3.2, x + uz * 3.2 + ux * .5, z - ux * 3.2 + uz * .5, x - uz * 3.2 + ux * .5, z + ux * 3.2 + uz * .5, x - uz * 3.2, z + ux * 3.2]; };
-  W.solid = W.bld.map(b => b.ring).concat(Object.entries(D.footprints).filter(([k]) => k !== 'bandstand').map(([, r]) => r.flat()), [[...bar(3).slice(0, 2), ...bar(104).slice(2, 6), ...bar(3).slice(6)]]);
+  // what stands in the basilica's patio, as boxes in the church's own axes: terrace and steps, convento terrace, bandstand, statue, patio wall, gate piers (PATIO in js/basilica.js)
+  const patio = [[-9.6, 18.4, -1, 13.9], [-46.2, -9.6, -1, 1.6], [-15, -9.6, -1, 3.7], [-15, -8.4, 29.7, 36.3], [4.8, 8.4, 48.2, 51.8], [15.4, 16, 23.7, 57.7], [-15.8, -13.2, 63.9, 64.9], [-6.8, -4.2, 63.9, 64.9]].map(([a, b, c, d]) => [[a, c], [b, c], [b, d], [a, d]].flatMap(([x, z]) => [-36.4 + x * .5878 + z * .809, -28.3 - x * .809 + z * .5878]));
+  W.solid = W.bld.map(b => b.ring).concat(Object.entries(D.footprints).filter(([k]) => k !== 'bandstand').map(([, r]) => r.flat()), [[...bar(3).slice(0, 2), ...bar(104).slice(2, 6), ...bar(3).slice(6)]], patio);
   for (const b of W.bld) { let x = 0, z = 0; for (let i = 0; i < b.ring.length; i += 2) { x += b.ring[i]; z += b.ring[i + 1]; } b.x = 2 * x / b.ring.length; b.z = 2 * z / b.ring.length; }
   W.bldB = buckets(W.solid.length, i => { const r = W.solid[i]; let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let k = 0; k < r.length; k += 2) { a = Math.min(a, r[k]); c = Math.max(c, r[k]); b = Math.min(b, r[k + 1]); d = Math.max(d, r[k + 1]); } return [a - 3, b - 3, c + 3, d + 3]; });
   for (const e of W.old) e[2] = height(e[0], e[1]);

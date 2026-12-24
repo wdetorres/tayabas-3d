@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tayabas City in 3D</title>
-<meta name="claude:search" content="Interactive 3D map of Tayabas City, Quezon, Philippines, with real terrain, all 66 barangays, about 31,000 buildings, rivers, heritage bridges and landmarks such as the Tayabas Basilica and Malagonlong Bridge. You can search for barangays and streets, and drive a jeepney on the real street network.">
+<meta name="claude:search" content="Interactive 3D map of Tayabas City, Quezon, Philippines, with real terrain, all 66 barangays, about 31,000 buildings, rivers, heritage bridges and landmarks such as the Tayabas Basilica and Malagonlong Bridge. You can search for barangays and streets, and drive a jeepney on the real street network among made-up traffic and people, by day, at night or in rain.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +41,7 @@
     <button id="north" type="button" aria-label="Turn north up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 10H7z" fill="#c7372b"/><path d="M12 22l5-10H7z" fill="#8b9a92"/></svg></button>
     <button id="zoom-in" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     <button id="zoom-out" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-    <select class="hour" aria-label="Time and weather"><option value="morning">Morning</option><option value="noon">Noon</option><option value="afternoon" selected>Afternoon</option><option value="golden">Sunset</option><option value="night">Night</option><option value="overcast">Cloudy</option><option value="rain">Rain</option><option value="after">After rain</option></select>
+    <select class="hour" aria-label="Time and weather"><option value="morning">Morning</option><option value="noon">Noon</option><option value="afternoon" selected>Afternoon</option><option value="golden">Sunset</option><option value="night">Night</option><option value="overcast">Cloudy</option><option value="rain">After rain</option></select>
     <button id="tilt" type="button">Tilt</button>
     <button id="whole" type="button">Whole city</button>
     <button id="about-open" type="button">About</button>
@@ -54,7 +54,7 @@
 <div id="drive-ui" hidden>
   <div id="street-sign"><strong id="street"></strong><span id="where"></span></div>
   <div id="drive-tools" role="group" aria-label="Driving">
-    <select class="hour" aria-label="Time and weather"><option value="morning">Morning</option><option value="noon">Noon</option><option value="afternoon" selected>Afternoon</option><option value="golden">Sunset</option><option value="night">Night</option><option value="overcast">Cloudy</option><option value="rain">Rain</option><option value="after">After rain</option></select>
+    <select class="hour" aria-label="Time and weather"><option value="morning">Morning</option><option value="noon">Noon</option><option value="afternoon" selected>Afternoon</option><option value="golden">Sunset</option><option value="night">Night</option><option value="overcast">Cloudy</option><option value="rain">After rain</option></select>
     <button id="sound" type="button">Sound on</button>
     <button id="cam" type="button">View: Behind</button>
     <button id="reset" type="button">Back to road</button>
@@ -88,12 +88,12 @@
   <ul>
     <li>Most building heights, and all house colours, roofs, windows and shopfronts.</li>
     <li>Walls near streets. About 1 in 10 building outlines were cut back to keep the street clear, and several hundred that sat on a street were left out.</li>
-    <li>Single trees and power poles. They follow the real land cover, but not each real tree.</li>
+    <li>Single trees, plants and power poles. They follow the real land cover, but not each real tree.</li>
     <li>Barangay borders can be off by tens of metres, and by several hundred metres in a few rural barangays. They are not legal boundaries.</li>
     <li>Lane markings and road widths, except where OpenStreetMap records them.</li>
     <li>Landmarks were modelled from outlines, records and photos. Each one says how closely it follows them.</li>
   </ul>
-  <p>Roads still planned or under construction are left out. There is no traffic, and one-way signs are not enforced.</p>
+  <p>Roads still planned or under construction are left out. The other vehicles, the people and the shop names are made up, and one-way signs are not enforced.</p>
   <h3>Credits</h3>
   <ul>
     <li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> and <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Overture Maps Foundation</a>. The street and building data here are available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>. Google Open Buildings is CC BY 4.0.</li>

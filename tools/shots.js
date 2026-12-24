@@ -39,9 +39,18 @@ export const VIEWS = {
   hands: { drive: [13, 7, 0], row: [0, 4, 'stand', .5], gap: .5, eye: [4, 2.7, 1.1], look: [4, 1, .82], fov: 36 }, feet: { drive: [13, 7, 0], row: [4, 8, 'stand', .5], gap: .5, eye: [4, 2.7, .8], look: [4, 1, .22], fov: 36 },
   folk: { drive: [13, 7, 0], row: [0, 12, 'stand', 0], eye: [4, 9.4, 1.5], look: [4, 1, .75], fov: 42 }, man: { drive: [13, 7, 0], row: [0, 3, 'stand', 0], eye: [4, 5.2, 1.4], look: [4, 1, .95], fov: 38 }, man2: { drive: [13, 7, 0], row: [3, 6, 'stand', 0], eye: [4, 5.2, 1.4], look: [4, 1, .95], fov: 38 },
   woman: { drive: [13, 7, 0], row: [6, 9, 'stand', 0], eye: [4, 5.2, 1.4], look: [4, 1, .95], fov: 38 }, woman2: { drive: [13, 7, 0], row: [9, 12, 'stand', 0], eye: [4, 5.2, 1.4], look: [4, 1, .95], fov: 38 },
+  // close looks at the other vehicles: park = [kind, metres ahead, metres right, turn, look], eye and look = [ahead, right, up] from the player
+  row: { drive: [13, 7, 0], sun: [40.8, 71], park: [['tricycle', 14, -8, 2.6, 0], ['motorbike', 12, -5, 2.6, .1], ['car', 14, -2, 2.6, .3], ['auv', 14, 1.6, 2.6, .6], ['jeepney', 14, 5.4, 2.6, .1], ['truck', 14, 9.6, 2.6, .1]], rel: [[2, 0, 2.4], [14, .5, .9], 60] },
 };
+const church = ([r, y, o]) => [-36.4 + r * .5878 + o * .809, 203.05 + y, -28.3 - r * .809 + o * .5878], near = (p, look, fov = 50, x = {}) => ({ drive: [13, 7, 0], p: church(p), at: church(look), fov, sun: [40.8, 71], ...x });
+Object.assign(VIEWS, {
+  b_front: near([1, .2, 46], [2.5, 10.5, 0], 40), b_250: near([60, 45, 225], [-4, 8, -20], 26), b_left: near([-16.2, 1.6, 36.4], [2, 11.2, 0], 44), b_near: near([-7.1, 1.6, 23], [2.2, 9.5, 0], 52), b_door: near([1.1, 1.6, 19], [2.6, 11.4, 0], 60), b_low: near([22, 1.6, 12], [6, 13, -4], 58),
+  b_far: near([10, -3, 62], [1, 9, 0], 45), b_tower: near([19.6, -.6, 10], [12.5, 12.5, -4], 75), b_side: near([19, 2.6, -18], [9, 9, -50], 66, { sun: [60, 200] }), b_tback: near([19.6, 2.6, -25], [12.6, 13, -8], 72), b_apse: near([16, 15, -128], [-3, 8, -96], 50), b_trans: near([44, 15, -58], [18, 8, -78], 50), b_conv: near([-24, .4, 22], [-27, 4.5, 0], 55),
+  b_air: near([60, 60, 80], [-8, 5, -40], 45), b_aback: near([40, 55, -170], [-4, 5, -60], 45), b_hill: near([120, 40, 300], [0, 8, -20], 14), b_patio: near([10.3, -2.4, 60], [2, 7, 0], 70), b_gate: near([-9, -3, 78], [-6, 3, 40], 50),
+  c_door: near([.4, 1.65, 7], [-.2, 3.2, 0], 60), c_niche: near([-4.4, 1.65, 4.4], [-5, 3, 0], 60), c_wall: near([10.4, 1.65, 4], [10.6, 2.4, 0], 60), c_window: near([14.6, 1.65, 4.6], [12.7, 3.2, 0], 58), c_cap: near([-3, 5.6, 3.2], [-3, 5.8, 0], 60), c_corn: near([7, 8.4, 5], [5.4, 9, 0], 60), c_belfry: near([15, 17.5, 9], [12.4, 17.6, -2], 50), c_conv: near([-13, 1.8, 6], [-17, 2.8, -3], 60), c_stand: near([-6.5, -2, 38], [-11.7, -2.6, 33], 50), c_gate: near([-8, -3, 70], [-10, -.5, 64], 65), c_apse: near([6, 5.2, -108], [2, 7, -98], 60), c_statue: near([3, -2.4, 55.5], [6.6, 1.2, 50], 60), c_path: near([22, 2, -30], [9.6, 5, -34], 62)
+});
 const frame = () => new Promise(r => requestAnimationFrame(r)), wait = ms => new Promise(r => setTimeout(r, ms));
-const main = await import('../js/main.js'), drive = await import('../js/drive.js'), W = await import('../js/world.js'), folk = await import('../js/people.js').catch(() => null);
+const main = await import('../js/main.js'), drive = await import('../js/drive.js'), W = await import('../js/world.js'), folk = await import('../js/people.js').catch(() => null), veh = await import('../js/vehicles.js');
 export async function ready() { for (let i = 0; i < 400; i++) { const m = main.inside(); if (m.renderer && m.controls && !document.getElementById('loader')) return true; await wait(150); } throw new Error('the map did not finish loading'); }
 export async function go(name, opt = {}) {
   await ready(); const v = typeof name === 'string' ? VIEWS[name] : name, m = main.inside();
@@ -51,8 +60,10 @@ export async function go(name, opt = {}) {
   let calm = 0; const t0 = performance.now(); while (calm < 40 && performance.now() - t0 < 25000) { await frame(); m.controls.dispatchEvent({ type: 'change' }); calm = performance.now() - t0 < 1500 || (m.busy && m.busy()) ? 0 : calm + 1; }
   document.getElementById('labels').style.visibility = opt.ui ? '' : 'hidden'; for (const id of ['drive-ui', 'map-ui']) document.getElementById(id).style.visibility = opt.ui ? '' : 'hidden';
   go.clear?.(); if (v.row || v.line) { const [a, b, pose, turn] = v.row || [0, v.line.length, 0, v.turn], n = b - a; go.clear = folk.placePeople(Array.from({ length: n }, (_, i) => ({ x: 4 + (i - (n - 1) / 2) * (v.gap || .92), z: 1, h: Math.PI + turn, look: a + i, pose: pose || v.line[i], stool: v.line?.[i] === 'sit' }))); await wait(900); }
-  m.still = null; if (v.car) { const { car } = drive, s = Math.sin(car.h), c = Math.cos(car.h), at = ([r, u, b]) => [car.x + c * r - s * b, car.y + u, car.z + s * r + c * b]; m.hold({ p: at(v.car), look: at(v.look), fov: v.fov }); car.body.visible = true; }
+  veh.removeParked('test'); for (const [k, f, r, t, look, crew = v.crew] of v.park || []) { const S = Math.sin(v.drive[2]), C = Math.cos(v.drive[2]), x = drive.car.x + S * f + C * r, z = drive.car.z - C * f + S * r, g = veh.addParked('test', k, x, W.surface(x, z), z, v.drive[2] + t, look); if (crew) { g.still = false; g.v = 0; } }
+  m.still = null; if (v.at) m.hold({ p: v.p, look: v.at, fov: v.fov }); else if (v.car) { const { car } = drive, s = Math.sin(car.h), c = Math.cos(car.h), at = ([r, u, b]) => [car.x + c * r - s * b, car.y + u, car.z + s * r + c * b]; m.hold({ p: at(v.car), look: at(v.look), fov: v.fov }); car.body.visible = true; }
   else if (v.eye) { const [x, z, up] = v.eye, y = W.surface(x, z) + up, L = v.lookAt || [v.look[0], y - up + v.look[2], v.look[1]]; m.hold({ p: [x, y, z], look: L, fov: v.fov }); } else if (m.hold) m.hold(null);
+  if (v.rel) { const S = Math.sin(v.drive[2]), C = Math.cos(v.drive[2]), y = drive.car.y, P = ([f, r, u]) => [drive.car.x + S * f + C * r, y + u, drive.car.z - C * f + S * r]; m.hold({ p: P(v.rel[0]), look: P(v.rel[1]), fov: v.rel[2] }); }
   for (let i = 0; i < 4; i++) { m.controls.dispatchEvent({ type: 'change' }); await frame(); }
   return true;
 }

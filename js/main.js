@@ -10,6 +10,9 @@ import { PLACES } from './places.js';
 import { Q, AIR, makeRenderer, initLight, updateLight, day, bakeSky, skyBusy, lostContext, setAO, NOW } from './light.js';
 import { initRain, updateRain } from './rain.js';
 import { people as folk, initPeople, updatePeople, redrawPeople } from './people.js';
+import { initTraffic, fillTraffic, clearTraffic, updateTraffic, wanted, nearest } from './traffic.js';
+import { initVehicles, updateVehicles } from './vehicles.js';
+import { drawMasonry } from './masonry.js';
 import { startSound, stopSound, updateSound, mute } from './sound.js';
 
 const $ = id => document.getElementById(id), canvas = $('view'), touch = matchMedia('(pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -39,12 +42,12 @@ async function start() {
   build(D); scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(45, 1, 10, 60000);
   initLight(scene, camera); day('afternoon'); bakeSky(); await pause();
   groundTextures(sat); initPaint(renderer, LITE ? 1024 : 2048); initTerrain(); scene.add(terrain.group); await pause();
-  initCity(); buildLandmarks(); scene.add(city.group); initNature(LITE ? 1800 : 5000, renderer); if (LITE) { nature.reach = 420; terrain.detail = 1.2; } scene.add(nature.group); initPeople(); scene.add(folk.group);
-  initRain(scene, LITE); scene.add(buildCar(city.mat)); car.body.visible = false;
+  drawMasonry(renderer); initCity(); buildLandmarks(); scene.add(city.group); initNature(LITE ? 1800 : 5000, renderer); if (LITE) { nature.reach = 420; terrain.detail = 1.2; } scene.add(nature.group); initPeople(); scene.add(folk.group);
+  initRain(scene, LITE); scene.add(buildCar(city.mat)); car.body.visible = false; initTraffic(); scene.add(initVehicles());
   controls = new MapControls(camera, canvas); Object.assign(controls, { enableDamping: true, dampingFactor: .14, zoomToCursor: true, minDistance: 45, maxDistance: 36000, maxPolarAngle: 1.5, rotateSpeed: .6 });
   controls.addEventListener('change', wake); controls.addEventListener('start', () => { flight = null; });
   setPose({ ...WHOLE(), d: WHOLE().d * 1.25 }); resize(); addEventListener('resize', resize); updatePaint(0, 0, true);
-  canvas.addEventListener('webglcontextrestored', () => { lostContext(); redrawNature(); redrawPeople(); const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); });   // phones drop the context in the background, and the street pictures with it
+  canvas.addEventListener('webglcontextrestored', () => { lostContext(); drawMasonry(renderer); redrawNature(); redrawPeople(); const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); });   // phones drop the context in the background, and the street pictures with it
   ui(); $('map-ui').hidden = false; requestAnimationFrame(t => { last = t; tick(t); $('loader').classList.add('off'); setTimeout(() => { $('loader').remove(); document.body.style.background = '#0d1416'; }, 600); flyTo(WHOLE(), 2600); });
 }
 
@@ -91,11 +94,11 @@ function tick(now) {
   const driving = mode === 'drive'; if (!driving && !flight && awake <= 0) { controls.update(); if (awake <= 0) return; } awake--; frame++;
   let d, fx, fz;
   if (driving) {
-    drive(dt); updatePeople(dt, car, AIR.uNight.value, LITE ? 18 : 60); follow(camera, dt); hear(dt); fx = car.x; fz = car.z; d = 60;
+    car.bump = Math.max(car.bump, updateTraffic(dt, car, wanted(car, LITE, busy()))); drive(dt); updatePeople(dt, car, AIR.uNight.value, LITE ? 18 : 60); follow(camera, dt); hear(dt); fx = car.x; fz = car.z; d = 60;
     if (blend) { blend.t = Math.min(1, blend.t + dt / 1.8); const e = 1 - (1 - blend.t) ** 4 * (1 + 4 * blend.t), p = camera.position.clone(), q = camera.quaternion.clone(); camera.position.lerpVectors(blend.p, p, e); camera.quaternion.slerpQuaternions(blend.q, q, e); if (blend.t === 1) blend = null; }
   } else { d = mapStep(dt); fx = controls.target.x; fz = controls.target.z; }
   if (held) { camera.clearViewOffset(); camera.position.set(...held.p); camera.fov = held.fov; camera.near = 1; camera.far = 32000; camera.lookAt(...held.look); camera.updateProjectionMatrix(); }
-  camera.updateMatrixWorld(); const c = camera.position, low = c.y - ground(clamp(c.x, W.x0, W.x1), clamp(c.z, W.z0, W.z1));
+  camera.updateMatrixWorld(); updateVehicles(camera, driving ? dt : 0); const c = camera.position, low = c.y - ground(clamp(c.x, W.x0, W.x1), clamp(c.z, W.z0, W.z1));
   updatePaint(fx, fz, false, d); lod = updateTerrain(c, frame, driving ? 4 : 7);
   const more = updateCity(c, driving ? (LITE ? 1500 : 2600) : (LITE ? 3200 : 6500), driving ? 3 : 7), trees = updateNature(driving ? fx + Math.sin(car.h) * 180 : fx, driving ? fz - Math.cos(car.h) * 180 : fz, driving || d < 2600, driving ? 3 : 6, camera);
   nature.near = folk.group.visible = driving; pending = lod + more + trees + (blend || flight ? 1 : 0) + skyBusy(); if (pending) awake = Math.max(awake, 12); updateLight(driving && !blend, d, low, calm.matches ? 0 : now / 1000);
@@ -189,13 +192,14 @@ const DRIVE_FROM = [57, -127, null, 3.77], KEYS = { KeyW: 'up', ArrowUp: 'up', K
 function startDrive(x, z, look, want) {
   const r = nearestRoad(x, z, 25, 7) || nearestRoad(x, z, 130, 5) || nearestRoad(x, z, 1500, 7); if (!r) return; if (look && look.at) { const [a, b] = at(...look.at); want = Math.atan2(a - r.x, -(b - r.z)); } if (!place(r.x, r.z, want)) return;
   closeCard(); flight = null; mode = 'drive'; frameView(); controls.enabled = false; car.body.visible = true; car.travelled = 0; U.uMap.value = 0; U.uSel.value = -1; Object.keys(input).forEach(k => input[k] = 0); view.yaw = view.tilt = 0; blend = calm.matches ? null : { t: 0, p: camera.position.clone(), q: camera.quaternion.clone() };
-  updatePaint(car.x, car.z, true); $('map-ui').hidden = true; $('drive-ui').hidden = false; $('help').textContent = touch ? 'Hold Gas to go. Drag the view to look around.' : 'W A S D or arrow keys to drive. Space is the handbrake. Drag to look around. E horn, C view, T time, H hides everything.'; $('help').classList.remove('off'); startSound(); shown.street = shown.name = null; showTools(); canvas.focus({ preventScroll: true });
+  fillTraffic(car, wanted(car, LITE, busy())); updatePaint(car.x, car.z, true); $('map-ui').hidden = true; $('drive-ui').hidden = false; $('help').textContent = touch ? 'Hold Gas to go. Drag the view to look around.' : 'W A S D or arrow keys to drive. Space is the handbrake. Drag to look around. E horn, C view, T time, H hides everything.'; $('help').classList.remove('off'); startSound(); shown.street = shown.name = null; showTools(); canvas.focus({ preventScroll: true });
 }
-function leaveDrive() { mode = 'map'; stopSound(); horn = 0; frameView(); controls.enabled = true; car.body.visible = false; U.uMap.value = 1; blend = null; $('drive-ui').hidden = true; $('map-ui').hidden = false; camera.fov = 45; setPose({ x: car.x, z: car.z, d: 420, el: 38 * deg, from: car.h + Math.PI }); updatePaint(car.x, car.z, true); wake(); $('drive-start').focus({ preventScroll: true }); }
+function leaveDrive() { mode = 'map'; stopSound(); clearTraffic(); horn = 0; frameView(); controls.enabled = true; car.body.visible = false; U.uMap.value = 1; blend = null; $('drive-ui').hidden = true; $('map-ui').hidden = false; camera.fov = 45; setPose({ x: car.x, z: car.z, d: 420, el: 38 * deg, from: car.h + Math.PI }); updatePaint(car.x, car.z, true); wake(); $('drive-start').focus({ preventScroll: true }); }
+const busy = () => AIR.uNight.value > .5 ? .45 : NOW.wet > .5 ? .7 : NOW.el > 55 ? .75 : 1;   // fewer vehicles at midday, in rain and at night
 let horn = 0, around = { road: 'asphalt', trees: 0, night: 0, rain: 0, bell: 1e4, others: [] }; const quiet = () => { $('sound').textContent = mute() ? 'Sound off' : 'Sound on'; };
 function hear(dt) {                                        // what the ears need to know, looked up a few times a second
-  if (frame % 12 === 0) { let t = 0; for (let i = 0; i < 9; i++) t += coverAt(car.x + (i % 3 - 1) * 45, car.z + (Math.floor(i / 3) - 1) * 45) === 1; const r = car.road, on = r && r.d < r.way.hw + 1; around = { road: !on ? 'grass' : r.way.c < 4 ? 'asphalt' : r.way.c < 7 ? 'concrete' : 'dirt', trees: t / 9, night: AIR.uNight.value, rain: NOW.falling || 0, bell: Math.hypot(car.x + 40, car.z + 30), others: [] }; }
-  updateSound(car, around, horn, dt);
+  if (frame % 12 === 0) { let t = 0; for (let i = 0; i < 9; i++) t += coverAt(car.x + (i % 3 - 1) * 45, car.z + (Math.floor(i / 3) - 1) * 45) === 1; const r = car.road, on = r && r.d < r.way.hw + 1; around = { road: !on ? 'grass' : r.way.c < 4 ? 'asphalt' : r.way.c < 7 ? 'concrete' : 'dirt', trees: t / 9, night: AIR.uNight.value, rain: NOW.falling || 0, bell: Math.hypot(car.x + 40, car.z + 30) }; }
+  around.others = nearest(car, 4); updateSound(car, around, horn, dt);
 }
 const toRoad = () => { place(car.x, car.z, car.h); }, nextView = () => { view.mode = (view.mode + 1) % 3; view.fresh = true; $('cam').textContent = 'View: ' + VIEWS[view.mode]; };
 function driveUi() {
