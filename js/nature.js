@@ -70,6 +70,13 @@ const cellAt = (i, j) => { const k = id(i, j); let c = cells.get(k); if (!c) cel
 export const trunks = (i, j) => cellAt(i, j).t ??= tall(i, j);
 export function plant(i, j, list, no) { const c = cellAt(i, j); c.s = new Float32Array(list); c.no = no; for (const q of no || []) if (q[2] > 2.5) mow(q); prune(c); stale = true; }
 export const plantsAt = (i, j) => { const c = { t: tall(i, j), l: short(i, j), no: cells.get(id(i, j))?.no }; prune(c); return c; };                    // everything planned for one square, for tools/check_nature.js
+// tree trunks and bamboo clumps within 6 m, [x, z, radius, 0]: what the jeepney runs into. Only squares that are planted already, so nothing unseen is solid. The foot of a palm stands beside its spot, see palm() in plants.js
+function squares(x, z, f) { for (let j = Math.floor((z - 6) / C); j <= Math.floor((z + 6) / C); j++) for (let i = Math.floor((x - 6) / C); i <= Math.floor((x + 6) / C); i++) { const c = cells.get(id(i, j)); if (c) f(c); } }
+export function stems(x, z) {
+  const out = []; squares(x, z, ({ t }) => { if (t) for (let k = 0; k < t.length; k += 8) { const X = t[k] - x, Z = t[k + 2] - z, m = t[k + 7]; if (X * X + Z * Z > 50) continue; const o = MODELS[m].o, s = t[k + 3], d = (o.lean || 0) * -.44 * s; out.push([t[k] + Math.cos(t[k + 4]) * d, t[k + 2] + Math.sin(t[k + 4]) * d, (m < 4 ? .21 : m < 12 ? 1.1 : .8) * o.r * s, 0]); } }); return out;
+}
+// has js/street.js something standing within r metres of this spot? Undefined until it has filled that square
+export const filled = (x, z, r) => cells.get(id(Math.floor(x / C), Math.floor(z / C)))?.no?.some(q => Math.hypot(x - q[0], z - q[1]) < q[2] + r);
 
 // ---------- near plants: every frame the ones in view are sorted into full and light models; a third set only casts shadows
 const uCast = { value: new THREE.Vector4() }, sharp = s => s.right < 160;                  // is this the finer of the sun's two shadow maps?

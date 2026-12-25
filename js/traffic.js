@@ -55,7 +55,7 @@ function spawn(car, first) {                                // more of them in t
     const ahead = R() < .4, a = ahead ? car.h - Math.PI / 2 + (R() - .5) * .5 : R() * 6.283, far = limit(car, Math.cos(a), Math.sin(a)), r = first ? (ahead ? R() : Math.sqrt(R())) * far : far * (.86 + .13 * R()), x = car.x + Math.cos(a) * r, z = car.z + Math.sin(a) * r, h = nearestRoad(x, z, 60, 6, use); if (!h || R() > WANT[h.way.c] + (ahead ? .4 : 0)) continue;
     let l = null, s = 0, best = 1e9; for (const m of byWay.get(h.way.id) || []) for (let i = 1; i < m.s.length; i++) { const x = m.p[i * 3 - 3], z = m.p[i * 3 - 2], u = m.p[i * 3] - x, w = m.p[i * 3 + 1] - z, t = clamp(((h.x - x) * u + (h.z - z) * w) / (u * u + w * w || 1), 0, 1), d = Math.hypot(h.x - x - u * t, h.z - z - w * t) + R() * .5; if (d < best) { best = d; l = m; s = m.s[i - 1] + (m.s[i] - m.s[i - 1]) * t; } }
     if (!l || s < 7 || l.L - s < 12 || agents.some(q => Math.hypot(q.x - h.x, q.z - h.z) < (q.l === l ? 14 : 9)) || Math.hypot(h.x - car.x, h.z - car.z) < 40) continue;
-    let k = kind(); if (l.room < k.len * .8 || (l.o.hw < 2 || !l.next.length) && k.len > 5) k = KINDS[0]; if (l.room < k.len * .8) continue; const [X, Z, dx, dz] = on(l, s, l.off, []), y = surface(X, Z), g = { l, s, was: null, v: Math.min(l.v0 * .6, 5), nx: choose(l, k.len), kind: k, len: k.len, pace: k.pace * (.85 + .3 * R()), wait: 0, honk: 0, hold: null, t: 0, look: R(), x: X, z: Z, h: Math.atan2(dx, -dz), x0: X, z0: Z, h0: Math.atan2(dx, -dz), y, y0: y, y1: y, pitch: 0, p0: 0, p1: 0, px: 0, pz: 0, stun: 0, pass: 0, out: 0 };
+    let k = kind(); if (l.room < k.len * .8 || (l.o.hw < 2 || !l.next.length) && k.len > 5) k = KINDS[0]; if (l.room < k.len * .8) continue; const [X, Z, dx, dz] = on(l, s, l.off, []), y = surface(X, Z), g = { l, s, was: null, v: Math.min(l.v0 * .6, 5), nx: choose(l, k.len), kind: k, len: k.len, pace: k.pace * (.85 + .3 * R()), wait: 0, honk: 0, hold: null, t: 0, look: R(), x: X, z: Z, h: Math.atan2(dx, -dz), x0: X, z0: Z, h0: Math.atan2(dx, -dz), y, y0: y, y1: y, pitch: 0, p0: 0, p1: 0, px: 0, pz: 0, spin: 0, stun: 0, pass: 0, out: 0 };
     l.cars.push(g); agents.push(g); return true;
   }
   return false;
@@ -103,21 +103,34 @@ function step(dt, car) {
     if (g.hold && g.hold !== g.l.b && (g.s > g.len / 2 + 2.5 || clock - g.t > 9)) free(g);
     // it steers like a real one: the rear axle rolls where it points, toward a spot on its way some metres ahead, so nothing slides sideways or turns on the spot
     const m = g.len * .3, d = (g.v + was) / 2 * dt; pt(g, g.s + .6 + g.v * .22, F, g.out); let X = g.x - Math.sin(g.h) * m, Z = g.z + Math.cos(g.h) * m; const tx = F[0] - X, tz = F[1] - Z, turn = Math.atan2(tx, -tz) - g.h, si = Math.sin(turn), most = 1 / (g.nx && left < 9 && bend(l, g.nx, g.len).t < -.5 || g.was && g.s < 9 && bend(g.was, g.l, g.len).t < -.5 ? 1.8 : g.len * .75), k = clamp(Math.cos(turn) < 0 ? Math.sign(si) * 9 : 2 * si / Math.max(Math.hypot(tx, tz), 1), -most, most) * d;
-    if (Math.hypot(g.px, g.pz) > .2 && walled(g, g.px, g.pz)) g.px = g.pz = 0;
-    g.x0 = g.x; g.z0 = g.z; g.h0 = g.h; X += Math.sin(g.h + k / 2) * d + g.px * dt; Z += g.pz * dt - Math.cos(g.h + k / 2) * d; g.h += k; g.x = X + Math.sin(g.h) * m; g.z = Z - Math.cos(g.h) * m; g.px *= .75; g.pz *= .75;
+    const shove = Math.hypot(g.px, g.pz); if (shove) {     // shoved: the tyres stop it at 7 m/s², a wall lets it slide along, the next vehicle takes half of it
+      const slow = Math.max(0, 1 - 7 * dt / shove); bounce(g, dt);
+      if (shove > .5) for (const q of agents) { const X = q.x - g.x, Z = q.z - g.z; if (q !== g && X * g.px + Z * g.pz > 0 && Math.hypot(X, Z) < (g.len + q.len) * .42) { q.px += g.px * .5; q.pz += g.pz * .5; g.px *= .4; g.pz *= .4; q.stun = Math.max(q.stun, 2); q.v = 0; } }
+      g.px *= slow; g.pz *= slow; pt(g, g.s, P, g.out); const a = Math.atan2(P[2], -P[3]) - g.h - g.spin * dt; if (Math.abs(Math.sin(a)) > .64 && g.spin * a < 0 || g.spin && blocked(g, 0, 0, g.spin * dt)) g.spin = 0; g.spin *= Math.exp(-3 * dt);
+    } else g.spin = 0;
+    g.x0 = g.x; g.z0 = g.z; g.h0 = g.h; X += Math.sin(g.h + k / 2) * d + g.px * dt; Z += g.pz * dt - Math.cos(g.h + k / 2) * d; g.h += k + g.spin * dt; g.x = X + Math.sin(g.h) * m; g.z = Z - Math.cos(g.h) * m;
     pt(g, g.s, P, g.out); g.s += clamp(((g.x - P[0]) * P[2] + (g.z - P[1]) * P[3]) * .35, -.6 * d, .6);            // a curve is longer or shorter than the lanes it joins; it always gets on, or it would circle around a spot it can't reach
     const sx = Math.sin(g.h) * g.len * .35, cx = Math.cos(g.h) * g.len * .35, f1 = surface(g.x + sx, g.z - cx, g.y + 1.5), b1 = surface(g.x - sx, g.z + cx, g.y + 1.5); g.y0 = g.y1; g.p0 = g.p1; g.y1 = (f1 + b1) / 2; g.p1 = Math.atan2(f1 - b1, g.len * .7);
     const X1 = g.x - car.x, Z1 = g.z - car.z, away = Math.hypot(X1, Z1), back = X1 * S0 - Z1 * C0 < -25; if (away > limit(car, X1, Z1) * 1.04 || g.wait > (back ? 12 : 45) && (back || away > 150)) drop(g);   // jams dissolve behind the player's back or far away, never in plain view
   }
 }
-// bumping into the player: both are pushed apart by weight, the other one stops for a moment and a parked one stays; nobody tips over or breaks
-const walled = (g, u, w) => { const q = Math.hypot(u, w) || 1, s = Math.sin(g.h), c = Math.cos(g.h), e = (Math.abs(u * s - w * c) * g.len + Math.abs(u * c + w * s) * g.kind.wide) / 2 / q + .15; return wall(g.x + u / q * e, g.z + w / q * e).d < 0; };   // a house behind it: it can't be pushed that way
+const bounce = (g, dt) => { const w = blocked(g, g.px * dt, g.pz * dt); if (w) { const k = (g.px * w.nx + g.pz * w.nz) * 1.2; g.px -= w.nx * k; g.pz -= w.nz * k; g.spin = 0; } };
+// a parked one that was shoved slides to a stop, a motorbike falls on its side. ponytail: the traffic does not see it lying in its lane; its square brings it back when the player returns
+function slide(g, dt) {
+  bounce(g, dt); if (g.spin && blocked(g, 0, 0, g.spin * dt)) g.spin = 0; const v = Math.hypot(g.px, g.pz), slow = v ? Math.max(0, 1 - 7 * dt / v) : 0; g.x = g.sx += g.px * dt; g.z = g.sz += g.pz * dt; g.h = g.sh += g.spin * dt; g.px *= slow; g.pz *= slow; g.spin *= v < .05 ? 0 : Math.exp(-3 * dt);
+  if (g.kind.name === 'motorbike' && (v > 1.5 || g.down)) { g.down = true; g.tilt = Math.min(1.35, g.tilt + dt * (.6 + g.tilt * 5)); } g.y = surface(g.x, g.z, g.y + 1) + (g.down ? .2 * Math.sin(g.tilt) : 0); g.slides = v > .05 || g.spin || g.down && g.tilt < 1.35;
+}
+// bumping into the player: both are pushed apart by weight, and the other one stops for a moment; nothing breaks
+const blocked = (g, u, w, turn = 0) => { const s = Math.sin(g.h + turn), c = Math.cos(g.h + turn); for (const e of [-.5, 0, .5]) for (const f of [-.5, .5]) { const a = e * g.len, b = f * g.kind.wide, q = wall(g.x + s * a + c * b + u, g.z - c * a + s * b + w, 'hard'); if (turn ? q.d < .02 : q.d < .1 && q.nx * u + q.nz * w < 0) return q; } };   // the wall that its outline would be pushed into
 function touch(car) {
   const s = Math.sin(car.h), c = Math.cos(car.h); let hard = 0;
   for (const list of [agents, ...parked.values()]) for (const g of list) {
     const X = g.x - car.x, Z = g.z - car.z; if (X * X + Z * Z > 64) continue; const sg = Math.sin(g.h), cg = Math.cos(g.h), f = clamp(X * s - Z * c, -2.5, 2.5), nx = car.x + s * f, nz = car.z - c * f, q = clamp((nx - g.x) * sg - (nz - g.z) * cg, -Math.max(0, g.len / 2 - g.kind.wide / 2), Math.max(0, g.len / 2 - g.kind.wide / 2)), dx = g.x + sg * q - nx, dz = g.z - cg * q - nz, d = Math.hypot(dx, dz) || 1, over = .9 + g.kind.wide / 2 - d; if (over <= 0) continue;
-    const ux = dx / d, uz = dz / d, fixed = g.still || walled(g, ux, uz), w = fixed ? 1 : g.kind.mass / (g.kind.mass + 3400), rel = car.vx * ux + car.vz * uz - g.v * (sg * ux - cg * uz); if (!g.still) { const e = over * (1 - w); g.x += ux * e; g.x0 += ux * e; g.z += uz * e; g.z0 += uz * e; } car.x -= ux * over * w; car.z -= uz * over * w;
-    if (rel > 0) { car.vx -= ux * rel * w * 1.1; car.vz -= uz * rel * w * 1.1; g.px += ux * rel * (1 - w) * .6; g.pz += uz * rel * (1 - w) * .6; if (rel > 1) { g.stun = 3; g.v = 0; hard = Math.max(hard, Math.min(1, rel / 9)); } }
+    const ux = dx / d, uz = dz / d, fixed = !!blocked(g, ux * Math.max(.1, over), uz * Math.max(.1, over)), w = fixed ? 1 : g.kind.mass / (g.kind.mass + 3400), rel = car.vx * ux + car.vz * uz - (g.v * (sg * ux - cg * uz) + g.px * ux + g.pz * uz); { const e = over * (1 - w); g.x += ux * e; g.x0 += ux * e; g.z += uz * e; g.z0 += uz * e; if (g.still) { g.sx = g.x; g.sz = g.z; g.slides = true; } } car.x -= ux * over * w; car.z -= uz * over * w;
+    if (rel > 0) {
+      const J = rel * w * 1.1, K = fixed ? 0 : rel * (1 - w) * 1.1; car.vx -= ux * J; car.vz -= uz * J; car.w = (car.w || 0) - J * f * (c * ux + s * uz) * .245; if (rel > 1) { if (g.v) { g.px += sg * g.v; g.pz -= cg * g.v; g.v = 0; } g.stun = 3; g.spin = clamp(g.spin + K * q * (cg * ux + sg * uz) * 12 / (g.len ** 2 + g.kind.wide ** 2), -2.6, 2.6); } g.px += ux * K; g.pz += uz * K;
+      if (rel > 1) hard = Math.max(hard, Math.min(1, rel / 9));
+    }
   }
   return hard;
 }
@@ -129,7 +142,7 @@ export function updateTraffic(dt, car, count) {
   near(count);
   if (Math.hypot(car.x - at[0], car.z - at[1]) > 90) fillTraffic(car, count); at = [car.x, car.z];   // the player was put somewhere else
   while (agents.length > count + 6) drop(agents.reduce((a, b) => Math.hypot(a.x - car.x, a.z - car.z) > Math.hypot(b.x - car.x, b.z - car.z) ? a : b));
-  if (agents.length < count) spawn(car, !clock); late = Math.min(late + dt, STEP * 3); while (late >= STEP) { late -= STEP; step(STEP, car); } const hard = touch(car), t = late / STEP;
+  if (agents.length < count) spawn(car, !clock); late = Math.min(late + dt, STEP * 3); while (late >= STEP) { late -= STEP; step(STEP, car); } const hard = touch(car), t = late / STEP; for (const l of parked.values()) for (const g of l) if (g.slides) slide(g, dt);
   for (const g of agents) { g.sx = g.x0 + (g.x - g.x0) * t; g.sz = g.z0 + (g.z - g.z0) * t; g.sh = g.h0 + Math.atan2(Math.sin(g.h - g.h0), Math.cos(g.h - g.h0)) * t; g.y = g.y0 + (g.y1 - g.y0) * t; g.pitch = g.p0 + (g.p1 - g.p0) * t; }
   return hard;
 }

@@ -119,7 +119,7 @@ export function initVehicles() {
 // ---------- parked ones, in groups a street layer can take away again; keep them off the lanes, traffic does not steer around them
 export function addParked(group, kind, x, y, z, h, look = 0) {
   const k = typeof kind === 'string' ? KINDS.find(q => q.name === kind) : KINDS[kind], s = Math.sin(h), c = Math.cos(h), a = k.len * .32, b = k.wide * .42, at = (f, r) => surface(x + s * f + c * r, z - c * f + s * r, y + 1), F = at(a, 0), B = at(-a, 0), R = at(0, b), L = at(0, -b);
-  const g = { kind: k, len: k.len, x, z, h, sx: x, sz: z, sh: h, y, look, v: 0, pitch: Math.atan2(F - B, a * 2), tilt: Math.atan2(R - L, b * 2) + (k.name === 'motorbike' ? .15 : 0), still: true }; if (!parked.has(group)) parked.set(group, []); parked.get(group).push(g); return g;
+  const g = { kind: k, len: k.len, x, z, h, sx: x, sz: z, sh: h, y, look, v: 0, px: 0, pz: 0, spin: 0, stun: 0, pitch: Math.atan2(F - B, a * 2), tilt: Math.atan2(R - L, b * 2) + (k.name === 'motorbike' ? .15 : 0), still: true }; if (!parked.has(group)) parked.set(group, []); parked.get(group).push(g); return g;
 }
 export const removeParked = group => parked.delete(group);
 

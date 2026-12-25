@@ -177,7 +177,7 @@ export function nearestRoad(x, z, r = 60, max = PATH - 1, test) {
 export const barangayAt = (x, z) => gridAt(W.ids, x, z);         // 0 is outside the city, else index + 1
 export const coverAt = (x, z) => gridAt(W.cover, x, z);          // 1 trees 2 grass 3 crops 4 built 5 bare 6 water
 // distance from a point to the closest wall; negative inside a building; i is its number in W.solid (map buildings come first). dir points out of the wall.
-// thin: also the garden walls, poles and stalls of js/street.js, which exist only near the player
+// thin: also the garden walls, poles and stalls of js/street.js, which exist only near the player; 'hard' leaves out what the jeepney can knock over
 export function wall(x, z, thin = true) {
   const B = W.bldB, c = B.cell(x, z), out = { d: 1e9, nx: 0, nz: 0, i: -1 }; if (c < 0) return out;
   for (let k = B.start[c]; k < B.start[c + 1]; k++) {
@@ -188,6 +188,6 @@ export function wall(x, z, thin = true) {
     }
     if (inside) { d = -d; nx = -nx; nz = -nz; } if (d < out.d) { out.d = d; out.nx = nx; out.nz = nz; out.i = B.items[k]; }
   }
-  const low = thin && W.thin.get(c); if (low) for (const [ax, az, bx, bz, r] of low) { const ex = bx - ax, ez = bz - az, t = clamp(((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1), 0, 1), qx = x - ax - t * ex, qz = z - az - t * ez, q = Math.hypot(qx, qz) || 1e-6; if (q - r < out.d) { out.d = q - r; out.nx = qx / q; out.nz = qz / q; out.i = -1; } }
+  const low = thin && W.thin.get(c); if (low) for (const o of low) { if (o.soft && thin === 'hard') continue; const [ax, az, bx, bz, r] = o, ex = bx - ax, ez = bz - az, t = clamp(((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1), 0, 1), qx = x - ax - t * ex, qz = z - az - t * ez, q = Math.hypot(qx, qz) || 1e-6; if (q - r < out.d) { out.d = q - r; out.nx = qx / q; out.nz = qz / q; out.i = -1; } }
   return out;
 }

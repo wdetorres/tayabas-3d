@@ -5,9 +5,12 @@ import { W, surface, wall, nearestRoad, barangayAt, hash } from '../js/world.js'
 import { car, input, place, drive } from '../js/drive.js';
 import { AIR } from '../js/light.js';
 import { BODY } from '../js/jeepney.js';
-import { plan, solids } from '../js/street.js';
+import { plan, solids, lightNear } from '../js/street.js';
+import { parked, updateTraffic } from '../js/traffic.js';
 // the poles, garden walls and parked vehicles of the whole map, which the page itself only keeps near the player; returns how to take them away again
-export function furnish() { const all = []; for (let i = Math.floor(W.x0 / 64); i < (W.x0 + W.bldB.nx * 64) / 64; i++) for (let j = Math.floor(W.z0 / 64); j < (W.z0 + W.bldB.nz * 64) / 64; j++) { const g = plan(i, j); let r; do r = g.next(); while (!r.done); all.push(...r.value.solids); } solids(all, true); return () => solids(all, false); }
+export function furnish() { const all = []; for (let i = Math.floor(W.x0 / 64); i < (W.x0 + W.bldB.nx * 64) / 64; i++) for (let j = Math.floor(W.z0 / 64); j < (W.z0 + W.bldB.nz * 64) / 64; j++) { const g = plan(i, j); let r; do r = g.next(); while (!r.done); all.push(...r.value.solids.filter(q => !q.soft)); } solids(all, true); return () => solids(all, false); }
+import { props } from '../js/props.js';
+import { people } from '../js/people.js';
 export function run(routes = 150, seconds = 40, seed = 1, top = 7) {
   const joins = new Map(); for (const o of W.ways) if (o.c < 7) for (let i = 0; i < o.p.length; i += 3) { const k = W.key(o.p[i], o.p[i + 1]); (joins.get(k) || joins.set(k, []).get(k)).push([o, i / 3]); }
   const town = W.ways.filter(o => o.c < 7 && o.len > 40 && barangayAt(o.p[0], o.p[1])), out = { routes: 0, km: 0, stuck: [], trapped: [], sunk: [], floating: [], inWall: [], nan: 0, fastest: 0, offRoad: 0, steps: 0 };
@@ -19,7 +22,7 @@ export function run(routes = 150, seconds = 40, seed = 1, top = 7) {
       while (at < path.length - 1 && Math.hypot(path[at][0] - car.x, path[at][1] - car.z) < 3.4 + Math.abs(car.speed) * .3) at++; if (at >= path.length - 1) break;
       const a = Math.atan2(path[at][0] - car.x, -(path[at][1] - car.z)) - car.h, e = Math.atan2(Math.sin(a), Math.cos(a)), aim = Math.max(2, top / (1 + Math.abs(e) * 5)); input.left = e < 0 ? Math.min(1, -e * 3) : 0; input.right = e > 0 ? Math.min(1, e * 3) : 0; input.up = car.speed < aim ? 1 : 0; input.down = car.speed > aim + 3 ? 1 : 0;
       drive(1 / 30); out.steps++; out.km += Math.abs(car.speed) / 30000; out.fastest = Math.max(out.fastest, car.speed); if (!(car.x + car.z + car.y + car.speed + car.h > -1e9)) { out.nan++; break; }
-      const g = surface(car.x, car.z, car.y + 1.2), here = [Math.round(car.x), Math.round(car.z), o.name || 'unnamed']; if (car.y < g - .3) out.sunk.push(here); if (car.y > g + 1.2 && !car.air) out.floating.push([...here, +(car.y - g).toFixed(1)]); if (wall(car.x, car.z).d < -.2) out.inWall.push(here); if (car.road && car.road.d > car.road.way.hw + 2 || !car.road) out.offRoad++;
+      const g = surface(car.x, car.z, car.y + 1.2), here = [Math.round(car.x), Math.round(car.z), o.name || 'unnamed']; if (car.y < g - .3) out.sunk.push(here); if (car.y > g + 1.2 && !car.air) out.floating.push([...here, +(car.y - g).toFixed(1)]); if (wall(car.x, car.z, 'hard').d < -.2) out.inWall.push(here); if (car.road && car.road.d > car.road.way.hw + 2 || !car.road) out.offRoad++;
       slow = Math.abs(car.speed) < .6 ? slow + 1 : 0; if (slow > 90) { out.stuck.push([Math.round(car.x), Math.round(car.z), nearestRoad(car.x, car.z)?.way.name || 'unnamed', +wall(car.x, car.z).d.toFixed(1), +(nearestRoad(car.x, car.z, 60, 6)?.d ?? 99).toFixed(1), at + '/' + path.length, +car.speed.toFixed(2)]); const X = car.x, Z = car.z; Object.assign(input, { up: 0, down: 1, left: 0, right: 0 }); for (let q = 0; q < 75; q++) drive(1 / 30); if (Math.hypot(car.x - X, car.z - Z) < 2) out.trapped.push([Math.round(X), Math.round(Z)]); break; }
     }
   }
@@ -31,7 +34,7 @@ function bumpers(tries) {
   const ways = W.ways.filter(o => o.c < 7 && o.len > 40 && barangayAt(o.p[0], o.p[1])), deep = [0, 0];
   for (let n = 0; n < tries; n++) {
     const o = ways[Math.floor(hash(n, 8) * ways.length)], back = n & 1, turn = (n >> 1) % 3; place(o.p[0], o.p[1], hash(n, 9) * 6.28); Object.assign(input, { up: back ? 0 : 1, down: back ? 1 : 0, left: turn === 1 ? 1 : 0, right: turn === 2 ? 1 : 0, hand: 0 });
-    for (let f = 0; f < 480; f++) { drive(1 / 60); const s = Math.sin(car.h), c = Math.cos(car.h); [[BODY.front, 0], [-BODY.back, 1]].forEach(([e, i]) => { for (let u = -.84; u < .9; u += .28) deep[i] = Math.max(deep[i], -wall(car.x + s * e + c * u, car.z - c * e + s * u).d); }); }
+    for (let f = 0; f < 480; f++) { drive(1 / 60); const s = Math.sin(car.h), c = Math.cos(car.h); [[BODY.front, 0], [-BODY.back, 1]].forEach(([e, i]) => { for (let u = -.84; u < .9; u += .28) deep[i] = Math.max(deep[i], -wall(car.x + s * e + c * u, car.z - c * e + s * u, 'hard').d); }); }
   }
   for (const k in input) input[k] = 0; return deep.map(d => +d.toFixed(2));
 }
@@ -40,7 +43,7 @@ function monkey(tries) {
   const ways = W.ways.filter(o => o.c < 7 && o.len > 40), t = { minutes: tries, sunk: 0, inWall: 0, nan: 0, trapped: 0, fastest: 0 };
   for (let n = 0; n < tries; n++) {
     const o = ways[Math.floor(hash(n, 77) * ways.length)]; place(o.p[0], o.p[1]);
-    for (let k = 0; k < 60; k++) { for (const [q, p] of [['up', .75], ['down', .2], ['left', .3], ['right', .3], ['hand', .12]]) input[q] = hash(n * 61 + k, q.length * 7 + q.charCodeAt(0)) < p ? 1 : 0; for (let f = 0; f < 60; f++) { drive(1 / 60); if (car.y < surface(car.x, car.z, car.y + 1.2) - .3) t.sunk++; if (wall(car.x, car.z).d < -.2) t.inWall++; if (!(car.x + car.y + car.z + car.h + car.pitch + car.roll > -1e9)) t.nan++; t.fastest = Math.max(t.fastest, Math.abs(car.speed) * 3.6); } }
+    for (let k = 0; k < 60; k++) { for (const [q, p] of [['up', .75], ['down', .2], ['left', .3], ['right', .3], ['hand', .12]]) input[q] = hash(n * 61 + k, q.length * 7 + q.charCodeAt(0)) < p ? 1 : 0; for (let f = 0; f < 60; f++) { drive(1 / 60); if (car.y < surface(car.x, car.z, car.y + 1.2) - .3) t.sunk++; if (wall(car.x, car.z, 'hard').d < -.2) t.inWall++; if (!(car.x + car.y + car.z + car.h + car.pitch + car.roll > -1e9)) t.nan++; t.fastest = Math.max(t.fastest, Math.abs(car.speed) * 3.6); } }
     const X = car.x, Z = car.z; let out = false; for (const p of [{ down: 1 }, { up: 1 }, { down: 1, left: 1 }, { up: 1, right: 1 }, { down: 1, right: 1 }, { up: 1, left: 1 }]) { for (const q in input) input[q] = p[q] || 0; for (let f = 0; f < 180; f++) drive(1 / 60); if (Math.hypot(car.x - X, car.z - Z) > 4) { out = true; break; } } if (!out) t.trapped++;
   }
   for (const k in input) input[k] = 0; t.fastest = Math.round(t.fastest); return t;
@@ -49,10 +52,28 @@ function cost(tries = 200) {                             // one 60 Hz frame of d
   const ways = W.ways.filter(o => o.c < 7 && o.len > 40), all = []; for (let n = 0; n < tries; n++) { const o = ways[Math.floor(hash(n, 31) * ways.length)]; place(o.p[0], o.p[1]); input.up = 1; input.left = n % 3 ? 0 : 1; const t0 = performance.now(); for (let f = 0; f < 120; f++) drive(1 / 60); all.push((performance.now() - t0) / 120); }
   input.up = input.left = 0; return +all.sort((a, b) => a - b)[tries >> 1].toFixed(4);
 }
+// drives into the light things in front of the shops: how far they end up from their place, how close they come to anybody, whether they lie still
+export function knocks(speed = 9, spots = [[57, -127], [6, -172], [330, 13], [120, -60], [-60, -150]]) {
+  const far = [], out = { knocked: 0, awake: 0, inWall: 0, onSomebody: 0 };
+  for (const [X, Z] of spots) { place(X, Z); for (let i = 0; i < 90; i++) drive(1 / 60); for (const p of props.near().slice(0, 14)) {
+    place(X, Z); for (let i = 0; i < 40; i++) drive(1 / 60); const o = p.slot, r = nearestRoad(p.x, p.z, 12, 7); if (!o || !r) continue; const h = Math.atan2(r.dx, -r.dz), s = Math.sin(h), c = Math.cos(h), w = wall(p.x, p.z), x = p.x + w.nx * .8 - s * 6, z = p.z + w.nz * .8 + c * 6; if (wall(x, z).d < 1 || wall(x + s * 3, z - c * 3).d < 1) continue;
+    Object.assign(car, { x, z, h, y: surface(x, z), vx: s * speed, vz: -c * speed, vy: 0, w: 0 }); input.up = .5; for (let i = 0; i < 270; i++) { if (i === 60) { input.up = 0; input.down = 1; } drive(1 / 60); if (car.speed < .3) input.down = 0; if (o.t >= 0 && o.at === p) for (const q of people.list) if (Math.hypot(q.x - o.x, q.z - o.z) < .3) out.onSomebody++; }
+    input.up = input.down = 0; if (o.t < 0 || o.at !== p) continue; out.knocked++; far.push(Math.hypot(o.x - p.x, o.z - p.z)); if (o.t < 90) out.awake++; if (wall(o.x, o.z).d < 0) out.inWall++;
+  } }
+  far.sort((a, b) => a - b); return { ...out, middle: +(far[far.length >> 1] || 0).toFixed(1), farthest: +(far.at(-1) || 0).toFixed(1) };
+}
+// drives at the things of the street layer and at parked vehicles around the player: each must give way. Run it some seconds after the page has loaded
+export function scatter(speed = 8) {
+  const X0 = car.x, Z0 = car.z, all = []; for (const [i, j] of [[-30, -30], [30, -30], [-30, 30], [30, 30], [0, 0]]) for (const p of lightNear(X0 + i, Z0 + j)) for (const q of p.c.loose) if (!all.includes(q)) all.push(q); const out = { light: 0, stayed: [], parked: 0, stoppedBy: [], inWall: 0 };
+  const run = (x, z, r0) => { const r = nearestRoad(x, z, 12, 7), w = wall(x, z, false); if (!r) return 0; const h = Math.atan2(r.dx, -r.dz), s = Math.sin(h), c = Math.cos(h), k = Math.max(.35, 1.1 - w.d), X = x + w.nx * k, Z = z + w.nz * k; for (let u = -9; u < 5; u++) for (const e of [-.9, 0, .9]) if (wall(X + s * u + c * e, Z - c * u + s * e, 'hard').d < .1) return 0; const X1 = X - s * 5.5, Z1 = Z + c * 5.5; if ([...parked.values()].flat().some(g => Math.hypot(g.x - X1, g.z - Z1) < 4.5)) return 0; Object.assign(car, { x: X - s * 5.5, z: Z + c * 5.5, h, vx: s * speed, vz: -c * speed, vy: 0, w: 0, y: surface(X - s * 5.5, Z + c * 5.5) }); input.up = .6; let lost = 0, met = false; for (let i = 0; i < 50; i++) { drive(1 / 60); const v = Math.hypot(car.vx, car.vz), S = Math.sin(car.h), K = Math.cos(car.h), f = (x - car.x) * S - (z - car.z) * K, l = (x - car.x) * K + (z - car.z) * S; met ||= f < 2.7 && f > -3.9 && Math.abs(l) < .85 + r0; updateTraffic(1 / 60, car, 0); lost += v - Math.hypot(car.vx, car.vz); } input.up = 0; return met && [lost / speed]; };       // only what the vehicle itself cost: a pole behind it may stop the jeepney
+  for (const p of all) { if (p.gone || Math.hypot(p.x - X0, p.z - Z0) > 60) continue; if (!run(p.x, p.z, 0)) continue; out.light++; if (!p.gone) out.stayed.push([p.kin, Math.round(p.x), Math.round(p.z)]); }
+  for (const g of [...parked.values()].flat()) { if (Math.hypot(g.x - X0, g.z - Z0) > 60) continue; const at = [Math.round(g.x), Math.round(g.z)], low = run(g.x, g.z, .3); if (!low) continue; out.parked++; if (low[0] > (g.kind.mass < 700 ? .4 : .9)) out.stoppedBy.push([g.kind.name, +low[0].toFixed(2), ...at, +wall(g.x, g.z, 'hard').d.toFixed(2)]); if (wall(g.x, g.z, false).d < 0) out.inWall++; }
+  place(X0, Z0); return out;
+}
 export function soak(seeds = 6, routes = 150) {
   const clear = furnish();
   const rain = AIR.uWet.value, out = { runs: [], routes: 0, sunk: 0, inWall: 0, nan: 0, trapped: 0, stuck: 0, floating: 0 };
-  for (const wet of [0, 1]) for (const top of [7, 16]) { AIR.uWet.value = wet; const t = { wet, top, km: 0, stuck: 0, trapped: 0, where: [] }; for (let s = 1; s <= seeds; s++) { const r = run(routes, 40, s, top); out.routes += r.routes; out.nan += r.nan; for (const k of ['sunk', 'inWall', 'trapped', 'stuck', 'floating']) out[k] += r[k].n; t.km += r.km; t.stuck += r.stuck.n; t.trapped += r.trapped.n; t.where.push(...r.trapped.first); } t.km = Math.round(t.km); out.runs.push(t); }
+  for (const wet of [0, 1]) for (const top of [7, 16]) { AIR.uWet.value = wet; const t = { wet, top, km: 0, stuck: 0, trapped: 0, where: [] }; for (let s = 1; s <= seeds; s++) { const r = run(routes, 40, s, top); out.routes += r.routes; out.nan += r.nan; for (const k of ['sunk', 'inWall', 'trapped', 'stuck', 'floating']) out[k] += r[k].n; t.km += r.km; t.stuck += r.stuck.n; t.trapped += r.trapped.n; t.where.push(...r.trapped.first); (out.walls ||= []).push(...r.inWall.first); } t.km = Math.round(t.km); out.runs.push(t); }
   out.msPerFrame = cost(); AIR.uWet.value = 0; out.bumpers = bumpers(300); AIR.uWet.value = .5; out.monkey = monkey(seeds * 10); AIR.uWet.value = rain; clear();
   const m = out.monkey; out.ok = !(out.sunk + out.inWall + out.nan + m.sunk + m.inWall + m.nan) && out.trapped <= 2 && Math.max(...out.bumpers) <= .15 && out.msPerFrame <= .05; return out;
 }

@@ -7,7 +7,7 @@ const cpu = () => process.cpuUsage().user / 1000;            // own time only, s
 // how deep the outlines of two vehicles lie in each other, along the axis that separates them best
 const depth = (a, b) => { const X = b.sx - a.sx, Z = b.sz - a.sz; if (X * X + Z * Z > 64) return 0; let best = 9; for (const h of [a.sh, a.sh + Math.PI / 2, b.sh, b.sh + Math.PI / 2]) { const u = Math.sin(h), v = -Math.cos(h), r = q => Math.abs(u * Math.sin(q.sh) - v * Math.cos(q.sh)) * q.len / 2 + Math.abs(u * Math.cos(q.sh) + v * Math.sin(q.sh)) * q.kind.wide / 2; best = Math.min(best, r(a) + r(b) - Math.abs(X * u + Z * v)); } return best; };
 const away = (x, z) => ({ x, z, h: 0, vx: 0, vz: 0, speed: 0 }), dt = 1 / 30;
-for (const [place, x, z] of [['plaza', 0, 0], ['Calumpang', -3200, 7300], ['rural', 3986, 2045]]) {
+for (const [place, x, z] of [['plaza', 0, 0], ['Calumpang', -3220, 7300], ['rural', 3986, 2045]]) {
   const real = away(x, z), n = T.wanted(real, false, 1); T.fillTraffic(real, n); let jam = 0, seen = 0, over = 0, speed = 0, worst = 0, cost = 0, bad = 0, slide = 0, all = 0; const axle = new Map();
   for (let k = 0; k < 30 * 600; k++) {
     real.x = x; real.z = z; const a = cpu(); T.updateTraffic(dt, real, n); const c = cpu() - a; cost += c; worst = Math.max(worst, c);
