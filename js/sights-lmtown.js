@@ -5,7 +5,7 @@ import { W, height } from './world.js';
 import { roadAt } from './roads.js';
 import { hex } from './kit.js';
 import { Q } from './light.js';
-import { Mason, opening, cutout, rim, LIME, BLOCK, TRIM, WOOD, SHEET, CAPIZ, DARK, PAVE, PAINT, GLOW } from './masonry.js';
+import { Mason, opening, cutout, rim, LIME, BLOCK, TRIM, WOOD, SHEET, CAPIZ, DARK, PAVE, PAINT, GLOW, BOND } from './masonry.js';
 
 export const lamps = [];                                                     // lamp heads [x, y, z] in world metres, for lampLight(); filled when the sights are made
 const { sin, cos, PI, hypot, min, max, floor, ceil, abs } = Math, TAU = PI * 2;
@@ -105,7 +105,7 @@ export function carpet(m, ring, col, { up = .05, step = 1.2, scale = 1, type = P
 
 // ==================== Casa Comunidad de Tayabas: stone below, a wide wooden storey above, pale blue window hoods. Colours as in the street in 2024
 const CE = [69.8, -1.6], CN = [47.5, -20], CASA = () => [CE[0], height(...CE) + .24, CE[1], facing(CE, CN)];
-const EARTH = hex('#8b8071'), DARKSTONE = hex('#67635b'), BEAM = hex('#55302a'), CREAM = hex('#f3ead6'), TEAL = hex('#8dbdd9'), BLUE = hex('#5da3dc'), NAVY = hex('#2d4f93'), SHEETY = hex('#574039'), PLASTER = hex('#cfc0a0'), BRICK = hex('#7f4c3d'), YELLOW = hex('#d2ac1c'), ROAD = hex('#77756f');
+const EARTH = hex('#8b8071'), DARKSTONE = hex('#67635b'), BEAM = hex('#55302a'), CREAM = hex('#f3ead6'), TEAL = hex('#8dbdd9'), BLUE = hex('#5da3dc'), NAVY = hex('#2d4f93'), SHEETY = hex('#574039'), PLASTER = hex('#cfc0a0'), BRICK = hex('#7f4c3d'), YELLOW = hex('#d2ac1c'), ROAD = hex('#aaa69b');
 const plan = m => [[0, 0], [...local(m, ...CN)], [...local(m, 25.9, 7)], [...local(m, 46.7, 24.2)]];          // roof outline: street corner, north corner, west, south
 // long timber wall in the frame of along(): x runs with the roof edge, the wall stands .7 behind it
 const ZW = -.7, SILL = 5.92, HEAD = 8;
@@ -192,7 +192,7 @@ const street = m => { const q = inset(plan(m), 1.62); return { Wd: (x, z) => { c
 function* casaWalk(m) {
   const { Wd, S, E, N } = street(m), line = [], out = (p, r, a) => { const l = hypot(r[0] - p[0], r[1] - p[1]), n = [-(r[1] - p[1]) / l, (r[0] - p[0]) / l], c = times(ceil(l / 1.2) + 1, i => i / ceil(l / 1.2)); for (const t of c) line.push([lerp(p[0], r[0], t), lerp(p[1], r[1], t), ...n]); return n; };
   const n0 = out([lerp(E[0], S[0], .97), lerp(E[1], S[1], .97)], E), n1 = [0, 1]; for (let i = 1; i < 7; i++) { const t = i / 7, v = unit([lerp(n0[0], n1[0], t), 0, lerp(n0[1], n1[1], t)]); line.push([...E, v[0], v[2]]); } const k0 = line.length - 6; out(E, N);
-  const map = line.map(([x, z, nx, nz]) => { const a = Wd(x, z), b = Wd(x + nx, z + nz); return [...a, b[0] - a[0], b[1] - a[1]]; }), wide = i => i < k0 ? 3.3 : 3.3 + (i - k0) * 1.2; if (m.lo) W.flush = map.slice(0, k0 + 4).map(p => { const t = kerbAt(p, .4); return [p[0] + p[2] * t, p[1] + p[3] * t, 2]; }); walk(m, map.map((p, i) => [...p, 0, i < k0 + 6 ? wide(i) : 99]), BRICK, [YELLOW], { up: UP }); walk(m, map.slice(0, k0 + 4).map((p, i) => [...p, wide(i) - .4]), ROAD, [ROAD], { up: .05, over: .5, type: LIME, scale: 1 });   // the street is wider here than in the map data
+  const map = line.map(([x, z, nx, nz]) => { const a = Wd(x, z), b = Wd(x + nx, z + nz); return [...a, b[0] - a[0], b[1] - a[1]]; }), wide = i => i < k0 ? 3.3 : 3.3 + (i - k0) * 1.2; if (m.lo) W.flush = map.slice(0, k0 + 4).map(p => { const t = kerbAt(p, .4); return [p[0] + p[2] * t, p[1] + p[3] * t, 2]; }); walk(m, map.map((p, i) => [...p, 0, i < k0 + 6 ? wide(i) : 99]), hex('#8a6558'), times(20, i => abs(i * 4 - k0) < 6 ? YELLOW : hex('#a8a498')), { up: UP, type: BOND, scale: 1 }); walk(m, map.slice(0, k0 + 4).map((p, i) => [...p, wide(i) - .4]), ROAD, [ROAD], { up: .05, over: .5, type: TRIM, scale: 1 });   // the street is wider here than in the map data
 }
 function* casaStreet(m) {
   // a row of five-lantern lamps near the kerb and clipped trees in tubs between the windows
@@ -216,7 +216,7 @@ function* glorietta1(m) {
 }
 function* patioRail(m) {
   // the patio's white balustrade along Rizal and Legaspi Street, a lamp on every pier and a stone threshold in the wide gap (the ground here is level, the real patio lies four steps higher)
-  const at = p => local(m, ...p), run = (p, q, P, gap) => m.along(p, q, l => { const f = x => soil(m, x, 0), S = [[.7, 0], [1, .35], [.42, .72], [.7, 1]]; m.age = .05; m.damp = 1; m.ground = m.o[1] + f(l / 2); P.map(x => min(x, l)).forEach((x, i, P) => { const y = f(x); if (gap || i && i < P.length - 1) { m.box(x - .24, x + .24, y - .4, y + 1.5, -.24, .24, CHALK, PAINT, .15, 'fblr'); m.box(x - .3, x + .3, y + 1.5, y + 1.6, -.3, .3, CHALK, PAINT, .2, 'fblrtu'); lampPost(m, x, y + 1.15, 0, PI / 2, CHALK, 1.75, 2); } if (!i) return; const p = P[i - 1], z = f(p), t = max(y, z); if (gap?.includes(i)) { m.box(p + .24, x - .24, t - .6, t + .14, -.5, .5, hex('#a8a297'), TRIM, .3, 'fbt'); return; }
+  const at = p => local(m, ...p), run = (p, q, P, gap) => m.along(p, q, l => { const f = x => soil(m, x, 0), S = [[.7, 0], [1, .35], [.42, .72], [.7, 1]]; m.age = .05; m.damp = 1; m.ground = m.o[1] + f(l / 2); P.map(x => min(x, l)).forEach((x, i, P) => { const y = f(x); if (gap || i && i < P.length - 1) { m.box(x - .24, x + .24, y - .4, y + 1.5, -.24, .24, CHALK, PAINT, .15, 'fblr'); m.box(x - .3, x + .3, y + 1.5, y + 1.6, -.3, .3, CHALK, PAINT, .2, 'fblrtu'); lampPost(m, x, y + 1.15, 0, PI / 2, CHALK, 1.75, 2); } if (!i) return; const p = P[i - 1], z = f(p), t = max(y, z); if (gap?.includes(i)) { m.box(p + .24, x - .24, t - .6, t + .14, -.5, .5, hex('#7d574a'), TRIM, .4, 'fbt'); m.box(p + .24, x - .24, t - .6, t + .07, .5, .95, hex('#7d574a'), TRIM, .4, 'fbt'); return; }
     m.box(p + .24, x - .24, min(y, z) - .4, t + .6, -.12, .12, CHALK, PAINT, .2, 'fbt'); m.box(p + .24, x - .24, t + .6, t + .68, -.16, .16, CHALK, PAINT, .2, 'fbtu'); vases(m, p + .3, x - .3, t + .68, 0, .6, Math.round((x - p) / .32), TAUPE, .1, { back: true, prof: S }); m.box(p + .24, x - .24, t + 1.28, t + 1.4, -.15, .15, CHALK, PAINT, .2, 'fbtu'); }); });
   run(at(KNEE), at(CURB), [0, 2.9, 5.7, 8.6, 11.8, 15, 18.2, 21.4, 24.6, 27.7, 99], [4, 5]); yield; run(at(GATE), at(KNEE), [0, 3.4, 6.8, 10.2, 13.6, 17, 99]);
 }
@@ -227,9 +227,12 @@ function* patioRoofs(m) {
   const R = at([[9.9, -27], [18, -20.5], [14.7, -16.4], [6.6, -22.9]].map(([x, z]) => [x - .3, z + .4])), y = max(...R.map(low)), a = mid([R[0], R[3]]), b = mid([R[1], R[2]]); m.age = .08; m.ground = m.o[1] + y - .3; m.damp = 1; m.hip([...R].reverse(), y + 2.95, [lerp(a[0], b[0], .24), lerp(a[1], b[1], .24)], [lerp(a[0], b[0], .76), lerp(a[1], b[1], .76)], y + 4.3, hex('#c04a3c'), { over: .7, fascia: [.2, WHITE], soffit: WHITE });
   R.forEach((p, i) => m.along(R[(i + 1) % 4], p, l => { const D = [PAINT, DOOR], J = { jamb: [PAINT, WALL] }, door = x => opening(x, y, .9, 2.1, .12, { rise: 0, fill: D, ...J }), win = (x, w) => opening(x, y + .95, w, 1.15, .12, { rise: 0, fill: [PAINT, hex('#4a4038')], ...J }), H = l > 7 ? [win(1.3, 1), door(3), win(4.9, 1.4), door(7), door(8.7)] : [win(l / 2, 1.2)]; m.wall(0, l, y - 1.2, y + 2.95, 0, WALL, PAINT, { holes: H, wear: .2 }); if (!m.lo) for (const h of H) m.sweep(rim(h), [[0, 0], [0, .04], [.08, .04], [.08, 0]], 0, DOOR, PAINT, { face: true, wear: .1 }); }));
 }
+const RIM = [[48.3, -19.4], KNEE, GATE, [6, -23], [14.5, -14.5], [35.7, -2.9]], TURN = -1;
 function* gloriettaYard(m) {
-  m.age = 0; m.ground = -1e9; carpet(m, [[48.3, -19.4], KNEE, GATE, [6, -23], [14.5, -14.5], [35.7, -2.9]], hex('#9d9a90'), { type: LIME, wear: .1, step: 1.6 });
-  for (const r of [[CURB, KNEE, [21.6, -43.4], [45.8, -24.3]], [KNEE, GATE, [-1.3, -39], [17.3, -47.3], [21.6, -43.4]]]) carpet(m, r, ROAD, { type: LIME, wear: .1, step: 1.6 }); if (m.lo) return;   // rings of grey paving between white lines
-  const n = 40, P = (i, r) => { const t = i / n * TAU, x = sin(t) * r, z = cos(t) * r; return [x, soil(m, x, z) + .062, z]; }; for (const [a, b, c] of [[2.6, 4.5, '#8b8983'], [4.5, 4.62, '#dedcd4'], [4.62, 5.5, '#77766f'], [5.5, 5.62, '#dedcd4'], [5.62, 6.3, '#8b8983'], [6.3, 6.42, '#dedcd4']]) for (let i = 0; i < n; i++) { const q = [P(i, a), P(i, b), P(i + 1, b), P(i + 1, a)]; m.quad(...q, hex(c), b - a > .2 ? PAVE : PAINT, .2, null, q.map(p => [p[0] * 1.6, p[2] * 1.6])); }
+  m.age = 0; m.ground = -1e9; carpet(m, RIM, hex('#96938b'), { type: BOND, wear: .25, step: 1.6 });
+  for (const r of [[CURB, KNEE, [21.6, -43.4], [45.8, -24.3]], [KNEE, GATE, [-1.3, -39], [17.3, -47.3], [21.6, -43.4]]]) carpet(m, r, ROAD, { type: TRIM, wear: .12, step: 1.6 }); if (m.lo) return;   // interlocking pavers with white lines: rings round the kiosk, then waves
+  const n = 48, on = (x, z) => { const [a, b] = m.world(x, 0, z).filter((_, i) => i !== 1); return RIM.every(([p, q], i) => { const [e, f] = RIM[(i + 1) % RIM.length]; return ((e - p) * (b - q) - (f - q) * (a - p)) * TURN > .4 * hypot(e - p, f - q); }); };
+  for (const [R, w, k, v] of [[4.5, .13, 0, 0], [5.5, .13, 0, 0], [6.5, .13, 0, 0], [8.6, .16, 6, .45], [9.4, .16, 6, .45], [12.4, .16, 9, .6], [13.3, .16, 9, .6], [16.8, .16, 12, .7], [21, .16, 15, .8]]) { const c = k ? n * 3 : n, P = (i, e) => { const t = i / c * TAU, r = R + sin(t * k) * v + e, x = sin(t) * r, z = cos(t) * r; return [x, soil(m, x, z) + .062, z]; }; for (let i = 0; i < c; i++) { const q = [P(i, 0), P(i, w), P(i + 1, w), P(i + 1, 0)]; if (on(q[0][0], q[0][2]) && on(q[2][0], q[2][2])) m.quad(...q, hex('#cfccc2'), PAINT, .5); } }
+  const wood = hex('#6e3f31'); for (const t of [.5, 1.35, 2.2, 4.0, 4.85, 5.7]) { const x = sin(t) * 7.5, z = cos(t) * 7.5; if (!on(x, z)) continue; m.in(x, soil(m, x, z), z, t); for (const e of [-.62, .62]) { m.box(e - .05, e + .05, 0, .44, -.2, .2, IRON, PAINT, .2, 'fblr'); m.box(e - .04, e + .04, .44, .9, -.24, -.18, IRON, PAINT, .2, 'fblr'); } for (const d of [-.17, 0, .17]) m.box(-.85, .85, .44, .49, d - .07, d + .07, wood, WOOD, .4, 'fblrtu'); for (const y of [.6, .78]) m.box(-.85, .85, y, y + .12, -.19, -.15, wood, WOOD, .4, 'fblrtu'); m.out(); }
 }
 export const glorietta = () => sight('glorietta', [GL[0], height(...GL) + .02, GL[1], .576], [glorietta1, patioRail, patioRoofs, gloriettaYard]);

@@ -125,12 +125,12 @@ const SKIN = /* glsl */`
     else {
       float s=m==0?1.:.45; c*=(1.+(a.r-.5)*.30*s)*(1.+(b.r-.5)*.16*s)*(1.+(b.g-.5)*.10*gr)*F.rgb; NT.xy+=bp.xy*.15*s*fine+bp.zw*.14*gr+fn*F.a;
       float cr=(1.-smoothstep(.0,.004+px.y*.4,abs(a.a+(b.g-.5)*.05-.5)))*smoothstep(.56,.66,b.r)*smoothstep(.45,.6,a.r)*age*fine; c*=1.-.45*cr;
-      float ch=smoothstep(0.,.018+px.y*.6,a.r*.5+b.r*.5+(F.g-1.)*.12+.10*smoothstep(1.1,0.,v)-(.94-.27*age)); c=mix(c,vec3(.235,.225,.20)*(.75+.5*b.g),ch*.9); c*=1.-.5*ch*(1.-ch)*4.*fine; RG=.86; if(m==1) c*=1.-.22*comb(v,1.22,.01,px.y)*fine; }
+      float ch=smoothstep(0.,.018+px.y*.6,a.r*.5+b.r*.5+(F.g-1.)*.12+.10*smoothstep(1.1,0.,v)-(.94-.27*age)); ch*=smoothstep(.12,.45,age); c=mix(c,vec3(.235,.225,.20)*(.75+.5*b.g),ch*.9); c*=1.-.5*ch*(1.-ch)*4.*fine; RG=.86; if(m==1) c*=1.-.22*comb(v,1.22,.01,px.y)*fine; }
     // age: black streaks from the eave, grime and moss at the foot, dust
     float run=smoothstep(.46,.74,tS*.6+tR*.4)*exp(-d/(.30+1.5*age))*(1.-.5*F.a); float A=smoothstep(.12,.75,age)*(blank?1.45:1.), hang=.7+1.5*age, damp=0.; bool low=v<.9; vec2 lk=vec2(.45,low?1.11:1./hang);
     if(m<3&&v>0.&&(low||d<hang)){ vec4 l=leak(vec2(q.x*.45+H(B,182u),low?v*1.11:1.-d/hang),dx*lk,dy*lk); if(low) damp=l.a; else run=max(run,mix(l.r,l.g,smoothstep(.45,.55,a.a))*smoothstep(1.,.75,d/hang)*(1.1+.25/(.2+A))); }
     float mo=m<3||m==7?max(A,.22)*clamp((a.r-.42)*2.4+smoothstep(1.3,0.,v)*.5+smoothstep(1.4,0.,d)*.4,0.,1.):0.; mo=max(0.,mo-.07); if(mo>0.&&PF>0.){ vec4 M=photo(1,q*.38+3.1,dx*.38,dy*.38); mo*=PF*M.a; c*=mix(vec3(1.),M.rgb,mo); NT.xy+=PN*mo; }
-    c=mix(c,vec3(.042,.042,.033),clamp(run*.62*A,0.,.8)); float foot=smoothstep(.75,0.,v+(a.r-.5)*1.1); c=mix(c,vec3(.060,.060,.038),max(foot*(1.-.4*F.a),damp*.8)*(.18+.42*A)); c=mix(c,mix(vec3(.055,.070,.028),c,.35),smoothstep(.60,.78,a.r*.6+b.a*.4+foot*.10)*A*.55);
+    c=mix(c,vec3(.042,.042,.033),clamp(run*.62*A,0.,.8)); float foot=smoothstep(.75,0.,v+(a.r-.5)*1.1); c=mix(c,vec3(.060,.060,.038),max(foot*(1.-.4*F.a),damp*.8)*(.26+.44*A)); c=mix(c,mix(vec3(.055,.070,.028),c,.35),smoothstep(.60,.78,a.r*.6+b.a*.4+foot*.20)*max(A,.30*foot)*.70);
     if(v<0.){ c=mix(c,vec3(.17,.165,.14)*(.6+.8*a.r)*(.85+.3*b.r)*F.rgb,.92); c*=1.-.25*comb(v,.6,.012,px.y); NT=vec3(bp.xy*.15*fine+fn*F.a,1.); MT=0.; RG=.9; }                       // the footing below the floor
     if(top>0.) AOD*=1.-.42*smoothstep(1.0,0.,d); AOD*=1.-.22*smoothstep(.5,0.,abs(v)); K=c; }`;
 const HOLE = /* glsl */`

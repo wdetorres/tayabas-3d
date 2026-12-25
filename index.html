@@ -12,7 +12,7 @@
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="3D map of Tayabas City. Arrow keys move the map, plus and minus zoom, comma and period turn it."></canvas>
+<canvas id="view" tabindex="0" aria-label="3D map of Tayabas City. Arrow keys move the map, plus and minus zoom, comma and period turn it, page up and page down tilt it."></canvas>
 <div id="labels" aria-hidden="true"></div>
 
 <div id="map-ui" hidden>
@@ -32,7 +32,7 @@
       <p id="card-sub"></p>
       <p id="card-body"></p>
       <p id="card-note"></p>
-      <button id="card-drive" class="go" type="button">Drive from here</button>
+      <button id="card-drive" class="go" type="button">Drive here</button>
     </section>
     <nav id="places" aria-label="Landmarks"><h2>Landmarks</h2><div id="place-list"></div></nav>
   </header>
@@ -41,8 +41,8 @@
     <button id="north" type="button" aria-label="Turn north up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 10H7z" fill="#c7372b"/><path d="M12 22l5-10H7z" fill="#8b9a92"/></svg></button>
     <button id="zoom-in" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     <button id="zoom-out" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-    <select class="hour" aria-label="Time and weather"><option value="morning">Morning</option><option value="noon">Noon</option><option value="afternoon" selected>Afternoon</option><option value="golden">Sunset</option><option value="night">Night</option><option value="overcast">Cloudy</option><option value="rain">After rain</option></select>
-    <button id="tilt" type="button">Tilt</button>
+    <select class="hour" aria-label="Time and weather"><option value="dawn" selected>Early</option><option value="morning">Morning</option><option value="noon">Noon</option><option value="afternoon">Afternoon</option><option value="golden">Sunset</option><option value="night">Night</option><option value="overcast">Cloudy</option><option value="rain">After rain</option></select>
+    <button id="flat" type="button" aria-label="See the map from straight above">2D</button>
     <button id="whole" type="button">Whole city</button>
     <button id="about-open" type="button">About</button>
   </div>
@@ -54,10 +54,10 @@
 <div id="drive-ui" hidden>
   <div id="street-sign"><strong id="street"></strong><span id="where"></span></div>
   <div id="drive-tools" role="group" aria-label="Driving">
-    <select class="hour" aria-label="Time and weather"><option value="morning">Morning</option><option value="noon">Noon</option><option value="afternoon" selected>Afternoon</option><option value="golden">Sunset</option><option value="night">Night</option><option value="overcast">Cloudy</option><option value="rain">After rain</option></select>
+    <select class="hour" aria-label="Time and weather"><option value="dawn" selected>Early</option><option value="morning">Morning</option><option value="noon">Noon</option><option value="afternoon">Afternoon</option><option value="golden">Sunset</option><option value="night">Night</option><option value="overcast">Cloudy</option><option value="rain">After rain</option></select>
     <button id="sound" type="button">Sound on</button>
     <button id="ride" type="button">Ride: Tricycle</button>
-    <button id="cam" type="button">View: Behind</button>
+    <button id="cam" type="button">View: Normal</button>
     <button id="reset" type="button">Back to road</button>
     <button id="leave" type="button">Leave</button>
   </div>

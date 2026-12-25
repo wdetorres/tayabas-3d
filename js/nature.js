@@ -5,7 +5,9 @@ import * as THREE from 'three';
 import { W, height, hash, wall, coverAt, clamp, smooth, river } from './world.js';
 import { Kit, hex } from './kit.js';
 import { city, TAKEN } from './city.js';
+import { kept, paved as decked, bedded } from './resort-ground.js';
 import { lit, Q } from './light.js';
+import { U } from './ground.js';
 import { planted } from './sights-chapels.js';
 import { growth } from './verge.js';
 import { MODELS, LIVE, WIND, corners, buildModels, drawPlants, leafMaterial, leafShadow, farMaterial, farShadow, bladePatch, tuftPatch, weedPatch } from './plants.js';
@@ -35,11 +37,12 @@ const FA = .5, fc = Math.cos(FA), fs = Math.sin(FA);
 function crop(x, z) { const n = vn(x / 70, z / 70 + 5) * 9, u = (x * fc + z * fs + n) / 44, v = (z * fc - x * fs - n) / 29, i = Math.floor(u), j = Math.floor(v), q = hash(i * 7 + 3, j), du = Math.min(u - i, 1 - u + i) * 44, dv = Math.min(v - j, 1 - v + j) * 29; return q < .16 || du < .75 || dv < .75 ? 2 : 7 + Math.floor(hash(i, j * 5 + 1) ** 1.3 * 3.99); }
 // what the land is for the plants: satellite cover, but fields split into paddies, and the town centre paved (5) or mown (11)
 const patio = (x, z) => Math.hypot(x + 12, z + 14) < 33;                                                 // in front of the basilica: a mown lawn, without trees or utility poles
-export function land(x, z) { const g = patio(x, z) ? 2 : coverAt(x, z); return g === 3 ? crop(x, z) : (g === 4 || g === 2) && x * x + z * z < 5e5 ? (g === 4 ? 5 : 11) : g; }
+export function land(x, z) { const g = patio(x, z) ? 2 : coverAt(x, z); return g === 3 ? crop(x, z) : (g === 4 || g === 2) && (x * x + z * z < 5e5 || kept(x, z)) ? (g === 4 ? 5 : 11) : g; }
 const pick = (r, ...w) => { for (const [i, p] of w) if ((r -= p) < 0) return i; return w[0][0]; };
 const GAP = [2.4, 1.7, 1.5, 1.5, 2.6, 2.4, 2.8, 2, 2.2, 1.8, 2.4, 2.2, 2.4, 2.2], ROOM = [3.4, 1.5, 1.2, 1.2, 4.2, 3.6, 5, 2.9, 3.2, 3, 5, 4, 2.4, 2];   // free ground a trunk needs beside a road, and beside a wall
 const marks = new Set(), paved = new Set(), spot = (x, z) => (x >> 1) * 65536 + (z >> 1);                            // where the landmarks stand: some of them, like the kiosks of the plaza, are not in wall()
 export const onMark = (x, z, r) => { if (patio(x, z)) return true; for (let j = -r; j <= r; j += 2) for (let i = -r; i <= r; i += 2) if (marks.has(spot(x + i, z + j))) return true; return false; };
+function bed(out, i, j, tree) { for (const [k, [m, s, x, z]] of bedded(i, j).entries()) if (m < 14 === tree) out.push(x, height(x, z) - .1, z, s, hash(k, x | 0) * 6.2832, hash(k, z | 0), .95, m); }   // gardens of the resorts
 const sown = (out, i, j, trees) => { for (const [x, z, m, s] of planted) if (m < 14 === trees && Math.floor(x / C) === i && Math.floor(z / C) === j) { const h = x * 37 + z * 11 | 0; out.push(x, height(x, z) - .06, z, s, hash(h, 7) * 6.2832, hash(h, 8), .95, m); } };   // the gardens of the landmarks
 const grove = (x, z) => smooth(vn(x / 230 + 31, z / 230) * 2.2 - .55);
 function tall(i, j) {
@@ -49,21 +52,21 @@ function tall(i, j) {
     else if (lawn) p = .1; else if (c === 2 || c === 3) for (const [a, b] of [[13, 0], [-13, 0], [0, 13], [0, -13]]) if (coverAt(x + a, z + b) === 1) { p = .5; break; }                             // tree lines along the edges of the fields
     if (r > p) return; const g = grove(x, z), coco = (c === 1 ? mix(.24, .86, g) : c === 4 ? .34 : .55) * (1 - high) * (river < 9 ? .4 : 1);
     const m = q < coco ? pick(t, [1, .36], [2, .33], [3, .17], [0, .14]) : river < 10 && t < .5 ? 12 + (h & 1) : pick(t, [4, .17], [5, .15], [6, .12], [7, .15], [8, .15], [9, .13], [10, high ? .02 : .035], [11, .035], [12, high ? 0 : .04], [13, high ? 0 : .025]);
-    const s = (m < 4 ? .84 : .74) + .42 * hash(h, 6) + high * .2; if (roadGap(x, z) < GAP[m] || wall(x, z, false).d < ROOM[m] * s || onMark(x, z, ROOM[m] * s + 1.5) || W.planted?.some(p => Math.hypot(p[0] - x, p[1] - z) < 14)) return; out.push(x, height(x, z) - .1, z, s, hash(h, 7) * 6.2832, hash(h, 8), c === 1 ? .55 : .9, m);
+    const s = (m < 4 ? .84 : .74) + .42 * hash(h, 6) + high * .2; if (roadGap(x, z) < GAP[m] || wall(x, z, false).d < ROOM[m] * s || onMark(x, z, ROOM[m] * s + 1.5) || decked(x, z) < ROOM[m] * s || W.planted?.some(p => Math.hypot(p[0] - x, p[1] - z) < 14)) return; out.push(x, height(x, z) - .1, z, s, hash(h, 7) * 6.2832, hash(h, 8), c === 1 ? .55 : .9, m);
   };
   for (const [x, z, m, s] of W.planted || []) if (m < 14 && Math.floor(x / C) === i && Math.floor(z / C) === j) out.push(x, height(x, z) - .1, z, s, hash(x | 0, z | 0) * 6.2832, hash(z | 0, x | 0), .95, m);   // trees that landmarks know by place
-  f.wild = (x, z) => 1 - .8 * grove(x, z); rows(i, j, 8.4, 11, 3.6, f); sown(out, i, j, true); return new Float32Array(out);
+  f.wild = (x, z) => 1 - .8 * grove(x, z); rows(i, j, 8.4, 11, 3.6, f); sown(out, i, j, true); bed(out, i, j, true); return new Float32Array(out);
 }
 // what grows below the trees and beside houses; only needed close by
 function short(i, j) {
   const out = [], put = (x, z, h, m, s, shade) => out.push(x, height(x, z) - .06, z, s, hash(h, 7) * 6.2832, hash(h, 8), shade, m);
   rows(i, j, 4.1, 77, 2, (x, z, h) => {
-    const c = land(x, z), r = hash(h, 3), t = hash(h, 4), road = roadGap(x, z); if (c > 6 && c < 11 || road < 1.7 || riverGap(x, z) < .3) return; const side = road < 11 ? 1 - Math.abs(road - 4.5) / 9 : 0, clump = vn(x / 19, z / 19 + 9), w = c ? wall(x, z, false).d : 9; if (w < .7 || onMark(x, z, 2) || wall(x, z, 'hard').d < .15) return;
+    const c = land(x, z), r = hash(h, 3), t = hash(h, 4), road = roadGap(x, z); if (c > 6 && c < 11 || road < 1.7 || riverGap(x, z) < .3) return; const side = road < 11 ? 1 - Math.abs(road - 4.5) / 9 : 0, clump = vn(x / 19, z / 19 + 9), w = c ? wall(x, z, false).d : 9; if (w < .7 || onMark(x, z, 2) || decked(x, z) < 1 || wall(x, z, 'hard').d < .15) return;
     if (w < 3.4 && c !== 1 || w < 2.2) { if (r < (c === 5 ? .1 : .34)) put(x, z, h, pick(t, [20, .3], [21, .3], [17, .14], [18, .1], [15, .1], [14, .06]), .75 + .4 * hash(h, 6), .9); return; }
     if (r > [0, .34 + .6 * side, .06 + .4 * side, .015 + .25 * side, .10, .03, 0][c] || c === 11) return; const m = clump > .62 && road > 2.6 && w > 2.4 && hash(h, 9) < .62 ? (h & 1 ? 14 : 16) : pick(t, [15, .24], [17, .28], [18, .2], [19, c === 1 ? .1 : .4], [0, 0]);
     put(x, z, h, m, (m === 14 || m === 16 ? .8 : .62) + .55 * hash(h, 6), c === 1 ? .6 : .95);
   });
-  sown(out, i, j, false); return new Float32Array(out);
+  sown(out, i, j, false); bed(out, i, j, false); return new Float32Array(out);
 }
 const mix = (a, b, t) => a + (b - a) * t;
 // for js/street.js: the trees of a square, 8 numbers each, and a way to plant hedges there and to clear the spots [x, z, r] where something else stands
@@ -116,10 +119,10 @@ const N = 256, TX = 1.25, table = new Uint16Array(N * N * 4), field = { ox: 1e9,
 const mown = [];                                            // floors on open land, the waiting sheds of js/street.js: no grass or rice comes through them
 function mow(q) {
   if (mown.some(m => m[0] === q[0] && m[1] === q[1])) return; mown.push(q); if (mown.length > 12) mown.shift();
-  const n = Math.ceil(q[2] / TX) + 1, a = Math.round(q[0] / TX), b = Math.round(q[1] / TX); for (let j = b - n; j <= b + n; j++) for (let i = a - n; i <= a + n; i++) if (i >= field.ox && j >= field.oz && i < field.ox + N && j < field.oz + N) sample(i, j); if (field.tex) field.tex.needsUpdate = true;
+  const n = Math.ceil(q[2] / TX) + 1, a = Math.round(q[0] / TX), b = Math.round(q[1] / TX); for (let j = b - n; j <= b + n; j++) for (let i = a - n; i <= a + n; i++) if (i >= field.ox && j >= field.oz && i < field.ox + N && j < field.oz + N) sample(i, j); if (field.tex) field.tex.needsUpdate = true; for (const r of rings) r.seen.clear();
 }
 function sample(i, j) {
-  const x = i * TX, z = j * TX, k = ((j & N - 1) * N + (i & N - 1)) * 4, c = marks.has(spot(x, z)) ? 6 : land(x, z), road = roadGap(x, z, false), free = paved.has(spot(x, z)) ? -1 : Math.min(road, riverGap(x, z) - .2, wall(x, z, false).d - .1, ...mown.map(q => Math.hypot(x - q[0], z - q[1]) - q[2]));
+  const x = i * TX, z = j * TX, k = ((j & N - 1) * N + (i & N - 1)) * 4, c = marks.has(spot(x, z)) ? 6 : land(x, z), road = roadGap(x, z, false), free = paved.has(spot(x, z)) ? -1 : Math.min(road, riverGap(x, z) - .2, wall(x, z, false).d - .1, decked(x, z), ...mown.map(q => Math.hypot(x - q[0], z - q[1]) - q[2]));
   table[k] = clamp((height(x, z) + 50) * 28, 0, 65535); table[k + 1] = (clamp(free, -5, 40) + 5) * 100; table[k + 2] = (clamp(road, -5, 40) + 5) * 100; table[k + 3] = c;
 }
 function slide(x, z, budget) {
@@ -157,31 +160,44 @@ const grassMaterial = u => lit(new THREE.MeshLambertMaterial({ side: THREE.Doubl
     .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n{ float b=max(dot(-normalize(vViewPosition),(viewMatrix*vec4(uSun,0.)).xyz),0.); reflectedLight.directDiffuse*=1.+1.1*b*b*b; reflectedLight.indirectDiffuse*=vC.a; }'); corners(s, true);
 }, 'blade');
 let rings = [];
+// The table also tells how much can grow in a patch: 0 nothing (streets, roofs, paving), 1 a stray tuft (town yards), 2 anything. The same numbers as land and on in the shaders above; most patches of a town need no drawing
+const WILL = [0, 1, 1, 1, .7, .06, 0], WEEDS = [.1, .95, .4, .1, .3, .02, .1], THIN = .1;
+function growing({ size, weeds, seen }, ci, cj) {
+  const key = (ci + 65536) * 131072 + cj + 65536; let v = seen.get(key); if (v !== undefined) return v; const n = N - 1, at = (i, j) => ((j & n) * N + (i & n)) * 4;
+  const i0 = Math.floor(ci * size / TX), j0 = Math.floor(cj * size / TX), i1 = Math.ceil((ci + 1) * size / TX), j1 = Math.ceil((cj + 1) * size / TX); if (i0 <= field.ox || j0 <= field.oz || i1 >= field.ox + n || j1 >= field.oz + n) return 2;
+  v = 0; for (let j = j0; j <= j1 && v < 2; j++) for (let i = i0; i <= i1; i++) {
+    const k = at(i, j); if (table[k + 1] < 240) continue; const c = table[k + 3], road = table[k + 2] * .01 - 5, will = weeds ? road < .4 || c > 10 ? 0 : WEEDS[c] ?? .1 : c < 4 && road < 5.5 ? 1 : WILL[c] ?? 1; if (will <= (v ? THIN : 0)) continue;
+    let free = -5; for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) free = Math.max(free, table[at(i + a, j + b) + 1] * .01 - 5); if (free < (weeds ? .5 : -.4)) continue; v = will > THIN ? 2 : 1; if (v > 1) break;
+  }
+  if (seen.size > 9000) seen.clear(); if (!field.todo.length) seen.set(key, v); return v;   // rows not worked out yet read as covered, and nothing is drawn on them
+}
 function ring(g, size, R, start, grow, max, make) {
-  const u = { uField: { value: field.tex }, uRing: { value: new THREE.Vector4(R, start, grow, 0) } }, o = new THREE.Mesh(g, make(u)), b = new THREE.InstancedBufferAttribute(new Float32Array(max * 2), 2); b.setUsage(THREE.DynamicDrawUsage); g.setAttribute('aO', b); g.instanceCount = 0; o.frustumCulled = false; o.matrixAutoUpdate = false; o.receiveShadow = true; o.renderOrder = 2; nature.group.add(o);
-  const at = [], k = Math.ceil(R / size); for (let j = -k; j <= k; j++) for (let i = -k; i <= k; i++) { const near = Math.hypot(Math.max(Math.abs(i) - 1, 0), Math.max(Math.abs(j) - 1, 0)) * size; if (near < R) at.push([i, j, Math.hypot(i, j)]); } at.sort((p, q) => p[2] - q[2]); rings.push({ o, b, size, R, at, max });
+  const u = { uField: { value: field.tex }, uRing: { value: new THREE.Vector4(R, start, grow, 0) } }, mat = make(u), q = g.attributes.root, tris = []; for (let i = 0; i < g.index.count; i += 3) tris.push([g.index.getX(i), g.index.getX(i + 1), g.index.getX(i + 2)]); tris.sort((a, b) => q.getW(a[0]) - q.getW(b[0])); g.setIndex(tris.flat());                     // the most willing plants first, so a thin patch is the start of a full one
+  const sets = [0, 1].map(full => { const o = new THREE.Mesh(share(g), mat), b = new THREE.InstancedBufferAttribute(new Float32Array(max * 2), 2); b.setUsage(THREE.DynamicDrawUsage); o.geometry.setAttribute('aO', b); if (!full) o.geometry.setDrawRange(0, tris.findIndex(t => q.getW(t[0]) > THIN) * 3); o.frustumCulled = false; o.matrixAutoUpdate = false; o.receiveShadow = true; o.renderOrder = 2; nature.group.add(o); return { o, b, n: 0 }; });
+  const at = [], k = Math.ceil(R / size); for (let j = -k; j <= k; j++) for (let i = -k; i <= k; i++) { const near = Math.hypot(Math.max(Math.abs(i) - 1, 0), Math.max(Math.abs(j) - 1, 0)) * size; if (near < R) at.push([i, j, Math.hypot(i, j)]); } at.sort((p, q) => p[2] - q[2]); rings.push({ sets, size, R, at, max, weeds: make.weeds, seen: new Map() });
 }
 function layRings(up) {
-  const e = LIVE.uEye.value; for (const { o, b, size, R, at, max } of rings) {
-    let n = 0; if (up < R) { const ci = Math.floor(e.x / size), cj = Math.floor(e.z / size); for (const [i, j] of at) { if (n >= max) break; const x = (ci + i) * size, z = (cj + j) * size; ball.center.set(x + size / 2, height(x + size / 2, z + size / 2) + .5, z + size / 2); ball.radius = size * .75 + 1; if (frustum.intersectsSphere(ball)) { b.array[n * 2] = x; b.array[n * 2 + 1] = z; n++; } } }
-    b.clearUpdateRanges(); b.addUpdateRange(0, n * 2); b.needsUpdate = n > 0; o.geometry.instanceCount = n; o.visible = n > 0;
+  const e = LIVE.uEye.value; for (const r of rings) {
+    const { sets, size, R, at, max } = r; for (const s of sets) s.n = 0; let n = 0; if (up < R) { const ci = Math.floor(e.x / size), cj = Math.floor(e.z / size); for (const [i, j] of at) { if (n >= max) break; const x = (ci + i) * size, z = (cj + j) * size; ball.center.set(x + size / 2, height(x + size / 2, z + size / 2) + .5, z + size / 2); ball.radius = size * .75 + 1; if (!frustum.intersectsSphere(ball)) continue; n++; const how = growing(r, ci + i, cj + j); if (!how) continue; const s = sets[how - 1], k = s.n++ * 2; s.b.array[k] = x; s.b.array[k + 1] = z; } }
+    for (const { o, b, n } of sets) { b.clearUpdateRanges(); b.addUpdateRange(0, n * 2); b.needsUpdate = n > 0; o.geometry.instanceCount = n; o.visible = n > 0; }
   }
 }
 
 // ---------- the two calls main.js makes
 export const housed = (x, z) => { const w = wall(x, z); return w.d < 0 && w.i < W.bld.length && !TAKEN.has(w.i); };                    // inside an ordinary house: garden plants of the landmarks must not stand there
 export function initNature(max, r) {
-  W.bld.forEach((b, i) => { if (!b.gone) return; const xs = b.lot.filter((_, k) => !(k & 1)), zs = b.lot.filter((_, k) => k & 1), at = (l, s) => { const lo = Math.min(...l); return lo + (Math.max(...l) - lo) * s; };   // where a house was pulled down the lot goes wild
+  W.bld.forEach((b, i) => { if (!b.lot) return; const xs = b.lot.filter((_, k) => !(k & 1)), zs = b.lot.filter((_, k) => k & 1), at = (l, s) => { const lo = Math.min(...l); return lo + (Math.max(...l) - lo) * s; };   // where a house was pulled down the lot goes wild
     for (let k = 0; k < 4; k++) { const x = at(xs, hash(i, k)), z = at(zs, hash(k + 40, i)); if (wall(x, z, false).d > 1.3 && roadGap(x, z) > 1.6 && riverGap(x, z) > 2) planted.push([x, z, [18, 15, 18, 17, 14][k % 5], .45 + hash(i, k + 80) * .4]); } });
   planted.push(...growth(), ...(W.planted || []).filter(p => p[2] > 13));      // bananas and shrubs have no trunk to run into
   for (const list of [planted, W.planted || []]) list.splice(0, list.length, ...list.filter(([x, z]) => !housed(x, z) && roadGap(x, z) > 0));
-  renderer = r; const L = Q.low, p = new THREE.Vector3(); for (const o of [city.marks, ...city.sights]) { o.updateMatrixWorld(true); o.traverse(m => { const P = m.geometry?.attributes.position; if (P && !m.isInstancedMesh) for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); marks.add(spot(p.x, p.z)); } }); } for (const [x, z] of W.bare || []) { marks.add(spot(x, z)); paved.add(spot(x, z)); } for (const [x, z] of W.apron || []) paved.add(spot(x, z)); [R0, R1, LOW, CAST] = L ? [0, 75, 60, 40] : [32, 150, 100, 60]; buildModels(); drawPlants(r);
+  renderer = r; const L = Q.low, p = new THREE.Vector3(); for (const o of city.sights) { o.updateMatrixWorld(true); o.traverse(m => { const P = m.geometry?.attributes.position; if (P && !m.isInstancedMesh) for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); marks.add(spot(p.x, p.z)); } }); } for (const [x, z] of W.bare || []) { marks.add(spot(x, z)); paved.add(spot(x, z)); } for (const [x, z] of W.apron || []) paved.add(spot(x, z)); [R0, R1, LOW, CAST] = L ? [0, 75, 60, 40] : [32, 150, 100, 60]; buildModels(); drawPlants(r);
   const fade = (a, b, c, d) => ({ uFade: { value: new THREE.Vector4(a, b, c, d) } }), m0 = leafMaterial('plant', fade(-2, -1, R0 * .86, R0)), m1 = leafMaterial('plant', fade(L ? -2 : R0 * .76, L ? -1 : R0 * .86, R1 * .9, R1), true), l0 = leafMaterial('plant', fade(-2, -1, LOW * .5, LOW * .6)), l1 = leafMaterial('plant', fade(L ? -2 : R0 * .76, L ? -1 : R0 * .86, LOW * .88, LOW), true), cast = leafShadow(fade(-2, -1, 1e8, 1e9));
-  const uBox = { value: MODELS.filter(m => m.pic === true).map(m => new THREE.Vector4(...m.box, 0)) }; farMat = farMaterial({ ...fade(R1 * .82, R1 * .9, 1e8, 1e9), uFocus: focus, uBox }); farDepth = farShadow({ uFade: uCast, uFocus: focus, uBox });
+  const uBox = { value: MODELS.filter(m => m.pic === true).map(m => new THREE.Vector4(...m.box, 0)) }; farMat = farMaterial({ ...fade(R1 * .82, R1 * .9, 1e8, 1e9), uFocus: focus, uBox, uSat: U.uSat, uLand: U.uBox, uMap: U.uMap }); farDepth = farShadow({ uFade: uCast, uFocus: focus, uBox });
   near = MODELS.map((m, i) => { const low = i > 13; return [L && m.row >= 0 ? null : mesh(m.g[0], m.row < 0 ? l0 : m0, 96, 1), m.row !== i ? null : mesh(m.g[1], low ? l1 : m1, max >> 3, 3), L || m.row !== i || i in TWIN ? null : mesh(m.g[1], m1, 128, 0, cast)]; });
-  lows = L ? null : farMesh(DYN(14000), 0); if (lows) { lows.frustumCulled = false; lows.material = farMaterial({ ...fade(LOW * .8, LOW * .88, 230, 290), uFocus: focus, uBox }); lows.castShadow = false; }
+  lows = L ? null : farMesh(DYN(14000), 0); if (lows) { lows.frustumCulled = false; lows.material = farMaterial({ ...fade(LOW * .8, LOW * .88, 230, 290), uFocus: focus, uBox, uSat: U.uSat, uLand: U.uBox, uMap: U.uMap }); lows.castShadow = false; }
+  farMesh(DYN(0), 0).frustumCulled = false;                 // draws nothing, but has the far trees and their shade compiled while loading and not in the middle of a drive
   field.tex = new THREE.DataTexture(table, N, N, THREE.RGBAIntegerFormat, THREE.UnsignedShortType); field.tex.internalFormat = 'RGBA16UI';
-  const tufts = u => leafMaterial('tuft', u, true, PATCH + GREEN, '', TUFT), weeds = u => leafMaterial('weed', u, true, PATCH + 'attribute vec4 aux,tint;', '', WEED);
+  const tufts = u => leafMaterial('tuft', u, true, PATCH + GREEN, '', TUFT), weeds = u => leafMaterial('weed', u, true, PATCH + 'attribute vec4 aux,tint;', '', WEED); weeds.weeds = true;
   if (L) ring(tuftPatch(8, 3), 8, 38, 0, 1.1, 40, tufts); else { ring(bladePatch(4, 190), 4, 23, 0, 1, 70, grassMaterial); ring(tuftPatch(10, 7), 10, 78, 2, 1, 110, tufts); ring(tuftPatch(26, 1.6), 26, 158, 52, 2, 70, tufts); ring(weedPatch(9, 42), 9, 88, 0, 1, 170, weeds); }
 }
 export function redrawNature() { drawPlants(renderer); field.tex.needsUpdate = true; }

@@ -10,7 +10,7 @@ import { boulders, pools } from './sights-river.js';
 // ---------- water: a strip along each river, level from bank to bank; the banks cut its edge
 const SQ = 800, squares = new Map(); let REACH = 1100;
 let ready = false, spans, rocks, rockMat, rockAt = [1e9, 1e9], water;
-function waterMaterial(uMap) {
+export function waterMaterial(uMap) {
   const m = Q.low ? new THREE.MeshLambertMaterial({ transparent: true }) : new THREE.MeshStandardMaterial({ roughness: .07, metalness: 0, transparent: true }); if (Q.low) m.defines = { LOW: 1 };
   return lit(m, s => {
     Object.assign(s.uniforms, SURF, { uMap }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 flow; varying vec4 vF; varying vec3 vW;').replace('#include <beginnormal_vertex>', 'vec3 objectNormal=vec3(0.,1.,0.);').replace('#include <begin_vertex>', '#include <begin_vertex>\nvF=flow; vW=position;');
@@ -36,11 +36,11 @@ function sortWater() {
   for (const r of W.rivers) { const q = r.p, n = q.length / 2; let s = 0; for (let i = 0; i + 1 < n; i++) { const L = Math.hypot(q[2 * i + 2] - q[2 * i], q[2 * i + 3] - q[2 * i + 1]), k = Math.floor((q[2 * i] + q[2 * i + 2]) / 2 / SQ) + ',' + Math.floor((q[2 * i + 1] + q[2 * i + 3]) / 2 / SQ); let c = squares.get(k); if (!c) { const [a, b] = k.split(',').map(Number); squares.set(k, c = { x: (a + .5) * SQ, z: (b + .5) * SQ, list: [], mesh: null }); } c.list.push([r, i, s, L]); s += L; } }
 }
 function buildWater(c) {
-  const pos = [], flow = [], idx = [], A = 5;
+  const pos = [], flow = [], idx = [];
   for (const [r, i, s0, L] of c.list) {
-    const q = r.p, n = q.length / 2, P = j => [q[2 * j], q[2 * j + 1]], dir = j => { const a = P(Math.max(j - 1, 0)), b = P(Math.min(j + 1, n - 1)), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; }, a = P(i), b = P(i + 1), da = dir(i), db = dir(i + 1), m = Math.max(1, Math.ceil(L / 7)), fall = Math.max(0, r.y[i] - r.y[i + 1]) / (L || 1), h = r.hw + 1.1;
+    const q = r.p, n = q.length / 2, P = j => [q[2 * j], q[2 * j + 1]], dir = j => { const a = P(Math.max(j - 1, 0)), b = P(Math.min(j + 1, n - 1)), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; }, a = P(i), b = P(i + 1), da = dir(i), db = dir(i + 1), w = r.w[i], w1 = r.w[i + 1], big = Math.max(w, w1) > 9, m = Math.max(1, Math.ceil(L / (big ? 2.4 : 7))), A = big ? 33 : 5, fall = Math.max(0, r.y[i] - r.y[i + 1]) / (L || 1);
     for (let k = 0; k <= m; k++) {
-      const t = k / m, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t; let ux = da[0] + (db[0] - da[0]) * t, uz = da[1] + (db[1] - da[1]) * t; const l = Math.hypot(ux, uz) || 1; ux /= l; uz /= l; const y = r.y[i] + (r.y[i + 1] - r.y[i]) * t, v = pos.length / 3;
+      const t = k / m, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t; let ux = da[0] + (db[0] - da[0]) * t, uz = da[1] + (db[1] - da[1]) * t; const l = Math.hypot(ux, uz) || 1; ux /= l; uz /= l; const y = r.y[i] + (r.y[i + 1] - r.y[i]) * t, v = pos.length / 3, h = w + (w1 - w) * t + 1.1;
       for (let j = 0; j < A; j++) { const o = (j / (A - 1) * 2 - 1) * h, X = x - uz * o, Z = z + ux * o; pos.push(X, y, Z); flow.push(s0 + L * t, o, y - height(X, Z), fall); if (k && j) idx.push(v + j - 1 - A, v + j - A, v + j - 1, v + j - 1, v + j - A, v + j); }
     }
   }
@@ -49,7 +49,7 @@ function buildWater(c) {
 }
 
 // ---------- boulders: one shape, turned and stretched, laid along the river near the camera
-let MANY = 520, NEAR = 70, SEEN = 190;                          // the nearest ones are rounder and cast a shadow
+let MANY = 640, NEAR = 70, SEEN = 190;                          // the nearest ones are rounder and cast a shadow
 function rockShape(many, detail) {
   const g = new THREE.IcosahedronGeometry(1, detail), p = g.attributes.position, seen = new Map();
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = [x, y, z].map(v => Math.round(v * 100)).join(); let r = seen.get(k); if (r == null) { r = .84 + .16 * Math.sin(x * 2.3 + 1) * Math.cos(z * 2.9) + .10 * Math.sin(y * 4.1 + x * 3.3) + .07 * Math.cos(z * 6.1 + y * 5); seen.set(k, r); } p.setXYZ(i, x * r, y * r * .72, z * r * .88); }
@@ -70,8 +70,8 @@ const M = new THREE.Matrix4(), QT = new THREE.Quaternion(), EU = new THREE.Euler
 function layRocks(x0, z0) {
   const B = W.rvB, seen = new Set(), all = []; for (let z = z0 - SEEN; z <= z0 + SEEN; z += 60) for (let x = x0 - SEEN; x <= x0 + SEEN; x += 60) { const c = B.cell(x, z); if (c >= 0) for (let k = B.start[c]; k < B.start[c + 1]; k++) seen.add(B.items[k]); }
   for (const id of seen) {
-    const r = W.rv[id], dx = r[2] - r[0], dz = r[3] - r[1], L = Math.hypot(dx, dz) || 1, big = r[4] > 4, n = Math.round(L * (big ? 1.5 : .8) * (.4 + hash(id >> 2, 3)));
-    for (let i = 0; i < n; i++) { const t = hash(id, i * 5), h = hash(id, i * 5 + 1), o = (h < .5 ? -1 : 1) * r[4] * (.25 + .95 * Math.sqrt(Math.abs(h * 2 - 1))), x = r[0] + dx * t - dz / L * o, z = r[1] + dz * t + dx / L * o, d = Math.hypot(x - x0, z - z0); if (d < SEEN) { const q = hash(id, i * 5 + 2), s = (big ? .22 : .14) + (big ? 1.05 : .5) * q ** 5 + .25 * hash(id, i * 5 + 3) ** 2; all.push([d / (s + .2), x, z, s, r[6] + (r[7] - r[6]) * t, id * 31 + i]); } }
+    const r = W.rv[id], dx = r[2] - r[0], dz = r[3] - r[1], L = Math.hypot(dx, dz) || 1, big = r[4] > 4, n = Math.round(r[4] > 9 ? L * 7 : L * (big ? 1.5 : .8) * (.4 + hash(id >> 2, 3)));
+    for (let i = 0; i < n; i++) { const t = hash(id, i * 5), h = hash(id, i * 5 + 1), o = (h < .5 ? -1 : 1) * r[4] * (.25 + .95 * Math.sqrt(Math.abs(h * 2 - 1))), x = r[0] + dx * t - dz / L * o, z = r[1] + dz * t + dx / L * o, d = Math.hypot(x - x0, z - z0); if (d < SEEN) { const q = hash(id, i * 5 + 2), s = (r[4] > 9 ? .34 : big ? .22 : .14) + (big ? 1.05 : .5) * q ** (r[4] > 9 ? 3 : 5) + .25 * hash(id, i * 5 + 3) ** 2; all.push([d / (s + .2), x, z, s, r[6] + (r[7] - r[6]) * t, id * 31 + i]); } }
   }
   boulders.forEach(([x, z, s, y, g], i) => { const d = Math.hypot(x - x0, z - z0); if (d < SEEN) all.push([d / (s + .2), x, z, s, y, 7e6 + i, g]); });
   // none on the road that crosses the river

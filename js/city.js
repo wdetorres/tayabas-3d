@@ -7,10 +7,14 @@ import { solidMaterial, gone } from './facade.js';
 import { bridges } from './bridges.js';
 import { basilica } from './basilica.js';
 import { casa, glorietta } from './sights-lmtown.js';
+import { crossing } from './sights-patio.js';
 import { rizalPark, oldHall, silungan, sanAgustin, sunYatSen } from './sights-lmtown2.js';
-import { landmarks } from './landmarks.js';
+import { malagonlong, puli, cityhall, labanan } from './sights-lmbridges.js';
+import { isabel, lakawan, ese, despedidas, princesa, gibanga, mate, bai } from './sights-lmspans.js';
 import { ermita, santuario, mortuario } from './sights-chapels.js';
 import { alitao, esplanade, mallari, callebudin } from './sights-river.js';
+import { themePark, kamayan, paraiso } from './sights-lmresorts.js';
+import { mainit, graceland, airsummit, candyfarm, terraces, cloudcap } from './sights-lmresorts2.js';
 import { isOld, oldPlans, oldShell, oldDetails, HINTS, hinted, words } from './oldhouses.js';
 import { isSurveyed, surveyPlans, surveyShell, surveyDetails, surveyFine, hangs, initHouses } from './houses.js';
 import { Q } from './light.js';
@@ -300,17 +304,19 @@ let SIZE = 800; const tier = (size, far, draw) => ({ size, far, draw, cells: new
 export function initCity() {
   if (Q.low) SIZE = 300;                                   // smaller cells: fewer walls drawn a second time for the shadows
   city.mat = solidMaterial(); city.far = solidMaterial(false, true); gone.value = Q.low ? 55 : 170; fine.far.value = Q.low ? 40 : 90; for (const t of TIERS) t.mat = solidMaterial(true, false, null, t.far); census(); initHouses(); const put = (map, size, b, i) => { const x = Math.floor(b.x / size), z = Math.floor(b.z / size), key = size * 1e8 + x * 4096 + z; let c = map.get(key); if (!c) map.set(key, c = { x: (x + .5) * size, z: (z + .5) * size, y: 0, size, list: [], mesh: null, kit: null, i: 0 }); c.list.push(i); };
-  W.bld.forEach((b, i) => { if (TAKEN.has(i) || b.gone) return; const far = Math.max(Math.abs(b.x), Math.abs(b.z)); put(city.cells, far < 800 ? Math.min(SIZE, 400) : far < 1600 || Q.low ? SIZE : 1600, b, i); put(small.cells, small.size, b, i); if (isSurveyed(i)) put(fine.cells, fine.size, b, i); });
+  W.bld.forEach((b, i) => { if (TAKEN.has(i) || b.gone) return; const far = Math.max(Math.abs(b.x), Math.abs(b.z)); put(city.cells, far < 400 ? Math.min(SIZE, 200) : far < 800 ? Math.min(SIZE, 400) : far < 1600 || Q.low ? SIZE : 1600, b, i); put(small.cells, small.size, b, i); if (isSurveyed(i)) put(fine.cells, fine.size, b, i); });
   for (const m of [city.cells, small.cells, fine.cells]) for (const c of m.values()) c.y = height(c.x, c.z);
 }
+// the walls are drawn first as bare depth, a hair farther back: their long shader then runs once a pixel and not for every house behind a house
+const DEPTH = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
 // carries on with a cell where the last frame stopped; true when it is finished
 function work(c, draw, mat, end) {
   const k = c.kit ??= new Kit(c.list.length * (draw === shell ? 70 : 500)); while (c.i < c.list.length) { const i = c.list[c.i++]; for (const U of plans(W.bld[i], i)) draw(k, U); if (performance.now() > end) return false; }
-  c.mesh = k.mesh(mat, draw === shell && c); c.kit = null; c.i = 0; c.mesh.updateMatrix(); c.mesh.matrixAutoUpdate = false; city.group.add(c.mesh); return true;
+  c.mesh = k.mesh(mat, draw === shell && c); c.kit = null; c.i = 0; c.mesh.updateMatrix(); c.mesh.matrixAutoUpdate = false; if (draw === shell && !Q.low) { c.first = new THREE.Mesh(c.mesh.geometry, DEPTH); c.first.renderOrder = -1; c.mesh.add(c.first); } city.group.add(c.mesh); return true;
 }
 export function updateCity(cam, reach, budget = 6) {
   const end = performance.now() + budget, todo = [], off = (c, size) => Math.hypot(Math.max(0, Math.abs(c.x - cam.x) - size / 2), c.y - cam.y, Math.max(0, Math.abs(c.z - cam.z) - size / 2));
-  for (const c of city.cells.values()) { const d = off(c, c.size); if (d < reach) { if (c.mesh) { c.mesh.visible = true; c.mesh.material = d > 270 ? city.far : city.mat; c.mesh.castShadow = d < (Q.low ? 120 : 320); } else todo.push([d, c, false]); } else if (c.mesh) c.mesh.visible = false; }
+  for (const c of city.cells.values()) { const d = off(c, c.size); if (d < reach) { if (c.mesh) { c.mesh.visible = true; c.mesh.material = d > 180 ? city.far : city.mat; if (c.first) c.first.visible = d <= 100; c.mesh.castShadow = d < (Q.low ? 120 : 250); } else todo.push([d, c, false]); } else if (c.mesh) c.mesh.visible = false; }
   for (const t of TIERS) {
     const far = t.far.value, P = t.size, [i0, i1] = [cam.x - far, cam.x + far].map(v => Math.floor(v / P)), [j0, j1] = [cam.z - far, cam.z + far].map(v => Math.floor(v / P));
     for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const c = t.cells.get(P * 1e8 + i * 4096 + j); if (c && !c.mesh) { const d = off(c, P); if (d < far) todo.push([d, c, t]); } }
@@ -320,5 +326,5 @@ export function updateCity(cam, reach, budget = 6) {
   for (const [, c, part] of todo) { if (!work(c, part ? part.draw : shell, part ? part.mat : city.mat, end)) break; if (part) part.live.push(c); left--; if (performance.now() > end) break; }
   return left;
 }
-const SIGHTS = [basilica, casa, glorietta, rizalPark, oldHall, silungan, sanAgustin, sunYatSen, ermita, santuario, mortuario, alitao, esplanade, mallari, callebudin];   // each returns a group with its near and far versions
-export function buildLandmarks() { city.sights = SIGHTS.map(f => f()); city.group.add(...city.sights); const k = new Kit(4096); bridges(k); landmarks(k); const m = k.mesh(city.mat); m.frustumCulled = false; city.group.add(m); city.marks = m; }
+const SIGHTS = [basilica, crossing, casa, glorietta, rizalPark, oldHall, silungan, sanAgustin, sunYatSen, ermita, santuario, mortuario, alitao, esplanade, mallari, callebudin, malagonlong, puli, cityhall, labanan, isabel, lakawan, ese, despedidas, princesa, gibanga, mate, bai, themePark, kamayan, paraiso, mainit, graceland, airsummit, candyfarm, terraces, cloudcap];   // each returns a group with its near and far versions
+export function buildLandmarks() { city.sights = SIGHTS.map(f => f()); city.group.add(...city.sights); bridges(); }

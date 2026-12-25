@@ -64,10 +64,11 @@ export class Kit {
     const g = new THREE.BufferGeometry(), n = this.n, set = (name, a, k, norm) => g.setAttribute(name, new THREE.BufferAttribute(a.slice(0, n * k), k, norm)); set('position', this.P, 3, false); set('normal', this.N, 4, true); set('tint', this.C, 4, true); set('face', this.F, 4, false); set('more', this.M, 4, true);
     g.setIndex(new THREE.BufferAttribute(n > 65535 ? this.I.slice(0, this.t) : new Uint16Array(this.I.subarray(0, this.t)), 1)); return g;
   }
-  // around: a middle to store the corners from, in steps of 1/64 m up to 511 m away; saves a third of their memory
+  // around: a middle to store the corners from, in steps of 1/64 m, or coarser where a cell reaches further than 511 m (they would come out on its other side); saves a third of their memory
   mesh(mat, around) {
     const m = new THREE.Mesh(this.geometry(), mat); m.castShadow = m.receiveShadow = true; if (!around) return m;
-    const { x, y, z } = around, P = this.P, q = new Int16Array(this.n * 4); for (let i = 0, a = 0; i < q.length; i += 4, a += 3) { q[i] = Math.round((P[a] - x) * 64); q[i + 1] = Math.round((P[a + 1] - y) * 64); q[i + 2] = Math.round((P[a + 2] - z) * 64); }
-    m.geometry.setAttribute('position', new THREE.BufferAttribute(q, 4, true)); m.position.set(x, y, z); m.scale.setScalar(32767 / 64); return m;
+    const { x, y, z } = around, P = this.P, q = new Int16Array(this.n * 4); let far = 511; for (let a = 0; a < this.n * 3; a += 3) far = Math.max(far, Math.abs(P[a] - x), Math.abs(P[a + 1] - y), Math.abs(P[a + 2] - z)); const u = Math.min(64, 32767 / far);
+    for (let i = 0, a = 0; i < q.length; i += 4, a += 3) { q[i] = Math.round((P[a] - x) * u); q[i + 1] = Math.round((P[a + 1] - y) * u); q[i + 2] = Math.round((P[a + 2] - z) * u); }
+    m.geometry.setAttribute('position', new THREE.BufferAttribute(q, 4, true)); m.position.set(x, y, z); m.scale.setScalar(32767 / u); return m;
   }
 }

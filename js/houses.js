@@ -191,7 +191,14 @@ function roofs(k, U, near) {
   const q = U.roofer, { form } = U, ring = U.ups.flatMap(f => [f.x, f.z]), F = U.cover[0].walls[0], [, , a, b] = U.R, trim = U.trim || mix(U.roof, WHITE, .35);
   if (form === 'tent' || form === 'gable' || form === 'hip' || form === 'both') for (const c of U.cover) { if (form === 'tent') c.walls = U.ups; roofOver(k, c, near); }
   else if (near) return near && extrasUp(k, U);
-  else if (form === 'deck' || form === 'parapet') { k.look(form === 'deck' ? 1 : U.roof.bare, .9); k.cap(ring, U.top + .02, form === 'deck' ? mix(U.roof, SLAB, .5) : U.roof, form === 'deck' ? PLAIN : ROOF); }
+  else if (form === 'deck' || form === 'parapet') { k.look(form === 'deck' ? 1 : U.roof.bare, .9); const c = form === 'deck' ? mix(U.roof, SLAB, .5) : U.roof; k.cap(ring, U.top + .02, c, form === 'deck' ? PLAIN : ROOF);
+    if (form === 'deck' && a * b > 40) {                                       // a big slab: poured in fields of 3.6 m with dark joints, wet and black along its edge
+      k.look(1, 1); for (const f of U.ups) strip(k, f, 0, f.L, U.top + .021, -.02, U.top + .026, -.55, mix(c, DARK, .4), PLAIN);
+      const O = P(F, 0, 0, 0), L = U.ups.map(f => [(f.x - O[0]) * F.tx + (f.z - O[2]) * F.tz, (f.x - O[0]) * F.nx + (f.z - O[2]) * F.nz]);
+      for (const i of [0, 1]) for (let v = Math.min(...L.map(p => p[i])) + 3.6, e = Math.max(...L.map(p => p[i])) - 1; v < e; v += 3.6) {
+        const cut = L.flatMap((p, j) => { const q = L[(j + 1) % L.length]; return (p[i] < v) !== (q[i] < v) ? [p[1 - i] + (q[1 - i] - p[1 - i]) * (v - p[i]) / (q[i] - p[i])] : []; }).sort((p, q) => p - q);
+        for (let j = 0; j + 1 < cut.length; j += 2) { const [u0, u1, n0, n1] = i ? [cut[j], cut[j + 1], v, v + .09] : [v, v + .09, cut[j], cut[j + 1]], y = U.top + .024; k.quad(P(F, u0, y, n1), P(F, u1, y, n1), P(F, u1, y, n0), P(F, u0, y, n0), mix(c, DARK, .3), PLAIN); } }
+    } }
   else if (form === 'shed') for (let i = 0; i < U.many; i++) {
     const R = U.cover[i], [fr, r, bk, l] = R.walls, w = 2 * a / U.many, u0 = i * w - (i ? 0 : l.eave), u1 = (i + 1) * w + (i < U.many - 1 ? 0 : r.eave), D = 2 * b, g = U.rise / D, lo = U.down ? U.top - U.rise : U.top, y = n => U.down ? lo + (n + D) * g : lo - n * g, n0 = -D - bk.eave, n1 = fr.eave, S = Math.hypot(1, g), at = (u, n, d = 0) => P(F, u, y(n) + .03 - d, n);
     k.look(U.roof.bare, U.roofAge); k.quad(at(u0, n1), at(u1, n1), at(u1, n0), at(u0, n0), U.roof, ROOF, U.seed * 4 + 3, U.down ? [[u0, (n1 - n0) * S], [u1, (n1 - n0) * S], [u1, 0], [u0, 0]] : [[u0, 0], [u1, 0], [u1, (n1 - n0) * S], [u0, (n1 - n0) * S]]); k.look(1, U.roofAge); k.quad(at(u0, n1, U.deep), at(u1, n1, U.deep), at(u1, n1, -.01), at(u0, n1, -.01), trim); k.quad(at(u1, n0, U.deep), at(u0, n0, U.deep), at(u0, n0, -.01), at(u1, n0, -.01), trim); k.quad(at(u1, n1, U.deep), at(u1, n0, U.deep), at(u1, n0, -.01), at(u1, n1, -.01), trim); k.quad(at(u0, n0, U.deep), at(u0, n1, U.deep), at(u0, n1, -.01), at(u0, n0, -.01), trim);

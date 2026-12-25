@@ -5,6 +5,7 @@ import { W, height, river, hash } from './world.js';
 import { hex, PLAIN, STONE } from './kit.js';
 import { SPANS } from './places.js';
 import { at } from './city.js';
+import { ownFace } from './sights-lmspans.js';
 import { lit, Q } from './light.js';
 import { SURF } from './surfaces.js';
 
@@ -55,19 +56,21 @@ export function arches(_, path, hw, list, col, crown = 1) {
   if (list.length > 3) for (let i = 4; i < n - 4; i += 3) for (const e of [-1, 1]) { const r = hash(i, e + 40); if (r > .34) continue; const [x, z] = side(p, i, e * (hw + .05)); G.bush.push([x, p[i][1] + (r < .12 ? -r * 14 - .2 : .95), z, .22 + r * 1.1]); }
 }
 export function bridges() {
-  const span = SPANS.map(([a, b, n, c]) => [...at(a, b), n, hex(c)]), grey = hex('#a9a59a'), rail = hex('#c9c5b8');
+  const span = SPANS.map(([a, b, n, c, edge, e = c]) => [...at(a, b), n, hex(c), edge, hex(e)]), grey = hex('#a9a59a'), rail = hex('#d9d7ce'), ink = hex('#2e2d2b');
   for (const o of W.ways) {
-    if (!o.bridge || o.c > 7) continue; begin(); const path = []; for (let i = 0; i < o.p.length; i += 3) path.push([o.p[i], o.p[i + 2] + .03, o.p[i + 1]]);
-    const mid = path[path.length >> 1], end = path[path.length - 1], h = span.find(s => Math.hypot((path[0][0] + end[0]) / 2 - s[0], (path[0][2] + end[2]) / 2 - s[1]) < 10), w = o.hw + .45, r = river(mid[0], mid[2]); wet = r ? r.y : -999; decks.push([path, w]);
-    if (h === span[0]) { parts.pop(); continue; }                              // the Alitao Bridge keeps its deck here, its stone and concrete are in js/sights-river.js
-    if (h) { const w1 = o.len / (h[2] * 2.9); arches(0, path, w, Array.from({ length: h[2] }, (_, i) => [o.len * (i + 1) / (h[2] + 1), Math.min(w1, 7)]), h[3], .8); beam(0, path, -w, -w + .45, -.1, .95, h[3], STONE); beam(0, path, w - .45, w, -.1, .95, h[3], STONE); }
+    if (!o.bridge || o.c > 7) continue; const path = []; for (let i = 0; i < o.p.length; i += 3) path.push([o.p[i], o.p[i + 2] + .03, o.p[i + 1]]);
+    const mid = path[path.length >> 1], end = path[path.length - 1], h = span.find(s => Math.hypot((path[0][0] + end[0]) / 2 - s[0], (path[0][2] + end[2]) / 2 - s[1]) < 10), w = o.hw + .45, r = river(mid[0], mid[2]); wet = r ? r.y : -999; decks.push([path, w]); if (ownFace(o) || h === span[0]) continue; begin();                      // the Alitao Bridge has its own stone and concrete too, in js/sights-river.js
+    if (h) { const w1 = o.len / (h[2] * 2.9); arches(0, path, w, Array.from({ length: h[2] }, (_, i) => [o.len * (i + 1) / (h[2] + 1), Math.min(w1, 7)]), h[3], .8); for (const e of [-1, 1]) {
+        const o = [e * (w - .22) - .22, e * (w - .22) + .22]; if (h[4] === 'wall') beam(0, path, o[0] + .08, o[1] - .08, -.1, 1, h[5]); else beam(0, path, ...o, -.1, h[4] ? .62 : .95, h[5], STONE);
+        if (h[4] === 'posts') dense(path, 2.4).forEach((q, i, p) => { const [x, z] = side(p, i, e * (w - .22)), P = r => [[x - r, z + r], [x - r, z - r], [x + r, z - r], [x + r, z + r]]; post(P(.27), q[1], q[1] + .85, h[5], BLOCK); post(P(.33), q[1] + .85, q[1] + .95, grey, CEMENT); });
+      } }
     else {
       beam(0, path, -w, w, -.9, -.02, grey); for (const e of [-1, 1]) { const a = Math.min(e * w, e * (w - .32)), b = Math.max(e * w, e * (w - .32)); beam(0, path, a, b, -.3, .2, rail); beam(0, path, e * (w - .16) - .1, e * (w - .16) + .1, .78, .95, rail); beam(0, path, e * (w - .16) - .06, e * (w - .16) + .06, .46, .58, rail); }
       const p = dense(path, 2.1); p.forEach((q, i) => { for (const e of [-1, 1]) { const [x, z] = side(p, i, e * (w - .16)), a = p[Math.max(i - 1, 0)], b = p[Math.min(i + 1, p.length - 1)], L = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1, ux = (b[0] - a[0]) / L * .13, uz = (b[2] - a[2]) / L * .13; post([[x - ux - uz, z - uz + ux], [x - ux + uz, z - uz - ux], [x + ux + uz, z + uz - ux], [x + ux - uz, z + uz + ux]], q[1] + .15, q[1] + 1.05, rail, CEMENT); } });
-      for (let i = 1, m = Math.floor(o.len / 16); i <= m; i++) { const q = p[Math.round(p.length * i / (m + 1))], g = height(q[0], q[2]) - 2; if (q[1] - g > 2.5) post(Array.from({ length: 14 }, (_, k) => [q[0] + Math.cos(k / 14 * 6.2832) * .75, q[2] + Math.sin(k / 14 * 6.2832) * .75]), g, q[1] - .8, grey, CEMENT); }
+      if (o.c < 4) { const a = path[0], b = end, L = o.len, P = s => a.map((v, i) => v + (b[i] - v) * s / L); for (const e of [-1, 1]) for (let k = 0; k < 10; k++) for (const s of [k * .5, L - k * .5 - .5]) beam(0, [P(s), P(s + .5)], e * (w - .16) - .12, e * (w - .16) + .12, .18, .97, k & 1 ? rail : ink); }       // black and white warning bands at both ends of a highway bridge
+      for (let i = 1, m = Math.floor(o.len / 16); i <= m; i++) { const q = p[Math.round(p.length * i / (m + 1))], g = height(q[0], q[2]) - 2; if (q[1] - g > 2.5) { const j = Math.round(p.length * i / (m + 1)), [ax, az] = side(p, j, 1 - w), [bx, bz] = side(p, j, w - 1), nx = (bx - ax) / (2 * w - 2) * .6, nz = (bz - az) / (2 * w - 2) * .6; post([[ax + nz, az - nx], [bx + nz, bz - nx], [bx - nz, bz + nx], [ax - nz, az + nx]], q[1] - 1.75, q[1] - .85, grey, CEMENT); post(Array.from({ length: 14 }, (_, k) => [q[0] + Math.cos(k / 14 * 6.2832) * .75, q[2] + Math.sin(k / 14 * 6.2832) * .75]), g, q[1] - 1.7, grey, CEMENT); } }
     }
   }
-  begin();                                             // Malagonlong, which the landmarks add next
 }
 
 // one material: joints and block shapes are drawn from the place on the wall, grain and moss from the surface pictures

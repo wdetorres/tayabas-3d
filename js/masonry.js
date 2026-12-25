@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { Q, lit } from './light.js';
 
 // Surfaces, the `type` of every shape. LIME flakes to stone and BLOCK gets darker joints as m.age goes 0 to 1; GLOW and CAPIZ shine at night when age > 0.
-export const LIME = 0, BLOCK = 1, TRIM = 2, WOOD = 3, SHEET = 4, CAPIZ = 5, DARK = 6, PAVE = 7, PAINT = 8, GLOW = 9;
+export const LIME = 0, BLOCK = 1, TRIM = 2, WOOD = 3, SHEET = 4, CAPIZ = 5, DARK = 6, PAVE = 7, PAINT = 8, GLOW = 9, BOND = 10, LAWN = 11;   // BOND: interlocking pavers in herringbone; LAWN: short dry grass
 
 const MAP = { uBlk: { value: null }, uGrn: { value: null } };
 const MAPGL = `varying vec2 v; uniform float uWhat;
@@ -50,7 +50,7 @@ export function masonryMaterial() {
         vec4 g1=texture2D(uGrn,q*.42), g2=texture2D(uGrn,q.yx*.061+.37), g3=texture2D(uGrn,vec2(q.x*.31+.016*g1.b,q.y*.083)), g4=texture2D(uGrn,q*1.9+.21); float blo=g2.b, fin=g4.b, mid=g1.b*.72+fin*.28, st=mix(g3.a,g1.a*.4+mid*.6,max(up,.2*step(1.5,ty)*step(ty,2.5)));
         vec4 b=texture2D(uBlk,q/5.2); vec2 gb=(b.rg-.5)*2., gg=(g1.rg-.5)*1.3+(g4.rg-.5)*1.1;
         vec3 rock=mix(vec3(.47,.45,.41),vec3(.63,.60,.54),b.a); rock=mix(rock,vec3(.55,.46,.37),step(.86,b.a)*.45); rock=mix(rock,vec3(.40,.39,.37),step(b.a,.14)*.7);
-        bool old=ty<2.5||ty>6.5&&ty<7.5;
+        bool old=ty<2.5||ty>6.5&&ty<7.5||ty>9.5&&ty<10.5;
         if(ty<.5){ k*=.93+.11*mid; k=mix(k,vec3(dot(k,vec3(.33)))*vec3(.94,.90,.82),.7*smoothstep(.40,.75,blo*.8+mid*.2)); k*=.94+.12*fin; k*=.88+.2*smoothstep(.2,.7,g3.b);
           float f=blo*.55+st*.07+mid*.50+wear*.10-1.+age*.62, fl=smoothstep(.0,.035,f), rim=smoothstep(-.05,.0,f)*(1.-fl); vec3 bare=mix(vec3(.70,.68,.63)*(.75+.35*mid),mix(vec3(.60,.585,.55),rock,.45)*(.62+.5*mid),b.b);
           k*=1.-.42*smoothstep(.35,.8,age); k=mix(k,bare,fl); k=mix(k,k*1.12+.03,rim*.6); bump=gg*.35+gb*.9*fl; }
@@ -63,14 +63,17 @@ export function masonryMaterial() {
         else if(ty<6.5){ k*=.35+.3*mid; glow=vec3(1.,.55,.22)*.6*age*(.25+.55*blo+.45*mid); }
         else if(ty<7.5){ k=mix(k*.5,k*(rock/vec3(.55,.52,.47))*(.75+.4*mid),b.b); bump=gb*.8+gg*.35; }
         else if(ty<8.5){ k*=.93+.10*mid; bump=gg*.12; ruf=.7; }
-        else glow=vec3(1.,.74,.42)*4.*age;
+        else if(ty<9.5) glow=vec3(1.,.74,.42)*4.*age;
+        else if(ty<10.5){ vec2 p=q/.11, i=floor(p), f=p-i; float h=mod(i.x-i.y,4.), px=length(fwidth(q)); bool H=h<1.5; if(H) f.x+=h; else f.y+=3.-h; vec2 a=H?min(f,vec2(2.,1.)-f):min(f,vec2(1.,2.)-f), id=H?vec2(i.x-h,i.y):vec2(i.x,i.y-3.+h);
+          float t=fract(sin(dot(id,vec2(12.9,78.2)))*437.5), j=(1.-smoothstep(.006,.010+px,min(a.x,a.y)*.11))*(1.-smoothstep(.04,.14,px)); k*=(.80+.34*mid)*(.84+.32*t)*(.88+.24*blo); k=mix(k,vec3(dot(k,vec3(.33)))*.55,j*.7); bump=gg*.4*(1.-j); }
+        else { vec4 b1=texture2D(uGrn,q*.93), b2=texture2D(uGrn,q.yx*vec2(1.71,1.37)+.3); float px=length(fwidth(q)), h=mix(.5,b1.b*.55+b2.b*.45,1.-smoothstep(.02,.12,px)); k=mix(k,vec3(.33,.40,.16),.75*smoothstep(.40,.72,blo*.75+mid*.25)); k=mix(k,vec3(.47,.40,.29),.7*smoothstep(.70,.86,g1.b*.6+g2.a*.4)); k*=.62+.76*h; bump=(b1.rg-.5)*2.4; ruf=1.; }
         if(old||ty>7.5&&ty<8.5||ty>2.5&&ty<3.5){ float d=smoothstep(.93-.66*wear,1.30-.70*wear,st*.50+blo*.54+fin*.05+(ty>6.5&&ty<7.5?0.:up*.30*wear)); k=mix(k,vec3(.118,.107,.092)*(.6+.8*fin),min(d*1.1,1.)*(.42+.26*mid));
           float ms=old?smoothstep(.66,1.05,moss*.70+blo*.36+mid*.26+up*wear*.22-.08):0.; k=mix(k,mix(vec3(.15,.165,.08),vec3(.35,.37,.17),mid*mid),ms*.75); bump*=1.-.4*ms; }
         #ifdef STANDARD
-          float wet=uWet*(ty>3.5&&ty<4.5?1.:.55+.45*up); ruf=mix(ruf,mix(.5,.62-.44*smoothstep(.48,.80,blo*.7+mid*.3),up),wet);   // water stands in patches
+          float wet=uWet*(ty>10.5?.25:ty>3.5&&ty<4.5?1.:.55+.45*up); ruf=mix(ruf,mix(.5,.62-.44*smoothstep(.48,.80,blo*.7+mid*.3),up),wet);   // water stands in patches
         #endif
         k*=mix(vec3(1.),vec3(.97,.97,1.14),smoothstep(.3,.9,-vWn.y));        // the light thrown up from the ground is green-gold; here it comes off grey paving
-        k*=1.-.32*uWet*step(ty,8.5)*(ty>3.5&&ty<4.5?.3:1.);
+        k*=1.-.32*uWet*(ty<8.5||ty>9.5?1.:0.)*(ty>3.5&&ty<4.5?.3:1.);
         diffuseColor.rgb=pow(max(k,0.),vec3(2.2))*.82; glow=uNight*(glow+diffuseColor.rgb*vFl*step(.5,abs(ty-6.))*(1.+.8*bump.y)*vec3(1.,.70,.40)*.9); }`);
     if (!Q.low) s.fragmentShader = s.fragmentShader.replace('#include <roughnessmap_fragment>', 'float roughnessFactor=ruf;')
       .replace('#include <normal_fragment_maps>', `{ vec3 n=normalize(vWn), t=abs(n.y)>.75?vec3(1.,0.,0.):normalize(vec3(n.z,0.,-n.x)), u=cross(n,t); if(abs(n.y)>.75) u=vec3(0.,0.,1.); normal=normalize((viewMatrix*vec4(normalize(n-t*bump.x-u*bump.y),0.)).xyz)*(gl_FrontFacing?1.:-1.); }`);

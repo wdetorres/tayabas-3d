@@ -12,6 +12,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 #north svg { stroke: none; width: 26px; height: 26px; }
 #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; transition: opacity .35s; }
 #view:active { cursor: grabbing; }
+.looking #view { cursor: move; }
 
 /* a Philippine guide sign: green sheet, white line set in from the edge */
 .sign { background: var(--sign); color: #fff; border-radius: 10px; padding: 14px 18px 15px; position: relative; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
@@ -34,9 +35,12 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 #places { background: var(--panel); border-radius: 10px; padding: 12px 6px 6px; flex: 0 100 auto; min-height: 140px; display: flex; flex-direction: column; }
 #places h2 { font-size: 15px; font-weight: 500; padding: 0 6px 6px; }
 #place-list { overflow: auto; min-height: 0; overscroll-behavior: contain; }
-#place-list button { display: block; width: 100%; text-align: left; font-weight: 500; border-radius: 7px; padding: 0 8px; background: none; }
+#place-list h3 { position: sticky; top: 0; z-index: 1; background: var(--panel); font-size: 14px; font-weight: 600; color: var(--sign); padding: 8px 8px 4px; }
+#place-list button { display: grid; align-content: center; gap: 3px; width: 100%; min-height: 48px; scroll-margin: 36px 0 4px; text-align: left; border-radius: 7px; padding: 5px 8px; background: none; }
+#place-list b { font-weight: 600; } #place-list span { font-size: 14px; font-weight: 400; line-height: 1.15; color: var(--soft); }
 #place-list button:hover { background: var(--wash); }
-#place-list button[aria-current="true"] { background: var(--sign); color: #fff; }
+#place-list button[aria-current="true"], #place-list button[aria-current="true"] span { background: var(--sign); color: #fff; }
+#place-list :focus-visible { outline-offset: -3px; }
 
 #tools { position: fixed; right: var(--gap); top: var(--gap); display: flex; border-radius: 10px; overflow: hidden; background: var(--panel); }
 #tools button { border-left: 1px solid var(--line); display: grid; place-items: center; } #tools select { border-left: 1px solid var(--line); }
@@ -60,8 +64,10 @@ a { color: #0a5c3e; }
 #labels div { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; transition: opacity .18s; will-change: transform; user-select: none; -webkit-user-select: none; }
 #labels div.on { opacity: 1; }
 .l-place { font: 600 16px/1 "Barlow Condensed", "Arial Narrow", sans-serif; color: #fff; background: var(--sign); padding: 5px 9px 6px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.75); }
-.l-place::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 12px; margin-left: -1px; background: var(--sign); }
-.l-area { font: 600 17px/1 "Barlow Condensed", "Arial Narrow", sans-serif; color: #fff; text-shadow: 0 0 3px #10281d, 0 0 3px #10281d, 0 0 6px #10281d; padding: 4px; }
+.l-place::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 18px; margin-left: -1px; background: var(--sign); }
+.l-town { font: 700 21px/1 "Barlow Condensed", "Arial Narrow", sans-serif; color: #fff; text-shadow: 0 0 3px #10281d, 0 0 3px #10281d, 0 0 7px #10281d; padding: 4px; }
+.l-near { font: 500 16px/1 Barlow, "Segoe UI", sans-serif; color: #e4ece4; text-shadow: 0 0 3px #10281d, 0 0 4px #10281d; padding: 4px; }
+.l-area { font: 600 16px/1 "Barlow Condensed", "Arial Narrow", sans-serif; color: #fff; text-shadow: 0 0 3px #10281d, 0 0 3px #10281d, 0 0 6px #10281d; padding: 4px; }
 .l-area.pick { font-size: 24px; }
 .l-road { font: 500 14px/1 Barlow, "Segoe UI", sans-serif; color: #1b2a22; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; }
 .l-pin { width: 20px; height: 20px; border-radius: 50%; background: var(--red); border: 4px solid #fff; }
@@ -108,10 +114,10 @@ dialog ul { padding-left: 20px; } dialog li { margin: 5px 0; } dialog ul + p { m
   #title-sign { align-self: flex-start; padding: 9px 14px 10px; } #title-sign h1 { font-size: 25px; } #title-sign p { font-size: 16px; margin-top: 1px; }
   #search { padding: 0; } #search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #find { border: 0; height: 48px; border-radius: 10px; } #results { padding: 0 4px 4px; }
   #places { position: fixed; left: 0; right: 0; bottom: 0; min-height: 0; border-radius: 0; padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); } #places h2 { display: none; }
-  #place-list { display: flex; gap: 6px; overflow-x: auto; padding: 0 10px; scrollbar-width: none; } #place-list button { flex: none; width: auto; border: 1.5px solid #a9b9af; padding: 0 13px; }
+  #place-list { display: flex; gap: 14px; overflow-x: auto; padding: 0 10px; scrollbar-width: none; } #place-list section { display: flex; align-items: center; gap: 6px; flex: none; } #place-list h3 { position: static; padding: 0 2px; } #place-list span { display: none; } #place-list button { flex: none; width: auto; min-height: 44px; border: 1.5px solid #a9b9af; padding: 0 13px; }
   #tools { top: auto; right: 10px; bottom: calc(136px + env(safe-area-inset-bottom)); flex-direction: column; } #tools button { border-left: 0; border-top: 1px solid var(--line); font-size: 14px; padding: 0 6px; width: 74px; line-height: 1.1; } #tools button:first-child { border-top: 0; }
   #tools select, #drive-tools select { appearance: none; font-size: 14px; padding: 0 4px; text-align: center; text-align-last: center; } #tools select { border-left: 0; border-top: 1px solid var(--line); width: 74px; }
-  #card { position: fixed; top: auto; right: 10px; left: 10px; width: auto; bottom: calc(72px + env(safe-area-inset-bottom)); max-height: 46%; z-index: 3; }
+  #card { position: fixed; top: auto; right: 10px; left: 10px; width: auto; bottom: calc(72px + env(safe-area-inset-bottom)); max-height: 40%; z-index: 3; display: flex; flex-direction: column; } #card > * { flex: none; } #card-note { order: 1; }
   #panel:has(#card:not([hidden])) ~ #tools { display: none; }
   #credit { top: 22px; bottom: auto; right: 10px; max-width: 160px; border-radius: 8px; }
   #drive-start { bottom: calc(76px + env(safe-area-inset-bottom)); min-height: 52px; font-size: 18px; }

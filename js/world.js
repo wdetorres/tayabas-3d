@@ -1,6 +1,7 @@
 // The city as numbers: ground height, roads, rivers, buildings, barangays. No drawing here.
 // Metres; x east, z south, y up. Origin is the church plaza (14.0256 N, 121.5913 E).
 import { unpackHouses } from './housetext.js';
+import { level, relandscape, CLEARED, SOLID } from './resort-ground.js';
 import { stretches } from './roads.js';
 export const LO = 121.5913, LA = 14.0256, KX = 108021.95, KY = 110638.86;
 export const CLASS = ['Highway', 'Primary road', 'Secondary road', 'Tertiary road', 'Local road', 'Residential street', 'Service road', 'Farm track', 'Footpath'];
@@ -12,6 +13,8 @@ export const W = { thin: new Map() };
 
 // ---- buckets: which items touch each 64 m square
 const CELL = 64;
+export const BAI = [-3717.9, -4099.6], MATE = [4593.7, 2335.3];
+const GONE = [28716, 28717, 10209, 18563, 18564, 18567];          // houses on the map that stand in the river at Malagonlong, on the Hermano Puli court and in the yard of the city hall: not there in photos
 function buckets(n, box) {
   const nx = Math.ceil((W.x1 - W.x0) / CELL), nz = Math.ceil((W.z1 - W.z0) / CELL), count = new Uint32Array(nx * nz + 1);
   const each = (i, f) => {
@@ -33,18 +36,20 @@ const gridAt = (g, x, z) => { const i = Math.floor((x - W.x0) / (W.x1 - W.x0) * 
 export function build(D) {
   // ground
   // the elevation data has the basilica itself in it, as a hill 6 m high: inside its block the ground follows the streets round it, which climb 1 in 27 towards the back
-  const block = (x, z, y) => { const a = x + 36.4, b = z + 28.3, X = a * .5878 - b * .809, Z = a * .809 + b * .5878; return Math.abs(X) < 62 && Z > -135 && Z < 45 ? Math.min(y, 199.15 - .037 * Math.min(Z, 0)) : y; };
+  // the grounds of the new city hall are graded nearly level, which the 25 m grid does not know: local metres u along the front, v out of it (HALL in js/sights-lmbridges.js)
+  const yard = (x, z, y) => { if (Math.hypot(x + 455, z - 1110) > 190) return y; const a = x + 489.4, b = z - 1091.25, u = -.866 * a - .5 * b, v = .5 * a - .866 * b, d = Math.hypot(Math.max(0, -158 - u, u - 84), Math.max(0, -60 - v, v - (u < -30 ? 36 : 52))); return y + (188.6 + .006 * u - .045 * Math.max(0, -60 - u) - y) * (1 - smooth(d / 24)); };
+  const block = (x, z, y) => { y = yard(x, z, y); const a = x + 36.4, b = z + 28.3, X = a * .5878 - b * .809, Z = a * .809 + b * .5878; return Math.abs(X) < 62 && Z > -135 && Z < 45 ? Math.min(y, 199.15 - .037 * Math.min(Z, 0)) : y; };
   const [w, h, x0, z0, px, pz] = D.terrain[0], dem = new Float32Array(w * h);
   for (let j = 0; j < h; j++) { let v = 0; const r = D.terrain[j + 1]; for (let i = 0; i < w; i++) { v += r[i]; dem[j * w + i] = block(x0 + (i + .5) * px, z0 + (j + .5) * pz, v / 10); } }
   Object.assign(W, { dem, dw: w, dh: h, x0, z0, px, pz, x1: x0 + w * px, z1: z0 + h * pz });
-  W.ids = unrle(D['grid-barangay']); W.cover = unrle(D['grid-cover']);
+  W.ids = unrle(D['grid-barangay']); W.cover = unrle(D['grid-cover']); relandscape(W.cover, W.x0, W.z0, (W.x1 - W.x0) / W.cover.w, (W.z1 - W.z0) / W.cover.h);
   for (const [x, z] of [[152, 18], [146, 28], [164, 26], [138, 38], [156, 38], [174, 38], [150, 48], [166, 52]]) W.cover.a[Math.floor((z - W.z0) / (W.z1 - W.z0) * W.cover.h) * W.cover.w + Math.floor((x - W.x0) / (W.x1 - W.x0) * W.cover.w)] = 2;   // Rizal Park is mown grass; the satellite grid calls it woodland
   for (let a = -32; a < 11; a += 4) for (let b = 25; b < 54; b += 4) { const x = -36.4 + a * .5878 + b * .809, z = -28.3 - a * .809 + b * .5878; W.cover.a[Math.floor((z - W.z0) / (W.z1 - W.z0) * W.cover.h) * W.cover.w + Math.floor((x - W.x0) / (W.x1 - W.x0) * W.cover.w)] = 2; }   // and so is the lawn of the basilica's patio; the two ways across it (`walk` below) are garden paths
   W.barangays = D.barangays; W.footprints = D.footprints;
 
   // roads: one row per street, split into straight pieces. Quezon Avenue is mapped with four lanes and has two
   // the others as they were seen: the lanes that are narrower than the map says, and the streets that are wider, as far as the houses beside them leave room
-  const HALF = { 64: 4.6, 2047: 5.4, 2118: 4.6, 122: 1.25, 279: 2.25, 306: 2.4, 809: 2.4, 810: 2.25, 834: 2.4, 1089: 1.5, 1112: 1.5, 1440: 1.5, 1441: 2.25, 1442: 2, 1443: 2, 1444: 2, 1445: 2, 1450: 2.25, 1705: 2, 2441: 1.75, 2520: 1.6, 2552: 2, 2651: 2.1, 2690: 2,
+  const HALF = { 60: 7.2, 158: 1.75, 910: 7.2, 64: 4.6, 2047: 5.4, 2118: 4.6, 122: 1.25, 279: 2.25, 306: 2.4, 809: 2.4, 810: 2.25, 834: 2.4, 1089: 1.5, 1112: 1.5, 1440: 1.5, 1441: 2.25, 1442: 2, 1443: 2, 1444: 2, 1445: 2, 1450: 2.25, 1705: 2, 2441: 1.75, 2520: 1.6, 2552: 2, 2651: 2.1, 2690: 2,
     55: 3.35, 110: 3.7, 118: 2.7, 125: 2.7, 134: 2.7, 258: 2.7, 259: 2.7, 262: 2.7, 297: 2.65, 907: 2.7, 1607: 3.2 };
   const names = D.roads[0]; let n = 0;
   W.ways = D.roads.slice(1).map((r, id) => {
@@ -57,6 +62,28 @@ export function build(D) {
     p = new Float32Array(p);
     const walk = id === 2563 || id === 2564, way = { id, c: walk ? 8 : r[0], name: names[r[1]], hw: walk ? .75 : HALF[id] ?? r[2] / 20, one: r[3], bridge: r[4], paved: r[5], p, first: n, len: 0 }; n += p.length / 3 - 1; return way;
   });
+  const CITY = W.ways.length > 2700; if (CITY) {                                                                 // tools/feel.mjs builds a small test ground without these roads
+  for (let i = 2; i < 24; i += 3) W.ways[1352].p[i] = Math.max(W.ways[1352].p[i], 100.9);                 // the lane to the south end of the old Malagonlong bridge: the elevation grid has the bank 3 m too low there
+  // two old stone bridges that the map leaves out (Bai and Mate): the road is cut there into road, bridge and road
+  for (const [id, [X, Z], half] of [[158, BAI, 6.5], [1391, MATE, 6]]) {
+    const o = W.ways[id], p = Array.from(o.p); let i = 0, best = 1e9; for (let j = 0; j + 3 < p.length; j += 3) { const d = Math.hypot((p[j] + p[j + 3]) / 2 - X, (p[j + 1] + p[j + 4]) / 2 - Z); if (d < best) { best = d; i = j; } }
+    const a = p.slice(i, i + 3), b = p.slice(i + 3, i + 6), L = Math.hypot(b[0] - a[0], b[1] - a[1]), t = ((X - a[0]) * (b[0] - a[0]) + (Z - a[1]) * (b[1] - a[1])) / L / L, cut = s => a.map((v, j) => v + (b[j] - v) * (t + s * half / L)), A = cut(-1), B = cut(1);
+    o.p = new Float32Array([...p.slice(0, i + 3), ...A]); for (const [q, bridge] of [[[...A, ...B], 1], [[...B, ...p.slice(i + 3)], 0]]) W.ways.push({ ...o, id: W.ways.length, bridge, p: new Float32Array(q) });
+  }
+  for (const [id, s] of [[59, 160], [160, -170], [40, 150]]) {                                                       // both approaches of the Princesa bridge and the north-east one of the Gibanga bridge: the highway is much wider there than the map says
+    const o = W.ways[id], p = Array.from(o.p); let i = 0, L = 0, left = Math.abs(s); if (s < 0) for (let a = 0, b = p.length - 3; a < b; a += 3, b -= 3) for (let k = 0; k < 3; k++) [p[a + k], p[b + k]] = [p[b + k], p[a + k]];
+    for (; i + 6 < p.length && (L = Math.hypot(p[i + 3] - p[i], p[i + 4] - p[i + 1])) < left; i += 3) left -= L; const t = left / Math.hypot(p[i + 3] - p[i], p[i + 4] - p[i + 1]), m = [0, 1, 2].map(k => p[i + k] + (p[i + 3 + k] - p[i + k]) * t), turn = q => { const r = []; for (let k = s < 0 ? q.length - 3 : 0; k >= 0 && k < q.length; k += s < 0 ? -3 : 3) r.push(q[k], q[k + 1], q[k + 2]); return new Float32Array(r); };
+    W.ways.push({ ...o, id: W.ways.length, hw: 5.9, p: turn([...p.slice(0, i + 3), ...m]) }); o.p = turn([...m, ...p.slice(i + 3)]);
+  }
+  // the drives of the city hall, laid where the satellite picture shows them: way in, front drive, lane under the porch, round the back. [u, v] of `yard`
+  { const w = W.ways, main = w[2630].p, i = 3 * [...Array(main.length / 3).keys()].reduce((a, b) => Math.hypot(main[3 * b] + 633.4, main[3 * b + 1] - 1166) < Math.hypot(main[3 * a] + 633.4, main[3 * a + 1] - 1166) ? b : a); main[i] = -626; main[i + 1] = 1169.3; const gate = [...main.slice(i, i + 3)], far = [...w[2644].p.slice(-3)];
+    const at = q => q.length > 2 ? q : (([x, z]) => [x, z, ground(x, z)])([-489.4 - .866 * q[0] + .5 * q[1], 1091.25 - .5 * q[0] - .866 * q[1]]), lay = (id, hw, pts, c = 6) => { const o = w[id] || (w[id] = { ...w[2635], id }); o.hw = hw; o.c = c; o.p = new Float32Array(pts.flatMap(at)); }, J = [50, 11.5], E = [-60, 14.4], N = [-58.5, 1], R = [-58.5, -50], G = [73, -52], A = [78.3, -127], B = [77.4, -119], id = w.length;
+    lay(2636, 4.4, [gate, A], 3); lay(2637, 4.4, [A, B], 3); lay(2635, 4.4, [B, [74.1, -95], [73, -65], G, [72.6, -30], [69, -11], [61, 3], J], 3); lay(id, 4, [J, [40, 14], [0, 14.4], E], 3); lay(2644, 4.4, [E, [-103, 14.4], [-150, 12.5], [-192, 10.5], far], 3);
+    lay(2643, 2.4, [J, [43, 6.4], [36, 5.6], [0, 5.6], [-46, 5.6], [-54, 4.4], N]); lay(id + 1, 3, [N, E]); lay(2638, 3, [G, [60, -52.5], [0, -52.5], [-48, -52.5], R, [-58.5, -25], N]); }
+  }
+  n = 0; for (const o of W.ways) { o.first = n; n += o.p.length / 3 - 1; }
+  // old bridges over gullies that the 25 m elevation grid smooths away: metres from the deck down to the water
+  if (CITY) for (const [x, z, h] of [[-1114, 1748, 8.2], [3986, 1965, 6.9], [-828, -1226, 3.6], [-2187, -2544, 5.8], [...BAI, 7.8], [...MATE, 5.6]]) W.ways.find(o => o.bridge && Math.hypot((o.p[0] + o.p.at(-3)) / 2 - x, (o.p[1] + o.p.at(-2)) / 2 - z) < 3).dig = h;
   // a main-road bridge is as wide as the road that meets it, or the outer lane would run off the end of the deck
   const wide = new Map(), end = (o, i) => Math.round(o.p[i] * 10) + ',' + Math.round(o.p[i + 1] * 10), ends = o => [end(o, 0), end(o, o.p.length - 3)];
   for (const o of W.ways) if (!o.bridge && o.c < PATH) for (const e of ends(o)) wide.set(e, Math.max(o.hw, wide.get(e) || 0));
@@ -75,7 +102,8 @@ export function build(D) {
 
   // rivers
   const R = []; W.rivers = D.rivers.map(r => ({ kind: r[0], name: r[1], hw: r[2] / 2, p: r.slice(3) }));
-  levels(); for (const r of W.rivers) for (let i = 0; i + 3 < r.p.length; i += 2) R.push([r.p[i], r.p[i + 1], r.p[i + 2], r.p[i + 3], r.hw, r.kind ? .45 : 1.1, r.y[i / 2], r.y[i / 2 + 1]]);
+  for (const [name, x, z, q] of [['Bai Creek', ...BAI, [-120, -14, -80, -16, -45, -3, -14, 13, 0, 0, 12, -12, 34, -19, 60, -14, 100, -20, 150, -24]], ['Mate River', ...MATE, [-36, 118, -36, 60, -24, 24, 0, 0, 24, -34, 62, -70, 92, -104, 130, -128]]]) W.rivers.push({ kind: 1, name, hw: 1.5, p: q.map((v, i) => v + (i % 2 ? z : x)) });      // their streams, laid along the valley lines of the elevation grid
+  levels(); for (const r of W.rivers) { ford(r); for (let i = 0; i + 3 < r.p.length; i += 2) { const w = (r.w[i / 2] + r.w[i / 2 + 1]) / 2; R.push([r.p[i], r.p[i + 1], r.p[i + 2], r.p[i + 3], w, r.kind ? .45 : w > 9 ? .62 : 1.1, r.y[i / 2], r.y[i / 2 + 1]]); } }
   W.rv = R; W.rvB = buckets(R.length, i => { const r = R[i], m = r[4] + 15; return [Math.min(r[0], r[2]) - m, Math.min(r[1], r[3]) - m, Math.max(r[0], r[2]) + m, Math.max(r[1], r[3]) + m]; });
 
   // buildings: every footprint as a ring of corners
@@ -94,29 +122,42 @@ export function build(D) {
   const A = [2744.5, 1331.1], Z = [2765.1, 1436.6], ux = (Z[0] - A[0]) / 107.5, uz = (Z[1] - A[1]) / 107.5; W.old = [[...A, 0], [...Z, 0]];
   const bar = m => { const x = A[0] + ux * m, z = A[1] + uz * m; return [x + uz * 3.2, z - ux * 3.2, x + uz * 3.2 + ux * .5, z - ux * 3.2 + uz * .5, x - uz * 3.2 + ux * .5, z + ux * 3.2 + uz * .5, x - uz * 3.2, z + ux * 3.2]; };
   // what stands in the basilica's patio, as boxes in the church's own axes: terrace and steps, convento terrace, bandstand, two statues, patio wall, piers of the two gates and of the way out to the street (PATIO in js/basilica.js), then the walls of the church block (BOUNDS there); the school beside it stands where its model does; 18111 is a hut that is gone: its place takes one of the walls, as that of 22241 by the river takes the monument of the esplanade; at 21215 stand the low stalls beside the San Agustin ruin
-  const box = ([a, b, c, d]) => [[a, c], [b, c], [b, d], [a, d]].flatMap(([x, z]) => [-36.4 + x * .5878 + z * .809, -28.3 - x * .809 + z * .5878]), line = ([a, b, c, d]) => { const l = Math.hypot(c - a, d - b) / .22, u = (d - b) / l, v = (c - a) / l; return [[a + u, b - v], [c + u, d - v], [c - u, d + v], [a - u, b + v]].flatMap(([x, z]) => [-36.4 + x * .5878 + z * .809, -28.3 - x * .809 + z * .5878]); }, patio = [[-8.2, 18.4, -1, 14.9], [-46.2, -8.2, -1, 1.6], [-14, -8.2, -1, 3.4], [-15.4, -8, 29.3, 37.6], [.1, 3.7, 45.8, 49.4], [-24.9, -23.3, 47.8, 49.4], [15.4, 16, 23.7, 57.7], [-45.9, -44.9, 17.1, 21.05], [-45.9, -44.9, 24.75, 28.7], [25.3, 26.3, 16, 19.95], [25.3, 26.3, 23.65, 27.6], [-14.6, -13.85, 64.5, 65.3], [-7.95, -7.2, 64.5, 65.3]].map(box)
-    .concat([[-45.2, 28.8, -46.9, 64.9], [-46.9, 64.9, -14.6, 64.9], [-7.2, 64.9, 13.8, 64.6], [-53.3, -1, -46.9, 16.8], [-56.4, -104.5, -58, -39], [41.4, -134.9, 2.6, -141.6], [61.2, 14.6, 63.6, -2], [63.6, -2, 67, -23.2], [67, -23.2, 70, -42], [70, -42, 72.9, -60.8], [72.9, -60.8, 75.9, -79.7]].map(line));
-  // the town square (js/sights-lmtown*.js): monument, gazebos, fountains, flagpole, statue, pool as squares [x, z, half size]; walls as [x, z, x, z]; the public hall, the ruin and the school as rings
-  const square = [[155.66, 36.5, 1.3], [165.3, 66.1, 2.2], [183.7, 38.1, 2.2], [126, 36.5, 2.2], [147.9, 9.3, 2.2], [147.9, 30.7, 1.5], [163.6, 41.3, 1.5], [149, 45.4, 1.1], [144.4, 81.4, 1], [146.2, 66.2, .5], [113.6, 58.6, 2.2]].map(([x, z, r]) => [x - r, z - r, x + r, z - r, x + r, z + r, x - r, z + r])
-    .concat([[147.1, 5.5, 137.1, 17.7], [133.1, 22.7, 121.9, 36.4], [187.6, 37.9, 147.1, 5.5], [164.9, 70, 187.6, 37.9], [121.9, 36.4, 141, 51.3], [145.7, 55, 164.9, 70], [115.3, 48.7, 106, 57.8], [156.2, 74.8, 149.7, 69.7], [152.2, 77.4, 156.2, 74.8], [44.2, -22.3, 31.8, -32.1], [29.5, -33.9, 29, -34.3], [26.7, -36.1, 20, -41.4], [20, -41.4, 1.4, -33.1], [146.6, -62.5, 143.8, -59.4], [142.4, -57.9, 132.5, -46.9], [160.4, -51.7, 158, -53.6], [156.5, -54.8, 146.6, -62.5]].map(([a, b, c, d]) => { const l = Math.hypot(c - a, d - b) * 5, u = (d - b) / l, v = (c - a) / l; return [a + u, b - v, c + u, d - v, c - u, d + v, a - u, b + v]; }),
-      [[91.4, 73.7, 104.9, 58.7, 133, 80, 121, 96], [65.8, -20, 74.8, -12.7, 76.2, -14.4, 67.2, -21.7], [146.8, -61, 158.8, -50.5, 146.3, -32.3, 133.8, -46.9], [121, 46.1, 118.6, 44.3, 114.8, 48.2, 117.2, 50.1]]);
-  W.solid = W.bld.map((b, i) => i === 16915 ? box([24.5, 33, -41.5, 14.8]) : i === 18111 ? line([-55.4, -20.4, -53.3, -1]) : i === 22241 ? [-6.2, 152.2, -3.7, 152.2, -3.7, 154.7, -6.2, 154.7] : i === 21215 ? [73.5, -10.9, 80.4, -5.3, 83.5, -9.2, 76.7, -14.8] : b.ring).concat(square, Object.entries(D.footprints).filter(([k]) => k !== 'bandstand').map(([, r]) => r.flat()), [[...bar(3).slice(0, 2), ...bar(104).slice(2, 6), ...bar(3).slice(6)]], patio);
+  const box = ([a, b, c, d]) => [[a, c], [b, c], [b, d], [a, d]].flatMap(([x, z]) => [-36.4 + x * .5878 + z * .809, -28.3 - x * .809 + z * .5878]), line = ([a, b, c, d]) => { const l = Math.hypot(c - a, d - b) / .22, u = (d - b) / l, v = (c - a) / l; return [[a + u, b - v], [c + u, d - v], [c - u, d + v], [a - u, b + v]].flatMap(([x, z]) => [-36.4 + x * .5878 + z * .809, -28.3 - x * .809 + z * .5878]); }, patio = [[-8.2, 18.4, -1, 14.9], [-46.2, -8.2, -1, 1.6], [-14, -8.2, -1, 3.4], [-13.9, -3.9, 27.4, 36.8], [.9, 4.3, 46.1, 49.5], [-22.6, -21, 47.5, 49.1], [15.4, 16, 23.7, 57.7], [-33.8, -33.2, 25.7, 57.7], [4.6, 10, 29, 33.6], [-45.9, -44.9, 17.1, 21.05], [-45.9, -44.9, 24.75, 28.7], [25.3, 26.3, 16, 19.95], [25.3, 26.3, 23.65, 27.6], [-15.1, -13.9, 64.3, 65.5], [-4.5, -3.3, 64.3, 65.5]].map(box)
+    .concat([[-45.2, 28.8, -46.9, 64.9], [-46.9, 64.9, -14.6, 64.9], [-14.6, 64.9, -10.8, 64.9], [-8, 64.9, -3.9, 64.9], [-3.9, 64.9, 13.8, 64.6], [-53.3, -1, -46.9, 16.8], [-56.4, -104.5, -58, -39], [41.4, -134.9, 2.6, -141.6], [61.2, 14.6, 63.6, -2], [63.6, -2, 67, -23.2], [67, -23.2, 70, -42], [70, -42, 72.9, -60.8], [72.9, -60.8, 75.9, -79.7]].map(line));
+  // the town square (js/sights-lmtown*.js): monument, gazebos, flagpole, statue, pool as squares [x, z, half size]; walls as [x, z, x, z]; the public hall, the ruin and the school as rings
+  const square = [[155.66, 36.5, 1.3], [167.6, 62.9, 2.2], [184.4, 37.1, 2.2], [128.5, 33.4, 2.2], [148.7, 8.4, 2.2], [149, 45.4, 1.1], [144.4, 81.4, 1], [146.2, 66.2, .5], [113.6, 58.6, 2.2]].map(([x, z, r]) => [x - r, z - r, x + r, z - r, x + r, z + r, x - r, z + r]).concat([[89.4, 61.1, 104.3, 43.1, 100.7, 40.1, 85.8, 58.1]])
+    .concat([[147.9, 4.6, 138.7, 15.9], [136.1, 19.1, 124.4, 33.3], [188.3, 36.9, 147.9, 4.6], [167.2, 66.75, 188.3, 36.9], [124.4, 33.3, 143.5, 48.2], [148.2, 51.9, 167.2, 66.75], [124.2, 38.5, 127, 40.7], [158.3, 65.1, 155.5, 62.9], [115.3, 48.7, 106, 57.8], [156.2, 74.8, 149.7, 69.7], [152.2, 77.4, 156.2, 74.8], [44.2, -22.3, 31.8, -32.1], [29.5, -33.9, 29, -34.3], [26.7, -36.1, 20, -41.4], [20, -41.4, 1.4, -33.1], [146.6, -62.5, 143.8, -59.4], [142.4, -57.9, 129.6, -43.7], [160.4, -51.7, 158, -53.6], [156.5, -54.8, 146.6, -62.5]].map(([a, b, c, d]) => { const l = Math.hypot(c - a, d - b) * 5, u = (d - b) / l, v = (c - a) / l; return [a + u, b - v, c + u, d - v, c - u, d + v, a - u, b + v]; }),
+      [[91.4, 73.7, 104.9, 58.7, 133, 80, 121, 96], [65.8, -20, 74.8, -12.7, 76.2, -14.4, 67.2, -21.7], [146.8, -61, 158.8, -50.5, 146.3, -32.3, 133.8, -46.9], [120.5, 45.5, 118.1, 43.7, 114.3, 47.6, 116.7, 49.5]]);
+  W.solid = W.bld.map((b, i) => [22164, 22190, 22206, 22315].includes(i) ? [] : i === 16915 ? box([24.5, 33, -41.5, 14.8]) : i === 18111 ? line([-55.4, -20.4, -53.3, -1]) : i === 22241 ? [-6.2, 152.2, -3.7, 152.2, -3.7, 154.7, -6.2, 154.7] : i === 21215 ? [73.5, -10.9, 80.4, -5.3, 83.5, -9.2, 76.7, -14.8] : b.ring).concat(square, Object.entries(D.footprints).filter(([k]) => k !== 'bandstand').map(([, r]) => r.flat()), [[...bar(3).slice(0, 2), ...bar(104).slice(2, 6), ...bar(3).slice(6)]], patio);
   // walls, gates, stalls and islands of js/sights-chapels.js and js/sights-river.js, as boxes [x0, x1, z0, z1] or outlines in the axes of each place
   const boxes = (ox, oz, yaw, list) => W.solid.push(...list.map(q => q.length > 4 ? q : [q[0], q[2], q[1], q[2], q[1], q[3], q[0], q[3]]).map(q => q.map((_, i) => { const x = q[i & ~1], z = q[i | 1]; return i & 1 ? oz - x * Math.cos(yaw) + z * Math.sin(yaw) : ox + x * Math.sin(yaw) + z * Math.cos(yaw); })));
   boxes(-99.7, -184.7, Math.PI / 4, [[-8.7, 11.7, 8.2, 8.6], [-8.7, -8.3, -1.9, 8.4], [11.3, 11.7, -20, 8.4], [11.3, -20, 11.7, -20, 11, -36.4, 10.6, -36], [10.8, -36, 10.8, -36.4, -8, -33.6, -8, -33.2]]); boxes(508, 467.8, -Math.PI * .75, [[-17.4, -49, -16.4, -49, -18.5, 10.3, -19.5, 10.3], [-19.5, 15.7, -18.5, 15.7, -21, 106.2, -22, 106.2], [-20, -19, 10.3, 15.7], [-2.6, 2.6, 14.4, 19.6]]);
   boxes(-592.066, 345.576, .3082, [[-2.45, -2, 3, 202], [2, 2.45, 3, 202], [-13, -2.15, 203.1, 204.1], [2.15, 9.2, 203.1, 204.1], [-.3, .3, 203.8, 204.2]]); boxes(-592.03, 345.43, .244, [[-26.9, -6.7, -2, -.1], [6.7, 28.1, -2, -.1], [-26.9, -25, 0, 23], [26.2, 28.1, 0, 23.6], [-27.4, -22.8, -8.6, -2.3], [-14.6, -8.4, -12.5, -5]]);
   boxes(-128.6, 37.7, Math.PI / 4, [Array.from({ length: 24 }, (_, i) => { const a = (i >> 1) * Math.PI / 6; return i & 1 ? -.45 + 3.29 * Math.cos(a) : 41.75 + 2.54 * Math.sin(a); }), [-14.6, -9.8, 5.2, 9.4], [-21.6, -15.2, -5.6, -5], [-38.5, -28.7, -5.6, -5], [-25.1, -23.4, -5.6, -5]]);
   for (const [x, z, a] of [[-11.01, 162.94, -.526], [-28.06, 141.77, -.951], [-52.4, 124.16, -.951]]) boxes(x, z, a, [[-2.35, 2.35, -.95, .95]]); boxes(32.27, 193.94, -.829, [[.34, -1.36, 10.44, 1.13, 9.76, 3.85, -.34, 1.36]]); boxes(118.6, 28.7, .6807, [[-1.7, -1.3, .3, .7], [21.95, 22.4, -.25, .2]]);
-  boxes(304.42, -25.5, -2.4674, [[5.2, 8.6, 2.6, 4.4], [-19.7, -13.2, -4.4, -2.6], [-12.2, -2.1, -4.4, -2.6], [-1.7, 4.7, -4.4, -2.6], [6.5, 7.9, -3.9, -3.1], [12.1, 25.5, 3.9, 4.2], [25.2, 25.5, 4.2, 14]]);
+  boxes(304.42, -25.5, -2.4674, [[5.1, 9.7, 4.2, 4.9], [-1.2, 1.9, 3.2, 4.4], [-19.7, -13.2, -4.4, -2.6], [-12.2, -2.1, -4.4, -2.6], [-1.9, 4.5, -4.4, -2.6], [6.5, 7.9, -3.9, -3.1], [12.1, 25.5, 3.9, 4.2], [25.2, 25.5, 4.2, 14]]);
+  // what stands around the Hermano Puli statue and the city hall (js/sights-lmbridges.js): fence and sign; porch columns, planters, sign wall, terrace of the plaza, panels, letters, guard house, car shelter, walls round the grounds
+  const bank = (a, b) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = (b[1] - a[1]) / L * .2, v = (b[0] - a[0]) / L * .2; return [a[0] - u, a[1] + v, b[0] - u, b[1] + v, b[0] + u, b[1] - v, a[0] + u, a[1] - v]; }, oct = (x, z, r) => Array.from({ length: 8 }, (_, i) => [x + Math.sin(i * .7854 - .3927) * r, z + Math.cos(i * .7854 - .3927) * r]).flat();
+  boxes(-2766.9, 6911.8, -1.7977, [oct(0, 0, 7.2), [34.4, 39.2, 83, 85]]);
+  boxes(-489.4, 1091.25, -1.0472, [...[-6.9, -2.55, 2.55, 6.9].map(x => [x - .66, x + .66, 7.8, 9.1]), [14.5, 41, 9, 10.4], [-51, -20, 9, 10.4], [58.4, 61.4, -42, -32], oct(.3, 32.4, 8.6), bank([32.6, 23], [23.2, 35]), [-17.5, -7.4, 25.2, 26], [74.3, 76.5, -110.8, -107.2], [-140, -96, -29.1, -28.7],
+    ...[[[69.5, -6], [66, 12], [45.8, 32.4], [27.8, 53.5], [0, 51.5], [-20.6, 33.3], [-99, 39]], [[-155.2, 1.3], [-156.9, -32], [-100, -39.5], [-56.8, -43.8]], [[91.7, -128], [87.1, -68]]].flatMap(q => q.slice(1).map((p, i) => bank(q[i], p)))]);
   for (const b of W.bld) { let x = 0, z = 0; for (let i = 0; i < b.ring.length; i += 2) { x += b.ring[i]; z += b.ring[i + 1]; } b.x = 2 * x / b.ring.length; b.z = 2 * z / b.ring.length; }
-  for (const i of survey?.gone || []) if (W.bld[i]) { W.bld[i].gone = true; W.bld[i].lot = W.bld[i].ring; W.bld[i].ring = W.solid[i] = []; W.bld[i].rect = null; }
+  for (const i of [...GONE, ...(survey?.gone || [])]) if (W.bld[i]) { W.bld[i].gone = true; W.bld[i].lot = W.bld[i].ring; W.bld[i].ring = W.solid[i] = []; W.bld[i].rect = null; }
+  if (CITY) for (const i of CLEARED) Object.assign(W.bld[i], { gone: true, ring: W.solid[i] = [], rect: null }); W.solid.push(...SOLID);   // the resorts bring their own buildings
   W.bldB = buckets(W.solid.length, i => { const r = W.solid[i]; let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let k = 0; k < r.length; k += 2) { a = Math.min(a, r[k]); c = Math.max(c, r[k]); b = Math.min(b, r[k + 1]); d = Math.max(d, r[k + 1]); } return [a - 3, b - 3, c + 3, d + 3]; });
   for (const e of W.old) e[2] = height(e[0], e[1]);
   return W;
 }
 
+// ---- half width at every point of a river: the map draws a thin line, but the bed under the four arches of Malagonlong is 55 m wide and shallow
+function ford(r) {
+  const X = 2757.4, Z = 1402.3, p = [], y = [], q = r.p, far = (x, z) => Math.hypot(x - X, z - Z);
+  for (let i = 0; i < r.y.length; i++) { const [a, b, c, d] = [q[2 * i], q[2 * i + 1], q[2 * i + 2], q[2 * i + 3]], L = Math.hypot(c - a, d - b) || 1, t = clamp(((X - a) * (c - a) + (Z - b) * (d - b)) / L / L, 0, 1), n = r.hw > 6 && far(a + (c - a) * t, b + (d - b) * t) < 20 ? Math.ceil(L / 7) : 1; for (let k = 0; k < n; k++) { p.push(k ? a + (c - a) * k / n : a, k ? b + (d - b) * k / n : b); y.push(k ? r.y[i] + (r.y[i + 1] - r.y[i]) * k / n : r.y[i]); } }
+  r.p = p; r.y = y; r.w = y.map((_, i) => r.hw > 6 ? r.hw + 20 * smooth((66 - far(p[2 * i], p[2 * i + 1])) / 40) : r.hw);
+}
 // ---- water level at every point of a river: below both banks, falling all the way down, and never under the river it runs into
 function levels() {
+  const gully = W.ways.filter(o => o.dig).map(o => { const x = (o.p[0] + o.p.at(-3)) / 2, z = (o.p[1] + o.p.at(-2)) / 2, far = r => { let d = 1e9; for (let i = 0; i < r.p.length; i += 2) d = Math.min(d, Math.hypot(r.p[i] - x, r.p[i + 1] - z)); return d; }; return { x, z, y: (o.p[2] + o.p.at(-1)) / 2 - o.dig, r: W.rivers.reduce((a, b) => far(b) < far(a) ? b : a) }; });
   const key = (x, z) => Math.round(x) * 1e5 + Math.round(z), at = new Map(), list = W.rivers.slice().sort((a, b) => ground(b.p[0], b.p[1]) - ground(a.p[0], a.p[1]));
   for (const r of list) {
     const p = r.p, n = p.length / 2, low = new Array(n).fill(1e9); r.y = [];
@@ -124,6 +165,7 @@ function levels() {
       const x = p[2 * i], z = p[2 * i + 1], dx = p[2 * i + 2] - x, dz = p[2 * i + 3] - z, L = Math.hypot(dx, dz) || 1, m = Math.max(1, Math.ceil(L / 8));
       for (let k = 0; k <= m; k++) for (const o of [-1, 0, 1]) { const w = o * (r.hw + 2) / L, g = ground(x + dx * k / m - dz * w, z + dz * k / m + dx * w), j = 2 * k < m ? i : i + 1; low[j] = Math.min(low[j], g); }
     }
+    for (const q of gully) if (q.r === r) for (let i = 0; i < n; i++) { const d = Math.hypot(p[2 * i] - q.x, p[2 * i + 1] - q.z); if (d < 52) low[i] = Math.min(low[i], q.y + Math.max(0, d - 20) * .05 + (r.kind ? .5 : 1.1)); }
     for (let i = 0; i < n; i++) { const g = low[i] - (r.kind ? .5 : 1.1), k = key(p[2 * i], p[2 * i + 1]), up = i ? r.y[i - 1] + .004 * Math.hypot(p[2 * i] - p[2 * i - 2], p[2 * i + 1] - p[2 * i - 1]) : at.get(k) ?? 1e9; r.y[i] = Math.max(Math.min(g, up), g - 9); if (i === n - 1) at.set(k, Math.min(r.y[i], at.get(k) ?? 1e9)); }
   }
   const mid = new Map(); for (const r of list) for (let i = 1; i + 1 < r.y.length; i++) mid.set(key(r.p[2 * i], r.p[2 * i + 1]), r.y[i]);
@@ -139,19 +181,21 @@ export function ground(x, z) {
   return v0 * (u0 * dem[J0 + a] + u1 * dem[J0 + i] + u2 * dem[J0 + c]) + v1 * (u0 * dem[J1 + a] + u1 * dem[J1 + i] + u2 * dem[J1 + c]) + v2 * (u0 * dem[J2 + a] + u1 * dem[J2 + i] + u2 * dem[J2 + c]);
 }
 // ground with river beds cut in and road beds levelled
-export function height(x, z) { const y = bed(x, z); return x > 121 && x < 188 && z > 5 && z < 70 ? terrace(x, z, y) : y; }
+export function height(x, z) { const y = bed(x, z); return x > 123 && x < 189 && z > 4 && z < 67 ? terrace(x, z, y) : x > -52 && x < 26 && z > -26 && z < 48 ? yard(x, z, y) : y; }
+// the basilica's garden is level too: behind its walls (js/basilica.js) it stands up to a metre above C. M. Recto and A. dela Cruz Street
+function yard(x, z, y) { const r = (x + 36.4) * .5878 - (z + 28.3) * .809, o = (x + 36.4) * .809 + (z + 28.3) * .5878, d = Math.min(r + 43.84 + .047 * o, 64.9 - o, 15.7 - r); return d <= 0 || o < 24 || y > 199 ? y : y + (199 - y) * smooth((o - 24) / 8) * (d > 2.2 ? 1 : smooth((d - 1.7) / .5)); }
 // Rizal Park is a level terrace behind its walls (js/sights-lmtown2.js); it starts 2 m behind them, or the coarse ground would lean out over the street, and paving covers the gap. The steps from P. Nadera Street are cut into it
-const PARK = [[121.9, 36.4], [147.1, 5.5], [187.6, 37.9], [164.9, 70]], TOP = 193.2;
+const PARK = [[124.4, 33.3], [147.9, 4.6], [188.3, 36.9], [167.2, 66.75]], TOP = 193.2;
 function terrace(x, z, y) {
   let d = 9; for (let i = 0; i < 4; i++) { const [a, b] = PARK[i], [c, e] = PARK[(i + 1) % 4]; d = Math.min(d, ((c - a) * (z - b) - (e - b) * (x - a)) / Math.hypot(c - a, e - b)); }
-  const u = (x - 187.6) * -.781 + (z - 37.9) * -.625; return d <= 0 || y > TOP ? y : y + (TOP - y) * (u > 24.4 && u < 27.6 && d < 5 ? clamp(d / 3.6 - .1, 0, 1) : smooth((d - 1.7) / .5));
+  const u = (x - 188.3) * -.781 + (z - 36.9) * -.625; return d <= 0 || y > TOP ? y : y + (TOP - y) * (u > 24.4 && u < 27.6 && d < 5 ? clamp(d / 3.6 - .1, 0, 1) : smooth((d - 1.7) / .5));
 }
 function bed(x, z) {
-  let y = ground(x, z), c = W.rvB.cell(x, z); if (c < 0) return y;
+  let y = level(x, z, ground(x, z)), c = W.rvB.cell(x, z); if (c < 0) return y;
   const RB = W.rvB; let bed = 1e9;
   for (let k = RB.start[c]; k < RB.start[c + 1]; k++) {
     const r = W.rv[RB.items[k]], dx = r[2] - r[0], dz = r[3] - r[1], t = clamp(((x - r[0]) * dx + (z - r[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1), u = Math.hypot(x - r[0] - t * dx, z - r[1] - t * dz) / r[4];
-    const q = r[6] + t * (r[7] - r[6]) + (u < 1 ? r[5] * (u * u * u * u - 1) : (u - 1) * r[4] * .8); if (q < bed) bed = q;           // a rounded bed under the water, then banks
+    const q = r[6] + t * (r[7] - r[6]) + (u < 1 ? r[5] * (u * u * u * u - 1) : (u - 1) * r[4] * .8) + (r[4] > 9 ? .8 * Math.sin(x * .21 + z * .13) * Math.sin(x * .08 - z * .29 + 1.3) : 0); if (q < bed) bed = q;           // a rounded bed under the water, then banks; gravel bars where the river is wide
   }
   if (bed < y + 1) { const h = 1 - Math.min(1, Math.abs(y - bed)); y = Math.min(y, bed) - h * h * .25; }
   const S = W.seg, B = W.segB; let sw = 0, sy = 0, best = 0, cap = 1e9;
@@ -160,6 +204,7 @@ function bed(x, z) {
     const dx = S.bx[i] - S.ax[i], dz = S.bz[i] - S.az[i], L = S.len[i], t0 = ((x - S.ax[i]) * dx + (z - S.az[i]) * dz) / (L * L), t = t0 < 0 ? 0 : t0 > 1 ? 1 : t0;
     const d = Math.hypot(x - S.ax[i] - t * dx, z - S.az[i] - t * dz); if (d > o.hw + 12) continue; const yr = S.ay[i] + t * (S.by[i] - S.ay[i]);
     if (o.bridge) {                                   // keep the ground below a bridge deck, except at its two ends
+      if (o.dig && t0 > 0 && t0 < 1) cap = Math.min(cap, bed + 8 * (1 - smooth(Math.min(S.s[i] + t * L, o.len - S.s[i] - t * L) / 2.5)));               // an open gully, not only a dip below the deck
       if (t0 < -.02 || t0 > 1.02 || d > o.hw + 5) continue; const s = S.s[i] + t * L, e = Math.min(s, o.len - s); cap = Math.min(cap, yr - clamp(o.len * .12, 1.7, 4.6) * smooth(e / Math.min(o.len * .3, 9)) + Math.max(0, d - o.hw - 2)); continue;
     }
     const w = 1 - smooth((d - o.hw - .9) / 10); if (w <= 0) continue; const w4 = w * w * w * w; sw += w4; sy += w4 * yr; if (w > best) best = w;

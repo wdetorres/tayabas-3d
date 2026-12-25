@@ -1255,7 +1255,7 @@ def check(D, B, M, marks):                          # the rules of the format, f
                             for u, two in rows[:a]:
                                 if v[0] < u[1] - .6 and u[0] < v[1] - .6 and v[2] < u[3] - .06 and u[2] < v[3] - .06: tell(i, k, 'overlap', one, '|', two)
     for x, z, model, size in D['trees']:
-        if not (isinstance(model, int) and 0 <= model <= 18 and .3 <= size <= 2) or any(n[0] < n[1]['hw'] for n in M.near(x, z, 12)): tell('tree', x, z, 'on a road or of no kind')
+        if not (model in (*range(19), 22) and .3 <= size <= 2) or any(n[0] < n[1]['hw'] for n in M.near(x, z, 12)): tell('tree', x, z, 'on a road or of no kind')
     G = Ground(B, M, set(D['gone']), marks)
     for a in D['add']:
         r = a['rect'][:4] + [math.radians(a['rect'][4])]; why = G.clash([r[0], r[1], r[2] - .1, r[3] - .1, r[4]], a.get('replaces', ()), 0); G.new.append((a['id'], r))

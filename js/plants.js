@@ -48,8 +48,8 @@ function spray(S, name, { tips, leaves, len, wid, shape, cols, down = 0, spread 
 function leafSheet() {
   const S = new Sheet(); from(11);
   const mango = ['#46602a', '#3d5526', '#55702f', '#334a20', '#64803a'], round = ['#5d7d35', '#4d6d2c', '#6f8f40', '#40602a'];
-  spray(S, 'mangoA', { tips: 27, leaves: 8, len: 84, wid: 22, shape: 'lance', cols: mango, down: .34, rare: ['#8f8a44', .05] }); spray(S, 'mangoB', { tips: 21, leaves: 9, len: 96, wid: 24, shape: 'lance', cols: mango, down: .42, spread: 2.5, rare: ['#96703f', .05] });
-  spray(S, 'roundA', { tips: 40, leaves: 7, len: 54, wid: 29, shape: 'oval', cols: round, down: .16, rare: ['#a39a45', .03] }); spray(S, 'roundB', { tips: 27, leaves: 7, len: 72, wid: 40, shape: 'oval', cols: round, down: .22, rare: ['#93803c', .03] });
+  spray(S, 'mangoA', { tips: 44, leaves: 8, len: 62, wid: 15, shape: 'lance', cols: mango, down: .34, rare: ['#8f8a44', .05] }); spray(S, 'mangoB', { tips: 35, leaves: 8, len: 70, wid: 17, shape: 'lance', cols: mango, down: .42, spread: 2.5, rare: ['#96703f', .05] });
+  spray(S, 'roundA', { tips: 58, leaves: 7, len: 42, wid: 21, shape: 'oval', cols: round, down: .16, rare: ['#a39a45', .03] }); spray(S, 'roundB', { tips: 42, leaves: 7, len: 54, wid: 27, shape: 'oval', cols: round, down: .22, rare: ['#93803c', .03] });
   spray(S, 'bamboo', { tips: 42, leaves: 6, len: 84, wid: 11, shape: 'lance', cols: ['#6f8042', '#7f8e4c', '#5f7038', '#8d9656'], down: .55, spread: 1.4, twig: '#8a8a4a', rare: ['#b9a468', .08] });
   spray(S, 'vine', { tips: 26, leaves: 3, len: 82, wid: 78, shape: 'heart', cols: ['#5a8034', '#4b7029', '#6d9440', '#3f6124'], down: .2, spread: 1.6, fold: .22, rare: ['#9aa24c', .05] });
   spray(S, 'croton', { tips: 20, leaves: 8, len: 104, wid: 32, shape: 'lance', cols: ['#a89a34', '#5e7a30', '#c0a238', '#8c4a2c', '#7d8a34', '#a6562e'], down: .1, twig: '#6a5a42' });
@@ -142,18 +142,19 @@ function palm(near, o) {
   if (near) for (let i = 0; i < o.nuts; i++) { from(o.seed + 9001 + i * 7); const a = i * 1.9 + rnd(0, .5), c = add(top, [cos(a) * rnd(.22, .36), -.32 - rnd(0, .34), sin(a) * rnd(.22, .36)]), r = rnd(.10, .14), t = rnd() < .6 ? [.8, 1, .5] : [1.5, 1, .45]; B.tube([-1, -.6, 0, .6, 1].map(k => add(c, [0, k * r * 1.25, 0])), [.004, .75 * r, r, .72 * r, .004], 6, 'nut', t, { ao: .62 }); }
   return B;
 }
-// broadleaf crown: clumps of leaf cards on limbs. flat widens it to an umbrella
+// broadleaf crown: clumps of leaf cards on limbs. flat widens it to an umbrella, taper draws the top in to a point
 function broad(near, o) {
+  o = { ...o, r: o.r * 1.2 };
   const B = new Plant(), C = [0, o.cy, 0], [rx, ry] = o.R; B.H = o.cy + ry; from(o.seed); const h0 = o.h0, wob = rnd(0, 6), limbs = [], fork = [cos(wob) * .25, h0, sin(wob) * .25], neck = [cos(wob) * .2, h0 * .82, sin(wob) * .18], tw = o.tint || [1, 1, 1];
   B.tube(near ? [[0, -.5, 0], [cos(wob) * .05, .25, sin(wob) * .05], [cos(wob) * .13, h0 * .5, sin(wob) * .1], neck, fork, add(fork, Y, .1)] : [[0, -.5, 0], fork], near ? [o.r * 1.75, o.r * 1.18, o.r, o.r * .98, o.r * .7, .01] : [o.r * 1.25, o.r * .6], near ? 9 : 5, 'wood', [1, 1, 1], { ao: .85, ao1: .55 });
   for (let i = 0; i < o.limbs; i++) { const a = wob + i * 2 * PI / o.limbs + rnd(-.35, .35), k = rnd(.42, .62), e = [cos(a) * rx * k, o.cy + ry * rnd(-.25, .3) * (o.flat ? .4 : 1), sin(a) * rx * k], m = add(fork.map((v, j) => mix(v, e[j], .45)), Y, -(e[1] - h0) * (o.flat ? .02 : .12)); limbs.push(e); B.tube(near ? [neck.map((v, j) => j === 1 ? h0 * (.62 + .07 * (i % 3)) : v), add(fork, add(m, fork, -1), .3), m, e] : [neck, e], near ? [o.r * .7, o.r * .6, o.r * .42, o.r * .2] : [o.r * .6, o.r * .2], near ? 6 : 3, 'wood', [1, 1, 1], { ao: .6, ao1: .42, sway: .15, phase: i * .17 }); }
   for (let i = 0; i < o.clumps; i++) {
-    from(o.seed + 13 * (i + 1)); const y = mix(o.low ?? -.55, .96, (i + .5) / o.clumps), a = i * GOLD + rnd(-.3, .3), q = sqrt(max(0, 1 - y * y)), k = rnd(.66, .84), d = [cos(a) * q, y, sin(a) * q], c = [C[0] + d[0] * rx * k, C[1] + d[1] * ry * k, C[2] + d[2] * rx * k], cr = o.cr * rnd(.8, 1.18), ph = rnd(), hue = rnd(.86, 1.14), tint = [tw[0] * hue * rnd(.94, 1.08), tw[1] * hue, tw[2] * hue * rnd(.85, 1.1)];
+    from(o.seed + 13 * (i + 1)); if (rnd() < .13) continue; /* a gap to see the sky through */ const y = mix(o.low ?? -.55, .96, (i + .5) / o.clumps), a = i * GOLD + rnd(-.3, .3), q = sqrt(max(0, 1 - y * y)), k = rnd(.56, .94), d = [cos(a) * q, y, sin(a) * q], n0 = 1 - (o.taper || 0) * y, c = [C[0] + d[0] * rx * k * n0, C[1] + d[1] * ry * k, C[2] + d[2] * rx * k * n0], cr = o.cr * rnd(.62, 1.2), ph = rnd(), hue = rnd(.86, 1.14), tint = [tw[0] * hue * rnd(.94, 1.08), tw[1] * hue, tw[2] * hue * rnd(.85, 1.1)];
     if (near || o.flat) { let L = limbs[0]; for (const e of limbs) if (hypot(...add(e, c, -1)) < hypot(...add(L, c, -1))) L = e; B.tube(near ? [L, add([0, 1, 2].map(j => mix(L[j], c[j], .5)), [rnd(-.3, .3), rnd(-.1, .3), rnd(-.3, .3)]), c] : [L, c], [o.r * .2, .025], near ? 4 : 3, 'wood', [.95, .95, .95], { ao: .5, ao1: .6, sway: .3, phase: ph }); }
     const n = near ? o.cards : o.far, big = near ? 1 : o.grow;
     for (let j = 0; j < n; j++) {
       const v = 1 - 2 * (j + .5) / n, b = j * GOLD + ph * 6 + rnd(-.3, .3), w = sqrt(1 - v * v); let e = [cos(b) * w, v, sin(b) * w]; const f = dot(e, d); if (f < -.25) e = unit(add(e, d, -f * 1.5)); const s = o.size * big * rnd(.8, 1.2), r = cr * rnd(.62, 1.02) * (near ? 1 : .8), p = add(c, [e[0] * r, e[1] * r * (o.squash ?? .85), e[2] * r]);
-      const rel = [(p[0] - C[0]) / rx, (p[1] - C[1]) / ry, (p[2] - C[2]) / rx], deep = hypot(...rel), N = unit(add(e, [rnd(-1, 1), rnd(-.6, 1), rnd(-1, 1)], .55)), nrm = unit(add(add(e.map(q => q * .6), unit([rel[0] / rx, rel[1] / ry, rel[2] / rx]), .7), Y, .22)), ao = mix(.42, 1, ss(.38, 1.02, deep)) * mix(.74, 1, e[1] * .5 + .5) * mix(.82, 1, dot(e, d) * .5 + .5);
+      const rel = [(p[0] - C[0]) / rx, (p[1] - C[1]) / ry, (p[2] - C[2]) / rx], deep = hypot(...rel), N = unit(add(e, [rnd(-1, 1), rnd(-.6, 1), rnd(-1, 1)], .55)), nrm = unit(add(add(e.map(q => q * .6), unit([rel[0] / rx, rel[1] / ry, rel[2] / rx]), .7), Y, .22)), ao = mix(.26, 1, ss(.38, 1.02, deep)) * mix(.62, 1, e[1] * .5 + .5) * mix(.74, 1, dot(e, d) * .5 + .5);
       B.card(p, N, unit(add(Y, [rnd(-.7, .7), 0, rnd(-.7, .7)])), s, s, o.reg[(i + j) % o.reg.length], nrm, ao, .35 + .4 * deep, ph + j * .03, tint, near ? .14 : 0, j & 1);
     }
   }
@@ -204,6 +205,7 @@ export const MODELS = [
   M('bananaA', banana, { seed: 1511, stems: 4, h: 2.7 }), M('shrubA', shrub, { seed: 1612, r: 1.3, h: 1.7, n: 58, size: .85, reg: ['vine', 'roundB', 'roundA'], tint: [1.05, 1.05, .9] }),
   M('bananaB', banana, { seed: 1713, stems: 2, h: 3.4 }, 14), M('shrubB', shrub, { seed: 1814, r: 1.7, h: 1.2, n: 60, size: .8, reg: ['roundA', 'fine', 'vine'], tint: [1.12, 1.08, .8] }, 15), M('shrubC', shrub, { seed: 1915, r: 1, h: 2.5, n: 62, size: .8, reg: ['roundB', 'mangoB'], tint: [1, 1, .9] }, 15),
   M('talahib', straps, { seed: 2016, h: 2.1, len: 2.4, base: .35, n: 74, w: .035, el: [1.05, 1.5], droop: [.5, 1.7], tint: [1.08, 1, .85] }, -1), M('croton', shrub, { seed: 2117, r: .5, h: .95, n: 34, size: .5, reg: ['croton'], tint: [1, 1, 1] }, -1), M('cordyline', straps, { seed: 2218, h: 1.3, len: .7, stems: 3, n: 48, w: .075, el: [.2, 1.45], droop: [.3, 1.1], tint: [1.75, .42, 1.1] }, -1),
+  M('mast', broad, { seed: 2319, R: [.8, 4.3], cy: 4.8, h0: 1.4, r: .11, limbs: 3, clumps: 30, cr: .55, cards: 11, far: 5, grow: 1.6, size: .8, reg: ['mangoB', 'roundA'], tint: [.86, .95, .9], low: -.95, taper: .75, squash: 1.2 }, -1),   // the drooping Indian mast tree of car parks and drives
 ];
 const PICS = 16;
 export function buildModels() {
@@ -314,7 +316,7 @@ export function corners(s, shade, clouds) {
   if (shade) { f = f.replace(SUNSHADE, 'vShade : 1.0'); v += '\n#if NUM_SUN_LIGHT_SHADOWS > 0\nvShade*=getSunShadow(sunShadowMap[0],sunLightShadows[0],0);\n#endif'; s.vertexShader = put(s.vertexShader, '#include <shadowmap_pars_vertex>', TAP.replaceAll('uniform sampler2DShadow', 'uniform highp sampler2DShadow')); }
   else s.fragmentShader = put(s.fragmentShader, '#include <shadowmap_pars_fragment>', TAP);                    // one look at the shadow map instead of five: a leaf is too small to show the softer edge
   s.vertexShader = put(s.vertexShader, '#include <common>', '#include <common>\n' + head, '#include <fog_vertex>', '#include <fog_vertex>\n' + v);
-  s.fragmentShader = put(s.fragmentShader, '#include <common>', '#include <common>\nvarying vec4 vHaze; varying float vShade;', '#include <lights_fragment_begin>', f, '#include <opaque_fragment>', 'gl_FragColor=vec4(mix(vHaze.rgb,max(outgoingLight,0.),vHaze.a),diffuseColor.a);');
+  s.fragmentShader = put(s.fragmentShader, '#include <common>', '#include <common>\nvarying vec4 vHaze; varying float vShade;', '#include <lights_fragment_begin>', f, '#include <opaque_fragment>', 'gl_FragColor=vec4(mix(vHaze.rgb,max(rich(outgoingLight),0.),vHaze.a),diffuseColor.a);');
 }
 const AMBIENT = 'geometryNormal=normalize(mix(geometryNormal,viewMatrix[1].xyz,.45*gLeaf));\n#include <lights_fragment_maps>', SHADE = '#include <lights_fragment_end>\nreflectedLight.indirectDiffuse*=gAo*(1.+.028*gLeaf/max(diffuseColor.rgb,.012));';   // under a crown leaves are lit from above through themselves, and all of them mirror a little sky
 export const WIND = `vec3 blow(vec3 p,vec3 o,vec3 a,float s){ float g=.45+.55*sin(uT*.31+o.x*.011+o.z*.017)*sin(uT*.13+o.z*.006), w=uT*1.25+o.x*.07+o.z*.05, f=a.z*6.2832+o.x*3.; p.xz+=vec2(.8,.6)*a.x*s*(.10+.34*g*(1.+.5*sin(w))); return p+vec3(sin(uT*1.9+f),.6*sin(uT*2.6+f*1.7),cos(uT*1.6+f))*a.y*s*(.03+.09*max(g,0.)); }`;
@@ -352,7 +354,9 @@ const FRAMEAT = `uniform sampler2D uPic,uPicN; varying vec4 vP; varying vec4 vK;
   vec2 cell(float k,float r){ return (vec2(mod(k,8.),vK.x*3.+r)+clamp(vP.xy,.012,.988))/vec2(8.,${PICS * 3}.); }`;
 export function farMaterial(u) {
   return lit(new THREE.MeshLambertMaterial({ alphaToCoverage: true }), s => {
-    uni(s, u); s.vertexShader = put(s.vertexShader, '#include <common>', '#include <common>\n' + FAR, '#include <beginnormal_vertex>', 'vec3 objectNormal=vec3(0.,1.,0.);', '#include <begin_vertex>', FACE,
+    uni(s, u); s.vertexShader = put(s.vertexShader, '#include <common>', '#include <common>\nuniform sampler2D uSat; uniform vec4 uLand; uniform float uMap;\n' + FAR, '#include <beginnormal_vertex>', 'vec3 objectNormal=vec3(0.,1.,0.);',
+      '#include <begin_vertex>', FACE + '\nif(uMap>.5&&vF>0.) vC*=mix(vec3(1.),clamp(pow(textureLod(uSat,(aI.xz-uLand.xy)/uLand.zw,1.).rgb,vec3(2.2))/vec3(.07,.085,.032),vec3(.42,.60,.55),vec3(1.05,1.28,1.3)),smoothstep(200.,1000.,dE));',     // on the map the woods take the colour of the satellite picture, so nothing jumps where the trees end
+     
       '#include <project_vertex>', '#include <project_vertex>\n{ vec4 n=projectionMatrix*viewMatrix*vec4(transformed+D*box.x*.6,1.); gl_Position.z=n.z/n.w*gl_Position.w; }');   // stand in front of the ground the crown leans over
     s.fragmentShader = put(s.fragmentShader, '#include <common>', '#include <common>\n' + FRAMEAT, '#include <lights_lambert_pars_fragment>', LEAFLIGHT, '#include <color_fragment>', `
       float g=grain(), r=floor(vP.w), q=smoothstep(.25,.75,fract(vP.w)), k=floor(vP.z), f=smoothstep(.25,.75,fract(vP.z)); vec2 dx=dFdx(vP.xy)/vec2(8.,${PICS * 3}.), dy=dFdy(vP.xy)/vec2(8.,${PICS * 3}.), z=vec2(textureSize(uPic,0));

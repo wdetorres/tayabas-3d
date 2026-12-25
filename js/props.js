@@ -5,6 +5,7 @@ import { W, hash, wall, surface, clamp, smooth } from './world.js';
 import { lit, Q } from './light.js';
 import { hex } from './kit.js';
 import { roadGap, onMark, filled } from './nature.js';
+import { paved } from './resort-ground.js';
 import { posts } from './posts.js';
 import { lightNear, lift } from './street.js';
 import { parked } from './traffic.js';
@@ -38,6 +39,7 @@ const LIST = [
   ['cone', 3, .2, .34, .01, 0, s => { s.ink('#d9531e', .5).box(0, -.325, 0, .36, .03, .36).turn([[.14, -.31], [.1, -.08]], 12); s.ink('#e8e6de', .4).turn([[.1, -.08], [.066, .1]], 12); s.ink('#d9531e', .5).turn([[.066, .1], [.025, .33], [0, .34]], 12); }],
   ['sack', 6, .27, .32, .05, 1, (s, i) => { s.ink(pick(['#d8d2c0', '#c9b48c', '#b9a27a', '#dfe2e0'], i), .95).turn([[0, -.32], [.19, -.32], [.265, -.25], [.275, -.12], [.25, .06], [.17, .18], [.06, .235], [.1, .29], [0, .31]], 10); }],
   ['gas', 3, .15, .29, .03, 1, (s, i) => { s.ink(pick(['#c9572c', '#4f7f9a', '#8d9090'], i), .5).turn([[0, -.29], [.12, -.29], [.15, -.21], [.155, .07], [.12, .17], [.04, .21], [.09, .22], [.09, .29], [0, .23]], 10); }],
+  ['marker', 4, .17, .5, .02, 0, s => { s.ink('#1c1c1e', .7).turn([[0, -.5], [.17, -.5], [.17, -.43], [.05, -.41]], 10); for (let i = 0; i < 6; i++) s.ink(i % 2 ? '#1c1c1e' : '#d8a92a', .5).turn([[.045, -.42 + i * .155], [.045, -.265 + i * .155]], 8); }],
 ].map(([name, count, r, half, cost, sound, f], id) => ({ id, name, count, r, half, cost, sound, f }));
 
 export function makeProps() {
@@ -59,7 +61,7 @@ function plan(i, j) {
     for (let k = Math.ceil(S.s[s] / 1.3); k * 1.3 < S.s[s] + L; k++) for (const e of [-1, 1]) {
       const h = o.id * 9176 + k * 2 + (e + 1) / 2, group = hash(o.id * 31 + e, Math.floor(k / 5)); if (hash(h, 71) > (group < .42 ? .62 : .06)) continue; const t = k * 1.3 - S.s[s], x = S.ax[s] + dx * t - dz * e * (o.hw + 1.3), z = S.az[s] + dz * t + dx * e * (o.hw + 1.3); if (x < x0 || z < z0 || x >= x0 + C || z >= z0 + C) continue;
       const w = wall(x, z); if (w.d > 4 || w.d < -.5) continue; const kin = LIST[Math.floor(hash(o.id + 7 * e, Math.floor(k / 5) + 40 + (hash(h, 72) < .35 ? k : 0)) * 40) % 23 % 8], gap = kin.r + .06 + .25 * hash(h, 73), X = x - w.nx * (w.d - gap), Z = z - w.nz * (w.d - gap), g = surface(X, Z);
-      if (wall(X, Z).d < kin.r || roadGap(X, Z) < .75 + kin.r || Math.abs(surface(X + .5, Z) - g) + Math.abs(surface(X, Z + .5) - g) > .16 || onMark(X, Z, 1) || filled(X, Z, kin.r + .1) !== false || out.some(p => Math.hypot(p.x - X, p.z - Z) < p.k.r + kin.r + .03) || posts(X, Z).some(p => Math.hypot(p[0] - X, p[1] - Z) < p[2] + kin.r + .3)) continue;
+      if (wall(X, Z).d < kin.r || paved(X, Z) < 1 || roadGap(X, Z) < .75 + kin.r || Math.abs(surface(X + .5, Z) - g) + Math.abs(surface(X, Z + .5) - g) > .16 || onMark(X, Z, 1) || filled(X, Z, kin.r + .1) !== false || out.some(p => Math.hypot(p.x - X, p.z - Z) < p.k.r + kin.r + .03) || posts(X, Z).some(p => Math.hypot(p[0] - X, p[1] - Z) < p[2] + kin.r + .3)) continue;
       const a = Math.atan2(w.nx, w.nz) + (kin.id === 6 ? 0 : (hash(h, 74) - .5) * (kin.id === 0 ? .7 : 6)); out.push({ k: kin, x: X, z: Z, y: g + kin.half, q: [0, Math.sin(a / 2), 0, Math.cos(a / 2)], slot: null });
     }
   }
