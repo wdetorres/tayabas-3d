@@ -35,7 +35,9 @@ export function build(D) {
   const [w, h, x0, z0, px, pz] = D.terrain[0], dem = new Float32Array(w * h);
   for (let j = 0; j < h; j++) { let v = 0; const r = D.terrain[j + 1]; for (let i = 0; i < w; i++) { v += r[i]; dem[j * w + i] = block(x0 + (i + .5) * px, z0 + (j + .5) * pz, v / 10); } }
   Object.assign(W, { dem, dw: w, dh: h, x0, z0, px, pz, x1: x0 + w * px, z1: z0 + h * pz });
-  W.ids = unrle(D['grid-barangay']); W.cover = unrle(D['grid-cover']); W.barangays = D.barangays; W.footprints = D.footprints;
+  W.ids = unrle(D['grid-barangay']); W.cover = unrle(D['grid-cover']);
+  for (const [x, z] of [[152, 18], [146, 28], [164, 26], [138, 38], [156, 38], [174, 38], [150, 48], [166, 52]]) W.cover.a[Math.floor((z - W.z0) / (W.z1 - W.z0) * W.cover.h) * W.cover.w + Math.floor((x - W.x0) / (W.x1 - W.x0) * W.cover.w)] = 2;   // Rizal Park is mown grass; the satellite grid calls it woodland
+  W.barangays = D.barangays; W.footprints = D.footprints;
 
   // roads: one row per street, split into straight pieces
   const names = D.roads[0]; let n = 0;
@@ -79,7 +81,18 @@ export function build(D) {
   const bar = m => { const x = A[0] + ux * m, z = A[1] + uz * m; return [x + uz * 3.2, z - ux * 3.2, x + uz * 3.2 + ux * .5, z - ux * 3.2 + uz * .5, x - uz * 3.2 + ux * .5, z + ux * 3.2 + uz * .5, x - uz * 3.2, z + ux * 3.2]; };
   // what stands in the basilica's patio, as boxes in the church's own axes: terrace and steps, convento terrace, bandstand, statue, patio wall, gate piers (PATIO in js/basilica.js); the school beside it stands where its model does
   const box = ([a, b, c, d]) => [[a, c], [b, c], [b, d], [a, d]].flatMap(([x, z]) => [-36.4 + x * .5878 + z * .809, -28.3 - x * .809 + z * .5878]), patio = [[-9.6, 19.4, -1, 11.2], [-46.2, -9.6, -1, 1.6], [-15, -9.6, -1, 3.7], [-15, -8.4, 29.7, 36.3], [4.8, 8.4, 48.2, 51.8], [15.4, 16, 23.7, 57.7], [-15.8, -11.85, 63.9, 64.9], [-8.15, -4.2, 63.9, 64.9]].map(box);
-  W.solid = W.bld.map((b, i) => i === 16915 ? box([24.5, 33, -41.5, 14.8]) : b.ring).concat(Object.entries(D.footprints).filter(([k]) => k !== 'bandstand').map(([, r]) => r.flat()), [[...bar(3).slice(0, 2), ...bar(104).slice(2, 6), ...bar(3).slice(6)]], patio);
+  // the town square (js/sights-lmtown*.js): monument, gazebos, fountains, flagpole, statue, pool as squares [x, z, half size]; walls as [x, z, x, z]; the court, the ruin and the school as rings
+  const square = [[155.66, 36.5, 1.3], [165.3, 66.1, 2.2], [183.7, 38.1, 2.2], [126, 36.5, 2.2], [147.9, 9.3, 2.2], [147.9, 30.7, 1.5], [163.6, 41.3, 1.5], [149, 45.4, 1.1], [144.4, 81.4, 1], [146.2, 66.2, .5], [113.6, 58.6, 2.2]].map(([x, z, r]) => [x - r, z - r, x + r, z - r, x + r, z + r, x - r, z + r])
+    .concat([[147.1, 5.5, 137.1, 17.7], [133.1, 22.7, 121.9, 36.4], [187.6, 37.9, 169, 23], [165.4, 20.1, 147.1, 5.5], [164.9, 70, 187.6, 37.9], [121.9, 36.4, 141, 51.3], [145.7, 55, 164.9, 70], [44.2, -22.3, 32, -32], [146.6, -62.5, 143.8, -59.4], [142.4, -57.9, 132.5, -46.9], [160.4, -51.7, 158, -53.6], [156.5, -54.8, 146.6, -62.5]].map(([a, b, c, d]) => { const l = Math.hypot(c - a, d - b) * 5, u = (d - b) / l, v = (c - a) / l; return [a + u, b - v, c + u, d - v, c - u, d + v, a - u, b + v]; }),
+      [[91.9, 75.3, 115.3, 94, 125, 81.9, 101.6, 63.2], [61, -20.4, 68.8, -14.1, 76.7, -23.8, 69, -30.1], [146.8, -61, 158.8, -50.5, 146.3, -32.3, 133.8, -46.9]]);
+  W.solid = W.bld.map((b, i) => i === 16915 ? box([24.5, 33, -41.5, 14.8]) : b.ring).concat(square, Object.entries(D.footprints).filter(([k]) => k !== 'bandstand').map(([, r]) => r.flat()), [[...bar(3).slice(0, 2), ...bar(104).slice(2, 6), ...bar(3).slice(6)]], patio);
+  // walls, gates, stalls and islands of js/sights-chapels.js and js/sights-river.js, as boxes [x0, x1, z0, z1] or outlines in the axes of each place
+  const boxes = (ox, oz, yaw, list) => W.solid.push(...list.map(q => q.length > 4 ? q : [q[0], q[2], q[1], q[2], q[1], q[3], q[0], q[3]]).map(q => q.map((_, i) => { const x = q[i & ~1], z = q[i | 1]; return i & 1 ? oz - x * Math.cos(yaw) + z * Math.sin(yaw) : ox + x * Math.sin(yaw) + z * Math.cos(yaw); })));
+  boxes(-99.7, -184.7, Math.PI / 4, [[-8.7, 11.7, 8.2, 8.6], [-8.7, -8.3, -1.9, 8.4], [11.3, 11.7, -20, 8.4]]); boxes(508, 467.8, -Math.PI * .75, [[-13.9, -49, -12.9, -49, -14.6, 10.3, -15.6, 10.3], [-15.6, 15.7, -14.6, 15.7, -17.1, 106.2, -18.1, 106.2], [-16.1, -15.1, 10.3, 15.7], [-2.6, 2.6, 14.4, 19.6]]);
+  boxes(-592.066, 345.576, .3082, [[-2.45, -2, 3, 202], [2, 2.45, 3, 202], [-13, -2.15, 203.1, 204.1], [2.15, 9.2, 203.1, 204.1], [-.3, .3, 203.8, 204.2]]); boxes(-592.03, 345.43, .244, [[-26.9, -6.7, -2, -.1], [6.7, 28.1, -2, -.1], [-26.9, -25, 0, 23], [26.2, 28.1, 0, 23.6]]);
+  boxes(-128.6, 37.7, Math.PI / 4, [Array.from({ length: 24 }, (_, i) => { const a = (i >> 1) * Math.PI / 6; return i & 1 ? -.45 + 3.29 * Math.cos(a) : 41.75 + 2.54 * Math.sin(a); }), [-14.6, -9.8, 5.2, 9.4], [-28.6, -22, -5.6, -5.2], [-37, -28.6, -5.4, -5.2], [-34.4, -29.6, -9.9, -9.1]]);
+  boxes(45.6, 213.6, -.829, [[5.01, 5.25, -1.32, -1.08], [5.01, 5.25, -.12, .12], [5.01, 5.25, 1.08, 1.32]]); boxes(37.85, 214.17, .807, [[-3.1, 3.1, -.3, .3]]); boxes(118.6, 28.7, .6807, [[-1.7, -1.3, .3, .7], [19.95, 26, 0, .65]]);
+  boxes(304.42, -25.5, -2.4674, [[15.9, 23.2, 2.85, 4.4], [4.5, 10.85, 2.85, 4.4], [-9.7, 2.55, 2.85, 4.4], [12.2, 13.6, 2.95, 3.75], [.8, 8.35, -4.4, -2.85], [-8.8, -1.5, -4.4, -2.85], [-18.7, -11.9, -4.4, -2.85], [-.9, .5, -3.7, -2.9]]);
   for (const b of W.bld) { let x = 0, z = 0; for (let i = 0; i < b.ring.length; i += 2) { x += b.ring[i]; z += b.ring[i + 1]; } b.x = 2 * x / b.ring.length; b.z = 2 * z / b.ring.length; }
   W.bldB = buckets(W.solid.length, i => { const r = W.solid[i]; let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let k = 0; k < r.length; k += 2) { a = Math.min(a, r[k]); c = Math.max(c, r[k]); b = Math.min(b, r[k + 1]); d = Math.max(d, r[k + 1]); } return [a - 3, b - 3, c + 3, d + 3]; });
   for (const e of W.old) e[2] = height(e[0], e[1]);
@@ -163,16 +176,16 @@ export function nearestRoad(x, z, r = 60, max = PATH - 1, test) {
 }
 export const barangayAt = (x, z) => gridAt(W.ids, x, z);         // 0 is outside the city, else index + 1
 export const coverAt = (x, z) => gridAt(W.cover, x, z);          // 1 trees 2 grass 3 crops 4 built 5 bare 6 water
-// distance from a point to the closest wall; negative inside a building. dir points out of the wall.
+// distance from a point to the closest wall; negative inside a building; i is its number in W.solid (map buildings come first). dir points out of the wall.
 export function wall(x, z) {
-  const B = W.bldB, c = B.cell(x, z), out = { d: 1e9, nx: 0, nz: 0 }; if (c < 0) return out;
+  const B = W.bldB, c = B.cell(x, z), out = { d: 1e9, nx: 0, nz: 0, i: -1 }; if (c < 0) return out;
   for (let k = B.start[c]; k < B.start[c + 1]; k++) {
     const r = W.solid[B.items[k]], n = r.length; let inside = false, d = 1e9, nx = 0, nz = 0;
     for (let i = 0, j = n - 2; i < n; j = i, i += 2) {
       const ax = r[j], az = r[j + 1], bx = r[i], bz = r[i + 1], ex = bx - ax, ez = bz - az; if (az > z !== bz > z && x < ex * (z - az) / ez + ax) inside = !inside;
       const t = clamp(((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1), 0, 1), qx = x - ax - t * ex, qz = z - az - t * ez, q = Math.hypot(qx, qz); if (q < d) { d = q; nx = qx / (q || 1); nz = qz / (q || 1); }
     }
-    if (inside) { d = -d; nx = -nx; nz = -nz; } if (d < out.d) { out.d = d; out.nx = nx; out.nz = nz; }
+    if (inside) { d = -d; nx = -nx; nz = -nz; } if (d < out.d) { out.d = d; out.nx = nx; out.nz = nz; out.i = B.items[k]; }
   }
   return out;
 }

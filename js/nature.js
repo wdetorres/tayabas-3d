@@ -4,8 +4,9 @@
 import * as THREE from 'three';
 import { W, height, hash, wall, coverAt, clamp, smooth, river } from './world.js';
 import { Kit, hex } from './kit.js';
-import { city } from './city.js';
+import { city, TAKEN } from './city.js';
 import { lit, Q } from './light.js';
+import { planted } from './sights-chapels.js';
 import { MODELS, LIVE, WIND, corners, buildModels, drawPlants, leafMaterial, leafShadow, farMaterial, farShadow, bladePatch, tuftPatch, weedPatch } from './plants.js';
 export const nature = { group: new THREE.Group(), reach: 1500, time: LIVE.uT, near: false };
 const C = 64, BLOCK = 12, cells = new Map(), blocks = new Map(), focus = { value: new THREE.Vector4() }, id = (i, j) => (i + 4096) * 8192 + j + 4096;
@@ -36,8 +37,9 @@ const patio = (x, z) => Math.hypot(x + 12, z + 14) < 33;                        
 export function land(x, z) { const g = patio(x, z) ? 2 : coverAt(x, z); return g === 3 ? crop(x, z) : (g === 4 || g === 2) && x * x + z * z < 5e5 ? (g === 4 ? 5 : 11) : g; }
 const pick = (r, ...w) => { for (const [i, p] of w) if ((r -= p) < 0) return i; return w[0][0]; };
 const GAP = [2.4, 1.7, 1.5, 1.5, 2.6, 2.4, 2.8, 2, 2.2, 1.8, 2.4, 2.2, 2.4, 2.2], ROOM = [3.4, 1.5, 1.2, 1.2, 4.2, 3.6, 5, 2.9, 3.2, 3, 5, 4, 2.4, 2];   // free ground a trunk needs beside a road, and beside a wall
-const marks = new Set(), spot = (x, z) => (x >> 1) * 65536 + (z >> 1);                            // where the landmarks stand: some of them, like the kiosks of the plaza, are not in wall()
+const marks = new Set(), paved = new Set(), spot = (x, z) => (x >> 1) * 65536 + (z >> 1);                            // where the landmarks stand: some of them, like the kiosks of the plaza, are not in wall()
 const onMark = (x, z, r) => { for (let j = -r; j <= r; j += 2) for (let i = -r; i <= r; i += 2) if (marks.has(spot(x + i, z + j))) return true; return false; };
+const sown = (out, i, j, trees) => { for (const [x, z, m, s] of planted) if (m < 14 === trees && Math.floor(x / C) === i && Math.floor(z / C) === j) { const h = x * 37 + z * 11 | 0; out.push(x, height(x, z) - .06, z, s, hash(h, 7) * 6.2832, hash(h, 8), .95, m); } };   // the gardens of the landmarks
 const grove = (x, z) => smooth(vn(x / 230 + 31, z / 230) * 2.2 - .55);
 function tall(i, j) {
   const out = [], f = (x, z, h) => {
@@ -46,9 +48,10 @@ function tall(i, j) {
     else if (lawn) p = .1; else if (c === 2 || c === 3) for (const [a, b] of [[13, 0], [-13, 0], [0, 13], [0, -13]]) if (coverAt(x + a, z + b) === 1) { p = .5; break; }                             // tree lines along the edges of the fields
     if (r > p) return; const g = grove(x, z), coco = (c === 1 ? mix(.24, .86, g) : c === 4 ? .34 : .55) * (1 - high) * (river < 9 ? .4 : 1);
     const m = q < coco ? pick(t, [1, .36], [2, .33], [3, .17], [0, .14]) : river < 10 && t < .5 ? 12 + (h & 1) : pick(t, [4, .17], [5, .15], [6, .12], [7, .15], [8, .15], [9, .13], [10, high ? .02 : .035], [11, .035], [12, high ? 0 : .04], [13, high ? 0 : .025]);
-    const s = (m < 4 ? .84 : .74) + .42 * hash(h, 6) + high * .2; if (roadGap(x, z) < GAP[m] || wall(x, z).d < ROOM[m] * s || onMark(x, z, ROOM[m] * s + 1.5)) return; out.push(x, height(x, z) - .1, z, s, hash(h, 7) * 6.2832, hash(h, 8), c === 1 ? .55 : .9, m);
+    const s = (m < 4 ? .84 : .74) + .42 * hash(h, 6) + high * .2; if (roadGap(x, z) < GAP[m] || wall(x, z).d < ROOM[m] * s || onMark(x, z, ROOM[m] * s + 1.5) || W.planted?.some(p => Math.hypot(p[0] - x, p[1] - z) < 14)) return; out.push(x, height(x, z) - .1, z, s, hash(h, 7) * 6.2832, hash(h, 8), c === 1 ? .55 : .9, m);
   };
-  f.wild = (x, z) => 1 - .8 * grove(x, z); rows(i, j, 8.4, 11, 3.6, f); return new Float32Array(out);
+  for (const [x, z, m, s] of W.planted || []) if (Math.floor(x / C) === i && Math.floor(z / C) === j) out.push(x, height(x, z) - .1, z, s, hash(x | 0, z | 0) * 6.2832, hash(z | 0, x | 0), .95, m);   // trees that landmarks know by place
+  f.wild = (x, z) => 1 - .8 * grove(x, z); rows(i, j, 8.4, 11, 3.6, f); sown(out, i, j, true); return new Float32Array(out);
 }
 // what grows below the trees and beside houses; only needed close by
 function short(i, j) {
@@ -58,7 +61,8 @@ function short(i, j) {
     if (w < 3.4 && c !== 1 || w < 2.2) { if (r < (c === 5 ? .1 : .34)) put(x, z, h, pick(t, [20, .3], [21, .3], [17, .14], [18, .1], [15, .1], [14, .06]), .75 + .4 * hash(h, 6), .9); return; }
     if (r > [0, .34 + .6 * side, .06 + .4 * side, .015 + .25 * side, .10, .03, 0][c] || c === 11) return; const m = clump > .62 && road > 2.6 && w > 2.4 && hash(h, 9) < .62 ? (h & 1 ? 14 : 16) : pick(t, [15, .24], [17, .28], [18, .2], [19, c === 1 ? .1 : .4], [0, 0]);
     put(x, z, h, m, (m === 14 || m === 16 ? .8 : .62) + .55 * hash(h, 6), c === 1 ? .6 : .95);
-  }); return new Float32Array(out);
+  });
+  sown(out, i, j, false); return new Float32Array(out);
 }
 const mix = (a, b, t) => a + (b - a) * t;
 export const plantsAt = (i, j) => ({ t: tall(i, j), l: short(i, j) });                    // everything planned for one square, for tools/check_nature.js
@@ -112,7 +116,7 @@ function finish(b) {
 // space and land cover come from one small table of numbers that slides along with the viewer
 const N = 256, TX = 1.25, table = new Uint16Array(N * N * 4), field = { ox: 1e9, oz: 1e9, todo: [], tex: null };
 function sample(i, j) {
-  const x = i * TX, z = j * TX, k = ((j & N - 1) * N + (i & N - 1)) * 4, c = land(x, z), road = roadGap(x, z, false), free = Math.min(road, riverGap(x, z) - .2, wall(x, z).d - .1);
+  const x = i * TX, z = j * TX, k = ((j & N - 1) * N + (i & N - 1)) * 4, c = marks.has(spot(x, z)) ? 6 : land(x, z), road = roadGap(x, z, false), free = paved.has(spot(x, z)) ? -1 : Math.min(road, riverGap(x, z) - .2, wall(x, z).d - .1);
   table[k] = clamp((height(x, z) + 50) * 28, 0, 65535); table[k + 1] = (clamp(free, -5, 40) + 5) * 100; table[k + 2] = (clamp(road, -5, 40) + 5) * 100; table[k + 3] = c;
 }
 function slide(x, z, budget) {
@@ -162,8 +166,10 @@ function layRings(up) {
 }
 
 // ---------- the two calls main.js makes
+export const housed = (x, z) => { const w = wall(x, z); return w.d < 0 && w.i < W.bld.length && !TAKEN.has(w.i); };                    // inside an ordinary house: garden plants of the landmarks must not stand there
 export function initNature(max, r) {
-  renderer = r; const L = Q.low, p = new THREE.Vector3(); for (const o of [city.marks, ...city.sights]) { o.updateMatrixWorld(true); o.traverse(m => { const P = m.geometry?.attributes.position; if (P && !m.isInstancedMesh) for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); marks.add(spot(p.x, p.z)); } }); } [R0, R1, LOW, CAST] = L ? [0, 75, 60, 40] : [32, 150, 100, 60]; buildModels(); drawPlants(r);
+  for (const list of [planted, W.planted || []]) list.splice(0, list.length, ...list.filter(([x, z]) => !housed(x, z) && roadGap(x, z) > 0));
+  renderer = r; const L = Q.low, p = new THREE.Vector3(); for (const o of [city.marks, ...city.sights]) { o.updateMatrixWorld(true); o.traverse(m => { const P = m.geometry?.attributes.position; if (P && !m.isInstancedMesh) for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); marks.add(spot(p.x, p.z)); } }); } for (const [x, z] of W.bare || []) { marks.add(spot(x, z)); paved.add(spot(x, z)); } [R0, R1, LOW, CAST] = L ? [0, 75, 60, 40] : [32, 150, 100, 60]; buildModels(); drawPlants(r);
   const fade = (a, b, c, d) => ({ uFade: { value: new THREE.Vector4(a, b, c, d) } }), m0 = leafMaterial('plant', fade(-2, -1, R0 * .86, R0)), m1 = leafMaterial('plant', fade(L ? -2 : R0 * .76, L ? -1 : R0 * .86, R1 * .9, R1), true), l0 = leafMaterial('plant', fade(-2, -1, LOW * .5, LOW * .6)), l1 = leafMaterial('plant', fade(L ? -2 : R0 * .76, L ? -1 : R0 * .86, LOW * .88, LOW), true), cast = leafShadow(fade(-2, -1, 1e8, 1e9));
   const uBox = { value: MODELS.filter(m => m.pic === true).map(m => new THREE.Vector4(...m.box, 0)) }; farMat = farMaterial({ ...fade(R1 * .82, R1 * .9, 1e8, 1e9), uFocus: focus, uBox }); farDepth = farShadow({ uFade: uCast, uFocus: focus, uBox });
   near = MODELS.map((m, i) => { const low = i > 13; return [L && m.row >= 0 ? null : mesh(m.g[0], m.row < 0 ? l0 : m0, 96, 1), m.row !== i ? null : mesh(m.g[1], low ? l1 : m1, max >> 3, 3), L || m.row !== i || i in TWIN ? null : mesh(m.g[1], m1, 128, 0, cast)]; });

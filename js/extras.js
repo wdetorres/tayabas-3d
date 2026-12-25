@@ -5,6 +5,7 @@ import { lit, Q } from './light.js';
 import { SURF } from './surfaces.js';
 import { roadAt, paving } from './roads.js';
 import { bridgeMeshes } from './bridges.js';
+import { boulders, pools } from './sights-river.js';
 
 // ---------- water: a strip along each river, level from bank to bank; the banks cut its edge
 const SQ = 800, squares = new Map(); let REACH = 1100;
@@ -17,7 +18,7 @@ function waterMaterial(uMap) {
       .replace('#include <map_fragment>', `
         vec2 p=vF.xy; float t=uTime, dc=length(vW-cameraPosition), depth=vF.z, fall=vF.w, calm=1.-smoothstep(40.,260.,dc); float fast=.35+min(fall*14.,1.1);
         vec2 g=rip(vec2(p.x/7.-t*fast*.16,p.y/5.))*.55+rip(vec2(p.x/2.9-t*fast*.30,p.y/2.3+t*.02))*.40+rip(vec2(p.x/17.-t*.05,p.y/14.-t*.013))*.6; g*=mix(.03,.05+.13*smoothstep(.006,.08,fall),calm)*(1.+uWet*.8);
-        float n=texture(uCol,vec3(p.x/6.-t*fast*.20,p.y/2.6,10.)).w*.7+texture(uCol,vec3(p.x/2.1-t*fast*.55,p.y/1.3,10.)).w*.3, m=texture(uCol,vec3(p.x/23.-t*.02,p.y/9.,10.)).z; gF=smoothstep(.58,1.05,n*.8+m*.2+.20*smoothstep(.02,.08,fall)+.10*smoothstep(.25,.03,depth))*smoothstep(.015,.06,fall+.010*smoothstep(.2,.02,depth));
+        float n=texture(uCol,vec3(p.x/6.-t*fast*.20,p.y/2.6,10.)).w*.7+texture(uCol,vec3(p.x/2.1-t*fast*.55,p.y/1.3,10.)).w*.3, m=texture(uCol,vec3(p.x/23.-t*.02,p.y/9.,10.)).z; gF=smoothstep(.58,1.05,n*.8+m*.2+.20*smoothstep(.02,.08,fall)+.10*smoothstep(.25,.03,depth)+.30*smoothstep(.2,.5,fall))*smoothstep(.015,.06,fall+.010*smoothstep(.2,.02,depth));
         vec3 deep=mix(vec3(.040,.040,.026),vec3(.075,.066,.042),m), shoal=vec3(.115,.094,.060); vec3 k=mix(shoal,deep,1.-exp(-max(depth,0.)*2.4)); k=mix(k,vec3(.40,.40,.36),gF*.7); k=mix(k,vec3(.045,.105,.115),uMap*.8); diffuseColor.rgb=k; diffuseColor.a=max(clamp(1.-exp(-max(depth,0.)*3.2),0.,.97)*.96+.04,gF*.8)*smoothstep(-.02,.05,depth); gN=normalize(vec3(g.x,1.,g.y)); { vec3 v=normalize(vW-cameraPosition), r=reflect(v,gN); r.y=abs(r.y)+.03; gN=normalize(normalize(r)-v); }                  // a wave never mirrors what is under the water`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(mix(.20,.10,calm),.7,gF);').replace('#include <normal_fragment_begin>', 'vec3 normal=normalize((viewMatrix*vec4(gN,0.)).xyz); vec3 nonPerturbedNormal=normal;')
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
@@ -43,6 +44,7 @@ function buildWater(c) {
       for (let j = 0; j < A; j++) { const o = (j / (A - 1) * 2 - 1) * h, X = x - uz * o, Z = z + ux * o; pos.push(X, y, Z); flow.push(s0 + L * t, o, y - height(X, Z), fall); if (k && j) idx.push(v + j - 1 - A, v + j - A, v + j - 1, v + j - 1, v + j - A, v + j); }
     }
   }
+  for (const q of pools) if (Math.floor(q.x / SQ) * SQ + SQ / 2 === c.x && Math.floor(q.z / SQ) * SQ + SQ / 2 === c.z) { const v = pos.length / 3; pos.push(...q.pos); flow.push(...q.flow); idx.push(...q.idx.map(i => i + v)); }   // dammed water at the weirs
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('flow', new THREE.Float32BufferAttribute(flow, 4)); g.setIndex(idx); g.computeBoundingSphere(); c.mesh = new THREE.Mesh(g, water); c.mesh.receiveShadow = true; c.mesh.renderOrder = 60; c.mesh.matrixAutoUpdate = false;
 }
 
@@ -71,8 +73,9 @@ function layRocks(x0, z0) {
     const r = W.rv[id], dx = r[2] - r[0], dz = r[3] - r[1], L = Math.hypot(dx, dz) || 1, big = r[4] > 4, n = Math.round(L * (big ? 1.5 : .8) * (.4 + hash(id >> 2, 3)));
     for (let i = 0; i < n; i++) { const t = hash(id, i * 5), h = hash(id, i * 5 + 1), o = (h < .5 ? -1 : 1) * r[4] * (.25 + .95 * Math.sqrt(Math.abs(h * 2 - 1))), x = r[0] + dx * t - dz / L * o, z = r[1] + dz * t + dx / L * o, d = Math.hypot(x - x0, z - z0); if (d < SEEN) { const q = hash(id, i * 5 + 2), s = (big ? .22 : .14) + (big ? 1.05 : .5) * q ** 5 + .25 * hash(id, i * 5 + 3) ** 2; all.push([d / (s + .2), x, z, s, r[6] + (r[7] - r[6]) * t, id * 31 + i]); } }
   }
+  boulders.forEach(([x, z, s, y, g], i) => { const d = Math.hypot(x - x0, z - z0); if (d < SEEN) all.push([d / (s + .2), x, z, s, y, 7e6 + i, g]); });
   // none on the road that crosses the river
-  all.sort((a, b) => a[0] - b[0]); let m = 0; for (const a of all) if (m < MANY && (a[6] = height(a[1], a[2])) < a[4] + .5) all[m++] = a; 
+  all.sort((a, b) => a[0] - b[0]); let m = 0; for (const a of all) if (m < MANY && (a[6] ??= height(a[1], a[2])) < a[4] + .5) all[m++] = a; 
   let at = 0; for (const r of rocks) { const lv = r.geometry.attributes.level, end = Math.min(m, at + r.instanceMatrix.count), from = at; for (let i = at; i < end; i++) { const [, x, z, s, y, k, g] = all[i], a = hash(k, 7), b = hash(k, 8); QT.setFromEuler(EU.set((a - .5) * .5, b * 6.28, (b - .5) * .5)); r.setMatrixAt(i - from, M.compose(PO.set(x, g + s * (.05 + .25 * a), z), QT, SC.set(s, s * (.75 + .5 * b), s * (.8 + .5 * a)))); lv.array[i - from] = y; } r.count = end - from; at = end; r.instanceMatrix.needsUpdate = true; lv.needsUpdate = true; r.visible = r.count > 0; }
 }
 
@@ -84,7 +87,7 @@ function* buildKerb(c, road) {
   const D = (i, j) => F[j * (n + 1) + i]?.d ?? 9, pos = [], nb = [], idx = [], put = (p, o, y, a) => { pos.push(p.x + p.nx * o, p.y + y, p.z + p.nz * o); nb.push(...a); }, spot = (x, z) => { const e = .15, a = roadAt(W, x + e, z, own)?.d ?? 9, b = roadAt(W, x - e, z, own)?.d ?? 9, f = roadAt(W, x, z + e, own)?.d ?? 9, g = roadAt(W, x, z - e, own)?.d ?? 9, l = Math.hypot(a - b, f - g) || 1; return { x, z, nx: (a - b) / l, nz: (f - g) / l, y: height(x, z) }; };
   for (let j = 0; j < n; j++) {
     for (let i = 0; i < n; i++) {
-      const v = [D(i, j), D(i + 1, j), D(i + 1, j + 1), D(i, j + 1)], w = F[j * (n + 1) + i]?.way; if (!w || paving(w, x0, z0).tar !== 1) continue; const cut = [], C = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]];
+      const v = [D(i, j), D(i + 1, j), D(i + 1, j + 1), D(i, j + 1)], w = F[j * (n + 1) + i]?.way; if (!w || paving(w, x0, z0).tar !== 1 || W.flush?.some(([x, z, r]) => Math.hypot(x0 + i * s - x, z0 + j * s - z) < r)) continue; const cut = [], C = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]];
       for (let e = 0; e < 4; e++) { const a = v[e], b = v[(e + 1) % 4]; if (a < 0 !== b < 0) { const t = a / (a - b), A = C[e], B = C[(e + 1) % 4]; cut.push([x0 + (A[0] + (B[0] - A[0]) * t) * s, z0 + (A[1] + (B[1] - A[1]) * t) * s]); } }
       for (let e = 0; e + 1 < cut.length; e += 2) {
         let a = spot(...cut[e]), b = spot(...cut[e + 1]); if ((b.x - a.x) * a.nz - (b.z - a.z) * a.nx > 0) [a, b] = [b, a]; const k = pos.length / 3, low = hash(Math.round(a.x / 5), Math.round(a.z / 5)) < .16 ? .035 : .13, U = [0, 127, 0, 126];                     // 126 tells the shader that this is the kerb itself

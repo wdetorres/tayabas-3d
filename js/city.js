@@ -6,10 +6,14 @@ import { Kit, hex, PLAIN, ROOF, SIGN, METAL, HOUSE, SHOP, CHURCH, SCHOOL, SHED, 
 import { solidMaterial, gone } from './facade.js';
 import { bridges } from './bridges.js';
 import { basilica } from './basilica.js';
+import { casa, glorietta } from './sights-lmtown.js';
+import { rizalPark, oldHall, coveredCourt, sanAgustin, sunYatSen } from './sights-lmtown2.js';
 import { landmarks } from './landmarks.js';
+import { ermita, santuario, mortuario } from './sights-chapels.js';
+import { alitao, esplanade, mallari, callebudin } from './sights-river.js';
 import { Q } from './light.js';
 export const at = (lat, lon) => [(lon - LO) * KX, -(lat - LA) * KY];
-const TAKEN = new Set([16909, 16910, 16915]);                      // buildings in the map data that a landmark model replaces
+export const TAKEN = new Set([16909, 16910, 16915, 16918, 21188, 21189, 21190, 22164, 22190, 22206, 22315, 16801, 22640, 17419, 17420, 17421, 22318, 22316, 20720]);   // buildings in the map data that a landmark model replaces
 export const city = { group: new THREE.Group(), cells: new Map(), mat: null, far: null };
 
 // ---------- colours, with how often each one is seen
@@ -286,5 +290,5 @@ export function updateCity(cam, reach, budget = 6) {
   for (const [, c, part] of todo) { if (!work(c, part ? details : shell, part ? small.mat : city.mat, end)) break; if (part) small.live.push(c); left--; if (performance.now() > end) break; }
   return left;
 }
-const SIGHTS = [basilica];                                 // each returns a group with its near and far versions
+const SIGHTS = [basilica, casa, glorietta, rizalPark, oldHall, coveredCourt, sanAgustin, sunYatSen, ermita, santuario, mortuario, alitao, esplanade, mallari, callebudin];   // each returns a group with its near and far versions
 export function buildLandmarks() { city.sights = SIGHTS.map(f => f()); city.group.add(...city.sights); const k = new Kit(4096); bridges(k); landmarks(k); const m = k.mesh(city.mat); m.frustumCulled = false; city.group.add(m); city.marks = m; }

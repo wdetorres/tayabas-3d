@@ -6,7 +6,7 @@ export const KINDS = [['tricycle', .41, 2.1, 1.5, 1.2, .75, 350], ['motorbike', 
   .map(([name, share, len, wide, acc, pace, mass], id) => ({ id, name, share, len, wide, acc, pace, mass }));
 const SPEED = [60, 45, 42, 36, 30, 22, 15].map(v => v / 3.6), WANT = [1, 1, .9, .75, .55, .35, .08];   // per road class: usual speed, and how likely a vehicle is there
 export const agents = [], parked = new Map();                // parked: group name -> vehicles that stand still (filled by vehicles.js)
-let lanes = [], nodes, byWay, into, seed = 1, clock = 0, late = 0, at = [0, 0], reach = 380; const STEP = 1 / 20, R = () => hash(seed++, 9), use = o => o.c < 7 && !(o.c === 6 && o.len < 60);
+let lanes = [], nodes, byWay, into, seed = 1, clock = 0, late = 0, at = [0, 0], reach = 380; const STEP = 1 / 20, R = () => hash(seed++, 9), use = o => o.c < 7 && !(o.c === 6 && o.len < 60) && o.id !== 139 && o.id !== 2650;
 
 export function initTraffic() {                              // each street is cut at its junctions into one lane per direction
   const deg = new Map(), key = W.key; lanes = []; nodes = new Map(); byWay = new Map(); into = new Map();

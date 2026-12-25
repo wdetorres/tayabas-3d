@@ -59,6 +59,7 @@ export function bridges() {
   for (const o of W.ways) {
     if (!o.bridge || o.c > 7) continue; begin(); const path = []; for (let i = 0; i < o.p.length; i += 3) path.push([o.p[i], o.p[i + 2] + .03, o.p[i + 1]]);
     const mid = path[path.length >> 1], end = path[path.length - 1], h = span.find(s => Math.hypot((path[0][0] + end[0]) / 2 - s[0], (path[0][2] + end[2]) / 2 - s[1]) < 10), w = o.hw + .45, r = river(mid[0], mid[2]); wet = r ? r.y : -999; decks.push([path, w]);
+    if (h === span[0]) { parts.pop(); continue; }                              // the Alitao Bridge keeps its deck here, its stone and concrete are in js/sights-river.js
     if (h) { const w1 = o.len / (h[2] * 2.9); arches(0, path, w, Array.from({ length: h[2] }, (_, i) => [o.len * (i + 1) / (h[2] + 1), Math.min(w1, 7)]), h[3], .8); beam(0, path, -w, -w + .45, -.1, .95, h[3], STONE); beam(0, path, w - .45, w, -.1, .95, h[3], STONE); }
     else {
       beam(0, path, -w, w, -.9, -.02, grey); for (const e of [-1, 1]) { const a = Math.min(e * w, e * (w - .32)), b = Math.max(e * w, e * (w - .32)); beam(0, path, a, b, -.3, .2, rail); beam(0, path, e * (w - .16) - .1, e * (w - .16) + .1, .78, .95, rail); beam(0, path, e * (w - .16) - .06, e * (w - .16) + .06, .46, .58, rail); }

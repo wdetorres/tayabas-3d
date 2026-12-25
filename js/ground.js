@@ -135,7 +135,7 @@ const MAIN = `
   float fine=1.-smoothstep(70.,330.,dc), deck=step(vN.w,-.5); gR=1.; gS=.35; gP=0.;
   vec3 nb=nt.xyz*vec3(2.,1.,2.)-vec3(1.,0.,1.); if(out_>.5) nb=vec3(0.,1.,0.); nb=normalize(length(vN.xyz)>.4?mix(nb,vN.xyz,1.-smoothstep(150.,300.,dc)):nb); gQ=nb.y>.62?vP:abs(nb.x)>abs(nb.z)?vec2(vP.y,vW.y):vec2(vP.x,vW.y);
   // the satellite picture: town colours near the ground are yards and grass, not the average of roofs
-  float n1=vn(vW.xz*.09), n2=vn(vW.xz*.9), built=smoothstep(-.03,.05,sat.r-sat.g)*(1.-smoothstep(90.,700.,dc)); vec3 alb=mix(sat,mix(vec3(.43,.49,.29),vec3(.60,.555,.45),smoothstep(.30,.62,n1*.7+n2*.3))*(.72+.5*dot(sat,vec3(.33))),built*.8);
+  float n1=vn(vW.xz*.09), n2=vn(vW.xz*.9), built=smoothstep(-.03,.05,sat.r-sat.g)*(1.-smoothstep(90.,700.,dc)); vec3 alb=mix(sat,mix(vec3(.43,.49,.29),vec3(.60,.555,.45),smoothstep(.30,.62,n1*.7+n2*.3-.3*max(0.,1.-cv.g-cv.b-cv.a)))*(.72+.5*dot(sat,vec3(.33))),built*.8);
   float mid=1.-smoothstep(60.,900.,dc); alb*=1.+mid*((n1-.5)*.30+(n2-.5)*.18);
   { float g=dot(alb,vec3(.3,.6,.1)); alb=mix(alb,mix(vec3(g),alb,.62)*.80+.03,uMap*(1.-smoothstep(.35,.65,nt.a))); }
   if(uSel>0.){ ivec2 sz=textureSize(uId,0); vec2 q=suv*vec2(sz)-.5, b=floor(q), f=q-b; float w=0.;                  // blend the four nearest cells so the edge is not a staircase
@@ -153,7 +153,7 @@ const MAIN = `
   if(fine>.003||d<.5){
     vec4 nz=marks(90.), nf=marks(12.); float q1=nz.z,q2=nz.w,q3=nf.z,q4=nf.w; float w[9]; for(int i=0;i<9;i++) w[i]=0.;
     // ---- open ground: every surface bids for the spot, the highest two are mixed by the height of their stones and blades
-    float tr=cv.g, cr=cv.b, bu=cv.a, gr=max(0.,1.-tr-cr-bu), yel=smoothstep(-.02,.09,sat.r-sat.g), flat_=smoothstep(.985,.997,nb.y), wet=0.;
+    float tr=cv.g, cr=cv.b, bu=cv.a, gr=max(0.,1.-tr-cr-bu), yel=smoothstep(-.02,.09,sat.r-sat.g)*(1.-.8*gr*built), flat_=smoothstep(.985,.997,nb.y), wet=0.;
     w[3]=.32+gr*.30+bu*.45+yel*.30+(q1-.5)*1.8+(q4-.5)*.5; w[4]=.62+gr*.15+tr*.12-yel*.25-bu*.1+(.5-q1)*1.5+(q3-.5)*.9; w[7]=-.08+tr*.80+(q2-.5)*.7-(q3-.5)*.7; w[5]=.02+bu*.50+yel*.30+(q3-.5)*1.3+(q1-.5)*.6; w[2]=-.12+bu*.50+(q4-.5)*.6+(q2-.5)*.4;
     float steep=smoothstep(.97,.86,nb.y); w[4]+=steep*1.0; w[3]-=steep*.3; w[2]-=steep*.8; w[5]-=steep*.9; float bund=9.; vec3 dye=vec3(1.); float macro=.45;
     if(cr>.3&&flat_>.1){                                                                                  // rice land: small plots with raised banks between them

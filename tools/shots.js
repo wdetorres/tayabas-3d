@@ -52,6 +52,34 @@ Object.assign(VIEWS, {
 // the cameras of four photos of the front, solved together from 35 points seen in two or more of them (mean error 1.8 pixels of 1280; use size=1280x960)
 const photo = ([r, y, o], yaw, pitch, f) => near([r, y, o], [r + 60 * Math.sin(yaw) * Math.cos(pitch), y + 60 * Math.sin(pitch), o - 60 * Math.cos(yaw) * Math.cos(pitch)], 2 * Math.atan(480 / f) / deg);
 Object.assign(VIEWS, { p_437: photo([-13.94, 6.15, 60.82], 0.1080, 0.0742, 1389), p_438: photo([-14.25, 4.26, 34.96], 0.3962, 0.1752, 1123), p_405: photo([0.60, 3.79, 19.13], 0.1108, 0.3387, 861), p_404: photo([27.03, -0.44, 23.60], -0.8426, 0.4090, 1168) });
+// the town square group (js/sights-lmtown.js): t = world x, z, height above the ground there; first the eye, then the point looked at
+const spot = (eye, look, fov = 60, x = {}) => ({ drive: [57, -127, 3.77], eye, look: [look[0], look[1], look[2]], fov, sun: [42, 110], ...x });
+Object.assign(VIEWS, {
+  t_casa: spot([85.6, 1.6, 1.65], [57, 3, 4], 64), t_casa_road: spot([88, 9, 1.9], [56, 6, 4], 60), t_casa_se: spot([67.5, 21.5, 1.7], [57, 6, 4], 74), t_casa_door: spot([61.5, -15.6, 1.6], [54, -6, 3], 60), t_casa_air: spot([110, 20, 40], [48, 0, 4], 40), t_casa_court: spot([47.4, 5, 1.6], [42, 11, 3], 75), t_casa_nw: spot([28, -20, 1.6], [38, 0, 4], 60),
+  t_rizal: spot([152.3, 40.8, 1.55], [155.6, 36.5, 2.7], 60), t_rizal_face: spot([153.4, 39.4, 4.4], [155.6, 36.5, 5], 30), t_rizal_wide: spot([140.2, 52.6, 1.7], [160, 27, 7], 62), t_rizal_road: spot([118, 31, 1.9], [150, 34, 4], 60), t_rizal_air: spot([110, 75, 42], [155, 38, 2], 45), t_park_edge: spot([138, 8, 1.6], [152, 14, 2], 65), t_gazebo: spot([137, 44.5, 1.6], [126.5, 36.8, 2], 58),
+  t_hall: spot([150, 37.4, 1.6], [135.3, 55.4, 5.5], 62), t_hall_low: spot([150.6, 60.1, 1.6], [134, 58, 9], 62), t_hall_air: spot([170, 30, 35], [128, 65, 4], 40), t_hall_road: spot([152, 65, 1.9], [130, 52, 4], 60),
+  t_glor: spot([30.9, -19.9, 1.55], [19.7, -26.7, 2.7], 46), t_glor_air: spot([45, -45, 22], [19, -26, 1], 45), t_glor_road: spot([33.5, -37, 1.9], [19, -26, 2], 55),
+  t_court: spot([98, 91, 1.6], [101, 72, 4], 70), t_court_nw: spot([96, 60, 1.6], [104, 68, 4], 75), t_court_air: spot([70, 110, 40], [102, 68, 4], 45),
+  t_agus: spot([59.9, -11, 1.6], [65.8, -18.2, 2.3], 60), t_agus_road: spot([52, -20, 1.9], [66, -18, 2.4], 55), t_agus_air: spot([45, -5, 20], [69, -22, 1], 45),
+  t_yat: spot([143.6, -72, 1.6], [147.5, -52, 4], 74), t_yat_road: spot([123, -45, 1.9], [146, -58, 4], 55), t_court_in: spot([98, 77, 1.7], [112, 78, 3], 80), t_yat_side: spot([163, -58, 1.7], [150, -52, 3.5], 66), t_quezon: spot([147.2, 78.6, 1.7], [144.4, 81.4, 3.2], 50), t_hall_yard: spot([110, 54, 2], [116, 62, 1.5], 60), t_man: spot([153.9, 38.9, 5.4], [155.66, 36.5, 5.6], 22), t_yat_air: spot([115, -90, 34], [147, -48, 2], 42),
+  t_square: spot([100, 90, 70], [100, 10, 0], 60), t_start: spot([13, 7, 1.7], [30, -18, 3], 65)
+});
+// chapels and river side of the town: places in the landmark's own axes [right, up, out], as in js/sights-chapels.js
+const local = (A, drive) => (p, look, fov = 50, x = {}) => { const s = Math.sin(A[3]), c = Math.cos(A[3]), P = ([r, y, o]) => [A[0] + r * s + o * c, A[1] + y, A[2] - r * c + o * s]; return { drive, p: P(p), at: P(look), fov, sun: [42, 118], ...x }; };
+const al = local([-128.6, 194.73, 37.7, Math.PI / 4], [-141, 51, .8]);
+const es = local([0, 190.6, 165, Math.PI / 2], [46, 214, 3.9]), ma = local([118.6, 193.65, 28.7, .6807], [124, 25, 5]), bu = local([304.42, 190.1, -25.5, -2.4674], [298, -18, .7]);
+const mo = (p, look, fov, x) => { const s = Math.sin(.244), c = Math.cos(.244), P = ([r, y, o]) => [-592.03 + r * s + o * c, 345.43 - r * c + o * s, y]; return { drive: [-381, 398, 4.5], eye: P(p), look: P(look), fov, sun: [42, 118], ...x }; };
+const sa = local([508, 171.75, 467.8, -3 * Math.PI / 4], [486.3, 448.1, 5.5]);
+const er = local([-99.7, 205.75, -184.7, Math.PI / 4], [-80.9, -184.9, 3.9]);
+Object.assign(VIEWS, {
+  al_photo: al([1.4, 2.4, -27], [.9, 2.6, 0], 40), al_road: al([-34, 5.4, 1.4], [6, 4.6, 0], 60), al_gauge: al([4, 1.3, 14], [1.6, 2.2, 0], 50), al_island: al([33, 6.7, 5], [41.6, 7.8, -.4], 62), al_air: al([28, 24, 44], [4, 1, 4], 55),
+  es_gate: es([50, .9, 53], [38, .5, 43], 62), es_walk: es([20, 1.9, 24], [0, 1, 2], 62), es_river: es([-15, 2.6, -21.5], [-44, .4, -46], 62), es_air: es([62, 34, 40], [2, 0, -2], 55),
+  ma_photo: ma([-3.6, 1.5, 7.4], [3.4, 3.7, 0], 58), ma_road: ma([-13, 1.9, 5.2], [8, 3, -1], 55), ma_casa: ma([24.5, 1.4, 8.4], [18.2, 2.7, 0], 60), ma_air: ma([14, 17, 24], [11, 2, -3], 55),
+  bu_photo: bu([25, 1.6, -.4], [6, 1.5, .3], 58), bu_stall: bu([3.4, 1.5, -.5], [6.6, 1.35, -4], 60), bu_road: bu([-15, 2, -1.1], [10, 1.4, 0], 58), bu_air: bu([22, 17, -14], [6, 0, 1], 55), bu_corner: bu([20, 2, -1], [36, 4, 8], 60),
+  mo_road: mo([-22, 1, 217], [-13, 2.6, 200], 60), mo_photo: mo([-1.9, .9, 24.5], [-.2, 4.6, 0], 46), mo_path: mo([-2.9, 1.2, 42], [-.6, 3.4, 0], 50, { day: 'overcast' }), mo_gate: mo([-14.4, .9, 215], [-13.2, 3, 203], 62), mo_air: mo([-18, 27, 58], [0, 0, 8], 55),
+  sa_road: sa([-24, .6, 26], [-10, 3.6, 8], 60), sa_photo: sa([-6.5, .7, 21.5], [-1.2, 5.6, 0], 52, { day: 'overcast' }), sa_gate: sa([-23.6, .7, 18.5], [-14, 3.6, 10.5], 66, { day: 'overcast' }), sa_front: sa([-.6, .8, 24], [0, 5.6, 0], 50), sa_air: sa([-14, 26, 48], [0, 3, 2], 52),
+  er_road: er([12.5, .55, 15.5], [0, 5, 0], 60), er_photo: er([10.6, .5, 7.7], [2.2, 4.9, -1.5], 68, { day: 'overcast' }), er_front: er([1, .1, 20], [0, 6, 0], 46), er_air: er([24, 24, 26], [0, 4, -12], 50),
+});
 const frame = () => new Promise(r => requestAnimationFrame(r)), wait = ms => new Promise(r => setTimeout(r, ms));
 const main = await import('../js/main.js'), drive = await import('../js/drive.js'), W = await import('../js/world.js'), folk = await import('../js/people.js').catch(() => null), veh = await import('../js/vehicles.js');
 export async function ready() { for (let i = 0; i < 400; i++) { const m = main.inside(); if (m.renderer && m.controls && !document.getElementById('loader')) return true; await wait(150); } throw new Error('the map did not finish loading'); }
