@@ -113,6 +113,10 @@ function aprons() {
     const [x, z, a, d, t] = W.bld[i].rect, C = Math.cos(t), D = Math.sin(t), at = (u, v) => [x + u * C - v * D, z + u * D + v * C], A = a + 9, B = d + 9, v = pos.length / 3; for (const [e, f] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const p = at(e * A, f * B); pos.push(p[0], 1, p[1]); } idx.push(v, v + 1, v + 2, v + 2, v + 1, v + 3);
     for (let u = -A; u <= A; u += 1.5) for (let w = -B; w <= B; w += 1.5) W.apron.push(at(u, w));
   }
+  for (const i in W.houses) for (const S of W.houses[i]) { const far = +S.x?.find(x => /^paved \d/.test(x))?.slice(6); if (!far) continue;      // a deep forecourt: "paved 21" is concrete 21 m out from the front
+    const [x, z, a, d, t] = W.bld[i].rect, k = +S.at.slice(1), q = t - k * Math.PI / 2, C = Math.cos(q), D = Math.sin(q), A = k % 2 ? d : a, B = k % 2 ? a : d, at = (u, w) => [x + u * C - w * D, z + u * D + w * C], v = pos.length / 3; for (const [u, w] of [[-A, B], [A, B], [-A, B + far], [A, B + far]]) { const p = at(u, w); pos.push(p[0], 1, p[1]); } idx.push(v, v + 1, v + 2, v + 2, v + 1, v + 3);
+    for (let u = -A; u <= A; u += 1.5) for (let w = B + .5; w <= B + far; w += 1.5) (W.bare ??= []).push(at(u, w));
+  }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); return g;
 }
 const fade = (v, a, b) => 1 - smooth((v - a) / (b - a));
