@@ -37,7 +37,7 @@ export function roadAt(W, x, z, skip) {
   if (!own) return null; let r = m, lines = 1;
   for (let i = 0; i < near.length; i++) for (let j = i + 1; j < near.length; j++) { const a = near[i], b = near[j], k = Math.min(7, 1.5 + 1.3 * Math.min(a.hw, b.hw)) * Math.abs(a.ux * b.uz - a.uz * b.ux) * (1 - ease(a.past / 2.4)) * (1 - ease(b.past / 2.4)), h = k - Math.abs(a.d - b.d); if (k > .3 && h > 0) r = Math.min(r, Math.min(a.d, b.d) - h * h / (4 * k)); }
   for (const b of near) if (b.way !== own.way && Math.abs(own.ux * b.uz - own.uz * b.ux) > .35) lines = Math.min(lines, ease((Math.max(b.d, b.c > own.c + 1 && own.c < 4 ? -own.d - 1 : -9) - .2) / .8));
-  return { d: r, o: own.o, s: own.s, lines, way: W.ways[own.way] };
+  return { d: r, o: own.o, s: own.s, lines, way: W.ways[own.way], ux: own.ux, uz: own.uz };
 }
 // for one square of the map: which pieces reach which of its n x n cells, packed for the graphics card (4 numbers a pixel)
 export function fieldCells(W, x0, z0, size, n, out) {

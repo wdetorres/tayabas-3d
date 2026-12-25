@@ -105,7 +105,7 @@ export function follow(cam, dt) {
   if (view.mode === 1) { J.hull.updateWorldMatrix(true, false); J.hull.localToWorld(view.p.set(-.38, 1.23, .06)); const a = car.h + view.yaw; view.look.set(view.p.x + Math.sin(a) * 20, view.p.y + (Math.sin(car.pitch * .8 - view.tilt) - .105) * 20, view.p.z - Math.cos(a) * 20); wide = 82; }
   else {
     const high = view.mode === 2, a = view.h + view.yaw, s = Math.sin(a), c = Math.cos(a), full = high ? 34 : 11.8 + 1.7 * k, H = high ? 30 : 3.35 + .35 * k + view.tilt * 8; let d = full;
-    if (!high) { d = 3.2; while (d < full && wall(car.x - s * (d + .5), car.z + c * (d + .5)).d > .95) d += .5; d = Math.min(d, full); } view.arm = Math.min(view.arm, full + 2); view.arm = Math.min(view.arm + (d - view.arm) * ease(d < view.arm ? .09 : .8), d + .8);      // comes in quickly before a house, goes back out slowly
+    if (!high) { d = 3.2; while (d < full && wall(car.x - s * (d + .5), car.z + c * (d + .5), false).d > .95) d += .5; d = Math.min(d, full); } view.arm = Math.min(view.arm, full + 2); view.arm = Math.min(view.arm + (d - view.arm) * ease(d < view.arm ? .09 : .8), d + .8);      // comes in quickly before a house, goes back out slowly
     const l = high ? 14 : 10, x = car.x - s * view.arm, z = car.z + c * view.arm, up = view.base + H + (high ? 0 : Math.max(0, 8.5 - view.arm) * .6), low = surface(x, z, up) + 1.2; view.p.x = x; view.p.z = z; view.p.y = view.fresh ? Math.max(up, low) : Math.max(view.p.y + (up - view.p.y) * ease(.1), low);       // no room behind: look down over the roof
     view.look.set(car.x + s * l, view.base + (high ? 0 : 1.7) + Math.sin(car.pitch) * 5, car.z - c * l);
   }

@@ -7,12 +7,16 @@ import { city, initCity, updateCity, buildLandmarks, at } from './city.js';
 import { nature, initNature, updateNature, redrawNature } from './nature.js';
 import { car, input, buildCar, place, drive, view, follow, VIEWS } from './drive.js';
 import { PLACES } from './places.js';
-import { Q, AIR, makeRenderer, initLight, updateLight, day, bakeSky, skyBusy, lostContext, setAO, NOW } from './light.js';
+import { Q, AIR, makeRenderer, initLight, updateLight, day, bakeSky, skyBusy, lostContext, setAO, NOW, lampLight } from './light.js';
 import { initRain, updateRain } from './rain.js';
 import { people as folk, initPeople, updatePeople, redrawPeople } from './people.js';
 import { initTraffic, fillTraffic, clearTraffic, updateTraffic, wanted, nearest } from './traffic.js';
 import { initVehicles, updateVehicles } from './vehicles.js';
 import { drawMasonry } from './masonry.js';
+import { lamps as church } from './basilica.js';
+import { lamps as square } from './sights-lmtown.js';
+import { lamps as chapels } from './sights-chapels.js';
+import { lamps, initStreet, updateStreet } from './street.js';
 import { startSound, stopSound, updateSound, mute } from './sound.js';
 
 const $ = id => document.getElementById(id), canvas = $('view'), touch = matchMedia('(pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -43,7 +47,7 @@ async function start() {
   initLight(scene, camera); day('afternoon'); bakeSky(); await pause();
   groundTextures(sat); initPaint(renderer, LITE ? 1024 : 2048); initTerrain(); scene.add(terrain.group); await pause();
   drawMasonry(renderer); initCity(); buildLandmarks(); scene.add(city.group); initNature(LITE ? 1800 : 5000, renderer); if (LITE) { nature.reach = 420; terrain.detail = 1.2; } scene.add(nature.group); initPeople(); scene.add(folk.group);
-  initRain(scene, LITE); scene.add(buildCar(city.mat)); car.body.visible = false; initTraffic(); scene.add(initVehicles());
+  initRain(scene, LITE); scene.add(buildCar(city.mat)); car.body.visible = false; initTraffic(); scene.add(initVehicles(), initStreet());
   controls = new MapControls(camera, canvas); Object.assign(controls, { enableDamping: true, dampingFactor: .14, zoomToCursor: true, minDistance: 45, maxDistance: 36000, maxPolarAngle: 1.5, rotateSpeed: .6 });
   controls.addEventListener('change', wake); controls.addEventListener('start', () => { flight = null; });
   setPose({ ...WHOLE(), d: WHOLE().d * 1.25 }); resize(); addEventListener('resize', resize); updatePaint(0, 0, true);
@@ -101,9 +105,9 @@ function tick(now) {
   camera.updateMatrixWorld(); updateVehicles(camera, driving ? dt : 0); const c = camera.position, low = c.y - ground(clamp(c.x, W.x0, W.x1), clamp(c.z, W.z0, W.z1));
   updatePaint(fx, fz, false, d); lod = updateTerrain(c, frame, driving ? 4 : 7);
   const more = updateCity(c, driving ? (LITE ? 1500 : 2600) : (LITE ? 3200 : 6500), driving ? 3 : 7), trees = updateNature(driving ? fx + Math.sin(car.h) * 180 : fx, driving ? fz - Math.cos(car.h) * 180 : fz, driving || d < 2600, driving ? 3 : 6, camera);
-  nature.near = folk.group.visible = driving; pending = lod + more + trees + (blend || flight ? 1 : 0) + skyBusy(); if (pending) awake = Math.max(awake, 12); updateLight(driving && !blend, d, low, calm.matches ? 0 : now / 1000);
+  const walls = updateStreet(fx, fz, driving ? 0 : d, driving ? 2 : 5); lampLight([...lamps, ...church, ...square, ...chapels], driving ? fx + Math.sin(car.h) * 16 : fx, driving ? fz - Math.cos(car.h) * 16 : fz); nature.near = folk.group.visible = driving; pending = lod + more + trees + walls + (blend || flight ? 1 : 0) + skyBusy(); if (pending) awake = Math.max(awake, 12); updateLight(driving && !blend, d, low, calm.matches ? 0 : now / 1000);
   updateRain(camera, driving ? car.vx : 0, driving ? car.vz : 0); if (!calm.matches) nature.time.value = now / 1000;
-  if (ms < 90 && !document.hidden && !lod && !more && !trees) adapt(ms, now);   // loading work is not slowness; resizing clears the canvas, so do it before drawing
+  if (ms < 90 && !document.hidden && !lod && !more && !trees && !walls) adapt(ms, now);   // loading work is not slowness; resizing clears the canvas, so do it before drawing
   renderer.render(scene, camera); if (driving) hud(now); labels(driving, d);
 }
 

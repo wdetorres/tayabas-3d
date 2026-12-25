@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { hash, clamp } from './world.js';
 import { lit, Q } from './light.js';
+import { WALL } from './photos.js';
 
 let seed = 1, turn = 0; const from = s => { seed = s; turn = 0; }, rnd = (a = 0, b = 1) => a + (b - a) * hash(seed, turn++);
 const { sin, cos, PI, hypot, min, max, sqrt, floor } = Math, mix = (a, b, t) => a + (b - a) * t, ss = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, GOLD = 2.39996;
@@ -234,14 +235,18 @@ export function weedPatch(size, n) {                         // ferns, taro, tal
 }
 
 // ---------- shader parts shared by the models and by the painter of the distance pictures
-const PLANTS = { uLeaf: { value: null }, uSlope: { value: null }, uPic: { value: null }, uPicN: { value: null } };
+const PLANTS = { ...WALL, uLeaf: { value: null }, uSlope: { value: null }, uPic: { value: null }, uPicN: { value: null } };
 const SURFACE = `uniform sampler2D uLeaf,uSlope;
 float ph(vec2 p){ return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5); } float pn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(ph(i),ph(i+vec2(1,0)),f.x),mix(ph(i+vec2(0,1)),ph(i+1.),f.x),f.y); }
 // colour and cover of a leaf card or a stem; b = slope of the surface, leaf = 1 on leaves
 vec4 plant(vec2 u, vec3 tint, out vec2 b, out float leaf){ vec4 k=texture2D(uLeaf,u), s=texture2D(uSlope,u); vec2 q=u*vec2(${SHEET}), dx=dFdx(q), dy=dFdy(q); float mip=max(0.,.5*log2(max(dot(dx,dx),dot(dy,dy))));
   if(u.x<1.5){ float w=max(fwidth(k.a),1e-3), a=clamp((k.a*(1.+mip*.22)-.5)/w+.5,0.,1.); vec3 c=k.rgb/max(k.a,.02); b=(s.xy/max(s.a,.05)*2.-1.)/(1.+mip*.35); leaf=clamp(s.z/max(s.a,.05),0.,1.); c*=c; return vec4(mix(vec3(dot(c,vec3(.3,.6,.1))),c,.86)*tint*.9,a); }
   float t=floor(u.x), v=u.y, r=fract(u.x)*6.2832; vec3 c; b=vec2(0.); leaf=0.; float far=clamp(fwidth(v)*9.,0.,1.);
-  if(t<2.5){ float y=v*7.+.12*sin(r)+.25*pn(vec2(r*1.1,v*2.6))+1.2*pn(vec2(3.,v*2.6)); float g=fract(y); c=mix(vec3(.245,.225,.185),vec3(.135,.12,.10),pn(vec2(r*2.,v*3.))); c*=(.80+.3*pn(vec2(r*7.,v*1.1)))*(.86+.24*pn(vec2(r*2.6,v*21.)))*(.88+.24*ph(vec2(floor(y),3.))); c*=mix(mix(mix(.6,.95,ph(vec2(floor(y),7.))),1.06,smoothstep(0.,.28,g)),.98,far); c=mix(c,vec3(.33,.34,.29),.45*smoothstep(.62,.8,pn(vec2(r*1.3+4.,v*1.1)))); c=mix(c,vec3(.10,.115,.05),.45*smoothstep(1.6,0.,v)); b.y=(1.-far)*(g<.2?.8:-.12); }
+  if(t<2.5){ float y=v*7.+.12*sin(r)+.25*pn(vec2(r*1.1,v*2.6))+1.2*pn(vec2(3.,v*2.6)); float g=fract(y); c=mix(vec3(.245,.225,.185),vec3(.135,.12,.10),pn(vec2(r*2.,v*3.))); c*=(.80+.3*pn(vec2(r*7.,v*1.1)))*(.86+.24*pn(vec2(r*2.6,v*21.)))*(.88+.24*ph(vec2(floor(y),3.))); c*=mix(mix(mix(.6,.95,ph(vec2(floor(y),7.))),1.06,smoothstep(0.,.28,g)),.98,far); c=mix(c,vec3(.33,.34,.29),.45*smoothstep(.62,.8,pn(vec2(r*1.3+4.,v*1.1)))); c=mix(c,vec3(.10,.115,.05),.45*smoothstep(1.6,0.,v)); b.y=(1.-far)*(g<.2?.8:-.12);
+    #ifdef BARK
+      if(far<1.){ vec2 z=vec2(1.02,.8), X=dFdx(u)*z, Y=dFdy(u)*z; vec3 p=vec3(fract(u.x)*z.x,v*z.y,8.); vec4 w=textureGrad(uWall,p,X,Y); float m=w.a*(1.-far); c=mix(c,mix(c,vec3(.185,.165,.135),.6)*4.*w.rgb*w.rgb,m); b=mix(b,b*.5+(textureGrad(uWallN,p,X,Y).rg-.5)*4.,m); }
+    #endif
+  }
   else if(t<3.5){ float f=pn(vec2(r*3.2+pn(vec2(v*2.,1.)),v*2.6)), g=pn(vec2(r*8.,v*9.)); c=mix(vec3(.075,.06,.045),vec3(.23,.195,.15),smoothstep(.25,.75,f*.7+g*.3)); c=mix(c,vec3(.085,.105,.045),.6*smoothstep(.5,.8,pn(vec2(r+7.,v*.9)))); b=(1.-far)*vec2(f-.5,g-.5)*1.4; }
   else if(t<4.5){ float g=fract(v/.42); c=vec3(.21,.22,.075)*(.75+.5*pn(vec2(r,v*1.5))); c*=mix(1.-.55*smoothstep(.93,.97,g)*(1.-smoothstep(.985,1.,g)),.97,far); c=mix(c,vec3(.30,.29,.2),.5*(1.-smoothstep(0.,.07,g))*(1.-far)); }
   else if(t<5.5){ c=mix(vec3(.17,.19,.07),vec3(.14,.09,.045),smoothstep(.35,.7,pn(vec2(r*2.,v*1.2))))*(.7+.5*pn(vec2(r*7.,v*3.))); }
@@ -288,7 +293,7 @@ export function drawPlants(r) {
 
 // ---------- materials. One surface for every plant; only the way it is placed in the world differs
 export const LIVE = { uEye: { value: new THREE.Vector3() }, uT: { value: 0 } };                      // uEye: the viewer, also while shadows are drawn
-const LEAFY = `varying vec2 vU; varying vec4 vC; varying float vF;\n${SURFACE}\nfloat grain(){ return fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); }`;
+const LEAFY = `${Q.low ? '' : '#define BARK\nuniform sampler2DArray uWall,uWallN;'}\nvarying vec2 vU; varying vec4 vC; varying float vF;\n${SURFACE}\nfloat grain(){ return fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); }`;
 // sunlight on leaves: soft around the crown, glowing when the sun is behind them, a faint waxy shine
 const LEAFLIGHT = `#include <lights_lambert_pars_fragment>
   float gLeaf=0.,gAo=1.,gSun=1.; uniform float uWet;

@@ -7,6 +7,7 @@ import { lit, Q } from './light.js';
 import { makeSurfaces, redrawSurfaces, SURF, TILE } from './surfaces.js';
 import { FIELD, LOOP, fieldCells } from './roads.js';
 import { updateExtras } from './extras.js';
+import { photos, loadPhotos } from './photos.js';
 
 const v3s = n => Array.from({ length: n }, () => new THREE.Vector3(1e9, 1e9, 1));
 export const U = {                                     // shared shader inputs
@@ -147,7 +148,7 @@ const MAIN = `
   // streets painted on, for the distance
   vec4 pt=vec4(0.); if(wb<1.){ pt=texture2D(uP[1],(vW.xz-uC[1].xy)/uC[1].z+.5)*(1.-out_); pt=lay(uP[0],uC[0],pt)*(1.-wb); } col=mix(col,pow(max(pt.rgb/max(pt.a,.01),0.),vec3(2.2))*.7,pt.a);
   float d=f0.x, o=f0.y, sl=length(f0.zw), vis=clamp((sl-.25)/.75,0.,1.), hw=max(abs(o)-d,.5); if(deck<.5) d=mix(d,9.,step(.5,f1.a)); if(wb>0.) d-=uMap*max(0.,1.1*px-hw);
-  float paved=f1.g, tar=f1.r, road=0.; vec2 dx=dFdx(gQ), dy=dFdy(gQ); vec2 grad=vec2(0.); float px_o=max(fwidth(o),1e-4), cs=length(vec2(length(dFdx(f0.zw)),length(dFdy(f0.zw))))/max(sl,.01)*${(LOOP / 6.2831853).toFixed(4)};
+  float paved=f1.g, tar=f1.r, road=0.; vec2 dx=dFdx(gQ), dy=dFdy(gQ); vec2 grad=vec2(0.); vec2 oo_=vec2(dFdx(o),dFdy(o)), ss_=f0.z*vec2(dFdx(f0.w),dFdy(f0.w))-f0.w*vec2(dFdx(f0.z),dFdy(f0.z)); float px_o=max(fwidth(o),1e-4), cs=length(vec2(length(dFdx(f0.zw)),length(dFdy(f0.zw))))/max(sl,.01)*${(LOOP / 6.2831853).toFixed(4)};
   float up=vN.w*3.*(1.-deck)+deck*9.;                                                                       // metres above the river next to it
   if(length(vN.xyz)<.4) up=9.;
   if(fine>.003||d<.5){
@@ -181,19 +182,25 @@ const MAIN = `
     float veg=HAS(3)+HAS(4)+HAS(7), pave=HAS(0)+HAS(1); gR=mix(.96,.86,pave); gS=mix(1.,.30,veg); 
     vec3 tint=clamp(col/max(mean,.004),.35,2.4); tint=mix(vec3(dot(tint,vec3(.33))),tint,.8); c.rgb*=dye*mix(vec3(1.),tint,macro*(1.-pave)); c.rgb*=1.+(q1-.5)*.5*(1.-pave)+(q2-.5)*.22;
     if(road>.01){
-      float isA=HAS(0), isC=HAS(1), r3=(marks(3.).w-.5), h=c.a; vec4 ck=marks(16.);
+      float isA=HAS(0), isC=HAS(1), hole=0., r3=(marks(3.).w-.5), h=c.a; vec4 ck=marks(16.);
       c.rgb*=1.+isA*(.16*track-.26*oil*smoothstep(.35,.7,q4)+(q1-.5)*.5+r3*.12)+isC*(-.17*track*step(d,0.)-.10*oil+(q2-.5)*.22+r3*.10); gR-=.10*track*isA+.05*oil;
       if(d<.0){ float s=atan(f0.w,f0.z)*${(LOOP / 6.2831853).toFixed(5)}, pn=max(px_o,.004), ps=max(cs,.004), old=smoothstep(.40,.62,q2);
         // slabs: every 4.5 m, split down the middle on wide roads; some slabs differ, a few are broken
         float js=(abs(fract(s/4.5)-.5)-.5)*-4.5, jo=hw>2.3?abs(o):9., rag=(r3+.1)*.010; float jt=max(line(js+rag,.024,ps),line(jo+rag,.016,pn)); vec2 sid=vec2(floor(s/4.5),step(0.,o)+floor(hw*3.)); float r=h21(sid+17.); c.rgb*=1.+isC*(r-.5)*.24*vis; jt*=vis; jt=max(jt,smoothstep(.05,.0,min(js,jo))*.30*smoothstep(.4,.8,q4)); c.rgb*=1.-isC*.72*jt; g*=1.-isC*jt;
         // cracks: long ones, and nets of small ones where the road is tired
-        float big=line(ck.r*.25+r3*.006,.009,max(px,.004))*smoothstep(.50,.62,marks(45.).z+.12*(step(.86,r)*isC)), net=line(ck.g/16.,.0042,max(px,.003))*smoothstep(.60,.72,nz.w*.6+q3*.55)*isA; c.rgb*=1.-.62*max(big,net*.85);
+        float big=line(max(0.,ck.r*.25+r3*.006-.004),.008,max(px,.004))*smoothstep(.50,.62,marks(45.).z+(.08+.10*step(.86,r))*isC), net=line(ck.g/16.,.0042,max(px,.003))*smoothstep(.60,.72,nz.w*.6+q3*.55)*isA; c.rgb*=1.-.62*max(big,net*.85);
         // square repairs in the asphalt
         float ps8=s/8.+step(0.,o)*.37, pid=h21(vec2(floor(ps8),step(0.,o)+floor(hw*7.))), pw=.6+pid*2.2; vec2 pq=vec2((fract(ps8)-.5)*8.,abs(o)-hw*.5); vec2 pe=abs(pq)-vec2(pw,.42+.5*fract(pid*7.)); float pd=max(pe.x,pe.y)+r3*.03, lone=isA*smoothstep(.975,1.,vis)*step(pid,.17), pat=lone*clamp(-pd/max(px,.01)+.5,0.,1.); c.rgb=mix(c.rgb,c.rgb*.58,pat); c.rgb*=1.-.35*lone*line(pd,.05,max(px,.01));
+        // broken places from a photo: ravelled patches along the wheel tracks and the edge, more of them on back streets
+        #ifndef LOW
+          { float sd=step(0.,o), q=s/4.5+sd*.5, id=h21(vec2(floor(q),sd+floor(hw*7.)+5.)), r5=fract(id*37.), Z=2.4+1.6*fract(id*91.), pl=floor(fract(id*53.)*4.), u=(fract(q)-.5)*4.5/Z+.5, v=(abs(o)-(strip>.5?max(.5,r5<.55?hw*.5-.78:sw-.85):r5<.55?hw*.5+.78:hw-.45))/Z;
+            if(id<(f1.b>.25?.11:.16)&&isA>.05&&abs(u-.5)<.5&&abs(v)<.115){ vec3 at=vec3(u,1.-(pl<.5?.12:pl<1.5?.37:pl<2.5?.61:.875)+v,11.); vec2 e1=vec2(ss_.x*${(LOOP / 6.2831853).toFixed(4)}/max(sl*sl,.01),oo_.x*(sd*2.-1.))/Z, e2=vec2(ss_.y*${(LOOP / 6.2831853).toFixed(4)}/max(sl*sl,.01),oo_.y*(sd*2.-1.))/Z; vec4 D=textureGrad(uCol,at,e1,e2); hole=D.a*isA*(1.-pat)*smoothstep(.975,1.,vis);
+              vec2 G=(textureGrad(uSlope,at,e1,e2).rg-.5)*4., X=dx, Y=dy, O=normalize(vec2(oo_.x*Y.y-oo_.y*X.y,oo_.y*X.x-oo_.x*Y.x)*sign(X.x*Y.y-X.y*Y.x)+1e-6)*(o<0.?-1.:1.), L=normalize(vec2(ss_.x*Y.y-ss_.y*X.y,ss_.y*X.x-ss_.x*Y.x)*sign(X.x*Y.y-X.y*Y.x)+1e-6); c.rgb=mix(c.rgb,D.rgb*D.rgb*mix(vec3(1.15),vec3(.80,.70,.58),step(.6,fract(id*71.))*smoothstep(.3,.7,q4)),hole); g=mix(g,L*G.x+O*G.y,hole); h=mix(h,.15,hole); } }
+        #endif
         // paint, worn thin where wheels and grit rub it
         if(f1.b>.25){ float wear=smoothstep(.12,.70,h*.95+(q4-.5)*.8+r3*1.1+.12), edge=line(d+.30,.11,pn)*(1.-strip), dash=clamp((1.5-abs(fract(s/9.)-.5)*9.)/ps+.5,0.,1.), mid3=line(o,.12,pn)*dash, dbl=f1.b>.75?max(line(o-.19,.11,pn),line(o+.19,.11,pn)):0.; vec3 white=vec3(.52,.52,.49), yel2=vec3(.55,.30,.05); float k=vis*wear*.92; c.rgb=mix(c.rgb,white*(.75+.5*h),k*max(edge,mid3)); c.rgb=mix(c.rgb,yel2*(.75+.5*h),k*dbl); gR=mix(gR,.6,k*max(max(edge,mid3),dbl)); g*=1.-.5*k*max(max(edge,mid3),dbl); }
         if(strip>.5){ float lip=abs(o)-sw+(q4-.5)*.55+(q3-.5)*.5; c.rgb*=1.-.45*line(lip,.03,pn); c.rgb*=1.-.28*smoothstep(-.35,0.,d)*(.6+.8*q4); }
-      } else if(walk>.5){ float kerb=1.-smoothstep(.15,.16,d); vec3 kp=mix(vec3(.45,.27,.04),vec3(.10,.24,.13),step(.5,vn(vW.xz*.013))); float jw=line((abs(fract(dot(vW.xz,vec2(.83,.55))/1.2)-.5)-.5)*1.2,.014,max(px,.004)); c.rgb*=mix(.86,1.,kerb)*(1.-.5*jw*(1.-kerb)); c.rgb=mix(c.rgb,kp,kerb*smoothstep(.42,.60,q4+r3*.15)*.75*max(step(abs(vN.w-.992),.001),smoothstep(120.,170.,dc))); c.rgb*=1.-.35*line(d-.16,.02,max(px,.004)); }
+      } else if(walk>.5){ float kerb=1.-smoothstep(.15,.16,d); vec3 kp=mix(vec3(.45,.27,.04),vec3(.10,.24,.13),step(.5,vn(vW.xz*.013))); float ks=atan(f0.w,f0.z)*${(LOOP / 6.2831853).toFixed(5)}, bend=step(abs(vN.w-.9843),.002); kp=mix(kp,mix(vec3(.46,.29,.03),vec3(.022),smoothstep(-.03,.03,abs(fract(ks)-.5)-.25)),bend); float jw=line((abs(fract(dot(vW.xz,vec2(.83,.55))/1.2)-.5)-.5)*1.2,.014,max(px,.004)); c.rgb*=mix(.86,1.,kerb)*(1.-.5*jw*(1.-kerb)); c.rgb=mix(c.rgb,kp,kerb*smoothstep(mix(.42,.22,bend),mix(.60,.44,bend),q4+r3*.15)*(.75+.12*bend)*max(max(step(abs(vN.w-.992),.001),bend),smoothstep(120.,170.,dc))); c.rgb*=1.-.35*line(d-.16,.02,max(px,.004)); }
     }
     c.rgb=mix(c.rgb,f1.b>.25?vec3(.68,.50,.19):vec3(.50,.48,.42),road*uMap*.72*smoothstep(.06,.35,px));      // streets stand out on the map
     if(paved>.5&&strip<.5&&deck<.5) c.rgb*=1.-.45*smoothstep(.10,.0,e)*step(.01,e);                         // the slab is a hand higher than the dust beside it
@@ -260,5 +267,5 @@ export function updateTerrain(cam, frame, budget = 5) {
   terrain.roots.forEach(visit); want.sort((a, b) => a[0] - b[0]);
   for (const [, k] of want) { make(k); if (performance.now() - t0 > budget) break; }
   if (frame % 240 === 0) { const prune = t => { if (!t.kids) return; if (t.kids.every(k => frame - k.seen > 900 && !k.kids)) { t.kids.forEach(k => { if (k.mesh) { terrain.group.remove(k.mesh); k.mesh.geometry.dispose(); terrain.built--; } }); t.kids = null; } else t.kids.forEach(prune); }; terrain.roots.forEach(prune); }
-  const more = updateExtras(terrain, cam, frame, Math.max(1, budget - (performance.now() - t0))); terrain.pending = want.length + more; return terrain.pending;
+  const more = updateExtras(terrain, cam, frame, Math.max(1, budget - (performance.now() - t0))); if (!photos.begun && frame > 2) loadPhotos(); terrain.pending = want.length + more + photos.left; return terrain.pending;
 }

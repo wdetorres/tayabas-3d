@@ -1,0 +1,17 @@
+// node tools/check_street.mjs <three build folder> [step] : plans the street layer (every step-th square of the map, all of the town) and asserts that nothing solid stands on a road, a path, in water or in a house.
+import { registerHooks } from 'node:module'; import { pathToFileURL } from 'node:url'; import fs from 'node:fs'; import assert from 'node:assert';
+const lib = pathToFileURL(process.argv[2] + '/three.module.js').href, empty = 'data:text/javascript,export class SunLight{};export class GTAOPass{};export class UnrealBloomPass{}';
+registerHooks({ resolve: (s, c, next) => s === 'three' ? { url: lib, shortCircuit: true } : s.startsWith('three/addons') ? { url: empty, shortCircuit: true } : next(s, c) });
+const g = new Proxy({}, { get: (t, k) => k in t ? t[k] : k === 'measureText' ? () => ({ width: 10 }) : () => g, set: (t, k, v) => (t[k] = v, true) }); globalThis.document = { createElement: () => ({ getContext: () => g }) };
+const D = {}; for (const f of ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover']) D[f] = JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
+const M = await import('../js/world.js'), W = M.build(D), { initCity } = await import('../js/city.js'), { plan } = await import('../js/street.js'), { roadGap, riverGap } = await import('../js/nature.js'), { Kit } = await import('../js/kit.js'); initCity();
+const step = +process.argv[3] || 5, C = 64, bad = [], times = [], parts = [], sums = {}, tri = []; let n = 0;
+for (let i = Math.floor(W.x0 / C); i * C < W.x1; i++) for (let j = Math.floor(W.z0 / C); j * C < W.z1; j++) {
+  const town = Math.hypot(i * C + 32, j * C + 32) < 1000; if (!town && (i * 7 + j * 13) % step) continue; let worst = 0, all = 0, r, t = performance.now(); const run = plan(i, j); do { t = performance.now(); r = run.next(); t = performance.now() - t; worst = Math.max(worst, t); all += t; } while (!r.done); const c = r.value; n++; times.push([all, i, j]); parts.push([worst, i, j]);
+  for (const [ax, az, bx, bz, q] of c.solids) { const m = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / .5)); for (let k = 0; k <= m; k++) { const x = ax + (bx - ax) * k / m, z = az + (bz - az) * k / m, a = roadGap(x, z) - q, b = riverGap(x, z), d = M.wall(x, z, false).d; if (a < .02 || b < .2 || d < .1) { bad.push([+a.toFixed(2), +b.toFixed(1), +d.toFixed(2), Math.round(x), Math.round(z), q]); break; } } }
+  const k = new Kit(6000), a = performance.now(); for (const f of c.big) f(k); const big = k.t; for (const f of c.small) f(k); if (town) tri.push([big / 3, k.t / 3, performance.now() - a, i, j]);
+  if (town) for (const p of c.parked) sums[p[0]] = (sums[p[0]] || 0) + 1; sums.fences = (sums.fences || 0) + c.solids.filter(s => s.fence).length; sums.people = (sums.people || 0) + c.folk.length;
+}
+const top = (a, k = 0) => a.sort((p, q) => q[k] - p[k]).slice(0, 3).map(v => v.map(x => +x.toFixed(1))), mean = (a, k = 0) => (a.reduce((s, v) => s + v[k], 0) / a.length).toFixed(2);
+console.log(n, 'squares; plan ms: mean', mean(times), 'most', top(times), '; longest single step', top(parts)); console.log('town squares:', tri.length, 'triangles big', mean(tri), 'all', mean(tri, 1), 'draw ms', mean(tri, 2), 'most', top(tri, 1)); console.log(sums); console.log('on a road, in water or in a house:', bad.length, bad.sort((a, b) => a[0] - b[0]).slice(0, 12));
+assert(bad.length === 0); console.log('ok');

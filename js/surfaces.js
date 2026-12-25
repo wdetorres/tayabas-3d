@@ -2,10 +2,11 @@
 // Each one is built from the things it is made of (stones, blades, leaves), so it holds up at arm's length.
 import * as THREE from 'three';
 import { Q } from './light.js';
+import { makeStack, initPhotos, clearPhotos, loadPhotos, photos } from './photos.js';
 
-export const LAYERS = ['asphalt', 'concrete', 'gravel', 'dry', 'lush', 'soil', 'paddy', 'forest', 'river', 'stone', 'marks'];
-export const TILE = [2, 2.4, 2, 1.8, 2, 2.4, 2, 2, 4, 2, 16];                                            // metres one picture covers
-const DEEP = [.010, .006, .030, .035, .060, .035, .045, .040, .160, .030, 0];                             // metres from the lowest point to the highest
+export const LAYERS = ['asphalt', 'concrete', 'gravel', 'dry', 'lush', 'soil', 'paddy', 'forest', 'river', 'stone', 'marks', 'damage'];    // damage: broken asphalt, empty until its photo comes
+export const TILE = [2, 2.4, 2, 1.8, 2, 2.4, 2, 2, 4, 2, 16, 2.4];                                       // metres one picture covers
+const DEEP = [.010, .006, .030, .035, .060, .035, .045, .040, .160, .030, 0, 0];                          // metres from the lowest point to the highest
 export const SURF = { uCol: { value: null }, uSlope: { value: null } };
 
 const HEAD = `precision highp float; precision highp int; varying vec2 vUv; uniform int uL; uniform float T,px;
@@ -84,9 +85,8 @@ const BAKE = `layout(location=0) out vec4 oC; layout(location=1) out vec4 oN; in
 
 let arr, R;
 export function makeSurfaces(renderer) {
-  R = renderer; const n = Q.low ? 512 : 704, opt = { depthBuffer: false, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, anisotropy: Q.low ? 2 : 8, generateMipmaps: true };
-  arr = new THREE.WebGLArrayRenderTarget(n, n, LAYERS.length, { ...opt, count: 2 }); for (const t of arr.textures) t.wrapR = THREE.ClampToEdgeWrapping; arr.textures[1].format = THREE.RGFormat; SURF.uCol.value = arr.textures[0]; SURF.uSlope.value = arr.textures[1];
-  redrawSurfaces();
+  R = renderer; if (Q.low) LAYERS.pop(); arr = makeStack(Q.low ? 512 : 768, LAYERS.length, { anisotropy: Q.low ? 2 : 8 }); SURF.uCol.value = arr.textures[0]; SURF.uSlope.value = arr.textures[1];
+  initPhotos(renderer, arr, LAYERS); redrawSurfaces();
 }
 export function redrawSurfaces() {
   const n = arr.width, u = { uL: { value: 0 }, T: { value: 1 }, px: { value: 1 }, uT: { value: null }, uDeep: { value: 0 }, uRaw: { value: 0 } }, old = R.getRenderTarget();
@@ -97,5 +97,5 @@ export function redrawSurfaces() {
     u.uL.value = i; u.T.value = TILE[i]; u.px.value = TILE[i] / n; u.uDeep.value = DEEP[i]; const raw = LAYERS[i] === 'marks'; u.uRaw.value = raw ? 1 : 0;
     quad.material = raw ? marks : make; R.setRenderTarget(tmp); R.render(scene, cam); quad.material = bake; for (const t of arr.textures) t.mipmapsAutoUpdate = i === LAYERS.length - 1; R.setRenderTarget(arr, i); R.render(scene, cam);
   });
-  R.setRenderTarget(old); tmp.dispose(); make.dispose(); marks.dispose(); bake.dispose(); quad.geometry.dispose();
+  R.setRenderTarget(old); tmp.dispose(); make.dispose(); marks.dispose(); bake.dispose(); quad.geometry.dispose(); clearPhotos(); if (photos.begun) loadPhotos();
 }

@@ -5,6 +5,9 @@ import { W, surface, wall, nearestRoad, barangayAt, hash } from '../js/world.js'
 import { car, input, place, drive } from '../js/drive.js';
 import { AIR } from '../js/light.js';
 import { BODY } from '../js/jeepney.js';
+import { plan, solids } from '../js/street.js';
+// the poles, garden walls and parked vehicles of the whole map, which the page itself only keeps near the player; returns how to take them away again
+export function furnish() { const all = []; for (let i = Math.floor(W.x0 / 64); i < (W.x0 + W.bldB.nx * 64) / 64; i++) for (let j = Math.floor(W.z0 / 64); j < (W.z0 + W.bldB.nz * 64) / 64; j++) { const g = plan(i, j); let r; do r = g.next(); while (!r.done); all.push(...r.value.solids); } solids(all, true); return () => solids(all, false); }
 export function run(routes = 150, seconds = 40, seed = 1, top = 7) {
   const joins = new Map(); for (const o of W.ways) if (o.c < 7) for (let i = 0; i < o.p.length; i += 3) { const k = W.key(o.p[i], o.p[i + 1]); (joins.get(k) || joins.set(k, []).get(k)).push([o, i / 3]); }
   const town = W.ways.filter(o => o.c < 7 && o.len > 40 && barangayAt(o.p[0], o.p[1])), out = { routes: 0, km: 0, stuck: [], trapped: [], sunk: [], floating: [], inWall: [], nan: 0, fastest: 0, offRoad: 0, steps: 0 };
@@ -47,8 +50,9 @@ function cost(tries = 200) {                             // one 60 Hz frame of d
   input.up = input.left = 0; return +all.sort((a, b) => a - b)[tries >> 1].toFixed(4);
 }
 export function soak(seeds = 6, routes = 150) {
+  const clear = furnish();
   const rain = AIR.uWet.value, out = { runs: [], routes: 0, sunk: 0, inWall: 0, nan: 0, trapped: 0, stuck: 0, floating: 0 };
   for (const wet of [0, 1]) for (const top of [7, 16]) { AIR.uWet.value = wet; const t = { wet, top, km: 0, stuck: 0, trapped: 0, where: [] }; for (let s = 1; s <= seeds; s++) { const r = run(routes, 40, s, top); out.routes += r.routes; out.nan += r.nan; for (const k of ['sunk', 'inWall', 'trapped', 'stuck', 'floating']) out[k] += r[k].n; t.km += r.km; t.stuck += r.stuck.n; t.trapped += r.trapped.n; t.where.push(...r.trapped.first); } t.km = Math.round(t.km); out.runs.push(t); }
-  out.msPerFrame = cost(); AIR.uWet.value = 0; out.bumpers = bumpers(300); AIR.uWet.value = .5; out.monkey = monkey(seeds * 10); AIR.uWet.value = rain;
+  out.msPerFrame = cost(); AIR.uWet.value = 0; out.bumpers = bumpers(300); AIR.uWet.value = .5; out.monkey = monkey(seeds * 10); AIR.uWet.value = rain; clear();
   const m = out.monkey; out.ok = !(out.sunk + out.inWall + out.nan + m.sunk + m.inWall + m.nan) && out.trapped <= 2 && Math.max(...out.bumpers) <= .15 && out.msPerFrame <= .05; return out;
 }
