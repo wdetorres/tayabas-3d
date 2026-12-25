@@ -17,6 +17,11 @@ for (const [place, x, z] of [['plaza', 0, 0], ['Calumpang', -3220, 7300], ['rura
   console.log(place, { wanted: n, running: T.agents.length, kmh: +(speed / seen * 3.6).toFixed(1), waiting: (100 * jam / seen).toFixed(1) + '%', overlapping: (100 * over / seen).toFixed(2) + '%', sliding: (100 * slide / all).toFixed(3) + '%', msPerFrame: +(cost / 18000).toFixed(3), worstMs: +worst.toFixed(1), bad });
   assert(!bad && T.agents.length >= n * .7 && jam / seen < .1 && over / seen < .005 && slide / all < .001 && cost / 18000 < .6);
 }
+// Puente de Isabel II: the south-east half of the deck is closed (js/traffic.js, PINCH); both directions take turns on the other half
+{ const p = W.ways[53].p, [ax, az, bx, bz] = [p[0], p[1], p.at(-3), p.at(-2)], L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L, real = away((ax + bx) / 2 + 60 * uz, (az + bz) / 2 - 60 * ux), done = [new Set(), new Set()]; let shut = 0, over = 0, long = 0; const home = { ...real }; T.fillTraffic(real, 24);
+  for (let k = 0; k < 30 * 900; k++) { real.x = home.x; real.z = home.z; T.updateTraffic(dt, real, 24); if (k < 900 || k % 6) continue; const on = T.agents.map(g => [g, (g.sx - ax) * ux + (g.sz - az) * uz, (g.sz - az) * ux - (g.sx - ax) * uz]).filter(q => q[1] > -20 && q[1] < L + 20 && Math.abs(q[2]) < 5);
+    for (const [g, a, o] of on) { if (a > 2 && a < L - 2) { done[Math.sin(g.sh) * ux - Math.cos(g.sh) * uz > 0 ? 0 : 1].add(g); if (o + g.kind.wide / 2 > .25) shut++; } long = Math.max(long, g.wait); for (const [h] of on) if (h !== g && depth(g, h) > .1) over++; } }
+  console.log('Isabel II', { across: done.map(d => d.size), onClosedHalf: shut, overlapping: over, longestWait: Math.round(long) }); assert(!shut && over < 20 && done.every(d => d.size > 8)); }
 // a parked player: traffic must queue behind, not drive through
 let hit = 0, frames = 0, stuck = 0, all = 0; const street = W.ways.filter(o => o.c < 6 && !o.one && o.len > 60 && Math.hypot(o.p[0], o.p[1]) < 700);
 for (let t = 0; t < 40; t++) {

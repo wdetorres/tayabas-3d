@@ -19,7 +19,7 @@ import { lamps as chapels } from './sights-chapels.js';
 import { lamps as outside } from './sights-lmbridges.js';
 import { lamps as gardens, building } from './resort-kit.js';
 import { lamps, initStreet, updateStreet } from './street.js';
-import { startSound, stopSound, updateSound, mute } from './sound.js';
+import { startSound, stopSound, updateSound, mute, tune } from './sound.js';
 
 const $ = id => document.getElementById(id), canvas = $('view'), touch = matchMedia('(pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)');
 const want = new URLSearchParams(location.search).get('q'), LITE = want ? want === 'low' : touch || (navigator.hardwareConcurrency || 8) < 6;
@@ -52,11 +52,15 @@ async function start() {
   initRain(scene, LITE); scene.add(buildCar(city.mat)); car.body.visible = false; initTraffic(); scene.add(initVehicles(), initStreet());
   controls = new MapControls(camera, canvas); Object.assign(controls, { enableDamping: true, dampingFactor: .14, zoomToCursor: true, minDistance: 45, maxDistance: 36000, maxPolarAngle: 1.5, rotateSpeed: .6 });
   controls.addEventListener('change', wake); controls.addEventListener('start', still);
+  canvas.addEventListener('wheel', e => { if (mode === 'drive' || e === fed || e.ctrlKey) return; e.preventDefault(); e.stopImmediatePropagation(); roll = clamp(roll + e.deltaY * (e.deltaMode ? 30 : 1) * 2.6, -1500, 1500); rollAt = { clientX: e.clientX, clientY: e.clientY }; wake(); }, { capture: true, passive: false });       // a notch goes a good step nearer, spread over a few pictures
   for (const b of W.barangays) for (const r of b.rings) for (let i = 0; i < r.length; i += 2) { EDGE[0] = Math.min(EDGE[0], r[i]); EDGE[1] = Math.min(EDGE[1], r[i + 1]); EDGE[2] = Math.max(EDGE[2], r[i]); EDGE[3] = Math.max(EDGE[3], r[i + 1]); }
   const h = HOME(); setPose({ ...h, d: h.d * 4, el: h.el + 20 * deg, from: h.from + .5 }); resize(); addEventListener('resize', resize); updatePaint(0, 0, true);
   canvas.addEventListener('webglcontextrestored', () => { lostContext(); drawMasonry(renderer); redrawNature(); redrawPeople(); const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); });   // phones drop the context in the background, and the street pictures with it
-  ui(); $('map-ui').hidden = false; requestAnimationFrame(t => { last = t; tick(t); $('loader').classList.add('off'); setTimeout(() => { $('loader').remove(); document.body.style.background = '#0d1416'; }, 600); flyTo(HOME(), 7000); });
+  ui(); $('map-ui').hidden = false; requestAnimationFrame(t => { last = t; tick(t); warm(); $('loader').classList.add('off'); setTimeout(() => { $('loader').remove(); document.body.style.background = '#0d1416'; }, 600); flyTo(HOME(), 7000); });
 }
+
+// what only a drive shows is hidden on the map: have its shaders made in the background now, not all at once on the first metre
+function warm() { car.body.visible = folk.group.visible = true; renderer.render(scene, camera); car.body.visible = folk.group.visible = false; setTimeout(tune, 400); const t = LITE ? null : new THREE.WebGLRenderTarget(1, 1); renderer.setRenderTarget(t); renderer.compileAsync(scene, camera).catch(() => {}); renderer.setRenderTarget(null); t?.dispose(); }
 
 // ---------- map camera: a point on the ground, a distance, a height angle and the compass side the camera stands on
 const deg = Math.PI / 180, wake = () => { awake = 45; };
@@ -71,7 +75,7 @@ function lift(dt = 0) {                                    // over the ground, o
   const c = camera.position, x = clamp(c.x, W.x0, W.x1), z = clamp(c.z, W.z0, W.z1), g = height(x, z); if (c.y > g + 60) { roof = 3; return; }
   const w = flight?.low ? null : wall(x, z, false), top = !w ? 2 : Math.hypot(x + 77, z + 58) < 75 ? 34 : w.d < 9 ? (W.bld[w.i]?.h || 9) + 4 : 6; roof += (top - roof) * (dt ? Math.min(1, dt * 7) : 1); if (c.y < g + roof) c.y = g + roof;
 }
-let flight = null, orbit = false, flat = false, held = null, pending = 1; const still = () => { flight = null; orbit = false; }, keys = new Set(), push = [0, 0, 0, 0, 0];   // orbit: turning round a landmark; flat: seen from straight above; push: how strongly the keys move the map now
+let roll = 0, rollAt = null, fed = null, flight = null, orbit = false, flat = false, held = null, pending = 1; const still = () => { flight = null; orbit = false; }, keys = new Set(), push = [0, 0, 0, 0, 0];   // orbit: turning round a landmark; flat: seen from straight above; push: how strongly the keys move the map now
                                                              // held: a fixed camera for test pictures
 function flyTo(p, ms = 1700, then) {
   still(); const a = pose(), b = { ...a, ...p }; if (flat) b.el = FLAT; if (p.y == null) b.y = ground(b.x, b.z); b.from = a.from + wrap(b.from - a.from); const hop = Math.hypot(b.x - a.x, b.z - a.z);
@@ -87,6 +91,7 @@ function steer(dt) {                                       // held keys: right, 
   const p = pose(), f = p.from + Math.PI, s = p.d * .8 * dt, [r, u] = push; setPose({ ...p, x: p.x + (Math.cos(f) * r + Math.sin(f) * u) * s, z: p.z + (Math.sin(f) * r - Math.cos(f) * u) * s, d: clamp(p.d * Math.exp(push[2] * 1.5 * dt), 45, 36000), from: p.from + push[3] * 1.1 * dt, el: flat ? p.el : clamp(p.el + push[4] * .8 * dt, 4.1 * deg, 88 * deg) }); wake();
 }
 function mapStep(dt) {
+  if (roll) { const part = calm.matches || Math.abs(roll) < 4 ? roll : roll * (1 - Math.exp(-11 * dt)); roll -= part; canvas.dispatchEvent(fed = new WheelEvent('wheel', { ...rollAt, deltaY: part, cancelable: true })); wake(); }
   if (flight) stepFlight(dt); else {
     if (flat) controls.maxPolarAngle = Math.max(Math.PI / 2 - FLAT, Math.min(controls.maxPolarAngle, Math.PI / 2 - pose().el) - dt * 2); controls.update(); if (orbit) { const p = pose(); setPose({ ...p, from: p.from + dt * .07 }); wake(); } steer(dt);
     const t = controls.target, x = clamp(t.x, EDGE[0], EDGE[2]), z = clamp(t.z, EDGE[1], EDGE[3]), dy = (ground(x, z) - t.y) * Math.min(1, dt * 8);
@@ -141,11 +146,11 @@ function wants(m, d, far, driving) {                       // the names that bel
   return m.cls === 'l-road' ? d < 1900 && camera.position.y - controls.target.y > d * .2 : m.cls === 'l-town' ? d > 2400 : m.cls === 'l-near' ? d > 6000 : true;
 }
 function covered() {                                       // the screen that is not free for names: the panels, and the landmark that was picked
-  taken = ['title-sign', 'search', 'card', 'places', 'tools', 'drive-start', 'credit'].map(id => $(id).getBoundingClientRect()).filter(r => r.width).map(r => [r.x + r.width / 2, r.y + r.height / 2, r.width / 2, r.height / 2]);
+  taken = ['title-sign', 'search', 'card', 'places', 'tools', 'drive-start', 'credit', 'street-sign', 'drive-tools', 'mini', 'speed', 'help', 'pads'].map(id => $(id).getBoundingClientRect()).filter(r => r.width).map(r => [r.x + r.width / 2, r.y + r.height / 2, r.width / 2, r.height / 2]);
 }
 function hiddenByHill(m) { const c = camera.position; for (let i = 1; i < 14; i++) { const t = i / 14; if (ground(c.x + (m.x - c.x) * t, c.z + (m.z - c.z) * t) > c.y + (m.y - c.y) * t + 6) return true; } return false; }
 function labels(driving, d) {
-  const sort = frame % 6 === 1; if (sort) { if (!driving) { streets(d); covered(); } const boxes = driving ? [] : [...taken], all = marks.concat(roadLabels.filter(r => r.live)), first = m => m.rank - (m.on ? m.rank < 10 ? .3 : .9 : 0); all.sort((a, b) => first(a) - first(b));       // a name on the screen keeps its place against an equal one
+  const sort = frame % 6 === 1; if (sort) { if (!driving) streets(d); if (!driving || frame % 48 === 1) covered(); const boxes = [...taken], all = marks.concat(roadLabels.filter(r => r.live)), first = m => m.rank - (m.on ? m.rank < 10 ? .3 : .9 : 0); all.sort((a, b) => first(a) - first(b));       // a name on the screen keeps its place against an equal one
     if (seen && !driving) { const [x, z] = at(...seen.at), s = screen(x, ground(x, z) + 8, z), r = seen.d * .2 * innerHeight / (.83 * d); if (s) boxes.push([s[0], s[1], r, r * .8]); }
     for (const m of all) {
       let ok = true; const far = Math.hypot(m.x - camera.position.x, m.z - camera.position.z);
@@ -274,7 +279,7 @@ function driveUi() {
 }
 const shown = {}, text = (id, v) => { if (shown[id] !== v) { shown[id] = v; $(id).textContent = v; } }; let miniAt = 0, nameTill = 0, toolsTill = 0; const showTools = () => { toolsTill = performance.now() + 3000; };
 function hud(now) {
-  text('kph', String(Math.round(Math.abs(car.speed) * 3.6))); text('unit', car.speed < -.4 ? 'km/h reverse' : 'km/h'); if (now > tipTill) { text('help', help); if (car.travelled > 70) $('help').classList.add('off'); } if (now - miniAt < 80) return; miniAt = now;
+  text('kph', String(Math.round(Math.abs(car.speed) * 3.6))); text('unit', car.speed < -.4 ? 'km/h reverse' : 'km/h'); if (now > tipTill) { text('help', help); if (car.travelled > 20) $('help').classList.add('off'); } if (now - miniAt < 80) return; miniAt = now;
   const r = car.road, id = barangayAt(car.x, car.z); text('street', r && r.d < r.way.hw + 5 ? roadName(r.way) : 'Off the road'); if (shown.name !== shown.street) { shown.name = shown.street; nameTill = now + 3200; } $('street-sign').classList.toggle('off', now > nameTill); $('drive-tools').classList.toggle('off', now > toolsTill && !touch); text('where', id ? `Barangay ${W.barangays[id - 1].name}` : car.x < W.x0 + 45 || car.x > W.x1 - 45 || car.z < W.z0 + 45 || car.z > W.z1 - 45 ? 'Edge of the map' : 'Outside Tayabas City'); mini();
 }
 let stamp, stampN = 0;

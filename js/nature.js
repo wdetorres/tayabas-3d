@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { W, height, hash, wall, coverAt, clamp, smooth, river } from './world.js';
 import { Kit, hex } from './kit.js';
 import { city, TAKEN } from './city.js';
-import { kept, paved as decked, bedded } from './resort-ground.js';
+import { kept, open, leafy, paved as decked, bedded } from './resort-ground.js';
 import { lit, Q } from './light.js';
 import { U } from './ground.js';
 import { planted } from './sights-chapels.js';
@@ -48,11 +48,11 @@ const grove = (x, z) => smooth(vn(x / 230 + 31, z / 230) * 2.2 - .55);
 function tall(i, j) {
   const out = [], f = (x, z, h) => {
     const r = hash(h, 3), q = hash(h, 4), t = hash(h, 5), c = coverAt(x, z), lawn = c === 2 && land(x, z) === 11, y0 = W.dem[clamp(Math.floor((z - W.z0) / W.pz), 0, W.dh - 1) * W.dw + clamp(Math.floor((x - W.x0) / W.px), 0, W.dw - 1)], high = smooth((y0 - 430) / 330), town = c === 4 ? smooth(1 - (Math.hypot(x, z) - 500) / 700) : 0;
-    let p = [0, .97, .05, .02, mix(.26, .09, town), .04, 0][c]; const river = riverGap(x, z); if (river < 1.3 || patio(x, z)) return; if (c === 1) p -= .5 * smooth(vn(x / 90, z / 90 + 57) * 5 - 3.7) * (1 - high); else if (river < 9 && c < 4) p = .8;
+    let p = [0, .97, .05, .02, mix(.26, .09, town), .04, 0][c]; const river = riverGap(x, z); if (river < 1.3 || patio(x, z) || open(x, z)) return; if (c === 1) p -= .5 * smooth(vn(x / 90, z / 90 + 57) * 5 - 3.7) * (1 - high); else if (river < 9 && c < 4) p = .8;
     else if (lawn) p = .1; else if (c === 2 || c === 3) for (const [a, b] of [[13, 0], [-13, 0], [0, 13], [0, -13]]) if (coverAt(x + a, z + b) === 1) { p = .5; break; }                             // tree lines along the edges of the fields
-    if (r > p) return; const g = grove(x, z), coco = (c === 1 ? mix(.24, .86, g) : c === 4 ? .34 : .55) * (1 - high) * (river < 9 ? .4 : 1);
+    if (r > p) return; const g = grove(x, z), coco = (c === 1 ? mix(.24, .86, g) : c === 4 ? .34 : .55) * (1 - high) * (river < 9 ? .4 : 1) * (leafy(x, z) ? .12 : 1);
     const m = q < coco ? pick(t, [1, .36], [2, .33], [3, .17], [0, .14]) : river < 10 && t < .5 ? 12 + (h & 1) : pick(t, [4, .17], [5, .15], [6, .12], [7, .15], [8, .15], [9, .13], [10, high ? .02 : .035], [11, .035], [12, high ? 0 : .04], [13, high ? 0 : .025]);
-    const s = (m < 4 ? .84 : .74) + .42 * hash(h, 6) + high * .2; if (roadGap(x, z) < GAP[m] || wall(x, z, false).d < ROOM[m] * s || onMark(x, z, ROOM[m] * s + 1.5) || decked(x, z) < ROOM[m] * s || W.planted?.some(p => Math.hypot(p[0] - x, p[1] - z) < 14)) return; out.push(x, height(x, z) - .1, z, s, hash(h, 7) * 6.2832, hash(h, 8), c === 1 ? .55 : .9, m);
+    const s = (m < 4 ? .84 : .74) + .42 * hash(h, 6) + high * .2; if (roadGap(x, z) < GAP[m] + (leafy(x, z) ? 4 : 0) || wall(x, z, false).d < ROOM[m] * s || onMark(x, z, ROOM[m] * s + 1.5) || decked(x, z) < ROOM[m] * s || W.planted?.some(p => Math.hypot(p[0] - x, p[1] - z) < 14)) return; out.push(x, height(x, z) - .1, z, s, hash(h, 7) * 6.2832, hash(h, 8), c === 1 ? .55 : .9, m);
   };
   for (const [x, z, m, s] of W.planted || []) if (m < 14 && Math.floor(x / C) === i && Math.floor(z / C) === j) out.push(x, height(x, z) - .1, z, s, hash(x | 0, z | 0) * 6.2832, hash(z | 0, x | 0), .95, m);   // trees that landmarks know by place
   f.wild = (x, z) => 1 - .8 * grove(x, z); rows(i, j, 8.4, 11, 3.6, f); sown(out, i, j, true); bed(out, i, j, true); return new Float32Array(out);
@@ -61,7 +61,7 @@ function tall(i, j) {
 function short(i, j) {
   const out = [], put = (x, z, h, m, s, shade) => out.push(x, height(x, z) - .06, z, s, hash(h, 7) * 6.2832, hash(h, 8), shade, m);
   rows(i, j, 4.1, 77, 2, (x, z, h) => {
-    const c = land(x, z), r = hash(h, 3), t = hash(h, 4), road = roadGap(x, z); if (c > 6 && c < 11 || road < 1.7 || riverGap(x, z) < .3) return; const side = road < 11 ? 1 - Math.abs(road - 4.5) / 9 : 0, clump = vn(x / 19, z / 19 + 9), w = c ? wall(x, z, false).d : 9; if (w < .7 || onMark(x, z, 2) || decked(x, z) < 1 || wall(x, z, 'hard').d < .15) return;
+    const c = land(x, z), r = hash(h, 3), t = hash(h, 4), road = roadGap(x, z); if (c > 6 && c < 11 || road < 1.7 || riverGap(x, z) < .3) return; const side = road < 11 ? 1 - Math.abs(road - 4.5) / 9 : 0, clump = vn(x / 19, z / 19 + 9), w = c ? wall(x, z, false).d : 9; if (w < .7 || onMark(x, z, 2) || decked(x, z) < 1 || wall(x, z, 'hard').d < .15) return; if (open(x, z)) { if (r < .1 && clump > .45) put(x, z, h, 19, .4 + .35 * hash(h, 6), .95); return; }
     if (w < 3.4 && c !== 1 || w < 2.2) { if (r < (c === 5 ? .1 : .34)) put(x, z, h, pick(t, [20, .3], [21, .3], [17, .14], [18, .1], [15, .1], [14, .06]), .75 + .4 * hash(h, 6), .9); return; }
     if (r > [0, .34 + .6 * side, .06 + .4 * side, .015 + .25 * side, .10, .03, 0][c] || c === 11) return; const m = clump > .62 && road > 2.6 && w > 2.4 && hash(h, 9) < .62 ? (h & 1 ? 14 : 16) : pick(t, [15, .24], [17, .28], [18, .2], [19, c === 1 ? .1 : .4], [0, 0]);
     put(x, z, h, m, (m === 14 || m === 16 ? .8 : .62) + .55 * hash(h, 6), c === 1 ? .6 : .95);
@@ -141,17 +141,17 @@ const FIELD = `uniform highp usampler2D uField; vec4 spot(ivec2 i){ uvec4 q=texe
   float h1(vec2 p){ return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5); } float vn1(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y); }`;
 const PATCH = `attribute vec2 aO; attribute vec4 root; uniform vec4 uRing; uniform vec3 uEye; uniform float uT; varying vec2 vU; varying vec4 vC; varying float vF;\n${FIELD}\n${WIND}`;
 // what a patch plant does with that table: land = how willing the ground is, verge = 0 at the cut edge of a road, 1 beyond it
-const GROUND = `vec2 w=aO+root.xy; vec4 f=field(w); float r=root.z, q=root.w, n=vn1(w*.16), dE=distance(uEye,vec3(w.x,f.x,w.y)), verge=smoothstep(.9,2.6,f.z); bool pad=f.w>6.5&&f.w<10.5; float age=f.w-7.; if(f.w>10.5) verge=0.; vec3 cr=normalize(vec3(uEye.z-w.y,0.,w.x-uEye.x)+1e-5);
+const GROUND = `vec2 w=aO+root.xy; vec4 f=field(w); float r=root.z, q=root.w, n=vn1(w*.16), dE=distance(uEye,vec3(w.x,f.x,w.y)), verge=smoothstep(.9,2.6,f.z); bool pad=f.w>6.5&&f.w<10.5; float age=f.w-7.; if(f.w>10.5) verge=0.; float sere=f.w>10.5?.55:.45*smoothstep(.62,.30,n)*verge; vec3 cr=normalize(vec3(uEye.z-w.y,0.,w.x-uEye.x)+1e-5);
   float land=f.w<.5?0.:f.w<1.5?mix(.12,.95,smoothstep(.22,.62,n)):f.w<2.5?1.:f.w<3.5||f.w>6.5?1.:f.w<4.5?.7*smoothstep(.40,.66,n):f.w<5.5?.06:0.; if(f.z<4.&&(f.w<3.5||pad)) land=max(land,.95*(1.-smoothstep(2.4,4.,f.z))); land*=smoothstep(.05,1.1,f.y+.35*r); if(!pad&&verge<1.) land*=mix(smoothstep(.36,.66,vn1(w*1.6+9.)),1.,verge); float low=f.w>3.5&&f.w<5.5?.45:1.;
   if(pad){ mat2 fr=mat2(${fc.toFixed(5)},${(-fs).toFixed(5)},${fs.toFixed(5)},${fc.toFixed(5)}); vec2 g=fr*w; g.x=(floor(g.x/.44)+.5+(r-.5)*.24)*.44; w=g*fr; }`;
-const GREEN = `vec3 green(float n,float r,bool pad,float age){ vec3 c=mix(vec3(.050,.066,.022),vec3(.096,.116,.042),n*.55+r*.45); if(fract(r*17.)<.13) c=vec3(.125,.115,.055); return pad?mix(mix(vec3(.066,.118,.018),vec3(.048,.082,.016),min(age*.5,1.)),vec3(.165,.135,.042),step(2.5,age))*(.75+.5*r):c; }`;
+const GREEN = `vec3 green(float n,float r,bool pad,float age,float dry){ vec3 c=mix(vec3(.054,.068,.024),vec3(.112,.128,.046),n*.55+r*.45); if(fract(r*17.)<.15+dry) c=vec3(.19,.168,.080)*(.7+.6*fract(r*29.)); return pad?mix(mix(vec3(.066,.118,.018),vec3(.048,.082,.016),min(age*.5,1.)),vec3(.165,.135,.042),step(2.5,age))*(.75+.5*r):c; }`;
 const BLADE = `${GROUND} float kind=position.z, t=position.y, a=r*47., tallness=(pad?.20+.17*min(age,2.)+.12*r:mix(.10+.15*r,mix(.13,.40,n)*(.55+.9*r),verge)*low)*(1.-smoothstep(uRing.x*(.45+.4*r),uRing.x*(.6+.4*r),dE)); vec3 di=vec3(cos(a),0.,sin(a)), si=normalize(mix(vec3(-di.z,0.,di.x),cr,.6)), transformed=vec3(0.), objectNormal=vec3(0.,1.,0.);
   if(kind<.5){ if(q<land&&tallness>.01){ 
-      float b=(.15+.45*fract(r*9.))*t*t; transformed=vec3(w.x,f.x-.03,w.y)+tallness*(di*b+vec3(0.,t*(1.-.35*b),0.)+vec3(.8,0.,.6)*t*t*(.10*sin(uT*1.6+w.x*.3+w.y*.2)+.05*sin(uT*3.7+r*40.)))+si*position.x*(.0028+.0022*r)*(1.+dE*.17)*(1.-.5*t); objectNormal=normalize(vec3(di.x*.45,1.,di.z*.45)+si*position.x*.4); } vC=vec4(green(n,r,pad,age)*(.68+.55*t),mix(.7,1.,t)); }
+      float b=(.15+.45*fract(r*9.))*t*t; transformed=vec3(w.x,f.x-.03,w.y)+tallness*(di*b+vec3(0.,t*(1.-.35*b),0.)+vec3(.8,0.,.6)*t*t*(.10*sin(uT*1.6+w.x*.3+w.y*.2)+.05*sin(uT*3.7+r*40.)))+si*position.x*(.0028+.0022*r)*(1.+dE*.17)*(1.-.5*t); objectNormal=normalize(vec3(di.x*.45,1.,di.z*.45)+si*position.x*.4); } vC=vec4(green(n,r,pad,age,sere)*(.68+.55*t),mix(.7,1.,t)); }
   else { if(f.w==1.&&q<.9*smoothstep(.75,.45,n)+.35*(1.-verge)&&f.y>-.4*r&&dE<uRing.x*(.6+.4*r)){ vec3 s2=vec3(-di.z,0.,di.x); float z=.022+.033*fract(r*31.); transformed=vec3(w.x,f.x+.012+.02*q,w.y)+(di*(t-.5)*2.2+s2*position.x*.55+vec3(0.,(t-.5)*(q-.5)*.9,0.))*z; } vC=vec4(mix(vec3(.10,.06,.028),vec3(.20,.135,.065),fract(r*53.))*(fract(r*7.)<.2?.5:1.),.8); }`;
 const TUFT = `${GROUND} float far=smoothstep(12.,45.,dE), a=r*47., z=(pad?.26+.2*min(age,2.):f.w>10.5?.13:mix(.27,mix(.38,.85,n)*(.7+.6*r),verge)*low)*uRing.z, on=step(q,land*mix(1.,.42,smoothstep(uRing.x*.2,uRing.x*.7,dE)))*smoothstep(uRing.y*(.6+.5*r),uRing.y*(1.1+.5*r),dE)*(1.-smoothstep(uRing.x*(.62+.25*r),uRing.x*(.74+.25*r),dE)); if(pad&&uv.x>.8) on=0.;
   z*=pad?.85+.3*r:1.; vec3 si=normalize(mix(vec3(cos(a),0.,sin(a)),cr,.75*far+.1)), objectNormal=normalize(vec3(cos(a)*.3,1.,sin(a)*.3)); float t=position.y; vec3 transformed=on>0.?vec3(w.x,f.x-.04,w.y)+(si*position.x*1.15*(1.+uRing.z*.25)+vec3(0.,t,0.)+vec3(.8,0.,.6)*t*t*(.07*sin(uT*1.6+w.x*.3+w.y*.2)+.15*(r-.5)))*z*(.4+.6*on):vec3(0.);
-  vF=on; vU=uv; vec3 g=green(n,r,pad,age); vC=vec4(g*vec3(6.6,6.,11.)*(.76+.24*t),mix(.62,1.,t));`;
+  vF=on; vU=uv; vec3 g=green(n,r,pad,age,sere); vC=vec4(g*vec3(6.6,6.,11.)*(.76+.24*t),mix(.62,1.,t));`;
 const WEED = `${GROUND} float a=r*47., cT=cos(a), sT=sin(a), on=step(q,(f.w==1.?.95:f.w==2.?.4:f.w>10.5?0.:f.w==4.?.3*smoothstep(.45,.6,n):f.w==5.?.02:.1)*verge*smoothstep(.5,1.4,f.y))*(1.-smoothstep(uRing.x*(.7+.2*r),uRing.x*(.8+.2*r),dE)), z=(.7+.75*fract(r*13.))*(.6+.4*on); mat3 spin=mat3(cT,0.,sT,0.,1.,0.,-sT,0.,cT);
   vec3 objectNormal=spin*normal, transformed=on>0.?vec3(w.x,f.x-.04,w.y)+blow(spin*position*z,vec3(w.x,0.,w.y),aux.xyz,z):vec3(0.); vF=on; vU=uv; vC=vec4(tint.rgb*2.*mix(vec3(.75,.85,.8),vec3(1.2,1.1,.85),fract(r*5.)),tint.a*.9);`;
 const grassMaterial = u => lit(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), s => {

@@ -8,7 +8,7 @@ const jeepney = {                                          // 3.4 tonnes with a 
   torque: [[600, 130], [1200, 175], [2000, 200], [2800, 190], [3500, 165], [3900, 0]], boost: [1.6, 1.8, 1.75, 1.7, 1.35], gears: [5, 2.9, 1.75, 1.12, .82], reverse: 4.9, final: 4.3, astern: 5.5, idle: 700, clutch: 900, revs: [650, 3950], up: 3100, down: 1450, shift: [.28, .18], air: 5.9e-4, drag: .45, wade: 1.6,
   brake: [7.4, .58, .42], grab: .6, locked: .03, spin: [.9, .1], lock: .66, hold: .95, slide: 2.2, hands: [2.5, 3.6, .035], tug: [0, 0], rubs: 0, whirl: 1e9,
   hubs: [1.2, -2.2], probes: () => [...[1.85, 1.05, .25, -.6, -1.45, -2.3, -3.05].map(e => [e, 0, .9]), ...[2.5, -3.7].flatMap(e => [-.62, -.21, .21, .62].map(u => [e, u, .36, e > 0 && Math.abs(u) > .5]))], tip: 2.4, rail: [.85, 1.5], line: [-2.5, 2.5], ring: [-1.75, 1.95], behind: 3.55, twist: .245,
-  cam: { fast: 27.8, arm: 10.3, up: 2.45, lift: 2.6, high: [34, 30], dip: .105, near: .15, wide: 82, bank: .6 }, turns: 5, pair: 1, track: [.09, .12], fume: 1, shade: [.92, 3.35, .6, .36, 1],
+  cam: { fast: 27.8, arm: 10.3, up: 2.45, lift: 2.6, high: [21, 33], dip: .105, near: .15, wide: 82, bank: .6 }, turns: 5, pair: 1, track: [.09, .12], fume: 1, shade: [.92, 3.35, .6, .36, 1],
 };
 const tricycle = {                                         // a tired 125 pulling a steel sidecar: strong first gear, no hurry after that, brakes and drive only on the left
   ...RIDES.tricycle,
@@ -16,7 +16,7 @@ const tricycle = {                                         // a tired 125 pullin
   torque: [[1000, 7], [2500, 9], [5000, 10.4], [7000, 10.2], [8000, 9], [8800, 0]], boost: [.95, 1, 1, 1], gears: [2.75, 1.75, 1.27, 1], reverse: 2.75, final: 14.6, astern: 3, idle: 1400, clutch: 3200, revs: [1300, 8600], up: 7200, down: 3500, shift: [.3, .2], air: .0047, drag: .3, wade: 1,
   knock: 1.6, brake: [7.4, .55, .45], grab: .9, locked: .6, spin: [.9, 5], lock: .57, hold: .56, slide: 1.25, hands: [2.9, 4.4, .24], tug: [.12, .045], rubs: .15, whirl: 3,
   hubs: [0], probes: b => [...[b.front - .2, .2 - b.back].flatMap((e, i) => [-.54, -.18, .18, .54].map(u => [e, u, .2, !i && Math.abs(u) > .5])), ...[.45, 0, -.45].flatMap(e => [-1, 1].map(u => [e, u * (b.half - .4), .4]))], tip: .6, rail: [.75, .4],
-  cam: { fast: 17, arm: 6.2, up: 1.85, lift: 2, high: [14, 18], dip: .4, near: .06, wide: 92, bank: .6 }, turns: 1, pair: 0, track: [.045, .045], fume: .4, shade: [.6, .85, 0, .3, .85],
+  cam: { fast: 17, arm: 6.2, up: 1.85, lift: 2, high: [9, 20], dip: .4, near: .06, wide: 92, bank: .6 }, turns: 1, pair: 0, track: [.045, .045], fume: .4, shade: [.6, .85, 0, .3, .85],
 };
 const motorcycle = {                                       // a 150 with its rider: it leans by what speed and turn ask for (bank: how far at most)
   ...RIDES.motorcycle,
@@ -24,7 +24,7 @@ const motorcycle = {                                       // a 150 with its rid
   torque: [[1000, 7], [2500, 9], [5000, 11.2], [7000, 11.4], [8500, 10.4], [9600, 0]], boost: [1, 1, 1, 1, 1], gears: [2.9, 1.85, 1.35, 1.1, .92], reverse: 2.9, final: 9.8, astern: 1.5, idle: 1400, clutch: 2100, revs: [1300, 9400], up: 8200, down: 4000, shift: [.2, .15], air: .002, drag: .5, wade: 1,
   knock: 2, brake: [8.2, .7, .3], grab: .66, locked: .9, spin: [.9, 5], lock: .66, hold: .76, slide: 1.1, hands: [2.9, 5, .3], tug: [0, 0], rubs: .15, whirl: 3,
   hubs: [0], probes: b => [...[b.front - .16, .16 - b.back].flatMap(e => [-.21, .21].map(u => [e, u, .16])), ...[.42, 0, -.42].map(e => [e, 0, b.half])], tip: .6, rail: [.4, .5],
-  cam: { fast: 27.8, arm: 5.8, up: 1.76, lift: 1.4, high: [14, 18], dip: .4, near: .06, wide: 92, bank: .35 }, turns: 1, pair: 0, track: [.045, .055], fume: .3, shade: [.2, .75, 0, .3, .8],
+  cam: { fast: 27.8, arm: 5.8, up: 1.76, lift: 1.4, high: [9, 20], dip: .4, near: .06, wide: 92, bank: .35 }, turns: 1, pair: 0, track: [.045, .055], fume: .3, shade: [.2, .75, 0, .3, .8],
 };
 // what follows from a row: the spring of every wheel from the weight it carries at rest, the outline that others see
 function ready(v) {

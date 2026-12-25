@@ -5,6 +5,7 @@ import { W, hash, clamp, nearestRoad, surface, wall } from './world.js';
 export const KINDS = [['tricycle', .41, 2.1, 1.5, 1.2, .75, 350], ['motorbike', .24, 2, .7, 2, 1.1, 250], ['car', .12, 4.3, 1.75, 1.5, 1, 1100], ['jeepney', .10, 6.5, 1.9, .9, .85, 3400], ['truck', .06, 6.1, 2, .7, .8, 6000], ['auv', .07, 4.45, 1.78, 1.4, .95, 1700]]
   .map(([name, share, len, wide, acc, pace, mass], id) => ({ id, name, share, len, wide, acc, pace, mass }));
 const SPEED = [60, 45, 42, 36, 30, 22, 15].map(v => v / 3.6), WANT = [1, 1, .9, .75, .55, .35, .08];   // per road class: usual speed, and how likely a vehicle is there
+const PINCH = { 53: -1.55 }, SHIFT = 16;                      // Puente de Isabel II: half of the deck is closed, both directions take turns on the other half. Metres from the middle of the street to its right; metres on which they change over to it
 export const agents = [], parked = new Map();                // parked: group name -> vehicles that stand still (filled by vehicles.js)
 let lanes = [], nodes, byWay, into, seed = 1, clock = 0, late = 0, at = [0, 0], reach = 380; const STEP = 1 / 20, R = () => hash(seed++, 9), use = o => o.c < 7 && !(o.c === 6 && o.len < 60) && o.id !== 139 && o.id !== 2650;
 
@@ -24,10 +25,17 @@ export function initTraffic() {                              // each street is c
     const f = Array.from(o.p.slice(from, i + 3)), back = []; for (let q = f.length - 3; q >= 0; q -= 3) back.push(f[q], f[q + 1], f[q + 2]); const A = node(f[0], f[1]), B = node(o.p[i], o.p[i + 1]); if (o.one !== -1) lane(o, f, A, B); if (o.one !== 1) lane(o, back, B, A); from = i;
   }
   for (const l of lanes) l.back = l.b.out.find(m => m.b === l.a && m.o === l.o);
+  for (const l of lanes) if (PINCH[l.o.id]) { l.off = PINCH[l.o.id] * (l.a.x === l.o.p[0] && l.a.z === l.o.p[1] ? 1 : -1); for (const m of into.get(l.a)) if (m.o !== l.o) m.end = l.off; for (const m of l.b.out) if (m.o !== l.o) m.start = l.off; }
   for (const l of lanes) l.next = l.b.out.filter(m => !(m.b === l.a && m.o === l.o)).map(m => { const [a, b] = dir(l, true), [c, d] = dir(m), t = a * c + b * d; return [m, (t < -.7 ? .02 : 1 + t) * (t < .4 && wall(l.b.x, l.b.z).d < 2.6 ? .02 : 1) * [3, 3, 2.5, 2, 1.4, .8, .3][m.o.c]]; });
   for (const l of lanes) { l.room = l.next.length ? 1e9 : wall(l.b.x, l.b.z).d; for (const [s, v] of l.slow) if (v < 6) { const [x, z] = on(l, s, 0, []); l.room = Math.min(l.room, wall(x, z).d); } }   // free space where it has to turn: too little for a long vehicle, and it keeps out
 }
 const dir = (l, end) => { const p = l.p, i = end ? p.length - 6 : 0, x = p[i + 3] - p[i], z = p[i + 4] - p[i + 1], q = Math.hypot(x, z) || 1; return [x / q, z / q]; };
+const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, offAt = (l, s) => l.off + (l.end === undefined ? 0 : (l.end - l.off) * ease((s - l.L + SHIFT) / SHIFT)) + (l.start === undefined ? 0 : (l.start - l.off) * ease(1 - s / SHIFT));
+// before the narrow place m: free when nobody comes the other way, and after a while those who wait there go first
+function mayEnter(g, m, car) {
+  if (g.deck === m) return true; const [x, z] = dir(m), X = car.x - (m.a.x + m.b.x) / 2, Z = car.z - (m.a.z + m.b.z) / 2; if (Math.hypot(X, Z) < m.L / 2 + SHIFT && x * Math.sin(car.h) - z * Math.cos(car.h) < 0) return false;
+  let same = false, wait = 0; for (const q of agents) { if (q.deck === m.back) return false; if (q.deck === m) same = true; else if (q.nx === m.back && q.l !== m) wait = Math.max(wait, q.wait); } return !(same && wait > 8);
+}
 // the point s metres along a lane, off metres to the right of the middle of the street, and which way the lane runs there
 function on(l, s, off, out) {
   let i = 1; while (i < l.s.length - 1 && l.s[i] < s) i++;
@@ -36,12 +44,12 @@ function on(l, s, off, out) {
 }
 function bend(l, m, len) {                                   // the curve from r metres before a junction to r metres behind it, wider for long vehicles
   const big = len > 5 ? 1 : 0; let c = l.bends[big].get(m); if (c) return c; const [x, z] = dir(l, true), [u, w] = dir(m), t = clamp(x * u + z * w, -1, 1), r = Math.min(t < -.9 ? 2.5 : .5 + (4 + big + l.off) * Math.tan(Math.acos(t) / 2), 10, l.L * .48, m.L * .48);
-  const A = on(l, l.L - r, l.off, []), B = on(m, r, m.off, []), a = Math.acos(clamp(A[2] * B[2] + A[3] * B[3], -1, 1)), k = Math.hypot(B[0] - A[0], B[1] - A[1]) / (3 * Math.cos(a / 4) ** 2);
+  const A = on(l, l.L - r, offAt(l, l.L - r), []), B = on(m, r, offAt(m, r), []), a = Math.acos(clamp(A[2] * B[2] + A[3] * B[3], -1, 1)), k = Math.hypot(B[0] - A[0], B[1] - A[1]) / (3 * Math.cos(a / 4) ** 2);
   l.bends[big].set(m, c = { r, t, p: [A[0], A[1], A[0] + A[2] * k, A[1] + A[3] * k, B[0] - B[2] * k, B[1] - B[3] * k, B[0], B[1]] }); return c;
 }
 function pt(g, s, out, left = 0) {                           // the point of its way s metres along the lane of g, running on into the next lane and back into the last one; left moves it toward the other side
   let a = g.l, b = g.nx, c = null; if (s > a.L && b) { s -= a.L; c = a; a = b; b = null; } else if (s < a.L * .5 && g.was) c = g.was;
-  const e = b && bend(a, b, g.len), f = c && bend(c, a, g.len), h = e && s > a.L - e.r ? e : f && s < f.r ? f : null; if (!h) return on(a, s, a.off - left, out);
+  const e = b && bend(a, b, g.len), f = c && bend(c, a, g.len), h = e && s > a.L - e.r ? e : f && s < f.r ? f : null; if (!h) return on(a, s, offAt(a, s) - left, out);
   const u = clamp(h === e ? (s - a.L + e.r) / (2 * e.r) : .5 + s / (2 * f.r), 0, 1), v = 1 - u, p = h.p, x = v * v * (p[2] - p[0]) + 2 * u * v * (p[4] - p[2]) + u * u * (p[6] - p[4]), z = v * v * (p[3] - p[1]) + 2 * u * v * (p[5] - p[3]) + u * u * (p[7] - p[5]), q = Math.hypot(x, z) || 1;
   out[2] = x / q; out[3] = z / q; for (const i of [0, 1]) out[i] = v * v * v * p[i] + 3 * v * v * u * p[i + 2] + 3 * v * u * u * p[i + 4] + u * u * u * p[i + 6]; out[0] += out[3] * left; out[1] -= out[2] * left; return out;
 }
@@ -54,7 +62,7 @@ function spawn(car, first) {                                // more of them in t
   for (let tries = 0; tries < 8; tries++) {
     const ahead = R() < .4, a = ahead ? car.h - Math.PI / 2 + (R() - .5) * .5 : R() * 6.283, far = limit(car, Math.cos(a), Math.sin(a)), r = first ? (ahead ? R() : Math.sqrt(R())) * far : far * (.86 + .13 * R()), x = car.x + Math.cos(a) * r, z = car.z + Math.sin(a) * r, h = nearestRoad(x, z, 60, 6, use); if (!h || R() > WANT[h.way.c] + (ahead ? .4 : 0)) continue;
     let l = null, s = 0, best = 1e9; for (const m of byWay.get(h.way.id) || []) for (let i = 1; i < m.s.length; i++) { const x = m.p[i * 3 - 3], z = m.p[i * 3 - 2], u = m.p[i * 3] - x, w = m.p[i * 3 + 1] - z, t = clamp(((h.x - x) * u + (h.z - z) * w) / (u * u + w * w || 1), 0, 1), d = Math.hypot(h.x - x - u * t, h.z - z - w * t) + R() * .5; if (d < best) { best = d; l = m; s = m.s[i - 1] + (m.s[i] - m.s[i - 1]) * t; } }
-    if (!l || s < 7 || l.L - s < 12 || agents.some(q => Math.hypot(q.x - h.x, q.z - h.z) < (q.l === l ? 14 : 9)) || Math.hypot(h.x - car.x, h.z - car.z) < 40) continue;
+    if (!l || s < 7 || l.L - s < (l.end === undefined ? 12 : 30) || PINCH[l.o.id] || agents.some(q => Math.hypot(q.x - h.x, q.z - h.z) < (q.l === l ? 14 : 9)) || Math.hypot(h.x - car.x, h.z - car.z) < 40) continue;
     let k = kind(); if (l.room < k.len * .8 || (l.o.hw < 2 || !l.next.length) && k.len > 5) k = KINDS[0]; if (l.room < k.len * .8) continue; const [X, Z, dx, dz] = on(l, s, l.off, []), y = surface(X, Z), g = { l, s, was: null, v: Math.min(l.v0 * .6, 5), nx: choose(l, k.len), kind: k, len: k.len, pace: k.pace * (.85 + .3 * R()), wait: 0, honk: 0, hold: null, t: 0, look: R(), x: X, z: Z, h: Math.atan2(dx, -dz), x0: X, z0: Z, h0: Math.atan2(dx, -dz), y, y0: y, y1: y, pitch: 0, p0: 0, p1: 0, px: 0, pz: 0, spin: 0, stun: 0, pass: 0, out: 0 };
     l.cars.push(g); agents.push(g); return true;
   }
@@ -74,6 +82,8 @@ function step(dt, car) {
     let ac = idm(g.v, v0, g.kind.acc, gap, dv);
     const calm = (vt, d) => { if (g.v > vt) ac = Math.min(ac, -(g.v * g.v - vt * vt) / (2 * Math.max(d, 1))); }; for (const [at, v] of l.slow) if (at > g.s - 3 && at < g.s + 40) calm(v, at - g.s - 2);
     if (g.nx && left < 40) { const { t, r } = bend(l, g.nx, g.len); if (t < .97) calm(t > .9 ? 9 : t > .3 ? 5.5 : t > -.5 ? 3.4 : 2.2, left - r); }
+    if (g.nx && PINCH[g.nx.o.id] && left < 60) { if (mayEnter(g, g.nx, car)) { if (left < SHIFT + 6 + g.v * g.v / 4) g.deck = g.nx; } else ac = Math.min(ac, idm(g.v, v0, g.kind.acc, Math.max(left - SHIFT - g.len / 2, .3), g.v)); }
+    else if (g.deck && g.l !== g.deck && g.s > SHIFT) g.deck = null;
     if (l.b.deg > 2 && left < Math.max(8, g.v * g.v / 3 + 5) && g.hold !== l.b) {                                  // one vehicle at a time holds a junction, and small roads wait for big ones
       if (g.wait > 5 && g.nx?.cars[0]?.wait > 5) g.nx = choose(l, g.len); const n = l.b, q = g.nx?.cars[0], h = n.hold, wide = h && h.len > 5 && (h.l.b === n ? h.nx : h.l) === l.back; let ok = !h && !g.shut && !g.honk && !(q && q.v < 1 && q.s - q.len / 2 < g.len + 1);   // nobody drives into a junction whose exit is full
       if (ok && g.len > 5 && g.wait < 6 && g.nx?.back && bend(l, g.nx, g.len).t < .8) for (const q of g.nx.back.cars) if (g.nx.back.L - q.s < 14) ok = false;   // a long one needs the whole width to turn in

@@ -8,9 +8,10 @@ import { bridges } from './bridges.js';
 import { basilica } from './basilica.js';
 import { casa, glorietta } from './sights-lmtown.js';
 import { crossing } from './sights-patio.js';
-import { rizalPark, oldHall, silungan, sanAgustin, sunYatSen } from './sights-lmtown2.js';
+import { rizalPark, oldHall, silungan, sanAgustin, sunYatSen, legaspi, palad } from './sights-lmtown2.js';
 import { malagonlong, puli, cityhall, labanan } from './sights-lmbridges.js';
 import { isabel, lakawan, ese, despedidas, princesa, gibanga, mate, bai } from './sights-lmspans.js';
+import { cityroad } from './sights-lmroads.js';
 import { ermita, santuario, mortuario } from './sights-chapels.js';
 import { alitao, esplanade, mallari, callebudin } from './sights-river.js';
 import { themePark, kamayan, paraiso } from './sights-lmresorts.js';
@@ -326,5 +327,5 @@ export function updateCity(cam, reach, budget = 6) {
   for (const [, c, part] of todo) { if (!work(c, part ? part.draw : shell, part ? part.mat : city.mat, end)) break; if (part) part.live.push(c); left--; if (performance.now() > end) break; }
   return left;
 }
-const SIGHTS = [basilica, crossing, casa, glorietta, rizalPark, oldHall, silungan, sanAgustin, sunYatSen, ermita, santuario, mortuario, alitao, esplanade, mallari, callebudin, malagonlong, puli, cityhall, labanan, isabel, lakawan, ese, despedidas, princesa, gibanga, mate, bai, themePark, kamayan, paraiso, mainit, graceland, airsummit, candyfarm, terraces, cloudcap];   // each returns a group with its near and far versions
+const SIGHTS = [basilica, crossing, casa, glorietta, rizalPark, oldHall, silungan, sanAgustin, sunYatSen, legaspi, palad, ermita, santuario, mortuario, alitao, esplanade, mallari, callebudin, malagonlong, puli, cityhall, cityroad, labanan, isabel, lakawan, ese, despedidas, princesa, gibanga, mate, bai, themePark, kamayan, paraiso, mainit, graceland, airsummit, candyfarm, terraces, cloudcap];   // each returns a group with its near and far versions
 export function buildLandmarks() { city.sights = SIGHTS.map(f => f()); city.group.add(...city.sights); bridges(); }

@@ -985,7 +985,7 @@ def convert(tag, recs, P, M):
             if s and (k == 'l' and not first or k == 'r' and not last) and k in q['w'] and not any(name(x) == k for x in own): del q['w'][k]
         if first: q['at'] = f'f{at}'; q['sure'] = round((r.get('place') or .6) * (r.get('look') or .5), 2); q['src'] = f"{'SV' if str(r.get('src')).startswith('SV') else 'video' if 'video' in str(r.get('src')) else 'photo'} {str(r.get('date') or '')[:7]}".strip()
         if p.get('in'): q['in'] = p['in']
-        out.append({k: q[k] for k in ('s', 'at', 'in', 'h', 'm', 'base', 't', 'so', 'par', 'roof', 'age', 'state', 'out', 'k', 'n', 'w', 'y', 'x', 'sure', 'src') if k in q})
+        out.append({k: q[k] for k in ('s', 'd', 'at', 'in', 'h', 'm', 'base', 't', 'so', 'par', 'st', 'cut', 'roof', 'age', 'state', 'out', 'k', 'n', 'w', 'y', 'x', 'sure', 'src') if k in q})
         if r.get('part'): out[-1].update((r['part'] if isinstance(r['part'], list) else [r['part']])[i] if i < (len(r['part']) if isinstance(r['part'], list) else 1) else {})      # lines of the format written by hand, for what the words of a record cannot say
         if len(todo) > 1 and not p.get('yard') and not p.get('in'): even.append(out[-1])
     top = max((q['in'][0] for q in even if 'in' in q), default=0)      # parts of one row stand on one line unless the record says more
@@ -1217,8 +1217,8 @@ def pack_line(line, upper):
         else: rows.append([kind, at, rest])
     return three(';'.join(LETTER.get(k, k + ' ') + at + rest for k, at, rest in rows).replace(' + iron', '+I').replace(' + ', '+'))
 def pack(p):
-    head = [f"@{p['at'][1:]}" if 'at' in p else '', 's' + '-'.join(map(str, p['s'])) if 's' in p else '', 'h' + ','.join(num(round(v, 2)) for v in p['h'])] + ['m' + m.replace('plaster ', '').replace(' ', '') for m in p['m']]
-    head += [l + str(p[k]) for l, k in zip('tboknz', ('t', 'base', 'so', 'k', 'n', 'state')) if k in p] + ([f"a{num(p['age'])}"] if p['age'] != .5 else []) + ([f"p{num(p['par'])}"] if 'par' in p else []) + [c + ','.join(num(v) for v in p[k]) for c, k in (('j', 'out'), ('i', 'in')) if k in p]
+    head = [f"@{p['at'][1:]}" if 'at' in p else '', 's' + '-'.join(map(str, p['s'])) if 's' in p else '', 'd' + '-'.join(map(str, p['d'])) if 'd' in p else '', 'h' + ','.join(num(round(v, 2)) for v in p['h'])] + ['m' + m.replace('plaster ', '').replace(' ', '') for m in p['m']]
+    head += [l + str(p[k]) for l, k in zip('tboknz', ('t', 'base', 'so', 'k', 'n', 'state')) if k in p] + ([f"e{num(p['st'])}"] if p.get('st') else []) + ([f"a{num(p['age'])}"] if p['age'] != .5 else []) + ([f"p{num(p['par'])}"] if 'par' in p else []) + [c + ','.join(num(v) for v in p[k]) for c, k in (('j', 'out'), ('i', 'in'), ('q', 'cut')) if k in p]
     roof = p['roof']
     for f, v in SLOPE.items(): roof = re.sub(rf'^({f} \S+) {re.escape(v)}(?= |$)', r'\1', roof)
     out = [' '.join(filter(None, head)), '^' + roof] + [k + '|'.join(pack_line(l, int(i > 0)) for i, l in enumerate(fl)) for k, fl in p['w'].items()] + ['y' + l.split(' | ')[0] + '|' + pack_line(l.split(' | ')[1], 0) for l in p.get('y', [])] + [three('k' + x[6:] if x.startswith('skirt ') else 'x' + x) for x in p.get('x', [])]

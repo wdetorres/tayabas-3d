@@ -26,15 +26,19 @@ function noise(seconds, brown) {                             // the end is blend
   for (let i = 0; i < n + f; i++) { const w = rnd() * 2 - 1; b += (w - b) * .06; o[i] = brown ? b * 3.2 : w * .5; }
   for (let i = 0; i < f; i++) o[i] = o[i] * (i / f) + o[n + i] * (1 - i / f); return o.subarray(0, n);
 }
-const buffer = data => { const b = A.createBuffer(1, data.length, RATE); b.copyToChannel(data, 0); return b; };
+const buffer = data => { const b = new AudioBuffer({ length: data.length, sampleRate: RATE }); b.copyToChannel(data, 0); return b; };
 const gain = (v, to = out) => { const g = A.createGain(); g.gain.value = v; g.connect(to); return g; };
 const filter = (type, f, q, to) => { const n = A.createBiquadFilter(); n.type = type; n.frequency.value = f; n.Q.value = q; n.connect(to); return n; };
 const play = (buf, to, off = 0) => { const s = A.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(to); s.start(0, off); return s; };
 const glide = (p, v, t = .05) => p.setTargetAtTime(v, A.currentTime, t);
 
+// the slow part, worked out piece by piece while the map is still flying in: the loops that need no click to exist
+const LOOPS = {}, MAKE = { hiss: () => noise(3.1), rumble: () => noise(4.3, true), small: () => engine(2600, 1, { cyl: [1, .94], pipe: 210, turns: 12 }), big: () => engine(1500, 1) }, loop = k => LOOPS[k] ||= buffer(MAKE[k]());      // small, big: passing traffic
+for (const ride in VOICE) for (const rpm of VOICE[ride].rpm) for (const load of [0, 1]) MAKE[ride + rpm + load] = () => engine(rpm, load, VOICE[ride]);
+export function tune() { const k = Object.keys(MAKE).find(k => !LOOPS[k]); if (k && globalThis.AudioBuffer) { loop(k); setTimeout(tune, 120); } }
 export function buildSound(ctx) {
   A = ctx; S = {}; birdAt = bellAt = 0; const press = A.createDynamicsCompressor(); press.threshold.value = -18; press.ratio.value = 4; press.connect(A.destination);
-  out = A.createGain(); out.gain.value = muted ? 0 : .7; out.connect(press); const hiss = buffer(noise(3.1)), rumble = buffer(noise(4.3, true));
+  out = A.createGain(); out.gain.value = muted ? 0 : .7; out.connect(press); const hiss = loop('hiss'), rumble = loop('rumble');
   S.tone = filter('lowpass', 1200, .5, gain(.36)); S.body = filter('peaking', 145, 1.1, S.tone); S.body.gain.value = 6; S.engine = [];
   S.tyre = gain(0); S.tyreBand = filter('bandpass', 900, .7, S.tyre); play(hiss, S.tyreBand); S.skid = gain(0); S.squeal = [[1180, 16, 0], [1710, 20, 1]].map(([f, q, off]) => { const n = filter('bandpass', f, q, S.skid); play(hiss, n, off); return [n, f]; });
   S.scrape = gain(0); S.grind = play(hiss, filter('bandpass', 2300, 3, S.scrape), .8); play(hiss, filter('bandpass', 3700, 9, S.scrape), 1.9); play(rumble, filter('bandpass', 260, 1.2, S.scrape), .3); S.splash = gain(0); play(hiss, filter('bandpass', 1500, .5, S.splash), 2.2);
@@ -43,12 +47,12 @@ export function buildSound(ctx) {
   S.rain = gain(0); play(hiss, filter('highpass', 1700, .3, filter('lowpass', 7000, .3, S.rain)), 1.4); S.roof = gain(0); play(hiss, filter('bandpass', 2600, 1.6, S.roof), .6);
   const c = new Float32Array(RATE * 2); for (let i = 0; i < c.length; i++) { const t = i / RATE, p = t * 5 % 1; c[i] = p < .42 ? Math.sin(TAU * 4600 * t) * Math.sin(p / .42 * Math.PI) * (.5 + .5 * Math.sin(TAU * 40 * t)) * .3 : 0; } S.crickets = gain(0); play(buffer(c), S.crickets);
   S.horn = gain(0); S.notes = [0, 1].map(() => { const o = A.createOscillator(); o.type = 'sawtooth'; o.connect(filter('lowpass', 2400, 1.2, S.horn)); o.start(); return o; });
-  const small = buffer(engine(2600, 1, { cyl: [1, .94], pipe: 210, turns: 12 })), big = buffer(engine(1500, 1));                         // passing traffic: the nearest four vehicles each get a voice
+  const small = loop('small'), big = loop('big');                         // passing traffic: the nearest four vehicles each get a voice
   S.voices = Array.from({ length: 4 }, () => { const pan = A.createStereoPanner(), g = gain(0, pan), f = filter('lowpass', 1800, .4, g), a = gain(0, f), b = gain(0, f); pan.connect(out); return { pan, g, a, b, sa: play(small, a, rnd() * .3), sb: play(big, b, rnd() * .3) }; });
 }
 function start(ride) {                                       // another vehicle: its engine takes over
   const k = VOICE[ride], old = S.engine; S.ride = ride; for (const e of old) { glide(e.g.gain, 0, .02); e.s.stop(A.currentTime + .2); e.s.onended = () => e.g.disconnect(); }
-  k.made ||= k.rpm.flatMap(rpm => [0, 1].map(load => ({ rpm, load, loop: buffer(engine(rpm, load, k)) }))); S.engine = k.made.map(({ rpm, load, loop }) => { const g = gain(0, S.body); return { rpm, load, g, s: play(loop, g) }; }); S.notes.forEach((o, i) => { o.frequency.value = k.horn[i]; });
+  S.engine = k.rpm.flatMap(rpm => [0, 1].map(load => { const g = gain(0, S.body); return { rpm, load, g, s: play(loop(ride + rpm + load), g) }; })); S.notes.forEach((o, i) => { o.frequency.value = k.horn[i]; });
 }
 function chirp(near) {                                       // a short run of rising or falling whistles
   let t = A.currentTime + .02; const p = A.createStereoPanner(), base = 2500 + rnd() * 2300, n = 1 + Math.floor(rnd() * 5), up = rnd() < .5 ? 1.25 : .78, vol = (.012 + .03 * rnd()) * near, len = .05 + rnd() * .11; p.pan.value = rnd() * 1.8 - .9; p.connect(out);

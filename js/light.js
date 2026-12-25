@@ -117,7 +117,7 @@ const cloudMat = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false,
       vec3 sunL=uSunCol*mix(1.,.05,uGloom); vec3 up=mix(uZen,uHz,.45);
       if(t0<90.) for(float i=0.;i<n;i++,t+=ds){ vec3 p=vec3(d.x*t,d.y*t+t*t*(1.-d.y*d.y)/(2.*RE),d.z*t); float r=dens(p,true); if(r<=0.) continue;
         float l=0., s=.05; for(int j=0;j<6;j++){ l+=dens(p+uSun*s*1.4,j<2)*s; s*=1.75; } float h=(p.y-B)/T, od=l*15.; float beam=exp(-od)*.75+exp(-od*.22)*.25;
-        vec3 c=sunL*ph*beam*(1.-.6*exp(-r*7.))*1.35+up*mix(.42,1.05,h)*mix(1.,.55,uGloom)+uHz*.10*(1.-h); float a=1.-exp(-r*ds*15.); L+=c*a*A; seen+=t*a*A; sw+=a*A; A*=1.-a; if(A<.012) break; }
+        vec3 c=sunL*ph*beam*(1.-.6*exp(-r*7.))*1.35+up*mix(.42,1.05,h)*mix(1.,.9,uGloom)+uHz*.10*(1.-h); float a=1.-exp(-r*ds*15.); L+=c*a*A; seen+=t*a*A; sw+=a*A; A*=1.-a; if(A<.012) break; }
       if(sw>0.){ float far=seen/sw, f=exp(-far*.034); L=L*f+skyLight(d)*(1.-f)*(1.-A); }
       float ci=0.; { vec2 u=d.xz/(sy+.05)*.9; float w=n3(vec3(u*vec2(1.1,3.2)+n3(vec3(u*2.,1.))*1.4,5.))*.6+n3(vec3(u*vec2(3.,9.),9.))*.28+n3(vec3(u*vec2(8.,20.),2.))*.12; ci=smoothstep(.48,.86,w)*.34*smoothstep(.06,.4,sy)*(1.-uGloom); }
       L+=A*ci*(uSunCol*.055+uHz*.55); A*=1.-ci; float edge=smoothstep(.004,.05,d.y); gl_FragColor=vec4(L*edge,mix(1.,A,edge)); }` });
@@ -131,7 +131,8 @@ function bakeEnv() {
 export function day(p) {
   Object.assign(NOW, typeof p === 'string' ? { falling: 0, ...DAYS[p] } : p); const g = NOW.gloom, [, col, power, zen, hz, hzs, ex] = hour(NOW.el), night = Math.min(1, Math.max(0, -NOW.el / 8)), el = Math.max(NOW.el < -4 ? 42 : NOW.el, 2.5) * deg, az = (NOW.el < -4 ? NOW.az - 150 : NOW.az) * deg;   // after dusk the moon takes over
   AIR.uSun.value.set(Math.cos(el) * Math.sin(az), Math.sin(el), -Math.cos(el) * Math.cos(az)); const lum = power * (1 - .9 * g), grey = a => { const y = (a[0] * .2 + a[1] * .7 + a[2] * .1) * (1 - .12 * g); return mix(a, [y * .95, y, y * 1.05], g); };
-  AIR.uSunCol.value.set(...col).multiplyScalar(power); AIR.uZen.value.set(...mix(grey(zen), grey(hz).map(v => v * .72), g)); AIR.uHz.value.set(...grey(hz)); AIR.uHzSun.value.set(...mix(hzs, grey(hz), g)); AIR.uNight.value = night; AIR.uWet.value = NOW.wet;
+  AIR.uSunCol.value.set(...col).multiplyScalar(power); AIR.uZen.value.set(...mix(grey(zen), grey(hz).map(v => v * .72), g)); { const low = grey(hz).map(v => v * (1 - .42 * g)); AIR.uHz.value.set(...low); AIR.uHzSun.value.set(...mix(hzs, low, g)); }       // under a closed cover the air far away is as grey as the cloud behind it
+  AIR.uNight.value = night; AIR.uWet.value = NOW.wet;
   sun.color.setRGB(...mix(col, [.92, .96, 1], g)); sun.intensity = lum; sun.position.copy(AIR.uSun.value); R.toneMappingExposure = ex * (1 + .15 * g);
   const bounce = [.145, .132, .085], sky = AIR.uHz.value, down = bounce.map((b, i) => b * (sun.color.toArray()[i] * lum * Math.sin(el) / Math.PI + sky.getComponent(i) * .8)); skyMat.uniforms.uDown.value.set(...down);
   if (hemi) { const s = AIR.uZen.value.clone().lerp(sky, .4).multiplyScalar(Math.PI); hemi.color.setRGB(s.x, s.y, s.z); hemi.groundColor.setRGB(...down.map(v => v * Math.PI)); hemi.intensity = .9; }
@@ -141,7 +142,7 @@ export const bakeSky = () => { while (job >= 0) skyStep(4); }, skyBusy = () => j
 function skyStep(n) { for (let i = 0; i < n && job >= 0; i++) { strip(job); if (++job === STRIPS) { job = -1; bakeEnv(); } } }
 // once per frame, before drawing: d = how far the map camera is, low = metres above the ground
 export function updateLight(driving, d, low, time) {
-  if (job >= 0) skyStep(Q.low ? 1 : 3); const a = AIR.uAir.value, up = Math.min(1, Math.max(0, (low - 25) / 260)), k = up * up * (3 - 2 * up); a.x = NOW.haze * (1 - k * (.9 - .15 * Math.min(1, d / 25000))); AIR.uClear.value = driving ? 0 : k * .22; AIR.uRich.value = AIR.uClear.value * Math.min(1, Math.max(0, NOW.el / 20)); a.y = NOW.hazeH * (1 + k * .6); a.w = (1 - NOW.gloom) * (.62 - .34 * k); AIR.uTime.value = time; if (!driving) AIR.uBeam.value.w = 0;
+  if (job >= 0) skyStep(Q.low || driving ? 1 : 3); const a = AIR.uAir.value, up = Math.min(1, Math.max(0, (low - 15) / 110)), k = up * up * (3 - 2 * up); a.x = NOW.haze * (1 - k * (.9 - .15 * Math.min(1, d / 25000))); AIR.uClear.value = driving ? 0 : k * .22; AIR.uRich.value = AIR.uClear.value * Math.min(1, Math.max(0, NOW.el / 20)); a.y = NOW.hazeH * (1 + k * .6); a.w = (1 - NOW.gloom) * (.62 - .34 * k); AIR.uTime.value = time; if (!driving) AIR.uBeam.value.w = 0;
   const far = driving ? Q.reach : Math.min(4200, Math.max(Q.reach, d * 2.1)), show = driving || d < 3600; sun.shadow.camera.far = far; sun.shadow.intensity = show ? 1 : 0; sun.shadow.autoUpdate = show && (driving || !!(turn ^= 1));      // on the map every other frame: from the air nobody sees a shadow one frame late
 }
 let turn = 0;

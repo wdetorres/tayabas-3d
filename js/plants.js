@@ -326,7 +326,7 @@ const STAND = `float cT=cos(aJ.x), sT=sin(aJ.x); mat3 spin=mat3(cT,0.,sT,0.,1.,0
   vec3 transformed=blow(spin*position*aI.w,at,aux.xyz,aI.w); transformed.xz+=(vec2(fract(aJ.y*13.7),fract(aJ.y*31.1))-.5)*.10*transformed.y; float hi=transformed.y; transformed+=at;
   float dE=distance(uEye,at+vec3(0.,4.,0.))*(.94+.12*fract(aJ.y*57.)); vF=smoothstep(uFade.x,uFade.y,dE)*(1.-smoothstep(uFade.z,uFade.w,dE));
   vU=uv; vC=vec4(tint.rgb*2.*(uv.x<1.5?hue(aJ.y):vec3(.9+.2*aJ.y)),tint.a*mix(aJ.z,1.,smoothstep(0.,9.,hi)));`;
-const LEAFCUT = `vec2 bp; float lf; vec4 pk=plant(vU,vC.rgb,bp,lf); if(vF<1.) pk.a*=clamp(vF+(grain()-.5)*.3*step(.001,vF),0.,1.); if(pk.a<.03) discard; diffuseColor=pk; gLeaf=lf; gAo=vC.a; diffuseColor.rgb*=1.-.3*uWet;`;
+const LEAFCUT = `vec2 bp; float lf; vec4 pk=plant(vU,vC.rgb,bp,lf); if(vF<1.) pk.a*=clamp(vF+(grain()-.5)*.3*step(.001,vF),0.,1.); if(vU.x<1.5) pk.a*=clamp(smoothstep(.8,2.6,length(vViewPosition))*1.6-grain()*.6,0.,1.); if(pk.a<.03) discard; diffuseColor=pk; gLeaf=lf; gAo=vC.a; diffuseColor.rgb*=1.-.3*uWet;`;
 const LEAFNORMAL = `vec3 normal=normalize(vNormal); { vec3 p=dFdx(-vViewPosition), q=dFdy(-vViewPosition); vec2 s=dFdx(vU), t=dFdy(vU); float d=sign(s.x*t.y-s.y*t.x); normal=normalize(normal+(normalize(p*t.y-q*s.y+1e-9)*bp.x+normalize(q*s.x-p*t.x+1e-9)*bp.y)*d*.62); } vec3 nonPerturbedNormal=normal;`;
 const uni = (s, u) => Object.assign(s.uniforms, PLANTS, LIVE, u), put = (t, ...e) => { for (let i = 0; i < e.length; i += 2) { if (!t.includes(e[i])) throw new Error('three.js changed: ' + e[i]); t = t.replace(e[i], e[i + 1]); } return t; };
 // place: shader text that sets transformed, objectNormal is made by turn

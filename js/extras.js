@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { W, height, hash } from './world.js';
 import { lit, Q } from './light.js';
 import { SURF } from './surfaces.js';
-import { roadAt, raised, walkOf } from './roads.js';
+import { roadAt, raised, walkOf, kerbed } from './roads.js';
 import { bridgeMeshes } from './bridges.js';
 import { boulders, pools } from './sights-river.js';
 
@@ -19,7 +19,7 @@ export function waterMaterial(uMap) {
         vec2 p=vF.xy; float t=uTime, dc=length(vW-cameraPosition), depth=vF.z, fall=vF.w, calm=1.-smoothstep(40.,260.,dc); float fast=.35+min(fall*14.,1.1);
         vec2 g=rip(vec2(p.x/7.-t*fast*.16,p.y/5.))*.55+rip(vec2(p.x/2.9-t*fast*.30,p.y/2.3+t*.02))*.40+rip(vec2(p.x/17.-t*.05,p.y/14.-t*.013))*.6; g*=mix(.03,.05+.13*smoothstep(.006,.08,fall),calm)*(1.+uWet*.8);
         float n=texture(uCol,vec3(p.x/6.-t*fast*.20,p.y/2.6,10.)).w*.7+texture(uCol,vec3(p.x/2.1-t*fast*.55,p.y/1.3,10.)).w*.3, m=texture(uCol,vec3(p.x/23.-t*.02,p.y/9.,10.)).z; gF=smoothstep(.58,1.05,n*.8+m*.2+.20*smoothstep(.02,.08,fall)+.10*smoothstep(.25,.03,depth)+.30*smoothstep(.2,.5,fall))*smoothstep(.015,.06,fall+.010*smoothstep(.2,.02,depth));
-        vec3 deep=mix(vec3(.040,.040,.026),vec3(.075,.066,.042),m), shoal=vec3(.115,.094,.060); vec3 k=mix(shoal,deep,1.-exp(-max(depth,0.)*2.4)); k=mix(k,vec3(.40,.40,.36),gF*.7); k=mix(k,vec3(.045,.105,.115),uMap*.8); diffuseColor.rgb=k; diffuseColor.a=max(clamp(1.-exp(-max(depth,0.)*3.2),0.,.97)*.96+.04,gF*.8)*smoothstep(-.02,.05,depth); gN=normalize(vec3(g.x,1.,g.y)); { vec3 v=normalize(vW-cameraPosition), r=reflect(v,gN); r.y=abs(r.y)+.03; gN=normalize(normalize(r)-v); }                  // a wave never mirrors what is under the water`)
+        vec3 deep=mix(vec3(.040,.040,.026),vec3(.075,.066,.042),m), shoal=vec3(.115,.094,.060); vec3 k=mix(shoal,deep,1.-exp(-max(depth,0.)*2.4)); k=mix(k,vec3(.40,.40,.36),gF*.7); k=mix(k,vec3(.045,.105,.115),uMap*.8*smoothstep(200.,600.,dc)); k*=mix(vec3(1.),vec3(.36,.50,.44),smoothstep(150.,70.,length(vW.xz-vec2(2768.,1397.)))*(1.-gF)); diffuseColor.rgb=k; diffuseColor.a=max(clamp(1.-exp(-max(depth,0.)*3.2),0.,.97)*.96+.04,gF*.8)*smoothstep(-.02,.05,depth); gN=normalize(vec3(g.x,1.,g.y)); { vec3 v=normalize(vW-cameraPosition), r=reflect(v,gN); r.y=abs(r.y)+.03; gN=normalize(normalize(r)-v); }                  // a wave never mirrors what is under the water`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(mix(.20,.10,calm),.7,gF);').replace('#include <normal_fragment_begin>', 'vec3 normal=normalize((viewMatrix*vec4(gN,0.)).xyz); vec3 nonPerturbedNormal=normal;')
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
         { vec3 v=normalize(vW-cameraPosition), r=reflect(v,gN); float n1=texture(uCol,vec3(vec2(atan(r.x,r.z)*1.7,.3),10.)).z, wall=1.-smoothstep(-.05,.85,r.y+(n1-.5)*.4); float f=.02+.98*pow(1.-max(dot(-v,gN),0.),5.);   // low on the water one sees the trees on the far bank, not the sky
@@ -28,7 +28,7 @@ export function waterMaterial(uMap) {
           #else
             reflectedLight.indirectDiffuse+=f*mix(skyLight(r),vec3(.05,.07,.03)*uHz,wall*.9);
           #endif
-          diffuseColor.a*=1.-uMap*smoothstep(250.,600.,dc);                                                // on the map the painted river takes over: the coarse ground there would cut the water into stripes
+          reflectedLight.directSpecular*=1.-.93*uMap; diffuseColor.a*=1.-uMap*smoothstep(250.,600.,dc);                                                // on the map the painted river takes over: the coarse ground there would cut the water into stripes
         }`);
   }, 'water' + (Q.low ? 'low' : ''));
 }
@@ -109,7 +109,7 @@ export function updateExtras(terrain, cam, frame, budget) {
   for (const c of squares.values()) { const d = Math.hypot(c.x - cam.x, c.z - cam.z, cam.y * .5) - SQ * .7; if (d < REACH) { if (c.mesh) c.mesh.visible = true; else if (left()) { buildWater(c); terrain.group.add(c.mesh); } else todo++; } else if (c.mesh) { c.mesh.visible = false; if (d > REACH * 2) { terrain.group.remove(c.mesh); c.mesh.geometry.dispose(); c.mesh = null; } } }
   if (Math.hypot(cam.x - rockAt[0], cam.z - rockAt[1]) > 25) { rockAt = [cam.x, cam.z]; layRocks(cam.x, cam.z); }
   if (!Q.low) {
-    const near = cam.y < 420 && Math.hypot(cam.x, cam.z + 60) < 1100, i0 = Math.floor(cam.x / KS), j0 = Math.floor(cam.z / KS); if (kerbJob) { while (left()) if (kerbJob.next().done) { if (kerbJob.c.mesh) terrain.group.add(kerbJob.c.mesh); kerbJob = null; break; } }
+    const near = cam.y < 420 && kerbed(cam.x, cam.z, 1100), i0 = Math.floor(cam.x / KS), j0 = Math.floor(cam.z / KS); if (kerbJob) { while (left()) if (kerbJob.next().done) { if (kerbJob.c.mesh) terrain.group.add(kerbJob.c.mesh); kerbJob = null; break; } }
     for (const [k, c] of kerbs) if (c.mesh) { const d = Math.max(Math.abs(c.i - i0), Math.abs(c.j - j0)); c.mesh.visible = near && d < 3; if (d > 7) { terrain.group.remove(c.mesh); c.mesh.geometry.dispose(); kerbs.delete(k); } }
     if (near) for (let r = 0; r < 3; r++) for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { if (Math.max(Math.abs(i), Math.abs(j)) !== r) continue; const k = (i0 + i) + ',' + (j0 + j); if (!kerbs.has(k)) { todo++; if (!kerbJob) { const c = { i: i0 + i, j: j0 + j }; kerbs.set(k, c); kerbJob = buildKerb(c, terrain.mat); kerbJob.c = c; } } }
   }
