@@ -90,6 +90,17 @@ Object.assign(VIEWS, {
 for (const [n, ...d] of [['ponce', 111.9, -31.1, -2.41], ['alandy', -156.2, -167.2, -2.55], ['recto', 135, 116, 2.24], ['luispalad', 334.7, 141.8, .59], ['quezon', 14, -193, -1.1], ['luna', 269.2, 114.1, -2.56], ['mabini', 179, 58, -2.5], ['paterno', 159, -14, -2.45], ['rizalst', 92.4, 13.6, -.81], ['delpilar', -124, -144, .6], ['orias', -729.9, -39.1, -1.01], ['bonifacio', -40.1, -126.9, -.79], ['rosal', 634.3, 722.7, 2.39], ['bypass', -524.8, -458.9, .32], ['maharlika', -4590.2, 6324.7, 1], ['isabang', -3540.9, 5210.1, .59], ['baguio', -331.7, 643.8, -1.18], ['sari', -1495.1, -1809, 2.32], ['calroad', -260.2, 209.9, .65], ['village', -387, 611, 1.6]]) { VIEWS['s_' + n] = { drive: d }; VIEWS['w_' + n] = { drive: d, rel: [[0, 0, 1.65], [14, -3.5, 1.9], 62] }; }
 const frame = () => new Promise(r => requestAnimationFrame(r)), wait = ms => new Promise(r => setTimeout(r, ms));
 const main = await import('../js/main.js'), drive = await import('../js/drive.js'), W = await import('../js/world.js'), folk = await import('../js/people.js').catch(() => null), veh = await import('../js/vehicles.js');
+// the same camera spots as the Street View panoramas used to compare the town square: latitude, longitude, heading, pitch
+const from = (lat, lon, heading, pitch = 12, fov = 75) => { const x = (lon - 121.5913) * 108021.95, z = (14.0256 - lat) * 110638.86, a = heading * deg; return { drive: [57, -127, 3.77], eye: [x, z, 2.5], look: [x + 30 * Math.sin(a), z - 30 * Math.cos(a), 2.5 + 30 * Math.tan(pitch * deg)], fov, sun: [42, 110] }; };
+Object.assign(VIEWS, {
+  g_hall1: spot([95.6, 88.1, 2.5], [103, 78, 4.6], 75), g_hall2: spot([93, 61.5, 2.2], [98, 66.2, 5], 75), g_hall3: spot([109, 101, 2.5], [116, 92, 4.4], 75),
+  g_corner: from(14.0253142, 121.5923901, 145, 12, 40), g_paterno: from(14.0253142, 121.5923901, 165, 18, 80), g_gate: from(14.0249102, 121.5928796, 275, 16, 80), g_front: from(14.0249102, 121.5928796, 315, 10, 40), g_yard: from(14.0248674, 121.5928072, 312),
+  g_park1: from(14.0255286, 121.5925697, 165), g_park2: from(14.0254605, 121.5925111, 100), g_park3: from(14.0250606, 121.5929431, 275), g_park4: from(14.0255916, 121.5927221, 195), g_park5: from(14.0253142, 121.5923901, 95),
+  g_casa1: from(14.0254472, 121.5918779, 313), g_casa2: from(14.0253801, 121.5918157, 350), g_casa3: from(14.0256465, 121.591985, 250), g_casa4: from(14.0258318, 121.5917745, 200), g_casa5: from(14.025769, 121.5918497, 215, 3, 80),
+  g_glo1: from(14.0259812, 121.5915927, 220, 6), g_glo2: from(14.0258911, 121.5916918, 250, 6), g_glo3: from(14.0259812, 121.5915927, 270, 6), g_glo4: from(14.0261498, 121.5914039, 190, 6),
+  g_ruin4: spot([66.5, -8.5, 1.8], [72.5, -15.5, 2.6], 70), g_ruin5: spot([104, -20, 1.8], [92, -16, 2.2], 75), g_ruin1: from(14.0256465, 121.591985, 15, 8), g_ruin2: from(14.025769, 121.5918497, 41, 8), g_ruin3: from(14.0255868, 121.5920133, 330, 8),
+  g_school1: from(14.026169, 121.5926007, 130), g_school2: from(14.0262151, 121.5926605, 190), g_school3: from(14.0260321, 121.5924786, 95), g_school4: from(14.0260483, 121.5928851, 290),
+});
 export async function ready() { for (let i = 0; i < 400; i++) { const m = main.inside(); if (m.renderer && m.controls && !document.getElementById('loader')) return true; await wait(150); } throw new Error('the map did not finish loading'); }
 export async function go(name, opt = {}) {
   await ready(); const v = typeof name === 'string' ? VIEWS[name] : name, m = main.inside();

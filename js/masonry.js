@@ -62,9 +62,9 @@ export function masonryMaterial() {
         else if(ty<5.5){ vec2 c=floor(q/.095); float t=fract(sin(dot(c,vec2(12.9,78.2)))*437.5), fr=max(bar(q.x,.095,.009),bar(q.y,.095,.009)); k=mix(vec3(.80,.78,.70)*(.72+.3*t),k,fr); glow=vec3(1.,.62,.26)*(1.-fr)*(.7+.5*t)*step(.01,age); ruf=.45; }
         else if(ty<6.5){ k*=.35+.3*mid; glow=vec3(1.,.55,.22)*.6*age*(.25+.55*blo+.45*mid); }
         else if(ty<7.5){ k=mix(k*.5,k*(rock/vec3(.55,.52,.47))*(.75+.4*mid),b.b); bump=gb*.8+gg*.35; }
-        else if(ty<8.5){ k*=.88+.18*mid; bump=gg*.12; ruf=.7; }
+        else if(ty<8.5){ k*=.93+.10*mid; bump=gg*.12; ruf=.7; }
         else glow=vec3(1.,.74,.42)*4.*age;
-        if(old||ty>7.5&&ty<8.5||ty>2.5&&ty<3.5){ float d=smoothstep(.93-.66*wear,1.30-.70*wear,st*.50+blo*.54+fin*.05+(ty>6.5&&ty<7.5?0.:up*.30*wear)); k=mix(k,vec3(.118,.107,.092)*(.6+.8*fin),min(d*1.1,1.)*(.62+.28*mid));
+        if(old||ty>7.5&&ty<8.5||ty>2.5&&ty<3.5){ float d=smoothstep(.93-.66*wear,1.30-.70*wear,st*.50+blo*.54+fin*.05+(ty>6.5&&ty<7.5?0.:up*.30*wear)); k=mix(k,vec3(.118,.107,.092)*(.6+.8*fin),min(d*1.1,1.)*(.42+.26*mid));
           float ms=old?smoothstep(.66,1.05,moss*.70+blo*.36+mid*.26+up*wear*.22-.08):0.; k=mix(k,mix(vec3(.15,.165,.08),vec3(.35,.37,.17),mid*mid),ms*.75); bump*=1.-.4*ms; }
         #ifdef STANDARD
           float wet=uWet*(ty>3.5&&ty<4.5?1.:.55+.45*up); ruf=mix(ruf,mix(.5,.62-.44*smoothstep(.48,.80,blo*.7+mid*.3),up),wet);   // water stands in patches
@@ -117,14 +117,14 @@ export class Mason {
   quad(a, b, c, d, col, type = LIME, wear = 0, N = null, uv = null) {
     if (this.nv * 7 + 28 > this.F.length) { const f = new Float32Array(this.F.length * 2), e = new Uint8Array(this.B.length * 2); f.set(this.F); e.set(this.B); this.F = f; this.B = e; } if (this.ni + 6 > this.I.length) { const i = new Uint32Array(this.I.length * 2); i.set(this.I); this.I = i; }
     let n; { const ux = c[0] - a[0], uy = c[1] - a[1], uz = c[2] - a[2], vx = d[0] - b[0], vy = d[1] - b[1], vz = d[2] - b[2]; n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx]; const l = Math.hypot(...n); if (l < 1e-7) return; n[0] /= l; n[1] /= l; n[2] /= l; }
-    const P = [a, b, c, d], k = this.nv, tag = type + this.age * .9, { F, B, I, s, c: C, o } = this, wx = n[0] * s + n[2] * C, wz = -n[0] * C + n[2] * s, wl = Math.hypot(wx, wz) || 1, tx = wz / wl, tz = -wx / wl, flat = Math.abs(n[1]) > .75;
-    for (let j = 0; j < 4; j++) {
+    const P = [a, b, c, d], tri = c.every((v, i) => v === d[i]), k = this.nv, tag = type + this.age * .9, { F, B, I, s, c: C, o } = this, wx = n[0] * s + n[2] * C, wz = -n[0] * C + n[2] * s, wl = Math.hypot(wx, wz) || 1, tx = wz / wl, tz = -wx / wl, flat = Math.abs(n[1]) > .75;
+    for (let j = 0; j < (tri ? 3 : 4); j++) {
       const p = P[j], m = N ? N[j] : n, x = o[0] + p[0] * s + p[2] * C, y = o[1] + p[1], z = o[2] - p[0] * C + p[2] * s, nx = m[0] * s + m[2] * C, ny = m[1], nz = -m[0] * C + m[2] * s, i = (k + j) * 7, e = (k + j) * 8;
       F[i] = x; F[i + 1] = y; F[i + 2] = z; if (uv) { F[i + 3] = uv[j][0]; F[i + 4] = uv[j][1]; } else if (flat) { F[i + 3] = x; F[i + 4] = z; } else { F[i + 3] = x * tx + z * tz; F[i + 4] = y; }
       F[i + 5] = tag; F[i + 6] = Math.min(1, Math.max(0, 1 - (y - this.ground) / this.damp));
       B[e] = nx * 127; B[e + 1] = ny * 127; B[e + 2] = nz * 127; B[e + 3] = this.flood ? this.wash(x, y, z, nx, ny, nz) : 0; B[e + 4] = col[0]; B[e + 5] = col[1]; B[e + 6] = col[2]; B[e + 7] = Math.min(1, Array.isArray(wear) ? wear[j] : wear) * 255;
     }
-    this.nv += 4; this.I.set(d === c ? [k, k + 1, k + 2] : [k, k + 1, k + 2, k, k + 2, k + 3], this.ni); this.ni += d === c ? 3 : 6;
+    this.nv += tri ? 3 : 4; this.I.set(tri ? [k, k + 1, k + 2] : [k, k + 1, k + 2, k, k + 2, k + 3], this.ni); this.ni += tri ? 3 : 6;
     if (this.both) { this.both = false; const t = v => v && [v[1], v[0], v[3], v[2]]; this.quad(b, a, d === c ? c : d, c, col, type, Array.isArray(wear) ? t(wear) : wear, N && t(N).map(v => v.map(q => -q)), t(uv)); this.both = true; }
   }
   // box between two corners; faces: f front, b back, l left, r right, t top, u under
@@ -175,12 +175,12 @@ export class Mason {
   column(x, y0, y1, z, r, col, wear = .5) {
     if (this.lo) { this.quad([x - r, y0, z + r], [x + r, y0, z + r], [x + r, y1, z + r], [x - r, y1, z + r], col, TRIM, wear); return; } const h = y1 - y0, c = h - r * 3.1;
     this.box(x - r * 1.55, x + r * 1.55, y0, y0 + r * .7, z - r * 1.55, z + r * 1.55, col, TRIM, wear);
-    this.lathe(x, y0, z, [[r * 1.5, r * .7], [r * 1.55, r * .95], [r * 1.35, r * 1.2], [r * 1.12, r * 1.35], [r * 1.25, r * 1.6], [r * 1.02, r * 1.85], [r, h * .4], [r * .9, c - r * .3], [r * 1.12, c - r * .15], [r * 1.12, c], [r * .92, c + r * .1], [r * 1.0, c + r * 1.2], [r * 1.45, c + r * 2.4]], col, TRIM, 12, wear);
+    this.lathe(x, y0, z, [[r * 1.5, r * .7], [r * 1.55, r * .95], [r * 1.35, r * 1.2], [r * 1.12, r * 1.35], [r * 1.25, r * 1.6], [r * 1.02, r * 1.85], [r, h * .4], [r * .9, c - r * .3], [r * 1.12, c - r * .15], [r * 1.12, c], [r * .92, c + r * .1], [r * 1.0, c + r * 1.2], [r * 1.45, c + r * 2.4]], col, TRIM, 10, wear);
     this.twice(() => { for (let k = 0; k < 2; k++) for (let i = 0; i < 6; i++) { const a = (i + k * .5) * 1.0472, S = Math.sin(a), C = Math.cos(a), w = r * .42, P = (o, u, y) => [x + S * o + C * u, y0 + c + y, z + C * o - S * u], b = r * (.15 + k * .95), t = b + r * 1.1; this.quad(P(r * .98, -w, b), P(r * .98, w, b), P(r * 1.2, w * .9, t), P(r * 1.2, -w * .9, t), col, TRIM, wear); this.quad(P(r * 1.52, -w * .3, t - r * .12), P(r * 1.52, w * .3, t - r * .12), P(r * 1.2, w * .9, t), P(r * 1.2, -w * .9, t), col, TRIM, .1); } });
     this.box(x - r * 1.6, x + r * 1.6, y1 - r * .7, y1, z - r * 1.6, z + r * 1.6, col, TRIM, wear, 'flrtu');
   }
   // turned baluster of height h and greatest radius r
-  baluster(x, y, z, h, r, col, type = PAINT, n = 6) { if (!this.lo) this.lathe(x, y, z, [[r * .8, 0], [r * .8, h * .1], [r * .45, h * .14], [r, h * .34], [r * .75, h * .5], [r * .42, h * .62], [r * .55, h * .76], [r * .4, h * .84], [r * .8, h * .9], [r * .8, h]], col, type, n, .15); }
+  baluster(x, y, z, h, r, col, type = PAINT, n = 6) { if (!this.lo) this.lathe(x, y, z, r < .07 ? [[r * .8, 0], [r * .45, h * .13], [r, h * .34], [r * .42, h * .64], [r * .5, h * .84], [r * .8, h]] : [[r * .8, 0], [r * .8, h * .1], [r * .45, h * .14], [r, h * .34], [r * .75, h * .5], [r * .42, h * .62], [r * .55, h * .76], [r * .4, h * .84], [r * .8, h * .9], [r * .8, h]], col, type, r < .07 ? Math.min(n, 5) : n, .15); }
   // balusters between two rails from x0 to x1; far away it is one panel
   railing(x0, x1, y, z, h, n, col, r = .05, type = PAINT) {
     if (this.lo) { this.quad([x0, y, z], [x1, y, z], [x1, y + h, z], [x0, y + h, z], col.map(v => v * .8), type); return; } const e = r * .9; this.box(x0, x1, y, y + r * 1.4, z - e, z + e, col, type, .15, 'fbt'); this.box(x0, x1, y + h - r * 1.6, y + h, z - e * 1.2, z + e * 1.2, col, type, .15, 'fbtu');
@@ -203,8 +203,8 @@ export class Mason {
   // volute: a roll of radius r lying along Z from z0 to z1 with its spiral on the front; dir -1 curls the other way
   volute(x, y, r, z0, z1, col, dir = 1, wear = .6) {
     if (this.lo) { this.slab(Array.from({ length: 6 }, (_, i) => [x + Math.cos(i * 1.047) * r, y + Math.sin(i * 1.047) * r]), z0, z1, col, TRIM, wear); return; }
-    this.slab(Array.from({ length: 18 }, (_, i) => [x + Math.cos(i * .349) * r, y + Math.sin(i * .349) * r]), z0, z1, col, TRIM, wear, true);
-    this.twice(() => this.sweep(Array.from({ length: 34 }, (_, i) => { const a = i * .36, R = r * (1 - i / 34 * .9); return [x + dir * Math.cos(a) * R, y - Math.sin(a) * R]; }), [[-.07 * r, 0], [-.05 * r, .13 * r], [.05 * r, .13 * r], [.07 * r, 0]].map(p => [p[0] * dir, p[1]]), z1, col, TRIM, { face: true, wear }));
+    const big = r > .35, k = big ? 18 : 10, n = big ? 34 : 15, P = Array.from({ length: n }, (_, i) => { const a = i * 12.24 / n, R = r * (1 - i / n * .9); return [x + dir * Math.cos(a) * R, y - Math.sin(a) * R]; });
+    this.slab(Array.from({ length: k }, (_, i) => [x + Math.cos(i * 6.2832 / k) * r, y + Math.sin(i * 6.2832 / k) * r]), z0, z1, col, TRIM, wear, big); this.sweep(dir < 0 ? P.reverse() : P, [[-.07 * r, 0], [-.05 * r, .13 * r], [.05 * r, .13 * r], [.07 * r, 0]], z1, col, TRIM, { face: true, wear });
   }
   // straight flight descending towards the viewer: top edge at z, n steps of rise dy and run dz
   steps(x0, x1, y, z, n, dy, dz, col, type = PAVE, wear = .3) { for (let i = 0; i <= n; i++) this.box(x0, x1, y - n * dy - .4, y - i * dy, z + (i - 1) * dz, z + i * dz, col, type, wear, !i ? 'f' : this.lo ? 'ft' : 'flrt'); }
@@ -226,7 +226,7 @@ export class Mason {
       if (fascia) this.quad([p[0], y - f, p[1]], [q[0], y - f, q[1]], [q[0], y + .02, q[1]], [p[0], y + .02, p[1]], fascia[1], PAINT, .3); if (!this.lo) this.quad([r[0], y - f, r[1]], [s[0], y - f, s[1]], [q[0], y - f, q[1]], [p[0], y - f, p[1]], soffit, TRIM, .25); }
   }
   // little fern or weed rooted on a ledge, leaning towards +Z
-  fern(x, y, z, s = .4, seed = 1) { if (this.lo) return; const r = k => { const v = Math.sin(seed * 12.9 + k * 78.2) * 43758.5; return v - Math.floor(v); }; this.twice(() => { for (let i = 0; i < 11; i++) { const a = (i / 11 - .5) * 3.6 + r(i) - .5, l = s * (.45 + .6 * r(i + 9)), S = Math.sin(a), C = Math.cos(a) * .7 + .3, w = l * .075, g = [62 + 50 * r(i + 20), 88 + 46 * r(i + 30), 34 + 20 * r(i + 40)], P = (t, h, k) => [x + S * l * t + C * w * k, y + l * h, z + C * l * t - S * w * k]; this.quad(P(0, 0, -.3), P(0, 0, .3), P(.55, .62, 1), P(.55, .62, -1), g, PAINT); this.quad(P(.55, .62, -1), P(.55, .62, 1), P(1.05, .45, .1), P(1.05, .45, -.1), g.map(v => v * 1.12), PAINT); } }); }
+  fern(x, y, z, s = .4, seed = 1) { if (this.lo) return; const r = k => { const v = Math.sin(seed * 12.9 + k * 78.2) * 43758.5; return v - Math.floor(v); }, L = s < .6 ? 7 : 9; this.twice(() => { for (let i = 0; i < L; i++) { const a = (i / L - .5) * 3.6 + r(i) - .5, l = s * (.45 + .6 * r(i + 9)), S = Math.sin(a), C = Math.cos(a) * .7 + .3, w = l * .1, g = [62 + 50 * r(i + 20), 88 + 46 * r(i + 30), 34 + 20 * r(i + 40)], P = (t, h, k) => [x + S * l * t + C * w * k, y + l * h, z + C * l * t - S * w * k]; this.quad(P(0, 0, -.3), P(0, 0, .3), P(.55, .62, 1), P(.55, .62, -1), g, PAINT); this.quad(P(.55, .62, -1), P(.55, .62, 1), P(1.05, .45, .1), P(1.05, .45, -.1), g.map(v => v * 1.12), PAINT); } }); }
   // robed figure of height h (saints, archangels): robe and skin colours, wings if given a colour; open = arms held wide
   figure(x, y, z, h, robe, skin = robe, wings = null, wear = .3, open = false) {
     const u = h / 1.8; if (this.lo) { if (h > 1.2) this.box(x - .24 * u, x + .24 * u, y, y + h, z - .15 * u, z + .15 * u, robe, PAINT, wear); return; }
