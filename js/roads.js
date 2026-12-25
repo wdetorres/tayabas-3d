@@ -5,10 +5,13 @@ export const LOOP = 72, REACH = 8;                                              
 const lot = n => { n = Math.imul(n ^ n >>> 15, 0x2c1b3c6d); n = Math.imul(n ^ n >>> 12, 0x297a2d39); return ((n ^ n >>> 15) >>> 0) / 4294967296; };
 const lerp = (a, b, t) => a + (b - a) * t, clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v, ease = v => { v = clamp01(v); return v * v * (3 - 2 * v); };
 
-// what a street is made of: asphalt 0 none, 1 a strip over wider concrete, 2 full width; lines 0 none, 1 white, 2 white with a double yellow middle
+// what a street is made of: asphalt 0 none, 1 a strip over wider concrete, 2 full width, 3 none but with the raised walk of a town street (1 has it too); lines 0 none, 1 white, 2 white with a double yellow middle, 3 none on a main road
+// the streets of the town that have asphalt, and those of them with lines, as they were seen from the street; all others are bare concrete
+const TAR = new Set([6, 54, 61, 62, 63, 64, 110, 111, 253, 295, 831, 905, 1162, 1500, 1607, 2047, 2651, 2680]), LINES = new Set([6, 61, 62, 63, 64, 110, 111, 905, 1500, 2047]);
+const WALKS = new Set([57, 62, 63, 64, 109, 110, 284, 304, 905, 1233, 1349, 2047]);                         // main roads with a pavement; other main roads have none
 export function paving(o, x, z) {
-  const town = Math.hypot(x, z + 60) < 900, main = o.c < 3, tar = !o.paved || o.c > 6 ? 0 : main ? 2 : town && o.c < 6 && o.hw >= 2.4 ? 1 : o.c === 3 && lot(o.id) < .5 ? 2 : 0;
-  return { tar, lines: !o.paved || o.hw < 2.7 ? 0 : main || o.c === 3 ? 1 : 0, town };
+  const town = Math.hypot(x, z + 60) < 900, main = o.c < 3, bare = town && o.c !== 1 && !TAR.has(o.id), tar = !o.paved || o.c > 6 ? 0 : main ? bare ? WALKS.has(o.id) ? 3 : 0 : town && WALKS.has(o.id) ? 1 : 2 : town && o.c < 6 && o.hw >= 2.4 ? bare ? 3 : 1 : o.c === 3 && lot(o.id) < .5 ? 2 : 0;
+  return { tar, walk: tar === 1 || tar === 3, lines: !o.paved || o.hw < 2.7 || !main && o.c !== 3 ? 0 : town && o.c !== 1 && !LINES.has(o.id) ? main ? 3 : 0 : 1, town };
 }
 // one record of 12 numbers per street piece, ready for the field
 export function pieces(W) {
@@ -19,8 +22,8 @@ export function pieces(W) {
     const c0 = cap(0), c1 = cap(1), stop = e => { const k = ends(o, e); return ways.get(k).some(w => w !== o && ends(w, 0) !== k && ends(w, 1) !== k); }, s0 = stop(0), s1 = stop(1);
     for (let i = 0; i < n; i++) {
       const k = o.first + i, pave = paving(o, S.ax[k], S.az[k]); let turn = 0;
-      if (pave.lines && o.c < 2) for (const j of [-2, -1, 0, 1]) { const a = k + j, b = a + 1; if (a < o.first || b >= o.first + n) continue; turn += Math.abs(Math.atan2((S.bx[a] - S.ax[a]) * (S.bz[b] - S.az[b]) - (S.bz[a] - S.az[a]) * (S.bx[b] - S.ax[b]), (S.bx[a] - S.ax[a]) * (S.bx[b] - S.ax[b]) + (S.bz[a] - S.az[a]) * (S.bz[b] - S.az[b]))); }
-      const lines = pave.lines && (turn > .22 || o.bridge && o.c < 2) ? 2 : pave.lines;
+      if (pave.lines === 1 && o.c < 2) for (const j of [-2, -1, 0, 1]) { const a = k + j, b = a + 1; if (a < o.first || b >= o.first + n) continue; turn += Math.abs(Math.atan2((S.bx[a] - S.ax[a]) * (S.bz[b] - S.az[b]) - (S.bz[a] - S.az[a]) * (S.bx[b] - S.ax[b]), (S.bx[a] - S.ax[a]) * (S.bx[b] - S.ax[b]) + (S.bz[a] - S.az[a]) * (S.bz[b] - S.az[b]))); }
+      const lines = pave.lines === 1 && (turn > .22 || o.bridge && o.c < 2) ? 2 : pave.lines;
       P.set([S.ax[k], S.az[k], S.bx[k], S.bz[k], o.hw, S.s[k] % LOOP, o.c + 16 * pave.tar + 64 * (o.paved ? 1 : 0) + 128 * lines + 512 * (o.bridge ? 1 : 0), lot(o.id) * .5 + (s0 && i === 0 || s1 && i === n - 1 ? .5 : 0), i ? 1 : c0, i < n - 1 ? 1 : c1, o.id, 0], k * 12);
     }
   }
@@ -59,4 +62,4 @@ export const FIELD = `precision highp float; precision highp int; in vec2 vUv; u
       int k=int(b.z+.5); float cl=float(k&15), key=max(d,0.)*100.+past*20.+cl*10.+b.w*8.+r*.01; if(key<best){ best=key; u=e; across=lat<0.?-r:r; along=b.y+clamp(t,0.,l); cls=cl; way=c.z; kind=k; deep=d; } m=min(m,d); if(N<12){ U[N]=e; K[N]=vec4(d,past,b.x,c.z); C[N]=cl; N++; } }
     float r=m, vis=1.; for(int i=0;i<N;i++){ for(int j=i+1;j<N;j++){ float s=abs(U[i].x*U[j].y-U[i].y*U[j].x), k=min(7.,1.5+1.3*min(K[i].z,K[j].z))*s*(1.-smoothstep(0.,2.4,K[i].y))*(1.-smoothstep(0.,2.4,K[j].y)), h=k-abs(K[i].x-K[j].x); if(k>.3&&h>0.) r=min(r,min(K[i].x,K[j].x)-h*h/(4.*k)); }
       if(K[i].w!=way&&abs(u.x*U[i].y-u.y*U[i].x)>.35) vis=min(vis,smoothstep(.2,1.,max(K[i].x,C[i]>cls+1.&&cls<4.?-deep-1.:-9.))); }
-    float w=along/${LOOP}.*6.2831853; o0=vec4(min(r,${REACH}.),across,vec2(cos(w),sin(w))*(.25+.75*vis)); o1=vec4(float((kind>>4)&3)*.5,float((kind>>6)&1),float((kind>>7)&3)*.5,float((kind>>9)&1)); }`;
+    float w=along/${LOOP}.*6.2831853; o0=vec4(min(r,${REACH}.),across,vec2(cos(w),sin(w))*(.25+.75*vis)); o1=vec4(vec4(0.,.5,1.,.38)[(kind>>4)&3],float((kind>>6)&1),vec4(0.,.5,1.,.3)[(kind>>7)&3],float((kind>>9)&1)); }`;

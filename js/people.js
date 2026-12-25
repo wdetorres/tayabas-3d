@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { W, PATH, hash, clamp, smooth, surface, wall, nearestRoad } from './world.js';
 import { Q, AIR } from './light.js';
 import { agents } from './traffic.js';
+import { poleAt } from './street.js';
 import { LOOKS, HAS, MAX, POSE, buildFigures, show, dress, bend, walk, idle, stride } from './figure.js';
 
 export const people = { group: new THREE.Group(), list: [] };
@@ -45,7 +46,7 @@ const wet = (x, z) => { const B = W.rvB, c = B.cell(x, z); if (c >= 0) for (let 
 function lane(o, s, side, want) {                           // offset that keeps clear of walls; poles stand 1.3 m out, so people stay inside of them
   for (const e of [want, .38, .1, -.3, -.6]) if (e <= want) { const q = spot(o, s, side * (o.hw + e)); if (wall(q.x, q.z).d > .36) return o.hw + e; } return 0;
 }
-const P0 = { x: 0, z: 0, dx: 0, dz: 0, i: 0 }, pole = (o, s) => { const k = Math.round(s / 42); return k && o.c > 0 && o.c < 7 && o.paved && o.len > 60 && k * 42 <= o.len ? spot(o, k * 42, (o.id & 1 ? 1 : -1) * (o.hw + 1.3), P0) : null; };   // ponytail: the same places as poleAt() in nature.js; change both together
+const pole = (o, s) => o.c > 0 && o.c < 7 && o.paved ? poleAt(o, Math.round(s / 42)) : null;
 const crowd = (x, z, r) => { let n = 0; const B = W.bldB; for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) { const c = B.cell(x + i * 64, z + j * 64); if (c >= 0) n += B.start[c + 1] - B.start[c]; } return n; };
 const CLASS = [.03, .4, .7, .8, 1, 1, .45, .12];
 // nobody on wheels is close enough to matter for someone who needs a few seconds on the road

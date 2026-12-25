@@ -1,0 +1,13 @@
+// data/houses.json comes in a short form (grammar 2); this gives the long form (grammar 1)
+const EVEN = { pane: '.9 2.15|.85 2.15', jal: '.9 2.15|.85 2.15', shell: '.9 2.15|.85 2.15', louv: '.9 2.15|.85 2.15', leaf: '0 2.1|0 2.1', shop: '0 2.6|0 2.2', roll: '0 2.6|.1 2.3', fold: '0 2.6|0 2.2', grid: '0 2.2|0 2.2', balc: '0 .95|0 .95' };
+const SLOPE = { 'gable side': '18 .6', 'gable front': '18 .6', hip: '20 .6', shed: '8 .6' }, KEY = { t: 't', b: 'base', o: 'so', k: 'k', n: 'n', z: 'state' };
+const KIND = { P: 'pane', B: 'band', L: 'leaf', I: 'iron', C: 'balc', O: 'open', G: 'grid', S: 'shop', W: 'wall', T: 'plant', R: 'roll', H: 'hood', A: 'cloth', Q: 'pots', N: 'sign', J: 'jal', V: 'louv' };
+const six = t => t.replace(/#(\w)(\w)(\w)(?!\w)/g, '#$1$1$2$2$3$3');
+const longLine = (s, up) => s.split(';').filter(Boolean).flatMap(t => { const [, k, at, rest] = /^([A-Z]|\w+ )([\d.,*-]+)(.*)$/.exec(t), kind = KIND[k] || k.trim(), even = EVEN[kind] && !/^ -?[\d.]/.test(rest) ? ' ' + EVEN[kind].split('|')[up] : ''; return at.split(',').map(r => `${kind} ${r === '*' ? '0 100' : r.replace('-', ' ')}${even}${rest.replace(/\+I/g, ' + iron').replace(/\+(?=\w)/g, ' + ')}`); }).map(six).join('; ');
+function longPart(s) {
+  const [head, ...lines] = s.split('/'), p = { h: [], m: [], age: .5, w: {} };
+  for (const t of head.split(' ')) { const k = t[0], v = t.slice(1); if (k === '@') p.at = 'f' + v; else if (k === 's') p.s = v.split('-').map(Number); else if (k === 'h') p.h = v.split(',').map(Number); else if (k === 'j') p.out = v.split(',').map(Number); else if (k === 'm') p.m.push((v[0] === '#' ? 'plaster' : '') + v.replace('#', ' #')); else if (k === 'a') p.age = +v; else if (k === 'i') p.in = v.split(',').map(Number); else if (k === 'p') p.par = +v; else p[KEY[k]] = v; }
+  for (const l of lines) { const v = l.slice(1), k = l[0]; if (k === '^') { const f = /^(gable side|gable front|hip|shed) #\w+/.exec(v); p.roof = f && !/^ \d/.test(v.slice(f[0].length)) ? f[0] + ' ' + SLOPE[f[1]] + v.slice(f[0].length) : v; } else if (k === 'x' || k === 'k') (p.x ??= []).push((k === 'k' ? 'skirt ' : '') + six(v)); else if (k === 'y') { const i = v.indexOf('|'); (p.y ??= []).push(v.slice(0, i) + ' | ' + longLine(v.slice(i + 1), 0)); } else p.w[k] = v.split('|').map((a, i) => longLine(a, i ? 1 : 0)); }
+  return p;
+}
+export function unpackHouses(D) { if (D?.grammar !== 2) return D; const all = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.map(longPart)])); return { ...D, grammar: 1, houses: all(D.houses), old: all(D.old || {}), add: D.add.map(a => ({ ...a, parts: a.parts.map(longPart) })) }; }

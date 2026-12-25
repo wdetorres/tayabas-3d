@@ -24,7 +24,7 @@ const want = new URLSearchParams(location.search).get('q'), LITE = want ? want =
 if (LITE) Object.assign(Q, { low: true, shadow: 1024, reach: 120, sky: [1536, 384], pixels: 1.3e6 }); else if (want === 'med') Object.assign(Q, { ao: false, reach: 220, pixels: 2.1e6 });
 
 // ---------- loading
-const FILES = ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover'], TOTAL = 6.4;
+const FILES = ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses'], TOTAL = 6.8;
 let got = 0, failed = false; const progress = n => { if (failed) return; got += n; const mb = got / 1e6; $('load-text').textContent = `Loading the 3D map, ${mb.toFixed(1)} of ${TOTAL} MB`; $('bar').firstElementChild.style.transform = `scaleX(${Math.min(1, mb / TOTAL)})`; };
 async function bytes(path) {
   const r = await fetch(path); if (!r.ok) throw new Error(`${path} answered ${r.status}`); const parts = [], rd = r.body.getReader();

@@ -169,7 +169,7 @@ const MAIN = `
     float top=-9.; for(int i=0;i<9;i++) top=max(top,w[i]); for(int i=0;i<9;i++) w[i]=max(0.,1.-(top-w[i])/.42);
     // ---- the road itself
     float walk=strip*step(-.02,d)*(1.-smoothstep(1.42,1.47,d)); float body=paved>.5?smoothstep(.04,-.04,e):smoothstep(.35,-.35,e); if(strip>.5) body=max(smoothstep(.02,-.02,d),walk); if(deck>.5) body=1.; road=body*paved;
-    float sw=min(hw-.45,3.3), am=tar>.75?1.:strip*smoothstep(.05,-.05,abs(o)-sw+(q4-.5)*.55+(q3-.5)*.5); if(strip>.5&&d>-.02) am=0.; if(deck>.5&&d>-.1) am=0.;
+    float sw=min(hw-.45,3.3), am=tar>.75?1.:strip*step(.44,tar)*smoothstep(.05,-.05,abs(o)-sw+(q4-.5)*.55+(q3-.5)*.5); if(strip>.5&&d>-.02) am=0.; if(deck>.5&&d>-.1) am=0.;
     float lane=hw>2.35?abs(o)-hw*.5:abs(o), track=exp(-pow((abs(lane)-.78)/.24,2.)), oil=exp(-lane*lane/.09);
     if(paved>.5) for(int i=2;i<9;i++) w[i]*=1.-body; w[0]=body*paved*am; w[1]=body*paved*(1.-am);
     if(paved>.5&&strip<.5&&deck<.5){ float sp=body*smoothstep(-1.1,.05,d+(q4-.5)*1.4-.35*track)*.62; w[2]+=sp; }                  // dirt washed onto the edge
@@ -198,8 +198,8 @@ const MAIN = `
               vec2 G=(textureGrad(uSlope,at,e1,e2).rg-.5)*4., X=dx, Y=dy, O=normalize(vec2(oo_.x*Y.y-oo_.y*X.y,oo_.y*X.x-oo_.x*Y.x)*sign(X.x*Y.y-X.y*Y.x)+1e-6)*(o<0.?-1.:1.), L=normalize(vec2(ss_.x*Y.y-ss_.y*X.y,ss_.y*X.x-ss_.x*Y.x)*sign(X.x*Y.y-X.y*Y.x)+1e-6); c.rgb=mix(c.rgb,D.rgb*D.rgb*mix(vec3(1.15),vec3(.80,.70,.58),step(.6,fract(id*71.))*smoothstep(.3,.7,q4)),hole); g=mix(g,L*G.x+O*G.y,hole); h=mix(h,.15,hole); } }
         #endif
         // paint, worn thin where wheels and grit rub it
-        if(f1.b>.25){ float wear=smoothstep(.12,.70,h*.95+(q4-.5)*.8+r3*1.1+.12), edge=line(d+.30,.11,pn)*(1.-strip), dash=clamp((1.5-abs(fract(s/9.)-.5)*9.)/ps+.5,0.,1.), mid3=line(o,.12,pn)*dash, dbl=f1.b>.75?max(line(o-.19,.11,pn),line(o+.19,.11,pn)):0.; vec3 white=vec3(.52,.52,.49), yel2=vec3(.55,.30,.05); float k=vis*wear*.92; c.rgb=mix(c.rgb,white*(.75+.5*h),k*max(edge,mid3)); c.rgb=mix(c.rgb,yel2*(.75+.5*h),k*dbl); gR=mix(gR,.6,k*max(max(edge,mid3),dbl)); g*=1.-.5*k*max(max(edge,mid3),dbl); }
-        if(strip>.5){ float lip=abs(o)-sw+(q4-.5)*.55+(q3-.5)*.5; c.rgb*=1.-.45*line(lip,.03,pn); c.rgb*=1.-.28*smoothstep(-.35,0.,d)*(.6+.8*q4); }
+        if(f1.b>.4){ float wear=smoothstep(.12,.70,h*.95+(q4-.5)*.8+r3*1.1+.12), edge=line(d+.30,.11,pn)*(1.-strip), dash=clamp((1.5-abs(fract(s/9.)-.5)*9.)/ps+.5,0.,1.), mid3=line(o,.12,pn)*dash, dbl=f1.b>.75?max(line(o-.19,.11,pn),line(o+.19,.11,pn)):0.; vec3 white=vec3(.52,.52,.49), yel2=vec3(.55,.30,.05); float k=vis*wear*.92; c.rgb=mix(c.rgb,white*(.75+.5*h),k*max(edge,mid3)); c.rgb=mix(c.rgb,yel2*(.75+.5*h),k*dbl); gR=mix(gR,.6,k*max(max(edge,mid3),dbl)); g*=1.-.5*k*max(max(edge,mid3),dbl); }
+        if(strip>.5){ float lip=abs(o)-sw+(q4-.5)*.55+(q3-.5)*.5; c.rgb*=1.-.45*line(lip,.03,pn)*step(.44,tar); c.rgb*=1.-.28*smoothstep(-.35,0.,d)*(.6+.8*q4); }
       } else if(walk>.5){ float kerb=1.-smoothstep(.15,.16,d); vec3 kp=mix(vec3(.45,.27,.04),vec3(.10,.24,.13),step(.5,vn(vW.xz*.013))); float ks=atan(f0.w,f0.z)*${(LOOP / 6.2831853).toFixed(5)}, bend=step(abs(vN.w-.9843),.002); kp=mix(kp,mix(vec3(.46,.29,.03),vec3(.022),smoothstep(-.03,.03,abs(fract(ks)-.5)-.25)),bend); float jw=line((abs(fract(dot(vW.xz,vec2(.83,.55))/1.2)-.5)-.5)*1.2,.014,max(px,.004)); c.rgb*=mix(.86,1.,kerb)*(1.-.5*jw*(1.-kerb)); c.rgb=mix(c.rgb,kp,kerb*smoothstep(mix(.42,.22,bend),mix(.60,.44,bend),q4+r3*.15)*(.75+.12*bend)*max(max(step(abs(vN.w-.992),.001),bend),smoothstep(120.,170.,dc))); c.rgb*=1.-.35*line(d-.16,.02,max(px,.004)); }
     }
     c.rgb=mix(c.rgb,f1.b>.25?vec3(.68,.50,.19):vec3(.50,.48,.42),road*uMap*.72*smoothstep(.06,.35,px));      // streets stand out on the map

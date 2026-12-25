@@ -3,11 +3,11 @@ import { registerHooks } from 'node:module'; import { pathToFileURL } from 'node
 const lib = pathToFileURL(process.argv[2] + '/three.module.js').href, empty = 'data:text/javascript,export class SunLight{};export class GTAOPass{};export class UnrealBloomPass{}';
 registerHooks({ resolve: (s, c, next) => s === 'three' ? { url: lib, shortCircuit: true } : s.startsWith('three/addons') ? { url: empty, shortCircuit: true } : next(s, c) });
 const g = new Proxy({}, { get: (t, k) => k in t ? t[k] : k === 'measureText' ? () => ({ width: 10 }) : () => g, set: (t, k, v) => (t[k] = v, true) }); globalThis.document = { createElement: () => ({ getContext: () => g }) };
-const D = {}; for (const f of ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover']) D[f] = JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
+const D = {}; for (const f of ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses']) D[f] = JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
 const M = await import('../js/world.js'), W = M.build(D), C = await import('../js/city.js'); let t = performance.now(); C.initCity(); console.log('initCity', Math.round(performance.now() - t), 'ms');
 let units = 0, over = 0, reach = 0, buried = 0, float = 0; const zones = [0, 0, 0, 0], forms = {}, bad = [];
 W.bld.forEach((b, i) => { for (const U of C.plans(b, i)) {
-  units++; zones[U.zone]++; forms[U.form] = (forms[U.form] || 0) + 1; assert(U.walls.length > 2 && isFinite(U.base + U.top) && U.top - U.base > 1.8, 'building ' + i); const F = U.front; if (F.g > U.base + .05) buried++;
+  units++; zones[U.zone]++; forms[U.form] = (forms[U.form] || 0) + 1; assert(U.walls.length > 2 && isFinite(U.base + U.top) && U.top - U.base > (/shade y/.test(U.sv?.roof) ? .1 : 1.8), 'building ' + i); const F = U.front; if (F.g > U.base + .05) buried++;
   if (!U.stilts && U.walls.some(f => Math.min(f.lo - 1 - U.base, -.3) + U.base > f.lo)) float++;
   for (const G of U.walls) { const d = G === F && U.porch || G.front && U.skirt && Math.min(U.skirt, G.road - .1); if (!(d > .25)) continue; over++; for (const u of [0, .25, .5, .75, 1]) { const x = G.x + G.tx * G.L * u + G.nx * d, z = G.z + G.tz * G.L * u + G.nz * d, r = M.nearestRoad(x, z, 12, 6); if (r && r.d < r.way.hw - .02) { reach++; bad.push([Math.round(x), Math.round(z), +(r.way.hw - r.d).toFixed(2)]); break; } } }
 } });

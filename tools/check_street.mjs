@@ -3,8 +3,8 @@ import { registerHooks } from 'node:module'; import { pathToFileURL } from 'node
 const lib = pathToFileURL(process.argv[2] + '/three.module.js').href, empty = 'data:text/javascript,export class SunLight{};export class GTAOPass{};export class UnrealBloomPass{}';
 registerHooks({ resolve: (s, c, next) => s === 'three' ? { url: lib, shortCircuit: true } : s.startsWith('three/addons') ? { url: empty, shortCircuit: true } : next(s, c) });
 const g = new Proxy({}, { get: (t, k) => k in t ? t[k] : k === 'measureText' ? () => ({ width: 10 }) : () => g, set: (t, k, v) => (t[k] = v, true) }); globalThis.document = { createElement: () => ({ getContext: () => g }) };
-const D = {}; for (const f of ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover']) D[f] = JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
-const M = await import('../js/world.js'), W = M.build(D), { initCity } = await import('../js/city.js'), { plan } = await import('../js/street.js'), { roadGap, riverGap } = await import('../js/nature.js'), { Kit } = await import('../js/kit.js'); initCity();
+const D = {}; for (const f of ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses']) D[f] = JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
+const M = await import('../js/world.js'), W = M.build(D), { initCity, under } = await import('../js/city.js'), { plan, poleAt } = await import('../js/street.js'), { roadGap, riverGap } = await import('../js/nature.js'), { Kit } = await import('../js/kit.js'); initCity();
 const step = +process.argv[3] || 5, C = 64, bad = [], times = [], parts = [], sums = {}, tri = []; let n = 0;
 for (let i = Math.floor(W.x0 / C); i * C < W.x1; i++) for (let j = Math.floor(W.z0 / C); j * C < W.z1; j++) {
   const town = Math.hypot(i * C + 32, j * C + 32) < 1000; if (!town && (i * 7 + j * 13) % step) continue; let worst = 0, all = 0, r, t = performance.now(); const run = plan(i, j); do { t = performance.now(); r = run.next(); t = performance.now() - t; worst = Math.max(worst, t); all += t; } while (!r.done); const c = r.value; n++; times.push([all, i, j]); parts.push([worst, i, j]);
@@ -14,4 +14,5 @@ for (let i = Math.floor(W.x0 / C); i * C < W.x1; i++) for (let j = Math.floor(W.
 }
 const top = (a, k = 0) => a.sort((p, q) => q[k] - p[k]).slice(0, 3).map(v => v.map(x => +x.toFixed(1))), mean = (a, k = 0) => (a.reduce((s, v) => s + v[k], 0) / a.length).toFixed(2);
 console.log(n, 'squares; plan ms: mean', mean(times), 'most', top(times), '; longest single step', top(parts)); console.log('town squares:', tri.length, 'triangles big', mean(tri), 'all', mean(tri, 1), 'draw ms', mean(tri, 2), 'most', top(tri, 1)); console.log(sums); console.log('on a road, in water or in a house:', bad.length, bad.sort((a, b) => a[0] - b[0]).slice(0, 12));
-assert(bad.length === 0); console.log('ok');
+let poles = 0; const roofed = []; for (const o of W.ways) if (o.c < 7) for (let k = 1; k * 42 < o.len - 3; k++) { const p = poleAt(o, k); if (!p || Math.hypot(p.x, p.z) > 1000) continue; poles++; if (under(p.x, p.z)) roofed.push([Math.round(p.x), Math.round(p.z)]); } console.log(poles, 'poles in town, under a roof or a balcony:', roofed);
+assert(bad.length === 0 && roofed.length === 0); console.log('ok');

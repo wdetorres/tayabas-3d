@@ -1,7 +1,7 @@
 // node tools/check_traffic.mjs : ten minutes of traffic in three places, then a player parked in the lane. Fails on jams, overlaps, bad numbers, sideways sliding, turning on the spot or cars driving into the player.
 import fs from 'fs'; import assert from 'assert';
 import * as M from '../js/world.js'; import * as T from '../js/traffic.js';
-const D = {}; for (const f of ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover']) D[f] = JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
+const D = {}; for (const f of ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses']) D[f] = JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
 const W = M.build(D); let t0 = performance.now(); T.initTraffic(); console.log('lanes built in', Math.round(performance.now() - t0), 'ms');
 const cpu = () => process.cpuUsage().user / 1000;            // own time only, so that other programs do not spoil the measurement
 // how deep the outlines of two vehicles lie in each other, along the axis that separates them best

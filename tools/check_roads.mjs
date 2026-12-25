@@ -1,7 +1,7 @@
 // Checks js/roads.js without a browser: streets are inside themselves, lines stop at junctions, no cell overflows.
 //   node tools/check_roads.mjs
 import fs from 'node:fs'; import assert from 'node:assert'; import * as M from '../js/world.js'; import { fieldCells, pieces, roadAt } from '../js/roads.js';
-const D = {}; for (const f of ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover']) D[f] = JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
+const D = {}; for (const f of ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses']) D[f] = JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
 const W = M.build(D), S = W.seg; pieces(W); let n = 0, off = 0, lined = 0;
 for (let i = 0; i < S.n; i += 7) { const o = W.ways[S.way[i]], x = (S.ax[i] + S.bx[i]) / 2, z = (S.az[i] + S.bz[i]) / 2, q = roadAt(W, x, z); if (!q) continue; n++; if (q.d > -o.hw * .95) off++; }
 assert(n > 4000 && off === 0, `${off} of ${n} street middles are not inside their street`);

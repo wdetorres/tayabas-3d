@@ -1,7 +1,7 @@
 // node tools/check_world.mjs : asserts the world model is drivable. Exits non-zero on failure.
 import fs from 'fs'; import assert from 'assert';
 import * as M from '../js/world.js';
-const D = {}; for (const f of ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover']) D[f] = JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
+const D = {}; for (const f of ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses']) D[f] = JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
 let t = performance.now(); const W = M.build(D); console.log('build', Math.round(performance.now() - t), 'ms;', W.ways.length, 'ways', W.seg.n, 'pieces', W.bld.length, 'buildings');
 assert.equal(W.barangays.length, 66); const S = W.seg;
 t = performance.now(); for (let i = 0; i < 2e5; i++) M.height(M.hash(i, 1) * 4000 - 2000, M.hash(i, 2) * 4000 - 2000); console.log('height() %s us', ((performance.now() - t) / 200).toFixed(2));

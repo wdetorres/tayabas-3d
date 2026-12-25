@@ -1,7 +1,7 @@
 // Buildings. Every footprint gets a plan from its place and a seed: a town house on the pavement line, a village bungalow, a farm house.
 // Walls and roofs of the whole city stay as one mesh per 800 m square; the small parts (gutters, posts, signs, tanks) come and go in 100 m cells around the camera.
 import * as THREE from 'three';
-import { W, height, hash, clamp, barangayAt, LO, LA, KX, KY } from './world.js';
+import { W, height, hash, clamp, wall, barangayAt, LO, LA, KX, KY } from './world.js';
 import { Kit, hex, PLAIN, ROOF, SIGN, METAL, HOUSE, SHOP, CHURCH, SCHOOL, SHED, PLASTER, CONCRETE, BLOCK, BOARDS, PLANKS, SHEET, WOVEN, BLANK, FRONT, OLD, FULL } from './kit.js';
 import { solidMaterial, gone } from './facade.js';
 import { bridges } from './bridges.js';
@@ -11,7 +11,8 @@ import { rizalPark, oldHall, silungan, sanAgustin, sunYatSen } from './sights-lm
 import { landmarks } from './landmarks.js';
 import { ermita, santuario, mortuario } from './sights-chapels.js';
 import { alitao, esplanade, mallari, callebudin } from './sights-river.js';
-import { isOld, oldPlans, oldShell, oldDetails, HINTS, hinted } from './oldhouses.js';
+import { isOld, oldPlans, oldShell, oldDetails, HINTS, hinted, words } from './oldhouses.js';
+import { isSurveyed, surveyPlans, surveyShell, surveyDetails, surveyFine, hangs, initHouses } from './houses.js';
 import { Q } from './light.js';
 export const at = (lat, lon) => [(lon - LO) * KX, -(lat - LA) * KY];
 export const TAKEN = new Set([16909, 16910, 16915, 16918, 18111, 21188, 21189, 21190, 22164, 22190, 22206, 22241, 22315, 22322, 21204, 16801, 22640, 17419, 17420, 17421, 22318, 22316, 20720, 21215, 18051]);   // buildings in the map data that a landmark model replaces
@@ -30,8 +31,23 @@ const WHITE = hex('#d8d6cc'), STEEL = hex('#8d9090'), DARK = hex('#3b3631'), POS
 const GRID = 48; let crowd, box;                                                                                        // buildings per 48 m square; x z a b cos sin of every rectangle
 function census() {
   const w = Math.ceil((W.x1 - W.x0) / GRID), h = Math.ceil((W.z1 - W.z0) / GRID), a = new Uint8Array(w * h), n = W.bld.length; box = new Float32Array(n * 6);
-  W.bld.forEach((b, i) => { const k = Math.floor((b.z - W.z0) / GRID) * w + Math.floor((b.x - W.x0) / GRID); a[k]++; const r = b.rect; if (r) box.set([r[0], r[1], r[2], r[3], Math.cos(r[4]), Math.sin(r[4])], i * 6); });
+  W.bld.forEach((b, i) => { const k = Math.floor((b.z - W.z0) / GRID) * w + Math.floor((b.x - W.x0) / GRID); if (i < W.mapped) a[k]++; const r = b.rect; if (r) box.set([r[0], r[1], r[2], r[3], Math.cos(r[4]), Math.sin(r[4])], i * 6); });
   crowd = (x, z) => { const i = Math.floor((x - W.x0) / GRID - .5), j = Math.floor((z - W.z0) / GRID - .5); let s = 0; for (let q = 0; q < 4; q++) { const u = i + (q & 1), v = j + (q >> 1); if (u >= 0 && v >= 0 && u < w && v < h) s += a[v * w + u]; } return s; };   // within about 50 m
+}
+// does a roof, a canopy or a balcony of the nearest house hang over this spot? Then no post can stand there
+export function under(x, z, r = .3) {
+  const i = wall(x, z, false).i; if (i < 0 || i >= W.bld.length || TAKEN.has(i) || W.bld[i].gone) return false; const hit = (F, d, a = 0, b = F.L) => { const X = x - F.x, Z = z - F.z, u = X * F.tx + Z * F.tz, n = X * F.nx + Z * F.nz; return d > .1 && u > a - r && u < b + r && n > -.5 && n < d + r; };
+  return plans(W.bld[i], i).some(U => U.sv ? hangs(U, hit) : U.walls.some(F => hit(F, Math.max(U.skirt || 0, U.porch || 0, Math.min(U.over || 0, F.free < 1.5 ? .4 : 9), ...(U.spec?.c || []).map(c => words(c).v[1])))));
+}
+// does a garden wall of the nearest house stand within r metres of this point?
+export function fenced(x, z, r) {
+  const i = wall(x, z, false).i; if (i < 0 || i >= W.bld.length || TAKEN.has(i) || W.bld[i].gone) return false;
+  return plans(W.bld[i], i).some(U => U.sv && U.fences.some(([a, b, c, d, w]) => { const X = c - a, Z = d - b, t = clamp(((x - a) * X + (z - b) * Z) / (X * X + Z * Z), 0, 1); return Math.hypot(x - a - X * t, z - b - Z * t) < r + w; }));
+}
+// is there a door in the wall of the nearest house within r metres to the left or right of this point?
+export function atDoor(x, z, r) {
+  const i = wall(x, z, false).i; if (i < 0 || i >= W.bld.length || TAKEN.has(i) || W.bld[i].gone) return false;
+  return plans(W.bld[i], i).some(U => U.sv && U.lows.some(F => { const X = x - F.x, Z = z - F.z, u = X * F.tx + Z * F.tz, n = X * F.nx + Z * F.nz; return n > 0 && n < 3 && F.sheet[0].all.some(q => (q.kind === 'leaf' || q.kind === 'louv') && u > q.a - r && u < q.b + r); }));
 }
 // metres from a point to the next building in one direction, up to `most`
 export function gap(x, z, nx, nz, self, most) {
@@ -65,6 +81,7 @@ function inside(b, id) {
 const TOWN = () => W.town ??= W.barangays.map(b => b.name.includes('Zone'));
 export function plans(b, id) {
   if (isOld(id)) return oldPlans(b, id);
+  if (b.gone) return []; if (isSurveyed(id)) return surveyPlans(b, id);
   if (inside(b, id)) return [];                                                                                           // a roof would stick out of the other one
   const n = crowd(b.x, b.z), town = TOWN()[barangayAt(b.x, b.z) - 1], zone = town && n > 13 ? 0 : n > 13 ? 1 : n > 4 ? 2 : 3, road = street(b.x, b.z), R = b.rect, out = [];
   if (R && zone < 2 && b.kind < 2 && R[2] > 6.8 && !(id in HINTS)) {                                                                        // one long footprint in town is a row of houses under different roofs
@@ -134,7 +151,7 @@ function dress(U, r) {
 }
 
 // a point that every wall looks at from inside, and the length of all walls; nothing for outlines like a U, which have no such point
-function peak(walls) {
+export function peak(walls) {
   let x = 0, z = 0, s = 0; for (const f of walls) { x += (f.x + f.tx * f.L / 2) * f.L; z += (f.z + f.tz * f.L / 2) * f.L; s += f.L; } x /= s; z /= s;
   for (let i = 0; i < 40; i++) { let far = 0; for (const f of walls) { const h = (x - f.x) * f.nx + (z - f.z) * f.nz + .8; if (h > .01) { x -= f.nx * h; z -= f.nz * h; far = Math.max(far, h); } } if (far < .4) return [x, z, s]; }
 }
@@ -152,8 +169,8 @@ export function slab(k, F, u0, u1, y0, y1, n0, n1, col, type = PLAIN, seed = 0) 
 export const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 
 // ---------- walls and roofs: always there
-function shell(k, U) {
-  if (U.spec) return oldShell(k, U);
+export function shell(k, U) {
+  if (U.sv) return surveyShell(k, U); if (U.spec) return oldShell(k, U);
   const st = (U.old ? OLD : 0) | (U.full ? FULL : 0), eave = U.top - U.base, cut = U.split && U.split < eave ? U.split : eave;
   for (const F of U.walls) {
     const s = st | (F.blank ? BLANK : 0) | (F.front ? FRONT : 0), sid = U.seed * 4 + F.i, type = U.kind + 16 * F.door, foot = U.stilts ? -.25 : Math.min(F.lo - 1 - U.base, -.3), par = U.parapet && U.form === 'deck' ? U.parapet : 0;
@@ -224,8 +241,12 @@ export function cloth(k, F, u, w, y, h, n, col, t) {
   else if (t < .7) { q([.24, .32], [.78, .32], [.76, .02], [.26, .02]); q([.20, 1], [.42, .98], [.50, .32], [.24, .32]); q([.60, .98], [.82, 1], [.78, .32], [.52, .32]); }
   else q([.02, .96], [.97, 1], [1, .01], [0, .01]);
 }
-function details(k, U) {
-  if (U.spec) return oldDetails(k, U);
+// a steel water tank on its stand, a dish, and the posts and bars an unfinished house shows on its roof
+export function tank(k, X, Z, y, t, R, h, col) { k.look(1, .8); for (const [e, f] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) k.box(X + e * R * .7, y - .1, Z + f * R * .7, .06, .95, .06, t, STEEL); k.box(X, y + .8, Z, R * 2, .06, R * 2, t, DARK); k.look(1, .15); k.cyl(X, Z, y + .86, y + .86 + h, R, R, col, 14, METAL); k.cyl(X, Z, y + .86 + h, y + 1.02 + h, R, .12, col, 14, METAL); }
+export function dish(k, F, u, y, a) { const x = F.x + F.tx * u - F.nx * .2, z = F.z + F.tz * u - F.nz * .2; k.look(1, .6); k.box(x, y - .9, z, .06, .9, .06, 0, STEEL); const C = Math.cos(a), S = Math.sin(a); let p = null; for (let i = 0; i <= 10; i++) { const v = i * .628, e = Math.cos(v) * .33, f = Math.sin(v) * .33, q = [x + S * e + C * (.12 + f * .5), y + f * .86, z - C * e + S * (.12 + f * .5)]; if (p) k.tri([x, y, z], p, q, hex('#9da1a0'), METAL); p = q; } }
+export function stubs(k, U) { k.look(1, .8); for (const f of U.walls) for (let i = 0, m = Math.max(1, Math.round(f.L / 3)); i < m; i++) { const u = .15 + i * f.L / m, y = U.top + U.parapet; slab(k, f, u - .12, u + .14, y - .1, y + .3, -.26, 0, hex('#8f8c84')); for (const [e, g] of [[-.07, -.05], [.08, -.05], [-.07, -.2], [.08, -.2]]) { const v = y + .75 + .4 * hash(U.seed + i, 400 + (e > 0)); panel(k, f, u + e, u + e + .018, y + .25, v, g, hex('#5a3a2c')); } } }
+export function details(k, U) {
+  if (U.sv) return surveyDetails(k, U); if (U.spec) return oldDetails(k, U);
   const r = i => hash(U.seed, 300 + i), F = U.front, y0 = U.base, { H, floors, zone } = U, masonry = m => m === PLASTER || m === CONCRETE || m === BLOCK, clear = Math.min(F.road, F.free < 1.5 ? F.free : 9), wood = r(0) < .6 ? DARK : hex('#5e5347');
   roofOver(k, U, true);
   let ledge = 0, ledgeY = 0;                                                                                              // what a sign can stand on
@@ -265,20 +286,20 @@ function details(k, U) {
   if (r(54) < (zone < 3 ? .2 : .1) && (line || U.porch || floors > 1 && U.old && clear > .6)) { const n = line || (U.porch ? U.porch - .5 : .3), y = line ? y0 + H + 1.75 : U.porch ? U.top - .5 : y0 + H + 1.1, m = 3 + Math.floor(r(55) * 5); let u = F.L * .15 + r(56); k.look(0, .3); panel(k, F, F.L * .1, F.L * .95, y, y + .012, n, DARK); for (let i = 0; i < m && u < F.L * .9; i++) { const w = .3 + .4 * r(57 + i), h = .4 + .5 * r(65 + i); cloth(k, F, u, w, y, h, n, pickCloth(r(73 + i)), r(89 + i)); u += w + .08 + .2 * r(81 + i); } }
   // pipes, meter, tank, dish, plants
   if (U.kind < 2 && (zone < 2 || r(90) < .3)) { k.look(0, .5); if (r(91) < .6 && F.free > .4) { const u = r(92) < .5 ? .06 : F.L - .13; slab(k, F, u, u + .07, F.lo - .1, U.top - .05, .02, .09, WHITE); } if (r(93) < .6 ) { const u = clamp(Math.floor(r(94) * F.nb) * F.L / F.nb - .1, .16, F.L - .4), y = y0 + 1.55; slab(k, F, u, u + .2, y, y + .3, 0, .13, STEEL, METAL); panel(k, F, u + .08, u + .11, y + .3, Math.min(U.top, y0 + H - .1), .02, DARK); } }
-  if (r(95) < .13 && U.R && zone < 3 && !U.hut) { const [x, z, a, b, t] = U.R, c = Math.cos(t), s = Math.sin(t), p = a * (r(96) - .5), q = -b * .45, X = x + p * c - q * s, Z = z + p * s + q * c, y = U.top + (U.form === 'deck' ? 0 : b * U.slope * .4), R = .42 + .13 * r(97), h = 1.3 + .5 * r(98); k.look(1, .8); for (const [e, f] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) k.box(X + e * R * .7, y - .1, Z + f * R * .7, .06, .95, .06, t, STEEL); k.box(X, y + .8, Z, R * 2, .06, R * 2, t, DARK); k.look(1, .15); const col = r(99) < .7 ? hex('#c8cbcc') : hex('#3f6f8f'); k.cyl(X, Z, y + .86, y + .86 + h, R, R, col, 14, METAL); k.cyl(X, Z, y + .86 + h, y + 1.02 + h, R, .12, col, 14, METAL); }
-  if (r(100) < .16 && !U.hut && U.kind < 2) { const u = F.L * (.2 + .6 * r(101)), x = F.x + F.tx * u - F.nx * .2, z = F.z + F.tz * u - F.nz * .2, y = U.top + .8; k.look(1, .6); k.box(x, U.top - .1, z, .06, .9, .06, 0, STEEL); const a = r(102) * 6.28, C = Math.cos(a), S = Math.sin(a); let p = null; for (let i = 0; i <= 10; i++) { const v = i * .628, e = Math.cos(v) * .33, f = Math.sin(v) * .33, q = [x + S * e + C * (.12 + f * .5), y + f * .86, z - C * e + S * (.12 + f * .5)]; if (p) k.tri([x, y, z], p, q, hex('#9da1a0'), METAL); p = q; } }
+  if (r(95) < .13 && U.R && zone < 3 && !U.hut) { const [x, z, a, b, t] = U.R, c = Math.cos(t), s = Math.sin(t), p = a * (r(96) - .5), q = -b * .45, X = x + p * c - q * s, Z = z + p * s + q * c, y = U.top + (U.form === 'deck' ? 0 : b * U.slope * .4), R = .42 + .13 * r(97), h = 1.3 + .5 * r(98); tank(k, X, Z, y, t, R, h, r(99) < .7 ? hex('#c8cbcc') : hex('#3f6f8f')); }
+  if (r(100) < .16 && !U.hut && U.kind < 2) { dish(k, F, F.L * (.2 + .6 * r(101)), U.top + .8, r(102) * 6.28); }
   if (U.kind < 2 && F.free > .6 && (F.road ?? 9) > .7) for (let i = 0, m = Math.floor(r(110) * r(111) * 7); i < m; i++) { const u = F.L * r(112 + i), n = U.porch ? U.porch + .1 : .2, x = F.x + F.tx * u + F.nx * n, z = F.z + F.tz * u + F.nz * n; if (Math.abs(u - (F.door + .5) * F.L / F.nb) > .6 && n < clear) pot(k, F, u, n, height(x, z), r(120 + i)); }
-  if (U.raw) { k.look(1, .8); for (const f of U.walls) for (let i = 0, m = Math.max(1, Math.round(f.L / 3)); i < m; i++) { const u = .15 + i * f.L / m, y = U.top + U.parapet; slab(k, f, u - .12, u + .14, y - .1, y + .3, -.26, 0, hex('#8f8c84')); for (const [e, g] of [[-.07, -.05], [.08, -.05], [-.07, -.2], [.08, -.2]]) { const v = y + .75 + .4 * hash(U.seed + i, 400 + (e > 0)); panel(k, f, u + e, u + e + .018, y + .25, v, g, hex('#5a3a2c')); } } }
+  if (U.raw) { stubs(k, U); }
 }
 const id_ = (b, fl) => 9000 + b + fl * 64, pickCloth = v => CLOTH[Math.floor(v * CLOTH.length) % CLOTH.length];
 
 // ---------- cells
-let SIZE = 800; const PART = 100, small = { cells: new Map(), live: [], mat: null };
+let SIZE = 800; const tier = (size, far, draw) => ({ size, far, draw, cells: new Map(), live: [], mat: null }), small = tier(100, gone, details), fine = tier(64, { value: 90 }, surveyFine), TIERS = [small, fine];   // fine: pots, plants and goods of the surveyed houses
 export function initCity() {
   if (Q.low) SIZE = 300;                                   // smaller cells: fewer walls drawn a second time for the shadows
-  city.mat = solidMaterial(); city.far = solidMaterial(false, true); small.mat = solidMaterial(true); gone.value = Q.low ? 55 : 170; census(); const put = (map, size, b, i) => { const x = Math.floor(b.x / size), z = Math.floor(b.z / size), key = x * 4096 + z; let c = map.get(key); if (!c) map.set(key, c = { x: (x + .5) * size, z: (z + .5) * size, y: 0, list: [], mesh: null, kit: null, i: 0 }); c.list.push(i); };
-  W.bld.forEach((b, i) => { if (TAKEN.has(i)) return; put(city.cells, SIZE, b, i); put(small.cells, PART, b, i); });
-  for (const m of [city.cells, small.cells]) for (const c of m.values()) c.y = height(c.x, c.z);
+  city.mat = solidMaterial(); city.far = solidMaterial(false, true); gone.value = Q.low ? 55 : 170; fine.far.value = Q.low ? 40 : 90; for (const t of TIERS) t.mat = solidMaterial(true, false, null, t.far); census(); initHouses(); const put = (map, size, b, i) => { const x = Math.floor(b.x / size), z = Math.floor(b.z / size), key = size * 1e8 + x * 4096 + z; let c = map.get(key); if (!c) map.set(key, c = { x: (x + .5) * size, z: (z + .5) * size, y: 0, size, list: [], mesh: null, kit: null, i: 0 }); c.list.push(i); };
+  W.bld.forEach((b, i) => { if (TAKEN.has(i) || b.gone) return; const far = Math.max(Math.abs(b.x), Math.abs(b.z)); put(city.cells, far < 800 ? Math.min(SIZE, 400) : far < 1600 || Q.low ? SIZE : 1600, b, i); put(small.cells, small.size, b, i); if (isSurveyed(i)) put(fine.cells, fine.size, b, i); });
+  for (const m of [city.cells, small.cells, fine.cells]) for (const c of m.values()) c.y = height(c.x, c.z);
 }
 // carries on with a cell where the last frame stopped; true when it is finished
 function work(c, draw, mat, end) {
@@ -287,12 +308,14 @@ function work(c, draw, mat, end) {
 }
 export function updateCity(cam, reach, budget = 6) {
   const end = performance.now() + budget, todo = [], off = (c, size) => Math.hypot(Math.max(0, Math.abs(c.x - cam.x) - size / 2), c.y - cam.y, Math.max(0, Math.abs(c.z - cam.z) - size / 2));
-  for (const c of city.cells.values()) { const d = off(c, SIZE); if (d < reach) { if (c.mesh) { c.mesh.visible = true; c.mesh.material = d > 270 ? city.far : city.mat; if (Q.low) c.mesh.castShadow = d < 120; } else todo.push([d, c, false]); } else if (c.mesh) c.mesh.visible = false; }
-  const far = gone.value, i0 = Math.floor((cam.x - far) / PART), i1 = Math.floor((cam.x + far) / PART), j0 = Math.floor((cam.z - far) / PART), j1 = Math.floor((cam.z + far) / PART);
-  for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const c = small.cells.get(i * 4096 + j); if (c && !c.mesh) { const d = off(c, PART); if (d < far) todo.push([d, c, true]); } }
-  small.live = small.live.filter(c => { const d = off(c, PART); c.mesh.castShadow = d < 60; if (d < far + 50) return true; city.group.remove(c.mesh); c.mesh.geometry.dispose(); c.mesh = null; return false; });
+  for (const c of city.cells.values()) { const d = off(c, c.size); if (d < reach) { if (c.mesh) { c.mesh.visible = true; c.mesh.material = d > 270 ? city.far : city.mat; c.mesh.castShadow = d < (Q.low ? 120 : 320); } else todo.push([d, c, false]); } else if (c.mesh) c.mesh.visible = false; }
+  for (const t of TIERS) {
+    const far = t.far.value, P = t.size, [i0, i1] = [cam.x - far, cam.x + far].map(v => Math.floor(v / P)), [j0, j1] = [cam.z - far, cam.z + far].map(v => Math.floor(v / P));
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const c = t.cells.get(P * 1e8 + i * 4096 + j); if (c && !c.mesh) { const d = off(c, P); if (d < far) todo.push([d, c, t]); } }
+    t.live = t.live.filter(c => { const d = off(c, P); c.mesh.castShadow = d < (t === fine ? 25 : 60); if (d < far + 50) return true; city.group.remove(c.mesh); c.mesh.geometry.dispose(); c.mesh = null; return false; });
+  }
   todo.sort((a, b) => a[0] - b[0]); let left = todo.length;
-  for (const [, c, part] of todo) { if (!work(c, part ? details : shell, part ? small.mat : city.mat, end)) break; if (part) small.live.push(c); left--; if (performance.now() > end) break; }
+  for (const [, c, part] of todo) { if (!work(c, part ? part.draw : shell, part ? part.mat : city.mat, end)) break; if (part) part.live.push(c); left--; if (performance.now() > end) break; }
   return left;
 }
 const SIGHTS = [basilica, casa, glorietta, rizalPark, oldHall, silungan, sanAgustin, sunYatSen, ermita, santuario, mortuario, alitao, esplanade, mallari, callebudin];   // each returns a group with its near and far versions

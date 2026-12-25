@@ -4,19 +4,21 @@
 import { W, height, hash, clamp } from './world.js';
 import { hex, PLAIN, ROOF, GLASS, HOUSE, METAL, BLANK, PLASTER, CONCRETE, BLOCK, BOARDS, PLANKS, SHEET, WOVEN, OLDSTONE } from './kit.js';
 import { side, gap, street, roadGap, panel, strip, slab, turned, roofOver, pot, cloth, mix } from './city.js';
+import { art } from './houses.js';
+import { tube } from './street-parts.js';
 
-const MADE = { plaster: PLASTER, concrete: CONCRETE, block: BLOCK, boards: BOARDS, planks: PLANKS, sheet: SHEET, woven: WOVEN, stone: OLDSTONE };
+const MADE = { plaster: PLASTER, concrete: CONCRETE, block: BLOCK, boards: BOARDS, planks: PLANKS, sheet: SHEET, woven: WOVEN, stone: OLDSTONE, tiles: 8, glass: 9, brick: 10, split: 11, chip: 12 };   // the last five only on surveyed walls
 const DARK = hex('#2a2521'), WOOD = hex('#5e4c3c'), CAPIZ = hex('#d3ccb8'), IRON = hex('#3a3633'), GREY = hex('#a9a59b'), RED = hex('#b9483a'), PINK = hex('#ee6a80');
 const LEAF = ['#5d7f36', '#789645', '#4c6e3a', '#8fa04e'].map(hex), CROTON = ['#8a3a2c', '#b0862f', '#5a7034', '#6a2f33'].map(hex), GOODS = ['#8f8a7d', '#7c4238', '#94794a', '#44586a', '#4f6650', '#9a9484', '#6a4a58', '#a8a294'].map(hex), CLOTH = ['#e4e2da', '#d9d5c8', '#b9c7d6', '#d9b0a8', '#e6dfc6', '#7f93ad', '#c9c6bd', '#a8604f'].map(hex);
-const HOLE = { pane: .1, shell: .08, jal: .1, louv: .08, leaf: .1, open: .6, shop: 1.1, roll: .12, grid: .6, bal: .13, prop: .12, vent: .1, fan: .06 }, RECESS = { open: 1, shop: 1, grid: 1 };
+export const HOLE = { pane: .1, shell: .08, jal: .1, louv: .08, leaf: .1, open: .6, shop: 1.1, roll: .12, grid: .6, bal: .13, prop: .12, vent: .1, fan: .06, show: .1, fold: .12 }, RECESS = { open: 1, shop: 1, grid: 1 };
 
-function words(s) {
+export function words(s) {
   const [kind, ...w] = s.trim().split(/\s+/), q = { kind, c: [], v: [] };
   for (const t of w) if (t[0] === '#') q.c.push(hex(t)); else if (t in MADE) q.m = MADE[t]; else if (/^-?[\d.]+$/.test(t)) q.v.push(+t); else if (/^[a-z]-?[\d.]+$/.test(t)) q[t[0]] = +t.slice(1); else q[t] = true;
   return q;
 }
 // the items of one wall; `at` is how far they stand out of it, a window makes a hole unless it lies in another one
-function items(text, F, Y, h, dip = 0) {
+export function items(text, F, Y, h, dip = 0) {
   const all = (text || '').split(';').filter(s => s.trim()).map(words), holes = [];
   for (const q of all) {
     const [a, b, y0 = 0, y1 = y0] = q.v; q.a = a / 100 * F.L; q.b = b / 100 * F.L; q.y0 = Y + y0; q.y1 = Y + y1; q.at = (q.o || 0) / 100; if (dip && q.kind !== 'dormer') q.y1 = Math.min(q.y1, Y + h - dip); if (!(q.kind in HOLE)) continue;
@@ -28,7 +30,7 @@ function items(text, F, Y, h, dip = 0) {
 }
 
 // ---------- where a house stands
-export const isOld = id => id in HOUSES;
+export const isOld = id => id in HOUSES && !W.houses?.[id];                                                            // tools/houses.py puts those that look different by now into data/houses.json
 const NEXT = { l: 'x', x: 'f', f: 'r', r: 'b', b: 'l' };                                                                  // the wall to the right of each wall
 export function oldPlans(b, id) {
   const [x, z, a, d, t] = b.rect, C = Math.cos(t), D = Math.sin(t);
@@ -57,12 +59,12 @@ export function oldPlans(b, id) {
 }
 
 // ---------- parts that any house can use
-const P = (F, u, y, n) => [F.x + F.tx * u + F.nx * n, y, F.z + F.tz * u + F.nz * n], moved = (F, n) => ({ ...F, x: F.x + F.nx * n, z: F.z + F.nz * n });
-function bar(k, F, u0, y0, u1, y1, n, w, col) { const L = Math.hypot(u1 - u0, y1 - y0) || 1, p = (y1 - y0) / L * w / 2, q = (u1 - u0) / L * w / 2; k.quad(P(F, u0 + p, y0 - q, n), P(F, u1 + p, y1 - q, n), P(F, u1 - p, y1 + q, n), P(F, u0 - p, y0 + q, n), col); }
+export const P = (F, u, y, n) => [F.x + F.tx * u + F.nx * n, y, F.z + F.tz * u + F.nz * n], moved = (F, n) => ({ ...F, out: n, x: F.x + F.nx * n, z: F.z + F.nz * n });
+export function bar(k, F, u0, y0, u1, y1, n, w, col) { const L = Math.hypot(u1 - u0, y1 - y0) || 1, p = (y1 - y0) / L * w / 2, q = (u1 - u0) / L * w / 2; k.quad(P(F, u0 + p, y0 - q, n), P(F, u1 + p, y1 - q, n), P(F, u1 - p, y1 + q, n), P(F, u0 - p, y0 + q, n), col); }
 const frame = (k, F, { a, b, y0, y1 }, n, w, col) => { panel(k, F, a, b, y1 - w, y1, n, col); panel(k, F, a, b, y0, y0 + w, n, col); panel(k, F, a, a + w, y0 + w, y1 - w, n, col); panel(k, F, b - w, b, y0 + w, y1 - w, n, col); };
-const each = (a, b, step, f) => { const n = Math.max(1, Math.round((b - a) / step)); for (let i = 0; i < n; i++) f(a + (b - a) * i / n, a + (b - a) * (i + 1) / n, i); };
+export const each = (a, b, step, f) => { const n = Math.max(1, Math.round((b - a) / step)); for (let i = 0; i < n; i++) f(a + (b - a) * i / n, a + (b - a) * (i + 1) / n, i); };
 // the sides of a hole in a wall, from its front to e metres behind it
-export function reveal(k, F, { a, b, y0, y1 }, e, col) { k.look(1, .5); panel(k, turned(F, a, 0, 1), 0, e, y0, y1, 0, col); panel(k, turned(F, b, -e, -1), 0, e, y0, y1, 0, col); strip(k, F, a, b, y0, 0, y0 + 1e-4, -e, col, PLAIN); strip(k, F, a, b, y1, -e, y1 + 1e-4, 0, col, PLAIN); }
+export function reveal(k, F, { a, b, y0, y1 }, e, col, floor = col) { k.look(1, .5); panel(k, turned(F, a, 0, 1), 0, e, y0, y1, 0, col); panel(k, turned(F, b, -e, -1), 0, e, y0, y1, 0, col); strip(k, F, a, b, y0, 0, y0 + 1e-4, -e, floor, PLAIN); strip(k, F, a, b, y1, -e, y1 + 1e-4, 0, col, PLAIN); }
 // a wall with holes, cut into upright strips so that corners meet and no gap can show
 export function pierce(u0, u1, y0, y1, holes, draw) {
   const cuts = [u0, u1, ...holes.flatMap(h => [h.a, h.b])].filter(u => u >= u0 && u <= u1).sort((p, q) => p - q);
@@ -105,11 +107,11 @@ export function hood(k, F, { a, b, y0, y1, at = 0, d = 50, kind, stripe }, col) 
   k.look(1, .5); strip(k, F, a, b, y1 - .03, at, y0 + .06, at + e - .01, mix(col, DARK, .4), PLAIN); if (m > 1) scallops(k, F, a, b, y0 + .1, at + e, col); else panel(k, F, a, b, y0 + .04, y0 + .11, at + e, mix(col, DARK, .35));
 }
 // a sheet strip roof along some walls, with its board, meeting at the corners it goes round
-function canopy(k, U, text, near) {
+export function canopy(k, U, text, near) {
   const q = words(text), [y, d, drop] = q.v, high = U.floors > 1 && y > U.H + .1, set = high ? U.up : U.low, Y = U.base + y, col = q.c[0], edge = q.c[1] || mix(col, DARK, .4), deep = q.t ? q.t / 100 : .15; col.bare = +(Math.max(...col) - Math.min(...col) < 16);
   const runs = [...q.kind.matchAll(/([frblx])(?:(-?\d+)-(\d+))?/g)].map(([, s, a = 0, b = 100]) => ({ s, a: +a, b: +b, F: set[s] })).filter(r => r.F);
   for (const { s, a, b, F } of runs) {
-    const e = Math.min(d, F.free < 1.5 ? Math.max(.08, F.free - .05) : 9, high ? 9 : Math.max(.45, (F.road ?? 9) + .6)), turn = (o, on) => { const c = on && o && F.nx * o.F.nx + F.nz * o.F.nz; return on && o ? e * Math.sqrt((1 - c) / (1 + c)) : F.free < .3 ? 0 : .08; }, mate = (t, end) => runs.find(r => r.s === t && r[end] === (end === 'a' ? 0 : 100)), after = s === 'l' && !set.x ? 'f' : NEXT[s], before = s === 'f' && !set.x ? 'l' : 'lxfrb'['xfrbl'.indexOf(s)];
+    const e = Math.min(d, F.free < 1.5 ? Math.max(.08, F.free - .05) : 9, high || U.sv ? 9 : Math.max(.45, (F.road ?? 9) + .6)), turn = (o, on) => { const c = on && o && F.nx * o.F.nx + F.nz * o.F.nz; return on && o ? e * Math.sqrt((1 - c) / (1 + c)) : F.free < .3 ? 0 : .08; }, mate = (t, end) => runs.find(r => r.s === t && r[end] === (end === 'a' ? 0 : 100)), after = s === 'l' && !set.x ? 'f' : NEXT[s], before = s === 'f' && !set.x ? 'l' : 'lxfrb'['xfrbl'.indexOf(s)];
     const u0 = F.L * a / 100, u1 = F.L * b / 100, l = turn(mate(before, 'b'), a === 0), m = turn(mate(after, 'a'), b === 100), yl = Y - drop, H = Math.hypot(e, drop), A = P(F, u0 - l, yl, e), B = P(F, u1 + m, yl, e), C = P(F, u1, Y, 0), D = P(F, u0, Y, 0), under = p => [p[0], p[1] - .04, p[2]];
     if (!near) { k.look(col.bare, .35 + U.age * .5); k.quad(A, B, C, D, col, ROOF, U.seed * 4 + 1, [[u0 - l, 0], [u1 + m, 0], [u1, H], [u0, H]]); k.look(1, .7); k.quad(under(D), under(C), under(B), under(A), mix(edge, DARK, .35)); panel(k, F, u0 - l, u1 + m, yl - deep, yl + .02, e, edge); if (q.scal) scallops(k, F, u0 - l, u1 + m, yl - deep, e, edge); continue; }
     k.look(1, .6); if (q.g) slab(k, F, u0 - l, u1 + m, yl - .1, yl + .01, e + .005, e + .1, edge, METAL); each(u0, u1, .8, u => strip(k, F, u, u + .05, yl - .1, e - .02, Y - .1, 0, WOOD, PLAIN));
@@ -117,7 +119,7 @@ function canopy(k, U, text, near) {
   }
 }
 // a small gable over a bay or a window; it runs back into the main roof
-function dormer(k, U, F, { a, b, y0, y1, d, c }) {
+export function dormer(k, U, F, { a, b, y0, y1, d, c }) {
   const m = (a + b) / 2, e = d / 100, back = -clamp((y1 - U.top) / (U.slope || .3), .6, 7), H = Math.hypot(m - a, y1 - y0), trim = c[2] || U.trim || WOOD, w = e - .3, o = Math.min(0, w); k.look(c[0].bare, U.roofAge);
   k.quad(P(F, a, y0, back), P(F, a, y0, e), P(F, m, y1, e), P(F, m, y1, back), c[0], ROOF, 1, [[back, 0], [e, 0], [e, H], [back, H]]); k.quad(P(F, b, y0, e), P(F, b, y0, back), P(F, m, y1, back), P(F, m, y1, e), c[0], ROOF, 5, [[e, 0], [back, 0], [back, H], [e, H]]);
   k.look(1, .5); for (const u of [a, b]) { const q = [P(F, u, y0 - .05, o), P(F, u, y0 - .05, e), P(F, m, y1 - .05, e), P(F, m, y1 - .05, o)]; k.quad(...(u === a ? q.reverse() : q), mix(trim, DARK, .25)); } k.tri(P(F, b, y0, back), P(F, a, y0, back), P(F, m, y1, back), U.c1);
@@ -125,27 +127,27 @@ function dormer(k, U, F, { a, b, y0, y1, d, c }) {
   for (const [u, v] of [[a, m], [m, b]]) { const p = u === a ? y0 : y1, q = u === a ? y1 : y0, h = .2; k.quad(P(F, u, p - h, e + .01), P(F, v, q - h, e + .01), P(F, v, q + .02, e + .01), P(F, u, p + .02, e + .01), trim); }
 }
 // leaves around one point, s metres high: a round shrub whose leaves lie on its dome, or straps that stand up (spiky) or hang down (s below 0). Lit as if they looked up and out, or half of them would be black
-function bush(k, x, y, z, s, seed, q = {}) {
-  const H = Math.abs(s), strap = q.spiky || s < 0, n = strap ? 26 : q.big || H > 1 ? 150 : 56; k.look(0, .4);
+export function bush(k, x, y, z, s, seed, q = {}) {
+  const H = Math.abs(s), strap = q.spiky || s < 0, few = q.few ? 1.6 : 1, n = q.few ? strap ? 12 : H > 1 ? 40 : 20 : strap ? 26 : q.big || H > 1 ? 150 : 56; k.look(0, .4);
   for (let i = 0; i < n; i++) {
     const a = i * 2.4 + seed * 9, v = hash(i, seed * 999 | 0), C = Math.cos(a), S = Math.sin(a), t = (i + .5) / n, up = strap ? t : 1.35 * t - .35, out = Math.sqrt(1 - up * up), c = q.pink && i % 3 === 0 ? PINK : q.c?.[0] ? mix(q.c[i % q.c.length], DARK, v * .15) : mix((q.croton ? CROTON : LEAF)[i % 4], [116, 140, 60], v * .6);
-    if (strap) { const e = H * (.3 + .35 * v), d = s * (.55 + .45 * t), w = .03 + .02 * H, at = (r, h, o) => [x + C * r + S * o, y + h, z + S * r - C * o]; k.quad(at(.02, 0, 0), at(e * .5, d * .6, w), at(e, d, 0), at(e * .5, d * .6, -w), mix(c, DARK, .4)); }
+    if (strap) { const e = H * (.3 + .35 * v), d = s * (.55 + .45 * t), w = (.03 + .02 * H) * few, at = (r, h, o) => [x + C * r + S * o, y + h, z + S * r - C * o]; k.quad(at(.02, 0, 0), at(e * .5, d * .6, w), at(e, d, 0), at(e * .5, d * .6, -w), mix(c, DARK, .4)); }
     else {
-      const R = H * (.2 + .3 * hash(i, 7) + .07 * Math.sin(a * 2 + t * 9 + seed)), l = (.05 + .045 * H) * (1 + v * .6), g = v * 6.3, at = (o, h, lift) => { const m = Math.cos(g) * o - Math.sin(g) * h, b = Math.sin(g) * o + Math.cos(g) * h, r = out * (R + lift) - up * b; return [x + C * r - S * m, Math.max(y, y + H * .45 + up * (R * 1.15 + lift) + out * b), z + S * r + C * m]; };
+      const R = H * (.2 + .3 * hash(i, 7) + .07 * Math.sin(a * 2 + t * 9 + seed)), l = (.05 + .045 * Math.min(H, 1.1)) * (1 + v * .6) * few, g = v * 6.3, at = (o, h, lift) => { const m = Math.cos(g) * o - Math.sin(g) * h, b = Math.sin(g) * o + Math.cos(g) * h, r = out * (R + lift) - up * b; return [x + C * r - S * m, Math.max(y, y + H * .45 + up * (R * 1.15 + lift) + out * b), z + S * r + C * m]; };
       k.quad(at(-l, 0, 0), at(0, -l * .45, l * .5), at(l, 0, l * .9), at(0, l * .45, l * .5), c);
     }
     for (let m = k.n - 4; m < k.n; m++) { k.N[m * 4] = C * 70 * out; k.N[m * 4 + 1] = 75 + 50 * Math.max(0, up); k.N[m * 4 + 2] = S * 70 * out; }
   }
 }
-function tree(k, [x, y, z], seed) {
-  k.look(1, .7); k.cyl(x, z, y - .3, y + 2.6, .13, .08, hex('#6b5f50'), 7); for (const a of [0, 2.1, 4.2]) k.cyl(x + Math.cos(a) * .45, z + Math.sin(a) * .45, y + 2.2, y + 3.6, .05, .03, hex('#6b5f50'), 5);
-  for (let i = 0; i < 24; i++) { const a = i * 2.4, r = 1.9 * Math.sqrt(hash(i, seed)), h = 3 + 2.6 * hash(i, seed + 1); bush(k, x + Math.cos(a) * r, y + h, z + Math.sin(a) * r, 1.1, hash(i, seed + 2)); }
+function tree(k, [x, y, z], seed, few) {
+  const n = few ? 18 : 26, bark = hex('#6b5f50'), a0 = hash(seed, 5) * 6.3, X = x + Math.cos(a0) * .25, Z = z + Math.sin(a0) * .25, fork = y + (few ? 3.75 : 2); k.look(1, .7); tube(k, [[x, y - .3, z], [x * .6 + X * .4, (y + fork) / 2, z * .6 + Z * .4], [X, fork, Z]], .12, bark, 6);
+  for (let i = 0; i < n; i++) { const a = a0 + i * 2.4, r = 1.75 * Math.sqrt((i + .3) / n), p = [X + Math.cos(a) * r, fork + 1 + 1.5 * (1 - r * r / 3.6) + .5 * hash(i, seed + 1), Z + Math.sin(a) * r]; if (i % 3 === 1) { k.look(1, .7); tube(k, [[X, fork - .15, Z], [(X * 2 + p[0]) / 3, fork + .6, (Z * 2 + p[2]) / 3], [p[0], p[1] + .5, p[2]]], .045, bark, 5); } bush(k, ...p, few ? 1.9 : 1.4, hash(i, seed + 2), { few }); }
 }
 
 // paint peels, bare brown wood does not
 const worn = (U, m, c) => (m === BOARDS || m === PLANKS) && c[0] > c[1] + 4 && c[0] - c[2] > 15 && c[0] < 195 ? Math.min(U.age, .3) : U.age;
 // ---------- drawing one item: what stays in the far view, and what is only there near the camera
-function solid(k, U, F, q, wall) {
+export function solid(k, U, F, q, wall) {
   const { a, b, y0, y1, at: n, kind, d } = q, c = q.c[0] || WOOD, age = U.age, hid = RECESS[kind];
   if (kind in HOLE) {
     if (q.cut) reveal(k, F, q, q.deep, hid ? mix(q.c[0] || hex('#6a6156'), DARK, .3) : mix(wall, DARK, .2)); k.look(1, .4);
@@ -165,8 +167,8 @@ function solid(k, U, F, q, wall) {
   else if (kind === 'arch') { k.look(1, .6); const m = (a + b) / 2, r = (b - a) / 2, h = y1 - y0; for (let i = 0; i < 10; i++) { const p = i * .31416, s = p + .31416; bar(k, F, m + Math.cos(p) * r, y0 + Math.sin(p) * h, m + Math.cos(s) * r, y0 + Math.sin(s) * h, .02, (q.d || 55) / 100, c); } }
   else if (kind === 'tent') { k.look(1, .3); strip(k, F, a, b, y1 - .45, .9, y1, -.9, c, PLAIN); panel(k, F, a, b, y1 - .65, y1 - .45, .9, c); }
 }
-const turnBack = F => ({ ...F, x: F.x + F.tx * F.L, z: F.z + F.tz * F.L, tx: -F.tx, tz: -F.tz, nx: -F.nx, nz: -F.nz });
-function fittings(k, U, F, q, i) {
+export const turnBack = F => ({ ...F, x: F.x + F.tx * F.L, z: F.z + F.tz * F.L, tx: -F.tx, tz: -F.tz, nx: -F.nx, nz: -F.nz });
+export function fittings(k, U, F, q, i) {
   const { a, b, y0, y1, at: n, kind, cut } = q, c = q.c[0] || WOOD, r = j => hash(U.seed + i, 700 + j), m = q.n || 3, along = f => { for (let j = 0; j < m; j++) f(a + (b - a) * (j + .3 + .4 * r(j)) / m, j); };
   if (kind === 'pane' || kind === 'shell' || kind === 'jal' || kind === 'louv') sash(k, F, q, n + .035, c);
   else if (kind === 'leaf') panelled(k, F, q, n, c);
@@ -182,23 +184,23 @@ function fittings(k, U, F, q, i) {
   else if (kind === 'posts') { k.look(1, .5); for (let j = 0; j <= m; j++) { const u = a + (b - a - .1) * j / m; slab(k, F, u, u + .1, y0, y1, n - .05, n + .05, c); } }
   else if (kind === 'ledge') { const e = q.d / 100; k.look(1, .6); slab(k, F, a, b, y0, y1, n, n + e, c); each(a + .1, b - .1, 1.1, u => bar(k, turned(F, u, n, -1), 0, y0 - e * .9, e * .9, y0, 0, .05, c)); }
   else if (kind === 'pots') along((u, j) => pot(k, F, u, n + (q.d || 0) / 100 * .7, y0, r(j + 20) * .7));
-  else if (kind === 'plant') along((u, j) => { const [x, y, z] = P(F, u, y0, n + .15 + .2 * r(j + 40)); const s = q.s ? q.s / 100 * (.85 + .3 * r(j + 60)) : (q.big ? 1.5 : .6) * (.7 + .6 * r(j + 60)); if (!q.tall) return bush(k, x, y - .03, z, s, r(j + 80), q); for (const [o, t] of [[0, 1], [.14, .72], [-.12, .5]]) { k.look(1, .6); k.cyl(x + o, z + o * .6, y - .05, y + s * t - .5, .025, .018, WOOD, 5); bush(k, x + o, y + s * t - .7, z + o * .6, .9, r(j + 80) + o, { ...q, spiky: true }); } });
-  else if (kind === 'hang') along((u, j) => { const [x, y, z] = P(F, u, y0 - .5, n); k.look(1, .5); k.cyl(x, z, y - .12, y + .06, .07, .1, IRON, 7); panel(k, F, u, u + .01, y, y0, n, IRON); bush(k, x, y + .05, z, .35, r(j + 80)); bush(k, x, y + .04, z, -.55, r(j + 81)); });
+  else if (kind === 'plant') along((u, j) => { let [x, y, z] = P(F, u, y0, n + .15 + .2 * r(j + 40)); if (U.sv && q.yard) y = height(x, z); if (q.potted) return pot(k, F, u, n + .1, y, r(j + 20) * .7); const s = q.s ? q.s / 100 * (.85 + .3 * r(j + 60)) : (q.big ? 1.5 : .6) * (.7 + .6 * r(j + 60)); if (!q.tall) return bush(k, x, y - .03, z, s, r(j + 80), q); for (const [o, t] of [[0, 1], [.14, .72], [-.12, .5]]) { k.look(1, .6); k.cyl(x + o, z + o * .6, y - .05, y + s * t - .5, .025, .018, WOOD, 5); bush(k, x + o, y + s * t - .7, z + o * .6, .9, r(j + 80) + o, { ...q, spiky: true }); } });
+  else if (kind === 'hang') along((u, j) => { const [x, y, z] = P(F, u, y0 - .5, n); k.look(1, .5); k.cyl(x, z, y - .12, y + .06, .07, .1, IRON, 7); panel(k, F, u, u + .01, y, y0, n, IRON); bush(k, x, y + .05, z, .35, r(j + 80), { few: q.few }); bush(k, x, y + .04, z, -.55, r(j + 81), { few: q.few }); });
   else if (kind === 'wash') { k.look(0, .3); panel(k, F, a, b, y0, y0 + .012, n + .25, DARK); along((u, j) => cloth(k, F, u - .2, .3 + .2 * r(j + 50), y0, .45 + .35 * r(j + 60), n + .25, CLOTH[Math.floor(r(j + 70) * 8)], r(j + 90))); }
-  else if (kind === 'sign') { k.look(1, .8); slab(k, F, a, b, y0, y1, n, n + .05, IRON); k.look(1, .3); panel(k, F, a + .03, b - .03, y0 + .03, y1 - .03, n + .056, c); const h = y1 - y0; each(a + (b - a) * .1, b - (b - a) * .1, h * .3, (u, v, j) => j % 7 - 4 && panel(k, F, u, u + (v - u) * .7, y0 + h * .36, y0 + h * .68, n + .062, q.c[1] || DARK)); }   // blocks for letters: no names
+  else if (kind === 'sign') { k.look(1, .8); slab(k, F, a, b, y0, y1, n, n + .05, IRON); art(k, U, F, q, a + .03, b - .03, y0 + .03, y1 - .03, n + .056, c); }
   else if (kind === 'ac') { k.look(2, .4); slab(k, F, a, b, y0, y1, .02, .42, hex('#d8d6cc'), METAL); }
   else if (kind === 'steps') { const [, , top = 0, climb] = q.v, [x, , z] = P(F, (a + b) / 2, 0, .4), t = q.yard ? y0 + .15 : y0, g = height(x, z), M = climb ? 9 : clamp(Math.ceil((t - g) / .18), 1, 9); k.look(1, .7); for (let j = 0; j < M; j++) climb ? slab(k, F, a, b, y0 + climb * (j + .7) / M, y0 + climb * (j + 1) / M, -.35 - j * .15, -.15 - j * .15, c) : slab(k, F, a, b, g - .3, t - .02 - j * (t - g) / M, 0, .3 * (j + 1), c); }
   else if (kind === 'gate' && !q.solid) { grille(k, F, { ...q, h: true }, 0, c); k.look(1, .5); for (const u of [a - .05, (a + b) / 2, b]) slab(k, F, u, u + .06, y0 - .1, y1 + .05, -.03, .04, c); }
   else if (kind === 'bam') { k.look(1, .6); each(a, b, .13, (u, v, j) => panel(k, F, u, u + .08, y0, y1 - .06 * r(j), .02, mix(c, WOOD, .3 * r(j + 5)))); panel(k, F, a, b, y0 + .3, y0 + .35, .03, c); panel(k, F, a, b, y1 - .25, y1 - .2, .03, c); }
   else if (kind === 'rail') { k.look(1, .4); for (const y of [y1 - .06, (y0 + y1) / 2]) slab(k, F, a, b, y, y + .05, -.02, .03, c); each(a, b, 1.3, u => slab(k, F, u, u + .05, y0 - .1, y1, -.02, .03, c)); }
   else if (kind === 'tub') along((u, j) => { const [x, y, z] = P(F, u, y1, .22); bush(k, x, y, z, .5 + .3 * r(j), r(j + 9)); });
-  else if (kind === 'tree') tree(k, P(F, a, y0, 0), U.seed + i);
+  else if (kind === 'tree') tree(k, P(F, a, y0, 0), U.seed + i, q.few);
   else if (kind === 'wall' && q.pierced) { k.look(1, .6); each(a, b, .22, (u, v) => { const [x, , z] = P(F, u, 0, 0), g = height(x, z); each(y0 + .35 * (y1 - y0), y1 - .12, .2, (s, e) => { const p = (u + v) / 2, y = g - q.g + (s + e) / 2, o = .065; k.quad(P(F, p, y - o, .078), P(F, p + o, y, .078), P(F, p, y + o, .078), P(F, p - o, y, .078), DARK); }); }); }
 }
-function yards(k, U, near) {
+export function yards(k, U, near) {
   for (const [j, s] of (U.spec.y || []).entries()) {
-    const [head, list] = s.split('|'), [key, out] = head.trim().split(' '), E = U.low[key], F = moved(E, Math.min(+out, Math.max(.15, (E.road ?? 9) - .12)));
-    items(list, F, 0, -1).forEach((q, i) => { const [x, , z] = P(F, (q.a + q.b) / 2, 0, 0); q.g = height(x, z); q.y0 += q.g; q.y1 += q.g; q.yard = true; if (q.kind === 'tree') { const [x, , z] = P(F, q.a, 0, 0); q.y0 = height(x, z); } near ? fittings(k, U, F, q, 50 + j * 20 + i) : solid(k, U, F, q); });
+    const [head, list] = s.split('|'), [key, out] = head.trim().split(' '), E = U.low[key], room = U.sv ? E?.clear - .1 : Math.max(.15, (E.road ?? 9) - .12), fenced = U.sv && /plant/.test(list) ? U.spec.y.map(t => t.trim().split(/\s+/)).filter(([w, d], i) => w === key && +d >= +out && /\|[^|]*\b(wall|iron|gate|bam) /.test(U.spec.y[i])).map(([, d]) => Math.min(+d, room)) : null, stop = fenced ? Math.min(E?.clear, ...fenced) : 0, F = E && moved(E, stop ? Math.min(+out, Math.max(.02, stop - .55)) : Math.min(+out, room)); if (!(room > .12)) continue;
+    items(list, F, 0, -1).forEach((q, i) => { const [x, , z] = P(F, (q.a + q.b) / 2, 0, 0); q.g = height(x, z); q.y0 += q.g; q.y1 += q.g; q.yard = true; if (U.sv) { if (near && near === 'fine' === ['iron', 'gate', 'bam', 'rail'].includes(q.kind)) return; q.few = true; if (q.kind === 'plant') { q.s = Math.min(q.s || 70, (stop - F.out - .3) * 150); if (q.s < 20) return; q.potted = !q.big && !fenced.length; } } if (q.kind === 'tree') { const [x, , z] = P(F, q.a, 0, 0); q.y0 = height(x, z); } near ? fittings(k, U, F, q, 50 + j * 20 + i) : solid(k, U, F, q); });
   }
 }
 // a gable towards the street of any outline: skew lists its points from left to right, [% of the front, metres above the wall]
@@ -213,6 +215,7 @@ function crooked(k, U, near) {
 
 // ---------- a whole house, in the two layers of city.js
 const floorsOf = (U, f) => { let y = U.base; U.spec.h.forEach((h, fl) => { for (const [key, F] of Object.entries(fl ? U.up : U.low)) f(F, key, fl, y, h); y += h; }); };
+export function underside(k, U, from, so) { const end = k.n; k.look(1, U.age * .7); for (let i = from; i < end;) { if (k.F[i * 4 + 2] !== ROOF) { i++; continue; } k.quad(...[3, 2, 1, 0].map(j => [k.P[(i + j) * 3], k.P[(i + j) * 3 + 1] - .06, k.P[(i + j) * 3 + 2]]), so); i += 4; } }   // boards under the eaves
 export function oldShell(k, U) {
   const { spec: S } = U, last = U.floors - 1, roof0 = () => { const from = k.n; if (S.skew) crooked(k, U, false); else if (U.form !== 'none') roofOver(k, U.cover, false); return from; };
   floorsOf(U, (F, key, fl, y, h) => {
@@ -222,7 +225,7 @@ export function oldShell(k, U) {
     list.forEach((q, i) => { if (q.kind === 'band') q.holes = list.slice(i + 1).filter(p => p.cut); solid(k, U, F, q, col); });
   });
   if (U.floors > 1 && S.out) { const ring = w => ['l', 'x', 'f', 'r', 'b'].filter(s => w[s]).flatMap(s => [w[s].x, w[s].z]), y = U.base + U.H; k.look(1, .8); k.cap(ring(U.low), y - .01, GREY); k.cap(ring(U.up), y - .02, mix(S.so ? hex(S.so) : WOOD, DARK, .3)); }
-  const from = roof0(), end = k.n; { const so = S.so ? hex(S.so) : mix(U.trim || WOOD, WOOD, .5); k.look(1, U.age * .7); for (let i = from; i < end;) { if (k.F[i * 4 + 2] !== ROOF) { i++; continue; } k.quad(...[3, 2, 1, 0].map(j => [k.P[(i + j) * 3], k.P[(i + j) * 3 + 1] - .06, k.P[(i + j) * 3 + 2]]), so); i += 4; } }   // boards under the eaves
+  const from = roof0(); underside(k, U, from, S.so ? hex(S.so) : mix(U.trim || WOOD, WOOD, .5));
   for (const c of S.c || []) canopy(k, U, c, false); yards(k, U, false);
 }
 export function oldDetails(k, U) {
@@ -240,8 +243,6 @@ export const HOUSES = {
     f: 'band 62 100 0 2.45 #8f8a82 block; pane 6 21 .95 2.05 l2 r2 #4a4038; iron 6 21 .95 2.05 #4a4038 h d10; pane 25 48 1 1.95 l3 r2 #b9a680; open 62 72 0 2 flat; iron 25 60 .1 2.2 #8d928c dia o30; pots 28 58 .5 n5 d18; open 78 94 .95 1.85 flat; iron 78 94 .95 1.85 #3a3430; hood 76 97 1.9 2.15 #b89a78 d35 | leaf 17 27 1 2.35 #5f4c3b l2 r3; open 27 31 1 2.35; leaf 31 41 1 2.35 #5f4c3b l2 r3; open 41 46 1 2.35; bal 17 46 .2 .85 #75624f slat; leaf 64 74 1 2.35 #5f4c3b l2 r3; open 74 77 1 2.35; leaf 77 92 1 2.35 #5f4c3b l3 r3; bal 64 92 .2 .85 #75624f slat; band 0 100 .9 .98 #7a6a5a p6; band 0 100 2.75 3.3 #4a4038' },
   18120: { at: 3, in: [0, 0, 8, 4.6], h: [2.4, 2.7], m: ['boards #8d8580', 'planks #ccb7bc'], roof: 'both side #6e4a48 25 .8 #b04356 g f35', c: ['f 2.45 1 .25 #8a4a3e #b5bab9 g'], y: ['l 0 | wall 0 100 0 .4 #4a4a40', 'f 0 | wall -52 -4 0 .9 #4a4a42; pots -50 -6 .9 n7; plant -48 -8 .2 n3 spiky big; plant -44 -12 .9 n3 tall s200'],
     f: 'open 3 73 0 2.2 d140; band 30 40 0 2 #4a3a34 p-135; pane 74 99 .85 2.2 l4 r2 #d8d6d0; iron 1 99 .05 1.12 #e2dfd8 ring; posts 3 99 0 2.4 #cfcac2 n5 | pane 1 17 1.05 2.55 l2 r4 #a87f84 #aeb8b8; pane 38 53 1.05 2.45 l2 r4 #a87f84 #aeb8b8; pane 74 87 1.05 2.35 l2 r4 #a87f84 #aeb8b8', l: '| band 0 91 0 2.7 #6a6058 planks; pane 92 99.7 1.05 2.55 l2 r4 #a87f84 #aeb8b8' },
-  22240: { at: 3, in: [0, 0, 11, 0], out: [0, -.9, 0, -1.2], h: [2.5, 3.1], m: ['plaster #c4c8c8', 'planks #76706a', 'plaster #8a9299'], age: .9, roof: 'both front #5b5552 36 .7 #4a4542 f28', c: ['lfr 2.55 .9 .3 #7a5548 #6a5a4e'],
-    f: 'open 4 13 0 2.05; iron 4 13 0 2.05 #3a3633; open 17 66 1.4 2.3; iron 17 66 1.4 2.3 #2e2b28; band 67 97 1.4 2.3 #4a4e50 sheet | pane 25 41 .95 2.6 l2 r5 #6a625a #a3aaac; open 41 59 .95 2.6; pane 59 75 .95 2.6 l2 r5 #6a625a #a3aaac; band 23 77 .85 .95 #6a625a p6' },
   22265: { at: 3, age: 0.15, in: [.4, 0, 0, 0], h: [2.9, 2.9], m: ['block #eeeae2', 'planks #ebe5dc', 'plaster #e4dcc4'], roof: 'both front #8a8f8c 19 1 #23563f g f28', so: '#dcd8cc', c: ['f 2.8 1.2 .06 #3f6a55 #23563f'], y: ['f 2.6 | wall -12 52 0 .9 #8fb5a0 block; iron -12 52 .9 1.4 #3a3a38 dia; wall 88 125 0 .9 #8fb5a0 block; iron 88 125 .9 1.2 #cfc8ba dia; wall 52 54 0 1.7 #2f5a42; wall 86 88 0 1.7 #2f5a42; plant -8 45 0 n5'],
     f: 'band 0 34 0 2.85 #eeeae2 block p45; grid 42 94 0 2.4 #3c7fb0 #cfcfc6 dia; sign 44 80 2.4 2.75 #2c2b2e #b9b6ae | pane 3 12 .85 2.7 l1 r5 #f0ece2; jal 12 31 .85 2.25 #f0ece2 l2; pane 12 31 2.25 2.7 l2 r1 #f0ece2; pane 31 40 .85 2.7 l1 r5 #f0ece2; pane 55 64 .85 2.7 l1 r5 #f0ece2; jal 64 83 .85 2.25 #f0ece2 l2; pane 64 83 2.25 2.7 l2 r1 #f0ece2; pane 83 92 .85 2.7 l1 r5 #f0ece2; ac 2 14 .4 .8; band 53 94 .05 .8 #e4dcc8 p3', r: '| band 0 100 0 2.9 #ebe5dc boards' },
   22306: [{ at: 3, age: 0.35, in: [0, 0, 19.2, 0], h: [2.95], m: ['plaster #ddd6c8', 'boards #d8cfbe'], roof: 'gable front #8d8f80 46 .45 #4a9152', c: ['f 2.95 1 .3 #4a9152 #4a9152 scal'], y: ['f 1 | wall 38 62 0 .5 #8a4f3a; pots 40 60 .4 n4'],
@@ -266,10 +267,6 @@ export const HOUSES = {
     l: 'band 0 44 0 2.8 #a8a49a plaster; roll 84.5 94.5 0 2.3 #2f9a86; pane 60 69 .9 2.1 l3 r2 #e6e4dc; iron 60 69 .9 2.1 #ece8de h; pane 32 41 .9 2.3 l2 r2 #cfccc2; iron 32 41 .9 2.3 #ece8de ring; pane 14 22 .9 2.3 l2 r2 #cfccc2; iron 14 22 .9 2.3 #ece8de ring | band 0 39 0 2.9 #cfccc2 plaster; bal 86 97.5 .05 .55 #8a6a48 slat flat; prop 86 97.5 .55 2.3 #7a5c40 big; bal 67 83 .05 .55 #8a6a48 slat flat; prop 67 83 .55 2.3 #7a5c40 big; pane 46 62 .8 2.2 l3 r2 #c9c4b4; iron 46 62 .8 2.2 #c4cfb0 ring; pane 26 37 .9 2.1 l2 r2 #cfccc2; iron 26 37 .9 2.1 #ece8de h' },
   20845: { at: 1, in: [0, -.6, 0, -.6], st: 1, h: [5.1], m: ['concrete #bda883'], age: .95, roof: 'none', y: ['f 1 | plant -40 -4 0 n3 big; plant 104 140 0 n3 big; plant 0 100 0 n6'],
     f: 'open 14 86 -.95 -.12 d150 #2f3024; open 32 49 .2 3.9 #6f6650; open 72 89 .2 3.9 #6f6650; band 0 7 0 4.9 #b39e7a p8; band 24 29 0 4.9 #b39e7a p8; band 52 57 0 4.9 #b39e7a p8; band 64 69 0 4.9 #b39e7a p8; band 93 100 0 4.9 #b39e7a p8; band -1 101 4.4 4.6 #c9b894 p14; band -1 101 4.95 5.12 #a08c6a p10', l: 'open 14 86 -.95 -.12 d150 #2f3024; open 38 62 .2 3.9 #6f6650; band 0 5 0 4.9 #b39e7a p8; band 95 100 0 4.9 #b39e7a p8; band -1 101 4.4 4.6 #c9b894 p14', b: 'open 14 86 -.95 -.12 d150 #2f3024; band -1 101 4.4 4.6 #c9b894 p14', r: 'open 14 86 -.95 -.12 d150 #2f3024; open 38 62 .2 3.9 #6f6650; band 0 5 0 4.9 #b39e7a p8; band 95 100 0 4.9 #b39e7a p8; band -1 101 4.4 4.6 #c9b894 p14' },
-  22276: { at: 2, in: [.5, 0, 0, 0], h: [2.6, 2.9], m: ['boards #857058', 'boards #8a6f50'], age: .95, roof: 'gable side #7a5f4c 14 .9 #6a5646', y: ['f .4 | plant 76 98 0 n3 big'],
-    f: 'open 0 9 0 1.8; iron 0 9 0 1.8 #5a4a3a; band 19 34 .9 2 #8f9698 sheet; open 46.5 54 0 2.3; open 67 87 1 2; iron 67 87 1 2 #8a7458 h; ledge 10 40 .5 .56 #7a5c44 d50; wash 34 45 2.2 n6; hood 65 89 2.1 2.4 #8f6a50 d60 | iron 19 31 .9 2.6 #8a7458 h box d30; open 20 30 .9 2.6; bay 33 61 -.1 2.9 #8a6f50 boards d70; band 32.5 61.5 -.25 0 #7a5c44 p78; shell 38 42 .95 2.65 #7d6246 flat o70; shell 42 51 .95 2.65 #7d6246 flat o70; band 38 51 .1 .9 #9c764f planks p2 o70; hood 33 61 2.72 3 #8f6a50 d45 o70; open 69 85 .9 2.6; iron 68 86 .9 2.6 #8a7458 h box d30; pots 69 85 .95 n5 d20; louv 68 86 2.62 2.85 #7d6246; band 68 86 .1 .85 #9c764f planks p2; band 90 100 0 2.9 #e6e6e0 p2; dormer 31 63 2.95 4.3 #7a5f4c #dccfae d140' },
-  22289: { at: 1, in: [2, 2.3, 0, 0], st: 1.6, h: [2.6], m: ['boards #7a624a', 'planks #7a624a'], age: .9, over: [.9, 2.3, .4, .7], roof: 'gable front #9a7060 20 .8 #83705a', y: ['f 1.8 | wall -4 56 0 1.05 #b0dc98; wall -4 56 1.05 1.45 #8a8474 pierced; wall 56 59 0 1.6 #8f8a7c; gate 59 71 0 1.1 #a8483a solid; wall 71 80 0 1.4 #7a7464; bam 80 140 0 1.3 #a08a68; plant 60 150 0 n8'],
-    f: 'open 5 95 -1.5 -.12 d200 #2f2a24; posts 5 95 -1.6 -.1 #8a7050 n2; open 27 52 .9 2.1; leaf 22 27 .9 2.1 #8a6a48 flat p6; hood 18 62 2.2 2.5 #8a5a45 d90; ledge 25 54 .85 .9 #7a6048 d28; pots 26 53 .9 n5 d18', r: 'open 21 50 0 2.4 #4a3a2c; bay 21 50 -.18 0 #8a7050 d210; bal 21 50 .05 .95 #a08a6a slat flat o200; posts 21 50 0 1.75 #83705a n2 o200; pots 24 48 1 n7 o200; posts 21 50 -1.6 -.18 #8a7050 n2 o200; open 3 97 -1.5 -.12 d200 #2f2a24; posts 3 97 -1.6 -.1 #8a7050 n5; open 59 65 .95 2.05 #7fae7a; open 78 84 .95 2.05 #7fae7a; band 58 66 .3 .85 #c9a878 p2; band 88 100 0 2.6 #9a6a50 sheet' },
   22234: { at: 3, age: 0.3, in: [1.4, 2, 0, 1.8], st: 1.4, h: [2.9], m: ['planks #ecd9b4'], over: [1.2, .5, .4, .5], roof: 'gable side #6b5f55 13 1 #d8d0c0', so: '#cfc6b4', c: ['f 2.4 .5 .1 #6b5f55 #6a2f2a'], y: ['f 3.6 | wall -30 128 0 1.6 #8a8474; plant 32 64 0 n5 tall s210 #7a2a30 #93403c #4f5a34 #5c3a30; plant 104 124 0 n3 tall s190 #7a2a30 #93403c #4f5a34 #5c3a30; plant -26 28 0 n4'],
     f: 'open 2 23 0 2.5 d120 #d8ccb0; steps 4 21 0 0 #6a2f2a; pane 36 55 .95 2.25 l2 r4 #6a2f2a #a8b0a8; pane 68 87 .95 2.25 l2 r4 #6a2f2a #a8b0a8; ledge 34 90 .7 .74 #c9c4b8 d25; band 25 100 -1.4 -.05 #d8d8d2 p3' },
   22089: { at: 2, age: 0.22, in: [.3, 0, 0, .3], h: [2.5, 2.6], m: ['plaster #f0cb74', 'boards #f2cf7c', 'boards #f0ece0'], roof: 'gable side #9a6a5c 13 .8 #e8e4da', c: ['l 2.75 .95 .5 #a0402f #a0402f', 'f 2.5 .3 .08 #a0402f #e0c060'], y: ['f .5 | wall 4 9 0 .4 #e6c878; wall 21 74 0 .4 #e6c878', 'l .5 | wall 5 62 0 .4 #e6c878'],
@@ -281,7 +278,7 @@ export const HOUSES = {
   21122: { at: 1, in: [1.2, 0, 0, .8], h: [2.9, 2.7], m: ['boards #a9d6ba', 'boards #b5e0c6'], age: .2, roof: 'hip #c9ccc6 13 1.15 #e6ebe6 g', so: '#cfe6d8', c: ['fl 2.95 1.05 .12 #3f6a50 #dfe4e0 g'], y: ['f 1.1 | wall 62 98 0 1.15 #d98a6c pierced; steps 36 60 0 0 #c9775c; iron 26 35 0 1.1 #2e3432', 'l .7 | wall 0 100 0 .5 #a5a59c; iron 0 100 .5 1.15 #2e3432; plant 4 98 .3 n12'],
     f: 'pane 1 25 .75 2.5 l3 r3 #e8eae2; iron 1 25 .7 2.55 #f0efe6 h; leaf 37 46.6 0 2.2 #5a3826; pane 54 75 0 2.2 l4 r4 #5a3826; pane 77 98 .8 2.4 l3 r3 #e8eae2; iron 77 98 .75 2.45 #f0efe6 h | pane 1 33 .85 2.2 l4 r1 #5a3826; pane 1 33 2.2 2.5 l6 r1 #5a3826; pane 49 61 .2 2.5 l2 r5 #6a4630; pane 76 94 .8 2 l2 r1 #5a3826; pane 76 94 2 2.3 l3 r1 #5a3826',
     l: 'pane 87.4 99 .75 2.5 l2 r3 #e8eae2; iron 87.4 99 .7 2.55 #f0efe6 h; pane 47.7 63.6 .8 2.4 l3 r3 #e8eae2; iron 47.7 63.6 .75 2.45 #f0efe6 h; pane 27.8 43.7 .8 2.4 l3 r3 #e8eae2; iron 27.8 43.7 .75 2.45 #f0efe6 h; band 0 15 0 5.6 #a9aeaa plaster p6; vent 3 12 1 2 #d8dcd6 o6 | band 15 86 0 2.7 #b5e0c6 planks; vent 3 12 .2 1 #d8dcd6 o6; vent 3 12 1.3 2.1 #d8dcd6 o6; pane 87.4 99 .85 2.2 l2 r1 #5a3826; pane 87.4 99 2.2 2.5 l3 r1 #5a3826; pane 48.3 63.6 .8 2.4 l4 r4 #6a4630; pane 27.8 43.7 .8 2.4 l4 r4 #6a4630; pane 16.5 22 1 2.1 l1 r2 #5a3826; ac 23 27 .6 1' },
-  16945: { at: 3, age: 0.2, in: [0, .5, 0, 0], h: [2.7, 2.75], m: ['plaster #d9ad94', 'boards #e8d3aa'], roof: 'hip #8f5a52 14 .8 #6a4036', so: '#b59a7c', c: ['f22-99 2.65 .95 .3 #8a4232 #7a3a2e'], y: ['f .4 | pots 28 98 0 n4; plant 60 90 0 n1 tall s180', 'r .35 | rail 0 100 0 1 #d9a92c; plant 25 96 0 n11'],
+  16945: { at: 3, age: 0.2, in: [0, .5, 0, 0], h: [2.7, 2.75], m: ['plaster #d9cdc0', 'boards #e8d3aa'], roof: 'hip #8f5a52 14 .8 #6a4036', so: '#b59a7c', c: ['f22-99 2.65 .95 .3 #8a4232 #7a3a2e'], y: ['f .4 | pots 28 98 0 n4; plant 60 90 0 n1 tall s180', 'r .35 | rail 0 100 0 1 #d9a92c; plant 25 96 0 n11'],
     f: 'leaf 6 24 0 2 #5a2a22; iron 33 52 0 2.2 #d8d4c8 dia; pane 35 50 1 2 l2 r1 #4a3a30; pane 53 78 0 2.2 l2 r1 #3a3a38; iron 79 92 0 2.2 #d8d4c8 dia | vent 3 18 .5 2.4 #dccfae; vent 23 29 .5 2.4 #dccfae; pane 45 84 1 2.35 l4 r4 #4a2c22 #8f9a98; band 45 84 .8 .98 #4a2c22 p2',
     r: 'jal 8 17 .95 2.15; iron 8 17 .95 2.15 #4a3a34; hood 6 19 2.25 2.55 #8a4232 d65; jal 33 42.5 .95 2.15; iron 33 42.5 .95 2.15 #4a3a34; hood 31 45 2.25 2.55 #8a4232 d65; vent 55 70 1.5 2.2 #dcc0ac; vent 80 96 1.5 2.2 #dcc0ac | band 42.5 100 0 2.75 #ecdcb8 plaster p1; shell 7 18 1 2.3 #5a3224 l3; shell 31 42 1 2.2 #5a3224 l3; shell 59 67 1 2.2 #5a3224 l2; open 83 91 1 2.2; band 6 19 .9 1 #5a3224 p4; band 30 43 .9 1 #5a3224 p4' },
   18021: { at: 1, in: [.8, 0, 0, 0], h: [3.9], m: ['plaster #e8e0d0'], age: 0.4, roof: 'hip #8f7d73 30 .35 #8a6a5a', c: ['f 3.9 1.2 .35 #8f7d73 #7a6458 strut'], y: ['f .7 | plant 2 68 0 n8 croton big; plant 10 60 0 n5; plant 90 99 0 n2', 'r .5 | plant 4 96 0 n9 big'],
@@ -313,7 +310,7 @@ export const HOUSES = {
     l: 'pane 85 90.5 .8 3 l1 r5 #e8e6dc #8d938c; pane 75.5 81 .8 3 l1 r5 #e8e6dc #8d938c; band 73 93 3.1 3.22 #7e3a32 plaster p60; band 5 62 2.5 2.75 #e6ddd2 p3; ac 14 20 1.6 2.1; ac 32 38 1.6 2.1; ac 50 56 1.6 2.1' },
   20940: { at: 3, out: [-2.3, -.9, 0, -.9], h: [2.8, 2.55], m: ['block #a5583f', 'planks #e9cdb0'], age: 0.3, roof: 'gable side #7d4a40 13 .8 #d8c8b0', so: '#b8a890', c: ['f-22-122 3.05 2.6 .42 #a5333a #a5333a g', 'f 4.85 .75 .18 #7d5a4c #cdbca4'], y: ['f .15 | pots 2 36 0 n7'],
     f: 'open 1 43 0 2.4 #b5b9b5; iron 1 43 0 2.4 #1f1d1c h; band 21.4 22.4 0 2.4 #1f1d1c p4; open 47 98 .9 2.4 d110 #8a4a38; plant 49 96 .85 n9 spiky s130 | shell 14 38 .7 1.85 #5a3a2a l2; iron 14 38 .7 1.85 #1f1d1c; shell 63 87 .7 1.85 #5a3a2a l2; iron 63 87 .7 1.85 #1f1d1c; band 0 100 .6 .68 #c9b090 p6; band 14 38 .05 .58 #f0ece2 p1; bal 14 38 .05 .58 #1f1d1c iron flat; band 63 87 .05 .58 #f0ece2 p1; bal 63 87 .05 .58 #1f1d1c iron flat; band 0 100 2.1 2.55 #a8a298 plaster' },
-  20684: { at: 1, in: [.8, 0, 0, .3], h: [2.8, 3.8], m: ['boards #f2ba90', 'boards #f5bf96'], age: .15, roof: 'gable front #6d5a50 26 .6 #f2efe8 g', so: '#e8dcd0', c: ['fl 2.85 1 .3 #6d4a40 #f2efe8', 'fl 5.9 .65 .18 #6a5a52 #f2efe8 g'], y: ['f .5 | wall -2 1 0 1.6 #dc9a55; iron 1 26 0 1.75 #f2efe8 ring; wall 26 29 0 1.6 #dc9a55; iron 29 78 .2 1.5 #f2efe8; wall 78 81 0 1.6 #dc9a55; iron 81 97 0 1.4 #f2efe8 ring; wall 97 100 0 1.6 #dc9a55; plant 28 80 0 n7 s95 #d0c23c #a8b03c #7d9a3e', 'l .4 | wall 0 98 0 1.35 #dc9a55; iron 0 98 1.35 1.8 #f2efe8 ring'],
+  20684: { at: 1, in: [.8, 0, 0, .3], h: [2.8, 3.8], m: ['boards #dccfcf', 'boards #e2d8d9'], age: .15, roof: 'gable front #6d5a50 26 .6 #f2efe8 g', so: '#e8dcd0', c: ['fl 2.85 1 .3 #6d4a40 #f2efe8', 'fl 5.9 .65 .18 #6a5a52 #f2efe8 g'], y: ['f .5 | wall -2 1 0 1.6 #dc9a55; iron 1 26 0 1.75 #f2efe8 ring; wall 26 29 0 1.6 #dc9a55; iron 29 78 .2 1.5 #f2efe8; wall 78 81 0 1.6 #dc9a55; iron 81 97 0 1.4 #f2efe8 ring; wall 97 100 0 1.6 #dc9a55; plant 28 80 0 n7 s95 #d0c23c #a8b03c #7d9a3e', 'l .4 | wall 0 98 0 1.35 #dc9a55; iron 0 98 1.35 1.8 #f2efe8 ring'],
     f: 'jal 20 40 .9 2.1; iron 20 40 .9 2.1 #f2efe8 h; jal 74 86 .9 2.1; bay 62 100 0 2.75 #f2ba90 boards d75 | band 0 1.5 0 3.8 #f2efe8 p3; pane 21 39 .85 2.55 l3 r3 #3f2f2a; iron 21 39 .8 2.6 #f2efe8 box ring d22; band 20 40 .72 .82 #3f2f2a p14; pane 22 38 3.1 3.6 l5 r1 #3f2f2a; band 0 60 3.72 3.8 #3f2f2a p3; bay 62 100 0 3.35 #f5bf96 boards d75; pane 74 87 .85 2.5 l2 r3 #3f2f2a flat o75; iron 74 87 .8 2.55 #f2efe8 box ring d22 o75; band 73 88 .72 .82 #3f2f2a p90; hood 61 101 3 3.15 #6a5a52 d50 o75; pane 74 87 3.18 3.6 l5 r1 #3f2f2a flat o75; dormer 60 102 3.35 4.75 #6d5a50 #f5bf96 d130; vent 48 52 4.5 4.9 #3f2f2a flat',
     l: 'pane 67.5 72.5 .9 2.1 l2 r2 #3f2f2a; iron 67.5 72.5 .9 2.1 #f2efe8 ring; pane 42.5 47.5 .9 2.1 l2 r2 #3f2f2a; pane 17.5 22.5 .9 2.1 l2 r2 #3f2f2a | band 98.5 100 0 3.8 #f2efe8 p3; pane 82 92 .85 2.55 l3 r3 #3f2f2a; iron 82 92 .8 2.6 #f2efe8 box ring d22; pane 58.7 65.3 .9 2.3 l2 r3 #3f2f2a; iron 58.7 65.3 .9 2.3 #f2efe8 box d22; pane 36 40 .9 2.2 l1 r3 #3f2f2a; iron 36 40 .9 2.2 #f2efe8 ring; pane 20 24 .9 2.1 l1 r3 #3f2f2a; ac 10 14 .9 1.3; pane 58 64 3.2 3.6 l2 r1 #3f2f2a; pane 36 40 3.2 3.6 l2 r1 #3f2f2a; pane 82 90 3.2 3.6 l3 r1 #3f2f2a' },
   22035: { at: 2, cut: 1.85, in: [.6, 0, 0, .6], h: [3.2, 3.25], m: ['sheet #6a2f2a', 'planks #eeb58a'], age: .45, roof: 'hip #8a4a3e 14 1.25 #9b3035 g', so: '#e8dcc4', c: ['flx 3.25 1.2 .38 #7d2f2a #8f3b36'],

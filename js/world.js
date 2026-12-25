@@ -1,5 +1,6 @@
 // The city as numbers: ground height, roads, rivers, buildings, barangays. No drawing here.
 // Metres; x east, z south, y up. Origin is the church plaza (14.0256 N, 121.5913 E).
+import { unpackHouses } from './housetext.js';
 export const LO = 121.5913, LA = 14.0256, KX = 108021.95, KY = 110638.86;
 export const CLASS = ['Highway', 'Primary road', 'Secondary road', 'Tertiary road', 'Local road', 'Residential street', 'Service road', 'Farm track', 'Footpath'];
 export const PATH = 8;
@@ -13,7 +14,7 @@ const CELL = 64;
 function buckets(n, box) {
   const nx = Math.ceil((W.x1 - W.x0) / CELL), nz = Math.ceil((W.z1 - W.z0) / CELL), count = new Uint32Array(nx * nz + 1);
   const each = (i, f) => {
-    const [a, b, c, d] = box(i);
+    const [a, b, c, d] = box(i); if (a > c) return;
     const i0 = clamp(Math.floor((a - W.x0) / CELL), 0, nx - 1), i1 = clamp(Math.floor((c - W.x0) / CELL), 0, nx - 1);
     const j0 = clamp(Math.floor((b - W.z0) / CELL), 0, nz - 1), j1 = clamp(Math.floor((d - W.z0) / CELL), 0, nz - 1);
     for (let j = j0; j <= j1; j++) for (let k = i0; k <= i1; k++) f(j * nx + k);
@@ -40,12 +41,13 @@ export function build(D) {
   for (let a = -32; a < 11; a += 4) for (let b = 25; b < 54; b += 4) { const x = -36.4 + a * .5878 + b * .809, z = -28.3 - a * .809 + b * .5878; W.cover.a[Math.floor((z - W.z0) / (W.z1 - W.z0) * W.cover.h) * W.cover.w + Math.floor((x - W.x0) / (W.x1 - W.x0) * W.cover.w)] = 2; }   // and so is the lawn of the basilica's patio; the two ways across it (`walk` below) are garden paths
   W.barangays = D.barangays; W.footprints = D.footprints;
 
-  // roads: one row per street, split into straight pieces
+  // roads: one row per street, split into straight pieces. Quezon Avenue is mapped with four lanes and has two
+  const HALF = { 64: 4.6, 2047: 5.4, 2118: 4.6 };
   const names = D.roads[0]; let n = 0;
   W.ways = D.roads.slice(1).map((r, id) => {
     const p = new Float32Array((r.length - 6)); let x = 0, z = 0, y = 0;
     for (let i = 6, k = 0; i < r.length; i += 3) { x += r[i]; z += r[i + 1]; y += r[i + 2]; p[k++] = x / 10; p[k++] = z / 10; p[k++] = block(x / 10, z / 10, y / 10); }
-    const walk = id === 2563 || id === 2564, way = { id, c: walk ? 8 : r[0], name: names[r[1]], hw: walk ? .75 : r[2] / 20, one: r[3], bridge: r[4], paved: r[5], p, first: n, len: 0 }; n += p.length / 3 - 1; return way;
+    const walk = id === 2563 || id === 2564, way = { id, c: walk ? 8 : r[0], name: names[r[1]], hw: walk ? .75 : HALF[id] ?? r[2] / 20, one: r[3], bridge: r[4], paved: r[5], p, first: n, len: 0 }; n += p.length / 3 - 1; return way;
   });
   // a main-road bridge is as wide as the road that meets it, or the outer lane would run off the end of the deck
   const wide = new Map(), end = (o, i) => Math.round(o.p[i] * 10) + ',' + Math.round(o.p[i + 1] * 10), ends = o => [end(o, 0), end(o, o.p.length - 3)];
@@ -77,6 +79,9 @@ export function build(D) {
       add(r[0], r[1] / 10, r[2], [x - a * c + b * s, z - a * s - b * c, x + a * c + b * s, z + a * s - b * c, x + a * c - b * s, z + a * s + b * c, x - a * c - b * s, z - a * s + b * c], [x, z, a, b, t]);
     } else { const q = []; let x = 0, z = 0; for (let i = 3; i < r.length; i += 2) { x += r[i]; z += r[i + 1]; q.push(x / 10, z / 10); } add(r[0], r[1] / 10, r[2], q, null); }
   }
+  // the street survey (data/houses.json): buildings that the map lacks come last, so no number changes; one that is gone keeps its number but has no walls
+  const survey = unpackHouses(D.houses); W.mapped = W.bld.length; W.houses = survey && { ...survey.houses }; W.planted = survey?.trees || [];
+  for (const q of survey?.add || []) { let ring = q.ring, rect = null; if (q.rect) { const [x, z, a, b, deg] = q.rect, t = deg * Math.PI / 180, c = Math.cos(t), s = Math.sin(t); rect = [x, z, a, b, t]; ring = [[-a, -b], [a, -b], [a, b], [-a, b]].flatMap(([u, v]) => [x + u * c - v * s, z + u * s + v * c]); } W.houses[W.bld.length] = q.parts; add(0, 2.8 * (q.parts[0].h?.length || 1), q.parts[0].h?.length || 1, ring, rect); }
   // the old Malagonlong bridge is closed to vehicles: its deck line, and one solid block from end to end
   const A = [2744.5, 1331.1], Z = [2765.1, 1436.6], ux = (Z[0] - A[0]) / 107.5, uz = (Z[1] - A[1]) / 107.5; W.old = [[...A, 0], [...Z, 0]];
   const bar = m => { const x = A[0] + ux * m, z = A[1] + uz * m; return [x + uz * 3.2, z - ux * 3.2, x + uz * 3.2 + ux * .5, z - ux * 3.2 + uz * .5, x - uz * 3.2 + ux * .5, z + ux * 3.2 + uz * .5, x - uz * 3.2, z + ux * 3.2]; };
@@ -96,6 +101,7 @@ export function build(D) {
   for (const [x, z, a] of [[-11.01, 162.94, -.526], [-28.06, 141.77, -.951], [-52.4, 124.16, -.951]]) boxes(x, z, a, [[-2.35, 2.35, -.95, .95]]); boxes(32.27, 193.94, -.829, [[.34, -1.36, 10.44, 1.13, 9.76, 3.85, -.34, 1.36]]); boxes(118.6, 28.7, .6807, [[-1.7, -1.3, .3, .7], [21.95, 22.4, -.25, .2]]);
   boxes(304.42, -25.5, -2.4674, [[5.2, 8.6, 2.6, 4.4], [-19.7, -13.2, -4.4, -2.6], [-12.2, -2.1, -4.4, -2.6], [-1.7, 4.7, -4.4, -2.6], [6.5, 7.9, -3.9, -3.1], [12.1, 25.5, 3.9, 4.2], [25.2, 25.5, 4.2, 14]]);
   for (const b of W.bld) { let x = 0, z = 0; for (let i = 0; i < b.ring.length; i += 2) { x += b.ring[i]; z += b.ring[i + 1]; } b.x = 2 * x / b.ring.length; b.z = 2 * z / b.ring.length; }
+  for (const i of survey?.gone || []) if (W.bld[i]) { W.bld[i].gone = true; W.bld[i].lot = W.bld[i].ring; W.bld[i].ring = W.solid[i] = []; W.bld[i].rect = null; }
   W.bldB = buckets(W.solid.length, i => { const r = W.solid[i]; let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let k = 0; k < r.length; k += 2) { a = Math.min(a, r[k]); c = Math.max(c, r[k]); b = Math.min(b, r[k + 1]); d = Math.max(d, r[k + 1]); } return [a - 3, b - 3, c + 3, d + 3]; });
   for (const e of W.old) e[2] = height(e[0], e[1]);
   return W;
