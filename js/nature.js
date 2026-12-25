@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { W, height, hash, wall, coverAt, clamp, smooth, river } from './world.js';
 import { Kit, hex } from './kit.js';
 import { city, TAKEN } from './city.js';
-import { kept, open, leafy, paved as decked, bedded } from './resort-ground.js';
+import { kept, open, leafy, paved as decked, bedded, gap } from './resort-ground.js';
 import { lit, Q } from './light.js';
 import { U } from './ground.js';
 import { planted } from './sights-chapels.js';
@@ -44,13 +44,15 @@ const marks = new Set(), paved = new Set(), spot = (x, z) => (x >> 1) * 65536 + 
 export const onMark = (x, z, r) => { if (patio(x, z)) return true; for (let j = -r; j <= r; j += 2) for (let i = -r; i <= r; i += 2) if (marks.has(spot(x + i, z + j))) return true; return false; };
 function bed(out, i, j, tree) { for (const [k, [m, s, x, z]] of bedded(i, j).entries()) if (m < 14 === tree) out.push(x, height(x, z) - .1, z, s, hash(k, x | 0) * 6.2832, hash(k, z | 0), .95, m); }   // gardens of the resorts
 const sown = (out, i, j, trees) => { for (const [x, z, m, s] of planted) if (m < 14 === trees && Math.floor(x / C) === i && Math.floor(z / C) === j) { const h = x * 37 + z * 11 | 0; out.push(x, height(x, z) - .06, z, s, hash(h, 7) * 6.2832, hash(h, 8), .95, m); } };   // the gardens of the landmarks
+// W.clear: ground [x, z, ...] whose trees and bushes are known: only what the landmarks and the survey put there stands on it
+export const cleared = (x, z) => W.clear?.some(r => gap(r, x, z) < 0);
 const grove = (x, z) => smooth(vn(x / 230 + 31, z / 230) * 2.2 - .55);
 function tall(i, j) {
   const out = [], f = (x, z, h) => {
     const r = hash(h, 3), q = hash(h, 4), t = hash(h, 5), c = coverAt(x, z), lawn = c === 2 && land(x, z) === 11, y0 = W.dem[clamp(Math.floor((z - W.z0) / W.pz), 0, W.dh - 1) * W.dw + clamp(Math.floor((x - W.x0) / W.px), 0, W.dw - 1)], high = smooth((y0 - 430) / 330), town = c === 4 ? smooth(1 - (Math.hypot(x, z) - 500) / 700) : 0;
     let p = [0, .97, .05, .02, mix(.26, .09, town), .04, 0][c]; const river = riverGap(x, z); if (river < 1.3 || patio(x, z) || open(x, z)) return; if (c === 1) p -= .5 * smooth(vn(x / 90, z / 90 + 57) * 5 - 3.7) * (1 - high); else if (river < 9 && c < 4) p = .8;
     else if (lawn) p = .1; else if (c === 2 || c === 3) for (const [a, b] of [[13, 0], [-13, 0], [0, 13], [0, -13]]) if (coverAt(x + a, z + b) === 1) { p = .5; break; }                             // tree lines along the edges of the fields
-    if (r > p) return; const g = grove(x, z), coco = (c === 1 ? mix(.24, .86, g) : c === 4 ? .34 : .55) * (1 - high) * (river < 9 ? .4 : 1) * (leafy(x, z) ? .12 : 1);
+    if (r > p || cleared(x, z)) return; const g = grove(x, z), coco = (c === 1 ? mix(.24, .86, g) : c === 4 ? .34 : .55) * (1 - high) * (river < 9 ? .4 : 1) * (leafy(x, z) ? .12 : 1);
     const m = q < coco ? pick(t, [1, .36], [2, .33], [3, .17], [0, .14]) : river < 10 && t < .5 ? 12 + (h & 1) : pick(t, [4, .17], [5, .15], [6, .12], [7, .15], [8, .15], [9, .13], [10, high ? .02 : .035], [11, .035], [12, high ? 0 : .04], [13, high ? 0 : .025]);
     const s = (m < 4 ? .84 : .74) + .42 * hash(h, 6) + high * .2; if (roadGap(x, z) < GAP[m] + (leafy(x, z) ? 4 : 0) || wall(x, z, false).d < ROOM[m] * s || onMark(x, z, ROOM[m] * s + 1.5) || decked(x, z) < ROOM[m] * s || W.planted?.some(p => Math.hypot(p[0] - x, p[1] - z) < 14)) return; out.push(x, height(x, z) - .1, z, s, hash(h, 7) * 6.2832, hash(h, 8), c === 1 ? .55 : .9, m);
   };
@@ -61,7 +63,7 @@ function tall(i, j) {
 function short(i, j) {
   const out = [], put = (x, z, h, m, s, shade) => out.push(x, height(x, z) - .06, z, s, hash(h, 7) * 6.2832, hash(h, 8), shade, m);
   rows(i, j, 4.1, 77, 2, (x, z, h) => {
-    const c = land(x, z), r = hash(h, 3), t = hash(h, 4), road = roadGap(x, z); if (c > 6 && c < 11 || road < 1.7 || riverGap(x, z) < .3) return; const side = road < 11 ? 1 - Math.abs(road - 4.5) / 9 : 0, clump = vn(x / 19, z / 19 + 9), w = c ? wall(x, z, false).d : 9; if (w < .7 || onMark(x, z, 2) || decked(x, z) < 1 || wall(x, z, 'hard').d < .15) return; if (open(x, z)) { if (r < .1 && clump > .45) put(x, z, h, 19, .4 + .35 * hash(h, 6), .95); return; }
+    const c = land(x, z), r = hash(h, 3), t = hash(h, 4), road = roadGap(x, z); if (c > 6 && c < 11 || road < 1.7 || riverGap(x, z) < .3 || paved.has(spot(x, z)) || cleared(x, z)) return; const side = road < 11 ? 1 - Math.abs(road - 4.5) / 9 : 0, clump = vn(x / 19, z / 19 + 9), w = c ? wall(x, z, false).d : 9; if (w < .7 || onMark(x, z, 2) || decked(x, z) < 1 || wall(x, z, 'hard').d < .15) return; if (open(x, z)) { if (r < .1 && clump > .45) put(x, z, h, 19, .4 + .35 * hash(h, 6), .95); return; }
     if (w < 3.4 && c !== 1 || w < 2.2) { if (r < (c === 5 ? .1 : .34)) put(x, z, h, pick(t, [20, .3], [21, .3], [17, .14], [18, .1], [15, .1], [14, .06]), .75 + .4 * hash(h, 6), .9); return; }
     if (r > [0, .34 + .6 * side, .06 + .4 * side, .015 + .25 * side, .10, .03, 0][c] || c === 11) return; const m = clump > .62 && road > 2.6 && w > 2.4 && hash(h, 9) < .62 ? (h & 1 ? 14 : 16) : pick(t, [15, .24], [17, .28], [18, .2], [19, c === 1 ? .1 : .4], [0, 0]);
     put(x, z, h, m, (m === 14 || m === 16 ? .8 : .62) + .55 * hash(h, 6), c === 1 ? .6 : .95);
@@ -187,8 +189,8 @@ function layRings(up) {
 export const housed = (x, z) => { const w = wall(x, z); return w.d < 0 && w.i < W.bld.length && !TAKEN.has(w.i); };                    // inside an ordinary house: garden plants of the landmarks must not stand there
 export function initNature(max, r) {
   W.bld.forEach((b, i) => { if (!b.lot) return; const xs = b.lot.filter((_, k) => !(k & 1)), zs = b.lot.filter((_, k) => k & 1), at = (l, s) => { const lo = Math.min(...l); return lo + (Math.max(...l) - lo) * s; };   // where a house was pulled down the lot goes wild
-    for (let k = 0; k < 4; k++) { const x = at(xs, hash(i, k)), z = at(zs, hash(k + 40, i)); if (wall(x, z, false).d > 1.3 && roadGap(x, z) > 1.6 && riverGap(x, z) > 2) planted.push([x, z, [18, 15, 18, 17, 14][k % 5], .45 + hash(i, k + 80) * .4]); } });
-  planted.push(...growth(), ...(W.planted || []).filter(p => p[2] > 13));      // bananas and shrubs have no trunk to run into
+    for (let k = 0; k < 4; k++) { const x = at(xs, hash(i, k)), z = at(zs, hash(k + 40, i)); if (wall(x, z, false).d > 1.3 && roadGap(x, z) > 1.6 && riverGap(x, z) > 2 && !cleared(x, z)) planted.push([x, z, [18, 15, 18, 17, 14][k % 5], .45 + hash(i, k + 80) * .4]); } });
+  planted.push(...growth().filter(([x, z]) => !cleared(x, z)), ...(W.planted || []).filter(p => p[2] > 13));      // bananas and shrubs have no trunk to run into
   for (const list of [planted, W.planted || []]) list.splice(0, list.length, ...list.filter(([x, z]) => !housed(x, z) && roadGap(x, z) > 0));
   renderer = r; const L = Q.low, p = new THREE.Vector3(); for (const o of city.sights) { o.updateMatrixWorld(true); o.traverse(m => { const P = m.geometry?.attributes.position; if (P && !m.isInstancedMesh) for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); marks.add(spot(p.x, p.z)); } }); } for (const [x, z] of W.bare || []) { marks.add(spot(x, z)); paved.add(spot(x, z)); } for (const [x, z] of W.apron || []) paved.add(spot(x, z)); [R0, R1, LOW, CAST] = L ? [0, 75, 60, 40] : [32, 150, 100, 60]; buildModels(); drawPlants(r);
   const fade = (a, b, c, d) => ({ uFade: { value: new THREE.Vector4(a, b, c, d) } }), m0 = leafMaterial('plant', fade(-2, -1, R0 * .86, R0)), m1 = leafMaterial('plant', fade(L ? -2 : R0 * .76, L ? -1 : R0 * .86, R1 * .9, R1), true), l0 = leafMaterial('plant', fade(-2, -1, LOW * .5, LOW * .6)), l1 = leafMaterial('plant', fade(L ? -2 : R0 * .76, L ? -1 : R0 * .86, LOW * .88, LOW), true), cast = leafShadow(fade(-2, -1, 1e8, 1e9));

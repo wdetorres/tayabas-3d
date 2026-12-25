@@ -10,7 +10,7 @@ import { plans, under, fenced, atDoor } from './city.js';
 import { isSurveyed } from './houses.js';
 import { solidMaterial, gone } from './facade.js';
 import { paved, yard } from './resort-ground.js';
-import { trunks, plant, onMark, riverGap, roadGap } from './nature.js';
+import { cleared, trunks, plant, onMark, riverGap, roadGap } from './nature.js';
 import { addParked, removeParked } from './vehicles.js';
 import { placePeople } from './people.js';
 import { lit, Q, AIR } from './light.js';
@@ -81,7 +81,7 @@ function* marking(o) {                                        // in steps: a hig
   yield; for (const s of schools.get(o.id) || []) if (o.c < 6) { add(s - 48, 1, 'school'); add(s + 48, -1, 'school'); }
   if (o.c < 4) for (let s = 20, last = -99; s < o.len - 20; s += 6) { const a = along(o, s - 14), b = along(o, s + 14), t = a[2] * b[3] - a[3] * b[2]; if (Math.abs(t) > .55 && s - last > 70) { last = s; add(s - 42, 1, t > 0 ? 'right' : 'left'); add(s + 42, -1, t > 0 ? 'left' : 'right'); yield; } }
   if (o.c < 3 && o.len > 150) for (const [s, e] of [[26, 1], [o.len - 26, -1]]) { const [x, z] = along(o, s), l = level(x, z); if (e > 0 || !o.one) add(s, e, l > 2 ? 20 : l || o.c > 1 ? 40 : 60); }
-  if (o.c > 2 && o.c < 6 && o.len > 70 && hash(o.id, 260) < .5) for (const e of [1, -1]) { const p = along(o, e > 0 ? o.len : 0), h = nearestRoad(p[0], p[1], 4, 2); if (h && (e > 0 || !o.one)) add(e > 0 ? o.len - h.way.hw - 3.2 : h.way.hw + 3.2, e, 'stop'); }
+  if (o.c > 2 && o.c < 6 && o.len > 70 && hash(o.id, 260) < .5) for (const e of [1, -1]) { const p = along(o, e > 0 ? o.len : 0), h = nearestRoad(p[0], p[1], 4, 2); if (h && (e > 0 || !o.one) && !cleared(p[0], p[1])) add(e > 0 ? o.len - h.way.hw - 3.2 : h.way.hw + 3.2, e, 'stop'); }
   signs.set(o.id, m); return m;
 }
 function near(o, s, e, half) { const k = Math.round(s / STEP), p = poleAt(o, k), g = globeAt(o, Math.round((s - 21) / STEP)); return p && p.e === e && Math.abs(p.s - s) < half + .4 || g && g.kind < 5 && g.e === e && Math.abs(g.s - s) < half + .3; }
@@ -155,7 +155,7 @@ const good = (x, z, o, off, room) => { if (wall(x, z, false).d < room) return fa
 const panels = new Map(), own = f => [f.x, f.z];
 function panelAt(o, k, e) {
   const key = (o.id * 8192 + k) * 2 + (e > 0); let p = panels.get(key); if (p !== undefined) return p; p = null; const s = k * EDGE;
-  if (k > 0 && s + EDGE < o.len - 1) { const m = spot(o, s + 1, e, 3.6), n = wall(m.x, m.z, false), q = wallAt(o.id, s + 1, e), l = q < 0 ? n.i >= 0 && n.i < W.bld.length && n.d < 13 && lot(n.i, o, m.x, m.z) : seen(o, q); if (l && !marksOf(o).some(q => q.what === 'shed' && q.e === e && Math.abs(q.s - s - 1) < 4.2) && bayAt(o, Math.floor((s + 1) / BAY), e)?.kind !== 'tent' && !(q >= 0 && fenced(...own(spot(o, s + 1, e, l.off)), 1.8))) { const A = spot(o, s, e, l.off), B = spot(o, s + EDGE, e, l.off), L = Math.hypot(A.x - B.x, A.z - B.z); if (L > 1.2 && L < 3.2 && good(A.x, A.z, o, l.off, l.room) && good(B.x, B.z, o, l.off, l.room) && wall((A.x + B.x) / 2, (A.z + B.z) / 2, false).d > .3) p = { A, B, l, own: q < 0 ? n.i : -1 - q, s, k, e, o }; } }
+  if (k > 0 && s + EDGE < o.len - 1) { const m = spot(o, s + 1, e, 3.6), n = wall(m.x, m.z, false), q = wallAt(o.id, s + 1, e), l = q < 0 ? !cleared(m.x, m.z) && n.i >= 0 && n.i < W.bld.length && n.d < 13 && lot(n.i, o, m.x, m.z) : seen(o, q); if (l && !marksOf(o).some(q => q.what === 'shed' && q.e === e && Math.abs(q.s - s - 1) < 4.2) && bayAt(o, Math.floor((s + 1) / BAY), e)?.kind !== 'tent' && !(q >= 0 && fenced(...own(spot(o, s + 1, e, l.off)), 1.8))) { const A = spot(o, s, e, l.off), B = spot(o, s + EDGE, e, l.off), L = Math.hypot(A.x - B.x, A.z - B.z); if (L > 1.2 && L < 3.2 && good(A.x, A.z, o, l.off, l.room) && good(B.x, B.z, o, l.off, l.room) && wall((A.x + B.x) / 2, (A.z + B.z) / 2, false).d > .3) p = { A, B, l, own: q < 0 ? n.i : -1 - q, s, k, e, o }; } }
   panels.set(key, p); return p;
 }
 const up = f => [f.x, height(f.x, f.z), f.z], leafy = (f, r) => f.seed % 3 ? [20, f.h * (.85 + .3 * r)] : [15, f.h * (.5 + .16 * r)];   // a hedge of croton or of a green shrub: model, size
