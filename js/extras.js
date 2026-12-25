@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { W, height, hash } from './world.js';
 import { lit, Q } from './light.js';
 import { SURF } from './surfaces.js';
-import { roadAt, paving } from './roads.js';
+import { roadAt, raised, walkOf } from './roads.js';
 import { bridgeMeshes } from './bridges.js';
 import { boulders, pools } from './sights-river.js';
 
@@ -87,11 +87,11 @@ function* buildKerb(c, road) {
   const D = (i, j) => F[j * (n + 1) + i]?.d ?? 9, pos = [], nb = [], idx = [], put = (p, o, y, a) => { pos.push(p.x + p.nx * o, p.y + y, p.z + p.nz * o); nb.push(...a); }, spot = (x, z) => { const e = .15, a = roadAt(W, x + e, z, own)?.d ?? 9, b = roadAt(W, x - e, z, own)?.d ?? 9, f = roadAt(W, x, z + e, own)?.d ?? 9, g = roadAt(W, x, z - e, own)?.d ?? 9, l = Math.hypot(a - b, f - g) || 1; return { x, z, nx: (a - b) / l, nz: (f - g) / l, y: height(x, z) }; };
   for (let j = 0; j < n; j++) {
     for (let i = 0; i < n; i++) {
-      const v = [D(i, j), D(i + 1, j), D(i + 1, j + 1), D(i, j + 1)], w = F[j * (n + 1) + i]?.way; if (!w || !paving(w, x0, z0).walk || W.flush?.some(([x, z, r]) => Math.hypot(x0 + i * s - x, z0 + j * s - z) < r)) continue; const cut = [], C = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]];
+      const v = [D(i, j), D(i + 1, j), D(i + 1, j + 1), D(i, j + 1)], w = F[j * (n + 1) + i]?.way; if (!w || W.flush?.some(([x, z, r]) => Math.hypot(x0 + i * s - x, z0 + j * s - z) < r)) continue; const cut = [], C = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]];
       for (let e = 0; e < 4; e++) { const a = v[e], b = v[(e + 1) % 4]; if (a < 0 !== b < 0) { const t = a / (a - b), A = C[e], B = C[(e + 1) % 4]; cut.push([x0 + (A[0] + (B[0] - A[0]) * t) * s, z0 + (A[1] + (B[1] - A[1]) * t) * s]); } }
       for (let e = 0; e + 1 < cut.length; e += 2) {
-        let a = spot(...cut[e]), b = spot(...cut[e + 1]); if ((b.x - a.x) * a.nz - (b.z - a.z) * a.nx > 0) [a, b] = [b, a]; const k = pos.length / 3, low = hash(Math.round(a.x / 5), Math.round(a.z / 5)) < .16 ? .035 : .13, o = roadAt(W, a.x, a.z, q => own(q) || q === w), t = o && o.d < 2.6 ? roadAt(W, a.x, a.z, q => own(q) || q !== w) : null, bend = t && Math.abs(o.ux * t.uz - o.uz * t.ux) > .5, U = [0, 127, 0, bend ? 125 : 126];                     // 126 tells the shader that this is the kerb itself, 125 the same at a corner
-        for (const p of [a, b]) { const f = [p.nx * -100, 70, p.nz * -100, 126], g = [p.nx * 100, 70, p.nz * 100, 126]; put(p, 0, -.06, f); put(p, .012, low - .012, f); put(p, .03, low, U); put(p, 1.44, low - .01, U); put(p, 1.45, low - .02, g); put(p, 1.46, -.3, g); }
+        let a = spot(...cut[e]), b = spot(...cut[e + 1]); if ((b.x - a.x) * a.nz - (b.z - a.z) * a.nx > 0) [a, b] = [b, a]; const k = pos.length / 3, low = hash(Math.round(a.x / 5), Math.round(a.z / 5)) < .16 ? .035 : .13, o = roadAt(W, (a.x + b.x) / 2 + a.nx * .1, (a.z + b.z) / 2 + a.nz * .1, own), U = [0, 127, 0, 126]; if (!o || !raised(o.edge)) continue; const wide = walkOf(o.edge);                     // 126 tells the shader that this is the kerb itself
+        for (const p of [a, b]) { const f = [p.nx * -100, 70, p.nz * -100, 126], g = [p.nx * 100, 70, p.nz * 100, 126]; put(p, 0, -.06, f); put(p, .012, low - .012, f); put(p, .03, low, U); put(p, wide - .01, low - .01, U); put(p, wide, low - .02, g); put(p, wide + .01, -.3, g); }
         for (let q = 0; q < 5; q++) idx.push(k + q, k + 6 + q, k + q + 1, k + q + 1, k + 6 + q, k + 7 + q);
       }
     }

@@ -1,6 +1,7 @@
 // The city as numbers: ground height, roads, rivers, buildings, barangays. No drawing here.
 // Metres; x east, z south, y up. Origin is the church plaza (14.0256 N, 121.5913 E).
 import { unpackHouses } from './housetext.js';
+import { stretches } from './roads.js';
 export const LO = 121.5913, LA = 14.0256, KX = 108021.95, KY = 110638.86;
 export const CLASS = ['Highway', 'Primary road', 'Secondary road', 'Tertiary road', 'Local road', 'Residential street', 'Service road', 'Farm track', 'Footpath'];
 export const PATH = 8;
@@ -42,11 +43,18 @@ export function build(D) {
   W.barangays = D.barangays; W.footprints = D.footprints;
 
   // roads: one row per street, split into straight pieces. Quezon Avenue is mapped with four lanes and has two
-  const HALF = { 64: 4.6, 2047: 5.4, 2118: 4.6 };
+  // the others as they were seen: the lanes that are narrower than the map says, and the streets that are wider, as far as the houses beside them leave room
+  const HALF = { 64: 4.6, 2047: 5.4, 2118: 4.6, 122: 1.25, 279: 2.25, 306: 2.4, 809: 2.4, 810: 2.25, 834: 2.4, 1089: 1.5, 1112: 1.5, 1440: 1.5, 1441: 2.25, 1442: 2, 1443: 2, 1444: 2, 1445: 2, 1450: 2.25, 1705: 2, 2441: 1.75, 2520: 1.6, 2552: 2, 2651: 2.1, 2690: 2,
+    55: 3.35, 110: 3.7, 118: 2.7, 125: 2.7, 134: 2.7, 258: 2.7, 259: 2.7, 262: 2.7, 297: 2.65, 907: 2.7, 1607: 3.2 };
   const names = D.roads[0]; let n = 0;
   W.ways = D.roads.slice(1).map((r, id) => {
-    const p = new Float32Array((r.length - 6)); let x = 0, z = 0, y = 0;
-    for (let i = 6, k = 0; i < r.length; i += 3) { x += r[i]; z += r[i + 1]; y += r[i + 2]; p[k++] = x / 10; p[k++] = z / 10; p[k++] = block(x / 10, z / 10, y / 10); }
+    let x = 0, z = 0, y = 0, s = 0, p = []; const cuts = stretches(id).map(q => q.to);
+    for (let i = 6; i < r.length; i += 3) {
+      x += r[i]; z += r[i + 1]; y += r[i + 2]; const b = [x / 10, z / 10, block(x / 10, z / 10, y / 10)], a = p.slice(-3), L = i > 6 ? Math.hypot(b[0] - a[0], b[1] - a[1]) : 0;
+      for (const c of cuts) if (c > s + 1 && c < s + L - 1) { const t = (c - s) / L; p.push(...a.map((v, k) => v + (b[k] - v) * t)); }                                       // a corner where the pavement changes
+      p.push(...b); s += L;
+    }
+    p = new Float32Array(p);
     const walk = id === 2563 || id === 2564, way = { id, c: walk ? 8 : r[0], name: names[r[1]], hw: walk ? .75 : HALF[id] ?? r[2] / 20, one: r[3], bridge: r[4], paved: r[5], p, first: n, len: 0 }; n += p.length / 3 - 1; return way;
   });
   // a main-road bridge is as wide as the road that meets it, or the outer lane would run off the end of the deck

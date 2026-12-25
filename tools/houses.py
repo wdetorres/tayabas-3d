@@ -222,6 +222,7 @@ def fence_piece(q, kind=''):                        # a garden wall or fence tha
     if q('bamboo') and not q('wall'): return [['bam', 0, 1, 0, h, tail(q.col('own'))]]
     return [['wall', 0, 1, 0, h, tail(c or '#a9a598', mat if mat not in ('glass', 'tiles', None) else '')]]
 
+FENCE = ('wall', 'iron', 'bam', 'gate')
 HEAD = re.compile(r"^(?:(behind it|above it|below it|below|under it)[: ]+)?(.*?)\s*(?<![\w#.])(\d*\.?\d+)(?! ?m? high)(?:\s*m\b)?\s*(.*)$")
 def one_item(text, H, fl, sub=False):
     """-> dict(rel, w (metres or None), p pieces, y yard pieces, kind, gap: nothing to see)"""
@@ -573,7 +574,7 @@ def metres(q, d):                                   # a depth said in a phrase
     m = re.search(r'(?<![\w#.])(\d?\.\d+|\d)(?! ?(?:x|m? high|floors?|storeys?|windows?|small|posts|of))\b', re.sub('#[0-9a-f]{6}', '', q.text)); return float(m[1]) if m else d
 class Part:
     def __init__(s, rec, n, L, gap, letters, tag):
-        s.rec, s.n, s.L, s.gap, s.letters, s.tag = rec, n, L, gap, letters, tag; s.H = heights(rec, n); s.w = {}; s.y = {}; s.x = []; s.o = {}; s.age = 0; s.k = GROUND.get(rec.get('ground'), rec.get('ground') or 'home'); s.k = s.k if s.k in GROUNDS else 'home'; s.trim = colour(str(rec.get('trim') or '').lower()) if rec.get('trim') else None
+        s.rec, s.n, s.L, s.gap, s.letters, s.tag = rec, n, L, gap, letters, tag; s.H = heights(rec, n); s.w = {}; s.y = {}; s.x = []; s.gates = []; s.o = {}; s.age = 0; s.k = GROUND.get(rec.get('ground'), rec.get('ground') or 'home'); s.k = s.k if s.k in GROUNDS else 'home'; s.trim = colour(str(rec.get('trim') or '').lower()) if rec.get('trim') else None
     def put(s, k, fl, *pieces):
         if k in s.L and 0 <= fl < s.n: s.w.setdefault(k, {}).setdefault(fl, []).extend(pieces)
     def where(s, text):                             # the walls a phrase means
@@ -706,10 +707,13 @@ class Part:
         ks = s.where(whole)
         if re.search(r'side wall|party wall|end wall|gable wall|(upper|lower|rear|back|house|outer|bare|north|south|east|west|left|right) wall|walls? (of|in|with|up)|firewall|(blank|bare|plain|tall|stained|unpainted|raw)[\w -]* wall', t) and not re.search(r'fence|gate|garden|yard|boundary', t): return s.x_side(q, t, whole)
         if (tall(q) or 0) >= 5: return 'note'          # the house itself
-        if s.y: return 'ok'
+        if re.search(r'gate ?-?house', t): return 'note'
+        if s.y if not re.search(r'fence|picket|\bgates?\b|(low|front|garden|yard|boundary) wall', t) else any(p[0] in FENCE for v in s.y.values() for p in v): return 'ok'
         for k in ks:
             L = s.L[k]; a, b = s.span(whole, k)
-            if re.search(r'\bgates?\b|gateway', t) and 'fence' not in t and 'wall' not in t: m = b - a if re.search('full width|whole|along', whole) else metres(q, 2.4); c = q.col('door', 'own', 'grille', 'board'); u = (b + a) / 2; p = [['gate', max(0, u - m / 2), min(L, u + m / 2), 0, 1.8, tail(c or '#4a4744', bar_style(q, 'bars') if q(*GRILLE) else 'solid')]]
+            if re.search(r'\bgates?\b|gateway', t) and 'fence' not in t and 'wall' not in t:
+                if re.search(r'gate ?-?(posts?|piers?|lamps?)', t): return 'note'
+                m = b - a if re.search('full width|whole|along', whole) else metres(q, 2.4); c = q.col('door', 'own', 'grille', 'board'); u = (b + a) / 2; p = [['gate', max(0, u - m / 2), min(L, u + m / 2), 0, 1.8, tail(c or '#4a4744', bar_style(q, 'bars') if q(*GRILLE) else 'solid')]]; s.gates.append((k, p[0])); continue
             else: p = [[i[0], a, b, *i[3:]] for i in fence_piece(Look(whole))]
             s.yard(k, p)
         return 'ok'
@@ -796,8 +800,10 @@ class Part:
         return ' '.join(own if w == named[0] else w for w in text.split() if w not in DARKER | LIGHTER) if same(colour(named[0])) else text
     # what the record says, in order: openings, then extras, signs, yard, colours
     def build(s, share=None, last=True, first=True):
-        r, n = s.rec, s.n; s.signs, s.gable, s.raw, s.faced, said = [], None, 0, {}, str(r.get('yard') or '').lower(); m = re.search(r'(?<![\w#.])(\d+\.?\d*)', re.sub(r'#[0-9a-f]{6}|\d\.?\d* ?(m )?high', '', said)); s.away = float(m[1]) if m else .3 if 'none' in said or 'edge' in said else 1
-        back = min(s.away - s.gap.get('f', 9), 3.5, s.L.get('r', 8) * .35) if m else 0; s.back = round(back, 1) if back > .4 else 0; s.gap['f'] = s.gap.get('f', 1) + s.back      # the outline comes from the air and holds the eaves too: a wall seen further from the street stands back
+        r, n = s.rec, s.n; s.signs, s.gable, s.raw, s.faced, s.back, said = [], None, 0, {}, {}, str(r.get('yard') or '').lower(); how = said or str(r.get('house yard') or '').lower(); m = re.search(r'(?<![\w#.])(\d+\.?\d*)', re.sub(r'#[0-9a-f]{6}|\d\.?\d* ?(m )?(high|gate)|gate \d\.?\d*', '', how)); s.away = float(m[1]) if m else .3 if 'none' in how or 'edge' in how else 1
+        reach = max([.6 if re.search('gable|hip', str((r.get('roof') or {}).get('form') or 'gable')) else 0] + [metres(Look(t), 0) for t in map(str, r.get('extras') or []) if re.search(r'canopy|awning|lean-to|eave', t) and not re.search(r'upper|door|entrance|side', t)]) if m or not how else 0
+        for k, d in s.L.items():                        # the outline comes from the air and holds eaves and canopies too: a wall seen further from the street, or that would hang them over the carriageway, or that the camera car would have scraped, stands back
+            g = s.gap.get(k, 9); far = max(s.away if m else 0, min(reach, 1.8)) if k == 'f' else 0; cam = s.cams.get(k); back = max(far - g, cam[1] + (.2 if k != 'f' else clamp(s.away, .4, 3) if m else .4) - cam[0] if cam else 0); back = min(back, 5, s.L.get('r' if k in 'fb' else 'f', 8) * (.4 if k == 'f' else .25)); s.back[k] = round(back, 1) if back > .4 else 0; s.gap[k] = g + s.back[k]
         for k, fls in s.faces.items():
             if k not in s.L: COUNT['faces lost'] += 1; continue
             s.w.setdefault(k, {})
@@ -815,7 +821,8 @@ class Part:
             if not got: UNKNOWN['extra'].append((s.tag, t))
         for g in r.get('signs') or []:
             if isinstance(g, dict): s.signs.append((float(g.get('wide') or 1.6), float(g.get('high') or .6), colour(str(g.get('color') or '#d8d4c8').lower()) or '#d8d4c8', str(g.get('where') or '')))
-        s.place_signs(); s.garden(said); out = {}
+        s.place_signs(); s.garden(said); s.hang_gates(); out = {}
+        if re.search(r'\bpaved|cement|concrete|tiled|asphalt|\bcourt', said) and not re.search(r'garden|grass|earth|gravel|soil|lawn', said): s.x.append('paved')        # js/ground.js: the concrete runs on behind the fence
         if share: out['s'] = share
         out['h'] = [round(h, 2) for h in s.H]; low = made(r.get('lower'), 'plaster #b8b2a4'); out['m'] = [low] + [made(r.get('upper') if isinstance(r.get('upper'), dict) else r.get('lower'), low)] * (n - 1)
         for i, (mat, c) in s.faced.items(): out['m'][i] = f"{mat or out['m'][i].split()[0]} {c or out['m'][i].split()[1]}"
@@ -824,7 +831,7 @@ class Part:
         roof_of(r, n, s.L['f'], out)
         if s.raw or r.get('state') == 'under construction': out['roof'] += '' if ' raw' in out['roof'] else ' raw'
         if s.trim and 't' not in s.o: out['t'] = s.trim
-        if s.back: out['in'] = [s.back]
+        if any(s.back.values()): out['in'] = [s.back.get(k, 0) for k in ('frbl' if any(s.back.get(k) for k in 'rbl') else 'f')]
         out.update(s.o); out['age'] = round(clamp({'fresh': .15, 'worn': .5, 'old': .75, 'ruin': .95, 'under construction': .3}.get(r.get('state'), .5) + s.age, .05, .95), 1)
         if r.get('state') in ('ruin', 'under construction'): out['state'] = 'ruin' if r['state'] == 'ruin' else 'works'
         if s.k != 'home': out['k'] = s.k
@@ -857,6 +864,20 @@ class Part:
             m = clamp(float(door[1] or 2.2), .9, L * .7) if door else 0; g_ = Look(door[0]) if door else None; o = re.sub(r'(and |with )?' + re.escape(door[0]), '', own) if door else own
             s.yard('f', [[i[0], 0, L - m, *i[3:]] for i in (fence_piece(Look(o)) if wall else [])] + ([['gate', L - m, L, 0, 2 if 'high' in own else 1.7, tail(g_.own or g_.col('grille', 'board') or '#4a4744', bar_style(g_, 'bars') if g_(*GRILLE) else 'solid')]] if door else []))
         elif re.search(r'behind (a |an |the )?[\w -]*(fence|wall|gate|hedge)|fence', said) and not any(p[0] in ('wall', 'iron', 'bam') for v in s.y.values() for p in v): s.yard('f', [[i[0], 0, L * (.68 if L > 5 else .6), *i[3:]] for i in fence_piece(q)] + ([['gate', L * .7, L * .98, 0, 1.6, ' #4a4744 bars']] if L > 4 else []))
+    def hang_gates(s):                              # a gate named beside the openings goes into the fence of that side; without one it gets a wall on both sides, so that it does not stand alone in the yard
+        on = lambda k: [(w, v) for (w, _), v in s.y.items() if w == k and any(p[0] in FENCE for p in v)]
+        for k, g in s.gates:
+            L = s.L[k]
+            if any(p[0] == 'gate' for _, v in on(k) for p in v) or any('gate' in str(t) for f, w in s.faces.items() if f == k for v in w.values() for t in v): continue
+            if on(k): s.cut_gate(on(k)[0][1], g); continue
+            low = s.rec.get('lower'); c = low.get('color') if isinstance(low, dict) else None
+            s.yard(k, [['wall', a, b, 0, 1.6, tail(c or '#a9a598')] for a, b in ((0, g[1]), (g[2], L)) if b - a > .3 and s.away >= 1] + [g])
+        L = s.L['f']                                # and no front yard is closed all along
+        for (k, d), v in s.y.items():
+            F = [p for p in v if p[0] in FENCE and p[3] < .3]
+            if k == 'f' and d > .7 and L > 4 and F and all(p[0] in ('wall', 'iron') for p in F) and sum(p[2] - p[1] for p in F) > .95 * L: c = next((m[0] for p in v if p[0] == 'iron' for m in [re.search('#[0-9a-f]+', p[5])] if m), '#4a4744'); s.cut_gate(v, ['gate', L * .72, L * .72 + 1.1, 0, 1.8, f' {c} bars'])
+    def cut_gate(s, v, g):
+        top = max(p[4] or 0 for p in v if p[0] in FENCE); v[:] = [q for p in v for q in ([p] if p[0] not in FENCE or p[2] <= g[1] or p[1] >= g[2] else [[p[0], a, b, *p[3:]] for a, b in ((p[1], g[1]), (g[2], p[2])) if b - a > .3])] + [[*g[:4], clamp(top, 1.2, 2.2), g[5]]]
     def lines(s, k):
         fl = s.w[k]; out = []
         for i in range(max(list(fl) or [0]) + 1): out.append('; '.join(say(p, s.L[k]) for p in clear([low(p, s.H[i]) for p in tidy(fl.get(i, []), s.L[k])])))
@@ -887,7 +908,7 @@ def share_of(parts, W, walls, at):                  # parts as pieces of the fro
     total = sum(g[1] for g in got); u = 0; out = []
     for p, v, _, _ in got: out.append((p, [round(u * 100), round((u + v / total) * 100)])); u += v / total
     out[-1][1][1] = 100; return out
-def inherit(p, r): q = {k: v for k, v in r.items() if k not in ('parts', 'front', 'extras', 'signs', 'shop', 'half', 'with', 'yard')}; q.update({k: v for k, v in p.items() if v is not None}); return q
+def inherit(p, r): q = {k: v for k, v in r.items() if k not in ('parts', 'front', 'extras', 'signs', 'shop', 'half', 'with', 'yard')}; q.update({k: v for k, v in p.items() if v is not None}); q['house yard'] = r.get('yard'); return q
 def slice_front(fr, a, b, W):                       # the items of a whole front that belong to the share a..b, by their middle
     out = {}
     for fl, items in fr.items():
@@ -904,6 +925,14 @@ def side_gap(P, M, w):                              # free metres before a wall 
     for d, r, (dist, px, pz, *_ ) in M.near(w['mx'], w['mz'], 30):
         k = (px - w['mx']) * w['nx'] + (pz - w['mz']) * w['nz']
         if k > .3 * dist: best = min(best, max(.15, k - r['hw'] - .1))
+    return best
+def seen_from(M, w):                                 # how near the wall line the street pictures were taken: metres from the wall as the map has it, and half the street the camera car drove in the middle of
+    best = None
+    for x, z in M.cams:
+        n = (x - w['x']) * w['nx'] + (z - w['z']) * w['nz']; u = (x - w['x']) * w['tx'] + (z - w['z']) * w['tz']
+        if -2 < u < w['L'] + 2 and -4 < n < 5 and (best is None or n < best[0]):
+            d = next((d for d in M.near(x, z, 12)), None)
+            if d and d[0] < 4.2 and (d[2][1] - w['x']) * w['nx'] + (d[2][2] - w['z']) * w['nz'] > 0: best = n, min(d[1]['hw'], 2.6)
     return best
 def street_first(r, M):
     F = r.get('front') or []; a = [f for f in F if M.lines(f.get('face'))]; return dict(r, front=a + [f for f in F if f not in a]) if F and a and F[0] not in a else r
@@ -929,12 +958,15 @@ def convert(tag, recs, P, M):
     for o in recs[1:]:                              # sides only another record has seen
         for i, fl in faces(o, P, M).items():
             if i not in F and not any(i in f for f in PF): F[i] = fl
-    letters = P.letters(at); by = {id(w): k for k, w in letters.items()}; name = lambda i: by.get(id(P.walls[i])); W = letters['f']['L']; gap = {k: side_gap(P, M, w) for k, w in letters.items()}
+    letters = P.letters(at); by = {id(w): k for k, w in letters.items()}; name = lambda i: by.get(id(P.walls[i])); W = letters['f']['L']; gap = {k: side_gap(P, M, w) for k, w in letters.items()}; cams = {k: c for k, w in letters.items() for c in [seen_from(M, w)] if c}
     def find(text):
-        lines = M.lines(text); return [k for k, w in letters.items() if lines and k in 'frbl' and min(on_line(l['p'], w['mx'], w['mz'])[0] for l in lines) < 25 and k == name(pick_wall(P, M, text, None, set(), False))] if lines else []
+        lines = M.lines(text)
+        if lines: return [k for k, w in letters.items() if k in 'frbl' and min(on_line(l['p'], w['mx'], w['mz'])[0] for l in lines) < 25 and k == name(pick_wall(P, M, text, None, set(), False))]
+        m = re.search(r'\b(north-?east|north-?west|south-?east|south-?west|north|south|east|west|[ns][ew]?|[ew]) (side|end wall|wall|fire ?wall|flank|gable)', text.lower()); w = m and m[1].replace('-', ''); c = w and COMPASS[w.upper() if len(w) < 3 else w[0].upper() + (w[5].upper() if len(w) > 5 else '')]
+        return [max((k for k in letters if k in 'frbl'), key=lambda k: letters[k]['nx'] * c[0] + letters[k]['nz'] * c[1])] if c else []
     if not r.get('extras'): r = dict(r, extras=next((o['extras'] for o in recs[1:] if o.get('extras')), []))
     if not r.get('roof'): r = dict(r, roof=next((o['roof'] for o in recs[1:] if o.get('roof')), None))
-    todo = [(inherit(p, r), s, PF[parts.index(p)]) for p, s in share_of(parts, r.get('wide'), P.walls, at)] if len(parts) > 1 else [(dict(inherit(parts[0], r), **{k: r[k] for k in ('extras', 'signs', 'shop') if r.get(k)}) if parts else r, None, PF[0] if parts and PF[0] else F)]; out = []
+    todo = [(inherit(p, r), s, PF[parts.index(p)]) for p, s in share_of(parts, r.get('wide'), P.walls, at)] if len(parts) > 1 else [(dict(inherit(parts[0], r), **{k: r[k] for k in ('extras', 'signs', 'shop') if r.get(k)}) if parts else r, None, PF[0] if parts and PF[0] else F)]; out, even = [], []
     for i, (p, s, own) in enumerate(todo):
         first, last = i == 0, i == len(todo) - 1; got = collections.OrderedDict(); k_ = (s[1] - s[0]) / 100 if s else 1
         for w, fl in own.items():
@@ -948,12 +980,17 @@ def convert(tag, recs, P, M):
                     cut = slice_front(fl, s[0] / 100, s[1] / 100, W) if k == 'f' else slice_front(fl, 1 - s[1] / 100, 1 - s[0] / 100, W) if k == 'b' else fl
                     if cut and not any(name(x) == k for x in own): got[k] = cut
             if i == 0 or not p.get('extras') or not r.get('front'): p = dict(p, extras=(p.get('extras') or []) + ((r.get('extras') or []) if i == 0 and r.get('front') else [e for e in r.get('extras') or [] if re.search('canopy', e) and not re.search(r'\bon\b(?! a brown)|entrance', e)]))
-        L = {k: w['L'] * (k_ if k in 'fb' else 1) for k, w in letters.items()}; a = Part(p, floors(p, got), L, gap, find, tag); a.faces = got; a.real = float(p.get('wide') or 0) * k_; q = a.build(s)
+        L = {k: w['L'] * (k_ if k in 'fb' else 1) for k, w in letters.items()}; a = Part(p, floors(p, got), L, gap, find, tag); a.faces = got; a.cams = {k: c for k, c in cams.items() if not s or not (k == 'l' and not first or k == 'r' and not last)}; a.real = float(p.get('wide') or 0) * k_; q = a.build(s)
         for k in 'rl':                              # a wall between two parts is not seen
             if s and (k == 'l' and not first or k == 'r' and not last) and k in q['w'] and not any(name(x) == k for x in own): del q['w'][k]
         if first: q['at'] = f'f{at}'; q['sure'] = round((r.get('place') or .6) * (r.get('look') or .5), 2); q['src'] = f"{'SV' if str(r.get('src')).startswith('SV') else 'video' if 'video' in str(r.get('src')) else 'photo'} {str(r.get('date') or '')[:7]}".strip()
         if p.get('in'): q['in'] = p['in']
         out.append({k: q[k] for k in ('s', 'at', 'in', 'h', 'm', 'base', 't', 'so', 'par', 'roof', 'age', 'state', 'out', 'k', 'n', 'w', 'y', 'x', 'sure', 'src') if k in q})
+        if r.get('part'): out[-1].update((r['part'] if isinstance(r['part'], list) else [r['part']])[i] if i < (len(r['part']) if isinstance(r['part'], list) else 1) else {})      # lines of the format written by hand, for what the words of a record cannot say
+        if len(todo) > 1 and not p.get('yard') and not p.get('in'): even.append(out[-1])
+    top = max((q['in'][0] for q in even if 'in' in q), default=0)      # parts of one row stand on one line unless the record says more
+    for q in even:
+        if top: q['in'] = [top, *q.get('in', [0])[1:]]
     return out
 
 def from_photo(r):                                  # a photo or video record in the words of the survey
@@ -993,7 +1030,8 @@ def survey(folder):
                 recs[r['id']].append(dict(from_photo(r), extra_source=True, confirmed=f == 'videoB.json' and any('newer' in q and q.get('floors') == r.get('floors') for q in recs[r['id']])))
     fixes = {}
     for f in sorted(glob.glob(os.path.join(folder, 'fixes*.json'))):      # corrections after another look
-        d = load(f); at = {n['where'] for n in d.get('footprints', [])}; notes[:] = [n for n in notes if n[1].get('where') not in at] + [(f, n) for n in d.pop('footprints', [])]; fixes.update(d)
+        d = load(f); at = {n['where'] for n in d.get('footprints', [])}; notes[:] = [n for n in notes if n[1].get('where') not in at] + [(f, n) for n in d.pop('footprints', [])]
+        for k, v in d.items(): fixes[k] = {**fixes.get(k, {}), **v} if isinstance(v, dict) else fixes.get(k, []) + v      # a later file corrects field by field
     for k, v in fixes.items():
         if k.isdigit(): recs[int(k)] = [dict(max(recs[int(k)], key=score, default={'id': int(k)}), **v, confirmed=True)] + ([] if 'front' in v or 'parts' in v else recs[int(k)])
     return recs, notes, (coloured, called), fixes
@@ -1132,7 +1170,7 @@ def missing(notes, G, M, recs, fixes):
         if why: lost.append((f, where, why)); continue
         rect = [round(v, 2) for v in rect[:4]] + [rect[4]]; k_ = f'a{len(out) + 1}'; G.new.append((k_, rect)); G.of[k_] = f; under = [i for i in G.gone if hits(shrink(rect, .3), G.B[i].ring)]
         e = dict(id=k_, rect=rect[:4] + [round(math.degrees(rect[4]) % 360, 1)]); P = Place(rect=rect); more = {'replaces': under} if under else {}
-        r = dict(r, **next((v for k, v in fixes.items() if ',' in k and math.dist(map(float, k.split(',')), rect[:2]) < 2.5), {}))
+        for at, v in fixes.items(): r.update(v if ',' in at and math.dist(map(float, at.split(',')), rect[:2]) < 2.5 else {})
         if r.get('gone'): out.append(None); continue
         if not r.get('front') and not r.get('parts'): r = dict(told(what), **{a: b for a, b in r.items() if b})
         out.append(dict(e, **more, parts=convert(k_, [r], P, M)))
@@ -1225,7 +1263,7 @@ def check(D, B, M, marks):                          # the rules of the format, f
     return bad
 
 def main(folder, path, long=None):
-    B, M_ = buildings(), None; recs, notes, coloured, fixes = survey(folder); M_ = Map(*coloured); taken, old = city_sets(); late = repainted(old, recs) | {i for i in old if str(i) in fixes}; old -= late; marks = {k: [tuple(p) for p in v] for k, v in load(ROOT, 'data/footprints.json').items() if isinstance(v, list) and v and isinstance(v[0], list) and len(v[0]) == 2}
+    B, M_ = buildings(), None; recs, notes, coloured, fixes = survey(folder); M_ = Map(*coloured); M_.cams = sorted({(round(x - .1, 1), round(z + 1.28, 1)) for rs in recs.values() for r in rs if r.get('best') and str(r.get('src')).startswith('SV') for x, z in [world(r['best'])]}); taken, old = city_sets(); late = repainted(old, recs) | {i for i in old if str(i) in fixes}; old -= late; marks = {k: [tuple(p) for p in v] for k, v in load(ROOT, 'data/footprints.json').items() if isinstance(v, list) and v and isinstance(v[0], list) and len(v[0]) == 2}
     for i in taken: marks[f'{i}'] = B[i].ring
     marks['court'] = [(91.4, 73.7), (104.9, 58.7), (133, 80), (121, 96)]       # the public hall of js/sights-lmtown2.js, not in footprints.json
     gone, odd = gone_ids(notes, recs, taken | old); D = dict(houses={}, old={}, add=[], gone=[])

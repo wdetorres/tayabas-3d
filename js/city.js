@@ -34,10 +34,12 @@ function census() {
   W.bld.forEach((b, i) => { const k = Math.floor((b.z - W.z0) / GRID) * w + Math.floor((b.x - W.x0) / GRID); if (i < W.mapped) a[k]++; const r = b.rect; if (r) box.set([r[0], r[1], r[2], r[3], Math.cos(r[4]), Math.sin(r[4])], i * 6); });
   crowd = (x, z) => { const i = Math.floor((x - W.x0) / GRID - .5), j = Math.floor((z - W.z0) / GRID - .5); let s = 0; for (let q = 0; q < 4; q++) { const u = i + (q & 1), v = j + (q >> 1); if (u >= 0 && v >= 0 && u < w && v < h) s += a[v * w + u]; } return s; };   // within about 50 m
 }
-// does a roof, a canopy or a balcony of the nearest house hang over this spot? Then no post can stand there
+// does a roof, a canopy or a balcony of a house hang over this spot? Then no post can stand there
 export function under(x, z, r = .3) {
-  const i = wall(x, z, false).i; if (i < 0 || i >= W.bld.length || TAKEN.has(i) || W.bld[i].gone) return false; const hit = (F, d, a = 0, b = F.L) => { const X = x - F.x, Z = z - F.z, u = X * F.tx + Z * F.tz, n = X * F.nx + Z * F.nz; return d > .1 && u > a - r && u < b + r && n > -.5 && n < d + r; };
-  return plans(W.bld[i], i).some(U => U.sv ? hangs(U, hit) : U.walls.some(F => hit(F, Math.max(U.skirt || 0, U.porch || 0, Math.min(U.over || 0, F.free < 1.5 ? .4 : 9), ...(U.spec?.c || []).map(c => words(c).v[1])))));
+  const B = W.bldB, c = B.cell(x, z), hit = (F, d, a = 0, b = F.L) => { const X = x - F.x, Z = z - F.z, u = X * F.tx + Z * F.tz, n = X * F.nx + Z * F.nz; return d > .1 && u > a - r && u < b + r && n > -.5 && n < d + r; };
+  if (c >= 0) for (let k = B.start[c]; k < B.start[c + 1]; k++) { const i = B.items[k], b = W.bld[i], q = b?.rect; if (!b || TAKEN.has(i) || b.gone || q && Math.hypot(x - q[0], z - q[1]) > Math.hypot(q[2], q[3]) + 5) continue;
+    if (plans(b, i).some(U => U.sv ? hangs(U, hit) : U.walls.some(F => hit(F, Math.max(U.skirt || 0, U.porch || 0, Math.min(U.over || 0, F.free < 1.5 ? .4 : 9), ...(U.spec?.c || []).map(c => words(c).v[1])))))) return true; }
+  return false;
 }
 // does a garden wall of the nearest house stand within r metres of this point?
 export function fenced(x, z, r) {

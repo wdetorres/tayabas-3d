@@ -5,14 +5,27 @@ export const LOOP = 72, REACH = 8;                                              
 const lot = n => { n = Math.imul(n ^ n >>> 15, 0x2c1b3c6d); n = Math.imul(n ^ n >>> 12, 0x297a2d39); return ((n ^ n >>> 15) >>> 0) / 4294967296; };
 const lerp = (a, b, t) => a + (b - a) * t, clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v, ease = v => { v = clamp01(v); return v * v * (3 - 2 * v); };
 
-// what a street is made of: asphalt 0 none, 1 a strip over wider concrete, 2 full width, 3 none but with the raised walk of a town street (1 has it too); lines 0 none, 1 white, 2 white with a double yellow middle, 3 none on a main road
-// the streets of the town that have asphalt, and those of them with lines, as they were seen from the street; all others are bare concrete
-const TAR = new Set([6, 54, 61, 62, 63, 64, 110, 111, 253, 295, 831, 905, 1162, 1500, 1607, 2047, 2651, 2680]), LINES = new Set([6, 61, 62, 63, 64, 110, 111, 905, 1500, 2047]);
-const WALKS = new Set([57, 62, 63, 64, 109, 110, 284, 304, 905, 1233, 1349, 2047]);                         // main roads with a pavement; other main roads have none
-export function paving(o, x, z) {
-  const town = Math.hypot(x, z + 60) < 900, main = o.c < 3, bare = town && o.c !== 1 && !TAR.has(o.id), tar = !o.paved || o.c > 6 ? 0 : main ? bare ? WALKS.has(o.id) ? 3 : 0 : town && WALKS.has(o.id) ? 1 : 2 : town && o.c < 6 && o.hw >= 2.4 ? bare ? 3 : 1 : o.c === 3 && lot(o.id) < .5 ? 2 : 0;
-  return { tar, walk: tar === 1 || tar === 3, lines: !o.paved || o.hw < 2.7 || !main && o.c !== 3 ? 0 : town && o.c !== 1 && !LINES.has(o.id) ? main ? 3 : 0 : 1, town };
+// What the streets of the town are made of, as they were seen from the street, by number: one entry per stretch, "surface left right metre where it ends" (the last one goes on to the end).
+// surface: c concrete, p concrete patched with asphalt, s asphalt between concrete gutters, a asphalt, g gravel and earth; with 1 behind it painted lines.
+// each side: e earth or grass, a concrete level with the road, and raised: c concrete, r painted red, b brick, h hexagon pavers, k only a low kerb with plants behind; then the paint on its kerb: y yellow, g light green, k yellow and black
+const STREETS = {
+  6: 's1 a a 60|a c cy 125|a cy by', 21: 'p a a', 54: 'a a a', 55: 'p a a 37|a a a', 56: 'c c c', 57: 'p c c', 61: 'a a c 130|c a c', 62: 'a1 hg c', 63: 'a1 cg hy', 64: 'p1 c c 100|a1 c a 196|a1 c c 250|a1 h cy', 89: 'p c c 60|p cy cy 110|p c c', 93: 'p c c 60|c a a 165|a e c 210|a a a 258|g e e',
+  109: 'c cg cg 88|a a c 136|c a c', 110: 'a1 c c 55|a1 c c 90|a1 cy c 112|a1 c a', 111: 'a1 a c', 112: 'p a a 125|c ry ry 270|c ry cy 285|c cy cy', 118: 'c a a 40|p a a', 125: 'c c k 60|c a a', 127: 'p a e', 132: 'c a a 60|c cy a 95|c a ry 110|c a a', 134: 'p c a 42|c e e 92|c a a 305|c c a 345|c a a', 135: 'c a a 215|c c a 300|c a c', 140: 'c e e', 141: 'c e a 126|c a a',
+  253: 'p a a', 258: 'c c c 115|p c c', 259: 's cy cy 62|c c c 120|s c c 215|c a a', 262: 'p e a 40|c a a', 263: 'p a c 45|c c c', 272: 'p c c', 275: 'c cg a 12|c c a 60|c a a 100|c c a 163|c a a', 279: 'p e e 60|c a a 190|c e e', 284: 'c e e 95|p cy c 115|p cy cy 140|p cy c 190|c c c 352|c cg c', 288: 'c a a 105|c a c 125|c a a', 292: 'c k k 80|c a a', 295: 'c e a', 297: 'c a a 362|p a a', 298: 'c c e', 304: 'c c c 80|c a a', 309: 'c c a 166|c a a',
+  807: 'c c c 65|c c cy 113|c by cy 155|c a c', 809: 'c a c 55|c c a 125|c cy cy 137|c c a 190|c h a', 810: 'c e e', 817: 'c k a 53|c kg a 80|c a a', 831: 'a kg a 65|c kg a 155|c e e', 834: 'p e a', 836: 'c k k', 839: 'c k k', 840: 'c k k', 889: 'c c a 93|c e a', 890: 'c a a 88|p c c 150|c e a', 891: 'c a a 45|c by a 70|c a a 170|p a a', 905: 's1 cy c 20|s cy c', 907: 'c k a',
+  1001: 'c k k', 1016: 'c e e', 1017: 'c k k', 1018: 'c k k', 1028: 'c e e', 1029: 'c k k', 1089: 'g e e', 1112: 'g e e', 1162: 'p a a', 1226: 'p a a', 1233: 'p a a 50|c a a', 1263: 'c a e', 1264: 'p a a', 1298: 'c c a 40|c cy a 52|c a a', 1317: 'c e e 50|c a a', 1325: 'c k k', 1349: 'c a c', 1439: 'c a r 48|p a a', 1449: 'c cy a 20|c ry a', 1450: 'c k k', 1500: 'a1 e e 955|s1 e a 1160|a1 a a', 1600: 'p a cg', 1604: 'c k k', 1605: 'c k a', 1606: 'c k k', 1607: 'a a a', 1608: 'c k a',
+  2047: 's1 a cy 112|s1 e cy 160|s1 e c', 2520: 'c e e', 2552: 'c e a', 2589: 'c e e', 2590: 'c e e', 2651: 'a a a', 2659: 'g e e', 2680: 'p a a 10|p a r 30|p a a', 2687: 'g e e 30|c a e', 2690: 'p a a',
+};
+const EDGES = 'eacrbhk', PAINTS = ' ygk', TARS = { c: 0, s: 1, a: 2, p: 3, g: 0 }, edge = t => EDGES.indexOf(t[0]) + 8 * (t[1] ? PAINTS.indexOf(t[1]) : 0), PAVED = edge('a'), table = {};
+export const stretches = id => table[id] ??= (STREETS[id] || '').split('|').filter(Boolean).map(t => { const [s, l, r, to] = t.split(' '); return { bare: s[0] === 'g', tar: TARS[s[0]], lines: +(s[1] || 0), left: edge(l), right: edge(r), to: +(to ?? 1e9) }; });
+// for the point s metres along a street: tar 0 none, 1 a strip over wider concrete, 2 full width, 3 patches; lines 0 none, 1 white, 2 white with a double yellow middle, 3 none on a main road; left and right as above, kind + 8 * paint
+export function paving(o, x, z, s = 0) {
+  const far = Math.hypot(x, z + 60), main = o.c < 3, q = far < 1500 && stretches(o.id).find(q => s < q.to), side = o.paved && o.c < 7 && !o.bridge && far < 480 ? PAVED : 0;
+  if (q) return { ...q, lines: q.lines || (main ? 3 : 0) };
+  const tar = !o.paved || o.c > 6 || far < 900 && o.c !== 1 ? 0 : main || o.c === 3 && lot(o.id) < .5 ? 2 : 0;
+  return { tar, left: side, right: side, lines: !o.paved || o.hw < 2.7 || !main && o.c !== 3 ? 0 : far < 900 && o.c !== 1 ? main ? 3 : 0 : 1 };
 }
+export const raised = e => (e & 7) > 1, walkOf = e => (e & 7) < 2 ? 0 : (e & 7) === 6 ? .16 : 1.45;      // how wide the raised part of a side is
 // one record of 12 numbers per street piece, ready for the field
 export function pieces(W) {
   if (W.pieces) return W.pieces; const S = W.seg, P = W.pieces = new Float32Array(S.n * 12), ways = new Map(), ends = (o, e) => W.key(o.p[e ? o.p.length - 3 : 0], o.p[e ? o.p.length - 2 : 1]);
@@ -21,26 +34,26 @@ export function pieces(W) {
     const n = o.p.length / 3 - 1, cap = e => { const k = ends(o, e), near = ways.get(k); if (near.length < 3 && !near.some(w => w !== o && ends(w, 0) !== k && ends(w, 1) !== k)) return 1; let w = 0; for (const q of near) if (q !== o) w = Math.max(w, q.hw); return w ? Math.max(1, o.hw / w) : 1; };   // a wide street ending on a narrow one must not stick out behind it
     const c0 = cap(0), c1 = cap(1), stop = e => { const k = ends(o, e); return ways.get(k).some(w => w !== o && ends(w, 0) !== k && ends(w, 1) !== k); }, s0 = stop(0), s1 = stop(1);
     for (let i = 0; i < n; i++) {
-      const k = o.first + i, pave = paving(o, S.ax[k], S.az[k]); let turn = 0;
+      const k = o.first + i, pave = paving(o, S.ax[k], S.az[k], S.s[k] + S.len[k] / 2); let turn = 0;
       if (pave.lines === 1 && o.c < 2) for (const j of [-2, -1, 0, 1]) { const a = k + j, b = a + 1; if (a < o.first || b >= o.first + n) continue; turn += Math.abs(Math.atan2((S.bx[a] - S.ax[a]) * (S.bz[b] - S.az[b]) - (S.bz[a] - S.az[a]) * (S.bx[b] - S.ax[b]), (S.bx[a] - S.ax[a]) * (S.bx[b] - S.ax[b]) + (S.bz[a] - S.az[a]) * (S.bz[b] - S.az[b]))); }
       const lines = pave.lines === 1 && (turn > .22 || o.bridge && o.c < 2) ? 2 : pave.lines;
-      P.set([S.ax[k], S.az[k], S.bx[k], S.bz[k], o.hw, S.s[k] % LOOP, o.c + 16 * pave.tar + 64 * (o.paved ? 1 : 0) + 128 * lines + 512 * (o.bridge ? 1 : 0), lot(o.id) * .5 + (s0 && i === 0 || s1 && i === n - 1 ? .5 : 0), i ? 1 : c0, i < n - 1 ? 1 : c1, o.id, 0], k * 12);
+      P.set([S.ax[k], S.az[k], S.bx[k], S.bz[k], o.hw, S.s[k] % LOOP, o.c + 16 * pave.tar + 64 * (o.paved && !pave.bare ? 1 : 0) + 128 * lines + 512 * (o.bridge ? 1 : 0) + 1024 * pave.right + 65536 * pave.left, lot(o.id) * .5 + (s0 && i === 0 || s1 && i === n - 1 ? .5 : 0), i ? 1 : c0, i < n - 1 ? 1 : c1, o.id, 0], k * 12);
     }
   }
   return P;
 }
-// the same sum the graphics card does, for one point: {d: metres outside the edge, o: across, s: along, lines: 0..1, way}
+// the same sum the graphics card does, for one point: {d: metres outside the edge, o: across, s: along, lines: 0..1, way, edge: what lies on this side}
 export function roadAt(W, x, z, skip) {
   const P = pieces(W), B = W.segB, c = B.cell(x, z), near = []; if (c < 0) return null; let own = null, m = 99;
   for (let i = B.start[c]; i < B.start[c + 1]; i++) {
     const k = B.items[i] * 12, hw = P[k + 4]; if (skip && skip(W.ways[P[k + 10]])) continue; const dx = P[k + 2] - P[k], dz = P[k + 3] - P[k + 1], l = Math.hypot(dx, dz) || .01, ux = dx / l, uz = dz / l, qx = x - P[k], qz = z - P[k + 1], a = qx * ux + qz * uz, lat = qx * uz - qz * ux, past = a < 0 ? -a : a > l ? a - l : 0;
-    const dist = Math.hypot(lat, past * (a < 0 ? P[k + 8] : P[k + 9])), d = dist - hw; if (d > REACH) continue; const e = { d, ux, uz, hw, past, c: P[k + 6] & 15, way: P[k + 10], o: lat < 0 ? -dist : dist, s: P[k + 5] + (a < 0 ? 0 : a > l ? l : a), key: Math.max(d, 0) * 100 + past * 20 + (P[k + 6] & 15) * 10 + P[k + 7] * 8 + dist * .01 };
+    const dist = Math.hypot(lat, past * (a < 0 ? P[k + 8] : P[k + 9])), d = dist - hw; if (d > REACH) continue; const e = { d, ux, uz, hw, past, c: P[k + 6] & 15, code: P[k + 6], way: P[k + 10], o: lat < 0 ? -dist : dist, s: P[k + 5] + (a < 0 ? 0 : a > l ? l : a), key: Math.max(d, 0) * 100 + past * 20 + (P[k + 6] & 15) * 10 + P[k + 7] * 8 + dist * .01 };
     near.push(e); if (d < m) m = d; if (!own || e.key < own.key) own = e;
   }
   if (!own) return null; let r = m, lines = 1;
   for (let i = 0; i < near.length; i++) for (let j = i + 1; j < near.length; j++) { const a = near[i], b = near[j], k = Math.min(7, 1.5 + 1.3 * Math.min(a.hw, b.hw)) * Math.abs(a.ux * b.uz - a.uz * b.ux) * (1 - ease(a.past / 2.4)) * (1 - ease(b.past / 2.4)), h = k - Math.abs(a.d - b.d); if (k > .3 && h > 0) r = Math.min(r, Math.min(a.d, b.d) - h * h / (4 * k)); }
   for (const b of near) if (b.way !== own.way && Math.abs(own.ux * b.uz - own.uz * b.ux) > .35) lines = Math.min(lines, ease((Math.max(b.d, b.c > own.c + 1 && own.c < 4 ? -own.d - 1 : -9) - .2) / .8));
-  return { d: r, o: own.o, s: own.s, lines, way: W.ways[own.way], ux: own.ux, uz: own.uz };
+  return { d: r, o: own.o, s: own.s, lines, way: W.ways[own.way], ux: own.ux, uz: own.uz, edge: own.code >> (own.o < 0 ? 10 : 16) & 63 };
 }
 // for one square of the map: which pieces reach which of its n x n cells, packed for the graphics card (4 numbers a pixel)
 export function fieldCells(W, x0, z0, size, n, out) {
@@ -62,4 +75,4 @@ export const FIELD = `precision highp float; precision highp int; in vec2 vUv; u
       int k=int(b.z+.5); float cl=float(k&15), key=max(d,0.)*100.+past*20.+cl*10.+b.w*8.+r*.01; if(key<best){ best=key; u=e; across=lat<0.?-r:r; along=b.y+clamp(t,0.,l); cls=cl; way=c.z; kind=k; deep=d; } m=min(m,d); if(N<12){ U[N]=e; K[N]=vec4(d,past,b.x,c.z); C[N]=cl; N++; } }
     float r=m, vis=1.; for(int i=0;i<N;i++){ for(int j=i+1;j<N;j++){ float s=abs(U[i].x*U[j].y-U[i].y*U[j].x), k=min(7.,1.5+1.3*min(K[i].z,K[j].z))*s*(1.-smoothstep(0.,2.4,K[i].y))*(1.-smoothstep(0.,2.4,K[j].y)), h=k-abs(K[i].x-K[j].x); if(k>.3&&h>0.) r=min(r,min(K[i].x,K[j].x)-h*h/(4.*k)); }
       if(K[i].w!=way&&abs(u.x*U[i].y-u.y*U[i].x)>.35) vis=min(vis,smoothstep(.2,1.,max(K[i].x,C[i]>cls+1.&&cls<4.?-deep-1.:-9.))); }
-    float w=along/${LOOP}.*6.2831853; o0=vec4(min(r,${REACH}.),across,vec2(cos(w),sin(w))*(.25+.75*vis)); o1=vec4(vec4(0.,.5,1.,.38)[(kind>>4)&3],float((kind>>6)&1),vec4(0.,.5,1.,.3)[(kind>>7)&3],float((kind>>9)&1)); }`;
+    float w=along/${LOOP}.*6.2831853; o0=vec4(min(r,${REACH}.),across,vec2(cos(w),sin(w))*(.25+.75*vis)); o1=vec4(vec4(0.,.5,1.,.38)[(kind>>4)&3],float(((kind>>6)&1)*64+((kind>>(across<0.?10:16))&63))/255.,vec4(0.,.5,1.,.3)[(kind>>7)&3],float((kind>>9)&1)); }`;

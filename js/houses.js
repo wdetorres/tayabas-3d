@@ -2,8 +2,8 @@
 // Openings, painted bands and flat signs are no geometry: they go into one table that the wall shader of js/facade.js reads, so a window has the same
 // place, size and colour from any distance. What stands out of a wall is built: roofs, canopies, balconies and awnings always, bars and small things near the camera.
 import * as THREE from 'three';
-import { W, height, hash, clamp } from './world.js';
-import { hex, PLAIN, ROOF, SIGN, METAL, HOUSE, SHOP, BLANK, PLASTER, CONCRETE, BLOCK, SHEET } from './kit.js';
+import { W, height, hash, clamp, wall } from './world.js';
+import { hex, PLAIN, ROOF, GLASS, SIGN, METAL, HOUSE, SHOP, BLANK, PLASTER, CONCRETE, BLOCK, SHEET } from './kit.js';
 import { side, gap, street, roadGap, panel, strip, slab, turned, roofOver, mix, cloth, tank, dish, stubs, peak, TAKEN } from './city.js';
 import { words, items, HOLE, P, moved, turnBack, each, bar, reveal, pierce, grille, balusters, vents, hood, dormer, solid, fittings, canopy, yards, bush, isOld, underside } from './oldhouses.js';
 
@@ -20,7 +20,7 @@ function row(q, U, F, Y, wall) {
   let kd = KD[q.kind], c = q.c[0], [c1, c2] = q.c, w = q.b - q.a, l = q.l, r = q.r, gk = q.bars, gc = q.barc; const h = q.y1 - q.y0, head = q.round || q.kind === 'fan' ? 1 : q.point ? 2 : 0;
   if (q.kind === 'grid' || q.kind === 'gate') { if (q.solid) kd = 10; else { gk = barsOf(q); gc = c; c = c2 || DARK; } }
   c ??= kd === 13 ? WHITE : kd === 9 || kd === 10 ? hex('#9a9c98') : kd === 6 || kd === 15 ? hex('#6a4a36') : kd < 2 ? wall : hex('#cfccc2'); l ??= Math.max(1, Math.round(w / (kd === 2 ? .95 : kd === 6 ? 1 : .65))); r ??= kd === 6 ? 3 : 1;
-  const deep = q.d && kd > 6 && kd < 9 ? q.d / 100 : kd === 7 ? .3 : kd === 8 ? .22 : HOLE[q.kind] || 0, art = kd === 13 ? nameOf(U, F, q) | (h > w * 2.2 ? 1 : 0) << 16 | inkOf(c2, c) << 17 : 0;
+  const deep = q.d && kd > 6 && kd < 9 ? q.d / 100 : kd === 7 ? .3 : kd === 8 ? .22 : HOLE[q.kind] || 0, art = kd === 13 ? nameOf(U, F, q) | (h > w * 2.2 ? 1 : 0) << 16 | inkOf(c2, c) << 17 : kd === 8 || kd === 11 || kd === 7 && w > 1.2 && h > 1.6 && (U.sv.k === 'shop' || U.sv.k === 'market') ? (INSIDE[U.sv.n] ?? (U.sv.n ? 11 : U.sv.k === 'shop' && hash(U.id, 77) < .6 ? 1 : 8)) << 16 : 0;
   return [cm(q.a) - LEFT | cm(q.b) - LEFT << 16, cm(q.y0 - U.base) | cm(q.y1 - U.base) << 16,
     kd | (q.m ?? U.now) << 5 | Math.min(l, 15) << 9 | Math.min(r, 15) << 13 | head << 17 | (q.cur ? 1 << 19 : 0) | (gk === undefined ? 0 : gk << 20 | 1 << 23) | (q.boxed ? 1 << 24 : 0) | (c2 && kd !== 13 ? 1 << 25 : 0) | (q.see || q.net ? 1 << 26 : 0) | (q.wood || q.stripe ? 1 << 27 : 0) | (kd === 0 && (q.p ?? 0) > 1 && q.b - q.a > .5 ? 1 << 28 : 0),
     bits(c) | Math.min(255, Math.round(deep * 100)) << 24, c2 ? bits(c2) : 0, gc ? bits(gc) : 0, cm((q.g0 ?? q.y0) - U.base) | cm((q.g1 ?? q.y1) - U.base) << 16, art | clamp(Math.round((q.y0 - Y) / .02), 0, 255) << 8].map(v => v >>> 0);
@@ -29,6 +29,7 @@ function store(list) { const key = list.join(); let at = seen.get(key); if (at =
 
 // ---------- signs: invented names of the right trade, numbered as in BOARDS of js/facade.js
 const TRADE = { food: [5, 29, 47, 33, 40, 16], bakery: [2, 25], store: [0, 26, 39, 23], drugs: [6], hardware: [1, 44, 53], salon: [4, 12], phone: [19], clothes: [17, 45, 15], office: [35, 49], clinic: [27, 48], bank: [40], gas: [18], school: [14, 51], parts: [10, 24, 32, 3], laundry: [46], water: [7], rice: [9, 18], pawn: [40], fish: [34], meat: [34, 42], fruit: [22], print: [38, 14], photo: [38], gym: [41], hotel: [20], church: [44] };
+const INSIDE = { store: 1, hardware: 2, food: 3, fruit: 4, clothes: 5, laundry: 5, parts: 6, gas: 6, rice: 9, fish: 10, meat: 10, bakery: 12, drugs: 7, phone: 7, photo: 7, print: 7 };       // what stands in an open shop, see store() in js/facade.js; every other trade has a bare room with a counter
 const nameOf = (U, F, q) => { const l = TRADE[U.sv?.n] || TRADE.store; return l[Math.floor(hash(U.id, Math.round(q.a * 10) + F.i) * l.length)]; };
 
 // ---------- where the walls stand. Outlines are lists of [u, v, key]: u to the right along the main front, v into the house; the key names the wall that starts there
@@ -53,14 +54,24 @@ function meet(F, id) {
   return best ? (best.t - 1.2) * (isSurveyed(best.j) && !isOld(best.j) && !TAKEN.has(best.j) ? .5 : 1) : 0;
 }
 
+// the outline from the air holds the eaves: where the walls stand further in, the outline that stops the jeepney moves in with them
+function corners(b) {
+  if (b.rect) { const [x, z, a, d, t] = b.rect, C = Math.cos(t), D = Math.sin(t); return [[-a, d], [a, d], [a, -d], [-a, -d]].map(([u, v]) => [x + u * C - v * D, z + u * D + v * C]); }
+  const g = b.ring, m = g.length, V = []; let s = 0; for (let i = 0, j = m - 2; i < m; j = i, i += 2) s += g[j] * g[i + 1] - g[i] * g[j + 1]; for (let n = 0; n < m; n += 2) { const i = s > 0 ? m - 2 - n : n, k = s > 0 ? (i + 2) % m : i; V.push([g[k], g[k + 1], k]); } return V;
+}
+function settle(b, parts) {
+  const by = [0, 1, 2, 3].map(i => Math.min(...parts.map(S => S.in?.[i] || 0))), at = +(parts[0].at || 'f0').slice(1) || 0; if (!b.rect) by.fill(0, 1); if (!by.some(v => v > 0)) return;
+  if (b.rect) {
+    const r = b.rect, [f, e, k, l] = [0, 1, 2, 3].map(i => by[(i - at + 4) % 4]), C = Math.cos(r[4]), D = Math.sin(r[4]), u = (l - e) / 2, v = (k - f) / 2; r[0] += u * C - v * D; r[1] += u * D + v * C; r[2] -= (l + e) / 2; r[3] -= (f + k) / 2;
+    const q = corners(b); [3, 2, 1, 0].forEach((j, i) => { b.ring[2 * i] = q[j][0]; b.ring[2 * i + 1] = q[j][1]; });
+  } else { const V = corners(b); for (const [x, z, k] of push(V, V.map((_, i) => i === at ? by[0] : 0))) { b.ring[k] = x; b.ring[k + 1] = z; } }
+  for (const S of parts) if (S.in) S.in = S.in.map((v, i) => v - by[i]);
+}
 const made = new Map(), DEEP = ['open', 'shop', 'grid', 'gate'], LEVEL = [...DEEP, 'leaf', 'louv', 'roll', 'fold', 'iron', 'stall'];
 export function surveyPlans(b, id) { let l = made.get(id); if (!l) made.set(id, l = W.houses[id].map((S, part, all) => plan(b, id, S, part, all))); return l; }
 function plan(b, id, S, part, all) {
   // the whole footprint, seen from its main front
-  let V = [], keys; const at = +(S.at || all[0].at || 'f0').slice(1) || 0;
-  if (b.rect) { const [x, z, a, d, t] = b.rect, C = Math.cos(t), D = Math.sin(t); V = [[-a, d], [a, d], [a, -d], [-a, -d]].map(([u, v]) => [x + u * C - v * D, z + u * D + v * C]); }
-  else { const g = b.ring, m = g.length; let s = 0; for (let i = 0, j = m - 2; i < m; j = i, i += 2) s += g[j] * g[i + 1] - g[i] * g[j + 1]; for (let n = 0; n < m; n += 2) { const i = s > 0 ? m - 2 - n : n, j = (i + 2) % m, k = s > 0 ? j : i; V.push([g[k], g[k + 1]]); } }
-  V = V.map((_, i) => V[(i + at) % V.length]); const A = side(...V[0], ...V[1]), far = (u, v) => [A.x + A.tx * u - A.nx * v, A.z + A.tz * u - A.nz * v];
+  let V = corners(b).map(p => p.slice(0, 2)); const at = +(S.at || all[0].at || 'f0').slice(1) || 0; V = V.map((_, i) => V[(i + at) % V.length]); const A = side(...V[0], ...V[1]), far = (u, v) => [A.x + A.tx * u - A.nx * v, A.z + A.tz * u - A.nz * v];
   let o = V.map(([x, z]) => [(x - A.x) * A.tx + (z - A.z) * A.tz, -(x - A.x) * A.nx - (z - A.z) * A.nz]); const L = A.L, D = Math.max(...o.map(p => p[1]));
   if (b.rect) o.forEach((p, i) => p.push('frbl'[i])); else { const best = {}; o.forEach((p, i) => { const q = o[(i + 1) % o.length], a = q[0] - p[0], c = q[1] - p[1], l = Math.hypot(a, c), k = c / l > .7 ? 'r' : c / l < -.7 ? 'l' : a < 0 ? 'b' : ''; p.push(''); if (i && k && l > (best[k]?.l || 0)) best[k] = { l, p }; }); o[0][2] = 'f'; for (const k in best) best[k].p[2] = k; }
   if (S.s) { if (S.s[0] > 0) o = clip(o, -1, 0, -L * S.s[0] / 100, 'l'); if (S.s[1] < 100) o = clip(o, 1, 0, L * S.s[1] / 100, 'r'); } if (S.d) { if (S.d[0] > 0) o = clip(o, 0, -1, -D * S.d[0] / 100, 'f'); if (S.d[1] < 100) o = clip(o, 0, 1, D * S.d[1] / 100, 'b'); }
@@ -74,7 +85,7 @@ function plan(b, id, S, part, all) {
   const seed = (id * 8 + part) * 40503 >>> 4 & 16383, roof = words(S.roof || ['gable side #704144', 'gable side #76644b', 'hip #4d6c92', 'gable side #8a4a37'][seed & 3]), age = S.age ?? .5, keyed = l => Object.fromEntries(l.filter(F => F.key).map(F => [F.key, F]));
   const U = { sv: S, spec: { c: [], y: S.y }, id, part, seed, kind: S.k === 'shop' || S.k === 'market' ? SHOP : HOUSE, zone: 0, floors, low: keyed(low), up: keyed(up), lows: low, ups: up, walls: low, front: F, H: hs[0], hs, m: M, age, base, high: h, top: base + h, skirt: 0, porch: 0, parapet: 0, hut: false, lo: Math.min(...low.map(f => f.lo)), roofer: roof, extras: (S.x || []).map(words), trim: S.t && hex(S.t), roofAge: clamp(age * .9, .1, .95), over: .5 };
   const plain = m => m > 7 ? m === 10 || m === 11 ? BLOCK : PLASTER : m; [U.m0, U.c0] = M[0]; [U.m1, U.c1] = M[Math.min(floors + 1, M.length) - 1]; U.m1 = plain(U.m1); U.x = low.reduce((s, f) => s + f.x, 0) / low.length; U.z = low.reduce((s, f) => s + f.z, 0) / low.length; U.depth = Math.max(...o.map(p => p[1])) - Math.min(...o.map(p => p[1]));
-  roofPlan(U, S, roof, up, far); sheets(U, S); lists(U, S); U.fences = fences(U); return U;
+  roofPlan(U, S, roof, up, far); sheets(U, S); lists(U, S); corner(U); U.fences = fences(U); return U;
 }
 const WORD = { plaster: 0, concrete: 1, block: 2, boards: 3, planks: 4, sheet: 5, woven: 6, stone: 7, tiles: 8, glass: 9, brick: 10, split: 11, chip: 12 };
 
@@ -130,9 +141,22 @@ function lists(U, S) {
     (F.sheet ??= [])[fl] = { ...main, own: blank || band.length > 0 && F.free < .5, all, deep, high, solids: all.filter(q => out(q) || ['hood', 'awn', 'dormer', 'balc', 'bay'].includes(q.kind)), Y, h, top, m, col };
   } Y += h; });
 }
+// a garden wall that ends at a corner of the house runs on to the wall of the next side, or turns back to the house: no panel stands alone
+function corner(U) {
+  const WALLS = /^(wall|iron|bam|rail|gate) /, lines = (U.spec.y || []).map(s => { const [head, list] = s.split('|'), [key, far] = head.trim().split(/\s+/), E = U.low[key]; return { key, E, out: E ? Math.min(+far || 0, E.clear - .1) : 0, q: (list || '').split(';').map(t => t.trim()).filter(t => WALLS.test(t)) }; }).filter(l => l.out > .5), more = [];
+  const at = (l, end) => l.q.filter(t => { const v = words(t).v; return end ? v[1] > 97 : v[0] < 3; });
+  for (const { key, E, out, q: all } of lines) for (const end of [0, 1]) {
+    const q = at({ q: all }, end), i = U.lows.indexOf(E), n = U.lows.length; if (!q.some(t => !(words(t).v[2] > .3)) || U.lows[(i + (end ? 1 : n - 1)) % n].inner) continue;
+    const F = moved(E, out), m = lines.find(l => l.key === 'frbl'['frbl'.indexOf(key) + (end ? 1 : 3) & 3] && at(l, 1 - end).length && (l.E.nx * E.tx + l.E.nz * E.tz) * (end ? 1 : -1) > .97), G = m ? { ...moved(F, 0), L: m.out } : turned(F, end ? E.L - .08 : .08, end ? 0 : -out, end ? 1 : -1); G.clear = 1;
+    if (m) { const u = end ? E.L : -m.out; G.x += F.tx * u; G.z += F.tz * u; } else { G.L = out; G.house = end; }
+    const near = wall(...P(G, G.L / 2, 0, 0).filter((_, j) => j !== 1), false); if (near.d < .1 && near.i !== U.id || m && [0, .5, 1].some(t => kerb(G.x + G.tx * t * G.L, G.z + G.tz * t * G.L) < .12)) continue;
+    const id = 'c' + more.length; U.low[id] = G; more.push(`${id} 0 | ` + q.map(t => { const [kind, , , y0, y1, ...w] = t.split(/\s+/); return kind === 'gate' ? `wall 0 100 0 ${Math.min(y1, 1.6)} #${U.c0.map(v => v.toString(16).padStart(2, '0')).join('')}` : [kind, 0, 100, y0, y1, ...w].join(' '); }).join('; '));
+  }
+  if (more.length) U.spec.y = [...U.spec.y, ...more];
+}
 // garden walls that stop a car
 function fences(U) {
-  const out = []; for (const s of U.sv.y || []) { const [head, list] = s.split('|'), [key, far] = head.trim().split(/\s+/), E = U.low[key]; if (!(E?.clear > .22)) continue; const F = moved(E, Math.min(+far || 0, E.clear - .1)); for (const q of (list || '').split(';').filter(t => t.trim()).map(words)) if (['wall', 'iron', 'gate', 'bam', 'rail'].includes(q.kind) && (q.v[2] || 0) < .6) each(q.v[0] / 100 * F.L, q.v[1] / 100 * F.L, 1.5, (u, v) => { const a = P(F, u, 0, 0), b = P(F, v, 0, 0); if (v - u > .3) out.push([a[0], a[2], b[0], b[2], .1]); }); } return out;
+  const out = []; for (const s of U.spec.y || []) { const [head, list] = s.split('|'), [key, far] = head.trim().split(/\s+/), E = U.low[key]; if (!(E?.clear > .22)) continue; const F = moved(E, Math.min(+far || 0, E.clear - .1)); for (const q of (list || '').split(';').filter(t => t.trim()).map(words)) if (['wall', 'iron', 'gate', 'bam', 'rail'].includes(q.kind) && (q.v[2] || 0) < .6) each(Math.max(E.house === 0 ? .25 : 0, q.v[0] / 100 * F.L), Math.min(F.L - (E.house === 1 ? .25 : 0), q.v[1] / 100 * F.L), 1.5, (u, v) => { const a = P(F, u, 0, 0), b = P(F, v, 0, 0); if (v - u > .3) out.push([a[0], a[2], b[0], b[2], .1]); }); } return out;
 }
 
 // ---------- drawing: what is always there
@@ -178,7 +202,7 @@ function roofs(k, U, near) {
   if (U.wallTop > .05) for (const f of U.ups) { k.look(1, U.age); panel(k, turnBack(moved(f, -.11)), 0, f.L, U.top - .4, U.top + U.wallTop, 0, mix(U.c1, SLAB, .3)); strip(k, f, 0, f.L, U.top + U.wallTop, .01, U.top + U.wallTop + 2e-3, -.11, mix(U.c1, SLAB, .5), PLAIN); }
   const back = (u, n) => P(F, u, 0, n), t = Math.atan2(F.tz, F.tx); if (q.room && a > 1.4) { const w = Math.min(a, 3.2), d = Math.min(b * .9, 3), p = back(a * (hash(U.seed, 5) < .5 ? .6 : 1.4), -2 * b + d / 2 + .25), c = q.c[1] || U.c1, e = q.c[1] ? U.roof : SLAB; k.box(p[0], U.top, p[2], w, 2.3, d, t, c, HOUSE, U.seed); k.look(1, .7); k.box(p[0], U.top + 2.3, p[2], w + .4, .12, d + .4, t, e); }
   if (q.shade && q.y) { const y = U.top + q.y, f = Math.min(.9, q.y * .2); k.look(1, .2); slab(k, F, 0, 2 * a, y - f, y, -2 * b, 0, q.c[1] || U.roof); for (const u of [.12, .88]) for (const n of [.15, .85]) slab(k, F, 2 * a * u - .2, 2 * a * u + .2, U.top, y - f, -2 * b * n - .2, -2 * b * n + .2, U.c1); }   // a canopy on four posts, as at a petrol station
-  else if (q.shade) { const y = U.top + 2.5, c = q.c[1] && !q.room ? q.c[1] : hex('#a9b0b0'); k.look(1, .5); k.quad(P(F, .1, y - .2, 0), P(F, 2 * a - .1, y - .2, 0), P(F, 2 * a - .1, y + .2, -Math.min(2 * b, 9)), P(F, .1, y + .2, -Math.min(2 * b, 9)), c, ROOF, U.seed * 4); }
+  else if (q.shade) { const y = U.top + 2.5, c = q.c[1] && !q.room ? q.c[1] : hex('#a9b0b0'); k.look(1, .5); if (q.slat) each(.1, 2 * a - .1, .5, u => slab(k, F, u, u + .07, y - .15, y, -Math.min(2 * b, 9), .3, c)); else k.quad(P(F, .1, y - .2, 0), P(F, 2 * a - .1, y - .2, 0), P(F, 2 * a - .1, y + .2, -Math.min(2 * b, 9)), P(F, .1, y + .2, -Math.min(2 * b, 9)), c, ROOF, U.seed * 4); }
 }
 // ---------- what is only there near the camera
 function extrasUp(k, U) {
@@ -193,7 +217,7 @@ function extrasUp(k, U) {
   }
 }
 function rail(k, U, G, q, c, h) {
-  const r = { a: 0, b: G.L, y0: q.y0, y1: q.y1 }, H = q.y1 - q.y0; k.look(1, .4); if (q.bare) return; if (q.m === 9) { panel(k, G, 0, G.L, q.y0 + .06, q.y1 - .05, 0, hex('#8fa3a3'), PLAIN); slab(k, G, 0, G.L, q.y1 - .05, q.y1, -.03, .02, c); }
+  const r = { a: 0, b: G.L, y0: q.y0, y1: q.y1 }, H = q.y1 - q.y0; k.look(1, .4); if (q.bare) return; if (q.m === 9) { panel(k, G, 0, G.L, q.y0 + .06, q.y1 - .05, 0, hex('#8fa3a3'), GLASS); slab(k, G, 0, G.L, q.y1 - .05, q.y1, -.03, .02, c); }
   else if (q.solid || q.m !== undefined) return; else if (q.block) vents(k, G, r, 0, c); else if (q.turned || q.slat) balusters(k, G, { ...r, slat: q.slat }, 0, c);
   else if (q.level) each(q.y0 + .12, q.y1, .13, y => slab(k, G, 0, G.L, y, y + .025, -.012, .012, c)); else if (q.mesh) { for (const y of [q.y0 + .05, q.y1 - .04]) slab(k, G, 0, G.L, y, y + .04, -.02, .02, c); panel(k, G, 0, G.L, q.y0 + .05, q.y1, 0, mix(c, SLAB, .4), PLAIN); }
   else grille(k, G, { ...r, dia: q.lattice || q.dia, ring: q.scroll || q.ring, h: q.h }, 0, c);
@@ -204,16 +228,18 @@ function small(k, U, F, q, i, s) {
   const { a, b, y0, y1, kind } = q, c = q.c[0] || U.trim || WHITE, r = j => hash(U.seed + i, 700 + j), low = y0 - F.g < 4.8, room = low ? F.clear : 9;
   if (kind === 'balc') { for (const G of rails(U, F, q)) rail(k, U, G, q, c, s.Y + s.h); return; }
   if (kind === 'iron' || kind === 'bal') { if (q.box || q.belly) { const d = Math.min(q.d || 22, room * 100); if (d > 4) grille(k, F, { ...q, box: true, d, ring: q.ring || q.scroll, dia: q.dia || q.lattice }, 0, c); } else if (!q.merged) q.slat || q.turned || kind === 'bal' && !q.iron ? balusters(k, F, q, q.at, c) : grille(k, F, { ...q, ring: q.ring || q.scroll, dia: q.dia || q.lattice }, q.inside ? -q.inside.deep : q.at - .03, c); return; }
-  if (kind === 'sign') { const e = Math.min(q.p ? q.p / 100 : .07, room); if (e < .03 || q.plain) return; k.look(1, .7); slab(k, F, a, b, y0, y1, Math.max(0, e - .08), e, mix(c, DARK, .4)); q.y1 - q.y0 > .1 && art(k, U, F, q, a, b, y0, y1, e + .004, c); return; }
+  if (kind === 'sign') { const e = Math.min(q.p ? q.p / 100 : Math.max(.07, ...s.all.filter(o => o.kind === 'band' && o.p >= 8 && o.p < 35 && o.a > q.a && o.b < q.b && o.y0 < q.y1 && o.y1 > q.y0).map(o => o.p / 100 + .03)), room); if (e < .03 || q.plain) return; k.look(1, .7); slab(k, F, a, b, y0, y1, Math.max(0, e - .08), e, mix(c, DARK, .4)); q.y1 - q.y0 > .1 && art(k, U, F, q, a, b, y0, y1, e + .004, c); return; }
   if (kind === 'blade') { const w = Math.min(b - a, room - .1), G = f => turned(F, a + f * .03, f > 0 ? .1 : .1, f); if (w < .2) return; k.look(1, .7); slab(k, F, a - .03, a + .03, y0, y1, .08, .1 + w, mix(c, DARK, .4)); for (const f of [1, -1]) { const E = turned(F, a + f * .034, f > 0 ? .1 + w : .1, f); art(k, U, E, q, 0, w, y0, y1, 0, c); } return; }
   if (kind === 'pipe') { k.look(0, U.age); slab(k, F, a, Math.max(b, a + .07), y0, y1, .02, .09, c); return; }
   if (kind === 'meter') { each(a, Math.max(b, a + .25), .3, u => { k.look(1, .5); slab(k, F, u, u + .2, y0, Math.max(y1, y0 + .28), 0, .12, STEEL, METAL); }); return; }
-  if (kind === 'vine') { const n = Math.min(24, Math.round((b - a) * (y1 - y0) * 2.4)), stems = Math.ceil((b - a) / 1.6); for (let j = 0; j < n; j++) { const l = j % stems, h = (j / n) ** .8, u = a + (b - a) * (l + .5 + (.25 + .3 * h) * Math.sin(h * 7 + l * 2) + .5 * (r(j) - .5)) / stems, v = y0 + (y1 - y0) * h; if (s.all.some(o => o.kind in HOLE && u > o.a - .05 && u < o.b + .05 && v < o.y1 && v > o.y0 - .3)) continue; const p = P(F, u, v, .02), t = Math.min(.7, room * 1.4); bush(k, p[0], Math.min(p[1], Math.min(s.top, U.top) - t * 1.2) - .2, p[2], t, r(j + 90), { few: true, c: q.c.length ? q.c : undefined }); } return; }
-  if (kind === 'stall') { const d = Math.min((q.d || 60) / 100, room - .1); if (d < .2) return; k.look(1, .6); slab(k, F, a, b, y0, y1 - .05, .05, d, c); slab(k, F, a - .03, b + .03, y1 - .05, y1, .02, d + .04, mix(c, WHITE, .4)); for (let u = a + .06, j = 0; u < b - .15 && j < 14; j++) { const w = .14 + .2 * r(j), h = .1 + .2 * r(j + 20); slab(k, F, u, Math.min(u + w, b), y1, y1 + h, .12, d - .08, GOODS[Math.floor(r(j + 40) * 6)]); u += w + .05; } return; }
+  if (kind === 'vine') { const n = Math.min(24, Math.round(Math.max(b - a, 1.2) * (y1 - y0) * 2.4)), stems = Math.ceil((b - a) / 1.6); for (let j = 0; j < n; j++) { const l = j % stems, h = (j / n) ** .8, u = a + (b - a) * (l + .5 + (.25 + .3 * h) * Math.sin(h * 7 + l * 2) + .5 * (r(j) - .5)) / stems, v = y0 + (y1 - y0) * h; if (s.all.some(o => o.kind in HOLE && u > o.a - .05 && u < o.b + .05 && v < o.y1 && v > o.y0 - .3)) continue; const p = P(F, u, v, .02), t = Math.min(.7, room * 1.4); bush(k, p[0], Math.min(p[1], Math.min(s.top, U.top) - t * 1.2) - .2, p[2], t, r(j + 90), { few: true, c: q.c.length ? q.c : undefined }); } return; }
+  if (kind === 'stall') { const d = Math.min((q.d || 60) / 100, room - .1); if (d < .2) return; const t = mix(c, WHITE, .3), m = Math.max(1, Math.round((b - a) / 1.4)); k.look(1, .6); slab(k, F, a - .03, b + .03, y1 - .04, y1, .02, d + .04, t); slab(k, F, a, b, y1 - .16, y1 - .04, d - .02, d, c); slab(k, F, a + .04, b - .04, y0 + .22, y0 + .25, .06, d - .04, t);      // a table with a shelf under it, wares on both
+    for (let j = 0; j <= m; j++) for (const n of [.05, d - .05]) { const u = a + (b - a - .05) * j / m; slab(k, F, u, u + .05, y0, y1 - .04, n, n + .05, c); }
+    for (const [y, top, i] of [[y1, .16, 0], [y0 + .25, .3, 60]]) for (let u = a + .06, j = i; u < b - .15 && j < i + 14; j++) { const w = .1 + .16 * r(j), h = .05 + top * r(j + 20) ** 2; if (r(j + 80) < .8) slab(k, F, u, Math.min(u + w, b), y, y + h, .1 + .1 * r(j + 90), d - .06, mix(GOODS[Math.floor(r(j + 40) * 6)], SLAB, .25)); u += w + .03; } return; }
   if (kind === 'steps') { const p = P(F, (a + b) / 2, 0, .4), g = height(p[0], p[2]), n = clamp(Math.ceil((U.base - g) / .18), 1, 8), e = Math.min(.3, Math.max(.05, (F.clear - .05) / n)); k.look(1, .7); for (let j = 0; j < n; j++) slab(k, F, a, b, g - .3, U.base - .02 - j * (U.base - g) / n, 0, e * (j + 1), q.c[0] || SLAB); return; }
   if (kind === 'trim' && !q.flat) { const e = clamp((q.p || 4) / 100, .02, .12); k.look(1, U.age); for (const [u, v, p, t] of [[a - .1, a, y0, y1], [b, b + .1, y0, y1], [a - .1, b + .1, y1, y1 + .1]]) slab(k, F, u, v, p, t, 0, e, c); return; }
-  if (kind === 'pots' && q.at > .3 && y0 - s.Y > .5) q = { ...q, y0: y0 - .22, at: q.at + .1 };   // hooked onto the rail
-  if (kind === 'pots' && room > .4 && q.at < .12 && y0 - s.Y > .4 && !s.all.some(p => p.kind === 'ledge' && p.a < b && p.b > a)) { k.look(1, .6); slab(k, F, a, b, y0 - .05, y0, 0, Math.min(.28, room), DARK); }   // pots on a wall stand on a shelf
+  if (kind === 'pots' && q.at > .3 && y0 - s.Y > .5) { const B = s.all.filter(p => p.kind === 'balc' && p.a < b && p.b > a).sort((p, q) => q.y1 - p.y1)[0]; q = B ? { ...q, y0: B.solid || B.block ? B.y1 : B.y0, at: B.solid || B.block ? q.at - .06 : q.at - .25 } : { ...q, y0: y0 - .22, at: q.at + .1 }; }   // on the floor behind the rail or on the parapet; without a balcony hooked on
+  if (kind === 'pots' && room > .4 && q.at < .12 && y0 - s.Y > .4 && !s.all.some(p => p.kind === 'ledge' && p.a < b && p.b > a)) { k.look(1, .6); slab(k, F, a, b, y0 - .05, y0, 0, Math.min(.28, room), DARK); q = { ...q, y0: y0 + .09, at: .14, d: 0 }; }   // pots on a wall stand on a shelf
   if (['posts', 'ledge', 'pots', 'plant', 'hang', 'wash', 'ac', 'rail', 'bam', 'tree'].includes(kind) && room > (kind === 'ac' ? .45 : kind === 'posts' ? q.at + .1 : .4)) fittings(k, U, F, { ...q, few: true, at: q.inside ? Math.max(q.at, -q.inside.deep + .1) : q.at }, i);
 }
 // a painted name on a board of its own; on a tall one it reads upwards, on a square one it is a band
@@ -234,6 +260,6 @@ export function surveyFine(k, U) {                             // what is only w
   let sx = 0, sz = 0, safe = 0; if (U.lows.some(F => F.road < 1.5)) for (let i = from * 3; i < k.n * 3; i += 3) { const x = k.P[i], z = k.P[i + 2]; if (Math.hypot(x - sx, z - sz) < safe) continue; const d = safe = kerb(sx = x, sz = z); if (d < 0) { k.P[i] -= (kerb(x + .05, z) - d) * 20 * d; k.P[i + 2] -= (kerb(x, z + .05) - d) * 20 * d; } }   // leaves and pots bend back from the traffic
 }
 export function initHouses() {
-  if (TABLE.value) TABLE.value.dispose(); rows = []; seen = new Map(); made.clear(); if (W.houses) for (const id in W.houses) if (!isOld(+id) && !TAKEN.has(+id) && W.bld[id] && !W.bld[id].gone) surveyPlans(W.bld[id], +id);
+  if (TABLE.value) TABLE.value.dispose(); rows = []; seen = new Map(); made.clear(); if (W.houses) { const ids = Object.keys(W.houses).filter(id => !isOld(+id) && !TAKEN.has(+id) && W.bld[id] && !W.bld[id].gone); for (const id of ids) settle(W.bld[id], W.houses[id]); for (const id of ids) surveyPlans(W.bld[id], +id); }
   const h = Math.max(1, Math.ceil(rows.length / 8192)), a = new Uint32Array(8192 * h); a.set(rows); TABLE.items = rows.length / 8; const t = TABLE.value = new THREE.DataTexture(a, 2048, h, THREE.RGBAIntegerFormat, THREE.UnsignedIntType); t.internalFormat = 'RGBA32UI'; t.needsUpdate = true; rows = []; seen = new Map();
 }
