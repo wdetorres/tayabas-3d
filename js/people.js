@@ -1,4 +1,4 @@
-// The people of the town: they walk along both street edges, turn at corners, stop to talk and always get out of the way of the jeepney.
+// The people of the town: they walk along both street edges, turn at corners, stop to talk and always get out of the way of the player.
 import * as THREE from 'three';
 import { W, PATH, hash, clamp, smooth, surface, wall, nearestRoad } from './world.js';
 import { Q, AIR } from './light.js';
@@ -130,25 +130,26 @@ function move(p, dt) {
 }
 
 // ---------- getting out of the way: nobody is ever struck
-const HALF = 1.42, FRONT = 3.15, BACK = 3.55;               // the jeepney with a margin around it
+let HALF, FRONT, BACK, R0, R1;                              // the player's vehicle with a margin around it, and the ends of its middle line
+function outline({ half, behind, ring }) { HALF = half + .52; [R0, R1] = ring; FRONT = R1 + 1.2; BACK = behind; }
 function dodge(p, dt, car) {
-  const s = Math.sin(car.h), c = -Math.cos(car.h), X = p.x - car.x, Z = p.z - car.z, v = car.speed, a = X * s + Z * c, l = -X * c + Z * s;     // a: metres ahead of the jeepney, l: metres to its right
+  const s = Math.sin(car.h), c = -Math.cos(car.h), X = p.x - car.x, Z = p.z - car.z, v = car.speed, a = X * s + Z * c, l = -X * c + Z * s;     // a: metres ahead of the vehicle, l: metres to its right
   if (p.hop > 0) { const k = Math.exp(-.6 * dt); car.vx *= k; car.vz *= k; return true; } const near = Math.abs(a) < 34 && Math.abs(l) < 12, reach = Math.abs(v) * 1.2 + 1.2, dir = v < 0 ? -1 : 1;
   const close = near && Math.abs(l) < HALF && a < FRONT + Math.max(0, v) * .28 && a > -BACK + Math.min(0, v) * .28; if (!close) p.slip = 0;
-  if (p.slip && Math.abs(l) > .4) {                          // between the jeepney and a wall: along its side to the end of it, while it waits
+  if (p.slip && Math.abs(l) > .4) {                          // between the vehicle and a wall: along its side to the end of it, while it waits
     const k = 1.5 * dt, x0 = p.x, z0 = p.z, in0 = Math.max(deep(car, x0, z0), .02); p.alarm = .5; p.run = null; p.v = 0;
     for (const t of [0, l < 0 ? -.9 : .9]) { let x = x0 + (s * p.slip + c * t) * k, z = z0 + (c * p.slip - s * t) * k; const g = wall(x, z); if (g.d < .17) { x += g.nx * (.17 - g.d); z += g.nz * (.17 - g.d); } const far = Math.hypot(x - x0, z - z0); if (far < k * .4 || wall(x, z).d < .15 || deep(car, x, z) > in0) continue; p.pacing = far / dt; p.v = 1.5; p.x = x; p.z = z; face(p, Math.atan2(x - x0, z0 - z), dt); break; }
     if (!p.v) p.slip = -p.slip; return true;
   }
   if (close) {                                 // too late to walk: a quick hop to the side
-    let best = null; for (const e of l < 0 ? [-1, 1] : [1, -1]) for (const [out, on] of [[1.95, 0], [1.95, 1.2], [1.7, 0], [1.95, -1.2], [1.6, 2.4], [1.6, -2.4], [2.6, 0], [1.5, 3.6], [.7, 4.6], [1.5, -3.8], [.7, -4.8]]) { const L = e * out, A = Math.abs(on) > 3 ? on * dir : a + on * dir, x = car.x + s * A - c * L, z = car.z + c * A + s * L, g = wall(x, z); if (g.d < .28 || wall((x + p.x) / 2, (z + p.z) / 2).d < .15 || people.list.some(q => q !== p && Math.hypot(q.x - x, q.z - z) < .45)) continue; const cost = Math.abs(L - l) + Math.abs(A - a) * .4 + (e * l < 0 ? 1.6 : 0) + (Math.abs(on) > 3 || g.d < .9 ? 4 : 0); if (!best || cost < best.cost) best = { x, z, cost, tight: Math.abs(on) > 3 }; }
-    if (!best) { car.vx *= Math.exp(-14 * dt); car.vz *= Math.exp(-14 * dt); const A = v < 0 ? -BACK - 1 : FRONT + 1; best = { x: car.x + s * A - c * l * .6, z: car.z + c * A + s * l * .6 }; }                    // walls on both sides: the jeepney stops
+    let best = null; for (const e of l < 0 ? [-1, 1] : [1, -1]) for (const [out, on, end] of [[.53, 0], [.53, 1.2], [.28, 0], [.53, -1.2], [.18, 2.4], [.18, -2.4], [1.18, 0], [.08, FRONT + .45, 1], [-HALF / 2, FRONT + 1.45, 1], [.08, -BACK - .25, 1], [-HALF / 2, -BACK - 1.25, 1]]) { const L = e * (HALF + out), A = end ? on * dir : a + on * dir, x = car.x + s * A - c * L, z = car.z + c * A + s * L, g = wall(x, z); if (g.d < .28 || wall((x + p.x) / 2, (z + p.z) / 2).d < .15 || people.list.some(q => q !== p && Math.hypot(q.x - x, q.z - z) < .45)) continue; const cost = Math.abs(L - l) + Math.abs(A - a) * .4 + (e * l < 0 ? 1.6 : 0) + (end || g.d < .9 ? 4 : 0); if (!best || cost < best.cost) best = { x, z, cost, tight: end }; }
+    if (!best) { car.vx *= Math.exp(-14 * dt); car.vz *= Math.exp(-14 * dt); const A = v < 0 ? -BACK - 1 : FRONT + 1; best = { x: car.x + s * A - c * l * .6, z: car.z + c * A + s * l * .6 }; }                    // walls on both sides: the vehicle stops
     p.hop = 1; p.jump = [p.x, p.z, best.x, best.z]; p.alarm = 1.6; if (p.still) { p.still = false; p.stool = null; } turn(p); kit(p); if (best.tight) { car.vx *= .2; car.vz *= .2; } return true;
   }
-  if (near && v > 1 && Math.abs(l) < HALF + .2 && a > 0 && a < FRONT + v * v / 14 + v * .25 && [-1, 1].every(e => wall(p.x - c * (e * 2.05 - l), p.z + s * (e * 2.05 - l)).d < .3)) { const k = Math.exp(-7 * dt / Math.max(v, 1)); car.vx *= k; car.vz *= k; }      // a lane as narrow as the jeepney: it brakes at 7 m/s² and waits
-  let run = null, fast = 3.5; if (near && Math.abs(v) > .8 && Math.abs(l) < 2.2 && a * dir > -1 && a * dir < FRONT + reach) run = [l < 0 ? -1 : 1, s, c, -c, s, 2.45 - Math.abs(l)];
+  if (near && v > 1 && Math.abs(l) < HALF + .2 && a > 0 && a < FRONT + v * v / 14 + v * .25 && [-1, 1].every(e => wall(p.x - c * (e * (HALF + .63) - l), p.z + s * (e * (HALF + .63) - l)).d < .3)) { const k = Math.exp(-7 * dt / Math.max(v, 1)); car.vx *= k; car.vz *= k; }      // a lane as narrow as the vehicle: it brakes at 7 m/s² and waits
+  let run = null, fast = 3.5; if (near && Math.abs(v) > .8 && Math.abs(l) < HALF + .78 && a * dir > -1 && a * dir < FRONT + reach) run = [l < 0 ? -1 : 1, s, c, -c, s, HALF + 1.03 - Math.abs(l)];
   else for (const g of agents) { const x = p.x - g.x, z = p.z - g.z; if (x * x + z * z > 150) continue; const S = Math.sin(g.h), K = -Math.cos(g.h), A = x * S + z * K, L = -x * K + z * S, m = g.kind.wide / 2 + .5; if (Math.abs(A) < g.len / 2 + .25 && Math.abs(L) < m - .22) { const e = (L < 0 ? -1 : 1) * Math.min(.06, m - .22 - Math.abs(L)); if (wall(p.x - K * e, p.z + S * e).d > .16) { p.x -= K * e; p.z += S * e; } }     // shoulder to shoulder with a vehicle: a small step away
-    const push = Math.hypot(g.px, g.pz); if (push > .3) { const S2 = g.px / push, K2 = g.pz / push, A2 = x * S2 + z * K2, L2 = -x * K2 + z * S2, m2 = g.len / 2 + .5; if (A2 > 0 && A2 < g.len / 2 + push * .8 + .6 && Math.abs(L2) < m2) { run = [L2 < 0 ? -1 : 1, S2, K2, -K2, S2, m2 + .25 - Math.abs(L2)]; if (A2 < g.len / 2 + .9) { const k = Math.exp(-14 * dt); g.px *= k; g.pz *= k; } break; } }      // shoved sideways by the jeepney: out of its way, and it never reaches them
+    const push = Math.hypot(g.px, g.pz); if (push > .3) { const S2 = g.px / push, K2 = g.pz / push, A2 = x * S2 + z * K2, L2 = -x * K2 + z * S2, m2 = g.len / 2 + .5; if (A2 > 0 && A2 < g.len / 2 + push * .8 + .6 && Math.abs(L2) < m2) { run = [L2 < 0 ? -1 : 1, S2, K2, -K2, S2, m2 + .25 - Math.abs(L2)]; if (A2 < g.len / 2 + .9) { const k = Math.exp(-14 * dt); g.px *= k; g.pz *= k; } break; } }      // shoved sideways by the vehicle: out of its way, and it never reaches them
     if (g.v > .02 && A > -g.len / 2 && A < g.len / 2 + g.v * 1.1 + .6 && Math.abs(L) < m) { run = [L < 0 ? -1 : 1, S, K, -K, S, m + .25 - Math.abs(L)]; fast = 2.6; if (A > 0 && A < g.len / 2 + g.v * g.v / 10 + 1.2) g.v = Math.max(0, g.v - 9 * dt); break; } }      // drivers brake for them
   if (run) { if (!p.run) { turn(p); p.still = false; p.stool = null; kit(p); } p.run = run; p.alarm = Math.max(p.alarm, .5); }
   if (p.run && p.alarm > 0 && run) {
@@ -157,21 +158,21 @@ function dodge(p, dt, car) {
   }
   if (p.run) { turn(p); p.run = null; } return false;
 }
-// how far a point is inside the jeepney's outline, which is a line with 1.36 m around it
-const deep = (car, x, z) => { const s = Math.sin(car.h), c = -Math.cos(car.h), X = x - car.x, Z = z - car.z, a = X * s + Z * c, l = -X * c + Z * s; return 1.36 - Math.hypot(a - clamp(a, -1.75, 1.95), l); };
+// how far a point is inside its outline, which is a line with its half width and .46 m around it
+const deep = (car, x, z) => { const s = Math.sin(car.h), c = -Math.cos(car.h), X = x - car.x, Z = z - car.z, a = X * s + Z * c, l = -X * c + Z * s; return HALF - .06 - Math.hypot(a - clamp(a, R0, R1), l); };
 function hop(p, dt, car) {
   const j = p.jump; p.hop -= dt / (.24 + .05 * Math.hypot(j[2] - j[0], j[3] - j[1])); const t = smooth(1 - Math.max(p.hop, 0)); let x = j[0] + (j[2] - j[0]) * t, z = j[1] + (j[3] - j[1]) * t; const g = wall(x, z); if (g.d < .25) { x += g.nx * (.25 - g.d); z += g.nz * (.25 - g.d); }
-  const in1 = deep(car, x, z); if (in1 > 0 && in1 > deep(car, p.x, p.z)) { p.jump = [p.x, p.z, p.x, p.z]; p.slip = (p.x - car.x) * Math.sin(car.h) - (p.z - car.z) * Math.cos(car.h) > (car.speed < -.1 ? -1.7 : 1.9) ? 1 : -1; } else { p.x = x; p.z = z; }              // never through the jeepney
+  const in1 = deep(car, x, z); if (in1 > 0 && in1 > deep(car, p.x, p.z)) { p.jump = [p.x, p.z, p.x, p.z]; p.slip = (p.x - car.x) * Math.sin(car.h) - (p.z - car.z) * Math.cos(car.h) > (car.speed < -.1 ? R0 + .05 : R1 - .05) ? 1 : -1; } else { p.x = x; p.z = z; }              // never through the vehicle
   p.air = Math.sin(Math.PI * Math.min(1, 1 - Math.max(p.hop, 0))) * .20; if (p.hop <= 0) { p.air = 0; p.hop = 0; p.v = 0; p.gy = surface(p.x, p.z, p.y + 1); p.went = 0; turn(p); }
 }
-// last word, whatever happened before: nobody stays inside the jeepney, and it stops when they have nowhere to go
+// last word, whatever happened before: nobody stays inside the vehicle, and it stops when they have nowhere to go
 function apart(p, car) {
   const out = deep(car, p.x, p.z); if (out <= 0) return; const s = Math.sin(car.h), c = -Math.cos(car.h), e = Math.min(out + .02, .28); let dx = 0, dz = 0, best = out - .01;
   for (const f of [1, .3]) for (const [u, v] of [[0, 1], [0, -1], [1, 0], [-1, 0], [.7, .7], [.7, -.7], [-.7, .7], [-.7, -.7]]) { const x = (s * u - c * v) * e * f, z = (c * u + s * v) * e * f, d = deep(car, p.x + x, p.z + z); if (d < best && wall(p.x + x, p.z + z).d > .16) { best = d; dx = x; dz = z; } }
   if (best > 0 && car.vx * (p.x - car.x) + car.vz * (p.z - car.z) > 0) car.vx = car.vz = 0;      // it can still back away
   p.x += dx; p.z += dz; if (p.hop > 0) p.jump = [p.jump[0] + dx, p.jump[1] + dz, p.jump[2] + dx, p.jump[3] + dz];
 }
-// after a fright: a look at the jeepney, then back to the walk or the seat
+// after a fright: a look at the vehicle, then back to the walk or the seat
 function calm(p, dt, car) { p.alarm -= dt; p.v = Math.max(0, p.v - 8 * dt); if (p.v > .12) move(p, dt); else face(p, Math.atan2(car.x - p.x, p.z - car.z), dt); if (p.alarm <= 0) { p.alarm = 0; p.run = null; if (p.o && !p.to && !p.lead && !p.post) p.off = p.off || p.o.hw + .4; turn(p); } }
 
 function pose(p, dt, car, near) {
@@ -196,6 +197,7 @@ function guard(car, count) {                                 // only the closest
 // ---------- once per frame while driving. count: how many at most; fewer where fewer people live, at night and in the rain
 let sortAt = 0, n = 0, order = [[], [], []];
 export function updatePeople(dt, car, night, count) {
+  outline(car.size);
   clock += dt; const g = people.group; if (Math.hypot(car.x - g.position.x, car.z - g.position.z) > 400) { g.position.set(Math.round(car.x), Math.round(car.y), Math.round(car.z)); g.updateMatrixWorld(); }   // positions are drawn relative to a nearby point, so they do not shake far from the plaza
   if (clock >= sortAt || first) {
     sortAt = clock + .12; n = Math.round(count * clamp((crowd(car.x, car.z, 2) / 130) ** .9, .05, 1) * (1 - .86 * night) * (1 - .4 * AIR.uWet.value)); if (posts.length) guard(car, count);

@@ -1,10 +1,12 @@
 // Runs in the page: node tools/shot.mjs out views=street eval="return (await import('/tools/check_people.js')).default()"
 // The jeepney gives up on a blocked lane after four seconds.
-// A pretend jeepney drives through town for some minutes, often along the kerb, and every person is measured at every step.
+// A pretend jeepney, or another vehicle of js/garage.js, drives through town for some minutes, often along the kerb, and every person is measured at every step.
 import { W, wall, surface, hash } from '../js/world.js';
 import { people, updatePeople } from '../js/people.js';
-export default function check(minutes = 6, count = 60) {
-  const car = { x: 0, y: 0, z: 0, h: 0, vx: 0, vz: 0, speed: 0 }, dt = 1 / 60, bad = [], say = (k, p, v) => { const b = bad.find(b => b[0] === k); if (b) { b[1]++; if (b[2].length < 12) b[2].push([+p.x.toFixed(1), +p.z.toFixed(1), v]); } else bad.push([k, 1, [[+p.x.toFixed(1), +p.z.toFixed(1), v]]]); };
+import { GARAGE } from '../js/garage.js';
+export default function check(minutes = 6, count = 60, ride = 'tricycle') {
+  const size = GARAGE[ride].size, { half, ring } = size, R = ride === 'jeepney' ? 1.02 : half + .06, along = [ring[0], (ring[0] + ring[1]) / 2, ring[1]];
+  const car = { x: 0, y: 0, z: 0, h: 0, vx: 0, vz: 0, speed: 0, size }, dt = 1 / 60, bad = [], say = (k, p, v) => { const b = bad.find(b => b[0] === k); if (b) { b[1]++; if (b[2].length < 12) b[2].push([+p.x.toFixed(1), +p.z.toFixed(1), v]); } else bad.push([k, 1, [[+p.x.toFixed(1), +p.z.toFixed(1), v]]]); };
   const roads = W.ways.filter(o => o.c < 7 && !o.bridge && o.len > 160 && Math.hypot(o.p[0], o.p[1]) < 1500); let step = 0, most = 0, sum = 0, start = 0, nearest = 9, hops = 0, runs = 0, slow = 0, slide = 0, slid = 0, stuck = 0, blocked = 0, times = [], poles = 0, pairs = 0, all = 0, close = 0;
   for (let r = 0; step < minutes * 3600; r++) {
     const o = roads[Math.floor(hash(r, 5) * roads.length)], fast = [8.3, 5, 11, 3][r & 3], aim = [0, .8, -1, 1][(r >> 2) & 3] * (o.hw + .5); let s = 3, i = 0, off = aim; car.speed = fast; const before = new Map();
@@ -14,7 +16,7 @@ export default function check(minutes = 6, count = 60) {
       car.h = Math.atan2(dx, -dz); car.x = S.ax[k] + dx * t - dz * off; car.z = S.az[k] + dz * t + dx * off; car.y = surface(car.x, car.z); car.speed = Math.min(fast, v0 + 3 * dt); car.vx = dx * car.speed; car.vz = dz * car.speed; const was = car.speed;
       const t0 = performance.now(); updatePeople(dt, car, 0, count); const ms = performance.now() - t0; sum += ms; if (i > 2) times.push(ms); if (i <= 2) start = Math.max(start, ms); step++; i++; car.speed = Math.hypot(car.vx, car.vz); if (car.speed < was * .99) slow++; s += car.speed * dt; stuck = car.speed < .3 ? stuck + 1 : 0; if (stuck > 240) { blocked++; s += 9; stuck = 0; i = 0; } most = Math.max(most, people.list.length);
       for (const p of people.list) {
-        const X = p.x - car.x, Z = p.z - car.z, a = X * dx + Z * dz, l = -X * dz + Z * dx; for (const c of [-1.75, .1, 1.95]) { const d = Math.hypot(a - c, l) - 1.02; if (d < nearest) nearest = d; if (d < .15 && i > 60) say('struck', p, [+d.toFixed(2), +a.toFixed(1), +l.toFixed(1), +car.speed.toFixed(1), +p.hop.toFixed(1), !!p.run, +p.alarm.toFixed(1), +wall(p.x, p.z).d.toFixed(2)]); }
+        const X = p.x - car.x, Z = p.z - car.z, a = X * dx + Z * dz, l = -X * dz + Z * dx; for (const c of along) { const d = Math.hypot(a - c, l) - R; if (d < nearest) nearest = d; if (d < .15 && i > 60) say('struck', p, [+d.toFixed(2), +a.toFixed(1), +l.toFixed(1), +car.speed.toFixed(1), +p.hop.toFixed(1), !!p.run, +p.alarm.toFixed(1), +wall(p.x, p.z).d.toFixed(2)]); }
         if (p.hop > 0) { if (!p.hopped) hops++; p.hopped = true; } else p.hopped = false; if (p.run) { if (!p.ran) runs++; p.ran = true; } else p.ran = false;
         const q = before.get(p); if (q) { const d = Math.hypot(p.x - q[0], p.z - q[1]); if (d > .30) say('jump', p, +d.toFixed(2)); if (!p.still && !p.run && !(p.hop > 0) && !(p.alarm > 0) && p.v > .5) { const g = p.t - q[2] + (p.t < q[2] ? 1 : 0), L = p.len * p.size * p.girth; slide += Math.abs(g * 2 * L - d); slid += d; } }
         before.set(p, [p.x, p.z, p.t]); all++; if (Math.hypot(X, Z) < 40) close++;

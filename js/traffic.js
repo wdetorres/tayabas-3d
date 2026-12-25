@@ -67,7 +67,7 @@ export function clearTraffic() { while (agents.length) drop(agents[0]); }
 const idm = (v, v0, a, gap, dv) => { const s = 2 + Math.max(0, v * 1.1 + v * dv / (2 * Math.sqrt(a * 2))); return a * (1 - (v / v0) ** 4 - (s / Math.max(gap, .5)) ** 2); };
 const P = [0, 0, 0, 0], F = [0, 0, 0, 0];
 function step(dt, car) {
-  clock += dt; for (const l of new Set(agents.map(g => g.l))) l.cars.sort((a, b) => a.s - b.s); const S0 = Math.sin(car.h), C0 = Math.cos(car.h);
+  clock += dt; for (const l of new Set(agents.map(g => g.l))) l.cars.sort((a, b) => a.s - b.s); const S0 = Math.sin(car.h), C0 = Math.cos(car.h), me = car.size;
   for (const g of agents.slice()) {
     const l = g.l, left = l.L - g.s; let gap = 1e3, dv = 0; const f = l.cars[l.cars.indexOf(g) + 1], v0 = l.v0 * g.pace;
     if (f) { gap = f.s - g.s - (f.len + g.len) / 2; dv = g.v - f.v; } else if (g.nx?.cars[0]) { const q = g.nx.cars[0]; gap = left + q.s - (q.len + g.len) / 2; dv = g.v - q.v; }
@@ -81,9 +81,9 @@ function step(dt, car) {
       if (ok && left < Math.max(6, g.v * 1.2 + 4)) { free(g); n.hold = g; g.hold = n; g.t = clock; } else if (!ok) ac = Math.min(ac, idm(g.v, v0, g.kind.acc, Math.max(left - g.len / 2 - (wide ? 10 : 4), .3), g.v));
     }
     const sg = Math.sin(g.h), cg = Math.cos(g.h); if (Math.hypot(car.x - g.x, car.z - g.z) < 45) {                                                                // the player counts as the vehicle in front when standing in the path
-      let hit = 0; for (let q = g.len / 2; q < g.len / 2 + 7 + g.v * 2.6; q += 1.5) { pt(g, g.s + q, P, g.pass); const X = P[0] - car.x, Z = P[1] - car.z; if (Math.abs(X * S0 - Z * C0) < 3.6 + g.kind.wide * .5 && Math.abs(X * C0 + Z * S0) < 1.15 + g.kind.wide * .5) { hit = q; break; } }
+      let hit = 0; for (let q = g.len / 2; q < g.len / 2 + 7 + g.v * 2.6; q += 1.5) { pt(g, g.s + q, P, g.pass); const X = P[0] - car.x, Z = P[1] - car.z; if (Math.abs(X * S0 - Z * C0) < (me.front + me.back) / 2 + .2 + g.kind.wide * .5 && Math.abs(X * C0 + Z * S0) < me.half + .25 + g.kind.wide * .5) { hit = q; break; } }
       if (hit) { ac = Math.min(ac, idm(g.v, v0, g.kind.acc, hit - g.len / 2 + .6, g.v - Math.max(0, car.speed * Math.cos(car.h - g.h)))); g.honk = g.v < .3 ? g.honk + dt : 0; } else g.honk = 0;
-      const w = g.kind.wide / 2, need = 1.6 + w, left = l.o.one ? 0 : l.o.hw + l.off - w - .15;                       // a parked player is passed on the right if the street is that wide, else on the left when the other lane is clear
+      const w = g.kind.wide / 2, need = me.half + .7 + w, left = l.o.one ? 0 : l.o.hw + l.off - w - .15;                       // a parked player is passed on the right if the street is that wide, else on the left when the other lane is clear
       if (g.honk > 3 && Math.abs(car.speed) < 1 && Math.abs(Math.cos(car.h - g.h)) > .7) {
         if (l.o.hw - l.off - w > need) g.pass = -need - .2; else if (left > need && !agents.some(q => { const X = q.x - g.x, Z = q.z - g.z, a = X * sg - Z * cg; return q !== g && a > -4 && a < 28 && Math.abs(X * cg + Z * sg) < 6 && (q.pass || Math.cos(q.h - g.h) < 0); })) g.pass = Math.min(left, need + .5); g.passed = 0;
       }
@@ -123,12 +123,12 @@ function slide(g, dt) {
 // bumping into the player: both are pushed apart by weight, and the other one stops for a moment; nothing breaks
 const blocked = (g, u, w, turn = 0) => { const s = Math.sin(g.h + turn), c = Math.cos(g.h + turn); for (const e of [-.5, 0, .5]) for (const f of [-.5, .5]) { const a = e * g.len, b = f * g.kind.wide, q = wall(g.x + s * a + c * b + u, g.z - c * a + s * b + w, 'hard'); if (turn ? q.d < .02 : q.d < .1 && q.nx * u + q.nz * w < 0) return q; } };   // the wall that its outline would be pushed into
 function touch(car) {
-  const s = Math.sin(car.h), c = Math.cos(car.h); let hard = 0;
+  const s = Math.sin(car.h), c = Math.cos(car.h), { half, line, mass, twist } = car.size; let hard = 0;
   for (const list of [agents, ...parked.values()]) for (const g of list) {
-    const X = g.x - car.x, Z = g.z - car.z; if (X * X + Z * Z > 64) continue; const sg = Math.sin(g.h), cg = Math.cos(g.h), f = clamp(X * s - Z * c, -2.5, 2.5), nx = car.x + s * f, nz = car.z - c * f, q = clamp((nx - g.x) * sg - (nz - g.z) * cg, -Math.max(0, g.len / 2 - g.kind.wide / 2), Math.max(0, g.len / 2 - g.kind.wide / 2)), dx = g.x + sg * q - nx, dz = g.z - cg * q - nz, d = Math.hypot(dx, dz) || 1, over = .9 + g.kind.wide / 2 - d; if (over <= 0) continue;
-    const ux = dx / d, uz = dz / d, fixed = !!blocked(g, ux * Math.max(.1, over), uz * Math.max(.1, over)), w = fixed ? 1 : g.kind.mass / (g.kind.mass + 3400), rel = car.vx * ux + car.vz * uz - (g.v * (sg * ux - cg * uz) + g.px * ux + g.pz * uz); { const e = over * (1 - w); g.x += ux * e; g.x0 += ux * e; g.z += uz * e; g.z0 += uz * e; if (g.still) { g.sx = g.x; g.sz = g.z; g.slides = true; } } car.x -= ux * over * w; car.z -= uz * over * w;
+    const X = g.x - car.x, Z = g.z - car.z; if (X * X + Z * Z > 64) continue; const sg = Math.sin(g.h), cg = Math.cos(g.h), f = clamp(X * s - Z * c, ...line), nx = car.x + s * f, nz = car.z - c * f, q = clamp((nx - g.x) * sg - (nz - g.z) * cg, -Math.max(0, g.len / 2 - g.kind.wide / 2), Math.max(0, g.len / 2 - g.kind.wide / 2)), dx = g.x + sg * q - nx, dz = g.z - cg * q - nz, d = Math.hypot(dx, dz) || 1, over = half + g.kind.wide / 2 - d; if (over <= 0) continue;
+    const ux = dx / d, uz = dz / d, fixed = !!blocked(g, ux * Math.max(.1, over), uz * Math.max(.1, over)), w = fixed ? 1 : g.kind.mass / (g.kind.mass + mass), rel = car.vx * ux + car.vz * uz - (g.v * (sg * ux - cg * uz) + g.px * ux + g.pz * uz); { const e = over * (1 - w); g.x += ux * e; g.x0 += ux * e; g.z += uz * e; g.z0 += uz * e; if (g.still) { g.sx = g.x; g.sz = g.z; g.slides = true; } } car.x -= ux * over * w; car.z -= uz * over * w;
     if (rel > 0) {
-      const J = rel * w * 1.1, K = fixed ? 0 : rel * (1 - w) * 1.1; car.vx -= ux * J; car.vz -= uz * J; car.w = (car.w || 0) - J * f * (c * ux + s * uz) * .245; if (rel > 1) { if (g.v) { g.px += sg * g.v; g.pz -= cg * g.v; g.v = 0; } g.stun = 3; g.spin = clamp(g.spin + K * q * (cg * ux + sg * uz) * 12 / (g.len ** 2 + g.kind.wide ** 2), -2.6, 2.6); } g.px += ux * K; g.pz += uz * K;
+      const J = rel * w * 1.1, K = fixed ? 0 : rel * (1 - w) * 1.1; car.vx -= ux * J; car.vz -= uz * J; car.w = (car.w || 0) - J * f * (c * ux + s * uz) * twist; if (rel > 1) { if (g.v) { g.px += sg * g.v; g.pz -= cg * g.v; g.v = 0; } g.stun = 3; g.spin = clamp(g.spin + K * q * (cg * ux + sg * uz) * 12 / (g.len ** 2 + g.kind.wide ** 2), -2.6, 2.6); } g.px += ux * K; g.pz += uz * K;
       if (rel > 1) hard = Math.max(hard, Math.min(1, rel / 9));
     }
   }

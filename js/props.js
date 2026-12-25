@@ -1,4 +1,4 @@
-// Light things in front of shops and houses that tumble when the jeepney touches them: chairs, water jugs, crates, pots, bins, baskets, boards, cones.
+// Light things in front of shops and houses that tumble when the player's vehicle touches them: chairs, water jugs, crates, pots, bins, baskets, boards, cones.
 // Their places come from the map alone. All of them are one drawing: every corner knows whose it is and the shader moves it.
 import * as THREE from 'three';
 import { W, hash, wall, surface, clamp, smooth } from './world.js';
@@ -25,7 +25,7 @@ class Shape {
     for (let j = 0; j + 1 < prof.length; j++) for (let i = 0; i < n; i++) { const a = at[j] + i, b = at[j + 1] + i; this.i.push(a, b, b + 1, a, b + 1, a + 1); } return this;
   }
 }
-// name, how many, reach across, half height, share of the jeepney's speed it costs, sound: 0 plastic, 1 wood, 2 clay; then its shape by number
+// name, how many, reach across, half height, share of a jeepney's speed it costs, a light vehicle loses more, sound: 0 plastic, 1 wood, 2 clay; then its shape by number
 const PLASTIC = ['#c9d2d6', '#b4372f', '#2f6f4e', '#d8d2c4', '#2f5f9a'], pick = (a, i) => a[i % a.length];
 const LIST = [
   ['chair', 14, .29, .41, .01, 0, (s, i) => { s.ink(pick(PLASTIC, i), .42); s.box(0, 0, 0, .44, .03, .42); for (const x of [-1, 1]) { s.box(x * .2, -.205, .17, .045, .41, .045, x * .015, 0).box(x * .2, -.205, -.18, .045, .41, .045, x * .015, 0).box(x * .215, .2, 0, .045, .03, .4).box(x * .215, .1, .17, .035, .2, .035); s.box(x * .2, .2, -.21, .04, .4, .035, 0, -.03); } s.box(0, .37, -.235, .42, .08, .03, 0, -.008); for (const x of [-.1, 0, .1]) s.box(x, .19, -.215, .055, .3, .02, 0, -.024); }],
@@ -80,15 +80,15 @@ const parkedNear = p => { for (const l of parked.values()) for (const g of l) if
 // ---------- knocked about: thrown ahead and aside, it tumbles, bounces once or twice and lies still
 const up = o => { const [x, , z] = o.q; return 1 - 2 * (x * x + z * z); };
 function touch(o, car, s, c) {
-  const X = o.x - car.x, Z = o.z - car.z, f = X * s - Z * c, l = X * c + Z * s, F = 2.8 + o.r, B = -4 - o.r, H = .9 + o.r; if (f > F || f < B || Math.abs(l) > H || o.y > car.y + 1.9 || o.y < car.y - 1.2) return;
+  const me = car.size, X = o.x - car.x, Z = o.z - car.z, f = X * s - Z * c, l = X * c + Z * s, F = me.front + o.r, B = -me.back - o.r, H = me.half + o.r, mid = me.half * 2 / 3; if (f > F || f < B || Math.abs(l) > H || o.y > car.y + 1.9 || o.y < car.y - 1.2) return;
   const tight = e => wall(o.x + c * e * (H - l * e), o.z + s * e * (H - l * e)).d < o.r;
-  const first = o.t < 0 || o.t > .5; if (first) { o.e = l < 0 ? -1 : 1; if (Math.abs(l) < .6 && tight(o.e)) o.e *= -1; }       // off to the nearer side
-  const v = car.vx * s - car.vz * c, e = o.e, rubs = l * e > .6 && tight(e); if (rubs && !first) return;                        // between the jeepney and a wall it just gets rubbed past
+  const first = o.t < 0 || o.t > .5; if (first) { o.e = l < 0 ? -1 : 1; if (Math.abs(l) < mid && tight(o.e)) o.e *= -1; }       // off to the nearer side
+  const v = car.vx * s - car.vz * c, e = o.e, rubs = l * e > mid && tight(e); if (rubs && !first) return;                        // between the vehicle and a wall it just gets rubbed past
   const front = v >= 0 ? F - f : f - B, side = rubs ? 0 : H - l * e, hits = !rubs && front < Math.max(.5, Math.abs(v) / 40) && front < side + .6, fast = Math.hypot(car.vx, car.vz), go = Math.min(1.1, 5.6 / (fast || 1));
   if (hits) { const k = (v >= 0 ? 1 : -1) * (front + .01); o.x += s * k; o.z -= c * k; } o.x += c * e * (hits ? 0 : side); o.z += s * e * (hits ? 0 : side);
   if (fast < .3) { o.t = Math.max(o.t, 1.9); return; }
   const out = e * (1.4 + Math.min(fast, 14) * .33); o.vx = car.vx * (hits ? 1.02 : go) + c * out; o.vz = car.vz * (hits ? 1.02 : go) + s * out;       // on the bumper it goes along until it has slid off to the side
-  if (first) { const j = Math.random; o.vy = .8 + j() * .9 + Math.min(fast, 12) * .05; const w = Math.min(fast, 9) / (o.half + .1) * .55; o.wx = -c * -w * (v < 0 ? -1 : 1) + (j() - .5) * 3; o.wz = -s * -w * (v < 0 ? -1 : 1) + (j() - .5) * 3; o.wy = (j() - .5) * 7; car.vx *= 1 - o.k.cost; car.vz *= 1 - o.k.cost; const loud = clamp(fast / 10, .15, 1); if (loud > car.clatter) { car.clatter = loud; car.sort = o.k.sound; } car.bump = Math.max(car.bump, .07 + loud * .1); }
+  if (first) { const j = Math.random; o.vy = .8 + j() * .9 + Math.min(fast, 12) * .05; const w = Math.min(fast, 9) / (o.half + .1) * .55; o.wx = -c * -w * (v < 0 ? -1 : 1) + (j() - .5) * 3; o.wz = -s * -w * (v < 0 ? -1 : 1) + (j() - .5) * 3; o.wy = (j() - .5) * 7; const lost = Math.min(.4, o.k.cost * Math.sqrt(3400 / me.mass)); car.vx *= 1 - lost; car.vz *= 1 - lost; const loud = clamp(fast / 10, .15, 1); if (loud > car.clatter) { car.clatter = loud; car.sort = o.k.sound; } car.bump = Math.max(car.bump, .07 + loud * .1); }
   o.t = 0;
 }
 function tumble(o, dt, car) {
@@ -104,8 +104,9 @@ function tumble(o, dt, car) {
 }
 // what js/street.js has drawn there becomes one of ours at the moment the bumper reaches it
 function take(car, s, c) {
+  const { front, back, half } = car.size;
   for (const p of lightNear(car.x, car.z)) {
-    const k = LIST.find(k => k.name === p.kin), X = p.x - car.x, Z = p.z - car.z, f = X * s - Z * c, l = X * c + Z * s; if (f > 2.8 + k.r || f < -4 - k.r || Math.abs(l) > .9 + k.r || p.y > car.y + 1.9 || p.y < car.y - 1.2) continue;
+    const k = LIST.find(k => k.name === p.kin), X = p.x - car.x, Z = p.z - car.z, f = X * s - Z * c, l = X * c + Z * s; if (f > front + k.r || f < -back - k.r || Math.abs(l) > half + k.r || p.y > car.y + 1.9 || p.y < car.y - 1.2) continue;
     const o = KIN[k.id].find(o => !o.at) || KIN[k.id].reduce((a, b) => Math.hypot(a.x - car.x, a.z - car.z) > Math.hypot(b.x - car.x, b.z - car.z) ? a : b); free(o); stand(o, { k, x: p.x, y: p.y + k.half, z: p.z, q: [0, Math.sin(p.a / 2), 0, Math.cos(p.a / 2)] }); lift(p);
   }
 }

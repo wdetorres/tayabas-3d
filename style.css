@@ -116,10 +116,11 @@ dialog ul { padding-left: 20px; } dialog li { margin: 5px 0; } dialog ul + p { m
   #credit { top: 22px; bottom: auto; right: 10px; max-width: 160px; border-radius: 8px; }
   #drive-start { bottom: calc(76px + env(safe-area-inset-bottom)); min-height: 52px; font-size: 18px; }
   #street-sign strong { font-size: 25px; } #street-sign span { font-size: 17px; }
-  #drive-tools { left: 10px; right: 10px; } #drive-tools > * { flex: 1; min-width: 0; padding: 0 4px; font-size: 14px; }
+  #drive-tools { left: 10px; right: 10px; } #drive-tools > * { flex: 1 1 auto; min-width: min-content; padding: 0 3px; font-size: 14px; }
   #mini { width: 116px; height: 116px; bottom: auto; top: 66px; } #speed { bottom: auto; top: 62px; } #street-sign { bottom: auto; top: 112px; } #speed strong { font-size: 40px; } #speed span { font-size: 17px; }
   #help { bottom: calc(120px + env(safe-area-inset-bottom)); max-width: calc(100% - 20px); }
 }
+@media (max-width: 340px) { #drive-tools > * { font-size: 13px; padding: 0 1px; } }
 @media (max-width: 860px) and (pointer: fine) { #place-list { scrollbar-width: thin; } #places { padding-bottom: 2px; } }
 @media (pointer: coarse) {
   #pads { display: contents; }
@@ -131,6 +132,6 @@ dialog ul { padding-left: 20px; } dialog li { margin: 5px 0; } dialog ul + p { m
 }
 @media (max-height: 520px) and (min-width: 600px) {
   #places { display: none; } #panel:has(#card:not([hidden])) ~ #tools { display: flex; } #card { position: fixed; max-height: calc(100% - 80px); top: 64px; right: 10px; left: auto; width: 320px; bottom: auto; } #tools { flex-direction: row; bottom: auto; top: 10px; } #tools button { border-top: 0; } #credit { top: auto; bottom: 0; right: 56px; max-width: none; border-radius: 8px 8px 0 0; } #panel { width: 250px; } #drive-start { bottom: 12px; }
-  #drive-tools { left: auto; right: 10px; } #drive-tools button { flex: none; padding: 0 12px; white-space: nowrap; } #mini { top: 10px; bottom: auto; } #speed { top: 60px; bottom: auto; } #street-sign { top: 108px; bottom: auto; } #help { bottom: 16px; max-width: calc(100% - 400px); }
+  #drive-tools { left: auto; right: 10px; } #drive-tools button { flex: none; padding: 0 8px; white-space: nowrap; } #mini { top: 10px; bottom: auto; } #speed { top: 60px; bottom: auto; } #street-sign { top: 108px; bottom: auto; } #help { bottom: 16px; max-width: calc(100% - 400px); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -8,7 +8,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 const deg = Math.PI / 180, v3 = (r = 0, g = 0, b = 0) => ({ value: new THREE.Vector3(r, g, b) });
 export const Q = { low: false, ao: true, shadow: 2048, reach: 300, sky: [4096, 1024], pixels: 2.8e6 };         // picture quality, set once at the start
 export const AIR = { uSun: v3(0, 1, 0), uSunCol: v3(), uZen: v3(), uHz: v3(), uHzSun: v3(), uAir: { value: new THREE.Vector4(2.6e-4, 700, 198, 0) }, uTime: { value: 0 }, uWet: { value: 0 }, uNight: { value: 0 },
-  uLamp: { value: Array.from({ length: 14 }, () => new THREE.Vector4()) }, uBeam: { value: new THREE.Vector4() }, uBeamDir: v3(0, 0, -1) };      // street lamps near the player: place and strength; the headlights: place and strength, then direction
+  uLamp: { value: Array.from({ length: 14 }, () => new THREE.Vector4()) }, uBeam: { value: new THREE.Vector4() }, uBeamDir: v3(0, 0, -1), uPair: { value: 1 } };      // street lamps near the player: place and strength; the headlights: place and strength, direction, and whether there are two side by side
 export const NOW = { el: 24, az: 238, cover: .52, haze: 2.6e-4, hazeH: 700, gloom: 0, wet: 0, falling: 0 };      // the weather and hour being shown
 export const DAYS = {
   morning: { el: 38, az: 118, cover: .46, haze: 2.2e-4, hazeH: 700, gloom: 0, wet: 0 }, noon: { el: 66, az: 172, cover: .50, haze: 1.8e-4, hazeH: 800, gloom: 0, wet: 0 },
@@ -27,7 +27,7 @@ function hour(el) { let i = 0; while (i < HOURS.length - 2 && el > HOURS[i + 1][
 // ---------- shader text shared by the sky and by everything seen through the air
 const LAMPS = 14, AIRGL = `
 #define LAMPS ${LAMPS}
-uniform vec4 uLamp[LAMPS],uBeam; uniform vec3 uBeamDir,uSun,uSunCol,uZen,uHz,uHzSun; uniform vec4 uAir; uniform float uTime;
+uniform vec4 uLamp[LAMPS],uBeam; uniform vec3 uBeamDir,uSun,uSunCol,uZen,uHz,uHzSun; uniform vec4 uAir; uniform float uTime,uPair;
 vec3 skyLight(vec3 d){ float h=max(d.y,0.), m=max(dot(d,uSun),0.), a=max(dot(normalize(d.xz+1e-5),normalize(uSun.xz+1e-5)),0.);
   vec3 hz=mix(uHz,uHzSun,.75*a*a*a*exp(-h*3.)); vec3 c=mix(uZen,hz,.82*exp(-h*7.)+.18*exp(-h*1.7));
   return c+uSunCol*(.022*pow(m,6.)+.05*pow(m,60.)); }
@@ -48,7 +48,7 @@ C.lights_fragment_begin = C.lights_fragment_begin.replace('RE_Direct( directLigh
     for(int i=0;i<LAMPS;i++){ vec3 v=uLamp[i].xyz-w; float d=dot(v,v); if(uLamp[i].w<=0.) break; if(d>784.) continue; float k=1.-d*d/614656.; lampLight.direction=normalize((viewMatrix*vec4(v,0.)).xyz); lampLight.color=vec3(1.,.74,.44)*uLamp[i].w*k*k*(.05+.95*smoothstep(.1,.95,v.y*inversesqrt(d)))/(d+2.); RE_Direct( lampLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight ); }
   }
   if(uBeam.w>0.){ IncidentLight lampLight; lampLight.visible=true; vec3 q=((vec4(geometryPosition,1.)-viewMatrix[3])*viewMatrix).xyz-uBeam.xyz; float f=dot(q,uBeamDir); if(f>.4){ vec3 s=normalize(vec3(-uBeamDir.z,0.,uBeamDir.x)); float a=dot(q,s), y=(q.y-uBeamDir.y*f)/f, g=f+1.2;
-    float two=exp(-pow(abs(a-.66-f*.05)/(.32*g),2.))+exp(-pow(abs(a+.66+f*.05)/(.32*g),2.)); lampLight.color=vec3(1.,.83,.60)*uBeam.w*smoothstep(.4,5.,f)*(two*smoothstep(.045,-.02,y)*smoothstep(-1.1,-.35,y)*34./(1.+f*.16+f*f*.006)+.5*exp(-f*.1)*smoothstep(.5,.0,y));
+    float o=(.66+f*.05)*uPair, two=(exp(-pow(abs(a-o)/(.32*g),2.))+exp(-pow(abs(a+o)/(.32*g),2.)))*(.5+.5*uPair); lampLight.color=vec3(1.,.83,.60)*uBeam.w*smoothstep(.4,5.,f)*(two*smoothstep(.045,-.02,y)*smoothstep(-1.1,-.35,y)*34./(1.+f*.16+f*f*.006)+.5*exp(-f*.1)*smoothstep(.5,.0,y));
     lampLight.direction=normalize((viewMatrix*vec4(vec3(0.,1.+f*.22,0.)-q,0.)).xyz); lampLight.visible=true; RE_Direct( lampLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight ); } }
 #endif
 #if ( NUM_DIR_LIGHTS`);

@@ -1,5 +1,5 @@
 // Pictures and frame times of the fixed views, from a separate headless browser.
-//   node tools/shot.mjs out-folder [views=street,rural,...] [size=1920x1080] [dpr=1] [ui=1] [q=low|med|high] [url=http://localhost:8137/] [day=night] [time=0] [eval=js]
+//   node tools/shot.mjs out-folder [views=street,rural,...] [size=1920x1080] [dpr=1] [ui=1] [q=low|med|high] [url=http://localhost:8137/] [day=night] [ride=jeepney] [time=0] [eval=js]
 import { spawn } from 'node:child_process'; import { mkdtempSync, mkdirSync, writeFileSync, readdirSync, rmSync } from 'node:fs'; import { homedir, tmpdir } from 'node:os'; import { join } from 'node:path';
 const [out, ...rest] = process.argv.slice(2), o = Object.fromEntries(rest.map(a => [a.slice(0, a.indexOf('=')), a.slice(a.indexOf('=') + 1)])); if (!out) throw new Error('give an output folder');
 const cache = join(homedir(), 'Library/Caches/ms-playwright'), v = readdirSync(cache).filter(d => /^chromium-\d+$/.test(d)).sort().pop(), base = join(cache, v), mac = readdirSync(base).find(d => d.startsWith('chrome-mac')), app = readdirSync(join(base, mac)).find(d => d.endsWith('.app')), exe = join(base, mac, app, 'Contents/MacOS', app.replace('.app', ''));
@@ -17,7 +17,7 @@ try {
   try { await run(`new Promise(r=>{const f=()=>document.readyState==='complete'?r():setTimeout(f,100);f()}).then(()=>import('/tools/shots.js')).then(async s=>{window.S=s;await s.ready();return 1})`); } catch (e) { console.log(logs.join('\n')); throw e; }
   console.log('loaded in', ((Date.now() - t0) / 1000).toFixed(1), 's; GPU', await run(`(()=>{const g=document.createElement('canvas').getContext('webgl2'),e=g.getExtension('WEBGL_debug_renderer_info');return g.getParameter(e.UNMASKED_RENDERER_WEBGL)})()`));
   for (const name of (o.views || 'street,basilica,rural,river,banahaw,town,city').split(',')) {
-    await run(`S.go('${name}',{ui:${+(o.ui || 0)},day:${o.day ? `'${o.day}'` : 'undefined'},cam:${+(o.cam || 0)}})`); if (o.eval) console.log('eval:', JSON.stringify(await run(`(async()=>{${o.eval}})()`)));
+    await run(`S.go('${name}',{ui:${+(o.ui || 0)},day:${o.day ? `'${o.day}'` : 'undefined'},cam:${+(o.cam || 0)},ride:'${o.ride || 'tricycle'}'})`); if (o.eval) console.log('eval:', JSON.stringify(await run(`(async()=>{${o.eval}})()`)));
     const m = o.time === '0' ? {} : await run('S.measure()'); await run('S.go.redraw?.(),new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
     const s = await send('Page.captureScreenshot', { format: 'jpeg', quality: 90 }); writeFileSync(join(out, name + '.jpg'), Buffer.from(s.data, 'base64')); console.log(name.padEnd(10), JSON.stringify(m));
   }

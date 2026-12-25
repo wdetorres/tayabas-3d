@@ -1,10 +1,9 @@
-// Run in the page: (await import('/tools/check_drive.js')).run(). An autopilot follows real streets and reports where driving breaks.
+// Run in the page, with the vehicle that is chosen there: (await import('/tools/check_drive.js')).run(). An autopilot follows real streets and reports where driving breaks.
 // soak() is the full test before a release (about 3,576 routes, some minutes); passes when `ok` is true.
 // "stuck" means the autopilot, which cannot reverse, wedged itself against a wall; "trapped" means backing out did not work either.
 import { W, surface, wall, nearestRoad, barangayAt, hash } from '../js/world.js';
 import { car, input, place, drive } from '../js/drive.js';
 import { AIR } from '../js/light.js';
-import { BODY } from '../js/jeepney.js';
 import { plan, solids, lightNear } from '../js/street.js';
 import { parked, updateTraffic } from '../js/traffic.js';
 // the poles, garden walls and parked vehicles of the whole map, which the page itself only keeps near the player; returns how to take them away again
@@ -29,12 +28,27 @@ export function run(routes = 150, seconds = 40, seed = 1, top = 7) {
   for (const k in input) input[k] = 0; const brief = a => ({ n: a.length, first: a.filter((v, i) => !i || Math.hypot(v[0] - a[i - 1][0], v[1] - a[i - 1][1]) > 30).slice(0, 14) });
   return { ...out, km: +out.km.toFixed(1), fastest: Math.round(out.fastest * 3.6) + ' km/h', offRoad: (out.offRoad / out.steps * 100).toFixed(1) + '%', stuck: brief(out.stuck), trapped: brief(out.trapped), sunk: brief(out.sunk), floating: brief(out.floating), inWall: brief(out.inWall) };
 }
+// the narrowest streets of the centre, both ways, with keys that are only on or off, as on a keyboard: compare the vehicles with it
+export function lanes(count = 24, top = 6.5, reach = 700) {
+  const free = o => { const d = []; for (let i = 3; i < o.p.length; i += 3) { const x = o.p[i - 3], z = o.p[i - 2], X = o.p[i] - x, Z = o.p[i + 1] - z, n = Math.ceil(Math.hypot(X, Z) / 2); for (let k = 0; k <= n; k++) d.push(wall(x + X * k / n, z + Z * k / n, 'hard').d); } return Math.min(...d); };
+  const list = W.ways.filter(o => o.c < 7 && !o.bridge && o.len > 60 && o.len < 400 && Math.hypot(o.p[0], o.p[1]) < reach).map(o => [free(o), o]).filter(q => q[0] > 1).sort((a, b) => a[0] - b[0]).slice(0, count), out = { streets: list.length, metres: 0, seconds: 0, stuck: 0, touches: 0, touching: 0, width: list.length && [list[0][0] * 2, list.at(-1)[0] * 2].map(v => +v.toFixed(1)) };
+  for (const [, o] of list) for (const dir of [1, -1]) {
+    const path = []; for (let i = 0; i < o.p.length; i += 3) path.push([o.p[i], o.p[i + 1]]); if (dir < 0) path.reverse(); const h = Math.atan2(path[1][0] - path[0][0], path[0][1] - path[1][1]); place(...path[0], h); Object.assign(car, { x: path[0][0], z: path[0][1], h }); let at = 1, still = 0, was = false, side = 0;
+    for (let t = 0; t < 120 * 60; t++) {
+      const [x0, z0] = path[at - 1], [x1, z1] = path[at], L = Math.hypot(x1 - x0, z1 - z0) || 1, u = ((car.x - x0) * (x1 - x0) + (car.z - z0) * (z1 - z0)) / L; if (u > L - .5) { if (++at >= path.length) break; continue; }
+      let far = u + 2 + Math.abs(car.speed) * .55, k = at, a = path[k - 1], b = path[k], l = L; while (far > l && k < path.length - 1) { far -= l; k++; a = path[k - 1]; b = path[k]; l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; } const r = Math.min(1, far / l), e = Math.atan2(a[0] + (b[0] - a[0]) * r - car.x, car.z - a[1] - (b[1] - a[1]) * r) - car.h, turn = Math.atan2(Math.sin(e), Math.cos(e)), v = Math.max(2, top / (1 + Math.abs(turn) * 3));
+      side = Math.abs(turn) > (side ? .02 : .06) ? Math.sign(turn) : 0; Object.assign(input, { left: side < 0 ? 1 : 0, right: side > 0 ? 1 : 0, up: car.speed < v ? 1 : 0, down: car.speed > v + 1.5 ? 1 : 0, hand: 0 }); drive(1 / 60); out.seconds += 1 / 60; out.metres += Math.abs(car.speed) / 60;
+      const rubs = car.scrape > .05 || car.bump > .2; if (rubs && !was) out.touches++; if (rubs) out.touching += 1 / 60; was = rubs; still = Math.abs(car.speed) < .5 ? still + 1 : 0; if (still > 180) { out.stuck++; break; }
+    }
+  }
+  for (const k in input) input[k] = 0; for (const k of ['metres', 'seconds', 'touching']) out[k] = Math.round(out[k]); out.kmh = +(out.metres / out.seconds * 3.6).toFixed(1); return out;
+}
 // how deep the bumpers go into a wall when somebody holds the pedal down with any lock: [front, rear] in metres
-function bumpers(tries) {
+export function bumpers(tries) {
   const ways = W.ways.filter(o => o.c < 7 && o.len > 40 && barangayAt(o.p[0], o.p[1])), deep = [0, 0];
   for (let n = 0; n < tries; n++) {
     const o = ways[Math.floor(hash(n, 8) * ways.length)], back = n & 1, turn = (n >> 1) % 3; place(o.p[0], o.p[1], hash(n, 9) * 6.28); Object.assign(input, { up: back ? 0 : 1, down: back ? 1 : 0, left: turn === 1 ? 1 : 0, right: turn === 2 ? 1 : 0, hand: 0 });
-    for (let f = 0; f < 480; f++) { drive(1 / 60); const s = Math.sin(car.h), c = Math.cos(car.h); [[BODY.front, 0], [-BODY.back, 1]].forEach(([e, i]) => { for (let u = -.84; u < .9; u += .28) deep[i] = Math.max(deep[i], -wall(car.x + s * e + c * u, car.z - c * e + s * u, 'hard').d); }); }
+    for (let f = 0; f < 480; f++) { drive(1 / 60); const s = Math.sin(car.h), c = Math.cos(car.h); const { front, back, half } = car.size; [[front, 0], [-back, 1]].forEach(([e, i]) => { for (let q = -3; q < 4; q++) { const u = q * half * .31; deep[i] = Math.max(deep[i], -wall(car.x + s * e + c * u, car.z - c * e + s * u, 'hard').d); } }); }
   }
   for (const k in input) input[k] = 0; return deep.map(d => +d.toFixed(2));
 }
@@ -64,10 +78,10 @@ export function knocks(speed = 9, spots = [[57, -127], [6, -172], [330, 13], [12
 }
 // drives at the things of the street layer and at parked vehicles around the player: each must give way. Run it some seconds after the page has loaded
 export function scatter(speed = 8) {
-  const X0 = car.x, Z0 = car.z, all = []; for (const [i, j] of [[-30, -30], [30, -30], [-30, 30], [30, 30], [0, 0]]) for (const p of lightNear(X0 + i, Z0 + j)) for (const q of p.c.loose) if (!all.includes(q)) all.push(q); const out = { light: 0, stayed: [], parked: 0, stoppedBy: [], inWall: 0 };
-  const run = (x, z, r0) => { const r = nearestRoad(x, z, 12, 7), w = wall(x, z, false); if (!r) return 0; const h = Math.atan2(r.dx, -r.dz), s = Math.sin(h), c = Math.cos(h), k = Math.max(.35, 1.1 - w.d), X = x + w.nx * k, Z = z + w.nz * k; for (let u = -9; u < 5; u++) for (const e of [-.9, 0, .9]) if (wall(X + s * u + c * e, Z - c * u + s * e, 'hard').d < .1) return 0; const X1 = X - s * 5.5, Z1 = Z + c * 5.5; if ([...parked.values()].flat().some(g => Math.hypot(g.x - X1, g.z - Z1) < 4.5)) return 0; Object.assign(car, { x: X - s * 5.5, z: Z + c * 5.5, h, vx: s * speed, vz: -c * speed, vy: 0, w: 0, y: surface(X - s * 5.5, Z + c * 5.5) }); input.up = .6; let lost = 0, met = false; for (let i = 0; i < 50; i++) { drive(1 / 60); const v = Math.hypot(car.vx, car.vz), S = Math.sin(car.h), K = Math.cos(car.h), f = (x - car.x) * S - (z - car.z) * K, l = (x - car.x) * K + (z - car.z) * S; met ||= f < 2.7 && f > -3.9 && Math.abs(l) < .85 + r0; updateTraffic(1 / 60, car, 0); lost += v - Math.hypot(car.vx, car.vz); } input.up = 0; return met && [lost / speed]; };       // only what the vehicle itself cost: a pole behind it may stop the jeepney
+  const X0 = car.x, Z0 = car.z, { front, back, half, mass } = car.size, all = []; for (const [i, j] of [[-30, -30], [30, -30], [-30, 30], [30, 30], [0, 0]]) for (const p of lightNear(X0 + i, Z0 + j)) for (const q of p.c.loose) if (!all.includes(q)) all.push(q); const out = { light: 0, stayed: [], parked: 0, stoppedBy: [], inWall: 0 };
+  const run = (x, z, r0) => { const r = nearestRoad(x, z, 12, 7), w = wall(x, z, false); if (!r) return 0; const h = Math.atan2(r.dx, -r.dz), s = Math.sin(h), c = Math.cos(h), k = Math.max(.35, half + .2 - w.d), X = x + w.nx * k, Z = z + w.nz * k; for (let u = -9; u < 5; u++) for (const e of [-half, 0, half]) if (wall(X + s * u + c * e, Z - c * u + s * e, 'hard').d < .1) return 0; const X1 = X - s * 5.5, Z1 = Z + c * 5.5; if ([...parked.values()].flat().some(g => Math.hypot(g.x - X1, g.z - Z1) < 4.5)) return 0; Object.assign(car, { x: X - s * 5.5, z: Z + c * 5.5, h, vx: s * speed, vz: -c * speed, vy: 0, w: 0, y: surface(X - s * 5.5, Z + c * 5.5) }); input.up = .6; let lost = 0, met = false; for (let i = 0; i < 50; i++) { drive(1 / 60); const v = Math.hypot(car.vx, car.vz), S = Math.sin(car.h), K = Math.cos(car.h), f = (x - car.x) * S - (z - car.z) * K, l = (x - car.x) * K + (z - car.z) * S; met ||= f < front - .1 && f > .1 - back && Math.abs(l) < half - .05 + r0; updateTraffic(1 / 60, car, 0); lost += v - Math.hypot(car.vx, car.vz); } input.up = 0; return met && [lost / speed]; };       // only what the vehicle itself cost: a pole behind it may stop it
   for (const p of all) { if (p.gone || Math.hypot(p.x - X0, p.z - Z0) > 60) continue; if (!run(p.x, p.z, 0)) continue; out.light++; if (!p.gone) out.stayed.push([p.kin, Math.round(p.x), Math.round(p.z)]); }
-  for (const g of [...parked.values()].flat()) { if (Math.hypot(g.x - X0, g.z - Z0) > 60) continue; const at = [Math.round(g.x), Math.round(g.z)], low = run(g.x, g.z, .3); if (!low) continue; out.parked++; if (low[0] > (g.kind.mass < 700 ? .4 : .9)) out.stoppedBy.push([g.kind.name, +low[0].toFixed(2), ...at, +wall(g.x, g.z, 'hard').d.toFixed(2)]); if (wall(g.x, g.z, false).d < 0) out.inWall++; }
+  for (const g of [...parked.values()].flat()) { if (Math.hypot(g.x - X0, g.z - Z0) > 60) continue; const at = [Math.round(g.x), Math.round(g.z)], low = run(g.x, g.z, .3); if (!low) continue; out.parked++; if (low[0] > Math.max(g.kind.mass < 700 ? .4 : .9, 1.1 * g.kind.mass / (g.kind.mass + mass) + .15)) out.stoppedBy.push([g.kind.name, +low[0].toFixed(2), ...at, +wall(g.x, g.z, 'hard').d.toFixed(2)]); if (wall(g.x, g.z, false).d < 0) out.inWall++; }
   place(X0, Z0); return out;
 }
 export function soak(seeds = 6, routes = 150) {

@@ -1,12 +1,12 @@
-// node tools/check_traffic.mjs : ten minutes of traffic in three places, then a player parked in the lane. Fails on jams, overlaps, bad numbers, sideways sliding, turning on the spot or cars driving into the player.
-import fs from 'fs'; import assert from 'assert';
+// node tools/check_traffic.mjs [tricycle|motorcycle|jeepney] : ten minutes of traffic in three places, then a player parked in the lane. Fails on jams, overlaps, bad numbers, sideways sliding, turning on the spot or cars driving into the player.
+import fs from 'fs'; import assert from 'assert'; import { asked } from './sizes.mjs';
 import * as M from '../js/world.js'; import * as T from '../js/traffic.js';
 const D = {}; for (const f of ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses']) D[f] = JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
 const W = M.build(D); let t0 = performance.now(); T.initTraffic(); console.log('lanes built in', Math.round(performance.now() - t0), 'ms');
 const cpu = () => process.cpuUsage().user / 1000;            // own time only, so that other programs do not spoil the measurement
 // how deep the outlines of two vehicles lie in each other, along the axis that separates them best
 const depth = (a, b) => { const X = b.sx - a.sx, Z = b.sz - a.sz; if (X * X + Z * Z > 64) return 0; let best = 9; for (const h of [a.sh, a.sh + Math.PI / 2, b.sh, b.sh + Math.PI / 2]) { const u = Math.sin(h), v = -Math.cos(h), r = q => Math.abs(u * Math.sin(q.sh) - v * Math.cos(q.sh)) * q.len / 2 + Math.abs(u * Math.cos(q.sh) + v * Math.sin(q.sh)) * q.kind.wide / 2; best = Math.min(best, r(a) + r(b) - Math.abs(X * u + Z * v)); } return best; };
-const away = (x, z) => ({ x, z, h: 0, vx: 0, vz: 0, speed: 0 }), dt = 1 / 30;
+const size = asked(), away = (x, z) => ({ x, z, h: 0, vx: 0, vz: 0, speed: 0, w: 0, size }), dt = 1 / 30;
 for (const [place, x, z] of [['plaza', 0, 0], ['Calumpang', -3220, 7300], ['rural', 3986, 2045]]) {
   const real = away(x, z), n = T.wanted(real, false, 1); T.fillTraffic(real, n); let jam = 0, seen = 0, over = 0, speed = 0, worst = 0, cost = 0, bad = 0, slide = 0, all = 0; const axle = new Map();
   for (let k = 0; k < 30 * 600; k++) {

@@ -1,14 +1,20 @@
-// Every sound is made in code: a four-cylinder diesel, tyres, wind, horn, birds, crickets, rain, the church bell and passing traffic.
+// Every sound is made in code: the engine of each vehicle, tyres, wind, horn, birds, crickets, rain, the church bell and passing traffic.
 let A = null, out, S = {}, muted = false, birdAt = 0, bellAt = 0, jointAt = 0, seed = 7;
 const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-const RPM = [750, 1500, 2800], RATE = 24000, TAU = Math.PI * 2;
-function engine(rpm, load, cyl = [1, .93, 1.05, .97], pipe = 118, turns = 8) {   // whole crank cycles, so the loop has no seam; uneven cylinders give the lumpy idle
+// turning speeds that are rendered, cylinders, note of the exhaust pipe and of the bang, how loud; two notes of the horn; how much wind, tyres and rain on the roof are heard
+const VOICE = {
+  jeepney: { rpm: [750, 1500, 2800], cyl: [1, .93, 1.05, .97], pipe: 118, bang: 62, turns: 8, loud: 1, horn: [392, 494], wind: 1, tyre: 1, roof: 1 },
+  tricycle: { rpm: [1400, 3200, 6200], cyl: [1], pipe: 172, bang: 104, turns: 16, loud: .9, horn: [431, 437], wind: 1.3, tyre: .7, roof: .8 },
+  motorcycle: { rpm: [1400, 3400, 7000], cyl: [1], pipe: 205, bang: 118, turns: 16, loud: .85, horn: [498, 505], wind: 1.8, tyre: .5, roof: 0 },
+};
+const RATE = 24000, TAU = Math.PI * 2;
+function engine(rpm, load, { cyl, pipe, turns, bang = 62 } = VOICE.jeepney) {   // whole crank cycles, so the loop has no seam; uneven cylinders give the lumpy idle
   const T = 120 / rpm, n = Math.round(T * turns * RATE), o = new Float32Array(n), N = cyl.length; let peak = 0;
   for (let c = 0; c < turns; c++) for (let k = 0; k < N; k++) {
     const s0 = Math.floor((c + k / N + (cyl[k] - 1) * .05) * T * RATE), a = cyl[k] * (.55 + .45 * load) * (1 + .12 * (rnd() - .5)), len = Math.floor(Math.min(.09, T) * RATE); let lp = 0;
     for (let i = 0; i < len; i++) {
       const t = i / RATE; lp += (rnd() * 2 - 1 - lp) * .45;
-      o[(s0 + i + n) % n] += a * (Math.sin(TAU * 62 * t * (1 - 1.6 * t)) * Math.exp(-t * 38) + Math.sin(TAU * pipe * t) * Math.exp(-t * 30) * .5 + (Math.sin(TAU * 1450 * t) * .5 + lp) * Math.exp(-t * 420) * (.55 - .25 * load));
+      o[(s0 + i + n) % n] += a * (Math.sin(TAU * bang * t * (1 - 1.6 * t)) * Math.exp(-t * 38) + Math.sin(TAU * pipe * t) * Math.exp(-t * 30) * .5 + (Math.sin(TAU * 1450 * t) * .5 + lp) * Math.exp(-t * 420) * (.55 - .25 * load));
     }
   }
   const whine = Math.round(rpm / 60 * 11 * T * turns) / (T * turns);
@@ -29,17 +35,20 @@ const glide = (p, v, t = .05) => p.setTargetAtTime(v, A.currentTime, t);
 export function buildSound(ctx) {
   A = ctx; S = {}; birdAt = bellAt = 0; const press = A.createDynamicsCompressor(); press.threshold.value = -18; press.ratio.value = 4; press.connect(A.destination);
   out = A.createGain(); out.gain.value = muted ? 0 : .7; out.connect(press); const hiss = buffer(noise(3.1)), rumble = buffer(noise(4.3, true));
-  S.tone = filter('lowpass', 1200, .5, gain(.36)); const body = filter('peaking', 145, 1.1, S.tone); body.gain.value = 6; S.engine = [];
-  for (const rpm of RPM) for (const load of [0, 1]) { const g = gain(0, body); S.engine.push({ rpm, load, g, s: play(buffer(engine(rpm, load)), g) }); }
+  S.tone = filter('lowpass', 1200, .5, gain(.36)); S.body = filter('peaking', 145, 1.1, S.tone); S.body.gain.value = 6; S.engine = [];
   S.tyre = gain(0); S.tyreBand = filter('bandpass', 900, .7, S.tyre); play(hiss, S.tyreBand); S.skid = gain(0); S.squeal = [[1180, 16, 0], [1710, 20, 1]].map(([f, q, off]) => { const n = filter('bandpass', f, q, S.skid); play(hiss, n, off); return [n, f]; });
   S.scrape = gain(0); S.grind = play(hiss, filter('bandpass', 2300, 3, S.scrape), .8); play(hiss, filter('bandpass', 3700, 9, S.scrape), 1.9); play(rumble, filter('bandpass', 260, 1.2, S.scrape), .3); S.splash = gain(0); play(hiss, filter('bandpass', 1500, .5, S.splash), 2.2);
   S.brake = gain(0); for (const f of [2130, 2690]) { const o = A.createOscillator(); o.frequency.value = f; o.connect(S.brake); o.start(); }
   S.wind = gain(0); S.windLow = filter('lowpass', 300, .4, S.wind); play(rumble, S.windLow); S.air = gain(.02); play(rumble, filter('lowpass', 420, .3, S.air), 2);
   S.rain = gain(0); play(hiss, filter('highpass', 1700, .3, filter('lowpass', 7000, .3, S.rain)), 1.4); S.roof = gain(0); play(hiss, filter('bandpass', 2600, 1.6, S.roof), .6);
   const c = new Float32Array(RATE * 2); for (let i = 0; i < c.length; i++) { const t = i / RATE, p = t * 5 % 1; c[i] = p < .42 ? Math.sin(TAU * 4600 * t) * Math.sin(p / .42 * Math.PI) * (.5 + .5 * Math.sin(TAU * 40 * t)) * .3 : 0; } S.crickets = gain(0); play(buffer(c), S.crickets);
-  S.horn = gain(0); for (const f of [392, 494]) { const o = A.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(filter('lowpass', 2400, 1.2, S.horn)); o.start(); }
-  const small = buffer(engine(2600, 1, [1, .94], 210, 12)), big = buffer(engine(1500, 1));                         // passing traffic: the nearest four vehicles each get a voice
+  S.horn = gain(0); S.notes = [0, 1].map(() => { const o = A.createOscillator(); o.type = 'sawtooth'; o.connect(filter('lowpass', 2400, 1.2, S.horn)); o.start(); return o; });
+  const small = buffer(engine(2600, 1, { cyl: [1, .94], pipe: 210, turns: 12 })), big = buffer(engine(1500, 1));                         // passing traffic: the nearest four vehicles each get a voice
   S.voices = Array.from({ length: 4 }, () => { const pan = A.createStereoPanner(), g = gain(0, pan), f = filter('lowpass', 1800, .4, g), a = gain(0, f), b = gain(0, f); pan.connect(out); return { pan, g, a, b, sa: play(small, a, rnd() * .3), sb: play(big, b, rnd() * .3) }; });
+}
+function start(ride) {                                       // another vehicle: its engine takes over
+  const k = VOICE[ride], old = S.engine; S.ride = ride; for (const e of old) { glide(e.g.gain, 0, .02); e.s.stop(A.currentTime + .2); e.s.onended = () => e.g.disconnect(); }
+  k.made ||= k.rpm.flatMap(rpm => [0, 1].map(load => ({ rpm, load, loop: buffer(engine(rpm, load, k)) }))); S.engine = k.made.map(({ rpm, load, loop }) => { const g = gain(0, S.body); return { rpm, load, g, s: play(loop, g) }; }); S.notes.forEach((o, i) => { o.frequency.value = k.horn[i]; });
 }
 function chirp(near) {                                       // a short run of rising or falling whistles
   let t = A.currentTime + .02; const p = A.createStereoPanner(), base = 2500 + rnd() * 2300, n = 1 + Math.floor(rnd() * 5), up = rnd() < .5 ? 1.25 : .78, vol = (.012 + .03 * rnd()) * near, len = .05 + rnd() * .11; p.pan.value = rnd() * 1.8 - .9; p.connect(out);
@@ -56,14 +65,14 @@ function thump(v) { const o = A.createOscillator(), g = gain(0), t = A.currentTi
 const RING = [[420, 910, 1500, .05], [310, 560, 1250, .04], [900, 2300, 3900, .03], [240, 780, 2050, .12]];       // plastic, wood, clay, tin: three notes and how long they last
 function clatter(v, sort) { let t = A.currentTime; const pan = gain(1); for (let i = 0, n = 3 + rnd() * 3; i < n; i++, v *= .68, t += .04 + rnd() * .12) RING[sort].slice(0, 3).forEach((f, k) => { const o = A.createOscillator(), g = gain(0, pan), long = RING[sort][3] * (1 + rnd()); o.type = 'triangle'; o.frequency.value = f * (.88 + rnd() * .24); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v * .16 / (k + 1), t + .002); g.gain.exponentialRampToValueAtTime(1e-4, t + long); o.connect(g); o.start(t); o.stop(t + long + .02); if (!k && i + 1 >= n) o.onended = () => pan.disconnect(); }); }
 const TYRE = { asphalt: [900, .8], concrete: [700, 1], dirt: [420, 1.5], gravel: [1250, 1.7], grass: [330, 1.1] };
-// car: rpm, load, slip, speed, bump, and scrape, splash, clatter (0 to 1) with sort. at: road is asphalt, concrete, dirt, gravel or grass; trees, night, rain and wet run from 0 to 1; bell is metres to the church; others is [{ d, side, v, small }], nearest first
+// car: ride, rpm, load, slip, speed, bump, and scrape, splash, clatter (0 to 1) with sort. at: road is asphalt, concrete, dirt, gravel or grass; trees, night, rain and wet run from 0 to 1; bell is metres to the church; others is [{ d, side, v, small }], nearest first
 export function updateSound(car, at, horn, dt) {
-  if (!A) return; const now = A.currentTime, v = Math.abs(car.speed), rpm = clamp(car.rpm || 750, 650, 3900), load = clamp(car.load || 0, 0, 1), L = Math.log(rpm), [hz, q] = TYRE[at.road], slip = car.slip || 0, hard = at.road === 'asphalt' || at.road === 'concrete', wet = at.wet || 0, slide = clamp((slip - .45) / .55, 0, 1) * clamp(v / 4 - .3, 0, 1);
-  for (const e of S.engine) { const i = RPM.indexOf(e.rpm), l = Math.log(e.rpm), w = L < l ? (i ? (L - Math.log(RPM[i - 1])) / (l - Math.log(RPM[i - 1])) : 1) : i < 2 ? (Math.log(RPM[i + 1]) - L) / (Math.log(RPM[i + 1]) - l) : 1; glide(e.s.playbackRate, rpm / e.rpm, .04); glide(e.g.gain, Math.sin(clamp(w, 0, 1) * Math.PI / 2) * Math.sqrt(e.load ? load : 1 - load) * (.62 + .38 * load), .04); }
-  glide(S.tone.frequency, 850 + 2500 * load + rpm * .12, .06); glide(S.tyreBand.frequency, hz + v * 14 + wet * 1500, .2); glide(S.tyre.gain, Math.min(.5, (v / 22) ** 1.3 * .2 * q * (1 + wet) * (1 + (hard ? 0 : slide * 1.5))), .08);
+  if (!A) return; if (S.ride !== car.ride) start(car.ride); const { rpm: RPM, loud, wind, tyre, roof } = VOICE[car.ride], now = A.currentTime, v = Math.abs(car.speed), rpm = clamp(car.rpm || RPM[0], RPM[0] * .87, RPM[2] * 1.4), load = clamp(car.load || 0, 0, 1), L = Math.log(rpm), [hz, q] = TYRE[at.road], slip = car.slip || 0, hard = at.road === 'asphalt' || at.road === 'concrete', wet = at.wet || 0, slide = clamp((slip - .45) / .55, 0, 1) * clamp(v / 4 - .3, 0, 1);
+  for (const e of S.engine) { const i = RPM.indexOf(e.rpm), l = Math.log(e.rpm), w = L < l ? (i ? (L - Math.log(RPM[i - 1])) / (l - Math.log(RPM[i - 1])) : 1) : i < 2 ? (Math.log(RPM[i + 1]) - L) / (Math.log(RPM[i + 1]) - l) : 1; glide(e.s.playbackRate, rpm / e.rpm, .04); glide(e.g.gain, Math.sin(clamp(w, 0, 1) * Math.PI / 2) * Math.sqrt(e.load ? load : 1 - load) * (.62 + .38 * load) * loud, .04); }
+  glide(S.tone.frequency, 850 + 2500 * load + rpm * .12, .06); glide(S.tyreBand.frequency, hz + v * 14 + wet * 1500, .2); glide(S.tyre.gain, Math.min(.5, (v / 22) ** 1.3 * .2 * q * (1 + wet) * (1 + (hard ? 0 : slide * 1.5))) * tyre, .08);
   glide(S.skid.gain, hard ? slide * .75 * (1 - .8 * wet) : 0, .05); for (const [n, f] of S.squeal) glide(n.frequency, f * (.78 + .22 * slide + v * .004), .08);
-  glide(S.scrape.gain, (car.scrape || 0) * .5, .03); glide(S.grind.playbackRate, .6 + v * .05, .06); glide(S.splash.gain, (car.splash || 0) * .4, .06); glide(S.brake.gain, car.brake && hard && v > .3 && v < 5 ? .006 * (1 - wet) * Math.sin(v / 5 * Math.PI) : 0, .05); if (car.clatter > 0) clatter(car.clatter, car.sort); if (car.bump > .45 && now > (S.hit || 0)) clatter(car.bump * .8, 3); glide(S.wind.gain, Math.min(.5, (v / 26) ** 2 * .4), .2); glide(S.windLow.frequency, 250 + 35 * v, .2);
-  glide(S.rain.gain, at.rain * .11, .5); glide(S.roof.gain, at.rain * .035, .5); glide(S.crickets.gain, at.night * (.015 + .05 * at.trees) * (1 - at.rain), 1); glide(S.air.gain, .015 + .05 * at.trees, 1); glide(S.horn.gain, horn ? .16 : 0, .012);
+  glide(S.scrape.gain, (car.scrape || 0) * .5, .03); glide(S.grind.playbackRate, .6 + v * .05, .06); glide(S.splash.gain, (car.splash || 0) * .4, .06); glide(S.brake.gain, car.brake && hard && v > .3 && v < 5 ? .006 * (1 - wet) * Math.sin(v / 5 * Math.PI) : 0, .05); if (car.clatter > 0) clatter(car.clatter, car.sort); if (car.bump > .45 && now > (S.hit || 0)) clatter(car.bump * .8, 3); glide(S.wind.gain, Math.min(.5, (v / 26) ** 2 * .4 * wind), .2); glide(S.windLow.frequency, 250 + 35 * v, .2);
+  glide(S.rain.gain, at.rain * .11, .5); glide(S.roof.gain, at.rain * .035 * roof, .5); glide(S.crickets.gain, at.night * (.015 + .05 * at.trees) * (1 - at.rain), 1); glide(S.air.gain, .015 + .05 * at.trees, 1); glide(S.horn.gain, horn ? .16 : 0, .012);
   if (at.road === 'concrete' && v > 2 && (jointAt += v * dt) > 4.5) { jointAt = 0; thump(.02 + v * .004); } if (car.bump > .25 && now > (S.hit || 0)) { S.hit = now + .12; thump(car.bump * .35); }
   if (now > birdAt) { birdAt = now + (.35 + rnd() * 3.2) / (.25 + at.trees); if (at.night < .3 && at.rain < .5 && at.trees > .05) chirp(.4 + .6 * at.trees); }
   if (at.bell < 700 && now > bellAt) { bellAt = now + 240; bell(at.bell); }
