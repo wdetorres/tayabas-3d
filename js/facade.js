@@ -218,7 +218,7 @@ const MAIN = /* glsl */`
     }
     else if(ty==-2){ sheet(q,px,dx,dy,K,age,B,(st&1)>0); if(!gl_FrontFacing){ K=mix(K,vec3(.10,.08,.075),.6)*.5; K=mix(K,vec3(.09,.06,.04),comb(q.y,.75,.07,px.y)); NT.x*=.5; MT=0.; AOD=.7; } }
 #ifdef STREET
-    else if(ty==7){ GLOW=K*uNight*15.; K*=.8; RG=.35; }
+    else if(ty==7){ GLOW=K*uNight*8.; K*=.8; RG=.35; }
     else if(ty==8){                                                                                                     // st: 0 upright bars, 1 bars with rings, 2 wire mesh, 3 crossed bars; age: rust
       float h=vT.a*25.5, a; vec2 g=vec2(q.x-q.y,q.x+q.y)*.7071; if(st==2) a=max(comb(g.x,.052,.005,px.x),comb(g.y,.052,.005,px.y)); else if(st==3) a=max(comb(g.x,.17,.016,px.x),comb(g.y,.17,.016,px.y));
       else { a=max(comb(q.x,.115,.02,px.x),comb(q.y+.06,h*.5-.02,.026,px.y)); if(st==1){ float r=length(vec2((fract(q.x/.23)-.5)*.23,q.y-h+.22)); a=max(a,bar(r-.082,.008,px.x)); } }

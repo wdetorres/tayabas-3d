@@ -68,7 +68,7 @@ const mix = (a, b, t) => a + (b - a) * t;
 // for js/street.js: the trees of a square, 8 numbers each, and a way to plant hedges there and to clear the spots [x, z, r] where something else stands
 const cellAt = (i, j) => { const k = id(i, j); let c = cells.get(k); if (!c) cells.set(k, c = { i, j }); return c; }, prune = c => { if (c.l && c.no) for (let k = 0; k < c.l.length; k += 8) if (c.no.some(q => Math.hypot(c.l[k] - q[0], c.l[k + 2] - q[1]) < q[2] + .35)) c.l[k + 3] = 0; };
 export const trunks = (i, j) => cellAt(i, j).t ??= tall(i, j);
-export function plant(i, j, list, no) { const c = cellAt(i, j); c.s = new Float32Array(list); c.no = no; prune(c); stale = true; }
+export function plant(i, j, list, no) { const c = cellAt(i, j); c.s = new Float32Array(list); c.no = no; for (const q of no || []) if (q[2] > 2.5) mow(q); prune(c); stale = true; }
 export const plantsAt = (i, j) => { const c = { t: tall(i, j), l: short(i, j), no: cells.get(id(i, j))?.no }; prune(c); return c; };                    // everything planned for one square, for tools/check_nature.js
 
 // ---------- near plants: every frame the ones in view are sorted into full and light models; a third set only casts shadows
@@ -105,8 +105,13 @@ function finish(b) {
 // ---------- grass: patches of blades and tufts that are laid out anew around the viewer every frame. Height of the ground, free
 // space and land cover come from one small table of numbers that slides along with the viewer
 const N = 256, TX = 1.25, table = new Uint16Array(N * N * 4), field = { ox: 1e9, oz: 1e9, todo: [], tex: null };
+const mown = [];                                            // floors on open land, the waiting sheds of js/street.js: no grass or rice comes through them
+function mow(q) {
+  if (mown.some(m => m[0] === q[0] && m[1] === q[1])) return; mown.push(q); if (mown.length > 12) mown.shift();
+  const n = Math.ceil(q[2] / TX) + 1, a = Math.round(q[0] / TX), b = Math.round(q[1] / TX); for (let j = b - n; j <= b + n; j++) for (let i = a - n; i <= a + n; i++) if (i >= field.ox && j >= field.oz && i < field.ox + N && j < field.oz + N) sample(i, j); if (field.tex) field.tex.needsUpdate = true;
+}
 function sample(i, j) {
-  const x = i * TX, z = j * TX, k = ((j & N - 1) * N + (i & N - 1)) * 4, c = marks.has(spot(x, z)) ? 6 : land(x, z), road = roadGap(x, z, false), free = paved.has(spot(x, z)) ? -1 : Math.min(road, riverGap(x, z) - .2, wall(x, z, false).d - .1);
+  const x = i * TX, z = j * TX, k = ((j & N - 1) * N + (i & N - 1)) * 4, c = marks.has(spot(x, z)) ? 6 : land(x, z), road = roadGap(x, z, false), free = paved.has(spot(x, z)) ? -1 : Math.min(road, riverGap(x, z) - .2, wall(x, z, false).d - .1, ...mown.map(q => Math.hypot(x - q[0], z - q[1]) - q[2]));
   table[k] = clamp((height(x, z) + 50) * 28, 0, 65535); table[k + 1] = (clamp(free, -5, 40) + 5) * 100; table[k + 2] = (clamp(road, -5, 40) + 5) * 100; table[k + 3] = c;
 }
 function slide(x, z, budget) {
