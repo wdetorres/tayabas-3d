@@ -36,7 +36,10 @@
     <button id="to-map" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3.500 6.500v13.500L9 17.500l6 2.500 5.500-2.500V4L15 6.500zM9 4v13.500M15 6.500V20"/></svg>Map</button>
     <button id="to-street" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 3.500L4 20.500M15.500 3.500L20 20.500M12 4v3M12 10.500v3M12 17v3.500"/></svg>Street</button>
   </div>
-  <button id="menu-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h16M4 16.500h16"/></svg><span>Menu</span></button>
+  <div id="right">
+    <button id="wrong" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 19.500l1-4.500L16 4.500l3.500 3.500L9 18.500zM13.500 7l3.500 3.500"/></svg><span>Something wrong?</span></button>
+    <button id="menu-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h16M4 16.500h16"/></svg><span>Menu</span></button>
+  </div>
 </header>
 
 <div id="map-ui" hidden>
@@ -57,6 +60,7 @@
       <p id="card-body"></p>
       <div id="card-go"><button id="card-drive" class="go" type="button">See it from the street</button><button id="card-way" type="button">Ride there<span id="card-far"></span></button></div>
       <details id="card-more"><summary>About this model</summary><p id="card-note"></p></details>
+      <button id="card-wrong" type="button" aria-haspopup="dialog" hidden>Something wrong here?</button>
       <div id="card-walk"><button id="card-prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><button id="card-next" type="button"><span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </section>
   </section>
@@ -94,6 +98,7 @@
     <button id="flat" class="row" type="button">Look straight down</button>
     <button id="north" class="row" type="button">Turn north up</button>
   </div>
+  <button id="menu-wrong" class="row" type="button" hidden>Something wrong?</button>
   <button id="keys-open" class="row" type="button">How to move around</button>
   <button id="full" class="row" type="button">Full screen</button>
   <button id="about-open" class="row" type="button">About this map</button>
@@ -105,6 +110,23 @@
   <section data-for="keys"><h3>In the street, with a keyboard</h3><dl><dt>Arrow keys, or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Go, stop and steer</dd><dt><kbd>M</kbd> or <kbd>Esc</kbd></dt><dd>Up to the map. <kbd>M</kbd> also brings you down again</dd><dt>Click the picture</dt><dd>Look around with the mouse. <kbd>Esc</kbd> frees it</dd><dt><kbd>C</kbd> or mouse wheel</dt><dd>Another seat: nearer, farther, driver, high</dd><dt><kbd>Space</kbd></dt><dd>Handbrake</dd><dt><kbd>B</kbd></dt><dd>Look behind, while held</dd><dt><kbd>E</kbd></dt><dd>Horn</dd><dt><kbd>V</kbd></dt><dd>Other vehicle</dd><dt><kbd>R</kbd></dt><dd>Back to the road</dd><dt><kbd>T</kbd></dt><dd>Next time or weather</dd><dt><kbd>N</kbd></dt><dd>Sound on or off</dd><dt><kbd>H</kbd></dt><dd>Hide all text, and show it again</dd></dl></section>
   <section data-for="pad"><h3>In the street, with a controller</h3><dl><dt>Right, left trigger</dt><dd>Go, brake</dd><dt>Left stick</dt><dd>Steer. Press it for the horn</dd><dt>Right stick</dt><dd>Look around. Press it to look behind</dd><dt>A, B, X, Y</dt><dd>Handbrake, horn, other vehicle, seat</dd><dt>Start</dt><dd>Menu. Move in it with the cross, A chooses, B closes</dd><dt>Cross up</dt><dd>Up to the map. There the cross moves between the buttons, A chooses, B goes back down</dd><dt>Select</dt><dd>Back to the road</dd></dl></section>
   <section data-for="map"><h3>On the map</h3><dl><dt>Drag, pinch, turn two fingers</dt><dd>Move, zoom, turn</dd><dt>Tap a house, street or name</dt><dd>See what it is, and go there</dd><dt>Mouse wheel, right button</dt><dd>Zoom, turn and tilt</dd><dt>Arrow keys</dt><dd>Move</dd><dt><kbd>+</kbd> <kbd>-</kbd></dt><dd>Zoom</dd><dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>Turn</dd><dt><kbd>Page up</kbd> <kbd>Page down</kbd></dt><dd>Tilt</dd></dl></section>
+</dialog>
+
+<dialog id="report" class="sheet" aria-labelledby="report-title">
+  <h2 id="report-title" tabindex="-1" autofocus>Something wrong?</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <form id="wrong-form" novalidate>
+    <p>You know Tayabas. Tell us how it really is, and we will correct the map.</p>
+    <div id="wrong-still"><canvas id="wrong-shot" role="img" aria-label="The picture you were looking at"></canvas><i id="wrong-mark" hidden></i></div>
+    <p id="wrong-about">Tap the picture to point at the spot.<strong id="wrong-place" role="status"></strong></p>
+    <div id="wrong-kinds" class="pick" role="group" aria-label="What kind of mistake"></div>
+    <label for="wrong-text">What is wrong, and how is it really?</label>
+    <textarea id="wrong-text" rows="3" maxlength="600" aria-describedby="wrong-warn wrong-small"></textarea>
+    <input id="wrong-site" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p id="wrong-warn" role="alert"></p>
+    <button id="wrong-send" class="go" type="submit">Send</button>
+    <p id="wrong-small">We keep only your words and the spot. Please leave out names and phone numbers.</p>
+  </form>
+  <div id="wrong-thanks" tabindex="-1" hidden><p><strong>Salamat!</strong>We will check it against the real place and correct the map.</p><button id="wrong-done" class="go" type="button">Done</button></div>
 </dialog>
 
 <dialog id="about" class="sheet" aria-labelledby="about-title">

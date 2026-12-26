@@ -24,6 +24,7 @@ import { falls } from './sights-river.js';
 import { lamps as gardens, building } from './resort-kit.js';
 import { lamps, initStreet, updateStreet } from './street.js';
 import { findWay, keepUp, point, drawMini } from './nav.js';
+import { setupReport } from './report.js';
 import { startSound, stopSound, updateSound, mute, tune } from './sound.js';
 
 const $ = id => document.getElementById(id), canvas = $('view'), touch = matchMedia('(pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -202,22 +203,28 @@ function card(title, sub, body, note, x, z, look) {
 function closeCard() { if (!$('card').hidden) panel(null); $('find').value = ''; trial = spot = null; trace(); U.uSel.value = -1; if (chosen) { chosen.el.classList.remove('pick'); chosen.w = 0; chosen.rank = chosen.home; chosen = null; } seen = null; orbit = 0; if (flight) flight.turn = 0; if (pin) { unmark(pin); pin = null; } wake(); }
 function showPlace(p) { closeCard(); if (!group || !inSet(p, group)) setGroup(p.top ? MUST : p.group[0]); const [x, z] = at(...p.at); seen = p; card(p.short, p.group[1], p.fact, [p.name !== p.short && `${p.name}.`, p.year && !/^Year/.test(p.year) && `${p.year}.`, p.look].filter(Boolean).join(' '), x, z, p); flyTo({ x, z, d: p.d * (innerWidth < 700 ? 1.5 : 1.15), el: (p.id === 'banahaw' ? 14 : 27) * deg, from: p.from * deg }, 1700, { turn: .07 }); }
 function showArea(i, fly = true) { closeCard(); setGroup(null); const b = W.barangays[i], m = b.mark, [x, z] = b.at; U.uSel.value = i + 1; chosen = m; m.el.classList.add('pick'); m.w = 0; m.rank = -1; card(`Barangay ${b.name}`, `${people(b.pop)} people in 2020, ${b.km2 < 1 ? b.km2.toFixed(2) : b.km2.toFixed(1)} km²`, '', b.src === 'osm' ? '' : 'The border comes from a national file and is approximate.', x, z); if (fly) flyTo({ x, z, d: Math.sqrt(b.km2) * 2100 + 500, el: 45 * deg }); wake(); }
-function showSpot(x, z, fly, house = -1) {
-  const w = house >= 0 && W.bld[house], p = !fly && PLACES.find(p => { const [a, b] = at(...p.at); return Math.hypot(a - x, b - z) < (w ? 16 : 9) || w && !w.gone && inRing(w.ring, a, b); }); if (p) return showPlace(p);
-  closeCard(); setGroup(null); const river = !fly && !w && waterAt(x, z), r = nearestRoad(x, z, fly ? 200 : 60, PATH), id = barangayAt(x, z), b = id && W.barangays[id - 1]; if (r && fly) { x = r.x; z = r.z; }
-  pin = mark('l-pin', '', x, z, 1, -2); const where = b ? `Barangay ${b.name}` : 'Outside Tayabas City';
-  if (w) card(r ? `Building on ${roadName(r.way).replace(/^Unnamed/, 'an unnamed')}` : 'Building', where, '', '', x, z);
-  else if (river) card(river, where, '', '', x, z);
-  else if (r) card(roadName(r.way), `${CLASS[r.way.c]}${r.way.bridge ? ' bridge' : ''}, ${where}`, '', '', x, z); else card(where, b ? `${people(b.pop)} people in 2020` : '', '', '', x, z);
-  if (fly) flyTo({ x, z, d: 620, el: 45 * deg }); wake();
+function about(x, z, fly, house = -1) {                      // what stands at a point: a landmark, or its name and what is below that
+  const w = house >= 0 && W.bld[house], p = !fly && PLACES.find(p => { const [a, b] = at(...p.at); return Math.hypot(a - x, b - z) < (w ? 16 : 9) || w && !w.gone && inRing(w.ring, a, b); }); if (p) return { p };
+  const river = !fly && !w && waterAt(x, z), r = nearestRoad(x, z, fly ? 200 : 60, PATH), id = barangayAt(x, z), b = id && W.barangays[id - 1], where = b ? `Barangay ${b.name}` : 'Outside Tayabas City'; if (r && fly) { x = r.x; z = r.z; }
+  const [title, sub] = w ? [r ? `Building on ${roadName(r.way).replace(/^Unnamed/, 'an unnamed')}` : 'Building', where] : river ? [river, where] : r ? [roadName(r.way), `${CLASS[r.way.c]}${r.way.bridge ? ' bridge' : ''}, ${where}`] : [where, b ? `${people(b.pop)} people in 2020` : ''];
+  return { x, z, title, sub, where };
+}
+function showSpot(x, z, fly, house) {
+  const q = about(x, z, fly, house); if (q.p) return showPlace(q.p);
+  closeCard(); setGroup(null); pin = mark('l-pin', '', q.x, q.z, 1, -2); card(q.title, q.sub, '', '', q.x, q.z); if (fly) flyTo({ x: q.x, z: q.z, d: 620, el: 45 * deg }); wake();
 }
 const inRing = (q, x, z) => { let on = false; for (let i = 0, j = q.length - 2; i < q.length; j = i, i += 2) if (q[i + 1] > z !== q[j + 1] > z && x < (q[j] - q[i]) * (z - q[i + 1]) / (q[j + 1] - q[i + 1]) + q[i]) on = !on; return on; };
 function waterAt(x, z) { for (const o of W.rivers) for (let i = 0, p = o.p; i + 3 < p.length; i += 2) { const X = p[i + 2] - p[i], Z = p[i + 3] - p[i + 1], t = clamp(((x - p[i]) * X + (z - p[i + 1]) * Z) / (X * X + Z * Z || 1), 0, 1); if (Math.hypot(x - p[i] - t * X, z - p[i + 1] - t * Z) < o.hw + 1) return o.name || (o.kind ? 'Unnamed stream' : 'Unnamed river'); } }
 const named = e => marks.find(m => { if (!m.on || !m.click) return false; const r = m.el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });   // names do not catch the pointer, or they would block zoom and drag
-function pick(e) {
-  const hit = named(e); if (hit) return hit.click();
-  const r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera); const o = r.ray.origin, v = r.ray.direction; let t = 0, was = 0;
-  for (let i = 0; i < 900; i++) { const x = o.x + v.x * t, z = o.z + v.z * t, y = o.y + v.y * t; if (t > 80000) return; const inside = x > W.x0 && x < W.x1 && z > W.z0 && z < W.z1, gap = y - (inside ? ground(x, z) : -260), w = inside && gap < 45 && wall(x, z, false); if (w && w.d < 0 && gap > 0 && w.i < W.bld.length && !W.bld[w.i].gone && gap < W.bld[w.i].h) return showSpot(x, z, false, w.i); if (gap < 0) { if (!inside) return; let a = was, b = t; for (let k = 0; k < 18; k++) { const m = (a + b) / 2; if (o.y + v.y * m < ground(o.x + v.x * m, o.z + v.z * m)) b = m; else a = m; } return showSpot(o.x + v.x * b, o.z + v.z * b); } was = t; t += Math.max(2, gap * .5); }
+function aim(nx, ny, eye, all) {                            // the ground or the building under a point of the picture; all: also under a landmark, which has a model of its own
+  const r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(nx * 2 - 1, 1 - ny * 2), eye); const o = r.ray.origin, v = r.ray.direction; let t = 0, was = 0;
+  for (let i = 0; i < 900; i++) { const x = o.x + v.x * t, z = o.z + v.z * t, y = o.y + v.y * t; if (t > 80000) return; const inside = x > W.x0 && x < W.x1 && z > W.z0 && z < W.z1, gap = y - (inside ? ground(x, z) : -260), w = inside && gap < 45 && wall(x, z, false); if (w && w.d < 0 && gap > 0 && w.i < W.bld.length && (all || !W.bld[w.i].gone) && gap < W.bld[w.i].h) return { x, z, house: w.i }; if (gap < 0) { if (!inside) return; let a = was, b = t; for (let k = 0; k < 18; k++) { const m = (a + b) / 2; if (o.y + v.y * m < ground(o.x + v.x * m, o.z + v.z * m)) b = m; else a = m; } return { x: o.x + v.x * b, z: o.z + v.z * b }; } was = t; t += Math.max(2, gap * .5); }
+}
+function pick(e) { const hit = named(e); if (hit) return hit.click(); const q = aim(e.clientX / innerWidth, e.clientY / innerHeight, camera); if (q) showSpot(q.x, q.z, false, q.house); }
+function snapshot() {                                          // for js/report.js: the picture as it stands, what a point in it shows, and where the eye is
+  renderer.render(scene, camera); const eye = camera.clone(), street = mode === 'drive', c = street ? car : controls.target, name = q => q.p ? q.p.short : [q.title, q.title.includes(q.where) ? '' : q.where].filter(Boolean).join(', '), v = eye.getWorldDirection(new THREE.Vector3()), open = !street && spot, p = open && new THREE.Vector3(open.x, ground(open.x, open.z) + 4, open.z).project(eye);
+  return { canvas, x: c.x, z: c.z, near: `Near ${name(about(c.x, c.z, false))}`, spot: open ? { x: open.x, z: open.z, name: open.name, at: [p.x * .5 + .5, .5 - p.y * .5] } : null, view: { street, hour, eye: eye.position.toArray(), look: v.toArray(), fov: eye.fov },
+    hit(nx, ny) { const q = aim(nx, ny, eye, true); return q && { ...q, name: name(about(q.x, q.z, false, q.house)) }; } };
 }
 function ui() {
   for (const [i, p] of PLACES.entries()) { const [x, z] = at(...p.at), w = wall(x, z, false); mark('l-place', p.short, x, z, p.id === 'basilica' ? 36 : p.id === 'banahaw' ? -250 : (w.d < 3 && W.bld[w.i]?.h || 5) + 5, p.top ? 1 : 5 + i * .01, () => showPlace(p)).p = p; }
@@ -280,9 +287,9 @@ const closeAll = () => { for (const d of [...document.querySelectorAll('dialog[o
 function windows() {
   for (const d of document.querySelectorAll('dialog')) { d.addEventListener('close', () => { if (!--halt && mode === 'drive') startSound(); wake(); }); d.addEventListener('click', e => { const r = d.getBoundingClientRect(); if (e.target.closest('.shut') || e.target === d && e.detail && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close(); }); }
   const opens = (list, f) => { for (const b of list) b.onclick = e => { if (mode === 'drive' && !halt && e.detail) canvas.focus({ preventScroll: true }); f(); }; };       // after a click the keys go back to the vehicle, not to the button
-  opens([$('menu-open')], () => show('menu')); opens([$('keys-open')], () => { closeAll(); show('keys'); }); opens([$('about-open')], () => { closeAll(); show('about'); }); $('about-close').onclick = () => $('about').close();
+  opens([$('menu-open')], () => show('menu')); opens([$('keys-open')], () => { closeAll(); show('keys'); }); opens([$('about-open')], () => { closeAll(); show('about'); }); $('about-close').onclick = () => $('about').close(); const wrong = setupReport(snapshot, show); if (wrong) opens([$('wrong'), $('card-wrong'), $('menu-wrong')], () => { closeAll(); wrong(); });
   const full = $('full'); full.hidden = !document.fullscreenEnabled; full.onclick = () => { closeAll(); (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); }; document.addEventListener('fullscreenchange', () => { full.textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; });
-  addEventListener('pointerdown', e => { by = e.pointerType === 'touch' ? 'touch' : by === 'touch' ? 'keys' : by; }, true); addEventListener('keydown', e => { if (e.target.tagName !== 'INPUT') by = 'keys'; }, true); addEventListener('gamepadconnected', () => { by = 'pad'; });
+  addEventListener('pointerdown', e => { by = e.pointerType === 'touch' ? 'touch' : by === 'touch' ? 'keys' : by; }, true); addEventListener('keydown', e => { if (!/INPUT|TEXTAREA/.test(e.target.tagName)) by = 'keys'; }, true); addEventListener('gamepadconnected', () => { by = 'pad'; });
 }
 const padWas = {}; function padKeys() {                     // what the controller does with the menus and on the map; the driving itself is in js/drive.js
   let p; try { p = [...navigator.getGamepads()].find(q => q?.connected); } catch {} if (!p) return; const [a, b, start, up, down, left, right] = [0, 1, 9, 12, 13, 14, 15].map(i => { const on = !!p.buttons[i]?.pressed, hit = on && !padWas[i]; padWas[i] = on; return hit; }), box = [...document.querySelectorAll('dialog[open]')].at(-1), e = document.activeElement;

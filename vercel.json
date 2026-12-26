@@ -1,0 +1,4 @@
+{
+  "regions": ["sin1"],
+  "functions": { "api/report.js": { "maxDuration": 10 } }
+}

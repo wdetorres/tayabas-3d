@@ -1,0 +1,47 @@
+Tayabas City in 3D
+Copyright (c) 2026 Wilson De Torres. All rights reserved.
+
+The source is public so that people can read it, learn from it and help to
+correct the map. It is not open source. This covers the code, the 3D models it
+builds, the design and texts of the page, and the pictures made with it
+("the Work").
+
+You may, free of charge:
+
+  1. read the Work, and run it on your own computer to try it or to learn;
+  2. fork it on GitHub to prepare a correction or an improvement for this
+     project, and offer that to this project;
+  3. show short parts or screenshots of it in an article, a lesson, a review or
+     a post, if you name "Tayabas City in 3D by Wilson De Torres" and link to
+     https://tayabas.wilsondetorres.com
+
+Without written permission from the copyright holder you may not:
+
+  1. publish or host the Work or a changed version of it, whole or in large part;
+  2. present the Work, or something made from it, as your own, or remove this
+     notice;
+  3. sell it or use it in a product or a paid service.
+
+By offering a change to this project you confirm that it is yours to give, and
+you allow the copyright holder to use, change and publish it as part of the Work.
+
+This licence does not limit rights that the law or GitHub's terms give you.
+
+Parts that come from others keep their own licences, and nothing above limits
+them:
+
+  - data/ and survey/: made from or built upon OpenStreetMap and Overture Maps.
+    These databases are available under the Open Database License 1.0,
+    https://opendatacommons.org/licenses/odbl/1-0/
+    (c) OpenStreetMap contributors, Overture Maps Foundation. Three files have
+    another source: data/terrain.json, Copernicus DEM; data/satellite.jpg,
+    modified Copernicus Sentinel data; data/grid-cover.json, ESA WorldCover 2021,
+    CC BY 4.0.
+  - tex/: surface photos from Poly Haven and ambientCG, CC0.
+  - three.js, loaded from a CDN: MIT.
+  - Fonts, loaded from Google Fonts: SIL Open Font License.
+
+The full credits are in the window "About this map" of the page.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. THE COPYRIGHT HOLDER
+IS NOT LIABLE FOR ANY CLAIM OR DAMAGE ARISING FROM THE WORK OR ITS USE.
