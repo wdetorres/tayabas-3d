@@ -24,6 +24,7 @@ import { west, K2 } from './sights-k2.js';
 import { polito, cornerHouse } from './sights-po.js';
 import { iglesia, westOne, westThree, pttCorner, bdo, lucbanStalls, arches, funeralHouse, fronts } from './sights-k3.js';
 import { poblacionWest } from './sights-p1.js';
+import { taaw } from './sights-ta.js';
 import { eastFronts, eastPlaces } from './sights-p2.js';
 import { isOld, oldPlans, oldShell, oldDetails, HINTS, hinted, words } from './oldhouses.js';
 import { isSurveyed, surveyPlans, surveyShell, surveyDetails, surveyFine, hangs, initHouses } from './houses.js';
@@ -338,5 +339,5 @@ export function updateCity(cam, reach, budget = 6) {
   for (const [, c, part] of todo) { if (!work(c, part ? part.draw : shell, part ? part.mat : city.mat, end)) break; if (part) part.live.push(c); left--; if (performance.now() > end) break; }
   return left;
 }
-const SIGHTS = [basilica, crossing, casa, glorietta, rizalPark, oldHall, silungan, sanAgustin, sunYatSen, legaspi, palad, primark, ermita, santuario, mortuario, alitao, esplanade, mallari, callebudin, malagonlong, puli, cityhall, cityroad, labanan, isabel, lakawan, ese, despedidas, princesa, gibanga, mate, bai, baawin, ubli, baguio, rio, malao, putol, asis, urbiztondo, anos, bend, themePark, kamayan, paraiso, mainit, graceland, airsummit, candyfarm, terraces, cloudcap, luisPalad, eastCentral, playground, schoolLane, market, sumilang, recto, hospital, alfamart, station, bakery, substation, pagasa, chapel, west, iglesia, westOne, westThree, pttCorner, bdo, lucbanStalls, arches, funeralHouse, fronts, polito, cornerHouse, poblacionWest, eastFronts, eastPlaces];   // each returns a group with its near and far versions
+const SIGHTS = [basilica, crossing, casa, glorietta, rizalPark, oldHall, silungan, sanAgustin, sunYatSen, legaspi, palad, primark, ermita, santuario, mortuario, alitao, esplanade, mallari, callebudin, malagonlong, puli, cityhall, cityroad, labanan, isabel, lakawan, ese, despedidas, princesa, gibanga, mate, bai, baawin, ubli, baguio, rio, malao, putol, asis, urbiztondo, anos, bend, themePark, kamayan, paraiso, mainit, graceland, airsummit, candyfarm, terraces, cloudcap, luisPalad, eastCentral, playground, schoolLane, market, sumilang, recto, hospital, alfamart, station, bakery, substation, pagasa, chapel, west, iglesia, westOne, westThree, pttCorner, bdo, lucbanStalls, arches, funeralHouse, fronts, polito, cornerHouse, poblacionWest, eastFronts, eastPlaces, taaw];   // each returns a group with its near and far versions
 export function buildLandmarks() { city.sights = SIGHTS.map(f => f()); city.group.add(...city.sights); bridges(); }
