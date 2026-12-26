@@ -1,0 +1,160 @@
+{
+ "21324": {
+  "rect": [
+   111.01,
+   -10.98,
+   8.35,
+   4.85,
+   0.698
+  ],
+  "in": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "part": {
+   "at": "f1",
+   "h": [
+    3.4,
+    3.3,
+    2.6
+   ],
+   "m": [
+    "concrete #9a968a",
+    "concrete #a5a296",
+    "plaster #d3d0c8"
+   ],
+   "t": "#d9d5ca",
+   "age": 0.7,
+   "k": "shop",
+   "n": "store",
+   "w": {
+    "f": [
+     "open 2 19 0 2.4 d280; band 19.5 23 0 3.4 #8f8b80 p10; shop 23.5 44 0 2.75; band 44.5 48 0 3.4 #8f8b80 p10; shop 48.5 98 0 2.75",
+     "open 1 99 0 3 d130; band 43 99 0 3 #b3a172 stone o-126; pane 3 12 .3 2.2 l1 #cdd8da o-124; leaf 14 21 0 2.1 #4a3a30 o-124; pane 24 40 .9 2.3 l3 #8a4a42 o-124; pane 48 57 .8 2.3 round #7a3f38 l2 o-122; pane 60 69 .8 2.3 round #7a3f38 l2 o-122; pane 72 81 .8 2.3 round #7a3f38 l2 o-122; pane 84 93 .8 2.3 round #7a3f38 l2 o-122; balc 0 100 0 1.1 #b3ae9f solid; band 13 31 .25 .98 #4d4a44 p13; iron 13 31 .25 .98 #a5403c ring o16; band 56 74 .25 .98 #4d4a44 p13; iron 56 74 .25 .98 #dcd9cf ring o16",
+     "open 1 99 0 2.4 d150; balc 0 100 0 1.25 #d6d3ca d110 solid; band 12 31 .3 1.05 #57544d p112; iron 12 31 .3 1.05 #2c2b2a o114; band 44 62 .3 1.05 #57544d p112; iron 44 62 .3 1.05 #2c2b2a o114; band 76 94 .3 1.05 #57544d p112; iron 76 94 .3 1.05 #2c2b2a o114"
+    ],
+    "l": [
+     "",
+     "",
+     "band 0 100 0 2.6 #aaa69b concrete p1"
+    ]
+   },
+   "roof": "gable side #b5443c 14 1.1",
+   "x": [
+    "skirt f24-46 3.1 .8 .25 #6f9a72 scal",
+    "skirt f48-99 3.1 1.1 .3 #4c5054",
+    "ac n1"
+   ]
+  }
+ },
+ "21317": {
+  "rect": [
+   113.31,
+   -20.17,
+   4.3,
+   3.6,
+   0.72
+  ],
+  "part": {
+   "h": [
+    2.5,
+    2.8
+   ],
+   "m": [
+    "plaster #cfbf98",
+    "boards #d8c89e"
+   ],
+   "t": "#a5382f",
+   "age": 0.6,
+   "k": "home",
+   "n": "dental",
+   "so": "#8d8672",
+   "w": {
+    "f": [
+     "band 1 21 .5 2.1 #3a352f p1; iron 1 21 .5 2.1 #e4e1d6 box d12; band 1 21 0 .5 #6d6a60 p4; roll 23 40 0 2.15 #a8946a; band 42 62 0 2.15 #a88f5c p3; leaf 43 61 0 2.05 l2 r1 #1f5c3a + iron #dcd8ca; band 64.5 76.5 0 2.15 #a88f5c p3; leaf 65.5 75.5 0 2.05 #2e2924 + iron #dcd8ca; open 79 99 0 1.8 d110; iron 79 99 0 1.8 #e4e1d6; hood 78 100 1.75 1.95 #dcc58a d35; band 78 100 1.98 2.2 #67645a p22",
+     "sign 1 22 .1 1.05 #2f3133 #e9e9e6 o60; pane 24 34 .75 2.2 l2 #6b5a42 + iron #3b352c; open 35 76 0 2.6 d130; leaf 40 47 0 2.1 #4b3a2c o-128; pane 52 66 .9 2.1 l3 #cfc9b8 o-128; balc 35 76 0 .5 #857a5c turned; pots 38 74 .5 n5; pane 80 96 .95 2.4 l2 #d8d4c8; iron 79 97 .2 2.45 #b59b5c box d22; ac 81 92 .02 .5"
+    ],
+    "l": [
+     "band 0 100 .95 2.3 #33453c plaster p1; cloth 20 62 1 2.1 #2f5a48 net o6; band 0 100 0 .95 #75736b concrete p14; iron 0 100 .95 2.3 #eeeae0 box d14; hood 0 100 2.25 2.5 #aa3333 d90",
+     "pane 13 32 .85 2.15 l2 #ddddbb + iron box d25 #ddddbb; hood 11 35 2.3 2.6 #cbbf95 d70; ac 38 46 1.6 2.05; band 40 100 0 1.5 #dcdad4 p45; band 0 3 0 2.8 #b8564a p3"
+    ]
+   },
+   "roof": "shed #96584a 8 1",
+   "x": [
+    "skirt f22-77 2.42 .6 .1 #5f3230",
+    "paved"
+   ]
+  }
+ },
+ "21316": {
+  "rect": [
+   119.63,
+   -13.72,
+   4.75,
+   2.8,
+   0.7
+  ]
+ },
+ "22267": {
+  "part": {
+   "h": [
+    3,
+    2.8
+   ],
+   "m": [
+    "plaster #e0e1de",
+    "plaster #e8e9e6"
+   ],
+   "t": "#8f9a94",
+   "in": [
+    2.6
+   ],
+   "roof": "shed #7a8a80",
+   "w": {
+    "f": [
+     "leaf 16 34 0 2.1 r3; pane 48 84 .85 2.15 l3 + iron h #eedddd",
+     "pane 6 48 .85 2.15 l3 + iron h #eedddd; pane 52 94 .85 2.15 l3 + iron h #eedddd; ac 66 80 2.2 2.65"
+    ],
+    "b": [
+     "vent 40 60 2.3 2.7"
+    ]
+   },
+   "y": [
+    "f 5.2 | wall 0 34 0 1 #eeeeea; iron 0 34 1 1.6 #3a3a3a; gate 34 60 0 1.7 #222222 bars",
+    "f 1.2 | plant 4 62 0 n4"
+   ],
+   "c": [
+    "f 5.3 1 .28 #668877"
+   ]
+  }
+ },
+ "22319": {
+  "part": {
+   "h": [
+    2.95
+   ],
+   "w": {
+    "f": [
+     "band 0 100 0 2.95 #77756e concrete p1; awn 2 49 2.25 2.9 #2f3c38 d210; awn 52 99 2.25 2.9 #2f3c38 d210; stall 4 46 0 .8 d90 #6a5a48; stall 55 96 0 .8 d90 #6a5a48; wash 5 45 2.25 n6; wash 55 95 2.25 n5; posts 3 98 0 2.3 #777777 n3 o200"
+    ],
+    "r": [
+     "band 0 100 0 2.95 #77756e concrete p1"
+    ],
+    "b": [
+     "band 0 100 0 2.95 #77756e concrete p1"
+    ],
+    "l": [
+     "band 0 100 0 2.95 #77756e concrete p1"
+    ]
+   },
+   "m": [
+    "concrete #77756e",
+    "plaster #2a3633"
+   ],
+   "t": "#3a423f",
+   "roof": "gable front #33423d 17 .4 n2"
+  }
+ }
+}
