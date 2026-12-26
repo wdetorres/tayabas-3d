@@ -1,0 +1,2249 @@
+{
+"212.99,-94.88": {
+"floors": 2,
+"wide": 6,
+"lower": {
+"mat": "plaster",
+"color": "#5f8048"
+},
+"trim": "#6b2b25",
+"roof": {
+"form": "gable-to-street",
+"color": "#6e4038",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"blank 0.6",
+"window 1.4 white grille",
+"door 0.9 brown"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"window 1.6 wood",
+"window 1.6 wood"
+]
+}
+],
+"extras": [
+"porch roof 2.5 deep #6e4038 on posts",
+"row of yellow pots"
+],
+"yard": "garden 2; grey wall 1.2 high with brown steel bars, light green gate 4",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"upper": {
+"mat": "planks",
+"color": "#a88d80"
+}
+},
+"154.17,-53.01": {
+"floors": 2,
+"wide": 24,
+"lower": {
+"mat": "stone",
+"color": "#e6e4dc"
+},
+"trim": "#a5382f",
+"roof": {
+"form": "hip",
+"color": "#4d3b3a",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"arched opening 3",
+"window 1 white grille",
+"window 1 white grille",
+"window 1 white grille",
+"window 1 white grille"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"window 2.4 iron bars",
+"window 2.4 iron bars",
+"window 2.4 iron bars",
+"window 2.4 iron bars"
+]
+}
+],
+"extras": [
+"deep eave 1.8",
+"climbing plants on the wall",
+"brick-red posts between the upper windows"
+],
+"yard": "garden 2; grey wall 1.4 high with pierced block and red steel gate 2.6",
+"state": "old",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"upper": {
+"mat": "stone",
+"color": "#e6e4dc"
+}
+},
+"249.85,-142.77": {
+"floors": 1,
+"wide": 6,
+"lower": {
+"mat": "plaster",
+"color": "#dcd8cc"
+},
+"trim": "#8a5238",
+"roof": {
+"form": "gable-side",
+"color": "#8a5238",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"blank 1.4",
+"window 1.2 brown grille",
+"blank 0.6",
+"rusty sheet door 1.2 #8a5a40",
+"blank 1 rusty corrugated sheets #8a5a40"
+]
+}
+],
+"extras": [
+"rusty roof edge"
+],
+"yard": "none",
+"state": "old",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null
+},
+"239.12,46.17": {
+"floors": 1,
+"wide": 7.5,
+"lower": {
+"mat": "plaster",
+"color": "#b9b2a2"
+},
+"trim": "#8a5a48",
+"roof": {
+"form": "gable-side",
+"color": "#8a5a48",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"window 1.4 grille",
+"door 0.9",
+"window 1.4 grille"
+]
+}
+],
+"extras": [],
+"yard": "paved 1",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null
+},
+"385.7,51.7": {
+"floors": 2,
+"wide": 2.8,
+"lower": {
+"mat": "concrete",
+"color": "#8f8c84"
+},
+"trim": "#7a756c",
+"roof": {
+"form": "gable-to-street",
+"color": "#8a5a48",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"window 1.6 grille"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"opening 1.6 dark"
+]
+}
+],
+"extras": [],
+"yard": "none",
+"state": "old",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"upper": {
+"mat": "plaster",
+"color": "#c9cac6"
+}
+},
+"387.26,48.46": {
+"floors": 2,
+"wide": 4.8,
+"lower": {
+"mat": "planks",
+"color": "#6b4a36"
+},
+"trim": "#5a4030",
+"roof": {
+"form": "gable-side",
+"color": "#8a5238",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"door 0.9 wood",
+"window 1.6 wood shutters"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"window 1.4 wood shutters",
+"window 1.4 wood shutters"
+]
+}
+],
+"extras": [
+"rusty sheet lean-to 1.4 on brackets",
+"laundry",
+"plants in pots"
+],
+"yard": "none",
+"state": "old",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"upper": {
+"mat": "planks",
+"color": "#6b4a36"
+}
+},
+"471.29,-83.55": {
+"floors": 3,
+"wide": 12,
+"lower": {
+"mat": "concrete",
+"color": "#9a9890"
+},
+"trim": "#d8cda8",
+"roof": {
+"form": "flat",
+"color": "#9a9890",
+"mat": "concrete",
+"deck": false
+},
+"ground": "shops",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"glass case 3 counter",
+"open shop 3",
+"door 1",
+"window 2 grille"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"window 1.6 cream stone frame",
+"window 1.6 cream stone frame",
+"window 1.6 cream stone frame"
+]
+},
+{
+"face": "",
+"floor": 3,
+"items": [
+"balcony with door 4 bowed yellow iron rail",
+"blank 1",
+"window 2 bay with flower box"
+]
+}
+],
+"extras": [
+"grey sheet awning 1 deep"
+],
+"yard": "none",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": "goods",
+"upper": {
+"mat": "concrete",
+"color": "#9a9890"
+}
+},
+"466.41,7.85": {
+"floors": 1,
+"wide": 6.8,
+"lower": {
+"mat": "boards",
+"color": "#e6e4dc"
+},
+"trim": "#a33a33",
+"roof": {
+"form": "gable-side",
+"color": "#8a5a48",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"window 1.4",
+"double door 1.4 grey",
+"window 1.4"
+]
+}
+],
+"extras": [
+"red steel canopy 1.6 deep",
+"steps"
+],
+"yard": "1; low mossy block wall 0.7 high",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null
+},
+"361.28,-214.44": {
+"floors": 2,
+"wide": 3.8,
+"lower": {
+"mat": "plaster",
+"color": "#4a8a86"
+},
+"trim": "#a5382f",
+"roof": {
+"form": "gable-side",
+"color": "#8a5a48",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"door 1.2 bars",
+"window 1.2 grille"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"balcony with door 3.4 grey pierced block with cage"
+]
+}
+],
+"extras": [
+"rusty red canopy 1"
+],
+"yard": "none",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"upper": {
+"mat": "plaster",
+"color": "#b9b2a2"
+}
+},
+"377.37,-214.49": {
+"floors": 2,
+"wide": 4.8,
+"lower": {
+"mat": "plaster",
+"color": "#e6e4dc"
+},
+"trim": "#6b4a36",
+"roof": {
+"form": "gable-side",
+"color": "#8a5a48",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"door 0.9 brown",
+"window 1.4 grille"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"window 1.2 grille",
+"window 1.2 grille"
+]
+}
+],
+"extras": [
+"outside stair",
+"seven electric meters"
+],
+"yard": "0.8; brown bar fence",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"upper": {
+"mat": "plaster",
+"color": "#e6e4dc"
+}
+},
+"348.6,-187.5": {
+"floors": 1,
+"wide": 8,
+"lower": {
+"mat": "sheet",
+"color": "#9a8a7a"
+},
+"trim": "#8a5238",
+"roof": {
+"form": "shed",
+"color": "#8a5238",
+"mat": "sheet",
+"deck": false
+},
+"ground": "open",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"open garage 6 behind steel mesh"
+]
+}
+],
+"extras": [],
+"yard": "none",
+"state": "old",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null
+},
+"364.75,121.93": {
+"floors": 2,
+"wide": 20,
+"lower": {
+"mat": "concrete",
+"color": "#a39f94"
+},
+"trim": "#8f8b80",
+"roof": {
+"form": "flat",
+"color": "#9a9890",
+"mat": "concrete",
+"deck": true
+},
+"ground": "shops",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"open shop 3 stall",
+"opening 2.4 empty",
+"open shop 3 stall",
+"opening 2.4 empty",
+"open shop 3 stall"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"opening 2.6 empty",
+"opening 2.6 empty",
+"opening 2.6 empty",
+"opening 2.6 empty",
+"opening 2.6 empty"
+]
+}
+],
+"extras": [
+"blue tarpaulin along the front 14",
+"bare posts"
+],
+"yard": "none",
+"state": "ruin",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": "market stalls",
+"upper": {
+"mat": "concrete",
+"color": "#9d998e"
+}
+},
+"359.37,289.3": {
+"floors": 1,
+"wide": 5,
+"lower": {
+"mat": "sheet",
+"color": "#b9b2a2"
+},
+"trim": "#3f7350",
+"roof": {
+"form": "gable-side",
+"color": "#6a8a78",
+"mat": "sheet",
+"deck": false
+},
+"ground": "shops",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"folding door 3 #3f7350",
+"door 1 cream #e4d9b8"
+]
+}
+],
+"extras": [],
+"yard": "none",
+"state": "worn",
+"signs": [
+{
+"where": "on the roof",
+"wide": 3.4,
+"high": 1.6,
+"color": "#3f6a9a"
+}
+],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": "photo studio"
+},
+"355.19,285.72": {
+"floors": 2,
+"wide": 6,
+"lower": {
+"mat": "concrete",
+"color": "#8f9090"
+},
+"trim": "#6b4a36",
+"roof": {
+"form": "gable-side",
+"color": "#6b4a36",
+"mat": "sheet",
+"deck": false
+},
+"ground": "shops",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"open shop 4",
+"door 0.9"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"window 1.2",
+"window 1.2",
+"window 1.2"
+]
+}
+],
+"extras": [
+"brown sheet lean-to 3 deep on posts"
+],
+"yard": "none",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": "barber salon",
+"upper": {
+"mat": "boards",
+"color": "#b9c0bc"
+}
+},
+"409.94,329.2": {
+"floors": 1,
+"wide": 3.5,
+"lower": {
+"mat": "boards",
+"color": "#6b4a36"
+},
+"trim": "#5a4030",
+"roof": {
+"form": "gable-side",
+"color": "#8a4a36",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"door 0.9 wood",
+"window 1.2 wood shutters"
+]
+}
+],
+"extras": [
+"rusty sheet lean-to 1"
+],
+"yard": "planted strip 1",
+"state": "old",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null
+},
+"429.52,349.13": {
+"floors": 2,
+"wide": 3.6,
+"lower": {
+"mat": "sheet",
+"color": "#d8d4c8"
+},
+"trim": "#6b4a36",
+"roof": {
+"form": "shed",
+"color": "#3f6a9a",
+"mat": "sheet",
+"deck": false
+},
+"ground": "shops",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"gate 2.2 dark red wire mesh #7a2a2c",
+"open shop 1"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"blank 3.4"
+]
+}
+],
+"extras": [
+"white posts"
+],
+"yard": "none",
+"state": "worn",
+"signs": [
+{
+"where": "over ground floor",
+"wide": 2,
+"high": 0.9,
+"color": "#cc4a3a"
+}
+],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": "food stall",
+"upper": {
+"mat": "sheet",
+"color": "#3f7350"
+}
+},
+"425.33,345.56": {
+"floors": 2,
+"wide": 4.5,
+"lower": {
+"mat": "plaster",
+"color": "#8f9090"
+},
+"trim": "#3f6a9a",
+"roof": {
+"form": "flat",
+"color": "#9a9890",
+"mat": "concrete",
+"deck": true
+},
+"ground": "shops",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"open shop 3.6 goods"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"balcony with door 4 white steel cage with laundry and many pots"
+]
+}
+],
+"extras": [
+"rusty canopy 1.2"
+],
+"yard": "none",
+"state": "old",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": "store",
+"upper": {
+"mat": "plaster",
+"color": "#8f9090"
+}
+},
+"481.13,387.72": {
+"floors": 3,
+"wide": 40,
+"lower": {
+"mat": "concrete",
+"color": "#a5a39c"
+},
+"trim": "#8f8d86",
+"roof": {
+"form": "flat",
+"color": "#b5b3ac",
+"mat": "concrete",
+"deck": false
+},
+"ground": "school",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty"
+]
+},
+{
+"face": "",
+"floor": 3,
+"items": [
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty",
+"opening 3 empty"
+]
+}
+],
+"extras": [
+"bamboo scaffolding"
+],
+"yard": "3; green sheet fence 2.4 high #3f7a55 with blue posts",
+"state": "under construction",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"upper": {
+"mat": "concrete",
+"color": "#a5a39c"
+}
+},
+"559.45,498.83": {
+"floors": 1,
+"wide": 7,
+"lower": {
+"mat": "boards",
+"color": "#5a4436"
+},
+"trim": "#4a382c",
+"roof": {
+"form": "gable-side",
+"color": "#9a7458",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"window 1.2 wood shutters",
+"door 0.9 wood",
+"window 1.2 wood shutters"
+]
+}
+],
+"extras": [],
+"yard": "garden 3; hedge and shrubs, light blue posts, red sheet gate 2.6",
+"state": "old",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null
+},
+"610.57,528.18": {
+"floors": 1,
+"wide": 14,
+"lower": {
+"mat": "plaster",
+"color": "#e6e4dc"
+},
+"trim": "#7a3a30",
+"roof": {
+"form": "hip",
+"color": "#cdbf9c",
+"mat": "tiles",
+"deck": false
+},
+"ground": "shops",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"open porch 3 brown steel bars",
+"window 2.4 sliding glass",
+"window 2.4 sliding glass",
+"door 1 glass",
+"window 2.4 sliding glass"
+]
+}
+],
+"extras": [],
+"yard": "paved 2",
+"state": "fresh",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": "eatery"
+},
+"425.81,85.6": {
+"floors": 2,
+"wide": 6,
+"lower": {
+"mat": "plaster",
+"color": "#aeb9bf"
+},
+"trim": "#e6e4dc",
+"roof": {
+"form": "gable-side",
+"color": "#a5382f",
+"mat": "sheet",
+"deck": false
+},
+"ground": "garage",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"folding door 4.6 blue steel small panes #3f6a9a"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"balcony with door 5 grey steel rail",
+"glass door 1.6 white french"
+]
+}
+],
+"extras": [],
+"yard": "none",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"upper": {
+"mat": "plaster",
+"color": "#aeb9bf"
+}
+},
+"477.03,88.28": {
+"floors": 1,
+"wide": 5,
+"lower": {
+"mat": "plaster",
+"color": "#d99a9a"
+},
+"trim": "#7a2f33",
+"roof": {
+"form": "gable-side",
+"color": "#a5704a",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"window 1.4 blue scroll grille #4a7fb0",
+"door 0.9 dark red",
+"window 1 pierced block"
+]
+}
+],
+"extras": [
+"rusty white and orange canopy 1.2",
+"small green gable"
+],
+"yard": "none",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null
+},
+"511.84,101.88": {
+"floors": 2,
+"wide": 10,
+"lower": {
+"mat": "plaster",
+"color": "#d5dbe3"
+},
+"trim": "#5a4e48",
+"roof": {
+"form": "flat",
+"color": "#8f8a84",
+"mat": "concrete",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"window 0.6 tall dark",
+"window 0.6 tall dark",
+"blank 1",
+"door 1 dark brown",
+"garage opening 3.5 brown slat gate #6a4a3a"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"window 0.6 tall dark",
+"window 0.6 tall dark",
+"blank 1",
+"window 3 dark small panes",
+"blank 1.5"
+]
+}
+],
+"extras": [
+"cream panel cladding on the left half #d9b98a",
+"flat brown-grey concrete canopy 1 deep"
+],
+"yard": "1.5; low white wall 0.7 with black flat bars",
+"state": "fresh",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"upper": {
+"mat": "plaster",
+"color": "#d5dbe3"
+}
+},
+"527.61,115.89": {
+"floors": 2,
+"wide": 6,
+"lower": {
+"mat": "concrete",
+"color": "#8f9090"
+},
+"trim": "#a8b85a",
+"roof": {
+"form": "gable-side",
+"color": "#8a6a5a",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"window 1.4 dark awning",
+"door 0.9 brown",
+"gate 2.4 wood and wire mesh"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"window 1.4 dark awning",
+"window 1.4 dark awning"
+]
+}
+],
+"extras": [
+"red cloth at the porch"
+],
+"yard": "none",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"upper": {
+"mat": "concrete",
+"color": "#8f9090"
+}
+},
+"458.64,120.65": {
+"floors": 1,
+"wide": 4,
+"lower": {
+"mat": "sheet",
+"color": "#7f8a80"
+},
+"trim": "#3f7350",
+"roof": {
+"form": "shed",
+"color": "#4a8a62",
+"mat": "sheet",
+"deck": false
+},
+"ground": "shops",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"opening 3.4 black wire mesh cage"
+]
+}
+],
+"extras": [
+"green sheet canopy 1.2",
+"white cloth 1.6"
+],
+"yard": "none",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": "stall"
+},
+"438.04,492.91": {
+"floors": 2,
+"wide": 9,
+"lower": {
+"mat": "plaster",
+"color": "#d9b56a"
+},
+"trim": "#e4d9b8",
+"roof": {
+"form": "gable-to-street",
+"color": "#a5382f",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"window 1.4 round top white frame",
+"window 1.4 round top white frame",
+"opening 3 dark"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"window 1.6 white frame",
+"window 1.6 white frame"
+]
+}
+],
+"extras": [
+"white downpipe"
+],
+"yard": "garden 3; grey wall 0.8 with blue grey flat rails, black iron gate 4",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"upper": {
+"mat": "plaster",
+"color": "#d9b56a"
+}
+},
+"446.65,538.72": {
+"floors": 1,
+"wide": 11,
+"lower": {
+"mat": "plaster",
+"color": "#d98fa0"
+},
+"trim": "#d9b84a",
+"roof": {
+"form": "flat",
+"color": "#b5b3ac",
+"mat": "concrete",
+"deck": true
+},
+"ground": "shops",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"blank 2.5",
+"grey steel double door 3.6 #8f9090",
+"blank 1",
+"window 1.6 bars"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"open deck behind a white pierced block parapet"
+]
+}
+],
+"extras": [
+"yellow band 0.25 at the top",
+"palm-leaf roof over the deck"
+],
+"yard": "none",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": "restaurant"
+},
+"422.25,503.71": {
+"floors": 1,
+"wide": 6,
+"lower": {
+"mat": "sheet",
+"color": "#8f9290"
+},
+"trim": "#3f7350",
+"roof": {
+"form": "shed",
+"color": "#9a9a94",
+"mat": "sheet",
+"deck": false
+},
+"ground": "shops",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"window 1.4 green wood shutters #4a7a5a",
+"door 0.9",
+"window 1.4 green wood shutters #4a7a5a"
+]
+}
+],
+"extras": [
+"wavy sheet canopy 1.2"
+],
+"yard": "none",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": "store"
+},
+"456.58,464.72": {
+"floors": 1,
+"wide": 6,
+"lower": {
+"mat": "concrete",
+"color": "#9a9890"
+},
+"trim": "#8f9090",
+"roof": {
+"form": "gable-side",
+"color": "#b5b8ba",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"window 2.8 dark scroll grille",
+"door 0.9"
+]
+}
+],
+"extras": [],
+"yard": "none",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null
+},
+"462.63,489.77": {
+"floors": 2,
+"wide": 9,
+"lower": {
+"mat": "plaster",
+"color": "#9cc4a0"
+},
+"trim": "#6fa583",
+"roof": {
+"form": "gable-side",
+"color": "#90ac94",
+"mat": "sheet",
+"deck": false
+},
+"ground": "garage",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"garage opening 6 black bars gate",
+"door 1"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"balcony with door 4 black bowed iron rail",
+"glass door 1.6",
+"window 1.4"
+]
+}
+],
+"extras": [
+"green sheet canopy 1.2",
+"two air conditioners"
+],
+"yard": "none",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"upper": {
+"mat": "plaster",
+"color": "#9cc4a0"
+}
+},
+"473.58,498.7": {
+"floors": 2,
+"wide": 10,
+"lower": {
+"mat": "plaster",
+"color": "#e4d9b8"
+},
+"trim": "#6b4a36",
+"roof": {
+"form": "hip",
+"color": "#4a3629",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"garage opening 6 brown frame",
+"double door 1.4 white",
+"door 0.9 orange red #a5502f"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"balcony with door 7 steel rail",
+"door 0.9",
+"window 1.4"
+]
+}
+],
+"extras": [
+"brown split stone pillars #7a5a44"
+],
+"yard": "garden 2; stone posts with black iron fence, black gate 3",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"upper": {
+"mat": "plaster",
+"color": "#e4d9b8"
+}
+},
+"507.18,530.06": {
+"floors": 1,
+"wide": 9,
+"lower": {
+"mat": "plaster",
+"color": "#e4d9b8"
+},
+"trim": "#d98070",
+"roof": {
+"form": "gable-to-street",
+"color": "#c98a72",
+"mat": "tiles",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"window 2.6 white frame black bars",
+"door 0.9 dark round top",
+"window 1.2 round top"
+]
+}
+],
+"extras": [
+"two gables",
+"coral pillars #d98070",
+"grey gutter"
+],
+"yard": "garden 1.5; black iron fence with coral posts, gate 2",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null
+},
+"535.39,556.39": {
+"floors": 1,
+"wide": 16,
+"lower": {
+"mat": "plaster",
+"color": "#c2b878"
+},
+"trim": "#2f5a40",
+"roof": {
+"form": "gable-side",
+"color": "#7f9488",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"terrace 7 white bars",
+"door 0.9",
+"window 1.4",
+"window 1.4",
+"blank 2 brown stone wall #7a5a44"
+]
+}
+],
+"extras": [],
+"yard": "garden 2; low wall 0.4 with turquoise iron scroll fence #4fa5a0",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null
+},
+"595.04,327.9": {
+"floors": 1,
+"wide": 11,
+"lower": {
+"mat": "plaster",
+"color": "#e6d79c"
+},
+"trim": "#3f8a72",
+"roof": {
+"form": "gable-to-street",
+"color": "#3f8a72",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"open porch 4 dark bars",
+"window 1.6 white frame grille",
+"green door 1.2 #3f7a55",
+"grey roller shutter 3.4 #a9adae"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"blank 6 yellow boards #d9b84a"
+]
+}
+],
+"extras": [
+"brown stone base 0.6 #8a6a50",
+"green gutter #3f7350"
+],
+"yard": "planted strip 1; iron fence 1.2 with green gate 1.4 #3f7a55",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"half": "gable"
+},
+"599.03,261.32": {
+"floors": 1,
+"wide": 6,
+"lower": {
+"mat": "plaster",
+"color": "#8f9090"
+},
+"trim": "#a5382f",
+"roof": {
+"form": "gable-side",
+"color": "#a5382f",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"window 1.6 grille with air conditioner",
+"door 0.9"
+]
+}
+],
+"extras": [
+"red band"
+],
+"yard": "garden 3; bamboo fence 1.6 high, white iron gate 2",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null
+},
+"640.94,284.76": {
+"floors": 2,
+"wide": 11,
+"lower": {
+"mat": "plaster",
+"color": "#e6ddcc"
+},
+"trim": "#b0a89a",
+"roof": {
+"form": "hip",
+"color": "#b99a72",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"open porch 5 white arches with brown balusters",
+"window 1.6 white grille",
+"door 0.9"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"window 1.6",
+"window 3 bay white grille",
+"window 1.6"
+]
+}
+],
+"extras": [
+"grey split stone band between the floors",
+"pink stone columns #c99a8a"
+],
+"yard": "garden 2; low wall 0.5 with black iron fence, stone posts, hedge, gate 3",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"upper": {
+"mat": "plaster",
+"color": "#e6ddcc"
+}
+},
+"653.17,321.97": {
+"floors": 1,
+"wide": 10,
+"lower": {
+"mat": "plaster",
+"color": "#a9b8a5"
+},
+"trim": "#9ab5a0",
+"roof": {
+"form": "flat",
+"color": "#9a9890",
+"mat": "concrete",
+"deck": true
+},
+"ground": "shops",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"opening 8 black net"
+]
+}
+],
+"extras": [
+"green wavy sheet canopy 1.2 #6fa58a"
+],
+"yard": "1; grey wall 1.9 high",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": "building supply"
+},
+"664.21,326.21": {
+"floors": 2,
+"wide": 14,
+"lower": {
+"mat": "plaster",
+"color": "#dcdcd8"
+},
+"trim": "#e6e4dc",
+"roof": {
+"form": "flat",
+"color": "#a9a9a4",
+"mat": "concrete",
+"deck": false
+},
+"ground": "shops",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"roller shutter 4.4 #b9bcbd",
+"roller shutter 4.4 #b9bcbd",
+"blank 1",
+"door 1",
+"window 1.4"
+]
+},
+{
+"face": "",
+"floor": 2,
+"items": [
+"window 1.4 black frame",
+"window 1.4 black frame",
+"window 1.4 black frame",
+"window 1.4 black frame",
+"window 2.4 black frame"
+]
+}
+],
+"extras": [],
+"yard": "none",
+"state": "fresh",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": "building supply",
+"upper": {
+"mat": "planks",
+"color": "#a5714f"
+}
+},
+"633.62,421.57": {
+"floors": 1,
+"wide": 13,
+"lower": {
+"mat": "concrete",
+"color": "#7a7772"
+},
+"trim": "#6b4a36",
+"roof": {
+"form": "gable-side",
+"color": "#d0a060",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "",
+"floor": 1,
+"items": [
+"garage opening 4 bare concrete posts",
+"window 1.6",
+"door 0.9",
+"window 1.6"
+]
+}
+],
+"extras": [
+"big climbing plant on the wall"
+],
+"yard": "1; low grey wall 0.8 with brown pipe rails and mesh, gate 1",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null
+},
+"446.07,513.98": {
+"floors": 1,
+"wide": 11,
+"lower": {
+"mat": "block",
+"color": "#8f897c"
+},
+"trim": "#6b6257",
+"roof": {
+"form": "shed",
+"color": "#5f5a55",
+"mat": "sheet",
+"deck": false
+},
+"ground": "garage",
+"front": [
+{
+"face": "Rosal Street",
+"floor": 1,
+"items": [
+"gate 3.6 rusty bars and mesh",
+"blank 6 block wall"
+]
+}
+],
+"extras": [
+"flat wavy sheet roof"
+],
+"yard": "paved; 3",
+"state": "worn",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null
+},
+"20974": {
+"extras": [
+"deep eave 1.2",
+"lean-to with rusty sheet at the north"
+],
+"yard": "garden 3; hedge and shrubs, low stained wall 0.8 with black iron fence, gate 2 dark iron"
+},
+"20725": {
+"upper": {
+"mat": "plaster",
+"color": "#e3d9b8"
+},
+"front": [
+{
+"face": "Regidor Street",
+"floor": 1,
+"items": [
+"folding gate 3.6 cream iron with wide flat bars"
+]
+},
+{
+"face": "Regidor Street",
+"floor": 2,
+"items": [
+"blank 1.1 split stone #8f6a5a",
+"balcony with door 3.4 white bowed iron cage",
+"blank 1.1 split stone #8f6a5a"
+]
+}
+],
+"extras": [
+"slanting cream slat canopy",
+"high side wall wrapped in dark violet sheet"
+]
+},
+"20811": {
+"gone": true
+},
+"22150": {
+"extras": [],
+"front": [],
+"parts": [
+{
+"floors": 2,
+"share": 0.62,
+"lower": {
+"mat": "plaster",
+"color": "#e6e3da"
+},
+"upper": {
+"mat": "sheet",
+"color": "#c3bda6"
+},
+"roof": {
+"form": "shed",
+"color": "#4f86a8",
+"mat": "sheet",
+"deck": false
+},
+"ground": "garage",
+"front": [
+{
+"face": "J. P. Rizal Street (SW face)",
+"floor": 1,
+"items": [
+"blank 1.4",
+"open garage 4.5 white arches",
+"open garage 3.5"
+]
+},
+{
+"face": "J. P. Rizal Street (SW face)",
+"floor": 2,
+"items": [
+"window 1.4 wood lattice",
+"window 2.0 dark",
+"window 1.0 small x3"
+]
+}
+],
+"extras": [
+"blue corrugated roof 3 m deep on posts #4f86a8"
+]
+},
+{
+"floors": 1,
+"share": 0.38,
+"lower": {
+"mat": "plaster",
+"color": "#efeee8"
+},
+"roof": {
+"form": "shed",
+"color": "#4f86a8",
+"mat": "sheet",
+"deck": false
+},
+"ground": "shops",
+"front": [
+{
+"face": "J. P. Rizal Street (SW face)",
+"floor": 1,
+"items": [
+"window 1.6 dark frame",
+"roller shutter 4 #b9b7b0"
+]
+}
+],
+"extras": [
+"blue sheet canopy 1.4 deep #4f86a8"
+]
+}
+]
+},
+"20262": {
+"front": [
+{
+"face": "Gen. Luna Street",
+"floor": 1,
+"items": [
+"blank 9 rusty corrugated sheets #8a5a44",
+"blank 7 grey cement with a boarded window",
+"blank 14 rusty corrugated sheets #8a5a44"
+]
+},
+{
+"face": "Tayabas-Pagbilao Road",
+"floor": 1,
+"items": [
+"blank 1.2",
+"double door 2.2 dark sheet",
+"blank 3 weathered brown boards",
+"double door 2.6 dark sheet",
+"blank 1.8"
+]
+}
+]
+},
+"21808": {
+"yard": "paved; 2; cream wall 1.8 high with grey brown steel panels #7a6e66, gate 2.2 brown",
+"extras": [
+"grey gutter",
+"two gables",
+"low cream annex with grey framed window to the north-east",
+"brown tile canopy over the gate"
+]
+},
+"22174": {
+"roof": {
+"form": "gable-to-street",
+"color": "#6b4b40",
+"mat": "sheet",
+"deck": false
+},
+"extras": [
+"two gables",
+"pent roof 0.9 rusty"
+],
+"yard": "garden 3 m; dark mouldy wall 1.8 high and dark red steel gate 2.0"
+},
+"20594": {
+"front": [],
+"extras": [],
+"parts": [
+{
+"floors": 1,
+"share": 0.45,
+"lower": {
+"mat": "plaster",
+"color": "#b5abb0"
+},
+"trim": "#4f86c0",
+"roof": {
+"form": "shed",
+"color": "#5f8fc0",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "A. Mabini Street",
+"floor": 1,
+"items": [
+"window 2.6 long blue bars with pots",
+"gate 1.6 blue bars"
+]
+},
+{
+"face": "F. Baltazar Street",
+"floor": 1,
+"items": [
+"window 1.2 blue grille",
+"window 1.2 blue grille"
+]
+}
+],
+"extras": [
+"bright blue roof edges"
+]
+},
+{
+"floors": 2,
+"share": 0.55,
+"lower": {
+"mat": "plaster",
+"color": "#b5abb0"
+},
+"upper": {
+"mat": "plaster",
+"color": "#b5abb0"
+},
+"trim": "#4f86c0",
+"roof": {
+"form": "gable-side",
+"color": "#8f9296",
+"mat": "sheet",
+"deck": false
+},
+"ground": "garage",
+"front": [
+{
+"face": "A. Mabini Street",
+"floor": 1,
+"items": [
+"folding shutter 3 grey"
+]
+},
+{
+"face": "A. Mabini Street",
+"floor": 2,
+"items": [
+"window 1.2 jalousie",
+"balcony 3 lattice blocks with bowed blue cage"
+]
+}
+],
+"extras": [
+"bright blue roof edges"
+]
+}
+]
+},
+"20147": {
+"floors": 2,
+"wide": 10,
+"lower": {
+"mat": "plaster",
+"color": "#a3a295"
+},
+"trim": "#8a5a44",
+"roof": {
+"form": "gable-side",
+"color": "#8a6a58",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "Tayabas-Pagbilao Rd",
+"floor": 1,
+"items": [
+"shop opening 2 dark",
+"blank 1",
+"window 1.4 brown grille",
+"door 0.9 brown"
+]
+},
+{
+"face": "Tayabas-Pagbilao Rd",
+"floor": 2,
+"items": [
+"window 2 wood",
+"window 2 wood",
+"window 1.4 wood"
+]
+}
+],
+"extras": [
+"rusty sheet canopy 1.2 #8a5a44"
+],
+"yard": "none",
+"state": "old",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"upper": {
+"mat": "planks",
+"color": "#8f9288"
+},
+"best": [
+14.0263776,
+121.5957288,
+150
+]
+},
+"22684": {
+"floors": 1,
+"wide": 12,
+"lower": {
+"mat": "block",
+"color": "#9a988f"
+},
+"trim": "#8a5238",
+"roof": {
+"form": "gable-side",
+"color": "#8a6a58",
+"mat": "sheet",
+"deck": false
+},
+"ground": "home",
+"front": [
+{
+"face": "Mayon Street",
+"floor": 1,
+"items": [
+"blank 25"
+]
+}
+],
+"extras": [],
+"yard": "garden 3; grey block wall 2.2 high, overgrown",
+"state": "old",
+"signs": [],
+"src": "SV",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.9,
+"shop": null,
+"best": [
+14.020571,
+121.5963639,
+77
+]
+},
+"20730": {
+"rect": [
+251.06,
+-86.04,
+8.3,
+2.1,
+2.1467549799530254
+]
+},
+"21953": {},
+"trees": [
+[
+361,
+-228,
+5,
+0.9
+],
+[
+369,
+-222,
+8,
+0.9
+],
+[
+172,
+61,
+6,
+0.9
+],
+[
+187,
+74,
+5,
+0.85
+],
+[
+221,
+178,
+8,
+0.7
+],
+[
+227,
+194,
+8,
+0.7
+],
+[
+231,
+197,
+8,
+0.7
+],
+[
+438,
+520,
+5,
+0.9
+],
+[
+433,
+514,
+5,
+0.8
+],
+[
+465,
+-114,
+5,
+0.9
+],
+[
+464,
+-108,
+5,
+0.85
+]
+]
+}

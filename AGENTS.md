@@ -1,0 +1,55 @@
+# Guide for coding agents
+
+## Goal
+
+People from Tayabas should recognise the place. The real look of the town centre, its landmarks and the Spanish bridges comes first. Do not invent details where a source exists.
+
+## How it works
+
+- Static site with ES modules and three.js 0.187.0 through the import map in `index.html`. No build step. Do not add a bundler or minify.
+- World frame in metres: `x` is east, `z` is south, `y` is up. `x = (lon - 121.5913) * 108021.95`, `z = -(lat - 14.0256) * 110638.86`. A vehicle with heading `h` faces `(sin h, -cos h)`.
+- `js/main.js` starts the page: map camera, labels, cards, menus and small map.
+- `js/world.js` has terrain and solid objects. `js/city.js` places buildings and landmarks. `js/roads.js` and `js/street.js` draw the streets.
+- `js/drive.js` has the physics and driving camera. `js/garage.js` has each vehicle's numbers. `js/nav.js` finds routes.
+- `js/sights-*.js` and `js/basilica.js` are the landmarks. `js/places.js` has their cards.
+- `js/houses.js` draws the houses in `data/houses.json`. `js/oldhouses.js` has old houses described by hand; a surveyed house replaces the one with the same number.
+
+## House data
+
+Never edit `data/houses.json` by hand. Correct the survey and build it again (this can take a few minutes):
+
+```bash
+python3 tools/houses.py survey data/houses.json
+```
+
+`survey/FORMAT.md` explains the output. `survey/fixes*.json` correct earlier notes and are read in name order, so the last one wins. Put a new correction in a new file that sorts last.
+
+## Checks
+
+These run in Node. Those marked with a folder need `three.module.js` and `three.core.js` of three.js 0.187.0 in it.
+
+```bash
+node tools/check_world.mjs
+node tools/check_roads.mjs
+node tools/check_shove.mjs tricycle
+node tools/check_traffic.mjs tricycle
+node tools/check_houses.mjs <three folder>
+node tools/check_oldhouses.mjs <three folder>
+node tools/check_street.mjs <three folder>
+node tools/check_survey.mjs <three folder>
+```
+
+`tools/check_*.js` run inside the page. Import one from the browser console while the site is served, for example `(await import('/tools/check_drive.js')).run()`.
+
+## Rules
+
+- Do not store Google Street View or Maps pictures, or draw textures from them. Look and write down facts only.
+- No faces, number plates, family names or politicians. Ordinary shop signs are invented; public landmarks and well-known businesses carry their real name in plain lettering, without logos.
+- It must stay usable on phones: 360 px wide, touch targets of 44 px, about 30 frames per second on low quality.
+- Write page text in plain, short English.
+
+## Known gaps
+
+- The Spanish bridges are being corrected with better research.
+- Not tested on a real phone, in Safari, in Firefox or with a controller.
+- Houses outside the town centre are made up from their outlines.

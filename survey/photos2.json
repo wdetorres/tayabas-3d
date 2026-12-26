@@ -1,0 +1,5762 @@
+{
+ "records": [
+  {
+   "id": 17978,
+   "floors": 2,
+   "lower": {
+    "mat": "boards",
+    "color": "#ead9ae"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#efe6d2"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#2f6b4b",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 2,
+   "bays": 3,
+   "windows": "capiz sliding",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "fence"
+   ],
+   "state": "worn",
+   "shop": "small store",
+   "src": "photo 42",
+   "date": "2014",
+   "place": 0.85,
+   "look": 0.9,
+   "note": "Corner house, F. Perez (Calumpang-Tayabas Road) x way279. Two-face measurement fits 10.4 x 12.5 m. The gable faces way279, the ridge runs along F. Perez.",
+   "close": {
+    "h": {
+     "lower": 3.2,
+     "upper": 2.9,
+     "eave": 6.4,
+     "ridge": 9.3
+    },
+    "sides": [
+     {
+      "name": "way279 side, seen from the corner (left) to the right",
+      "w": 12.4,
+      "upper": [
+       {
+        "t": "2-leaf shell sliding, grid vent over",
+        "w": 1.0,
+        "h": 1.5,
+        "at": 0.2
+       },
+       {
+        "t": "2-leaf shell sliding, grid vent over",
+        "w": 1.0,
+        "h": 1.5,
+        "at": 0.62
+       },
+       {
+        "t": "2-leaf shell sliding, one leaf open",
+        "w": 1.0,
+        "h": 1.5,
+        "at": 0.82
+       }
+      ],
+      "ground": [
+       {
+        "t": "cream collapsible steel gate with dark transom",
+        "w": 1.7,
+        "h": 2.9,
+        "at": 0.24
+       },
+       {
+        "t": "small barred window",
+        "w": 0.6,
+        "h": 0.9,
+        "at": 0.68
+       },
+       {
+        "t": "small barred window",
+        "w": 0.6,
+        "h": 0.9,
+        "at": 0.86
+       }
+      ]
+     },
+     {
+      "name": "F. Perez side, seen from the corner (right) to the left",
+      "w": 10.4,
+      "upper": [
+       {
+        "t": "2-leaf shell sliding, vent over",
+        "w": 1.0,
+        "h": 1.5,
+        "at": 0.2
+       },
+       {
+        "t": "2-leaf shell sliding, vent over",
+        "w": 1.0,
+        "h": 1.5,
+        "at": 0.48
+       },
+       {
+        "t": "2-leaf shell sliding, vent over",
+        "w": 1.0,
+        "h": 1.5,
+        "at": 0.78
+       }
+      ],
+      "ground": [
+       {
+        "t": "cream collapsible steel gate",
+        "w": 1.3,
+        "h": 2.7,
+        "at": 0.25
+       },
+       {
+        "t": "shell window with bars",
+        "w": 1.0,
+        "h": 1.4,
+        "at": 0.68
+       }
+      ]
+     }
+    ],
+    "wall": "horizontal boards with vertical battens every 1.5-2 m; ground floor boards stand on a plaster dado 1.1 m high with a 0.2 m base strip",
+    "jut": 0,
+    "eaves": 0.9,
+    "brackets": "plain diagonal timber brackets under the eaves",
+    "canopy": "green corrugated strip 1.0 m deep right round both sides at floor level, two sheets of it cream",
+    "roof": {
+     "form": "gable",
+     "ridge": "parallel to F. Perez",
+     "slope_deg": 30,
+     "gable": "green flat sheet, with a pent strip 0.9 m deep across its foot on the way279 side"
+    },
+    "colours": {
+     "upper boards": "#efe6d2",
+     "lower boards": "#ead9ae",
+     "dado": "#dfa9a4",
+     "base strip": "#9c2b33",
+     "roof, canopy, gable": "#2f6b4b",
+     "gates": "#e6dfc8"
+    },
+    "damage": "light dirt only",
+    "shop": "small store, shut",
+    "fence": "green steel frames with chain link, 1.1 m high, along the way279 kerb from the gate to the far end",
+    "planting": "none; street lamp and hydrant at the kerb"
+   }
+  },
+  {
+   "id": 17951,
+   "floors": 1,
+   "lower": {
+    "mat": "block",
+    "color": "#dfb0ab"
+   },
+   "roof": {
+    "form": "shed",
+    "color": "#2f6b4b",
+    "mat": "sheet"
+   },
+   "ground": "blank wall",
+   "state": "worn",
+   "src": "photo 42",
+   "date": "2014",
+   "place": 0.65,
+   "look": 0.65,
+   "note": "Low pink brick-pattern lean-to against the SW end of 17978. The wall seen is 3-4 m wide.",
+   "close": {
+    "h": {
+     "lower": 2.6
+    },
+    "sides": [
+     {
+      "name": "F. Perez side",
+      "w": 3.5,
+      "ground": [
+       {
+        "t": "breeze-block vent",
+        "w": 0.8,
+        "h": 0.6,
+        "at": 0.4,
+        "note": "high up"
+       }
+      ]
+     }
+    ],
+    "roof": {
+     "form": "shed",
+     "ridge": "falls away from 17978"
+    },
+    "colours": {
+     "wall": "#dfb0ab",
+     "base strip": "#9c2b33"
+    }
+   }
+  },
+  {
+   "id": 17950,
+   "floors": 2,
+   "lower": {
+    "mat": "boards",
+    "color": "#6b5a4c"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#6b5a4c"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#7a5648",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "windows": "capiz sliding",
+   "extras": [
+    "canopy strip"
+   ],
+   "state": "old",
+   "src": "photo 42",
+   "date": "2014",
+   "place": 0.55,
+   "look": 0.45,
+   "note": "Old dark wooden house just SW of the pink lean-to; only its end is in the picture. A pink 2-3 storey concrete building stands behind or next to it (17949 or 17950).",
+   "close": {
+    "h": {
+     "lower": 2.6,
+     "upper": 2.6
+    },
+    "sides": [
+     {
+      "name": "F. Perez side, right end only",
+      "upper": [
+       {
+        "t": "glass or shell window",
+        "w": 1.2,
+        "h": 1.0
+       }
+      ],
+      "ground": [
+       {
+        "t": "shop opening"
+       }
+      ]
+     }
+    ],
+    "canopy": "rusty strip at eave and at floor level",
+    "colours": {
+     "boards": "#6b5a4c",
+     "sheets": "#7a5648"
+    }
+   }
+  },
+  {
+   "id": 17953,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#dfa9a4"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#ecd9c4"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#3a6b4c",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "windows": "jalousie",
+   "grilles": true,
+   "extras": [
+    "canopy strip"
+   ],
+   "state": "fresh",
+   "src": "photo 42",
+   "date": "2014",
+   "place": 0.6,
+   "look": 0.6,
+   "note": "Next house on way279 behind 17978. Only its near end is in the picture.",
+   "close": {
+    "h": {
+     "lower": 2.7,
+     "upper": 2.7
+    },
+    "sides": [
+     {
+      "name": "way279 side, near end",
+      "upper": [
+       {
+        "t": "dark louvre window with bars, green sheet hood on brackets",
+        "w": 1.3,
+        "h": 1.1
+       }
+      ],
+      "ground": [
+       {
+        "t": "pink sheet doors",
+        "w": 1.6,
+        "h": 2.2
+       }
+      ]
+     }
+    ],
+    "eaves": 0.8,
+    "canopy": "green corrugated, about 1 m deep",
+    "gutter": "green fascia",
+    "colours": {
+     "upper": "#ecd9c4",
+     "lower": "#dfa9a4",
+     "fascia and canopy": "#3a6b4c"
+    }
+   }
+  },
+  {
+   "id": 20719,
+   "floors": 2,
+   "lower": {
+    "mat": "boards",
+    "color": "#c9cfc6"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#b9b8a2"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#6f5a4e",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 3,
+   "windows": "capiz sliding",
+   "grilles": false,
+   "extras": [
+    "canopy strip",
+    "steps"
+   ],
+   "state": "old",
+   "shop": "repair shop",
+   "src": "photo 43",
+   "date": "2014",
+   "place": 0.55,
+   "look": 0.85,
+   "note": "#38 Quezon Avenue. Equally possible: 20724, the corner with A. Mabini (the open apron on the left could be that side street). 20719 fits the neighbour on the right (20701).",
+   "close": {
+    "h": {
+     "lower": 3.0,
+     "upper": 3.2,
+     "eave": 6.2,
+     "ridge": 8.0
+    },
+    "sides": [
+     {
+      "name": "street front",
+      "w": 5.5,
+      "upper": [
+       {
+        "t": "fixed grid window patched with ply",
+        "w": 0.7,
+        "h": 1.0,
+        "at": 0.05
+       },
+       {
+        "t": "2-leaf glass window, transom, timber hood over",
+        "w": 1.0,
+        "h": 1.6,
+        "at": 0.27
+       },
+       {
+        "t": "2-leaf shell sliding, transom, timber hood over",
+        "w": 1.2,
+        "h": 1.7,
+        "at": 0.75
+       }
+      ],
+      "ground": [
+       {
+        "t": "red metal door with barred transom, up 4 rounded concrete steps",
+        "w": 0.9,
+        "h": 2.0,
+        "at": 0.07
+       },
+       {
+        "t": "whitish wall panel",
+        "w": 0.7,
+        "h": 2.8,
+        "at": 0.2
+       },
+       {
+        "t": "pale blue ply panel",
+        "w": 0.9,
+        "h": 2.3,
+        "at": 0.33
+       },
+       {
+        "t": "opening with 2 slatted cream gate leaves",
+        "w": 1.8,
+        "h": 1.7,
+        "at": 0.62,
+        "note": "dark opening above the gate"
+       },
+       {
+        "t": "pale blue panel",
+        "w": 0.6,
+        "h": 2.4,
+        "at": 0.86
+       }
+      ]
+     },
+     {
+      "name": "right side, front to back",
+      "w": 9,
+      "upper": [
+       {
+        "t": "glass and shell grid sliding, hood over",
+        "w": 1.2,
+        "h": 1.7,
+        "at": 0.3
+       },
+       {
+        "t": "open window with ledge",
+        "w": 0.8,
+        "h": 1.3,
+        "at": 0.6
+       },
+       {
+        "t": "narrow open window",
+        "w": 0.5,
+        "h": 1.2,
+        "at": 0.75
+       },
+       {
+        "t": "louvre window",
+        "w": 0.6,
+        "h": 1.2,
+        "at": 0.88
+       }
+      ],
+      "ground": [
+       {
+        "t": "dark horizontal boards",
+        "w": 0.8,
+        "h": 2.6,
+        "at": 0.06
+       },
+       {
+        "t": "cement lean-to with rust-brown door",
+        "w": 0.75,
+        "h": 2.0,
+        "at": 0.25,
+        "note": "small repair shop"
+       },
+       {
+        "t": "cement wall with painted board",
+        "w": 2.0,
+        "h": 2.6,
+        "at": 0.6
+       }
+      ]
+     }
+    ],
+    "wall": "front of vertical boards, plain sill panels under the windows; right side horizontal boards",
+    "jut": 0,
+    "eaves": 1.3,
+    "soffit": "boarded, bare wood",
+    "brackets": "none seen",
+    "canopy": "rusty corrugated strip 1.1 m deep with a light timber fascia over the front, bare rusty sheets over the right-hand lean-to",
+    "roof": {
+     "form": "hip",
+     "ridge": "probably square to the street",
+     "slope_deg": 25,
+     "extra": "small ridge ventilator"
+    },
+    "gutter": "none, wide weathered fascia 0.25 m",
+    "colours": {
+     "front boards": "#b9b8a2",
+     "mint remains": "#c3d6bd",
+     "side boards": "#d8d3c0",
+     "ground panels": "#c5d8d8",
+     "steps door": "#9c3a35",
+     "lean-to": "#8d857a",
+     "roof": "#6f5a4e"
+    },
+    "damage": "paint mostly gone, patched boards, rust",
+    "shop": "small repair shop in the lean-to",
+    "planting": "bush at the foot of the lean-to",
+    "yard": "open concrete apron 4-5 m wide on the left, then a long light-blue wall with a blue tarp on top"
+   }
+  },
+  {
+   "id": 20701,
+   "floors": 2,
+   "lower": {
+    "mat": "tiles",
+    "color": "#e4e0d2"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#d9bf92"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#7a6a5c",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "grilles": true,
+   "extras": [
+    "upper floor sticks out",
+    "air conditioners",
+    "canopy strip",
+    "gutter grey"
+   ],
+   "state": "worn",
+   "src": "photo 43",
+   "date": "2014",
+   "place": 0.55,
+   "look": 0.65,
+   "note": "Right neighbour of the house in photo 43; only its left edge is in the picture. If 43 is 20724, this is 20719.",
+   "close": {
+    "h": {
+     "lower": 3.0,
+     "upper": 3.0
+    },
+    "sides": [
+     {
+      "name": "street front, left end",
+      "upper": [],
+      "ground": [
+       {
+        "t": "barred transom window",
+        "w": 1.2,
+        "h": 0.8
+       },
+       {
+        "t": "light-blue shutters",
+        "w": 1.6,
+        "h": 1.4
+       }
+      ]
+     }
+    ],
+    "jut": 1.0,
+    "eaves": 1.2,
+    "soffit": "brown boards",
+    "canopy": "clay-red corrugated with grey gutter, about 1 m deep",
+    "colours": {
+     "upper vertical boards": "#d9bf92",
+     "canopy": "#b5714f",
+     "shutters": "#7fb6c6",
+     "dado tiles": "#e4e0d2"
+    }
+   }
+  },
+  {
+   "id": 21268,
+   "floors": 2,
+   "lower": {
+    "mat": "block",
+    "color": "#b9b5aa"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#a58d73"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#5f5d5b",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "bays": 3,
+   "windows": "wood shutters",
+   "grilles": true,
+   "extras": [
+    "upper floor sticks out",
+    "planters",
+    "canopy strip"
+   ],
+   "state": "old",
+   "shop": "small store",
+   "src": "photo 44",
+   "date": "2014",
+   "place": 0.85,
+   "look": 0.9,
+   "note": "Old wood-over-masonry house on F. Baltazar. The thin strip 21267 in front of it is its own street edge.",
+   "close": {
+    "h": {
+     "lower": 3.3,
+     "upper": 3.4,
+     "eave": 6.7,
+     "ridge": 9.0
+    },
+    "sides": [
+     {
+      "name": "F. Baltazar front, left to right",
+      "w": 11.5,
+      "upper": [
+       {
+        "t": "bay under a white sheet patch, small curved grey awning",
+        "w": 1.6,
+        "h": 1.7,
+        "at": 0.1
+       },
+       {
+        "t": "open window, curved red-brown awning on iron rods",
+        "w": 1.5,
+        "h": 1.7,
+        "at": 0.33
+       },
+       {
+        "t": "wide bay of louvre shutters and boarded leaves, big curved awning on iron rods",
+        "w": 2.6,
+        "h": 1.9,
+        "at": 0.62
+       }
+      ],
+      "under the sills": [
+       {
+        "t": "iron scroll grille",
+        "w": 1.0,
+        "h": 0.8,
+        "at": 0.42
+       },
+       {
+        "t": "iron scroll grille",
+        "w": 2.2,
+        "h": 0.8,
+        "at": 0.68
+       }
+      ],
+      "over the windows": "small openings with short balusters or louvres",
+      "ground": [
+       {
+        "t": "shop with grey corrugated steel sliding doors",
+        "w": 3.0,
+        "h": 2.6,
+        "at": 0.1
+       },
+       {
+        "t": "plaster wall",
+        "w": 1.6,
+        "h": 3.0,
+        "at": 0.3
+       },
+       {
+        "t": "iron grille door",
+        "w": 0.8,
+        "h": 2.2,
+        "at": 0.48
+       },
+       {
+        "t": "barred window with a bent sheet awning",
+        "w": 1.5,
+        "h": 1.6,
+        "at": 0.72
+       }
+      ]
+     },
+     {
+      "name": "right side, front to back",
+      "w": 9,
+      "upper": [
+       {
+        "t": "double louvre shutters, iron scroll grille below",
+        "w": 1.4,
+        "h": 1.7,
+        "at": 0.3
+       },
+       {
+        "t": "narrow louvre shutter",
+        "w": 0.6,
+        "h": 1.6,
+        "at": 0.7
+       }
+      ],
+      "ground": [
+       {
+        "t": "plain plaster, no opening seen"
+       }
+      ]
+     }
+    ],
+    "wall": "upper floor of framed wooden panels; lower floor plaster marked out as blocks 0.4 x 0.2 m, moulded base",
+    "jut": 0.4,
+    "beam": "white moulded sill beam 0.35 m high under the upper floor on both sides",
+    "eaves": 1.1,
+    "soffit": "pressed metal with round vents, torn open near the corner",
+    "brackets": "carved brackets, scalloped metal edging under the eaves",
+    "canopy": "flat sheet canopy 1.2 m deep over the shop at the left end only",
+    "roof": {
+     "form": "hip",
+     "ridge": "parallel to F. Baltazar",
+     "slope_deg": 25
+    },
+    "gutter": "grey gutter, bent",
+    "colours": {
+     "upper wood, unpainted": "#a58d73",
+     "lower": "#b9b5aa",
+     "sill beam": "#d8d3c8",
+     "awnings": "#8a4a3a",
+     "iron": "#3a3431",
+     "roof": "#5f5d5b"
+    },
+    "damage": "hole in the soffit at the corner, loose roof edge sheets, bare weathered wood, stains",
+    "shop": "small store behind steel doors at the left end",
+    "fence": "low planter wall 0.4 m along the kerb",
+    "planting": "small plants and a yellow palm in the planter"
+   }
+  },
+  {
+   "id": 21298,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#9d9280"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#c0504a",
+    "mat": "sheet"
+   },
+   "ground": "garage",
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "gate"
+   ],
+   "state": "fresh",
+   "src": "photo 44",
+   "date": "2014",
+   "place": 0.7,
+   "look": 0.8,
+   "note": "Right neighbour of 21268 on F. Baltazar; also seen in photo 41 as the bright red roofs. The gate is at the street, the house behind it.",
+   "close": {
+    "h": {
+     "lower": 3.2,
+     "ridge": 5.5
+    },
+    "sides": [
+     {
+      "name": "F. Baltazar front, left to right",
+      "w": 9,
+      "ground": [
+       {
+        "t": "two-leaf gate, black iron bars above cement-coloured panels, under a white gabled gate roof",
+        "w": 3.4,
+        "h": 2.4,
+        "at": 0.25
+       },
+       {
+        "t": "small matching gate",
+        "w": 0.9,
+        "h": 2.4,
+        "at": 0.58
+       },
+       {
+        "t": "wall with moulded arch window, white keystone frames",
+        "w": 1.6,
+        "h": 1.8,
+        "at": 0.82
+       }
+      ]
+     }
+    ],
+    "roof": {
+     "form": "gable",
+     "ridge": "parallel to the street, second small white gable over the porch",
+     "slope_deg": 25
+    },
+    "gate roof": "white concrete gable 4 m wide, foot 2.7 m, tip 3.9 m, iron bars in the gable field",
+    "colours": {
+     "stucco": "#9d9280",
+     "mouldings": "#ece7dc",
+     "roof": "#c0504a",
+     "arch field": "#c9b26a",
+     "iron": "#26262a"
+    }
+   }
+  },
+  {
+   "id": 21297,
+   "floors": 2,
+   "lower": {
+    "mat": "concrete",
+    "color": "#8b8780"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#8f7a5e"
+   },
+   "roof": {
+    "form": "shed",
+    "color": "#8a4a3a",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "windows": "wood shutters",
+   "extras": [
+    "canopy strip",
+    "planters",
+    "gate"
+   ],
+   "state": "worn",
+   "src": "photo 41",
+   "date": "2014",
+   "place": 0.6,
+   "look": 0.6,
+   "note": "Seen at the right edge of photo 41, on the N side of F. Baltazar next to S. Reyes Street.",
+   "close": {
+    "h": {
+     "lower": 2.7,
+     "upper": 2.6
+    },
+    "sides": [
+     {
+      "name": "F. Baltazar side, left to right",
+      "upper": [
+       {
+        "t": "grey cement panel, no opening",
+        "w": 1.6,
+        "h": 2.2,
+        "at": 0.15
+       },
+       {
+        "t": "wide wooden sliding window",
+        "w": 3.0,
+        "h": 1.3,
+        "at": 0.6
+       }
+      ],
+      "ground": [
+       {
+        "t": "dark steel gate behind plants",
+        "w": 2.4,
+        "h": 2.2,
+        "at": 0.8
+       }
+      ]
+     }
+    ],
+    "eaves": 0.9,
+    "canopy": "red-brown strip with climbing plants on it",
+    "colours": {
+     "wood": "#8f7a5e",
+     "cement": "#8b8780",
+     "roof edge and canopy": "#8a4a3a"
+    },
+    "planting": "dense pots and palms along the whole front"
+   }
+  },
+  {
+   "id": 20883,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d9cba8"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#e3d6a8"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#4d4a47",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 1,
+   "bays": 1,
+   "windows": "jalousie",
+   "grilles": false,
+   "extras": [
+    "canopy strip",
+    "steps"
+   ],
+   "state": "worn",
+   "src": "photo 45",
+   "date": "2014",
+   "place": 0.5,
+   "look": 0.8,
+   "note": "#49 F. Baltazar. Equally possible: 20875. Chosen because its left neighbour is the yellow #51 (about 12 m wide = 20879) and an open passage runs along its right side. The house may run back further than the 32 m2 footprint.",
+   "close": {
+    "h": {
+     "lower": 2.6,
+     "upper": 2.8,
+     "eave": 5.2,
+     "note": "ground floor stands 1-1.5 m below the street"
+    },
+    "sides": [
+     {
+      "name": "front",
+      "w": 5.5,
+      "upper": [
+       {
+        "t": "2-leaf jalousie, one leaf open glass",
+        "w": 1.3,
+        "h": 1.6,
+        "at": 0.45,
+        "note": "sill board below"
+       }
+      ],
+      "ground": [
+       {
+        "t": "wide jalousie window",
+        "w": 1.6,
+        "h": 1.2,
+        "at": 0.45
+       }
+      ]
+     },
+     {
+      "name": "right side, front to back",
+      "w": 7,
+      "upper": [
+       {
+        "t": "jalousie",
+        "w": 0.8,
+        "h": 1.5,
+        "at": 0.35
+       },
+       {
+        "t": "jalousie",
+        "w": 0.6,
+        "h": 1.5,
+        "at": 0.75
+       }
+      ],
+      "ground": [
+       {
+        "t": "window",
+        "w": 0.8,
+        "h": 1.0,
+        "at": 0.3
+       },
+       {
+        "t": "brown door",
+        "w": 0.8,
+        "h": 2.0,
+        "at": 0.7
+       }
+      ]
+     }
+    ],
+    "wall": "wide horizontal boards, peeling; light green trim band 0.2 m at floor level",
+    "jut": 0,
+    "eaves": 1.0,
+    "brackets": "light timber struts under the lower strip roof",
+    "canopy": "yellow-green corrugated, 1.0 m deep, carried round the corner at floor level, cream fascia",
+    "roof": {
+     "form": "hip in two tiers: main eave, and a strip roof 0.9 m lower over the windows",
+     "ridge": "not seen",
+     "slope_deg": 25
+    },
+    "gutter": "none, cream fascia",
+    "colours": {
+     "upper boards": "#e3d6a8",
+     "trim band": "#9db98a",
+     "canopy": "#c5c66e",
+     "lower front": "#d9cba8",
+     "lower side (pebble dash)": "#b5a88c",
+     "door": "#6b4a35"
+    },
+    "damage": "boards bare in long patches, rust streaks",
+    "fence": "none",
+    "planting": "bushes in front, below street level",
+    "yard": "concrete passage 1.5 m wide on the right with 4 curved green steps at the end; sheet-metal extension at the back"
+   }
+  },
+  {
+   "id": 17969,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c9805f"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#f0bd86"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#6b3a32",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 2,
+   "windows": "sliding glass",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "steps",
+    "planters"
+   ],
+   "state": "fresh",
+   "shop": "sari-sari store",
+   "src": "photo 46",
+   "date": "2014",
+   "place": 0.6,
+   "look": 0.9,
+   "note": "#63 EJV Orias St. Front 7.3 m measured against 7.5 m in the plan. Second choice: 18009.",
+   "close": {
+    "h": {
+     "lower": 2.7,
+     "upper": 2.7,
+     "eave": 5.4,
+     "ridge": 7.6
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 7.3,
+      "upper": [
+       {
+        "t": "barred opening over the entry",
+        "w": 0.9,
+        "h": 0.7,
+        "at": 0.09
+       },
+       {
+        "t": "tall fixed pane",
+        "w": 0.45,
+        "h": 1.4,
+        "at": 0.2
+       },
+       {
+        "t": "frosted-glass sliding, 2 leaves of 4 panes",
+        "w": 1.6,
+        "h": 1.6,
+        "at": 0.43
+       },
+       {
+        "t": "frosted-glass sliding, 2 leaves of 4 panes",
+        "w": 1.5,
+        "h": 1.5,
+        "at": 0.81
+       }
+      ],
+      "under the sills": [
+       {
+        "t": "varnished flower-box panel leaning out 0.25 m",
+        "w": 1.55,
+        "h": 0.6,
+        "at": 0.43
+       },
+       {
+        "t": "varnished flower-box panel leaning out 0.25 m",
+        "w": 1.55,
+        "h": 0.6,
+        "at": 0.81
+       }
+      ],
+      "ground": [
+       {
+        "t": "entry porch, 2 steps, slatted wooden gate",
+        "w": 1.5,
+        "h": 2.4,
+        "at": 0.11
+       },
+       {
+        "t": "terracotta wall",
+        "w": 0.9,
+        "h": 2.4,
+        "at": 0.29
+       },
+       {
+        "t": "iron-grille door",
+        "w": 0.75,
+        "h": 2.05,
+        "at": 0.42
+       },
+       {
+        "t": "store opening",
+        "w": 0.75,
+        "h": 2.05,
+        "at": 0.52
+       },
+       {
+        "t": "window with wooden louvre shutters both sides and iron grille",
+        "w": 1.8,
+        "h": 1.35,
+        "at": 0.76
+       }
+      ]
+     }
+    ],
+    "wall": "horizontal boards; the entry part on the left is smooth plaster",
+    "jut": "right bay (from 0.61 of the width to the end) stands 0.2 m further out; its foot flares outward",
+    "eaves": 0.8,
+    "brackets": "brown timber brackets under the skirt roof",
+    "canopy": "red corrugated 0.8 m deep over the ground floor from 0.2 to the right end; a separate small one higher over the entry",
+    "roof": {
+     "form": "continuous skirt roof across the front, gable set back 1 m above the right bay, lower flat-looking roof on the left",
+     "ridge": "square to the street",
+     "slope_deg": 27
+    },
+    "gutter": "grey, upper left roof only",
+    "colours": {
+     "upper": "#f0bd86",
+     "lower": "#c9805f",
+     "trims": "#8a5236",
+     "window frames": "#eadfbe",
+     "flower boxes": "#7a3b1e",
+     "canopy": "#b8483a",
+     "skirt roof": "#6b3a32"
+    },
+    "damage": "none to speak of",
+    "shop": "sari-sari store",
+    "planting": "small shrub in front of the window, hanging pots"
+   }
+  },
+  {
+   "id": 17968,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d99a78"
+   },
+   "roof": {
+    "form": "shed",
+    "color": "#c04a42",
+    "mat": "sheet"
+   },
+   "ground": "garage",
+   "doors": 1,
+   "extras": [
+    "gate"
+   ],
+   "state": "worn",
+   "src": "photo 46",
+   "date": "2014",
+   "place": 0.65,
+   "look": 0.75,
+   "note": "Low part right of 17969; behind it a tall plain blue wall (#2f5fb0) of another building.",
+   "close": {
+    "h": {
+     "lower": 2.6
+    },
+    "sides": [
+     {
+      "name": "street front",
+      "w": 5,
+      "ground": [
+       {
+        "t": "peach wall",
+        "w": 0.9,
+        "h": 2.4,
+        "at": 0.15
+       },
+       {
+        "t": "cream-grey sheet gate, 2 leaves",
+        "w": 2.6,
+        "h": 2.3,
+        "at": 0.6
+       }
+      ]
+     }
+    ],
+    "roof": {
+     "form": "low red sheet roof falling to the street, peach pier with urn block above",
+     "slope_deg": 8
+    },
+    "colours": {
+     "wall": "#d99a78",
+     "gate": "#d5d3c4",
+     "roof": "#c04a42"
+    }
+   }
+  },
+  {
+   "id": 18008,
+   "floors": 2,
+   "lower": {
+    "mat": "boards",
+    "color": "#a9d3a0"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#bfe3b8"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#5a4a42",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "windows": "steel casement",
+   "extras": [
+    "canopy strip"
+   ],
+   "state": "fresh",
+   "src": "photo 46",
+   "date": "2014",
+   "place": 0.55,
+   "look": 0.7,
+   "note": "Left neighbour of 17969; only its right end is in the picture. If 17969 is wrong this one moves with it.",
+   "close": {
+    "h": {
+     "lower": 2.8,
+     "upper": 2.6
+    },
+    "sides": [
+     {
+      "name": "street front, right end",
+      "upper": [
+       {
+        "t": "white steel casement, 2 x 4 panes",
+        "w": 1.1,
+        "h": 1.1
+       }
+      ],
+      "ground": [
+       {
+        "t": "dark green sheet door",
+        "w": 0.9,
+        "h": 2.2
+       },
+       {
+        "t": "green plank panel",
+        "w": 0.9,
+        "h": 2.2
+       }
+      ]
+     }
+    ],
+    "canopy": "green corrugated, 0.9 m deep",
+    "gutter": "mint fascia",
+    "colours": {
+     "upper": "#bfe3b8",
+     "lower": "#a9d3a0",
+     "canopy": "#3f9a72",
+     "sheet doors": "#1f7a5c"
+    }
+   }
+  },
+  {
+   "id": 22063,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#a8433a"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#a8433a",
+    "mat": "concrete"
+   },
+   "ground": "office",
+   "doors": 1,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "planters",
+    "fence",
+    "air conditioners",
+    "sign over door"
+   ],
+   "state": "fresh",
+   "shop": "bank",
+   "src": "photo 47",
+   "date": "2014",
+   "place": 0.75,
+   "look": 0.85,
+   "note": "Corner J. P. Rizal x General Luna; low bank office. Known date in the source: set up in 1963.",
+   "close": {
+    "h": {
+     "lower": 4.6,
+     "parapet": 4.8
+    },
+    "sides": [
+     {
+      "name": "General Luna front, left to right",
+      "w": 12.3,
+      "ground": [
+       {
+        "t": "wing wall at the corner with a round relief emblem 0.9 m across",
+        "w": 2.6,
+        "h": 2.9,
+        "at": 0.1
+       },
+       {
+        "t": "glass door, white frame",
+        "w": 1.2,
+        "h": 2.3,
+        "at": 0.27
+       },
+       {
+        "t": "concrete portal frame on 2 tapered piers, letters on its beam",
+        "w": 6.0,
+        "h": 3.5,
+        "at": 0.66
+       },
+       {
+        "t": "inside the portal: large window, white ring-pattern grille",
+        "w": 2.0,
+        "h": 2.4,
+        "at": 0.48
+       },
+       {
+        "t": "inside the portal: narrow window, ring grille",
+        "w": 0.9,
+        "h": 2.0,
+        "at": 0.72
+       },
+       {
+        "t": "inside the portal: narrow window, ring grille",
+        "w": 0.9,
+        "h": 2.0,
+        "at": 0.83
+       }
+      ],
+      "high": [
+       {
+        "t": "strip window with grille under a slab hood",
+        "w": 2.8,
+        "h": 0.35,
+        "at": 0.27
+       }
+      ]
+     },
+     {
+      "name": "J. P. Rizal side, from the corner to the left",
+      "w": 14.5,
+      "ground": [
+       {
+        "t": "tall steel window under a slab hood",
+        "w": 0.7,
+        "h": 2.2,
+        "at": 0.12
+       },
+       {
+        "t": "tall steel window under the same hood",
+        "w": 0.7,
+        "h": 2.2,
+        "at": 0.22
+       },
+       {
+        "t": "plain wall with a white band, 3 air conditioners on brackets",
+        "w": 8,
+        "h": 3.0,
+        "at": 0.65
+       }
+      ]
+     }
+    ],
+    "posts": "2 tapered square concrete piers 0.5 m, thin steel posts under the lower slab",
+    "canopy": "thin concrete slab 7 m long, 1.2 m deep, 2.9 m above the ground, running through the portal",
+    "roof": {
+     "form": "flat behind a plain parapet"
+    },
+    "colours": {
+     "walls": "#a8433a",
+     "letters": "#e2cf4e",
+     "window grilles": "#e8e6dc",
+     "band": "#e6ddd2",
+     "planter": "#8f3a34"
+    },
+    "damage": "light fading",
+    "shop": "bank office",
+    "fence": "low black iron fence 0.7 m in front of the portal",
+    "planting": "long planter with ground cover and one slim tree in front of the big window, hedge on the Rizal side"
+   }
+  },
+  {
+   "id": 22072,
+   "lower": {
+    "mat": "plaster",
+    "color": "#a8433a"
+   },
+   "roof": {
+    "form": "parapet",
+    "mat": "concrete"
+   },
+   "ground": "blank wall",
+   "state": "worn",
+   "src": "photo 47",
+   "date": "2014",
+   "place": 0.55,
+   "look": 0.5,
+   "note": "Red rendered wall right of the bank on General Luna, about 5.5 m high, no opening in the part that is seen. Behind and above it a white 3-storey building with a dark railed balcony (22095 or the back of 22072).",
+   "close": {
+    "h": {
+     "wall": 5.5
+    },
+    "sides": [
+     {
+      "name": "General Luna front, left part",
+      "w": 5,
+      "ground": [
+       {
+        "t": "plain wall, no opening seen"
+       }
+      ]
+     }
+    ],
+    "colours": {
+     "wall": "#a8433a",
+     "building behind": "#e9e8e2"
+    },
+    "damage": "dark stains, flaking pilaster at the left edge"
+   }
+  },
+  {
+   "id": 20940,
+   "floors": 2,
+   "lower": {
+    "mat": "block",
+    "color": "#a5583f"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#e9d6bd"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#7d4a40",
+    "mat": "sheet"
+   },
+   "ground": "garage",
+   "doors": 1,
+   "bays": 2,
+   "windows": "capiz sliding",
+   "grilles": true,
+   "extras": [
+    "gate",
+    "planters",
+    "canopy strip",
+    "gutter red"
+   ],
+   "state": "worn",
+   "src": "photo 48",
+   "date": "2014",
+   "place": 0.8,
+   "look": 0.9,
+   "note": "#186 Nadres St. (way112). The upper floor is narrower than the ground floor and stands back about 2.5 m from the gate line.",
+   "close": {
+    "h": {
+     "lower": 2.8,
+     "upper": 2.6,
+     "eave": 5.4,
+     "ridge": 6.8
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 7.4,
+      "upper_w": 4.9,
+      "upper": [
+       {
+        "t": "shell sliding, 2 leaves, wooden lower panels, black grille",
+        "w": 1.15,
+        "h": 1.15,
+        "at": 0.26
+       },
+       {
+        "t": "shell sliding, 2 leaves, wooden lower panels, black grille",
+        "w": 1.15,
+        "h": 1.15,
+        "at": 0.75
+       }
+      ],
+      "under the sills": [
+       {
+        "t": "2 white panels with black scroll iron",
+        "w": 1.2,
+        "h": 0.6,
+        "at": 0.26
+       },
+       {
+        "t": "2 white panels with black scroll iron",
+        "w": 1.1,
+        "h": 0.6,
+        "at": 0.75
+       }
+      ],
+      "ground": [
+       {
+        "t": "black iron gate, 2 leaves, open bars with a mesh foot, curtain behind",
+        "w": 3.2,
+        "h": 2.4,
+        "at": 0.21
+       },
+       {
+        "t": "brick planter wall 0.9 m high, open porch above it, brick wall behind",
+        "w": 4.0,
+        "h": 2.4,
+        "at": 0.72
+       }
+      ]
+     }
+    ],
+    "wall": "vertical boards 0.3 m wide, sill rail moulding at 0.7 m",
+    "jut": 0,
+    "eaves": 0.9,
+    "brackets": "plain timber",
+    "iron": "4 small flower holders on the sill rail at .06 .44 .56 .94 of the upper width",
+    "canopy": "red sheet roof about 2.5 m deep over the ground floor with a red box gutter, slim terracotta downpipe at the left end",
+    "roof": {
+     "form": "gable-side in two tiers: rusty strip roof just over the windows, weathered band 0.45 m, main eave with a cream fascia",
+     "ridge": "parallel to the street"
+    },
+    "gutter": "red #a5333a",
+    "colours": {
+     "upper": "#e9d6bd",
+     "window frames": "#5a3a2a",
+     "ironwork": "#1f1d1c",
+     "canopy and gutter": "#a5333a",
+     "brick": "#a5583f",
+     "weathered band": "#c9b9a0"
+    },
+    "damage": "peeling band under the eave, rust",
+    "fence": "gate and planter wall form the street line",
+    "planting": "big striped screw-pine clumps in the planter, 7 pots (yellow and green) before the gate"
+   }
+  },
+  {
+   "id": 21030,
+   "floors": 2,
+   "lower": {
+    "mat": "block",
+    "color": "#a39c8f"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#9a9088"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8a5a4c",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 1,
+   "bays": 1,
+   "grilles": true,
+   "extras": [
+    "canopy strip"
+   ],
+   "state": "worn",
+   "shop": "sari-sari store",
+   "src": "photo 48",
+   "date": "2014",
+   "place": 0.65,
+   "look": 0.7,
+   "note": "Right neighbour of 20940, at the corner with S. Reyes Street. Only its left 3 m are in the picture.",
+   "close": {
+    "h": {
+     "lower": 2.8,
+     "upper": 2.6,
+     "top of the grey gable wall": 7.2
+    },
+    "sides": [
+     {
+      "name": "Nadres front, left part",
+      "upper": [
+       {
+        "t": "window with bulging white grille",
+        "w": 1.6,
+        "h": 1.4,
+        "at": 0.6
+       }
+      ],
+      "ground": [
+       {
+        "t": "sari-sari store counter with white grille",
+        "w": 1.6,
+        "h": 1.3,
+        "at": 0.6,
+        "note": "block base 0.8 m"
+       }
+      ]
+     }
+    ],
+    "wall": "grey horizontal boards, a grey fibre-cement band 0.8 m under the window, plain grey-green panels in the gable wall above the strip roof",
+    "canopy": "brown corrugated with a yellow-grey tarp",
+    "colours": {
+     "boards": "#9a9088",
+     "panels": "#b9b9a4",
+     "canopy": "#8a5a4c"
+    },
+    "damage": "weathered"
+   }
+  },
+  {
+   "id": 20933,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c98a3e"
+   },
+   "roof": {
+    "form": "shed",
+    "color": "#8f959a",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "grilles": true,
+   "extras": [
+    "gate",
+    "fence"
+   ],
+   "state": "worn",
+   "src": "photo 48",
+   "date": "2014",
+   "place": 0.55,
+   "look": 0.5,
+   "note": "Left neighbour of 20940; only its right end is in the picture. 20934 lies right behind it and may be the same house.",
+   "close": {
+    "h": {
+     "lower": 2.6
+    },
+    "sides": [
+     {
+      "name": "street front, right end",
+      "ground": [
+       {
+        "t": "barred window",
+        "w": 0.6,
+        "h": 1.2
+       },
+       {
+        "t": "rust-red iron gate, 1.2 m high",
+        "w": 1.4,
+        "h": 1.2
+       }
+      ]
+     }
+    ],
+    "roof": {
+     "form": "grey sheet porch roof falling to the street, dark red fascia of the house behind it"
+    },
+    "colours": {
+     "wall": "#c98a3e",
+     "porch roof": "#8f959a",
+     "fascia": "#8a2f38",
+     "blank side wall behind": "#6f3a33"
+    }
+   }
+  },
+  {
+   "id": 17894,
+   "floors": 2,
+   "lower": {
+    "mat": "boards",
+    "color": "#cfc6ab"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#d6d0bf"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#7a5648",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 2,
+   "windows": "wood shutters",
+   "grilles": false,
+   "extras": [
+    "canopy strip",
+    "planters"
+   ],
+   "state": "old",
+   "shop": "household goods, cooking gas",
+   "src": "photo 49",
+   "date": "2014",
+   "place": 0.5,
+   "look": 0.85,
+   "note": "#25 F. Perez St. (Calumpang-Tayabas Road). The front is 6.7 m, 17894 is 5 m wide: the house probably covers 17894 and 17889 together. Other candidates: 17890, 17940.",
+   "close": {
+    "h": {
+     "lower": 2.8,
+     "upper": 2.9,
+     "eave": 5.7,
+     "ridge": 7.5
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 6.7,
+      "upper": [
+       {
+        "t": "maroon frame, 2 leaves of 4 frosted panes, louvre transom",
+        "w": 1.35,
+        "h": 1.6,
+        "at": 0.27
+       },
+       {
+        "t": "maroon frame, 2 leaves of 4 frosted panes, louvre transom",
+        "w": 1.25,
+        "h": 1.6,
+        "at": 0.76
+       }
+      ],
+      "under the sills": [
+       {
+        "t": "panel with diamond wire mesh",
+        "w": 1.35,
+        "h": 0.7,
+        "at": 0.26
+       },
+       {
+        "t": "panel with diamond wire mesh",
+        "w": 1.25,
+        "h": 0.7,
+        "at": 0.75
+       }
+      ],
+      "ground": [
+       {
+        "t": "boards",
+        "w": 0.4,
+        "h": 2.6,
+        "at": 0.03
+       },
+       {
+        "t": "maroon panel door, half open",
+        "w": 1.0,
+        "h": 2.3,
+        "at": 0.13
+       },
+       {
+        "t": "board pier with electric meter",
+        "w": 0.5,
+        "h": 2.6,
+        "at": 0.25
+       },
+       {
+        "t": "shop opening, collapsible gate folded at both sides",
+        "w": 1.4,
+        "h": 2.3,
+        "at": 0.4
+       },
+       {
+        "t": "board pier",
+        "w": 0.5,
+        "h": 2.6,
+        "at": 0.55
+       },
+       {
+        "t": "shop opening, collapsible gates folded at both sides",
+        "w": 2.7,
+        "h": 2.3,
+        "at": 0.77
+       }
+      ]
+     }
+    ],
+    "wall": "upper floor of framed vertical boards with a sill rail; ground floor horizontal boards",
+    "jut": 0,
+    "eaves": 1.1,
+    "soffit": "boarded",
+    "brackets": "small curved brackets under the canopy",
+    "canopy": "rusty corrugated 0.9 m deep across the front with a peeling cream fascia",
+    "roof": {
+     "form": "hip",
+     "ridge": "runs back from the street",
+     "slope_deg": 22
+    },
+    "gutter": "none",
+    "colours": {
+     "upper": "#d6d0bf",
+     "lower": "#cfc6ab",
+     "frames and door": "#6b2f2c",
+     "canopy": "#7a4a3a",
+     "roof": "#7a5648"
+    },
+    "damage": "paint worn off at the board feet, one roof sheet stands up at the ridge",
+    "shop": "household goods and cooking gas",
+    "planting": "bougainvillea climbing to the roof at the left corner, creeper and potted shrubs at the right corner"
+   }
+  },
+  {
+   "id": 20684,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#ecc4ab"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#f0c7ad"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#6d5a50",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "bays": 2,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "fence",
+    "gate",
+    "planters",
+    "air conditioners",
+    "gutter white"
+   ],
+   "state": "fresh",
+   "src": "photo 50",
+   "date": "2014",
+   "place": 0.8,
+   "look": 0.9,
+   "note": "#23 Lopez Jaena St. Footprint 9.8 x 16.6 m fits.",
+   "close": {
+    "h": {
+     "lower": 2.8,
+     "upper": 3.0,
+     "strip eave": 5.8,
+     "eave": 6.6,
+     "ridge": 8.6
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 9.8,
+      "upper": [
+       {
+        "t": "wide window, white ring-pattern grille, dark sill",
+        "w": 1.7,
+        "h": 1.7,
+        "at": 0.3
+       },
+       {
+        "t": "window, white ring-pattern grille, dark sill",
+        "w": 1.2,
+        "h": 1.6,
+        "at": 0.8,
+        "note": "in the forward bay"
+       }
+      ],
+      "high": [
+       {
+        "t": "row of 5 pointed-arch panes",
+        "w": 1.6,
+        "h": 0.6,
+        "at": 0.3
+       },
+       {
+        "t": "row of 5 pointed-arch panes",
+        "w": 1.2,
+        "h": 0.5,
+        "at": 0.8
+       }
+      ],
+      "gables": "round louvre vent 0.35 m in each",
+      "ground": [
+       {
+        "t": "windows with white grilles behind the fence, partly hidden"
+       }
+      ]
+     },
+     {
+      "name": "left side, front to back",
+      "w": 16.6,
+      "upper": [
+       {
+        "t": "window, ring grille",
+        "w": 1.6,
+        "h": 1.7,
+        "at": 0.13
+       },
+       {
+        "t": "window, bulging bar grille",
+        "w": 1.1,
+        "h": 1.4,
+        "at": 0.38
+       },
+       {
+        "t": "window, ring grille",
+        "w": 0.7,
+        "h": 1.3,
+        "at": 0.62
+       },
+       {
+        "t": "window with bars",
+        "w": 0.6,
+        "h": 1.2,
+        "at": 0.78
+       },
+       {
+        "t": "air conditioner",
+        "w": 0.6,
+        "h": 0.4,
+        "at": 0.88
+       }
+      ],
+      "ground": [
+       {
+        "t": "window, ring grille",
+        "w": 0.8,
+        "h": 1.2,
+        "at": 0.3
+       },
+       {
+        "t": "window",
+        "w": 0.8,
+        "h": 1.2,
+        "at": 0.55
+       },
+       {
+        "t": "window",
+        "w": 0.8,
+        "h": 1.2,
+        "at": 0.8
+       }
+      ]
+     }
+    ],
+    "wall": "horizontal boards with white corner posts, dentil strip under both gables",
+    "jut": "right bay about 0.8 m forward with its own smaller, lower gable",
+    "eaves": 0.6,
+    "brackets": "none seen",
+    "canopy": "brown ribbed sheet 1.0 m deep round the front and left side at floor level; a dark strip roof with white gutter runs over the upper windows on both sides",
+    "roof": {
+     "form": "gable",
+     "ridge": "square to the street",
+     "slope_deg": 27
+    },
+    "gutter": "white box gutters and white downpipes at the corner",
+    "colours": {
+     "upper": "#f0c7ad",
+     "lower": "#ecc4ab",
+     "trims, grilles, gutters": "#f2efe8",
+     "canopy": "#6d4a40",
+     "sills": "#3f2f2a",
+     "garden wall": "#dc9a55"
+    },
+    "damage": "none",
+    "fence": "left: orange wall 1.5 m with white arched rail 0.4 m; front: white bars with arched tops 1.4 m between orange posts, a wide white iron gate at the corner with ring pattern and a small one at the right end",
+    "planting": "yellow-green shrubs along the kerb"
+   }
+  },
+  {
+   "id": 20595,
+   "floors": 2,
+   "lower": {
+    "mat": "sheet",
+    "color": "#a88a5a"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#e0c67e"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#7a6a5c",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "planters",
+    "gutter grey"
+   ],
+   "state": "worn",
+   "src": "photo 50",
+   "date": "2014",
+   "place": 0.65,
+   "look": 0.65,
+   "note": "Right neighbour of 20684 on Lopez Jaena St.; its left half is in the picture.",
+   "close": {
+    "h": {
+     "lower": 2.8,
+     "upper": 2.7
+    },
+    "sides": [
+     {
+      "name": "street front, left part",
+      "upper": [
+       {
+        "t": "window with bulging cream grille, transom lights",
+        "w": 1.4,
+        "h": 1.4,
+        "at": 0.35
+       },
+       {
+        "t": "window with maroon curtain, white grille",
+        "w": 0.9,
+        "h": 1.3,
+        "at": 0.75
+       }
+      ],
+      "ground": [
+       {
+        "t": "rusty grille porch",
+        "w": 2.0,
+        "h": 2.2,
+        "at": 0.3
+       },
+       {
+        "t": "white collapsible gate",
+        "w": 1.6,
+        "h": 2.2,
+        "at": 0.7
+       }
+      ]
+     }
+    ],
+    "eaves": 1.0,
+    "soffit": "white boards",
+    "canopy": "rusty brown sheet",
+    "gutter": "grey fascia, grey downpipe at the left corner",
+    "colours": {
+     "vertical boards": "#e0c67e",
+     "canopy": "#7f6552",
+     "fascia": "#a9a7a0"
+    },
+    "planting": "tree and green planter at the kerb"
+   }
+  },
+  {
+   "id": 22035,
+   "floors": 2,
+   "lower": {
+    "mat": "sheet",
+    "color": "#6a2f2a"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#efb777"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#8a4a3e",
+    "mat": "sheet"
+   },
+   "ground": "open",
+   "doors": 1,
+   "bays": 7,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "gutter red"
+   ],
+   "state": "worn",
+   "src": "photo 51",
+   "date": "2014",
+   "place": 0.75,
+   "look": 0.9,
+   "note": "Corner J. P. Rizal x Luis Palad, across from the market. The street corner of the house is cut off at 45 degrees.",
+   "close": {
+    "h": {
+     "lower": 3.2,
+     "upper": 3.3,
+     "eave": 6.4,
+     "ridge": 7.8
+    },
+    "sides": [
+     {
+      "name": "Luis Palad side, left to right (left end = far end)",
+      "w": 13,
+      "upper": [
+       {
+        "t": "window in horizontal boards, awning rail above",
+        "w": 0.9,
+        "h": 1.5,
+        "at": 0.18,
+        "note": "transom lights"
+       },
+       {
+        "t": "white frame, 2 columns of panes, transom",
+        "w": 1.1,
+        "h": 1.6,
+        "at": 0.5
+       },
+       {
+        "t": "white frame, 2 columns of panes, transom",
+        "w": 1.2,
+        "h": 1.7,
+        "at": 0.85
+       }
+      ],
+      "ground": [
+       {
+        "t": "green and rusty sheets",
+        "w": 2.5,
+        "h": 2.2,
+        "at": 0.1
+       },
+       {
+        "t": "orange tarp hung over an opening",
+        "w": 4,
+        "h": 2.0,
+        "at": 0.45
+       },
+       {
+        "t": "red steel mesh frames on a 0.5 m plinth",
+        "w": 4,
+        "h": 2.6,
+        "at": 0.85
+       }
+      ]
+     },
+     {
+      "name": "cut corner",
+      "w": 2.6,
+      "upper": [
+       {
+        "t": "wide window with black grille, transom",
+        "w": 1.7,
+        "h": 1.9,
+        "at": 0.5
+       }
+      ],
+      "ground": [
+       {
+        "t": "red steel mesh frames on a 0.5 m plinth",
+        "w": 2.4,
+        "h": 2.6,
+        "at": 0.5
+       }
+      ]
+     },
+     {
+      "name": "J. P. Rizal side, left to right",
+      "w": 10.5,
+      "upper": [
+       {
+        "t": "wide window, 3 columns of panes, transom",
+        "w": 1.5,
+        "h": 1.8,
+        "at": 0.2
+       },
+       {
+        "t": "narrow window",
+        "w": 0.4,
+        "h": 1.6,
+        "at": 0.58
+       },
+       {
+        "t": "window, 2 columns, transom",
+        "w": 1.1,
+        "h": 1.6,
+        "at": 0.86
+       }
+      ],
+      "ground": [
+       {
+        "t": "red mesh frames",
+        "w": 3,
+        "h": 2.6,
+        "at": 0.15
+       },
+       {
+        "t": "door under the half-barrel awning",
+        "w": 1.0,
+        "h": 2.2,
+        "at": 0.42
+       },
+       {
+        "t": "red mesh frames, louvred wall behind",
+        "w": 4.5,
+        "h": 2.6,
+        "at": 0.75
+       }
+      ]
+     }
+    ],
+    "wall": "vertical boards 0.12 m wide; far left part horizontal boards",
+    "jut": 0,
+    "eaves": 1.3,
+    "soffit": "cream boards",
+    "canopy": "dark red ribbed sheet 1.2 m deep all round, half-barrel awning 1.3 m wide over the J. P. Rizal door",
+    "roof": {
+     "form": "low hip",
+     "ridge": "not seen",
+     "slope_deg": 15
+    },
+    "gutter": "red fascia with white line, cream downpipes",
+    "colours": {
+     "upper": "#efb777",
+     "window frames": "#ece6d4",
+     "fascia": "#9b3035",
+     "canopy": "#7d2f2a",
+     "mesh frames": "#8f3b36",
+     "plinth": "#a39d92",
+     "tarp": "#d9623a"
+    },
+    "damage": "rusty sheets at the left end, dents in the canopy",
+    "shop": "open ground floor behind mesh, use not clear",
+    "planting": "none"
+   }
+  },
+  {
+   "id": 22040,
+   "floors": 3,
+   "lower": {
+    "mat": "concrete",
+    "color": "#b0a894"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e0d3ae"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#6f6b64",
+    "mat": "sheet"
+   },
+   "extras": [
+    "roof deck",
+    "balcony"
+   ],
+   "state": "worn",
+   "src": "photo 51",
+   "date": "2014",
+   "place": 0.6,
+   "look": 0.55,
+   "note": "Right neighbour of 22035 on J. P. Rizal. A roof terrace with a dark sheet canopy stands on its left part, a cream gabled block behind.",
+   "close": {
+    "h": {
+     "storey": 2.9
+    },
+    "sides": [
+     {
+      "name": "side wall and front edge",
+      "upper": [
+       {
+        "t": "balcony with green mesh, second floor",
+        "w": 2,
+        "h": 1.6
+       },
+       {
+        "t": "windows",
+        "w": 1.2,
+        "h": 1.2
+       }
+      ]
+     }
+    ],
+    "colours": {
+     "concrete": "#b0a894",
+     "cream block": "#e0d3ae",
+     "fascia": "#a0463a"
+    },
+    "damage": "stained bare concrete"
+   }
+  },
+  {
+   "id": 20408,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#b5252d"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#e8474f"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#8a7468",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 4,
+   "bays": 7,
+   "windows": "capiz sliding",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "gate",
+    "sign over door"
+   ],
+   "state": "fresh",
+   "shop": "clothes, general store",
+   "src": "photo 52",
+   "date": "2014",
+   "place": 0.85,
+   "look": 0.92,
+   "note": "Corner General Luna x F. Baltazar, 13.8 x 14.4 m. A prayer hall was upstairs, shops below.",
+   "close": {
+    "h": {
+     "lower": 3.4,
+     "upper": 2.9,
+     "strip eave": 6.2,
+     "eave": 7.1,
+     "ridge": 9.8
+    },
+    "sides": [
+     {
+      "name": "General Luna side, left to right",
+      "w": 14,
+      "upper": [
+       {
+        "t": "shell sliding with projecting cream grille",
+        "w": 1.5,
+        "h": 1.6,
+        "at": 0.12
+       },
+       {
+        "t": "shell sliding with projecting cream grille",
+        "w": 1.5,
+        "h": 1.6,
+        "at": 0.35
+       },
+       {
+        "t": "shell sliding with projecting cream grille",
+        "w": 1.5,
+        "h": 1.6,
+        "at": 0.58
+       },
+       {
+        "t": "shell sliding with projecting cream grille",
+        "w": 1.5,
+        "h": 1.6,
+        "at": 0.84
+       }
+      ],
+      "ground": [
+       {
+        "t": "barred shop window",
+        "w": 1.4,
+        "h": 2.2,
+        "at": 0.1
+       },
+       {
+        "t": "shop opening, stall and goods in front",
+        "w": 3.0,
+        "h": 2.6,
+        "at": 0.35
+       },
+       {
+        "t": "shop opening",
+        "w": 2.4,
+        "h": 2.6,
+        "at": 0.6
+       },
+       {
+        "t": "open corner store",
+        "w": 2.6,
+        "h": 2.6,
+        "at": 0.88
+       }
+      ]
+     },
+     {
+      "name": "F. Baltazar side, left to right",
+      "w": 13.8,
+      "upper": [
+       {
+        "t": "shell sliding with projecting cream grille",
+        "w": 1.9,
+        "h": 1.7,
+        "at": 0.2
+       },
+       {
+        "t": "shell sliding with projecting cream grille",
+        "w": 1.7,
+        "h": 1.5,
+        "at": 0.6
+       },
+       {
+        "t": "shell sliding with projecting cream grille",
+        "w": 1.4,
+        "h": 1.4,
+        "at": 0.9
+       }
+      ],
+      "ground": [
+       {
+        "t": "red wall with a white base block at the corner",
+        "w": 0.8,
+        "h": 2.8,
+        "at": 0.03
+       },
+       {
+        "t": "shop door",
+        "w": 1.2,
+        "h": 2.3,
+        "at": 0.12
+       },
+       {
+        "t": "blank red ribbed wall on a beige base 0.5 m",
+        "w": 8,
+        "h": 2.6,
+        "at": 0.5
+       },
+       {
+        "t": "iron gate under a small gabled porch roof",
+        "w": 1.4,
+        "h": 2.4,
+        "at": 0.93
+       }
+      ]
+     }
+    ],
+    "wall": "horizontal boards with beige battens every 1.2 m and a beige band 0.45 m at floor level",
+    "jut": 0,
+    "eaves": 1.0,
+    "soffit": "cream boards",
+    "brackets": "light timber struts under the strip roof",
+    "canopy": "1.0 m deep on both sides: red ribbed sheet on General Luna, beige corrugated on F. Baltazar",
+    "roof": {
+     "form": "hip skirt all round with a wide raised gable",
+     "ridge": "square to F. Baltazar, the red-boarded gable faces F. Baltazar",
+     "slope_deg": 28
+    },
+    "second eave": "beige strip roof over the windows 0.9 m below the main eave",
+    "gutter": "beige fascia, red-brown downpipe at the far right corner",
+    "colours": {
+     "upper": "#e8474f",
+     "battens, band, fascia": "#cdbb93",
+     "lower": "#b5252d",
+     "window grilles": "#e6dcc0",
+     "canopy General Luna": "#a83a30",
+     "base": "#c9b48c"
+    },
+    "damage": "wet street, light wear",
+    "shop": "clothes, drinks and general goods",
+    "planting": "one small tree at the right part of the F. Baltazar side"
+   }
+  },
+  {
+   "id": 20587,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#f2e07a"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#6b4a35"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#4a4744",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "bays": 2,
+   "windows": "capiz sliding",
+   "grilles": false,
+   "extras": [
+    "sheet awnings over shop doors",
+    "planters",
+    "upper floor sticks out"
+   ],
+   "state": "old",
+   "shop": "laundry",
+   "src": "photo 53",
+   "date": "2014",
+   "place": 0.85,
+   "look": 0.92,
+   "note": "#6 Lopez Jaena St., W corner with A. Mabini. 6 x 9.2 m. Whether a small gable stands above the hip skirt is not seen.",
+   "close": {
+    "h": {
+     "lower": 3.0,
+     "upper": 3.0,
+     "strip eave": 6.0,
+     "eave": 6.9,
+     "ridge": 8.4
+    },
+    "sides": [
+     {
+      "name": "A. Mabini side, left to right",
+      "w": 6,
+      "upper": [
+       {
+        "t": "shell window, grille",
+        "w": 1.2,
+        "h": 1.3,
+        "at": 0.25
+       },
+       {
+        "t": "open window",
+        "w": 1.1,
+        "h": 1.3,
+        "at": 0.72
+       }
+      ],
+      "ledges": [
+       {
+        "t": "wooden flower ledge on 3 long struts",
+        "w": 1.5,
+        "h": 0.2,
+        "at": 0.25
+       },
+       {
+        "t": "wooden flower ledge on 3 long struts, plants",
+        "w": 1.9,
+        "h": 0.2,
+        "at": 0.68
+       }
+      ],
+      "ground": [
+       {
+        "t": "yellow wall",
+        "w": 1.0,
+        "h": 2.6,
+        "at": 0.12
+       },
+       {
+        "t": "shop opening with green frames 0.2 m wide",
+        "w": 1.3,
+        "h": 2.1,
+        "at": 0.45,
+        "note": "green sheet awning 2.3 m wide over it"
+       },
+       {
+        "t": "yellow wall with a painted panel",
+        "w": 1.6,
+        "h": 2.6,
+        "at": 0.82
+       }
+      ]
+     },
+     {
+      "name": "Lopez Jaena side, left to right",
+      "w": 9.2,
+      "upper": [
+       {
+        "t": "open window",
+        "w": 1.3,
+        "h": 1.3,
+        "at": 0.13
+       },
+       {
+        "t": "open window",
+        "w": 0.9,
+        "h": 1.2,
+        "at": 0.4
+       },
+       {
+        "t": "open window",
+        "w": 0.8,
+        "h": 1.2,
+        "at": 0.58
+       },
+       {
+        "t": "closed shutter",
+        "w": 0.6,
+        "h": 1.2,
+        "at": 0.75
+       },
+       {
+        "t": "closed shutter",
+        "w": 0.6,
+        "h": 1.2,
+        "at": 0.88
+       }
+      ],
+      "ledges": [
+       {
+        "t": "wooden ledge on struts",
+        "w": 1.6,
+        "h": 0.2,
+        "at": 0.15
+       },
+       {
+        "t": "small ledge",
+        "w": 0.9,
+        "h": 0.2,
+        "at": 0.4
+       },
+       {
+        "t": "small ledge",
+        "w": 0.8,
+        "h": 0.2,
+        "at": 0.58
+       }
+      ],
+      "ground": [
+       {
+        "t": "shop door with green frame",
+        "w": 1.0,
+        "h": 2.1,
+        "at": 0.12,
+        "note": "small green sheet awning"
+       },
+       {
+        "t": "whitish wall with 2 breeze-block vents near the top",
+        "w": 6,
+        "h": 2.7,
+        "at": 0.6
+       },
+       {
+        "t": "steel cage with blue tarp in front of the wall",
+        "w": 2.4,
+        "h": 1.9,
+        "at": 0.42
+       },
+       {
+        "t": "door",
+        "w": 0.8,
+        "h": 2.0,
+        "at": 0.85
+       }
+      ]
+     }
+    ],
+    "wall": "dark horizontal boards 0.25 m, bare beam 0.3 m between the floors",
+    "jut": 0.15,
+    "eaves": 1.0,
+    "brackets": "plain struts under the lower strip roof",
+    "canopy": "no continuous canopy; green sheet awnings over the two shop openings only",
+    "roof": {
+     "form": "hip in two tiers: rusty strip roof over the windows, main eave 0.9 m higher",
+     "ridge": "probably parallel to Lopez Jaena",
+     "slope_deg": 22
+    },
+    "gutter": "none, wide green fascia 0.35 m",
+    "colours": {
+     "upper": "#6b4a35",
+     "fascia": "#6f9a4e",
+     "lower": "#f2e07a",
+     "shop frames": "#3fae55",
+     "awnings": "#4fae7a",
+     "corner base": "#e0a98a",
+     "side wall": "#d9d6cc"
+    },
+    "damage": "weathered unpainted wood, rusty strip roof",
+    "shop": "laundry",
+    "planting": "green planter block at the corner, pots on the ledges"
+   }
+  },
+  {
+   "id": 20588,
+   "floors": 1,
+   "lower": {
+    "mat": "boards",
+    "color": "#6a4334"
+   },
+   "roof": {
+    "form": "shed",
+    "color": "#a9a49a",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 1,
+   "extras": [
+    "canopy strip"
+   ],
+   "state": "old",
+   "shop": "food stall",
+   "src": "photo 53",
+   "date": "2014",
+   "place": 0.65,
+   "look": 0.65,
+   "note": "Low stall left of 20587 on A. Mabini. Behind it rises a coral-red 3-storey building (#ef6f6a) with white sliding windows, footprint not settled.",
+   "close": {
+    "h": {
+     "lower": 2.8
+    },
+    "sides": [
+     {
+      "name": "A. Mabini front",
+      "w": 5,
+      "ground": [
+       {
+        "t": "open food counter with glass case",
+        "w": 2.6,
+        "h": 2.2,
+        "at": 0.5
+       },
+       {
+        "t": "red post and panel",
+        "w": 0.4,
+        "h": 2.2,
+        "at": 0.85
+       }
+      ]
+     }
+    ],
+    "roof": {
+     "form": "patched grey sheets falling to the street",
+     "slope_deg": 10
+    },
+    "colours": {
+     "wood": "#6a4334",
+     "red panel": "#a8322c"
+    }
+   }
+  },
+  {
+   "id": 21942,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#b8ad98"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#5a4a3c"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#7f7a75",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "windows": "open frames",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "planters",
+    "balcony"
+   ],
+   "state": "old",
+   "src": "photo 54",
+   "date": "2014",
+   "place": 0.75,
+   "look": 0.85,
+   "note": "#45 Luis Palad St., corner with Quezon Avenue. The photo list gives photo 55's position for it; the address decides.",
+   "close": {
+    "h": {
+     "lower": 2.7,
+     "upper": 2.8,
+     "strip eave": 5.6,
+     "ridge": 8.6
+    },
+    "sides": [
+     {
+      "name": "Luis Palad front, left to right",
+      "w": 11.5,
+      "upper": [
+       {
+        "t": "open veranda strip with louvred and plank panels behind",
+        "w": 3.2,
+        "h": 1.6,
+        "at": 0.17
+       },
+       {
+        "t": "open part, dark, shell panels behind",
+        "w": 3.0,
+        "h": 1.5,
+        "at": 0.5
+       },
+       {
+        "t": "plank panels, clothes line",
+        "w": 3.0,
+        "h": 1.5,
+        "at": 0.82
+       }
+      ],
+      "ledge": "wooden shelf 0.4 m deep on struts along the whole front, full of pots; more plants hang from the eave",
+      "ground": [
+       {
+        "t": "barred opening behind hanging plants",
+        "w": 2.6,
+        "h": 1.8,
+        "at": 0.2
+       },
+       {
+        "t": "large opening with vertical bars, painted board below",
+        "w": 3.0,
+        "h": 2.2,
+        "at": 0.5
+       },
+       {
+        "t": "rest hidden by plants"
+       }
+      ]
+     },
+     {
+      "name": "Quezon Avenue side",
+      "w": 12,
+      "upper": [
+       {
+        "t": "open veranda strip, hanging plants"
+       }
+      ],
+      "ground": [
+       {
+        "t": "hidden by plants and street signs"
+       }
+      ]
+     }
+    ],
+    "wall": "dark weathered boards, partly louvres; grey rendered band 0.4 m at floor level",
+    "jut": 0,
+    "eaves": 1.0,
+    "brackets": "thin struts",
+    "canopy": "red corrugated 1.2 m deep on both street sides, red fascia, held by a terracotta-coloured pipe post at the corner",
+    "roof": {
+     "form": "gable above a skirt roof",
+     "ridge": "square to Luis Palad, white gable faces Luis Palad",
+     "slope_deg": 35
+    },
+    "gutter": "none; dark fascia boards",
+    "colours": {
+     "gable": "#f0f0ee",
+     "boards": "#5a4a3c",
+     "band": "#a6a199",
+     "canopy": "#a33a2e",
+     "lower wall": "#b8ad98",
+     "roof": "#7f7a75"
+    },
+    "damage": "old wood, rusty roof edge",
+    "planting": "very dense: shrubs, bromeliads and small trees along both street sides, right up to the canopy",
+    "neighbours": "to the right two small wooden houses with small gables and a white blank balcony panel; behind them a tall light-blue blank wall with green edge"
+   }
+  },
+  {
+   "id": 21969,
+   "floors": 2,
+   "lower": {
+    "mat": "boards",
+    "color": "#7a6e60"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#77634d"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#6e6a66",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "bays": 1,
+   "windows": "capiz sliding",
+   "grilles": false,
+   "extras": [
+    "canopy strip",
+    "gate"
+   ],
+   "state": "old",
+   "src": "photo 55",
+   "date": "2014",
+   "place": 0.4,
+   "look": 0.7,
+   "note": "#18 Quezon Avenue. Not settled: 21997 (5.7 m front, house number count) and 21962 fit as well. Lower floor is mostly hidden by vehicles.",
+   "close": {
+    "h": {
+     "lower": 2.7,
+     "upper": 3.1,
+     "strip eave": 5.0,
+     "eave": 6.2,
+     "ridge": 7.2
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 7.5,
+      "upper_w": 4.8,
+      "upper": [
+       {
+        "t": "strip of 4 shell sashes, one open",
+        "w": 2.3,
+        "h": 1.4,
+        "at": 0.55,
+        "note": "at a fraction of the upper width"
+       }
+      ],
+      "ground": [
+       {
+        "t": "side passage with slatted gate",
+        "w": 1.4,
+        "h": 2.2,
+        "at": 0.07
+       },
+       {
+        "t": "grey cement wall",
+        "w": 1.6,
+        "h": 2.6,
+        "at": 0.3
+       },
+       {
+        "t": "board and yellow painted panel, partly hidden",
+        "w": 2.4,
+        "h": 2.6,
+        "at": 0.6
+       },
+       {
+        "t": "annex, open shed",
+        "w": 1.8,
+        "h": 2.4,
+        "at": 0.9
+       }
+      ]
+     }
+    ],
+    "wall": "unpainted vertical boards",
+    "jut": 0.2,
+    "eaves": 1.0,
+    "brackets": "timber props from the canopy up to the strip roof",
+    "canopy": "rusty red corrugated 1.0 m deep, plus a rusty strip roof over the window",
+    "roof": {
+     "form": "low gable",
+     "ridge": "square to the street, gable field of grey flat sheets",
+     "slope_deg": 19
+    },
+    "gutter": "none",
+    "colours": {
+     "boards": "#77634d",
+     "gable sheets": "#a9a8a4",
+     "canopy": "#7f4436",
+     "lower wall": "#7a6e60"
+    },
+    "damage": "unpainted, loose sheets, patched boards",
+    "planting": "none",
+    "neighbours": "left a white modern building with a balcony; right a 3-4 storey blank concrete wall with a light green front"
+   }
+  },
+  {
+   "id": 20618,
+   "floors": 2,
+   "lower": {
+    "mat": "block",
+    "color": "#dcb09a"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#cfe3d8"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#7d736a",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 2,
+   "bays": 2,
+   "windows": "capiz sliding",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "canopy strip",
+    "planters",
+    "gate",
+    "gutter green"
+   ],
+   "state": "worn",
+   "src": "photo 56",
+   "date": "2014",
+   "place": 0.8,
+   "look": 0.9,
+   "note": "#144 Nadres St. (way112), next to the corner house 20517. A cream part with vertical boards is joined on at the right; it may be the NW part of 20618 or the next house.",
+   "close": {
+    "h": {
+     "lower": 2.7,
+     "upper": 2.8,
+     "strip eave": 5.2,
+     "eave": 5.8,
+     "ridge": 7.4
+    },
+    "sides": [
+     {
+      "name": "street front, left to right (mint part)",
+      "w": 5.5,
+      "upper": [
+       {
+        "t": "window with bulging green iron grille",
+        "w": 1.6,
+        "h": 1.4,
+        "at": 0.5
+       }
+      ],
+      "ground": [
+       {
+        "t": "entry gate with bars and plants",
+        "w": 1.0,
+        "h": 2.2,
+        "at": 0.03
+       },
+       {
+        "t": "brick-pattern wall",
+        "w": 1.5,
+        "h": 2.6,
+        "at": 0.25
+       },
+       {
+        "t": "window, white bar grille",
+        "w": 1.7,
+        "h": 1.6,
+        "at": 0.6
+       },
+       {
+        "t": "dark red arch and porch",
+        "w": 1.6,
+        "h": 2.3,
+        "at": 0.95
+       }
+      ]
+     },
+     {
+      "name": "left side, front to back",
+      "w": 8,
+      "upper": [
+       {
+        "t": "recessed open balcony, green edge, shell sliding windows behind",
+        "w": 4.5,
+        "h": 2.2,
+        "at": 0.4
+       },
+       {
+        "t": "shell sliding, 3 leaves",
+        "w": 1.8,
+        "h": 1.6,
+        "at": 0.45
+       },
+       {
+        "t": "open doorway",
+        "w": 0.8,
+        "h": 1.9,
+        "at": 0.3
+       }
+      ],
+      "ground": [
+       {
+        "t": "hidden by the lean-to of 20517"
+       }
+      ]
+     },
+     {
+      "name": "cream part at the right",
+      "w": 4,
+      "upper": [
+       {
+        "t": "window with bulging dark grille",
+        "w": 1.1,
+        "h": 1.3,
+        "at": 0.35
+       }
+      ],
+      "ground": [
+       {
+        "t": "porch with dark grille doors",
+        "w": 2.6,
+        "h": 2.3,
+        "at": 0.5
+       }
+      ]
+     }
+    ],
+    "wall": "mint horizontal boards above, painted brick pattern below",
+    "jut": 0.3,
+    "eaves": 0.9,
+    "brackets": "carved white brackets with green edges under the strip roof on the mint part, red scroll brackets on the cream part",
+    "canopy": "low wide gable porch roof across the front, green fascia, brown sheet, foot 2.5 m, tip 3.4 m; cream gutter over the right part",
+    "roof": {
+     "form": "hip in two tiers with a small gablet on the ridge",
+     "ridge": "parallel to the street",
+     "slope_deg": 25
+    },
+    "gutter": "green box gutter and green downpipes",
+    "colours": {
+     "mint boards": "#cfe3d8",
+     "cream part": "#efe9d8",
+     "trims, gutters": "#2f8a5b",
+     "brick pattern": "#dcb09a",
+     "arch and planter": "#7f2f35",
+     "roof": "#7d736a"
+    },
+    "damage": "light wear",
+    "fence": "planter wall 0.8 m, dark red, with pots",
+    "planting": "many potted flowers on and below the planter wall"
+   }
+  },
+  {
+   "id": 20544,
+   "floors": 2,
+   "lower": {
+    "mat": "concrete",
+    "color": "#b0a48c"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#9a7a57"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#6e5a4c",
+    "mat": "sheet"
+   },
+   "ground": "garage",
+   "doors": 1,
+   "bays": 3,
+   "windows": "sliding glass",
+   "grilles": false,
+   "extras": [
+    "canopy strip",
+    "gate",
+    "planters"
+   ],
+   "state": "old",
+   "src": "photo 57",
+   "date": "2014",
+   "place": 0.8,
+   "look": 0.8,
+   "note": "#29 General Luna St. Its right neighbour with the red wall is 20408 of photo 52.",
+   "close": {
+    "h": {
+     "lower": 2.9,
+     "upper": 3.1,
+     "eave": 6.0
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 8.5,
+      "upper": [
+       {
+        "t": "large sliding glass, 2 leaves, band of panes above, iron flower shelf below",
+        "w": 2.0,
+        "h": 1.9,
+        "at": 0.3
+       },
+       {
+        "t": "white aluminium sliding window with 2 lights above",
+        "w": 0.9,
+        "h": 1.3,
+        "at": 0.67,
+        "note": "on a part standing 0.15 m forward"
+       },
+       {
+        "t": "open window with flower box, small roof over it",
+        "w": 1.0,
+        "h": 1.2,
+        "at": 0.92
+       }
+      ],
+      "ground": [
+       {
+        "t": "bare cement wall",
+        "w": 1.2,
+        "h": 2.8,
+        "at": 0.08
+       },
+       {
+        "t": "double maroon steel gate, lower half sheet, upper half bars",
+        "w": 3.0,
+        "h": 2.7,
+        "at": 0.4
+       },
+       {
+        "t": "bare cement wall",
+        "w": 2.2,
+        "h": 2.8,
+        "at": 0.72
+       },
+       {
+        "t": "white wall with barred window",
+        "w": 1.0,
+        "h": 1.0,
+        "at": 0.94
+       }
+      ]
+     }
+    ],
+    "wall": "vertical boards, unpainted; dark timber beam 0.35 m between the floors",
+    "jut": 0.15,
+    "eaves": 0.9,
+    "brackets": "none seen",
+    "canopy": "rusty sheet strip 0.7 m deep over the gate and wall",
+    "roof": {
+     "form": "low, eave along the street",
+     "ridge": "parallel to the street"
+    },
+    "gutter": "thin, rusty",
+    "colours": {
+     "boards": "#9a7a57",
+     "beam": "#3f3029",
+     "cement": "#b0a48c",
+     "gate": "#6e2f2f",
+     "aluminium window": "#eceae4",
+     "canopy": "#8a6a55"
+    },
+    "damage": "paint flaking off the gate, streaks on the cement",
+    "planting": "bougainvillea and pots at the right end",
+    "neighbours": "left a light green concrete building with white downpipe"
+   }
+  },
+  {
+   "id": 20517,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#cdbd9a"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#8d765f"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#8a7a70",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 2,
+   "bays": 1,
+   "windows": "capiz sliding",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "canopy strip",
+    "planters"
+   ],
+   "state": "old",
+   "src": "photo 58",
+   "date": "2014",
+   "place": 0.85,
+   "look": 0.92,
+   "note": "#1 A. Mabini St., W corner with Nadres St.; 6.3 x 7.8 m.",
+   "close": {
+    "h": {
+     "lower": 2.8,
+     "upper": 2.9,
+     "eave": 5.7,
+     "ridge": 8.2
+    },
+    "sides": [
+     {
+      "name": "Nadres front, left to right (from the corner)",
+      "w": 6.3,
+      "upper": [
+       {
+        "t": "window closed with a brown sheet board",
+        "w": 1.8,
+        "h": 1.4,
+        "at": 0.45
+       },
+       {
+        "t": "bright aluminium sheet strip 0.6 m high along the foot of the wall",
+        "w": 6.2,
+        "h": 0.6,
+        "at": 0.5
+       }
+      ],
+      "ground": [
+       {
+        "t": "corner porch, railing 0.8 m, pots",
+        "w": 1.8,
+        "h": 2.3,
+        "at": 0.12
+       },
+       {
+        "t": "jalousie with iron grille",
+        "w": 1.1,
+        "h": 1.4,
+        "at": 0.5
+       },
+       {
+        "t": "jalousie with grille, in the lean-to part",
+        "w": 0.5,
+        "h": 1.0,
+        "at": 0.95
+       }
+      ]
+     },
+     {
+      "name": "A. Mabini side, right to left (from the corner)",
+      "w": 7.8,
+      "upper": [
+       {
+        "t": "shell window, one leaf broken",
+        "w": 0.8,
+        "h": 1.4,
+        "at": 0.15
+       },
+       {
+        "t": "bulging cream iron cage balcony, 1.6 m high, sticking out 0.7 m, over lattice panels 0.9 m",
+        "w": 3.0,
+        "h": 2.5,
+        "at": 0.6
+       }
+      ],
+      "ground": [
+       {
+        "t": "porch",
+        "w": 1.8,
+        "h": 2.3,
+        "at": 0.12
+       },
+       {
+        "t": "orange door and barred window",
+        "w": 1.2,
+        "h": 2.1,
+        "at": 0.45
+       },
+       {
+        "t": "grey pier",
+        "w": 0.6,
+        "h": 2.4,
+        "at": 0.65
+       },
+       {
+        "t": "yellow gate",
+        "w": 0.9,
+        "h": 2.0,
+        "at": 0.8
+       }
+      ]
+     }
+    ],
+    "wall": "weathered horizontal boards, small carved brackets under the side window",
+    "jut": 0,
+    "eaves": 1.0,
+    "brackets": "none seen",
+    "canopy": "low lean-to roof 1.0 m deep with rough timber fascia along Nadres and round the corner",
+    "roof": {
+     "form": "gable over a rusty hip skirt",
+     "ridge": "square to Nadres; grey flat-sheet gable faces Nadres",
+     "slope_deg": 35
+    },
+    "gutter": "none; grey downpipe at the right end",
+    "colours": {
+     "boards": "#8d765f",
+     "lower plaster": "#cdbd9a",
+     "cage": "#d9c9a0",
+     "lattice": "#e6d6a8",
+     "skirt roof": "#8a7a70",
+     "gable": "#a8a9a8",
+     "orange part": "#d98a2e"
+    },
+    "damage": "moss on the wall foot, old patched boards, boarded window",
+    "planting": "pots on the porch, green painted kerb",
+    "neighbours": "left along A. Mabini 20619"
+   }
+  },
+  {
+   "id": 20619,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#cfc3a6"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e3d7ba"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#a8433f",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "extras": [
+    "balcony",
+    "upper floor sticks out"
+   ],
+   "state": "fresh",
+   "src": "photo 58",
+   "date": "2014",
+   "place": 0.7,
+   "look": 0.65,
+   "note": "Next house on A. Mabini after the corner house 20517. Its red sheet-clad side wall stands high above the corner house.",
+   "close": {
+    "h": {
+     "lower": 2.9,
+     "upper": 2.9,
+     "top of the red side wall": 8.6
+    },
+    "sides": [
+     {
+      "name": "A. Mabini front, seen at a slant",
+      "upper": [
+       {
+        "t": "long balcony, white parapet of small balusters, stone-pattern band under it",
+        "w": 5,
+        "h": 1.0
+       }
+      ],
+      "ground": [
+       {
+        "t": "pink-grey grille gate and wall"
+       }
+      ]
+     }
+    ],
+    "eaves": 1.6,
+    "soffit": "white with louvre strips",
+    "gutter": "white fascia",
+    "colours": {
+     "front": "#e3d7ba",
+     "red side wall": "#a8433f",
+     "balcony": "#efece2"
+    },
+    "planting": "one round clipped conifer 3 m high"
+   }
+  },
+  {
+   "id": 20617,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d9c79a"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e0cc94"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#a8554a",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "extras": [
+    "balcony"
+   ],
+   "state": "fresh",
+   "src": "photo 58",
+   "date": "2014",
+   "place": 0.5,
+   "look": 0.45,
+   "note": "Cream-yellow building beyond 20619 on A. Mabini, seen far off at a slant: bay with a white-framed window, small balconies, red roof edges. 2 floors sure, a third possible."
+  },
+  {
+   "id": 21948,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#cbb98c"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#7d6a55"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#6e6058",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 2,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "fabric awning",
+    "sign over door"
+   ],
+   "state": "old",
+   "shop": "pawnshop, barber, pawnshop",
+   "src": "photo 59",
+   "date": "2014",
+   "place": 0.65,
+   "look": 0.92,
+   "note": "#46 Luis Palad St. The row #44, #46, #48, #50 = 21947, 21948, 21952, 21953 runs from left to right seen from the street. The front measures about 7 m, 21948 is 5.7 m wide: it may take in the edge of 21952.",
+   "close": {
+    "h": {
+     "lower": 2.9,
+     "upper": 2.7,
+     "eave": 5.6,
+     "ridge": 6.8
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 7.0,
+      "upper": [
+       {
+        "t": "barred window, small rusty awning",
+        "w": 1.6,
+        "h": 1.3,
+        "at": 0.15
+       },
+       {
+        "t": "window with bars, 7 x 4 lights, brown rusty awning on brackets 0.25 m above it",
+        "w": 1.45,
+        "h": 1.05,
+        "at": 0.66
+       }
+      ],
+      "high": [
+       {
+        "t": "louvre vent",
+        "w": 0.4,
+        "h": 0.2,
+        "at": 0.42
+       },
+       {
+        "t": "louvre vent",
+        "w": 0.4,
+        "h": 0.2,
+        "at": 0.63
+       }
+      ],
+      "ground": [
+       {
+        "t": "cream pier",
+        "w": 0.5,
+        "h": 2.7,
+        "at": 0.04
+       },
+       {
+        "t": "shop front, aluminium frame, 4 glass leaves, dark roller shutter box above",
+        "w": 2.0,
+        "h": 2.0,
+        "at": 0.22
+       },
+       {
+        "t": "cream pier",
+        "w": 0.35,
+        "h": 2.7,
+        "at": 0.42
+       },
+       {
+        "t": "open barber shop, white-green striped roll awning 2.2 x 1.4 m, folding gate",
+        "w": 1.9,
+        "h": 2.3,
+        "at": 0.58
+       },
+       {
+        "t": "shop front with red frame, red side piers, tiled step",
+        "w": 1.8,
+        "h": 2.2,
+        "at": 0.87
+       }
+      ]
+     }
+    ],
+    "wall": "unpainted vertical boards",
+    "jut": "right gable part 0.4 m further forward than the left",
+    "eaves": 0.7,
+    "brackets": "iron brackets for the awnings",
+    "canopy": "beige corrugated 0.8 m deep across the front",
+    "roof": {
+     "form": "two staggered low gables, the right one in front and lower, plus a lower eave piece at the left",
+     "ridge": "square to the street",
+     "slope_deg": 18
+    },
+    "gutter": "none; rusty-white fascia 0.2 m",
+    "colours": {
+     "boards": "#7d6a55",
+     "fascia": "#b3a89a",
+     "canopy": "#cdbd8f",
+     "left shop": "#cbb98c",
+     "right shop": "#c42a2e",
+     "awning": "#2f9a63 / #f0f0ec"
+    },
+    "damage": "bare wood, rust stains, dark dirt at the kerb",
+    "shop": "money changer or pawnshop at both ends, barber in the middle",
+    "signs": "two long sign boards at canopy height at the left third and right third, one upright board at .42 of the width",
+    "planting": "none in front, bushes on the empty strip at the right"
+   }
+  },
+  {
+   "id": 21955,
+   "floors": 3,
+   "lower": {
+    "mat": "concrete",
+    "color": "#cdbf9e"
+   },
+   "upper": {
+    "mat": "concrete",
+    "color": "#c9bda2"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#a39a8a",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "upper floor sticks out"
+   ],
+   "state": "worn",
+   "shop": "general store",
+   "src": "photo 62",
+   "date": "2014",
+   "place": 0.65,
+   "look": 0.7,
+   "note": "Tall concrete building right of #50 (21953); its blank NE-SW party wall is the grey wall in photo 60. About 11 m high in all: 3 floors and a parapet, or 4 low floors.",
+   "close": {
+    "h": {
+     "lower": 3.4,
+     "upper": 2.9,
+     "top": 11.0
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "upper": [
+       {
+        "t": "long bulging iron grille balcony with pots, first upper floor",
+        "w": 9,
+        "h": 1.6,
+        "at": 0.5,
+        "note": "rust-red scroll edge"
+       },
+       {
+        "t": "long bulging iron grille balcony with pots, second upper floor",
+        "w": 9,
+        "h": 1.6,
+        "at": 0.5
+       }
+      ],
+      "ground": [
+       {
+        "t": "shop with glass cases",
+        "w": 1.6,
+        "h": 2.5,
+        "at": 0.12
+       },
+       {
+        "t": "open general store",
+        "w": 2.6,
+        "h": 2.5,
+        "at": 0.4
+       }
+      ]
+     }
+    ],
+    "jut": 0.8,
+    "canopy": "flat concrete slab over the pavement",
+    "colours": {
+     "concrete": "#c9bda2",
+     "party wall": "#8f8a80",
+     "grilles": "#a8604a"
+    },
+    "damage": "stains, cracked paint, black streaks on the party wall",
+    "planting": "pots in the grille balconies"
+   }
+  },
+  {
+   "id": 20518,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#a39a89"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#efb9a4"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8c7d74",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 4,
+   "bays": 7,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "upper floor sticks out",
+    "canopy strip",
+    "balcony"
+   ],
+   "state": "worn",
+   "shop": "small store",
+   "src": "photo 61",
+   "date": "2014",
+   "place": 0.8,
+   "look": 0.92,
+   "note": "#143 Nadres St., N corner with the side street; footprint 12.4 x 5.4 m.",
+   "close": {
+    "h": {
+     "lower": 2.8,
+     "upper": 2.6,
+     "eave": 5.4,
+     "ridge": 7.0
+    },
+    "sides": [
+     {
+      "name": "Nadres front, left to right",
+      "w": 12.4,
+      "upper": [
+       {
+        "t": "casement with cream bar grille, under a small gablet",
+        "w": 0.8,
+        "h": 1.3,
+        "at": 0.08
+       },
+       {
+        "t": "casement with cream bar grille, pots",
+        "w": 1.5,
+        "h": 1.3,
+        "at": 0.33,
+        "note": "in a set-back part"
+       },
+       {
+        "t": "casement with cream bar grille, under the large gablet",
+        "w": 1.1,
+        "h": 1.5,
+        "at": 0.65,
+        "note": "in the bay that stands forward"
+       }
+      ],
+      "ground": [
+       {
+        "t": "open garage",
+        "w": 3.0,
+        "h": 2.2,
+        "at": 0.12
+       },
+       {
+        "t": "yellow board wall",
+        "w": 1.6,
+        "h": 2.2,
+        "at": 0.32
+       },
+       {
+        "t": "red door",
+        "w": 0.8,
+        "h": 2.0,
+        "at": 0.42
+       },
+       {
+        "t": "shop window with yellow-green shutters and hood, blue sill panel",
+        "w": 1.8,
+        "h": 1.2,
+        "at": 0.56
+       },
+       {
+        "t": "breeze-block strip",
+        "w": 0.35,
+        "h": 1.7,
+        "at": 0.78
+       },
+       {
+        "t": "white barred gate",
+        "w": 1.1,
+        "h": 2.0,
+        "at": 0.87
+       },
+       {
+        "t": "breeze-block strip",
+        "w": 0.35,
+        "h": 1.7,
+        "at": 0.96
+       }
+      ]
+     },
+     {
+      "name": "side street, left to right (from the corner)",
+      "w": 5.4,
+      "upper": [
+       {
+        "t": "casement with grille",
+        "w": 0.8,
+        "h": 1.4,
+        "at": 0.1
+       },
+       {
+        "t": "casement with grille",
+        "w": 0.7,
+        "h": 1.3,
+        "at": 0.33
+       },
+       {
+        "t": "casement with cream grille",
+        "w": 1.1,
+        "h": 1.2,
+        "at": 0.62,
+        "note": "in a set-back part"
+       },
+       {
+        "t": "casement with grille, pots, under a rounded gable",
+        "w": 0.9,
+        "h": 1.3,
+        "at": 0.9
+       }
+      ],
+      "ground": [
+       {
+        "t": "painted notice board on the wall",
+        "w": 1.7,
+        "h": 2.0,
+        "at": 0.2
+       },
+       {
+        "t": "breeze-block strip",
+        "w": 0.35,
+        "h": 1.6,
+        "at": 0.4
+       },
+       {
+        "t": "barred red window",
+        "w": 0.7,
+        "h": 1.7,
+        "at": 0.65
+       },
+       {
+        "t": "red door",
+        "w": 0.7,
+        "h": 2.0,
+        "at": 0.88
+       }
+      ]
+     }
+    ],
+    "wall": "horizontal boards with battens",
+    "jut": "the forward bays stand 0.4-0.6 m over the ground floor",
+    "eaves": 0.6,
+    "brackets": "none",
+    "canopy": "rusty corrugated 0.8 m deep along both street sides, uneven",
+    "roof": {
+     "form": "gable-side with gablets: a small one at the left end and a large one over the forward bay on Nadres, one on the corner and one rounded on the side street",
+     "ridge": "parallel to Nadres",
+     "slope_deg": 25,
+     "gablets_deg": 38
+    },
+    "gutter": "none; white fascia 0.25 m",
+    "colours": {
+     "boards": "#efb9a4",
+     "fascia": "#ece4dc",
+     "grilles": "#dccfa6",
+     "lower plaster, unpainted": "#a39a89",
+     "yellow parts": "#d9a53a",
+     "doors": "#a52f33",
+     "shutters": "#c9cf6a",
+     "roof": "#8c7d74"
+    },
+    "damage": "black damp on the lower walls, rusty and dented canopy, pink paint streaked",
+    "shop": "small store with one hatch",
+    "balcony": "back balcony on the side street with rusty railing under a lean-to roof",
+    "planting": "green concrete kerb blocks, no plants; a coconut palm behind the house"
+   }
+  },
+  {
+   "id": 20620,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#a8e0c0"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#a8e0c0"
+   },
+   "roof": {
+    "form": "shed",
+    "color": "#d9c79a",
+    "mat": "sheet"
+   },
+   "ground": "garage",
+   "windows": "sliding glass",
+   "grilles": true,
+   "extras": [
+    "air conditioners",
+    "canopy strip"
+   ],
+   "state": "fresh",
+   "src": "photo 61",
+   "date": "2014",
+   "place": 0.65,
+   "look": 0.7,
+   "note": "Left neighbour of 20518 on Nadres St.; right end only.",
+   "close": {
+    "h": {
+     "lower": 2.8,
+     "upper": 2.9,
+     "eave": 6.3
+    },
+    "sides": [
+     {
+      "name": "street front, right end",
+      "upper": [
+       {
+        "t": "window with cream grille, air conditioner in it",
+        "w": 1.4,
+        "h": 1.2
+       }
+      ],
+      "high": [
+       {
+        "t": "wide strip of dark glass under the eave",
+        "w": 4,
+        "h": 0.9
+       }
+      ],
+      "ground": [
+       {
+        "t": "dark open bay",
+        "w": 2.5,
+        "h": 2.3
+       }
+      ]
+     }
+    ],
+    "eaves": 0.6,
+    "gutter": "cream fascia",
+    "canopy": "rusty sheet",
+    "colours": {
+     "walls": "#a8e0c0",
+     "fascia": "#e0cf9c"
+    }
+   }
+  },
+  {
+   "id": 21953,
+   "floors": 2,
+   "lower": {
+    "mat": "glass",
+    "color": "#c9cfca"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#e6d6ae"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8f8a80",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "bays": 2,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "sign over door",
+    "gutter grey"
+   ],
+   "state": "worn",
+   "shop": "glass and aluminium",
+   "src": "photo 62",
+   "date": "2014",
+   "place": 0.8,
+   "look": 0.85,
+   "note": "#50 Luis Palad St.; footprint front 5.9 m, measured 5.7 m.",
+   "close": {
+    "h": {
+     "lower": 3.0,
+     "upper": 2.7,
+     "eave": 5.7
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 5.7,
+      "upper": [
+       {
+        "t": "steel window with bars, half hidden by a banner",
+        "w": 1.4,
+        "h": 1.4,
+        "at": 0.38
+       },
+       {
+        "t": "steel window with bars, half hidden by a banner",
+        "w": 1.3,
+        "h": 1.2,
+        "at": 0.75
+       }
+      ],
+      "ground": [
+       {
+        "t": "door behind a green collapsible gate",
+        "w": 0.95,
+        "h": 2.1,
+        "at": 0.1
+       },
+       {
+        "t": "glass shop front in green frames, aluminium samples",
+        "w": 2.6,
+        "h": 2.4,
+        "at": 0.48
+       },
+       {
+        "t": "open shop door bay in green frames",
+        "w": 1.8,
+        "h": 2.4,
+        "at": 0.85
+       }
+      ]
+     },
+     {
+      "name": "left side above the neighbour's roof",
+      "upper": [
+       {
+        "t": "tall steel window",
+        "w": 0.9,
+        "h": 1.4
+       }
+      ]
+     }
+    ],
+    "wall": "vertical boards",
+    "jut": 0,
+    "eaves": 0.8,
+    "brackets": "none seen",
+    "canopy": "grey sheet strip 0.7 m deep, nearly hidden by two dark green sign boards 2.8 and 1.8 m long",
+    "roof": {
+     "form": "eave along the street, higher brown eave behind",
+     "ridge": "parallel to the street"
+    },
+    "gutter": "grey box gutter, orange downpipe at the left edge",
+    "colours": {
+     "upper": "#e6d6ae",
+     "shop frames, gate": "#2f5a3a",
+     "sign boards": "#24402f",
+     "gutter": "#a9a8a4",
+     "downpipe": "#d98a2e"
+    },
+    "damage": "cream boards stained",
+    "shop": "glass and aluminium",
+    "signs": "a picture banner 5 x 1.4 m hangs across the upper windows"
+   }
+  },
+  {
+   "id": 21947,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e0d3a6"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#ead9a6"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#9e2f33",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 2,
+   "windows": "jalousie",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "upper floor sticks out",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "salon, native products",
+   "src": "photo 63",
+   "date": "2014",
+   "place": 0.65,
+   "look": 0.9,
+   "note": "#44 Luis Palad St. See 21948 for the row. The photo's own position lies by 21948.",
+   "close": {
+    "h": {
+     "lower": 2.9,
+     "upper": 3.0,
+     "eave": 5.6,
+     "ridge": 6.6
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 5.6,
+      "upper": [
+       {
+        "t": "louvre window behind dark red bars",
+        "w": 1.35,
+        "h": 1.5,
+        "at": 0.2
+       },
+       {
+        "t": "wide louvre window, 3 parts, in a dark red cage",
+        "w": 2.6,
+        "h": 1.7,
+        "at": 0.7,
+        "note": "chevron board panels below it"
+       }
+      ],
+      "ground": [
+       {
+        "t": "stall under a dark green tarp",
+        "w": 1.6,
+        "h": 2.0,
+        "at": 0.05
+       },
+       {
+        "t": "grey roller shutter",
+        "w": 1.7,
+        "h": 2.3,
+        "at": 0.4
+       },
+       {
+        "t": "glass shop front",
+        "w": 2.0,
+        "h": 2.3,
+        "at": 0.72
+       },
+       {
+        "t": "cream painted wall",
+        "w": 0.8,
+        "h": 2.6,
+        "at": 0.95
+       }
+      ]
+     },
+     {
+      "name": "right side (alley)",
+      "w": 10,
+      "upper": [
+       {
+        "t": "barred window",
+        "w": 0.9,
+        "h": 1.3,
+        "at": 0.15
+       },
+       {
+        "t": "barred window",
+        "w": 0.8,
+        "h": 1.3,
+        "at": 0.4
+       },
+       {
+        "t": "barred window",
+        "w": 0.8,
+        "h": 1.3,
+        "at": 0.65
+       }
+      ],
+      "ground": [
+       {
+        "t": "cream wall 2 m, then dark"
+       }
+      ]
+     }
+    ],
+    "wall": "front cream vertical boards, right side unpainted brown vertical boards",
+    "jut": "right bay (from .4 of the width) stands 0.4 m forward",
+    "eaves": 0.7,
+    "brackets": "none",
+    "canopy": "red corrugated 0.8 m deep round the front and corner",
+    "roof": {
+     "form": "low gable, the forward bay with its own gable a little higher",
+     "ridge": "square to the street",
+     "slope_deg": 13
+    },
+    "gutter": "dark red fascia 0.25 m",
+    "colours": {
+     "front": "#ead9a6",
+     "side boards": "#6e604f",
+     "fascia and canopy": "#9e2f33",
+     "grilles": "#5f2426",
+     "shutter": "#b3b1aa",
+     "painted wall": "#e0d3a6"
+    },
+    "damage": "old side boards, canopy patched",
+    "shop": "hair salon and native products",
+    "signs": "blue board 2.2 x 1.3 m under the left window",
+    "yard": "alley about 1.5 m wide on the right"
+   }
+  },
+  {
+   "id": 18244,
+   "floors": 2,
+   "lower": {
+    "mat": "boards",
+    "color": "#8a7a68"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#8b6f55"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#6b625b",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 1,
+   "bays": 2,
+   "windows": "sliding glass",
+   "grilles": false,
+   "extras": [
+    "canopy strip",
+    "steps"
+   ],
+   "state": "old",
+   "shop": "sari-sari store",
+   "src": "photo 64",
+   "date": "2014",
+   "place": 0.4,
+   "look": 0.88,
+   "note": "#54 F. Perez St. (Calumpang-Tayabas Road). Very narrow: 3.7 m wall, 4.8 m with the outside stair. Not settled: 18245 (its NE end, where the photo dot lies) and 17856 (5 m wide) fit as well.",
+   "close": {
+    "h": {
+     "lower": 2.7,
+     "upper": 2.7,
+     "eave": 5.4,
+     "ridge": 7.0
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 4.8,
+      "upper_w": 3.7,
+      "upper": [
+       {
+        "t": "slot closed with corrugated sheet",
+        "w": 0.5,
+        "h": 1.4,
+        "at": 0.1
+       },
+       {
+        "t": "2 leaves of 4 frosted panes",
+        "w": 0.95,
+        "h": 1.3,
+        "at": 0.38
+       },
+       {
+        "t": "board panel",
+        "w": 0.4,
+        "h": 1.3,
+        "at": 0.6
+       },
+       {
+        "t": "2 leaves of 4 frosted panes",
+        "w": 0.95,
+        "h": 1.3,
+        "at": 0.8
+       }
+      ],
+      "high": "small diamond vents over the windows",
+      "ground": [
+       {
+        "t": "plank wall",
+        "w": 0.7,
+        "h": 2.3,
+        "at": 0.06
+       },
+       {
+        "t": "sari-sari counter, flap held up",
+        "w": 1.3,
+        "h": 1.2,
+        "at": 0.28,
+        "note": "counter 0.9 m high"
+       },
+       {
+        "t": "old door",
+        "w": 0.6,
+        "h": 1.9,
+        "at": 0.5
+       },
+       {
+        "t": "ply panel and bench",
+        "w": 0.8,
+        "h": 2.0,
+        "at": 0.65
+       },
+       {
+        "t": "open stair with red concrete steps going up to the right side",
+        "w": 1.0,
+        "h": 2.3,
+        "at": 0.88
+       }
+      ]
+     }
+    ],
+    "wall": "unpainted horizontal boards, white sheet strip 0.5 m at floor level",
+    "jut": 0,
+    "eaves": 0.7,
+    "brackets": "rough timber props",
+    "canopy": "grey corrugated 1.2 m deep across the whole plot on 2 leaning timber props, red fascia board",
+    "roof": {
+     "form": "two staggered gables side by side over a hip skirt",
+     "ridge": "square to the street",
+     "slope_deg": 35
+    },
+    "gutter": "none",
+    "colours": {
+     "boards": "#8b6f55",
+     "strip": "#e9e7e2",
+     "canopy": "#a5a49f",
+     "canopy fascia": "#b03a34",
+     "steps": "#a5564a"
+    },
+    "damage": "unpainted, patched, rusty roof",
+    "shop": "sari-sari store",
+    "planting": "none",
+    "neighbours": "left a pink concrete 2-storey house with red base wall and white grille; right an orange front with curved openings and a dark red side wall"
+   }
+  },
+  {
+   "id": 21939,
+   "floors": 2,
+   "lower": {
+    "mat": "boards",
+    "color": "#7f6850"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#8a7156"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8f5f4a",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 4,
+   "bays": 5,
+   "windows": "capiz sliding",
+   "grilles": false,
+   "extras": [
+    "canopy strip",
+    "steps",
+    "planters"
+   ],
+   "state": "old",
+   "shop": "sari-sari store",
+   "src": "photo 65",
+   "date": "2014",
+   "place": 0.7,
+   "look": 0.92,
+   "note": "#37 Luis Palad St.; front 13.6 m measured, 13.8 m in the plan. Several households share it.",
+   "close": {
+    "h": {
+     "lower": 3.2,
+     "upper": 2.7,
+     "eave": 5.8,
+     "ridge": 7.8
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 13.6,
+      "upper": [
+       {
+        "t": "shell panel and plank shutter",
+        "w": 1.1,
+        "h": 1.5,
+        "at": 0.06
+       },
+       {
+        "t": "open window",
+        "w": 1.6,
+        "h": 1.6,
+        "at": 0.22
+       },
+       {
+        "t": "shell leaf",
+        "w": 0.55,
+        "h": 1.5,
+        "at": 0.34
+       },
+       {
+        "t": "ply-closed window",
+        "w": 1.1,
+        "h": 1.5,
+        "at": 0.4
+       },
+       {
+        "t": "shell leaf, open middle, shell leaf",
+        "w": 2.3,
+        "h": 1.6,
+        "at": 0.53
+       },
+       {
+        "t": "plank shutters",
+        "w": 2.1,
+        "h": 1.5,
+        "at": 0.72
+       },
+       {
+        "t": "shell sliding, 2 leaves",
+        "w": 1.5,
+        "h": 1.5,
+        "at": 0.84
+       },
+       {
+        "t": "plank shutter",
+        "w": 0.8,
+        "h": 1.5,
+        "at": 0.92
+       }
+      ],
+      "high": [
+       {
+        "t": "row of turned balusters under the eave",
+        "w": 1.6,
+        "h": 0.3,
+        "at": 0.23
+       },
+       {
+        "t": "row of turned balusters under the eave",
+        "w": 1.3,
+        "h": 0.3,
+        "at": 0.83
+       }
+      ],
+      "ground": [
+       {
+        "t": "open wooden stair going up",
+        "w": 1.2,
+        "h": 2.8,
+        "at": 0.05
+       },
+       {
+        "t": "horizontal boards",
+        "w": 0.9,
+        "h": 2.8,
+        "at": 0.13
+       },
+       {
+        "t": "store opening with counter table",
+        "w": 1.5,
+        "h": 1.2,
+        "at": 0.22
+       },
+       {
+        "t": "door with grille transom",
+        "w": 0.8,
+        "h": 2.1,
+        "at": 0.46
+       },
+       {
+        "t": "vertical boards, meters, table",
+        "w": 2.4,
+        "h": 2.8,
+        "at": 0.6
+       },
+       {
+        "t": "passage with low slatted gate",
+        "w": 1.0,
+        "h": 2.6,
+        "at": 0.75
+       },
+       {
+        "t": "mint-green plank shop box, closed, stands 0.8 m forward, own dark roof",
+        "w": 2.7,
+        "h": 2.4,
+        "at": 0.93
+       }
+      ]
+     }
+    ],
+    "wall": "boards of all kinds, unpainted; pink rendered band 0.35 m at floor level",
+    "jut": 0,
+    "eaves": 0.9,
+    "brackets": "none",
+    "canopy": "rusty corrugated 1.0 m deep over the full width, foot 3.0 m above the ground",
+    "roof": {
+     "form": "one long eave along the street",
+     "ridge": "parallel to the street"
+    },
+    "gutter": "none; bare timber fascia",
+    "colours": {
+     "upper boards": "#8a7156",
+     "lower boards": "#7f6850",
+     "band": "#c98a7c",
+     "canopy": "#94604a",
+     "shop box": "#8fdcc4"
+    },
+    "damage": "old, warped boards, broken shell panes, rust",
+    "shop": "small food store at the left, closed box at the right",
+    "planting": "pots on a shelf at .53 of the width and at the wall foot"
+   }
+  },
+  {
+   "id": 21943,
+   "floors": 2,
+   "lower": {
+    "mat": "boards",
+    "color": "#6e4a3e"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#7a6650"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8f867a",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "extras": [
+    "canopy strip"
+   ],
+   "state": "old",
+   "src": "photo 65",
+   "date": "2014",
+   "place": 0.6,
+   "look": 0.5,
+   "note": "Left neighbour of 21939; right end only. Drink crates in front. Behind it a tall blank grey-green wall."
+  },
+  {
+   "id": 20373,
+   "floors": 2,
+   "lower": {
+    "mat": "tiles",
+    "color": "#d9d5cb"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#cdb48f"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#8f4038",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "bays": 1,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "fence",
+    "gutter red"
+   ],
+   "state": "worn",
+   "src": "photo 66",
+   "date": "2014",
+   "place": 0.75,
+   "look": 0.8,
+   "note": "#1 Regidor St., N corner with Luis Palad St.; footprint 11 x 14 m. Trees hide much of the upper floor.",
+   "close": {
+    "h": {
+     "lower": 3.0,
+     "upper": 3.0,
+     "eave": 6.0,
+     "ridge": 7.4,
+     "note": "house stands about 2 m behind the fence"
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 9,
+      "upper": [
+       {
+        "t": "window in white frame, diamond grille",
+        "w": 2.2,
+        "h": 1.4,
+        "at": 0.42
+       },
+       {
+        "t": "recessed balcony with railing",
+        "w": 2.6,
+        "h": 2.2,
+        "at": 0.72
+       }
+      ],
+      "ground": [
+       {
+        "t": "window, white frame, diamond grille, 3 parts",
+        "w": 2.1,
+        "h": 1.5,
+        "at": 0.4
+       },
+       {
+        "t": "tall window, diamond grille",
+        "w": 0.8,
+        "h": 1.3,
+        "at": 0.72
+       },
+       {
+        "t": "open carport under a sloping roof",
+        "w": 4.0,
+        "h": 2.6,
+        "at": 1.1,
+        "note": "beyond the right corner"
+       }
+      ]
+     }
+    ],
+    "wall": "upper floor wide horizontal boards; lower floor off-white tiles set on the diagonal",
+    "jut": 0,
+    "eaves": 1.0,
+    "brackets": "none",
+    "canopy": "sloping light grey roof slab from floor level at the left down to 2.4 m over the carport at the right",
+    "roof": {
+     "form": "two gables one behind the other",
+     "ridge": "square to the street",
+     "slope_deg": 20
+    },
+    "gutter": "dark red box gutter and fascia",
+    "colours": {
+     "upper": "#cdb48f",
+     "lower tiles": "#d9d5cb",
+     "fascia, gutter": "#9a2f2f",
+     "window frames": "#efeee8",
+     "fence piers": "#b5564c",
+     "fence blocks": "#9a5a4c"
+    },
+    "damage": "dirt on fence and roof slab",
+    "fence": "1.5 m high: pierced round-hole blocks between rendered piers 0.5 m wide with grey caps, every 3.5 m",
+    "planting": "two leafy trees 5-6 m high, one at each end behind the fence"
+   }
+  },
+  {
+   "id": 20351,
+   "floors": 2,
+   "lower": {
+    "mat": "block",
+    "color": "#a39a8c"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#8a6245"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#7a625a",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 2,
+   "windows": "open frames",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "gate",
+    "balcony"
+   ],
+   "state": "old",
+   "shop": "small store",
+   "src": "photo 68",
+   "date": "2014",
+   "place": 0.65,
+   "look": 0.92,
+   "note": "#127 Nadres St. (way112). Second choice 20350. #125 (photo 70) stands right beside it.",
+   "close": {
+    "h": {
+     "lower": 3.0,
+     "upper": 2.9,
+     "strip eave": 5.0,
+     "eave": 5.8
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 7.2,
+      "upper_w": 5.9,
+      "upper": [
+       {
+        "t": "open window, green bar grille",
+        "w": 1.55,
+        "h": 1.3,
+        "at": 0.27
+       },
+       {
+        "t": "open window with one frosted leaf, no grille",
+        "w": 1.5,
+        "h": 1.3,
+        "at": 0.76
+       }
+      ],
+      "high": [
+       {
+        "t": "3 diamond vents in carved panels",
+        "w": 1.4,
+        "h": 0.3,
+        "at": 0.28
+       },
+       {
+        "t": "3 diamond vents in carved panels",
+        "w": 1.4,
+        "h": 0.3,
+        "at": 0.75
+       }
+      ],
+      "ground": [
+       {
+        "t": "store with barred opening, cement base 0.9 m, white cloth hung over it",
+        "w": 2.0,
+        "h": 2.3,
+        "at": 0.14
+       },
+       {
+        "t": "yellow steel door, upper half green mesh",
+        "w": 1.0,
+        "h": 2.3,
+        "at": 0.4
+       },
+       {
+        "t": "dark passage",
+        "w": 0.9,
+        "h": 2.6,
+        "at": 0.56
+       },
+       {
+        "t": "orange porch closed with yellow bar grille and scrolls, orange base 0.8 m",
+        "w": 2.4,
+        "h": 2.3,
+        "at": 0.82
+       },
+       {
+        "t": "yellow gate, open, side yard",
+        "w": 1.0,
+        "h": 2.4,
+        "at": 1.05
+       }
+      ]
+     }
+    ],
+    "wall": "left half brown horizontal boards with a white sheet patch 0.8 m high at the foot, right half smooth white panels",
+    "jut": 0,
+    "eaves": 1.2,
+    "brackets": "timber struts under the strip roof",
+    "canopy": "red ribbed sheet 1.2 m deep over both halves, stepped 0.15 m at the middle, grey-rusty lower sheet over the store",
+    "roof": {
+     "form": "eave along the street in two tiers, strip roof 0.8 m below the main eave",
+     "ridge": "parallel to the street"
+    },
+    "gutter": "none; bare fascia",
+    "colours": {
+     "boards": "#8a6245",
+     "panels": "#ece7dc",
+     "canopy": "#b04a45",
+     "orange porch": "#d9742e",
+     "yellow doors and grilles": "#d9b52e",
+     "store": "#a39a8c"
+    },
+    "damage": "worn boards, patched sheets",
+    "shop": "small store, shut",
+    "annex": "right of the main wall a 1.3 m wide sheet-clad open terrace on the upper floor",
+    "planting": "few pots in the porch"
+   }
+  },
+  {
+   "id": 20350,
+   "lower": {
+    "mat": "concrete",
+    "color": "#a39c90"
+   },
+   "upper": {
+    "mat": "concrete",
+    "color": "#a39c90"
+   },
+   "state": "worn",
+   "src": "photo 68",
+   "date": "2014",
+   "place": 0.55,
+   "look": 0.45,
+   "note": "Left neighbour of 20351: tall bare concrete side wall, front painted yellow with a green roof edge. Two floors or more. If 20351 is wrong this one moves with it."
+  },
+  {
+   "id": 20366,
+   "floors": 2,
+   "lower": {
+    "mat": "block",
+    "color": "#a8a196"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#d9b3a4"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#8f8478",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "bays": 2,
+   "windows": "open frames",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "gutter grey",
+    "upper floor sticks out"
+   ],
+   "state": "worn",
+   "shop": "printing",
+   "src": "photo 70",
+   "date": "2014",
+   "place": 0.75,
+   "look": 0.92,
+   "note": "#125 Nadres St. (way112). The corrugated wall at its left is the annex of #127 in photo 68.",
+   "close": {
+    "h": {
+     "lower": 2.8,
+     "upper": 2.9,
+     "eave": 5.6,
+     "ridge": 6.6
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 4.8,
+      "ground_w": 5.4,
+      "upper": [
+       {
+        "t": "window in a projecting cream diamond grille, pots",
+        "w": 1.05,
+        "h": 1.4,
+        "at": 0.24
+       },
+       {
+        "t": "wide window in a projecting cream diamond grille, clothes",
+        "w": 1.7,
+        "h": 1.3,
+        "at": 0.81
+       }
+      ],
+      "high": [
+       {
+        "t": "3 diamond vents",
+        "w": 1.0,
+        "h": 0.25,
+        "at": 0.24
+       },
+       {
+        "t": "4 diamond vents",
+        "w": 1.4,
+        "h": 0.25,
+        "at": 0.81
+       }
+      ],
+      "ground": [
+       {
+        "t": "block wall with jalousie",
+        "w": 1.0,
+        "h": 1.2,
+        "at": 0.05
+       },
+       {
+        "t": "double mint panel door, old",
+        "w": 1.2,
+        "h": 2.2,
+        "at": 0.27
+       },
+       {
+        "t": "dark passage",
+        "w": 0.5,
+        "h": 2.3,
+        "at": 0.46
+       },
+       {
+        "t": "open workshop, collapsible gates folded at both sides",
+        "w": 2.6,
+        "h": 2.5,
+        "at": 0.78
+       },
+       {
+        "t": "yellow post",
+        "w": 0.15,
+        "h": 2.4,
+        "at": 1.0
+       }
+      ]
+     }
+    ],
+    "wall": "horizontal boards",
+    "jut": "right bay (from .52 of the width) stands 0.3 m forward",
+    "eaves": 0.8,
+    "brackets": "none",
+    "canopy": "left half orange corrugated sheet, right half a white tarp, 1.0 m deep",
+    "roof": {
+     "form": "two small low gables side by side behind a straight eave",
+     "ridge": "square to the street",
+     "slope_deg": 18
+    },
+    "gutter": "grey box gutter, brown downpipe down the middle of the front",
+    "colours": {
+     "boards": "#d9b3a4",
+     "vent panels": "#dfe3dc",
+     "grilles": "#d8cda8",
+     "canopy left": "#c9704a",
+     "door": "#8fb3a2",
+     "downpipe": "#7a5a4c"
+    },
+    "damage": "paint thin, timber stacked on the canopy",
+    "shop": "sign and T-shirt printing",
+    "planting": "pots on the canopy at the left"
+   }
+  },
+  {
+   "id": 20275,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d98a9a"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d98a9a"
+   },
+   "state": "fresh",
+   "src": "photo 70",
+   "date": "2014",
+   "place": 0.55,
+   "look": 0.4,
+   "note": "Right neighbour of 20366: tall pink wall, 2-3 floors, only its edge is seen."
+  },
+  {
+   "id": 20367,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#ece6d8"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#8f7f74",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 1,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "fence",
+    "gate",
+    "planters",
+    "gutter white"
+   ],
+   "state": "worn",
+   "src": "photo 69",
+   "date": "2014",
+   "place": 0.75,
+   "look": 0.92,
+   "note": "Corner Nadres x General Luna. The long side on Nadres is 10-11 m, so the house probably runs on into 20382.",
+   "close": {
+    "h": {
+     "lower": 3.3,
+     "eave": 3.4,
+     "ridge": 4.9,
+     "note": "floor about 0.4 m above the pavement"
+    },
+    "sides": [
+     {
+      "name": "General Luna front, left to right",
+      "w": 7.5,
+      "ground": [
+       {
+        "t": "window behind a bulging slatted cage",
+        "w": 1.6,
+        "h": 1.9,
+        "at": 0.15
+       },
+       {
+        "t": "tall barred window",
+        "w": 0.9,
+        "h": 1.7,
+        "at": 0.45
+       },
+       {
+        "t": "tall barred window with shutters",
+        "w": 1.1,
+        "h": 2.0,
+        "at": 0.8
+       }
+      ]
+     },
+     {
+      "name": "Nadres side, from the corner to the right",
+      "w": 10.5,
+      "ground": [
+       {
+        "t": "window, white grille with ornate scroll top",
+        "w": 1.2,
+        "h": 1.5,
+        "at": 0.3
+       },
+       {
+        "t": "barred door",
+        "w": 0.9,
+        "h": 2.1,
+        "at": 0.62
+       },
+       {
+        "t": "window with ornate grille",
+        "w": 0.8,
+        "h": 1.3,
+        "at": 0.88
+       }
+      ]
+     }
+    ],
+    "wall": "smooth plaster, flat pilasters with brown moulded blocks at 2.3 m, brown band under the eave",
+    "jut": 0,
+    "eaves": 0.9,
+    "soffit": "white boards",
+    "canopy": "second lower gable-shaped canopy across the General Luna front",
+    "roof": {
+     "form": "low gable",
+     "ridge": "square to General Luna, along Nadres; pink board gable field",
+     "slope_deg": 16
+    },
+    "gutter": "white box gutter on Nadres, white downpipes",
+    "colours": {
+     "walls": "#ece6d8",
+     "fascia": "#a9cdb8",
+     "gable field": "#dfae9e",
+     "cornice blocks": "#7a4a3a",
+     "grilles": "#d9d6cc",
+     "garden wall": "#e3ddcf",
+     "railing": "#b5724a",
+     "gate": "#c4552f"
+    },
+    "damage": "black dirt streaks on the garden wall, rusty railing",
+    "fence": "garden wall 1.0 m high on both streets, set about 1.2 m before the house, with a scroll-topped iron railing 0.35 m; gate in orange-red sheet 1.1 m wide at the right part of the Nadres side",
+    "planting": "pink bougainvillea along General Luna, climber at the corner and beside the door, green box planter on the pavement"
+   }
+  },
+  {
+   "id": 18274,
+   "floors": 2,
+   "lower": {
+    "mat": "boards",
+    "color": "#7d6650"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#b98c5c"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8a6a55",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 3,
+   "windows": "sliding glass",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "planters"
+   ],
+   "state": "old",
+   "shop": "eatery",
+   "src": "photo 72",
+   "date": "2014",
+   "place": 0.75,
+   "look": 0.95,
+   "note": "#66 F. Perez St. (Calumpang-Tayabas Road); front 11 m, plan 10.5 m; #67 stands right beside it (photo 74).",
+   "close": {
+    "h": {
+     "lower": 2.5,
+     "upper": 2.9,
+     "strip eave": 5.2,
+     "eave": 5.8
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 11.0,
+      "upper": [
+       {
+        "t": "frosted-glass sliding, 4 leaves, transoms, 2 pots on the sill",
+        "w": 2.2,
+        "h": 1.5,
+        "at": 0.21
+       },
+       {
+        "t": "frosted-glass sliding, 4 leaves, transoms, 2 pots on the sill",
+        "w": 2.3,
+        "h": 1.5,
+        "at": 0.56
+       },
+       {
+        "t": "frosted-glass sliding, 3 leaves, transoms",
+        "w": 1.5,
+        "h": 1.4,
+        "at": 0.86
+       }
+      ],
+      "under the sills": [
+       {
+        "t": "dark panel with iron scroll grille",
+        "w": 1.2,
+        "h": 0.9,
+        "at": 0.2
+       },
+       {
+        "t": "dark panel with iron scroll grille",
+        "w": 1.2,
+        "h": 0.65,
+        "at": 0.56,
+        "note": "half covered by a flashing sheet"
+       },
+       {
+        "t": "dark panel with iron scroll grille",
+        "w": 1.2,
+        "h": 0.75,
+        "at": 0.86
+       }
+      ],
+      "ground": [
+       {
+        "t": "plank wall",
+        "w": 0.8,
+        "h": 2.2,
+        "at": 0.04
+       },
+       {
+        "t": "double plank doors, 2 sheet patches at the foot",
+        "w": 2.1,
+        "h": 2.1,
+        "at": 0.18
+       },
+       {
+        "t": "ply door",
+        "w": 0.85,
+        "h": 2.0,
+        "at": 0.35
+       },
+       {
+        "t": "window with green bars, curtain",
+        "w": 1.75,
+        "h": 1.6,
+        "at": 0.48
+       },
+       {
+        "t": "green shop box, stands 0.6 m forward, mesh window 2.0 x 1.1, rendered green base 0.9",
+        "w": 2.7,
+        "h": 2.4,
+        "at": 0.69
+       },
+       {
+        "t": "open bay with a table",
+        "w": 1.7,
+        "h": 2.2,
+        "at": 0.9
+       },
+       {
+        "t": "bare block end wall",
+        "w": 0.2,
+        "h": 2.2,
+        "at": 0.99
+       }
+      ]
+     }
+    ],
+    "wall": "upper vertical boards 0.12 m, unpainted but clean; lower rough planks",
+    "jut": 0.1,
+    "eaves": 1.0,
+    "brackets": "timber struts, one at each side of every window",
+    "canopy": "rusty corrugated 0.9 m deep over the left 60 %, own small rusty roof over the shop box, grey tarp over the right bay; one bamboo prop at .19",
+    "roof": {
+     "form": "eave along the street, strip roof 0.5 m below it",
+     "ridge": "parallel to the street"
+    },
+    "gutter": "none; rotten timber fascia 0.3 m",
+    "colours": {
+     "upper": "#b98c5c",
+     "lower": "#7d6650",
+     "window frames": "#4a3328",
+     "sill grilles": "#5a3a2c",
+     "shop box base": "#3f9a6a",
+     "shop box": "#e6e0d0",
+     "canopy": "#b0653f",
+     "tarp": "#b8b3a4"
+    },
+    "damage": "rotten fascia, rust, patched doors",
+    "shop": "eatery or sari-sari box",
+    "planting": "5 pots on the sills"
+   }
+  },
+  {
+   "id": 18270,
+   "floors": 3,
+   "lower": {
+    "mat": "block",
+    "color": "#8f887c"
+   },
+   "upper": {
+    "mat": "concrete",
+    "color": "#8a8378"
+   },
+   "roof": {
+    "form": "flat",
+    "mat": "concrete"
+   },
+   "ground": "blank wall",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "roof deck"
+   ],
+   "state": "under construction",
+   "src": "photo 72",
+   "date": "2014",
+   "place": 0.6,
+   "look": 0.55,
+   "note": "Left neighbour of 18274; right end only. Bare blocks and concrete, unfinished top.",
+   "close": {
+    "h": {
+     "storey": 2.8
+    },
+    "sides": [
+     {
+      "name": "street front, right end",
+      "upper": [
+       {
+        "t": "cream iron cage balcony on the first upper floor",
+        "w": 1.2,
+        "h": 1.6
+       },
+       {
+        "t": "pierced block parapet on the second upper floor",
+        "w": 1.0,
+        "h": 1.0
+       }
+      ]
+     }
+    ],
+    "colours": {
+     "blocks": "#8f887c",
+     "cage": "#dcc48a"
+    }
+   }
+  },
+  {
+   "id": 18277,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#f1ece0"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#b5803f"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#5f3a30",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 2,
+   "bays": 8,
+   "windows": "capiz sliding",
+   "grilles": false,
+   "extras": [
+    "upper floor sticks out",
+    "planters",
+    "fence",
+    "gutter brown"
+   ],
+   "state": "fresh",
+   "src": "photo 74",
+   "date": "2014",
+   "place": 0.75,
+   "look": 0.93,
+   "note": "#67 F. Perez St., touches #66 (18274) on its left. Low sun in the picture makes the wood look more golden than it is. Measured depth came out near 15 m against 9.2 m in the plan: not settled.",
+   "close": {
+    "h": {
+     "lower": 2.8,
+     "upper": 3.3,
+     "strip eave": 5.6,
+     "eave": 6.3,
+     "ridge": 8.5,
+     "note": "street falls to the right, ground floor 0.5 m taller at the corner"
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 14.6,
+      "upper": [
+       {
+        "t": "sliding louvre and shell leaves",
+        "w": 2.2,
+        "h": 1.6,
+        "at": 0.12
+       },
+       {
+        "t": "sliding shell leaves",
+        "w": 2.2,
+        "h": 1.6,
+        "at": 0.33
+       },
+       {
+        "t": "open window, white curtain, louvre leaf",
+        "w": 2.0,
+        "h": 1.7,
+        "at": 0.55
+       },
+       {
+        "t": "shell leaves, open middle, plank leaf",
+        "w": 2.4,
+        "h": 1.8,
+        "at": 0.82
+       }
+      ],
+      "under the sills": "turned wooden balusters 0.75 m high, 0.1 m apart, in 6 fields along the front",
+      "ground": [
+       {
+        "t": "folding plank door, natural wood",
+        "w": 1.8,
+        "h": 2.4,
+        "at": 0.05
+       },
+       {
+        "t": "white wall",
+        "w": 7,
+        "h": 2.7,
+        "at": 0.4
+       },
+       {
+        "t": "louvred window, dark frame",
+        "w": 1.3,
+        "h": 1.8,
+        "at": 0.74
+       },
+       {
+        "t": "carved panel door with louvre transom, dark frame",
+        "w": 0.9,
+        "h": 2.6,
+        "at": 0.93
+       }
+      ]
+     },
+     {
+      "name": "SW side, from the corner to the right",
+      "w": 9.2,
+      "upper": [
+       {
+        "t": "shell leaves with open middle",
+        "w": 2.0,
+        "h": 1.6,
+        "at": 0.2
+       },
+       {
+        "t": "shell leaves with plank leaf",
+        "w": 1.8,
+        "h": 1.6,
+        "at": 0.45
+       },
+       {
+        "t": "open window, white curtain",
+        "w": 1.2,
+        "h": 1.5,
+        "at": 0.68
+       },
+       {
+        "t": "plank shutters",
+        "w": 1.4,
+        "h": 1.5,
+        "at": 0.88
+       }
+      ],
+      "under the sills": "plain vertical board panels, flower shelf 0.3 m deep",
+      "ground": [
+       {
+        "t": "bare block wall, one small window behind the fence",
+        "w": 0.8,
+        "h": 0.7,
+        "at": 0.15
+       }
+      ]
+     }
+    ],
+    "wall": "varnished boards and framed panels, square corner post",
+    "jut": 0.25,
+    "beam": "moulded wooden beam 0.35 m at floor level",
+    "eaves": 1.3,
+    "soffit": "dark boards",
+    "brackets": "long square wooden props from the sill rail up to the strip roof, one every 2 m",
+    "canopy": "none over the ground floor",
+    "roof": {
+     "form": "hip, with a strip roof 0.7 m deep over the windows 0.6 m below the main eave",
+     "ridge": "parallel to the street",
+     "slope_deg": 25
+    },
+    "gutter": "brown moulded gutter #5a332a all round, 2 curved downpipes to the corner",
+    "colours": {
+     "wood": "#b5803f",
+     "lower wall": "#f1ece0",
+     "door and window frames": "#4a3a2c",
+     "roof, gutter": "#5a332a",
+     "sheet fence": "#7a2f33"
+    },
+    "damage": "none on the house, restored; the fence is rusty and flaking",
+    "fence": "maroon corrugated sheets 2.2 m high along the SW side, patched with bare sheets, stands about 0.5 m off the wall",
+    "planting": "a palm shrub and a low plant at the wall foot, pots on every sill"
+   }
+  },
+  {
+   "id": 17198,
+   "floors": 1,
+   "lower": {
+    "mat": "stone",
+    "color": "#8a8274"
+   },
+   "ground": "garage",
+   "windows": "none",
+   "state": "ruin",
+   "shop": "vehicle repair",
+   "src": "photo 73",
+   "date": "2014",
+   "place": 0.45,
+   "look": 0.75,
+   "note": "Roofless stone walls of an old house on F. Perez St., used as a vehicle repair yard. Not settled: 17191 or 17207 may be the footprint.",
+   "close": {
+    "h": {
+     "wall": 4.5
+    },
+    "sides": [
+     {
+      "name": "street front",
+      "ground": [
+       {
+        "t": "old openings closed with rusty sheets"
+       },
+       {
+        "t": "yard entrance"
+       }
+      ]
+     }
+    ],
+    "wall": "rubble stone with remains of lime plaster",
+    "roof": {
+     "form": "none; sheet shelters inside"
+    },
+    "colours": {
+     "stone": "#8a8274",
+     "plaster left": "#c9c0ac",
+     "sheets": "#8a5a42"
+    },
+    "damage": "roofless, moss and plants on the wall tops",
+    "shop": "vehicle repair",
+    "planting": "wild shrubs and creepers"
+   }
+  },
+  {
+   "id": 21952,
+   "floors": 2,
+   "lower": {
+    "mat": "concrete",
+    "color": "#cfc6a8"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#7a5640"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#7a6a60",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 2,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "sign over door"
+   ],
+   "state": "old",
+   "shop": "plastic ware, household goods",
+   "src": "photo 81",
+   "date": "2014",
+   "place": 0.75,
+   "look": 0.88,
+   "note": "#48 Luis Palad St., between #46 (21948) and #50 (21953): both are in the picture. The coordinates in the photo list are wrong. The front measures 8.5-9 m, 21952 is 11.6 m wide.",
+   "close": {
+    "h": {
+     "lower": 2.8,
+     "upper": 2.7,
+     "strip eave": 5.2,
+     "eave": 5.8
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 8.7,
+      "upper": [
+       {
+        "t": "wide window behind diamond bars",
+        "w": 2.0,
+        "h": 1.2,
+        "at": 0.23
+       },
+       {
+        "t": "wide window behind diamond bars, transoms",
+        "w": 2.4,
+        "h": 1.2,
+        "at": 0.7
+       }
+      ],
+      "ground": [
+       {
+        "t": "mint pier",
+        "w": 0.6,
+        "h": 2.6,
+        "at": 0.04
+       },
+       {
+        "t": "open shop bay, goods hung in it",
+        "w": 1.9,
+        "h": 2.4,
+        "at": 0.2
+       },
+       {
+        "t": "open shop bay",
+        "w": 2.6,
+        "h": 2.4,
+        "at": 0.48
+       },
+       {
+        "t": "open shop bay",
+        "w": 1.7,
+        "h": 2.4,
+        "at": 0.77
+       },
+       {
+        "t": "cream pier with 3 electric meters",
+        "w": 0.9,
+        "h": 2.6,
+        "at": 0.95
+       }
+      ]
+     }
+    ],
+    "wall": "horizontal boards 0.2 m",
+    "jut": 0.1,
+    "eaves": 0.9,
+    "brackets": "timber struts under the strip roof",
+    "canopy": "rusty corrugated 1.1 m deep over the full width with a cream-white fascia 0.3 m",
+    "roof": {
+     "form": "eave along the street, strip roof 0.6 m below it; the main eave rises towards the right in the picture (camera angle)",
+     "ridge": "parallel to the street"
+    },
+    "gutter": "none; orange downpipe at the right edge belongs to #50",
+    "colours": {
+     "boards": "#7a5640",
+     "fascia": "#e6e0d0",
+     "left pier": "#9ccbb5",
+     "right pier": "#ded2ac",
+     "canopy": "#8a5a48",
+     "floor": "#b5583a"
+    },
+    "damage": "bare wood, paint gone",
+    "shop": "plastic ware and household goods, stacked out to the kerb",
+    "signs": "upright red-white board at .57 of the width",
+    "neighbours": "narrow gap at the right with pipes, then #50"
+   }
+  }
+ ],
+ "unplaced": [
+  {
+   "photo": 60,
+   "what": "unfinished 2-storey concrete house shell beside the market stalls on Luis Palad St., SE side, in the gap at 129-146 m of way62",
+   "nearest": [
+    21974
+   ],
+   "place": 0.3,
+   "state": "ruin",
+   "note": "The shell is wider than 21974 (52 m2). The tall blank wall on its left is 21955.",
+   "close": {
+    "h": {
+     "lower": 3.4,
+     "upper": 3.8
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 8,
+      "upper": [
+       {
+        "t": "open bay, baluster parapet 0.8 m",
+        "w": 1.4,
+        "h": 2.6,
+        "at": 0.12
+       },
+       {
+        "t": "open bay, baluster parapet 0.8 m",
+        "w": 1.5,
+        "h": 2.6,
+        "at": 0.45
+       },
+       {
+        "t": "wide open bay, baluster parapet",
+        "w": 1.9,
+        "h": 2.6,
+        "at": 0.82
+       }
+      ],
+      "low": "pairs of small square openings under the bays",
+      "ground": [
+       {
+        "t": "hidden by market stalls with sheet roofs"
+       }
+      ]
+     },
+     {
+      "name": "right side",
+      "upper": [
+       {
+        "t": "corner terrace, pierced block parapet 0.9 m",
+        "w": 5,
+        "h": 1.0
+       },
+       {
+        "t": "two open bays",
+        "w": 1.6,
+        "h": 2.4
+       }
+      ],
+      "ground": [
+       {
+        "t": "two old openings closed with boards"
+       }
+      ]
+     }
+    ],
+    "posts": "pilasters with paired brackets",
+    "eaves": 1.2,
+    "roof": {
+     "form": "flat slab"
+    },
+    "colours": {
+     "concrete": "#a8a294"
+    },
+    "damage": "no glass or doors, black streaks, moss, plants"
+   }
+  },
+  {
+   "photo": 71,
+   "what": "#44 J. P. Rizal St.",
+   "nearest": [
+    22120,
+    22108
+   ],
+   "place": 0.2,
+   "state": "worn",
+   "note": "The photo's position lies in an empty area 400 m away and is wrong. By house numbers it should stand on the NE side of J. P. Rizal, between Calle Budin and General Luna, or under today's market block 22034. No footprint there has an 8.5 m front at the kerb.",
+   "close": {
+    "floors": 2,
+    "h": {
+     "lower": 2.6,
+     "upper": 2.9,
+     "eave": 5.3,
+     "ridge": 6.8
+    },
+    "sides": [
+     {
+      "name": "street front, left to right",
+      "w": 8.5,
+      "upper": [
+       {
+        "t": "window with projecting bar grille, pots",
+        "w": 1.4,
+        "h": 1.3,
+        "at": 0.14
+       },
+       {
+        "t": "window strip, 4 columns with transoms, one leaf open",
+        "w": 2.8,
+        "h": 1.8,
+        "at": 0.63
+       }
+      ],
+      "balcony": "4.9 m long from .3 to the right end, 0.8 m deep, iron rail 1.0 m, full of orchids and pots",
+      "ground": [
+       {
+        "t": "door",
+        "w": 0.8,
+        "h": 2.0,
+        "at": 0.2
+       },
+       {
+        "t": "plaster wall",
+        "w": 1.6,
+        "h": 2.4,
+        "at": 0.4
+       },
+       {
+        "t": "door opening",
+        "w": 1.0,
+        "h": 2.1,
+        "at": 0.62
+       },
+       {
+        "t": "white picket screen",
+        "w": 2.2,
+        "h": 2.0,
+        "at": 0.85
+       }
+      ]
+     }
+    ],
+    "wall": "grooved vertical boards",
+    "roof": {
+     "form": "low wide gable",
+     "ridge": "square to the street, off centre to the right",
+     "slope_deg": 17
+    },
+    "eaves": 0.9,
+    "colours": {
+     "boards": "#b9a48a",
+     "fascia": "#b5483f",
+     "picket": "#e6e2d6"
+    },
+    "planting": "dense pots on balcony and pavement, breadfruit tree at the left",
+    "neighbours": "left a low shed of old sheets with green-framed doors, right a 1-storey shoe and dry-goods shop with a red sheet roof"
+   }
+  },
+  {
+   "photo": 75,
+   "what": "home-economics house inside Silang Elementary School",
+   "nearest": [
+    21801,
+    21827,
+    21816,
+    21814
+   ],
+   "place": 0.3,
+   "state": "ruin",
+   "note": "Too many footprints in the school yard fit; none is chosen.",
+   "close": {
+    "floors": 2,
+    "wall": "cream vertical boards above, red textured blocks below",
+    "roof": {
+     "form": "low gable, unequal sides, partly torn"
+    },
+    "colours": {
+     "upper": "#ecd9a0",
+     "lower": "#b4483f",
+     "fascia": "#b9c45a"
+    },
+    "ground": "recessed porch with collapsible gate, diamond grilles",
+    "damage": "empty and torn in 2014"
+   }
+  }
+ ],
+ "landmarks": [
+  {
+   "photo": 41,
+   "what": "ruin lot, SW corner of F. Baltazar x S. Reyes",
+   "nearest": [
+    21303,
+    21265
+   ],
+   "note": "No house. Stained masonry base wall 2.0-2.3 m high with a rounded street corner, turned-baluster balustrade 0.6 m on top between square piers with urn tops 0.9 m, two kerb steps, trees and a coconut palm inside. The small footprints 21303 and 21265 are probably sheds inside the wall.",
+   "colours": {
+    "plaster left": "#c9bfae",
+    "stains": "#6b4a36",
+    "balusters": "#6f675c"
+   },
+   "state": "ruin"
+  },
+  {
+   "photo": 76,
+   "what": "old stone bridge at (-380,379)",
+   "note": "One pointed-looking stone arch over a narrow stream, overgrown, pale parapet above."
+  },
+  {
+   "photo": 77,
+   "what": "cemetery entrance at (-383,422)",
+   "note": "About 12 dark stone steps, 8 m wide, up to a white open gate chapel with a stepped gable, stone edging and red base; dark walls both sides."
+  },
+  {
+   "photo": 80,
+   "what": "cemetery mortuary chapel at (-583,341), 1887",
+   "note": "Brown cut-stone front with curved gable, pointed door, two slim side towers with pyramid tops; wall niches both sides. No footprint within 100 m in the list."
+  },
+  {
+   "photo": 82,
+   "what": "old stone bridge at (-454,536)",
+   "note": "Low parapet with square orange-painted posts, white caps, stone arch below."
+  },
+  {
+   "photo": 83,
+   "what": "old mortuary chapel near (521,486)",
+   "nearest": [
+    22634
+   ],
+   "place": 0.5,
+   "note": "Two-tier stone front about 14 m wide, scroll gable with cross, 3 upper barred windows, red double door, 2 statue niches; scaffolding on the left side in the picture. 22634 (284 m2, 18 m from the camera point) is the likely footprint, not checked on a plan sheet: it lies south of the sheets."
+  }
+ ]
+}

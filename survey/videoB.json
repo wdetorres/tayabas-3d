@@ -1,0 +1,4688 @@
+{
+ "video": "B",
+ "url": "https://www.youtube.com/watch?v=3bp1fLYt50c",
+ "date": "2026-05",
+ "records": [
+  {
+   "id": 22034,
+   "floors": 2,
+   "lower": {
+    "mat": "glass",
+    "color": "#c9d3d8"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#8a5a3a"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#b8b8b4",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 8,
+   "windows": "sliding glass",
+   "extras": [
+    "canopy strip",
+    "sign over door",
+    "air conditioners",
+    "parking forecourt on Luis Palad side",
+    "pylon sign"
+   ],
+   "state": "fresh",
+   "shop": "shopping centre: supermarket, fast food, pawnshop, bakery",
+   "src": "video B 2:05-3:44, 5:46, 18:33-20:10",
+   "date": "2026-05",
+   "place": 0.97,
+   "look": 0.9,
+   "note": "upper floor brown wood-look boards with one blue panel and white frames, red canopy band #a8273f right round, glass ground floor; side wall on J. P. Rizal St plain light grey with air conditioners; west end at the General Luna corner the same light grey, windowless, with a roller shutter, small louvre vents and a row of air-conditioner boxes under small maroon hoods; on the Nadera side three window bays in white frames between brown slats, dark blue band along the top, concrete forecourt with motorcycles and tricycles, ramp and big tree at the General Luna end"
+  },
+  {
+   "id": 22002,
+   "floors": 4,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c2303f"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#c2303f"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#c2303f",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 6,
+   "bays": 6,
+   "windows": "sliding glass",
+   "extras": [
+    "balcony",
+    "upper floor sticks out",
+    "sign over door",
+    "air conditioners"
+   ],
+   "state": "fresh",
+   "shop": "restaurant, drugstore, small shops",
+   "src": "video B 1:58-2:05, 28:17",
+   "date": "2026-05",
+   "place": 0.95,
+   "look": 0.9,
+   "note": "rounded corner, cream vertical fins, green and cream trim lines on curved balcony parapets, top floor set back; side wall teal; tiled pavement under the overhang"
+  },
+  {
+   "id": 22001,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d8d2c0"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#d9d6cc",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "none",
+   "extras": [
+    "sign over door",
+    "air conditioners",
+    "gutter"
+   ],
+   "state": "fresh",
+   "shop": "motorcycle parts",
+   "src": "video B 28:24-28:31",
+   "date": "2026-05",
+   "place": 0.85,
+   "look": 0.8,
+   "note": "high single storey, two wide grey roller shutters, cream gable front, set back behind a tiled forecourt; tall red sign post with four outdoor air-conditioner boxes on a rack at its north side"
+  },
+  {
+   "id": 21985,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c9b56a"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8a5a48",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "none",
+   "extras": [
+    "canopy strip"
+   ],
+   "state": "old",
+   "shop": "recycling / dry goods stall",
+   "src": "video B 26:05, 28:31",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.8,
+   "note": "low old shop: yellow plaster with maroon door, then a wide dark opening under a brown canopy; rusty corrugated roof"
+  },
+  {
+   "id": 21983,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#b9b4aa"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8a5a48",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "none",
+   "extras": [
+    "canopy strip"
+   ],
+   "state": "worn",
+   "shop": "closed shops",
+   "src": "video B 26:05-26:14, 28:38",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.85,
+   "note": "low, two wide light-grey roller shutters between white pilasters with a red band, concrete canopy slab with stains"
+  },
+  {
+   "id": 21973,
+   "floors": 2,
+   "lower": {
+    "mat": "stone",
+    "color": "#8b6f58"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e2dccb"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#a5453a",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 3,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "planters",
+    "canopy strip",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "drugstore",
+   "src": "video B 26:14-26:24, 28:38-28:45",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.85,
+   "note": "two fronts on one footprint: south 4 m = white narrow 3-storey with rounded balconies and black awning; rest = cream 2-storey with bellied window grilles full of plants, grey ribbed canopy with green sign band; stone-clad ground pillars; dark red sheet gable wall above"
+  },
+  {
+   "id": 21961,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d9cfae"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e8e2cf"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#e8e2cf",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 2,
+   "windows": "steel casement",
+   "extras": [
+    "upper floor sticks out",
+    "sign over door",
+    "air conditioners"
+   ],
+   "state": "worn",
+   "shop": "drugstore",
+   "src": "video B 26:34-26:40, 28:57",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.85,
+   "note": "orange-brown roller shutters (#b5562c) on the ground floor, white upper floor sticking out, cream side wall with rust streaks"
+  },
+  {
+   "id": 21954,
+   "floors": 1,
+   "lower": {
+    "mat": "sheet",
+    "color": "#2f4a3c"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#9a958a",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 1,
+   "windows": "none",
+   "extras": [
+    "canopy strip",
+    "gutter"
+   ],
+   "state": "worn",
+   "shop": "closed",
+   "src": "video B 0:50-0:57, 26:45",
+   "date": "2026-05",
+   "place": 0.8,
+   "look": 0.85,
+   "note": "street corner: one storey, dark green corrugated folding gate, stained concrete canopy slab, white downpipe; windowless painted wall to Quezon Ave"
+  },
+  {
+   "id": 21955,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#b3aa98"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#b3aa98"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#8f8a80",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 6,
+   "bays": 5,
+   "windows": "open frames",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "planters",
+    "upper floor sticks out",
+    "gutter"
+   ],
+   "state": "worn",
+   "shop": "closed shops, vegetable stalls in front",
+   "src": "video B 1:10-1:25, 26:14-26:24, 28:38-28:45",
+   "date": "2026-05",
+   "place": 0.88,
+   "look": 0.88,
+   "note": "bare cement, long bands of bellied steel grilles with pot plants on the 2nd floor, open top floor; roller shutters, one green (#3d6b55), the rest tan-brown"
+  },
+  {
+   "id": 21953,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d6256f"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d6256f"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#b9b9b5",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "bays": 2,
+   "windows": "jalousie",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "canopy strip",
+    "sign over door"
+   ],
+   "state": "fresh",
+   "shop": "housewares and party goods; baking supplies",
+   "src": "video B 1:10-1:19, 26:19-26:29, 28:57",
+   "date": "2026-05",
+   "place": 0.8,
+   "look": 0.9,
+   "note": "south half bright pink all over incl. roller shutter and balcony; north half white upper floor with white window grilles over a wide open housewares shop, goods hung outside to the kerb"
+  },
+  {
+   "id": 21952,
+   "floors": 3,
+   "lower": {
+    "mat": "tiles",
+    "color": "#d9cdb4"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#f0eee8"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#f0eee8",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 3,
+   "windows": "sliding glass",
+   "extras": [
+    "gate",
+    "sign over door",
+    "air conditioners",
+    "upper floor sticks out"
+   ],
+   "state": "fresh",
+   "shop": "dental clinic, motorcycle spare parts",
+   "src": "video B 0:57-1:16, 26:19-26:29",
+   "date": "2026-05",
+   "place": 0.78,
+   "look": 0.85,
+   "note": "new: white with red vertical fins #b5282d and cream tile bands, set back about 4 m behind a concrete parking apron, beige folding steel gate"
+  },
+  {
+   "id": 21948,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#dcd8cc"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#4d443b"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#5a4a40",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 4,
+   "windows": "wood shutters",
+   "extras": [
+    "planters",
+    "canopy strip",
+    "sign over door"
+   ],
+   "state": "old",
+   "shop": "pawnshops",
+   "src": "video B 0:57, 26:29-26:40",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.8,
+   "note": "dark timber upper floor with twin gables, south side wall plain dark grey with a red pipe; brown sheet canopy, ground floor modern with glass and tiled pillars"
+  },
+  {
+   "id": 21947,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c9bda2"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#d9ccb0"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#a83a32",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "bays": 3,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "upper floor sticks out"
+   ],
+   "state": "old",
+   "shop": "baskets, second-hand goods",
+   "src": "video B 0:55, 26:40",
+   "date": "2026-05",
+   "place": 0.72,
+   "look": 0.8,
+   "note": "beige boards or panels upstairs, red fascia, dark window banks with grilles, rusty red canopy, grey net over the ground floor; old plaster wall on its south side"
+  },
+  {
+   "id": 21938,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d8cdb8"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e6ddc8"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#a8322e",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 2,
+   "bays": 2,
+   "windows": "steel casement",
+   "extras": [
+    "balcony",
+    "planters",
+    "canopy strip",
+    "gate"
+   ],
+   "state": "worn",
+   "src": "video B 0:50-0:55, 26:45",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.75,
+   "note": "facing the end of Quezon Ave: cream, open balconies with low rail and plants, dark red sheet parapet and side wall, orange-brown canopy strip, blue tarps"
+  },
+  {
+   "id": 21974,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#a39a8a"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#a39a8a"
+   },
+   "ground": "blank wall",
+   "windows": "open frames",
+   "extras": [
+    "fabric awning",
+    "fruit stalls all along the front"
+   ],
+   "state": "ruin",
+   "src": "video B 1:25-1:55, 20:10-26:00, 28:24",
+   "date": "2026-05",
+   "place": 0.6,
+   "look": 0.85,
+   "note": "roofless pre-war concrete shell with pilasters, balustrades and heavy cornice, trees growing inside; front about 15 m, much larger than this footprint; fruit and vegetable stalls with blue, tan and black tarps along the front"
+  },
+  {
+   "id": 21960,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d8d4c6"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#4e7d5e",
+    "mat": "sheet"
+   },
+   "ground": "open",
+   "extras": [
+    "fabric awning"
+   ],
+   "state": "worn",
+   "shop": "market hall",
+   "src": "video B 1:48",
+   "date": "2026-05",
+   "place": 0.65,
+   "look": 0.6,
+   "note": "market hall, green sheet gable roof with white gable end, tan tarps in front"
+  },
+  {
+   "id": 21977,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d9d5c8"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#5a3f35",
+    "mat": "sheet"
+   },
+   "ground": "open",
+   "extras": [
+    "sign over door",
+    "fabric awning"
+   ],
+   "state": "worn",
+   "shop": "public market main hall",
+   "src": "video B 2:19-3:16",
+   "date": "2026-05",
+   "place": 0.8,
+   "look": 0.7,
+   "note": "main hall of the public market: white sign bands with purple, dark brown gable roof, open stalls, blue tarps"
+  },
+  {
+   "id": 21956,
+   "floors": 1,
+   "lower": {
+    "mat": "concrete",
+    "color": "#cfc9bb"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#8f4b3a",
+    "mat": "sheet"
+   },
+   "ground": "open",
+   "state": "worn",
+   "shop": "market pavilion",
+   "src": "video B 2:50-3:00",
+   "date": "2026-05",
+   "place": 0.6,
+   "look": 0.65,
+   "note": "open pavilion on columns"
+  },
+  {
+   "id": 22003,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e9e9e6"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#3f7f5a",
+    "mat": "sheet"
+   },
+   "ground": "office",
+   "doors": 1,
+   "extras": [
+    "steps"
+   ],
+   "state": "fresh",
+   "shop": "guard booth",
+   "src": "video B 2:19-2:50",
+   "date": "2026-05",
+   "place": 0.9,
+   "look": 0.85,
+   "note": "small white booth with blue band, green hip roof"
+  },
+  {
+   "id": 22017,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c9c9c4"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#c9c9c4"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#c9c9c4",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 4,
+   "windows": "sliding glass",
+   "extras": [
+    "balcony",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "general merchandise, rice",
+   "src": "video B 3:08-3:16",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.7,
+   "note": "two storeys plus a mezzanine band, so three rows of openings"
+  },
+  {
+   "id": 22015,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d9cfba"
+   },
+   "upper": {
+    "mat": "sheet",
+    "color": "#d9cfba"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "extras": [
+    "canopy strip",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "bakery",
+   "src": "video B 3:08-3:16",
+   "date": "2026-05",
+   "place": 0.6,
+   "look": 0.6,
+   "note": "beige siding upstairs, red canopy"
+  },
+  {
+   "id": 22035,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#eceae4"
+   },
+   "upper": {
+    "mat": "glass",
+    "color": "#3a4650"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#eceae4",
+    "mat": "concrete"
+   },
+   "ground": "office",
+   "doors": 4,
+   "windows": "sliding glass",
+   "extras": [
+    "sign over door",
+    "steps"
+   ],
+   "state": "fresh",
+   "shop": "bank",
+   "src": "video B 3:30-3:37",
+   "date": "2026-05",
+   "place": 0.95,
+   "look": 0.88,
+   "note": "white plaster, peach-brown pillars #b98468, chamfered corner, four grey roller shutters, green sign band, dark glass band upstairs, railing"
+  },
+  {
+   "id": 22040,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#ebe9e2"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#ebe9e2",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "extras": [
+    "gate",
+    "canopy strip",
+    "steps",
+    "sign over door"
+   ],
+   "state": "fresh",
+   "shop": "mobile phones",
+   "src": "video B 3:30-3:58",
+   "date": "2026-05",
+   "place": 0.85,
+   "look": 0.8,
+   "note": "black steel gate under a white canopy, mosaic-tiled pillar"
+  },
+  {
+   "id": 22058,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#7a2f35"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#7a2f35"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#8f8a80",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "extras": [
+    "upper floor sticks out",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "phone repair and small shops",
+   "src": "video B 3:30-3:58",
+   "date": "2026-05",
+   "place": 0.85,
+   "look": 0.8,
+   "note": "maroon front, long bare grey concrete side wall"
+  },
+  {
+   "id": 21942,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c9c4b6"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#4a332c"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#7d4a3e",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 3,
+   "windows": "capiz sliding",
+   "extras": [
+    "canopy strip",
+    "fabric awning",
+    "upper floor sticks out"
+   ],
+   "state": "old",
+   "shop": "fruit and general store",
+   "src": "video B 0:39-0:50, 26:45, 28:57",
+   "date": "2026-05",
+   "place": 0.97,
+   "look": 0.92,
+   "note": "old timber corner house: dark brown board upper floor with capiz sliding windows, two-tier rust-red corrugated roof, red scalloped canopy strip with blue tarps, open fruit stalls"
+  },
+  {
+   "id": 21966,
+   "floors": 2,
+   "lower": {
+    "mat": "sheet",
+    "color": "#3c4654"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#a39e95"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "open frames",
+   "extras": [
+    "balcony",
+    "gate",
+    "canopy strip",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "restaurant",
+   "src": "video B 0:36-0:45, 26:55",
+   "date": "2026-05",
+   "place": 0.65,
+   "look": 0.75,
+   "note": "dark blue-grey ribbed steel gates under a dark brown canopy, grey plaster above with a rounded opening; beside it a low part with a rusty sheet roof #a5583a"
+  },
+  {
+   "id": 21962,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d6d2c6"
+   },
+   "upper": {
+    "mat": "concrete",
+    "color": "#a9a59b"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#a9a59b",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 4,
+   "extras": [
+    "gate",
+    "planters",
+    "fabric awning",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "small shops, garage",
+   "src": "video B 0:25-0:36, 26:55-27:07",
+   "date": "2026-05",
+   "place": 0.65,
+   "look": 0.75,
+   "note": "several fronts on one footprint: green folding door with green awning; maroon roller shutter; wide grey steel gate under a white curved lattice; black gate with plants under a beam; white planter boxes along the pavement; bare stained concrete two-storey behind"
+  },
+  {
+   "id": 21969,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e9e2cf"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e6d9b4"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#e6d9b4",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 4,
+   "windows": "steel casement",
+   "extras": [
+    "balcony",
+    "canopy strip",
+    "planters",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "drugstore, bakery cafe",
+   "src": "video B 0:12-0:25, 27:07-27:20",
+   "date": "2026-05",
+   "place": 0.65,
+   "look": 0.78,
+   "note": "west part: white balustrade balcony and stone-clad upper wall over a lime-green shutter; east part: white shop front with black canopy, rounded yellow-cream balcony above; brown plaster bay between"
+  },
+  {
+   "id": 21994,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#a09c94"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#a09c94"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#8f9aa3",
+    "mat": "sheet"
+   },
+   "ground": "office",
+   "doors": 2,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "air conditioners",
+    "sign over door",
+    "steps"
+   ],
+   "state": "worn",
+   "shop": "bank",
+   "src": "video B 0:04, 27:25-27:35, 41:55-42:02",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.85,
+   "note": "street corner: rough grey plaster, metal panel parapet and grey-blue band, dark steel windows; on General Luna side a white grid window, one air conditioner and a ramp"
+  },
+  {
+   "id": 21997,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#a09c94"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#a09c94"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#8f9aa3",
+    "mat": "sheet"
+   },
+   "ground": "office",
+   "windows": "steel casement",
+   "state": "worn",
+   "shop": "bank (same building as 21994)",
+   "src": "video B 27:25-27:35, 41:55",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.8
+  },
+  {
+   "id": 21998,
+   "floors": 4,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e9e7e0"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e9e7e0"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#7a2b2b",
+    "mat": "sheet"
+   },
+   "ground": "office",
+   "doors": 4,
+   "windows": "steel casement",
+   "extras": [
+    "balcony",
+    "sign over door",
+    "air conditioners",
+    "roof deck"
+   ],
+   "state": "worn",
+   "shop": "finance office",
+   "src": "video B 0:04, 27:13-27:41, 41:41-41:48",
+   "date": "2026-05",
+   "place": 0.9,
+   "look": 0.88,
+   "note": "street corner: three storeys plus a set-back fourth with a dark red roof, rounded corner balconies, large steel windows, blue and white sign band, blue base, grey shutters; long bare grey concrete east side wall with meters"
+  },
+  {
+   "id": 21995,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c8c8c4"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e9e9e6"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#e9e9e6",
+    "mat": "concrete"
+   },
+   "ground": "garage",
+   "doors": 2,
+   "windows": "sliding glass",
+   "extras": [
+    "balcony",
+    "gate",
+    "air conditioners",
+    "canopy strip"
+   ],
+   "state": "fresh",
+   "src": "video B 0:12, 27:07-27:25",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.8,
+   "note": "modern white and grey boxes, two to three storeys, dark ribbed louvre panels, black balcony railing, slate-tile cladding, grey gate; forecourt under a dark steel canopy"
+  },
+  {
+   "id": 21968,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#dfe3e6"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#dfe3e6"
+   },
+   "ground": "office",
+   "doors": 2,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "planters",
+    "air conditioners",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "law office, apartments above",
+   "src": "video B 0:31, 26:55-27:07",
+   "date": "2026-05",
+   "place": 0.6,
+   "look": 0.75,
+   "note": "white and blue-grey, grille balcony, planters with red flowers, small forecourt"
+  },
+  {
+   "id": 21972,
+   "lower": {
+    "mat": "plaster",
+    "color": "#6f6d69"
+   },
+   "ground": "blank wall",
+   "windows": "none",
+   "extras": [
+    "fence"
+   ],
+   "state": "old",
+   "src": "video B 0:36-0:41, 26:55",
+   "date": "2026-05",
+   "place": 0.55,
+   "look": 0.7,
+   "note": "tall windowless dark grey stained plaster wall to the street; stained cream side wall with white boards above it"
+  },
+  {
+   "id": 22020,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d8cdb0"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d8cdb0"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#8f8b82",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 4,
+   "bays": 6,
+   "windows": "steel casement",
+   "extras": [
+    "balcony",
+    "canopy strip"
+   ],
+   "state": "worn",
+   "shop": "closed",
+   "src": "video B 27:25-27:41, 41:34-41:48",
+   "date": "2026-05",
+   "place": 0.9,
+   "look": 0.88,
+   "note": "street corner: beige, maroon balustrade band #7a2f3a and white lattice upstairs, long steel windows, wide flat overhanging roof, arcade pillars, pink folding doors, closed; the back half on the lane way817 is a different house: two-storey white, gable to the lane side, bellied white grille balcony on a maroon-tiled ledge #7a2f35, jalousie windows, white wave-top fence (17:20-17:41)"
+  },
+  {
+   "id": 22000,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#a3182a"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#a3182a",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "sliding glass",
+   "grilles": true,
+   "extras": [
+    "sign over door",
+    "steps"
+   ],
+   "state": "fresh",
+   "shop": "fried chicken restaurant",
+   "src": "video B 27:47, 41:55",
+   "date": "2026-05",
+   "place": 0.9,
+   "look": 0.88,
+   "note": "street corner: bright red all over, red mesh grilles, raised tiled forecourt"
+  },
+  {
+   "id": 20578,
+   "floors": 3,
+   "lower": {
+    "mat": "tiles",
+    "color": "#8a6a52"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d9cdb4"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#9a958a",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "sliding glass",
+   "extras": [
+    "balcony",
+    "roof deck",
+    "sign over door"
+   ],
+   "state": "fresh",
+   "shop": "vet clinic, laundry",
+   "src": "video B 27:47",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.8,
+   "note": "beige with brown stone cladding and blue glass; long bare grey concrete south side wall"
+  },
+  {
+   "id": 21996,
+   "ground": "open",
+   "extras": [
+    "fence"
+   ],
+   "state": "empty lot",
+   "src": "video B 27:53-28:05, 42:02-42:09",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.85,
+   "note": "no building today: empty lot with plants, rubble and small trees"
+  },
+  {
+   "id": 21967,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#dccfae"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#e6e0cf"
+   },
+   "ground": "home",
+   "doors": 1,
+   "bays": 3,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "upper floor sticks out",
+    "gutter"
+   ],
+   "state": "worn",
+   "src": "video B 27:53-27:59, 42:02-42:09",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.8,
+   "note": "concrete vent blocks in the ground-floor wall, bellied window grilles, green eaves and corrugated canopy strip; behind it a yellow part with white lattice balcony and green roof"
+  },
+  {
+   "id": 21943,
+   "floors": 2,
+   "lower": {
+    "mat": "boards",
+    "color": "#4a3c32"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#4a3c32"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#6b5a4e",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "windows": "capiz sliding",
+   "extras": [
+    "planters"
+   ],
+   "state": "old",
+   "src": "video B 30:20-30:27",
+   "date": "2026-05",
+   "place": 0.55,
+   "look": 0.7,
+   "note": "small dark timber house, white gable, white panel, climbing vines"
+  },
+  {
+   "id": 21939,
+   "floors": 2,
+   "lower": {
+    "mat": "boards",
+    "color": "#5b4636"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#5b4636"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#6e4a3d",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 5,
+   "bays": 8,
+   "windows": "capiz sliding",
+   "extras": [
+    "canopy strip",
+    "upper floor sticks out",
+    "sign over door"
+   ],
+   "state": "old",
+   "shop": "small shops",
+   "src": "video B 30:27-30:44",
+   "date": "2026-05",
+   "place": 0.65,
+   "look": 0.8,
+   "note": "long brown timber row; capiz sliding windows in yellow frames with some coloured glass, rusty canopy, dark red fascia"
+  },
+  {
+   "id": 21940,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#ead9cf"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#ead9cf"
+   },
+   "ground": "shops",
+   "doors": 1,
+   "bays": 2,
+   "extras": [
+    "canopy strip"
+   ],
+   "state": "worn",
+   "src": "video B 30:44-30:52",
+   "date": "2026-05",
+   "place": 0.6,
+   "look": 0.7,
+   "note": "small cream-pink house, white roller shutter, red corrugated canopy"
+  },
+  {
+   "id": 21890,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e2d9c2"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e2d9c2"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#a8322e",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "bays": 2,
+   "windows": "steel casement",
+   "extras": [
+    "balcony",
+    "planters"
+   ],
+   "state": "worn",
+   "src": "video B 30:02-30:20",
+   "date": "2026-05",
+   "place": 0.6,
+   "look": 0.7,
+   "note": "cream, open balconies with plants, red sheet parapet; may share the front with 21919"
+  },
+  {
+   "id": 21893,
+   "floors": 1,
+   "lower": {
+    "mat": "sheet",
+    "color": "#4a4640"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8a5038",
+    "mat": "sheet"
+   },
+   "ground": "garage",
+   "doors": 1,
+   "windows": "open frames",
+   "extras": [
+    "fence"
+   ],
+   "state": "old",
+   "shop": "workshop",
+   "src": "video B 30:20-30:27",
+   "date": "2026-05",
+   "place": 0.65,
+   "look": 0.75,
+   "note": "dark shed with wire-mesh front and rusty roof"
+  },
+  {
+   "id": 21894,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#b9b9b2"
+   },
+   "upper": {
+    "mat": "sheet",
+    "color": "#8fb5a0"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8fb5a0",
+    "mat": "sheet"
+   },
+   "ground": "garage",
+   "doors": 2,
+   "extras": [
+    "canopy strip",
+    "parking forecourt"
+   ],
+   "state": "worn",
+   "src": "video B 30:27-30:44",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.75,
+   "note": "tall building with a big light-green corrugated sheet side wall, green canopy, truck forecourt; seems to run over 21885 too"
+  },
+  {
+   "id": 21887,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c4c4c0"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#c4c4c0"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#c4c4c0",
+    "mat": "concrete"
+   },
+   "ground": "office",
+   "doors": 2,
+   "windows": "sliding glass",
+   "extras": [
+    "sign over door",
+    "parking forecourt"
+   ],
+   "state": "worn",
+   "shop": "diagnostic laboratory",
+   "src": "video B 30:44-30:52",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.78,
+   "note": "set back behind a concrete parking apron, grey shutters, stained white side wall with sign boards"
+  },
+  {
+   "id": 21884,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d5d2c8"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d5d2c8"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#7a7468",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "extras": [
+    "upper floor sticks out",
+    "sign over door"
+   ],
+   "state": "old",
+   "src": "video B 30:52-31:05",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.7,
+   "note": "white stained plaster, overhanging eaves, painted boards on the wall"
+  },
+  {
+   "id": 20373,
+   "ground": "home",
+   "windows": "none",
+   "extras": [
+    "fence"
+   ],
+   "src": "video B 31:12",
+   "date": "2026-05",
+   "place": 0.8,
+   "look": 0.4,
+   "note": "house itself hidden behind a big tree; concrete-post lattice fence on the street"
+  },
+  {
+   "id": 20371,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d9cdb8"
+   },
+   "upper": {
+    "mat": "tiles",
+    "color": "#a0624a"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "bays": 3,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "gate",
+    "canopy strip",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "hardware",
+   "src": "video B 31:15-31:25",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.8,
+   "note": "brick-look tiles upstairs with white bellied grilles, maroon steel gate"
+  },
+  {
+   "id": 20377,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e8cfb0"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e8cfb0"
+   },
+   "ground": "home",
+   "doors": 1,
+   "bays": 3,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "upper floor sticks out",
+    "canopy strip",
+    "gate"
+   ],
+   "state": "worn",
+   "src": "video B 31:20-31:32",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.82,
+   "note": "peach and cream, white bellied grilles, pink folding gate, maroon canopy"
+  },
+  {
+   "id": 20375,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e3dbc4"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e3dbc4"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 3,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "pottery and housewares",
+   "src": "video B 31:28-31:42",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.8,
+   "note": "teal bellied grilles, maroon canopy edge, green posts and doors"
+  },
+  {
+   "id": 20402,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d9c48a"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d9c48a"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#d9c48a",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 4,
+   "bays": 4,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "canopy strip",
+    "air conditioners",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "electrical and hardware",
+   "src": "video B 31:42-31:54",
+   "date": "2026-05",
+   "place": 0.85,
+   "look": 0.85,
+   "note": "street corner: yellow-cream, balconies, maroon canopy, roller shutters"
+  },
+  {
+   "id": 21944,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e6e4dc"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#e6e4dc",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "none",
+   "extras": [
+    "canopy strip",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "clothes",
+   "src": "video B 31:12-31:20",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.75,
+   "note": "white parapet band with maroon edge, fully open shop front"
+  },
+  {
+   "id": 20403,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#ebe9e2"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#ebe9e2"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#a83a32",
+    "mat": "sheet"
+   },
+   "ground": "office",
+   "doors": 1,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "law office",
+   "src": "video B 31:28-31:36",
+   "date": "2026-05",
+   "place": 0.6,
+   "look": 0.7,
+   "note": "white, lattice window, green sign boards"
+  },
+  {
+   "id": 20401,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c9c9c5"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#dcdcd8"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#9a5a48",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "sliding glass",
+   "extras": [
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "motorcycle shop",
+   "src": "video B 31:36-31:45",
+   "date": "2026-05",
+   "place": 0.65,
+   "look": 0.72,
+   "note": "grey-white with a brick parapet, red sign board"
+  },
+  {
+   "id": 20555,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e6e4dc"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#6e4e3a"
+   },
+   "ground": "shops",
+   "windows": "steel casement",
+   "extras": [
+    "balcony",
+    "upper floor sticks out"
+   ],
+   "state": "worn",
+   "src": "video B 31:45-31:54",
+   "date": "2026-05",
+   "place": 0.6,
+   "look": 0.68,
+   "note": "street corner: white with a brown timber balcony and brown eaves"
+  },
+  {
+   "id": 20558,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e4e2da"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#3f7f5a",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "windows": "none",
+   "extras": [
+    "sign over door",
+    "canopy strip"
+   ],
+   "state": "worn",
+   "shop": "general merchandise",
+   "src": "video B 31:54-32:05",
+   "date": "2026-05",
+   "place": 0.85,
+   "look": 0.82,
+   "note": "street corner: one storey, white, green hip roof, maroon sign band; a tall blackened concrete wall stands behind it"
+  },
+  {
+   "id": 20557,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#a8636b"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#a8636b"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#4c7d5c",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 1,
+   "bays": 3,
+   "windows": "jalousie",
+   "extras": [
+    "balcony"
+   ],
+   "state": "worn",
+   "src": "video B 32:03-32:12",
+   "date": "2026-05",
+   "place": 0.8,
+   "look": 0.82,
+   "note": "dull pink-maroon, white lattice balustrade, green roof edge"
+  },
+  {
+   "id": 20577,
+   "floors": 2,
+   "lower": {
+    "mat": "sheet",
+    "color": "#4f9a98"
+   },
+   "upper": {
+    "mat": "sheet",
+    "color": "#8a7a68"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8a5a48",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 1,
+   "windows": "open frames",
+   "extras": [
+    "gate"
+   ],
+   "state": "old",
+   "src": "video B 32:10-32:18",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.75,
+   "note": "teal corrugated gate, shabby corrugated-iron and timber house behind"
+  },
+  {
+   "id": 20567,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e2bfa0"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#7a5a42"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#b5aca0",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "wood shutters",
+   "extras": [
+    "upper floor sticks out"
+   ],
+   "state": "old",
+   "src": "video B 32:18-32:30",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.75,
+   "note": "tall, rusty white sheet side wall, brown louvred timber front, peach ground floor with roller shutters"
+  },
+  {
+   "id": 20544,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c9c8c2"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#c9c8c2"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#9a958a",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 4,
+   "bays": 4,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "general merchandise",
+   "src": "video B 31:54-32:05",
+   "date": "2026-05",
+   "place": 0.85,
+   "look": 0.83,
+   "note": "street corner: grey-white, corner balcony with lattice and black grilles, dark roller shutters"
+  },
+  {
+   "id": 20552,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e0d5bb"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e0d5bb"
+   },
+   "ground": "home",
+   "doors": 1,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "planters",
+    "canopy strip"
+   ],
+   "state": "worn",
+   "src": "video B 32:03-32:10",
+   "date": "2026-05",
+   "place": 0.6,
+   "look": 0.7,
+   "note": "cream, two or three storeys, grille balcony full of plants, dark canopy, green door"
+  },
+  {
+   "id": 20550,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c9ced2"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#8aa0b8"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8f8b84",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "bays": 3,
+   "windows": "capiz sliding",
+   "extras": [
+    "canopy strip",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "roofing sheets",
+   "src": "video B 32:08-32:16",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.82,
+   "note": "grey-blue boards, capiz sliding windows, white canopy, roller shutter"
+  },
+  {
+   "id": 20559,
+   "floors": 2,
+   "lower": {
+    "mat": "concrete",
+    "color": "#5b86a8"
+   },
+   "upper": {
+    "mat": "concrete",
+    "color": "#5b86a8"
+   },
+   "ground": "open",
+   "doors": 1,
+   "windows": "open frames",
+   "extras": [
+    "balcony",
+    "canopy strip"
+   ],
+   "state": "worn",
+   "src": "video B 32:14-32:22",
+   "date": "2026-05",
+   "place": 0.8,
+   "look": 0.8,
+   "note": "blue painted concrete, open balcony with blue-green railing, brown tile canopy, open ground floor"
+  },
+  {
+   "id": 20563,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#b08478"
+   },
+   "ground": "home",
+   "doors": 1,
+   "windows": "steel casement",
+   "extras": [
+    "fence",
+    "gate"
+   ],
+   "state": "worn",
+   "src": "video B 32:18-32:25",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.72,
+   "note": "brown and pink, maroon balustrade fence"
+  },
+  {
+   "id": 20568,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#8b8a86"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#8b8a86"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#7d7b76",
+    "mat": "concrete"
+   },
+   "ground": "home",
+   "doors": 1,
+   "bays": 3,
+   "windows": "steel casement",
+   "extras": [
+    "balcony",
+    "upper floor sticks out",
+    "fence"
+   ],
+   "state": "worn",
+   "src": "video B 32:22-32:34",
+   "date": "2026-05",
+   "place": 0.85,
+   "look": 0.83,
+   "note": "street corner: grey, white balustrade with X pattern, flat overhanging roof, dark red fence base"
+  },
+  {
+   "id": 20408,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d9d9d5"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d9d9d5"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "sliding glass",
+   "extras": [
+    "fabric awning",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "paint shop",
+   "src": "video B 32:01",
+   "date": "2026-05",
+   "place": 0.55,
+   "look": 0.65,
+   "note": "white and grey, green-yellow awning; seen looking up the street"
+  },
+  {
+   "id": 20400,
+   "floors": 2,
+   "lower": {
+    "mat": "boards",
+    "color": "#4b3f36"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#4b3f36"
+   },
+   "ground": "home",
+   "extras": [
+    "planters"
+   ],
+   "state": "old",
+   "src": "video B 32:01",
+   "date": "2026-05",
+   "place": 0.5,
+   "look": 0.55,
+   "note": "dark shabby timber with plants; seen looking up the street"
+  },
+  {
+   "id": 20582,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#3f6fae"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#3f7f5a",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "none",
+   "state": "worn",
+   "shop": "warehouse shop",
+   "src": "video B 32:34-32:45",
+   "date": "2026-05",
+   "place": 0.9,
+   "look": 0.85,
+   "note": "street corner: one high storey, blue with pink, yellow and orange blocks, green sheet roof"
+  },
+  {
+   "id": 20590,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d9d9d4"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d9d9d4"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#d9d9d4",
+    "mat": "concrete"
+   },
+   "ground": "home",
+   "bays": 3,
+   "windows": "steel casement",
+   "extras": [
+    "balcony",
+    "fence",
+    "gate"
+   ],
+   "state": "worn",
+   "src": "video B 32:45-33:10",
+   "date": "2026-05",
+   "place": 0.85,
+   "look": 0.85,
+   "note": "ornate grey-white house: rounded balconies with black railings, tall arched window, fence and gate"
+  },
+  {
+   "id": 20592,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d9b85a"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8f8b84",
+    "mat": "sheet"
+   },
+   "ground": "garage",
+   "doors": 1,
+   "windows": "none",
+   "state": "worn",
+   "src": "video B 33:10",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.7,
+   "note": "low yellow garage or shop with a sheet roof, tree beside it"
+  },
+  {
+   "id": 20700,
+   "floors": 4,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e0d3b4"
+   },
+   "upper": {
+    "mat": "sheet",
+    "color": "#a65a5e"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#8f8b84",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 1,
+   "windows": "steel casement",
+   "extras": [
+    "balcony",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "snacks",
+   "src": "video B 33:10-41:05",
+   "date": "2026-05",
+   "place": 0.8,
+   "look": 0.82,
+   "note": "tall and narrow: dull red-pink sheet side wall, cream rounded balconies in front"
+  },
+  {
+   "id": 20699,
+   "floors": 3,
+   "lower": {
+    "mat": "stone",
+    "color": "#a58f78"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e2d8c0"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "fabric awning",
+    "air conditioners"
+   ],
+   "state": "worn",
+   "src": "video B 33:10-41:05",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.78,
+   "note": "cream with a stone band and brown boards, dark awning"
+  },
+  {
+   "id": 20697,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d8cbb0"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#3f7f5a",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 1,
+   "windows": "none",
+   "extras": [
+    "fabric awning"
+   ],
+   "state": "worn",
+   "shop": "snacks",
+   "src": "video B 41:05",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.78,
+   "note": "low, green roof, red and white striped awning, brown door"
+  },
+  {
+   "id": 20702,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c9dfb0"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#3f7f5a",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 1,
+   "windows": "steel casement",
+   "extras": [
+    "fence",
+    "gate"
+   ],
+   "state": "worn",
+   "src": "video B 41:05-41:27",
+   "date": "2026-05",
+   "place": 0.85,
+   "look": 0.83,
+   "note": "street corner: bungalow behind a light-green concrete fence with swooping top and steel spikes, yellow-green gate, bougainvillea"
+  },
+  {
+   "id": 20701,
+   "floors": 4,
+   "lower": {
+    "mat": "concrete",
+    "color": "#a5a29a"
+   },
+   "upper": {
+    "mat": "concrete",
+    "color": "#a5a29a"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#3f7f5a",
+    "mat": "sheet"
+   },
+   "windows": "sliding glass",
+   "state": "worn",
+   "src": "video B 41:13-41:27",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.72,
+   "note": "tall bare grey concrete side wall, blue glass windows, green roof"
+  },
+  {
+   "id": 20575,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c9c7c0"
+   },
+   "ground": "shops",
+   "doors": 4,
+   "windows": "none",
+   "extras": [
+    "fabric awning"
+   ],
+   "state": "worn",
+   "shop": "snacks",
+   "src": "video B 32:34-32:50",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.75,
+   "note": "low row with grey roller shutters and red-white awnings, stalls in front"
+  },
+  {
+   "id": 20581,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d5d2c8"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d5d2c8"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "extras": [
+    "fabric awning"
+   ],
+   "state": "worn",
+   "shop": "snacks",
+   "src": "video B 32:50-33:10",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.7,
+   "note": "blue and white canopies in front; two-storey part with white eaves behind"
+  },
+  {
+   "id": 20580,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#6fae98"
+   },
+   "ground": "home",
+   "doors": 1,
+   "bays": 2,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "gate"
+   ],
+   "state": "worn",
+   "src": "video B 33:10-41:05",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.78,
+   "note": "green-teal plaster, dark green steel gate, bellied green grilles; upper storey set back or partial"
+  },
+  {
+   "id": 20698,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d8cbb0"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#d5c7a8"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#5a4a40",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 4,
+   "bays": 4,
+   "windows": "wood shutters",
+   "extras": [
+    "fabric awning",
+    "upper floor sticks out"
+   ],
+   "state": "old",
+   "shop": "snacks",
+   "src": "video B 41:05-41:20",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.75,
+   "note": "street corner: worn cream boards upstairs, dark eaves, blue tarps"
+  },
+  {
+   "id": 20720,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e3dccb"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e3dccb"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#e3dccb",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "windows": "sliding glass",
+   "extras": [
+    "balcony",
+    "canopy strip",
+    "planters",
+    "sign over door"
+   ],
+   "state": "fresh",
+   "shop": "restaurant",
+   "src": "video B 41:13-41:27",
+   "date": "2026-05",
+   "place": 0.85,
+   "look": 0.84,
+   "note": "street corner: cream, dark ribbon windows, white scalloped canopy; same building seems to cover 20718"
+  },
+  {
+   "id": 22045,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d9d5c9"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d9a7a0"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#7a7468",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 4,
+   "windows": "none",
+   "extras": [
+    "canopy strip"
+   ],
+   "state": "old",
+   "shop": "snack stalls",
+   "src": "video B 41:13-41:34",
+   "date": "2026-05",
+   "place": 0.85,
+   "look": 0.8,
+   "note": "street corner: tall single-storey hall, stained white panel wall, pink upper front, curved ribbed rusty-green canopy"
+  },
+  {
+   "id": 22025,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d8cdb0"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8f8b84",
+    "mat": "sheet"
+   },
+   "ground": "blank wall",
+   "windows": "steel casement",
+   "state": "old",
+   "src": "video B 41:27-41:34",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.75,
+   "note": "long stained cream wall with steel windows, runs on from 22045; from the lane way817 its back is a tall pinkish-white plaster hall with maroon and green eave edges, weedy lot in front (17:14-17:24)"
+  },
+  {
+   "id": 20579,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d9cfc0"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "windows": "none",
+   "extras": [
+    "canopy strip",
+    "gate",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "beauty and nail salons",
+   "src": "video B 41:27-41:41",
+   "date": "2026-05",
+   "place": 0.5,
+   "look": 0.65,
+   "note": "row of low shops over footprints 20579, 22023, 22022: maroon roof edge, canopies, black gate with scrollwork"
+  },
+  {
+   "id": 22105,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#dd8a5c"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#dd8a5c"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#8a3c3c",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 6,
+   "bays": 5,
+   "windows": "sliding glass",
+   "extras": [
+    "balcony",
+    "roof deck",
+    "canopy strip",
+    "sign over door",
+    "air conditioners"
+   ],
+   "state": "worn",
+   "shop": "cake shop and bakery, bags",
+   "src": "video B 5:18-5:45",
+   "date": "2026-05",
+   "place": 0.95,
+   "look": 0.92,
+   "note": "street corner: orange with turquoise-green bands #3fb096, maroon balcony parapets #8a3c3c, rounded corner, blue glass, green roller shutters; set-back roof deck with maroon pergola"
+  },
+  {
+   "id": 22109,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d8b04a"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#6d665c"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "none",
+   "extras": [
+    "air conditioners",
+    "planters",
+    "sign over door"
+   ],
+   "state": "old",
+   "shop": "food shop",
+   "src": "video B 5:39",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.7,
+   "note": "dark old upper wall covered with plants, yellow ground wall with a lime-green door"
+  },
+  {
+   "id": 22063,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d5d4cf"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#d5d4cf",
+    "mat": "concrete"
+   },
+   "ground": "office",
+   "doors": 1,
+   "windows": "sliding glass",
+   "extras": [
+    "canopy strip",
+    "steps",
+    "air conditioners"
+   ],
+   "state": "worn",
+   "src": "video B 5:18-5:28",
+   "date": "2026-05",
+   "place": 0.8,
+   "look": 0.78,
+   "note": "street corner: high single storey, light panel canopy on black tiled pillars, raised grey concrete plinth about 1 m high with steel railing and steps"
+  },
+  {
+   "id": 22074,
+   "floors": 3,
+   "lower": {
+    "mat": "glass",
+    "color": "#a9adaf"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#efefec"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#3a3a3c",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 5,
+   "windows": "sliding glass",
+   "extras": [
+    "balcony",
+    "planters",
+    "upper floor sticks out",
+    "sign over door",
+    "air conditioners"
+   ],
+   "state": "fresh",
+   "shop": "restaurant upstairs, clinic, optical shop, food",
+   "src": "video B 5:18-6:08",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.92,
+   "note": "street corner, new: black steel frame, white slab edges, horizontal steel railings on two open balcony levels on both streets, brown wood-look ceilings, grey roller shutters; front on J. P. Rizal about 20 m, far larger than this 33 m2 footprint"
+  },
+  {
+   "id": 22073,
+   "floors": 4,
+   "lower": {
+    "mat": "plaster",
+    "color": "#dcd3b8"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#dcd3b8"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#4a4a4c",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "windows": "sliding glass",
+   "state": "worn",
+   "src": "video B 5:46-5:53",
+   "date": "2026-05",
+   "place": 0.6,
+   "look": 0.7,
+   "note": "tall, cream blank side wall to the south, curved blue-green glass corner bay, dark top"
+  },
+  {
+   "id": 22062,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d9d9d5"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d9d9d5"
+   },
+   "ground": "shops",
+   "state": "worn",
+   "src": "video B 5:46-5:53",
+   "date": "2026-05",
+   "place": 0.5,
+   "look": 0.5,
+   "note": "white, seen at a slant between 22073 and 22061"
+  },
+  {
+   "id": 22119,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c9c9c4"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#c9c9c4"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#8f8b82",
+    "mat": "concrete"
+   },
+   "ground": "home",
+   "doors": 2,
+   "bays": 3,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "upper floor sticks out"
+   ],
+   "state": "worn",
+   "src": "video B 6:00-6:14",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.8,
+   "note": "grey-white, projecting bellied grilles with laundry, dark folding doors"
+  },
+  {
+   "id": 22136,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c25a5a"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#c25a5a"
+   },
+   "ground": "shops",
+   "doors": 1,
+   "bays": 1,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "fabric awning",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "mobile phones",
+   "src": "video B 6:00-6:14",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.78,
+   "note": "narrow and tall, red-pink, bellied grilles, green awnings and fascia; three or four storeys"
+  },
+  {
+   "id": 22147,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e4e2da"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e4e2da"
+   },
+   "ground": "shops",
+   "doors": 1,
+   "extras": [
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "appliance and air-conditioner repair",
+   "src": "video B 6:08-6:21, 9:26",
+   "date": "2026-05",
+   "place": 0.65,
+   "look": 0.7,
+   "note": "white with blue and yellow sign boards, two or three storeys; salmon-pink blank side wall seen from the NW"
+  },
+  {
+   "id": 22151,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#dfe0de"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8f8b84",
+    "mat": "sheet"
+   },
+   "ground": "garage",
+   "doors": 2,
+   "windows": "none",
+   "extras": [
+    "gate"
+   ],
+   "state": "worn",
+   "shop": "workshop",
+   "src": "video B 6:14-6:36, 9:26",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.8,
+   "note": "long and low, white and blue #3d4c80, blue folding gates; white two-storey tower at its NW end with a dark hip roof and blue edges"
+  },
+  {
+   "id": 22163,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#ddd3ba"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#ddd3ba"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8a5038",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "windows": "steel casement",
+   "extras": [
+    "fence"
+   ],
+   "state": "old",
+   "src": "video B 6:45-9:53",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.75,
+   "note": "old cream house set back, arched white windows, rusty roof edge, overgrown yard behind an old stained plaster wall with curved swoops, pillars and rusty spiked iron fence; snack stalls in front of the wall"
+  },
+  {
+   "id": 22175,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#8fd6b4"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#8fd6b4"
+   },
+   "ground": "shops",
+   "windows": "none",
+   "extras": [
+    "fabric awning"
+   ],
+   "state": "worn",
+   "shop": "stalls: clothes, shoes, phone goods",
+   "src": "video B 9:39-10:07",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.72,
+   "note": "light green with a big blank side wall, two or three storeys; stalls under blue and orange tarps all along the front"
+  },
+  {
+   "id": 22188,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e9e7e0"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e9e7e0"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "bays": 2,
+   "windows": "jalousie",
+   "extras": [
+    "balcony",
+    "fabric awning",
+    "fence",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "computer and printing",
+   "src": "video B 10:10-10:16",
+   "date": "2026-05",
+   "place": 0.8,
+   "look": 0.83,
+   "note": "white railing on a grey balcony, scalloped pink and white awning, brown door, white roller shutter, metal mesh fence with hedge"
+  },
+  {
+   "id": 22189,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d3d1c9"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d3d1c9"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8f8b84",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "windows": "open frames",
+   "extras": [
+    "balcony",
+    "planters"
+   ],
+   "state": "old",
+   "src": "video B 10:10-10:19",
+   "date": "2026-05",
+   "place": 0.9,
+   "look": 0.87,
+   "note": "street corner: big round arches on the ground-floor porch, maroon balustrades on both levels, pot plants, upper terrace under a sheet roof with laundry, dark red inner wall"
+  },
+  {
+   "id": 22106,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e4e2da"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e4e2da"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#8f8b84",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "state": "worn",
+   "src": "video B 6:07",
+   "date": "2026-05",
+   "place": 0.5,
+   "look": 0.6,
+   "note": "small white gable house with laundry, low sheds with a pink tarp in front"
+  },
+  {
+   "id": 22108,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e3dbc4"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#7a2f35",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 1,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "gate"
+   ],
+   "state": "worn",
+   "shop": "snacks",
+   "src": "video B 6:07-6:21",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.78,
+   "note": "cream, maroon roof edge, blue corrugated gate, white grid window"
+  },
+  {
+   "id": 22150,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#efeee8"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#efeee8",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "bays": 3,
+   "windows": "sliding glass",
+   "extras": [
+    "sign over door"
+   ],
+   "state": "fresh",
+   "shop": "food hall",
+   "src": "video B 6:36-6:44, 9:26",
+   "date": "2026-05",
+   "place": 0.9,
+   "look": 0.84,
+   "note": "street corner: white, dark-framed windows, brown wood-look base; small open shop with roller shutter at the corner end; two-storey part behind with a blue-green sheet gable"
+  },
+  {
+   "id": 22174,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c4c0b4"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#9a958a",
+    "mat": "concrete"
+   },
+   "ground": "home",
+   "extras": [
+    "fence"
+   ],
+   "state": "old",
+   "src": "video B 10:10-10:12",
+   "date": "2026-05",
+   "place": 0.65,
+   "look": 0.62,
+   "note": "low, flat grey porch roof behind a bamboo fence under mango and palm trees"
+  },
+  {
+   "id": 22320,
+   "floors": 1,
+   "lower": {
+    "mat": "sheet",
+    "color": "#5a544c"
+   },
+   "roof": {
+    "form": "shed",
+    "color": "#5a544c",
+    "mat": "sheet"
+   },
+   "ground": "open",
+   "extras": [
+    "fence"
+   ],
+   "state": "worn",
+   "shop": "food stalls",
+   "src": "video B 11:18-11:22, 12:54",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.72,
+   "note": "street corner: low dark sheet-roofed food stalls; along Paterno a 2 m wall with a bright mural; behind it a big light-grey hall with a sheet gable"
+  },
+  {
+   "id": 22318,
+   "floors": 2,
+   "lower": {
+    "mat": "boards",
+    "color": "#6a4c38"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#e6e0cf"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#7a7468",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 6,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "canopy strip",
+    "upper floor sticks out",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "bar, travel office",
+   "src": "video B 11:12-11:22, 12:48-13:06",
+   "date": "2026-05",
+   "place": 0.95,
+   "look": 0.9,
+   "note": "street corner: stained wood planks on the ground floor, dull-pink plaster on the J. P. Rizal side, cream vertical boards above, brown casements, corner balcony with white grilles, brown canopy strip; broken-tile pavement"
+  },
+  {
+   "id": 22316,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e9e7e0"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#4a372b"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#6e655c",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "bays": 4,
+   "windows": "wood shutters",
+   "extras": [
+    "balcony",
+    "fabric awning",
+    "planters",
+    "sign over door"
+   ],
+   "state": "fresh",
+   "shop": "restaurant in an old house",
+   "src": "video B 13:00-13:12, 13:30",
+   "date": "2026-05",
+   "place": 0.9,
+   "look": 0.88,
+   "note": "white plaster ground with blue railings, dark timber upper floor with white louvre shutters, blue corrugated awning, pot plants and tables outside"
+  },
+  {
+   "id": 20991,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#eeeeea"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#eeeeea"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#eeeeea",
+    "mat": "concrete"
+   },
+   "ground": "office",
+   "doors": 1,
+   "bays": 2,
+   "windows": "sliding glass",
+   "extras": [
+    "fence",
+    "air conditioners",
+    "sign over door",
+    "upper floor sticks out"
+   ],
+   "state": "fresh",
+   "shop": "cable television office",
+   "src": "video B 13:36-13:52",
+   "date": "2026-05",
+   "place": 0.9,
+   "look": 0.87,
+   "note": "street corner: white with a mural of pink and yellow triangles, box window in a maroon frame, blue glass, slate cladding, fence with maroon pillars"
+  },
+  {
+   "id": 20992,
+   "floors": 1,
+   "roof": {
+    "form": "shed",
+    "color": "#cfd6d4",
+    "mat": "sheet"
+   },
+   "ground": "garage",
+   "doors": 2,
+   "windows": "none",
+   "extras": [
+    "gate"
+   ],
+   "state": "fresh",
+   "src": "video B 13:36-13:45",
+   "date": "2026-05",
+   "place": 0.6,
+   "look": 0.75,
+   "note": "carport with translucent roof, maroon pillars and yellow gates on the Paterno side, belongs to 20991"
+  },
+  {
+   "id": 20979,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e6d2ba"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e6d2ba"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#4c8a63",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 2,
+   "bays": 4,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "canopy strip",
+    "fence",
+    "gate",
+    "planters",
+    "air conditioners"
+   ],
+   "state": "fresh",
+   "src": "video B 13:42-14:10",
+   "date": "2026-05",
+   "place": 0.95,
+   "look": 0.9,
+   "note": "street corner: cream-peach, green eave trim, white wavy grilles in maroon frames, brick-clad balcony with white grille towards Nadera, green canopy, white ornamental fence, rust-brown folding gate"
+  },
+  {
+   "id": 20980,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#b9dd92"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#b9dd92"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#b83a35",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 1,
+   "bays": 3,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "fence",
+    "gate"
+   ],
+   "state": "worn",
+   "src": "video B 14:10-14:37",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.8,
+   "note": "light green, deep red sheet parapet band, orange balustrade, white grilles, teal plaster fence wall and gate; may run on over 20977"
+  },
+  {
+   "id": 22205,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d4d3ce"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d4d3ce"
+   },
+   "ground": "home",
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "upper floor sticks out"
+   ],
+   "state": "worn",
+   "src": "video B 10:47, 13:52-14:06",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.75,
+   "note": "several fronts on one footprint: grey-white two-storey with a long white bellied-grille balcony; brown three-storey with balconies and brown blank side wall #8f7260; low dark-roofed front with white columns"
+  },
+  {
+   "id": 22171,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#eceae5"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#eceae5"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#d5d3cd",
+    "mat": "concrete"
+   },
+   "ground": "home",
+   "windows": "sliding glass",
+   "extras": [
+    "balcony"
+   ],
+   "state": "fresh",
+   "src": "video B 10:47, 14:00-14:06",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.75,
+   "note": "modern white with black window frames"
+  },
+  {
+   "id": 22172,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e4e2da"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#5a544c",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "state": "worn",
+   "src": "video B 10:47, 14:00-14:06",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.65,
+   "note": "low white house with a dark roof"
+  },
+  {
+   "id": 22173,
+   "floors": 3,
+   "lower": {
+    "mat": "tiles",
+    "color": "#a5714f"
+   },
+   "upper": {
+    "mat": "tiles",
+    "color": "#a5714f"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#4c7d5c",
+    "mat": "concrete"
+   },
+   "ground": "office",
+   "windows": "sliding glass",
+   "extras": [
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "government service office",
+   "src": "video B 10:47, 14:00-14:06",
+   "date": "2026-05",
+   "place": 0.8,
+   "look": 0.82,
+   "note": "brown brick, green glass ribbon windows, green trims, blue and yellow sign band"
+  },
+  {
+   "id": 22167,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e2d8c0"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e2d8c0"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#4c8a63",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "windows": "steel casement",
+   "grilles": true,
+   "state": "worn",
+   "src": "video B 10:47, 14:00-14:06",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.72,
+   "note": "street corner: cream, gable to the street with green roof edge, grilled windows"
+  },
+  {
+   "id": 22169,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d9d9d5"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d9d9d5"
+   },
+   "ground": "home",
+   "extras": [
+    "fence"
+   ],
+   "state": "fresh",
+   "src": "video B 10:47",
+   "date": "2026-05",
+   "place": 0.5,
+   "look": 0.6,
+   "note": "modern white and grey with a dark louvre fence, beige gable behind"
+  },
+  {
+   "id": 20857,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c9c9c4"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#c9c9c4"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "steel casement",
+   "extras": [
+    "canopy strip"
+   ],
+   "state": "worn",
+   "src": "video B 14:58, 15:12",
+   "date": "2026-05",
+   "place": 0.85,
+   "look": 0.8,
+   "note": "street corner: grey-white, brown corrugated awning, black folding steel gates"
+  },
+  {
+   "id": 20976,
+   "floors": 4,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c2cf7a"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#62cda2"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#9a958a",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "sliding glass",
+   "extras": [
+    "roof deck",
+    "planters",
+    "sign over door"
+   ],
+   "state": "fresh",
+   "shop": "vape shop, office",
+   "src": "video B 14:58, 15:12",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.75,
+   "note": "two fronts: yellow-green four-storey with plants on a roof deck and grey ground floor; turquoise-green four-storey #62cda2 with white window bands"
+  },
+  {
+   "id": 20981,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e9e7e0"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e9e7e0"
+   },
+   "extras": [
+    "steps"
+   ],
+   "src": "video B 15:12",
+   "date": "2026-05",
+   "place": 0.5,
+   "look": 0.5
+  },
+  {
+   "id": 20854,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#4fb8a5"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#7a4238",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 4,
+   "windows": "none",
+   "extras": [
+    "fabric awning",
+    "steps"
+   ],
+   "state": "worn",
+   "shop": "small shops",
+   "src": "video B 14:58, 15:18",
+   "date": "2026-05",
+   "place": 0.9,
+   "look": 0.86,
+   "note": "street corner: turquoise-green plaster and posts, tall maroon-brown sheet parapet, green and grey roller shutters, red and grey tarps, raised concrete platform about 0.6 m with steps"
+  },
+  {
+   "id": 20844,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e9e7e0"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#a9adaf",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 1,
+   "windows": "none",
+   "extras": [
+    "air conditioners",
+    "sign over door"
+   ],
+   "state": "fresh",
+   "shop": "motorcycle dealer",
+   "src": "video B 15:24-15:32",
+   "date": "2026-05",
+   "place": 0.8,
+   "look": 0.8,
+   "note": "white with a mural, metal fascia, three wall air conditioners"
+  },
+  {
+   "id": 20847,
+   "floors": 2,
+   "lower": {
+    "mat": "concrete",
+    "color": "#a39f96"
+   },
+   "upper": {
+    "mat": "concrete",
+    "color": "#a39f96"
+   },
+   "ground": "garage",
+   "doors": 1,
+   "windows": "open frames",
+   "extras": [
+    "gate"
+   ],
+   "state": "old",
+   "src": "video B 15:28-15:36",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.75,
+   "note": "bare stained concrete, rusty gate; white gable side of a house behind"
+  },
+  {
+   "id": 20848,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e2cd86"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e2cd86"
+   },
+   "ground": "home",
+   "bays": 1,
+   "windows": "sliding glass",
+   "extras": [
+    "balcony"
+   ],
+   "state": "worn",
+   "src": "video B 15:32-15:40",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.78,
+   "note": "narrow yellow house, three or four storeys, round window"
+  },
+  {
+   "id": 20849,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#4a4744"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e6e4dc"
+   },
+   "ground": "shops",
+   "doors": 1,
+   "extras": [
+    "steps",
+    "sign over door"
+   ],
+   "state": "fresh",
+   "shop": "coffee shop",
+   "src": "video B 15:36-15:44",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.78,
+   "note": "open dark ground floor, patterned grey-brown panel band, white upper floor"
+  },
+  {
+   "id": 20832,
+   "floors": 1,
+   "lower": {
+    "mat": "tiles",
+    "color": "#7a3d38"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#5f8f62"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "extras": [
+    "fabric awning",
+    "steps"
+   ],
+   "state": "worn",
+   "src": "video B 15:44-15:50",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.72,
+   "note": "maroon brick fascia with two white arched awnings, green blocks above, raised porch"
+  },
+  {
+   "id": 20827,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e8e2d0"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e8e2d0"
+   },
+   "ground": "home",
+   "doors": 1,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "canopy strip",
+    "gate"
+   ],
+   "state": "worn",
+   "src": "video B 15:50-15:55, 16:28",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.78,
+   "note": "street corner: cream and white, ornamental white grille balcony, red tile canopy, green gate"
+  },
+  {
+   "id": 20978,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#b5b3ad"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#b5b3ad"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8a4038",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "extras": [
+    "balcony"
+   ],
+   "state": "worn",
+   "src": "video B 15:20-15:28",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.72,
+   "note": "grey, dark timber balcony, red-brown roof edge"
+  },
+  {
+   "id": 20851,
+   "floors": 4,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c08a92"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#4359a0"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#9a958a",
+    "mat": "concrete"
+   },
+   "ground": "home",
+   "doors": 1,
+   "windows": "sliding glass",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "planters"
+   ],
+   "state": "worn",
+   "src": "video B 15:24-15:36",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.8,
+   "note": "blue and dusty pink, white window frames, pink-maroon ground floor with grilles, palms and pot plants"
+  },
+  {
+   "id": 20852,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#eceae5"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#eceae5"
+   },
+   "ground": "home",
+   "doors": 1,
+   "windows": "steel casement",
+   "extras": [
+    "balcony",
+    "fence",
+    "gate"
+   ],
+   "state": "worn",
+   "src": "video B 15:32-15:40",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.76,
+   "note": "white with arches and lattice balcony, iron fence, carport beside it"
+  },
+  {
+   "id": 20846,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#8f857a"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#8f857a"
+   },
+   "ground": "shops",
+   "windows": "sliding glass",
+   "extras": [
+    "fence"
+   ],
+   "state": "worn",
+   "shop": "canteen",
+   "src": "video B 15:40-15:50",
+   "date": "2026-05",
+   "place": 0.65,
+   "look": 0.65,
+   "note": "grey-brown, blue glass, two or three storeys, yard with trees"
+  },
+  {
+   "id": 20850,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e6e4dc"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e6e4dc"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#9a958a",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "windows": "sliding glass",
+   "extras": [
+    "upper floor sticks out",
+    "fabric awning",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "mobile phones",
+   "src": "video B 15:50-16:28",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.8,
+   "note": "street corner: white, overhanging upper floors, green awning on green posts, ribbed pavement; same building as 20830"
+  },
+  {
+   "id": 20830,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e6e4dc"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e6e4dc"
+   },
+   "ground": "shops",
+   "windows": "sliding glass",
+   "state": "worn",
+   "shop": "mobile phones",
+   "src": "video B 15:50-16:28",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.75,
+   "note": "corner end of the building at 20850"
+  },
+  {
+   "id": 20828,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#b9a58c"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#8a6a50"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#7a7468",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "bays": 5,
+   "windows": "steel casement",
+   "extras": [
+    "canopy strip",
+    "planters",
+    "upper floor sticks out"
+   ],
+   "state": "worn",
+   "src": "video B 15:53-15:56, 16:32-16:40",
+   "date": "2026-05",
+   "place": 0.9,
+   "look": 0.87,
+   "note": "street corner: brown vertical boards with white-framed windows, wide overhanging roof, brown sheet awning, basket-weave brick planter wall"
+  },
+  {
+   "id": 22126,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c9c5b9"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#c9c5b9"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8a5a48",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 2,
+   "bays": 3,
+   "windows": "open frames",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "planters",
+    "canopy strip",
+    "gate"
+   ],
+   "state": "old",
+   "src": "video B 15:56, 16:28-16:36",
+   "date": "2026-05",
+   "place": 0.8,
+   "look": 0.85,
+   "note": "street corner: stained white, concrete lattice balcony with plant boxes, white vertical steel grilles, two small rusty window canopies, white folding gates; pair of poles with yellow and black bands in front"
+  },
+  {
+   "id": 22127,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c9c5b9"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#c9c5b9"
+   },
+   "ground": "home",
+   "windows": "open frames",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "planters",
+    "gate"
+   ],
+   "state": "old",
+   "src": "video B 16:32",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.78,
+   "note": "side of the same old corner house along the lane"
+  },
+  {
+   "id": 22122,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e6e4dc"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e6e4dc"
+   },
+   "roof": {
+    "form": "shed",
+    "color": "#8f8b84",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "extras": [
+    "balcony"
+   ],
+   "state": "worn",
+   "src": "video B 16:28-16:32",
+   "date": "2026-05",
+   "place": 0.65,
+   "look": 0.72,
+   "note": "white front with a big purple-maroon blank side wall #6b3352 towards the corner"
+  },
+  {
+   "id": 22086,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#a8a096"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#c79f86"
+   },
+   "ground": "home",
+   "doors": 1,
+   "windows": "open frames",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "canopy strip"
+   ],
+   "state": "old",
+   "src": "video B 16:40-16:45",
+   "date": "2026-05",
+   "place": 0.65,
+   "look": 0.72,
+   "note": "black vertical bars over an open balcony, concrete balustrade with peach panels, laundry, maroon canopy"
+  },
+  {
+   "id": 22091,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c9c9c5"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#9c948a"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8f8b84",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "open frames",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "planters",
+    "upper floor sticks out",
+    "sign over door",
+    "gate"
+   ],
+   "state": "worn",
+   "shop": "beauty salon",
+   "src": "video B 16:42-16:47",
+   "date": "2026-05",
+   "place": 0.7,
+   "look": 0.8,
+   "note": "bellied iron grilles right across the upper balcony, grey roller shutter, white wall and white iron gate"
+  },
+  {
+   "id": 22079,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d5d2c8"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d5d2c8"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#5d8a5e",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 1,
+   "windows": "open frames",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "fence",
+    "gate"
+   ],
+   "state": "worn",
+   "src": "video B 16:42-16:51",
+   "date": "2026-05",
+   "place": 0.72,
+   "look": 0.75,
+   "note": "green sheet gable to the street, blue tarps over a grille balcony, white iron gate, low wall and fence with creepers"
+  },
+  {
+   "id": 22080,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d9805a"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d9805a"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#9a958a",
+    "mat": "concrete"
+   },
+   "ground": "home",
+   "doors": 1,
+   "bays": 2,
+   "windows": "sliding glass",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "fence",
+    "gate",
+    "canopy strip"
+   ],
+   "state": "worn",
+   "src": "video B 16:42-16:54",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.82,
+   "note": "orange-peach, big blank maroon side wall #6a2535 facing the Mabini end, ribbed window hoods, some yellow and white tile; low pink wall with iron fence; front about 10-12 m, larger than this 27 m2 footprint"
+  },
+  {
+   "id": 20721,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#6fb5a4"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#3f8f7a",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "fabric awning",
+    "air conditioners",
+    "steps",
+    "sign over door"
+   ],
+   "state": "fresh",
+   "shop": "vape shop, building supplies",
+   "src": "video B 16:40-16:47",
+   "date": "2026-05",
+   "place": 0.65,
+   "look": 0.8,
+   "note": "low teal-green front in two or three units: grey roller shutter with blue awning at the Mabini end, small open shop with green awning, then a house wall with arched white grille door, white window grilles and white awning"
+  },
+  {
+   "id": 22085,
+   "floors": 2,
+   "lower": {
+    "mat": "boards",
+    "color": "#5a463a"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#5a463a"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#6a4a3e",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 2,
+   "windows": "wood shutters",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "planters",
+    "canopy strip",
+    "gate"
+   ],
+   "state": "old",
+   "src": "video B 16:45-16:56",
+   "date": "2026-05",
+   "place": 0.65,
+   "look": 0.8,
+   "note": "two old houses: dark timber two-storey with maroon canopy and laundry, then a corrugated-iron two-storey with open balcony, white picket grille gate, tarps and pot plants on the road edge"
+  },
+  {
+   "id": 22046,
+   "floors": 2,
+   "lower": {
+    "mat": "tiles",
+    "color": "#7a5f4c"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#8f8b84"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8f8b84",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 1,
+   "bays": 3,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "canopy strip",
+    "planters",
+    "upper floor sticks out"
+   ],
+   "state": "worn",
+   "src": "video B 16:56-17:04",
+   "date": "2026-05",
+   "place": 0.8,
+   "look": 0.85,
+   "note": "street corner: brown stone-look tiles below, tall black steel lattice windows, black grille balcony with dark balusters, white scalloped trim along the eaves; stained bare cement firewall and a low maroon-roofed part towards Mabini"
+  },
+  {
+   "id": 22047,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e9e9e6"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#cdbf9f"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#8a8078",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 4,
+   "bays": 6,
+   "windows": "steel casement",
+   "extras": [
+    "balcony",
+    "roof deck",
+    "upper floor sticks out",
+    "air conditioners",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "internet provider office, frozen meat, clothes",
+   "src": "video B 16:59-17:14",
+   "date": "2026-05",
+   "place": 0.93,
+   "look": 0.92,
+   "note": "street corner, big: beige and grey panels, red-pink vertical strips #c4525a, dark grid windows, open corner balconies, sheet-roofed roof deck; white ground floor with blue ribbed shutter and grey roller shutters; long front on Calle Budin"
+  },
+  {
+   "id": 22048,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#a9c4cf"
+   },
+   "roof": {
+    "form": "shed",
+    "color": "#8fcab5",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 1,
+   "windows": "none",
+   "extras": [
+    "canopy strip",
+    "fabric awning"
+   ],
+   "state": "worn",
+   "shop": "clothes",
+   "src": "video B 17:14-17:24",
+   "date": "2026-05",
+   "place": 0.6,
+   "look": 0.75,
+   "note": "wide open shop, light-green ribbed canopy, white and pale blue wall, two teal turret-like posts above; wider than this 11 m2 footprint"
+  },
+  {
+   "id": 22044,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d8a49c"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#5a4a48",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 2,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "gate",
+    "planters",
+    "fence",
+    "air conditioners"
+   ],
+   "state": "worn",
+   "src": "video B 17:24-17:36",
+   "date": "2026-05",
+   "place": 0.75,
+   "look": 0.82,
+   "note": "low pink houses in a row: dark corrugated eaves and small maroon canopies; then maroon steel gate; then pink rough-plaster house with flat slab roof and blue edge behind a stained low wall with pink ornamental iron fence"
+  },
+  {
+   "id": 22024,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d9a08c"
+   },
+   "upper": {
+    "mat": "concrete",
+    "color": "#b07a66"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#b07a66",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 4,
+   "windows": "none",
+   "grilles": true,
+   "extras": [
+    "upper floor sticks out",
+    "canopy strip",
+    "steps"
+   ],
+   "state": "old",
+   "shop": "vegetable shop, closed shops",
+   "src": "video B 17:41-18:10",
+   "date": "2026-05",
+   "place": 0.85,
+   "look": 0.85,
+   "note": "street corner: stained salmon upper floor on a deep projecting slab, teal #2f8f7c and maroon #9a3f4a folding steel gates; middle part maroon wall with wavy grilles over a cream base; teal-painted open vegetable shop with black canopy at the south end"
+  },
+  {
+   "id": 22033,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c98b6b"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#c98b6b"
+   },
+   "ground": "shops",
+   "doors": 1,
+   "extras": [
+    "fabric awning",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "satellite TV dealer",
+   "src": "video B 18:09-18:15",
+   "date": "2026-05",
+   "place": 0.65,
+   "look": 0.55,
+   "note": "orange-brown plaster, red tent on the pavement"
+  },
+  {
+   "id": 22043,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#a99c8c"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#a99c8c"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#9a958a",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 5,
+   "bays": 5,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "sign over door",
+    "steps",
+    "upper floor sticks out"
+   ],
+   "state": "worn",
+   "shop": "school supplies, photo shop",
+   "src": "video B 18:12-18:33",
+   "date": "2026-05",
+   "place": 0.9,
+   "look": 0.88,
+   "note": "two buildings: north = grey-brown three-storey with bellied white grilles and pink pleated canopy; at the Nadera corner = cream two-storey with dark glass box window over green tiles, green eaves, purple roller shutter #6a5590 and small photo shop with dark awning"
+  },
+  {
+   "id": 22021,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e6e6e2"
+   },
+   "upper": {
+    "mat": "boards",
+    "color": "#cfdde6"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#2f7fc0",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 5,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "canopy strip",
+    "sign over door",
+    "steps"
+   ],
+   "state": "worn",
+   "shop": "water refilling, laundry",
+   "src": "video B 17:26-17:49, 18:05",
+   "date": "2026-05",
+   "place": 0.9,
+   "look": 0.92,
+   "note": "two fronts: north = two-storey pale blue boards and brown louvre strip, green grille balcony over white vent blocks, blue steel folding gate, blue eaves; south = white three-storey with set-back top floor and blue-green roof, glass shop front, sign band"
+  },
+  {
+   "id": 22018,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e4e2da"
+   },
+   "upper": {
+    "mat": "stone",
+    "color": "#a79c88"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8f8b84",
+    "mat": "sheet"
+   },
+   "ground": "home",
+   "doors": 2,
+   "bays": 3,
+   "windows": "steel casement",
+   "grilles": true,
+   "extras": [
+    "canopy strip",
+    "gutter",
+    "gate"
+   ],
+   "state": "worn",
+   "src": "video B 17:47-18:05",
+   "date": "2026-05",
+   "place": 0.88,
+   "look": 0.9,
+   "note": "two houses under one eave line: north = white plaster with white window grilles and a blue canopy; south = grey-beige rubble-stone cladding, two dark windows, concrete ledge, maroon-brown folding gate"
+  },
+  {
+   "id": 22026,
+   "floors": 1,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d2cfc8"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#f1f1ee",
+    "mat": "sheet"
+   },
+   "ground": "office",
+   "doors": 1,
+   "windows": "sliding glass",
+   "extras": [
+    "sign over door",
+    "steps",
+    "planters",
+    "air conditioners",
+    "parking forecourt"
+   ],
+   "state": "fresh",
+   "shop": "telephone company office",
+   "src": "video B 17:58-18:20",
+   "date": "2026-05",
+   "place": 0.9,
+   "look": 0.9,
+   "note": "low modern office: tall plain white panel fascia, grey wall panels, white annex set back on the south, concrete parking apron along the street"
+  },
+  {
+   "id": 22032,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#eeeeea"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#eeeeea"
+   },
+   "roof": {
+    "form": "gable-to-street",
+    "color": "#d5d3cd",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "bays": 3,
+   "windows": "sliding glass",
+   "extras": [
+    "sign over door",
+    "balcony",
+    "air conditioners"
+   ],
+   "state": "fresh",
+   "shop": "restaurant",
+   "src": "video B 18:12-18:30, 19:18",
+   "date": "2026-05",
+   "place": 0.8,
+   "look": 0.78,
+   "note": "street corner: white, large blue-framed windows, orange-brown trim, big hanging signs"
+  },
+  {
+   "id": 22061,
+   "floors": 4,
+   "lower": {
+    "mat": "plaster",
+    "color": "#d3d3cf"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#d3d3cf"
+   },
+   "roof": {
+    "form": "flat",
+    "color": "#8f8b84",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "open frames",
+   "extras": [
+    "roof deck",
+    "sign over door"
+   ],
+   "state": "worn",
+   "src": "video B 18:22-18:33",
+   "date": "2026-05",
+   "place": 0.78,
+   "look": 0.82,
+   "note": "tall stained white block with small dark square openings, steel pergola on the roof, metal air duct on the corner"
+  },
+  {
+   "id": 22059,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e0bf4a"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e4e1d6"
+   },
+   "roof": {
+    "form": "hip",
+    "color": "#4c7d6a",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 4,
+   "windows": "steel casement",
+   "extras": [
+    "balcony",
+    "air conditioners",
+    "sign over door",
+    "fence"
+   ],
+   "state": "worn",
+   "shop": "food",
+   "src": "video B 18:22-18:33",
+   "date": "2026-05",
+   "place": 0.87,
+   "look": 0.86,
+   "note": "street corner: yellow ground floor with maroon band, white upper floor, white balustrade balcony round the corner, green eaves; plastered fence with grille and shrubs towards Nadera"
+  },
+  {
+   "id": 22031,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#e2dccb"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#eeeeea"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#eeeeea",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "bays": 2,
+   "windows": "sliding glass",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "sign over door",
+    "canopy strip"
+   ],
+   "state": "worn",
+   "shop": "offices and small shops",
+   "src": "video B 19:18",
+   "date": "2026-05",
+   "place": 0.72,
+   "look": 0.75,
+   "note": "two fronts: west = narrow cream with arched gable, green window hoods and grille balcony; east = plain modern white box with one long dark window"
+  },
+  {
+   "id": 22019,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#2f7a4a"
+   },
+   "upper": {
+    "mat": "tiles",
+    "color": "#6d6a66"
+   },
+   "roof": {
+    "form": "gable-side",
+    "color": "#8f8b84",
+    "mat": "sheet"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "open frames",
+   "grilles": true,
+   "extras": [
+    "balcony",
+    "canopy strip",
+    "sign over door"
+   ],
+   "state": "worn",
+   "shop": "money changer, small shop",
+   "src": "video B 19:06-19:18",
+   "date": "2026-05",
+   "place": 0.85,
+   "look": 0.82,
+   "note": "long upper balcony with dark concrete balusters and full-height curved iron grille, green ribbed canopy; green shop front on the west, grey roller shutter and narrow white door on the east"
+  },
+  {
+   "id": 22012,
+   "floors": 2,
+   "lower": {
+    "mat": "plaster",
+    "color": "#eeeeea"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#eeeeea"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#eeeeea",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 3,
+   "bays": 2,
+   "windows": "sliding glass",
+   "extras": [
+    "upper floor sticks out",
+    "sign over door",
+    "air conditioners"
+   ],
+   "state": "worn",
+   "shop": "pawnshop",
+   "src": "video B 19:06-19:22",
+   "date": "2026-05",
+   "place": 0.92,
+   "look": 0.92,
+   "note": "all white: round half-column at each end, two boxed parapet bays with chamfered edges, two dark window bands, white folding steel gates across the whole ground floor"
+  },
+  {
+   "id": 22009,
+   "floors": 3,
+   "lower": {
+    "mat": "plaster",
+    "color": "#c9c9c5"
+   },
+   "upper": {
+    "mat": "plaster",
+    "color": "#e6e6e2"
+   },
+   "roof": {
+    "form": "parapet",
+    "color": "#e6e6e2",
+    "mat": "concrete"
+   },
+   "ground": "shops",
+   "doors": 2,
+   "windows": "none",
+   "extras": [
+    "sign over door",
+    "canopy strip"
+   ],
+   "state": "fresh",
+   "shop": "housewares and electric bikes",
+   "src": "video B 19:01-19:50",
+   "date": "2026-05",
+   "place": 0.92,
+   "look": 0.9,
+   "note": "upper front fully covered by a 4 x 2 grid of banner panels over a dark blue mesh band, barbed wire on the roof edge, pink side wall; open ground floor with tent and parked scooters outside"
+  }
+ ],
+ "streets": [
+  {
+   "street": "Quezon Avenue",
+   "way": "way63, way110 (Luis Palad to Calle Budin)",
+   "facts": "Dark asphalt, 2 lanes, solid white edge lines and dashed white centre line; zebra crossing at General Luna. North pavement of hexagon pavers about 1.5-2 m with worn yellow kerb and open drain slots; south pavement a concrete strip about 1.2-1.5 m with pale-green kerb. Houses stand right on the pavement except small forecourts at 21995 and 21968. Poles on the north side with dense wire bundles; a pair of yellow-black poles at the General Luna corner; a big grey steel monopole at the NW corner of Luis Palad with a green direction sign. Yellow no-parking sign. Few parked cars; tricycles wait at the Calle Budin corner. Planter boxes at 21962 and 21968; red garlands over the street in May 2026."
+  },
+  {
+   "street": "Luis Palad Street",
+   "way": "way62 (Quezon Avenue to J. P. Rizal)",
+   "facts": "Asphalt, 2 lanes, white edge lines and dashed centre line; zebra at Nadera. West pavement hexagon pavers about 1.5-2 m, pale-green kerb, tiled arcade under the red corner building 22002; tricycles and cars parked along the west kerb. East pavement about 1.5 m concrete; fruit and vegetable stalls under blue, tan and black tarps in front of the ruin and 21955 reach out to the edge line. Poles on the east side, tall steel monopoles on the west. Wide concrete apron at the shopping centre. Market side: steel fence with banners, blue tents, many tricycles, minibuses."
+  },
+  {
+   "street": "Luis Palad Street",
+   "way": "way905 (Quezon Avenue to Regidor)",
+   "facts": "Worn asphalt and concrete, no lane paint; yellow kerb and about 1.2 m pavement on the west; close-set poles on the east; tricycles on both sides. Timber houses tight on the pavement on the west; parking aprons in front of 21894 and 21887 on the east. Open tricycle terminal with big trees and bamboo food stalls at the SW corner of Regidor. Solar LED lamps on yellow-green posts, no-parking signs."
+  },
+  {
+   "street": "Regidor Street",
+   "way": "way259 (Luis Palad to Calle Budin)",
+   "facts": "Concrete, no lane paint, about 5-6 m wide, yellow kerbs, pavements about 1.2-1.5 m. Poles and heavy wires on the north side, LED lamps on yellow-green posts on the south side. Motorcycles and tricycles stand nose-in along the south side near the market end. Houses tight on the pavement; upper floors stick out over it. Mt Banahaw closes the view to the WNW."
+  },
+  {
+   "street": "General Luna Street",
+   "way": "way89 (north of Regidor, and Quezon Avenue corner)",
+   "facts": "North of Regidor: concrete, no paint, yellow kerb, poles on the east side. By Quezon Avenue: pavement about 1.2 m, empty lot 21996 behind a low edge on the east."
+  },
+  {
+   "street": "General Luna Street",
+   "way": "way109 (Quezon Avenue to Nadera)",
+   "facts": "Asphalt, about 7 m, 2 lanes, no centre line seen, zebra on the south side at Nadera. Pale-green kerbs; west pavement about 1.5-2 m of plain concrete, raised, with broken road edge beside it where motorcycles park nose-in; east pavement narrow (about 1 m), widening to a concrete parking apron at 22026. Poles on the east side, black and lime-green bands at the foot, a transformer and double crossarms, very dense wires; a pair of banded poles opposite the lane way817 and another pair at the Nadera corner. Green street-name posts and green lamp posts at the corners. Tricycles, a red tent and vegetable crates on the west pavement at 18:10. White block wall on the east side between 22026 and the tall stained house."
+  },
+  {
+   "street": "General Luna Street",
+   "way": "way109 (at J. P. Rizal)",
+   "facts": "Concrete and patched asphalt, zebra on the J. P. Rizal side; twin poles with very dense wires at the NE corner (yellow-black foot); tricycles wait at the 22105 corner. Trees at the shopping-centre end of the block."
+  },
+  {
+   "street": "Procopio Nadera Street",
+   "way": "way1600 (General Luna to Luis Palad)",
+   "facts": "Asphalt, about 8 m between the north kerb and the shopping centre forecourt, zebra in the middle and at Luis Palad. North side: pavement about 1.5 m, pale-green kerb, iron drain grates, one pole with lime-black bands, tricycles and cars parked along the kerb, red tents and clothes stalls in front of 22009 and the side wall of 22002. South side: open concrete forecourt of the shopping centre, about 8-10 m deep, chain on low posts, rows of motorcycles under the red canopy, tricycles in a line, pylon sign in a yellow planter and a small white service house at the Luis Palad end."
+  },
+  {
+   "street": "Procopio Nadera Street",
+   "way": "way275 (along Rizal Park)",
+   "facts": "Concrete, about 6 m; cars parked nose to tail on the park side; houses behind a narrow planted strip on the NE side; black twin-lantern lamps on the park side."
+  },
+  {
+   "street": "unnamed lane",
+   "way": "way817 (A. Mabini to General Luna)",
+   "facts": "Concrete, about 5 m, no pavement, no paint. Mabini to Calle Budin: houses straight on the road edge on both sides, pot plants and benches on the NE edge, tricycles and vans parked on the SW edge, poles on the SW side, one orange-painted lamp post with LED head. A pole with lime-black bands stands on the south corner of Calle Budin, food carts beside it. Calle Budin to General Luna: wider (about 7 m), NE side open: food kiosk and car park at the corner, then a weedy vacant lot with a low green kerb, green LED lamp post, vans, mini-trucks and tricycles parked in line; SW side houses tight on the edge with a narrow open drain, poles on this side."
+  },
+  {
+   "street": "Calle Budin",
+   "way": "way831 (Regidor to Quezon Avenue)",
+   "facts": "Concrete with exposed aggregate, no paint, no real pavement (pebble-finish strip on the east); pairs of grey ornamental lamp posts with three lanterns on concrete plinths every 20-25 m; snack stalls with awnings all along the east side; tricycles and motorcycles on the west side; no-entry sign at the Regidor end."
+  },
+  {
+   "street": "Calle Budin",
+   "way": "way831 (south of the lane way817, looked at only)",
+   "facts": "Concrete, no paint; big green tree and a concrete pole on the east side after 22047, low houses behind it; row of tricycles parked on the west side."
+  },
+  {
+   "street": "J. P. Rizal Street",
+   "way": "way272 (Luis Palad to General Luna)",
+   "facts": "Concrete, no lane paint, zebra at Luis Palad. Poles on the north side against the blank side wall of the shopping centre; cars and tricycles parked on the north side; food carts on the south side; raised steps to the shops on the south side."
+  },
+  {
+   "street": "J. P. Rizal Street",
+   "way": "way263 (General Luna to A. Mabini)",
+   "facts": "Worn concrete with exposed aggregate, about 6-7 m, faint remains of white lines, no pavement (only a planted concrete kerb strip at the new corner building). Stalls for clothes, shoes, phone goods and snacks under blue and orange tarps on the south side between about 17 and 45 m from Mabini, food stalls under trees on the north side. Mango trees on both sides, a coconut palm by the walled garden. Tricycles queue at the Mabini corner; pole and LED lamp with orange foot there."
+  },
+  {
+   "street": "J. P. Rizal Street",
+   "way": "way807 (along Rizal Park)",
+   "facts": "Worn concrete, about 6-7 m; closed to cars with steel barriers at both ends; city vans and ambulances parked on the SW side in front of the old municipal building. Park edge: kerb with river cobbles and a low grey brick wall. Orange-footed poles with LED lamps at the Mabini and Paterno corners."
+  },
+  {
+   "street": "Pedro Paterno Street",
+   "way": "way135 (J. P. Rizal to Legaspi)",
+   "facts": "Concrete with exposed aggregate, no paint, about 6 m. Along the park: west side broken-tile pavement about 1-1.2 m with low kerb, east side raised park edge with blue and orange tents, tricycles and cars parked. Yellow-black pole at the Nadera corner, green street-name sign. North of Nadera: no pavement on the east, about 1 m strip on the west beside a long stained wall with vent blocks and creepers; orange LED lamp posts on the west side."
+  },
+  {
+   "street": "Legaspi Street",
+   "way": "way1298 (Pedro Paterno to A. Mabini)",
+   "facts": "Concrete, no paint, about 6 m; yellow kerb at the Paterno corner; houses on the NE side stand on raised plinths with steps; poles with thick wires every 25-30 m on the SW side; pot plants and motorcycles along the edges; ribbed grey tile pavement about 2 m wide at the phone shops near Mabini."
+  },
+  {
+   "street": "Rizal Park",
+   "way": "between J. P. Rizal, A. Mabini, Nadera, Pedro Paterno",
+   "facts": "Raised 0.4-1 m above the streets; grey-green stamped slabs with brick-red pavers, gravel and dry grass; gold statue on a green and yellow stepped plinth in the centre, white flagpole; octagonal gazebos with clay-tile roofs and white rope-textured columns at the four corners; white rope-textured lamp posts with globes, black twin-lantern posts; three Norfolk pines, big mango trees; blue tents along the Paterno side."
+  }
+ ],
+ "unplaced": [
+  {
+   "time": "0:13-0:39",
+   "what": "Quezon Avenue south side, fronts between 21995 and 21972 not matched one to one: white plaster with grey shutter and mauve sheet upper; white two-storey with pillars; small shack; car-port forecourt"
+  },
+  {
+   "time": "27:53, 42:05",
+   "what": "Pink-orange blank-walled building and a tall stained grey wall behind the empty lot 21996 (rear of 21971 or 21969)"
+  },
+  {
+   "time": "31:30",
+   "what": "Orange blank-walled two- to three-storey building behind a grey gate off Regidor, south side"
+  },
+  {
+   "time": "5:39",
+   "what": "White two- to three-storey printing and phone shop building closing the view at the bend of General Luna south of J. P. Rizal"
+  },
+  {
+   "time": "14:37-14:58",
+   "what": "Tall white and grey 4-5-storey building with glass at the far north end of Pedro Paterno"
+  },
+  {
+   "time": "6:44",
+   "what": "Green and red two- to three-storey building on Calle Budin, west side, north of 22150 (perhaps 22149)"
+  },
+  {
+   "time": "41:13-41:27",
+   "what": "Quezon Avenue south side west of Calle Budin: blue and black timber houses, a maroon one and a yellow building"
+  },
+  {
+   "time": "17:11",
+   "what": "Calle Budin west side, seen from the lane way817 looking SSW: blue sheet upper wall, then a red and green house, then cream ones (around 22081, 22077, 22078, 22092)"
+  },
+  {
+   "time": "16:54-17:00",
+   "what": "Footprint 22084 hidden by a parked van; only plants and a wall edge seen"
+  },
+  {
+   "time": "15:44",
+   "what": "Small grey-white two-storey with bellied grille, red tile canopy and laundry on Legaspi between 20849 and 20832, no clear footprint"
+  }
+ ],
+ "wrong": [
+  {
+   "where": "J. P. Rizal / Luis Palad / Nadera, footprint 22034",
+   "what": "This is the two-storey shopping centre, not the public market. It fills the whole block from General Luna to Luis Palad. The public market is east of Luis Palad: main hall 21977, halls 21960 and 21956, booth 22003, tents at the terminal."
+  },
+  {
+   "where": "Luis Palad east side, 21974",
+   "what": "The roofless old concrete shell has a front of about 15 m, much larger than this footprint."
+  },
+  {
+   "where": "NW corner J. P. Rizal / General Luna, 22074",
+   "what": "A new three-storey building with a front of about 20 m on J. P. Rizal stands here; the footprint is only 33 m2."
+  },
+  {
+   "where": "J. P. Rizal SW side between A. Mabini and Pedro Paterno, about (129, 62)",
+   "what": "No footprint for the old municipal building facing the park: three storeys, front 25-30 m, ground-floor arcade of square rough-stone pillars #8f8a7f, second-floor balcony with paired slate-blue columns #75869c and white balustrade, white plaster #eceae5, blue windows. Only the small 22322 is in the data behind it. Next to it, towards Paterno, a walled lot with a big mango tree and, at the corner, a small bright-green bank machine booth."
+  },
+  {
+   "where": "Block Pedro Paterno / Legaspi / M. Ponce / Nadera, about (152, -44)",
+   "what": "No footprint for the old two-storey school (14:44): white vertical boards, broken steel casements, folding grille doors, white balustrade corner balcony, dark sheet roof with wide eaves, abandoned; front about 25 m facing Paterno, set back about 20 m behind a stained wall and a rusted red gate."
+  },
+  {
+   "where": "Luis Palad way905 west side, about 30-40 m from Quezon Avenue",
+   "what": "A four-storey building with pale-green balconies, white lattice, blue-grey blank side wall and green gable roof stands between the timber houses; no footprint of its own."
+  },
+  {
+   "where": "General Luna east side between 22026 and 22032, about 65-72 m from Quezon Avenue",
+   "what": "A three-storey stained cement building with iron balconies, a long blank north wall and a green louvre strip (small shops, parcel office) has no footprint of its own; it may reach back into 22011. Behind a block wall north of it: a yellow and a white three-storey house (22010, 22011)."
+  },
+  {
+   "where": "Lane way817 / Calle Budin, NE corner",
+   "what": "No footprint: a red and yellow burger kiosk with a lime-green board fence and a small car park, then a weedy vacant lot. The hall behind it belongs to 22025."
+  },
+  {
+   "where": "22020",
+   "what": "Holds two different houses: beige arcade building on Quezon Avenue and a white two-storey house with bellied grille balcony on the lane way817."
+  },
+  {
+   "where": "22080, 22048",
+   "what": "Real fronts are much wider than these footprints (orange three-storey about 10-12 m; clothes shop about 6-8 m)."
+  },
+  {
+   "where": "Footprints that hold several fronts",
+   "what": "21962, 21969, 21966, 21973, 22045/22025, 22205, 20976, 22085, 22018, 22021, 22024, 22031, 22043: two to five different house fronts each; see the notes in the records. 21994 and 21997 are one bank building."
+  },
+  {
+   "where": "Luis Palad west side between 21973 and 21961",
+   "what": "Two or three more fronts without footprint: appliance shop with blue-green sign, one-storey white and red drugstore, small store."
+  },
+  {
+   "where": "General Luna east side, 21996",
+   "what": "Empty lot today, no building."
+  },
+  {
+   "where": "J. P. Rizal north side, 22120",
+   "what": "Only a walled garden with trees, stone wall and teal gate is seen from the street; no building visible."
+  },
+  {
+   "where": "SE corner Pedro Paterno / Legaspi, about (187, -32)",
+   "what": "Car park with an orange-red food stand, no building; 20978 is the first house on Legaspi."
+  }
+ ]
+}

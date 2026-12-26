@@ -1,0 +1,1080 @@
+{
+ "16514": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c9c2b2"
+  },
+  "upper": {
+   "mat": "plaster",
+   "color": "#e6dcc4"
+  },
+  "trim": "#a8403a",
+  "roof": {
+   "form": "gable-to-street",
+   "color": "#a8403a",
+   "mat": "sheet"
+  },
+  "front": [
+   {
+    "face": "I. Alandy Street",
+    "floor": 1,
+    "items": [
+     "gate 3 black pickets",
+     "blank 1",
+     "open shop 8 terrace with tables"
+    ]
+   },
+   {
+    "face": "I. Alandy Street",
+    "floor": 2,
+    "items": [
+     "blank 4",
+     "window 1.6 white frame",
+     "door 1 white",
+     "window 1.6 white frame"
+    ]
+   }
+  ],
+  "extras": [
+   "dark steel sheet canopy 1.5 deep over the ground floor",
+   "upper floor set back 3 m behind a terrace",
+   "big tree in front"
+  ]
+ },
+ "16761": {
+  "extras": [
+   "brown-pink posts and mouldings on cream walls",
+   "band of dark river stone under the terrace",
+   "orange horizontal stone tiles on the south-east bay",
+   "cream low wall with black pickets",
+   "shrubs at the corner",
+   "satellite dish",
+   "south-east side wall of blue-green flat sheets #3f8f7a"
+  ],
+  "note": "upper floor set back 2.5 m behind the terrace"
+ },
+ "16722": {
+  "parts": [
+   {
+    "floors": 1,
+    "share": 0.3,
+    "lower": {
+     "mat": "plaster",
+     "color": "#b0483f"
+    },
+    "trim": "#d9d4c8",
+    "roof": {
+     "form": "gable-side",
+     "color": "#c0504a",
+     "mat": "sheet"
+    },
+    "ground": "garage",
+    "front": [
+     {
+      "face": "way 1317",
+      "floor": 1,
+      "items": [
+       "window 2.6 red grille with green net",
+       "folding gate 4.6 dark brown wood boards in a black frame"
+      ]
+     }
+    ],
+    "extras": [
+     "small white-edged gable of red sheets over the left bay",
+     "red corrugated awning",
+     "tall dark red sheet wall behind",
+     "pink roof"
+    ],
+    "state": "worn",
+    "src": "SV",
+    "date": "2024-05"
+   },
+   {
+    "floors": 1,
+    "share": 0.45,
+    "lower": {
+     "mat": "plaster",
+     "color": "#d99a4a"
+    },
+    "trim": "#a8433f",
+    "roof": {
+     "form": "gable-side",
+     "color": "#a8483f",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "way 1317",
+      "floor": 1,
+      "items": [
+       "open porch 3.4 white bar grille",
+       "gate 1.8 white with a small gabled roof",
+       "open porch 5 white bar grille with orchids"
+      ]
+     }
+    ],
+    "extras": [
+     "white picket fence 1.2 high on a stone base",
+     "two staggered red gables",
+     "river-stone planters with flowers"
+    ],
+    "state": "fresh",
+    "src": "SV",
+    "date": "2024-05",
+    "yard": "garden; 2.5"
+   },
+   {
+    "floors": 1,
+    "share": 0.25,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e0a060"
+    },
+    "trim": "#a8433f",
+    "roof": {
+     "form": "gable-to-street",
+     "color": "#a8403a",
+     "mat": "sheet"
+    },
+    "ground": "shops",
+    "front": [
+     {
+      "face": "way 1317",
+      "floor": 1,
+      "items": [
+       "open porch 3 white grille with hanging clothes",
+       "gate 2.6 white mesh double gate"
+      ]
+     }
+    ],
+    "extras": [
+     "red ribbed awning 1.4 m deep",
+     "dark red gable with an air conditioner"
+    ],
+    "state": "worn",
+    "shop": "clothes and laundry stall",
+    "src": "SV",
+    "date": "2024-05"
+   }
+  ]
+ },
+ "16897": {
+  "front": [
+   {
+    "face": "M. H. del Pilar Street",
+    "floor": 1,
+    "items": [
+     "folding gate 3.4 dark brown wood boards in a black frame",
+     "gate 1.2 brown",
+     "window 2.8 white grille"
+    ]
+   },
+   {
+    "face": "M. H. del Pilar Street",
+    "floor": 2,
+    "items": [
+     "blank 3.6",
+     "window 1.3 black frame",
+     "blank .8",
+     "window 1.3 black frame"
+    ]
+   }
+  ],
+  "extras": [
+   "green tile-profile canopy over the entrance",
+   "green sheet canopy .5 over the window",
+   "climbing plants on the fence"
+  ],
+  "yard": "paved; 2.2 m"
+ },
+ "17960": {
+  "yard": "garden; 3.5 m",
+  "trim": "#4f8a5c"
+ },
+ "22276": {
+  "yard": "none; at the street edge"
+ },
+ "17965": {
+  "yard": "paved; 5 m",
+  "extras": [
+   "pale green-grey corrugated roof with dark green fascia board .4",
+   "green sheet canopy 1.8 deep over the front"
+  ]
+ },
+ "17816": {
+  "upper": {
+   "mat": "pebble",
+   "color": "#c9c8c4"
+  },
+  "lower": {
+   "mat": "pebble",
+   "color": "#d3d2ce"
+  },
+  "front": [
+   {
+    "face": "Calumpang-Tayabas Road (NW)",
+    "floor": 1,
+    "items": [
+     "door 0.9",
+     "open shop 2.6",
+     "glass shopfront 2.6",
+     "blank 1.4 with a painted panel"
+    ]
+   },
+   {
+    "face": "Calumpang-Tayabas Road (NW)",
+    "floor": 2,
+    "items": [
+     "window 1.8 dark scroll grille",
+     "window 1.8 dark scroll grille",
+     "balcony 3 curved round the corner, dark rail"
+    ]
+   },
+   {
+    "face": "Jaboneros St. (NE)",
+    "floor": 1,
+    "items": [
+     "roller shutter 1.6 grey",
+     "gate 2 dark grille",
+     "blank 2",
+     "door 1 dark",
+     "window 1"
+    ]
+   },
+   {
+    "face": "Jaboneros St. (NE)",
+    "floor": 2,
+    "items": [
+     "balcony 1.5 dark rail",
+     "window 1.2 dark scroll grille",
+     "window 1.2 dark scroll grille",
+     "window 1.2 dark scroll grille"
+    ]
+   }
+  ],
+  "extras": [
+   "mauve band #97777a .9 high round the corner between the floors",
+   "wide ribbed eave",
+   "bags for sale in front",
+   "three steps at the corner"
+  ]
+ },
+ "22320": {
+  "gone": true
+ },
+ "21009": {
+  "front": [
+   {
+    "face": "S. Reyes Street (NW)",
+    "floor": 1,
+    "items": [
+     "open shop 4 batteries and car parts",
+     "door 1.2 brown",
+     "double door 2 dark blue",
+     "gate 1 white and blue slats",
+     "blank 2.4 dark blue wall with a white window 1"
+    ]
+   },
+   {
+    "face": "S. Reyes Street (NW)",
+    "floor": 2,
+    "items": [
+     "window 2 brown lattice under a dark sheet hood",
+     "window 1.6 brown lattice under a dark sheet hood",
+     "window 1.8 brown lattice under a dark sheet hood"
+    ]
+   },
+   {
+    "face": "F. Baltazar Street (NE)",
+    "floor": 2,
+    "items": [
+     "window 1.4 brown lattice under a dark sheet hood",
+     "blank 3 ribbed boards"
+    ]
+   },
+   {
+    "face": "F. Baltazar Street (NE)",
+    "floor": 1,
+    "items": [
+     "blank 5 dark brown boards",
+     "opening 1.5 dark"
+    ]
+   }
+  ],
+  "extras": [
+   "long rusty grey corrugated canopy",
+   "wide white eaves",
+   "fenced planted strip on the side towards F. Baltazar Street",
+   "white globe lamp post",
+   "rusty red-brown corrugated canopy 2.2 deep along the F. Baltazar side"
+  ]
+ },
+ "22335": {
+  "extras": [
+   "balcony 4.6 with white pierced blocks, green posts",
+   "small rust-orange corrugated canopy at the right",
+   "roof edge broken and rusty",
+   "south-east side wall of old grey boards #8d867a"
+  ],
+  "front": [
+   {
+    "face": "C. M. Recto Street (NE face)",
+    "floor": 1,
+    "items": [
+     "arch 1.4 pierced block panel",
+     "door 1.0",
+     "gate 2.0 mesh"
+    ]
+   },
+   {
+    "face": "C. M. Recto Street (NE face)",
+    "floor": 2,
+    "items": [
+     "blank 0.6",
+     "double door 1.8 brown wood with jalousie sides",
+     "blank 0.8 yellowish stone"
+    ]
+   },
+   {
+    "face": "side wall (SE)",
+    "floor": 2,
+    "items": [
+     "window 1.2 brown louvres",
+     "window 1.6 white lattice"
+    ]
+   }
+  ]
+ },
+ "footprints": [
+  {
+   "where": "Gen. Malvar L m 66-71",
+   "what": "small shop without footprint",
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#d07a3c"
+    },
+    "trim": "#c85a2c",
+    "roof": {
+     "form": "shed",
+     "color": "#b5b2aa",
+     "mat": "sheet"
+    },
+    "ground": "shops",
+    "front": [
+     {
+      "face": "Gen. Malvar St. (SE)",
+      "floor": 1,
+      "items": [
+       "orange bar grille door 1.2",
+       "shop window 2.4"
+      ]
+     }
+    ],
+    "signs": [
+     {
+      "where": "over the shop",
+      "wide": 3.0,
+      "high": 1.5,
+      "color": "#d8d4d8"
+     }
+    ],
+    "extras": [
+     "upper floor of blocks begun, steel bars sticking out"
+    ],
+    "state": "under construction",
+    "shop": "sari-sari",
+    "best": [
+     14.0243659,
+     121.5882249,
+     130
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.88,
+    "look": 0.9,
+    "wide": 3.9
+   },
+   "part": "sv3",
+   "poly": [
+    [
+     -327.23,
+     138.98
+    ],
+    [
+     -329.6,
+     141.81
+    ],
+    [
+     -325.39,
+     145.35
+    ],
+    [
+     -323.01,
+     142.52
+    ]
+   ]
+  },
+  {
+   "where": "Gen. Malvar L m 71-78",
+   "what": "narrow three-floor house without footprint",
+   "record": {
+    "floors": 3,
+    "lower": {
+     "mat": "concrete",
+     "color": "#8f8a84"
+    },
+    "upper": {
+     "mat": "concrete",
+     "color": "#8f8a84"
+    },
+    "trim": "#3a3a3c",
+    "roof": {
+     "form": "flat",
+     "color": "#a9a7a2",
+     "mat": "concrete"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Gen. Malvar St. (SE)",
+      "floor": 1,
+      "items": [
+       "openings 3"
+      ]
+     },
+     {
+      "face": "Gen. Malvar St. (SE)",
+      "floor": 2,
+      "items": [
+       "balcony 5 black steel rail with laundry, wood door 1"
+      ]
+     },
+     {
+      "face": "Gen. Malvar St. (SE)",
+      "floor": 3,
+      "items": [
+       "window 1.2"
+      ]
+     }
+    ],
+    "extras": [
+     "tall side wall of pink-brown sheet to the north-east"
+    ],
+    "state": "under construction",
+    "best": [
+     14.0243659,
+     121.5882249,
+     130
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.88,
+    "look": 0.88
+   },
+   "part": "sv3",
+   "poly": [
+    [
+     -329.93,
+     142.2
+    ],
+    [
+     -333.78,
+     146.79
+    ],
+    [
+     -328.04,
+     151.61
+    ],
+    [
+     -324.18,
+     147.02
+    ]
+   ]
+  },
+  {
+   "where": "17829",
+   "what": "stands at the street, the footprint is 12 m behind",
+   "poly": [
+    [
+     -322.38,
+     133.52
+    ],
+    [
+     -325.85,
+     137.65
+    ],
+    [
+     -322.86,
+     140.16
+    ],
+    [
+     -319.39,
+     136.02
+    ]
+   ],
+   "replaces": [
+    17829
+   ],
+   "record": {
+    "floors": 1,
+    "wide": 7.1,
+    "lower": {
+     "mat": "sheet",
+     "color": "#c4a8a8"
+    },
+    "trim": "#9a3a34",
+    "roof": {
+     "form": "shed",
+     "color": "#a04038",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Gen. Malvar St.",
+      "floor": 1,
+      "items": [
+       "blank 2",
+       "window 1.8 black bulging grille",
+       "blank 1.5"
+      ]
+     }
+    ],
+    "extras": [
+     "pile of concrete blocks in front"
+    ],
+    "state": "worn",
+    "best": [
+     14.0243659,
+     121.5882249,
+     130
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.78,
+    "look": 0.88
+   }
+  },
+  {
+   "where": "21097",
+   "what": "row of three, further to the north-east than its footprint",
+   "poly": [
+    [
+     58.49,
+     -348.39
+    ],
+    [
+     67.39,
+     -360.21
+    ],
+    [
+     58.13,
+     -367.19
+    ],
+    [
+     49.22,
+     -355.38
+    ]
+   ],
+   "replaces": [
+    21097
+   ],
+   "record": {
+    "floors": 1,
+    "wide": 15,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e6d6a4"
+    },
+    "trim": "#a8322c",
+    "roof": {
+     "form": "shed",
+     "color": "#b5413a",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "way810 (SE)",
+      "floor": 1,
+      "items": [
+       "window 1.3 white louvre grille",
+       "window 1 white louvre grille",
+       "door 0.9 brown grille",
+       "blank 0.4 red wall end",
+       "door 0.9 dark grille",
+       "window 1.3 grille behind laundry",
+       "gate 3 green cloth over the fence",
+       "door 0.9 dark blue sheet",
+       "blank 2.6 grey cement"
+      ]
+     }
+    ],
+    "extras": [
+     "red parapet and red party walls standing 0.6 above the roof",
+     "black steel fence 1.3 high along the front",
+     "red gutter",
+     "narrow garden strip"
+    ],
+    "yard": "paved; 2.5",
+    "state": "worn",
+    "best": [
+     14.0287511,
+     121.591902,
+     309
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.9,
+    "look": 0.85,
+    "note": "row of three; an orange bungalow (21114) stands south-west of it",
+    "parts": [
+     {
+      "floors": 1,
+      "lower": {
+       "mat": "plaster",
+       "color": "#e6d6a4"
+      },
+      "trim": "#a8322c",
+      "roof": {
+       "form": "shed",
+       "color": "#b5413a",
+       "mat": "sheet"
+      },
+      "state": "worn",
+      "share": 0.42,
+      "front": [
+       {
+        "face": "way810 (SE)",
+        "floor": 1,
+        "items": [
+         "window 1.5 white louvre grille",
+         "window 1.2 white louvre grille",
+         "door 1 brown grille",
+         "blank .5 red"
+        ]
+       }
+      ],
+      "extras": [
+       "red parapet walls standing .9 above the roof at the back",
+       "red sheet canopy 1.6 deep",
+       "black steel fence 1.3 high along the front"
+      ]
+     },
+     {
+      "floors": 1,
+      "lower": {
+       "mat": "plaster",
+       "color": "#e6d6a4"
+      },
+      "trim": "#a8322c",
+      "roof": {
+       "form": "shed",
+       "color": "#b5413a",
+       "mat": "sheet"
+      },
+      "state": "worn",
+      "share": 0.42,
+      "front": [
+       {
+        "face": "way810 (SE)",
+        "floor": 1,
+        "items": [
+         "door .9 brown grille",
+         "window 1.4 grille behind laundry",
+         "blank .6",
+         "window 1.4 grille"
+        ]
+       }
+      ],
+      "extras": [
+       "red sheet canopy 1.6 deep",
+       "black steel fence 2 high along the front",
+       "green striped cloth over the fence",
+       "laundry"
+      ]
+     },
+     {
+      "floors": 1,
+      "wide": 21.2,
+      "lower": {
+       "mat": "concrete",
+       "color": "#a3a09a"
+      },
+      "trim": "#a8322c",
+      "roof": {
+       "form": "shed",
+       "color": "#b9c2cc",
+       "mat": "sheet"
+      },
+      "ground": "home",
+      "extras": [
+       "grey corrugated canopy",
+       "picket fence"
+      ],
+      "yard": "paved; 2.5",
+      "state": "old",
+      "best": [
+       14.0287511,
+       121.591902,
+       309
+      ],
+      "src": "SV",
+      "date": "2024-05",
+      "place": 0.9,
+      "look": 0.85,
+      "note": "grey cement shed with a dark blue door, grey corrugated canopy, blue-white sheet gable above, picket fence (north-east end)",
+      "share": 0.16,
+      "front": [
+       {
+        "face": "way810 (SE)",
+        "floor": 1,
+        "items": [
+         "door .9 dark blue sheet",
+         "blank 2.6 grey cement"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "where": "16679 (north-east side of way 1317, m 5-20)",
+   "what": "bungalow at the corner of the side street, not in the list of buildings with a street",
+   "record": {
+    "floors": 1,
+    "wide": 16,
+    "lower": {
+     "mat": "plaster",
+     "color": "#ecebe6"
+    },
+    "trim": "#9aa0a8",
+    "roof": {
+     "form": "hip",
+     "color": "#b8453f",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "way 1317",
+      "floor": 1,
+      "items": [
+       "folding gate 3.8 brown wood panels in white frames",
+       "blank 4 curved white wall 1.6 m with grey bands",
+       "gate 1",
+       "blank 6"
+      ]
+     }
+    ],
+    "extras": [
+     "round clipped shrubs on the wall",
+     "posts faced with thin stone, grey caps",
+     "small red canopy",
+     "purple-red flowering shrubs along the side street"
+    ],
+    "yard": "garden; 3 m",
+    "state": "fresh",
+    "best": [
+     14.0291992,
+     121.5901295,
+     55
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.9,
+    "look": 0.85
+   },
+   "part": "sv1",
+   "poly": [
+    [
+     -125.47,
+     -410.6
+    ],
+    [
+     -119.08,
+     -401.65
+    ],
+    [
+     -123.63,
+     -398.4
+    ],
+    [
+     -130.02,
+     -407.35
+    ]
+   ]
+  }
+ ],
+ "16702": {
+  "parts": [
+   {
+    "share": 0.6,
+    "floors": 1,
+    "close": {
+     "h": {
+      "lower": 1.7
+     }
+    },
+    "lower": {
+     "mat": "block",
+     "color": "#7d7b6e"
+    },
+    "roof": {
+     "form": "shed",
+     "color": "#2f4a42",
+     "mat": "sheet"
+    },
+    "state": "old",
+    "front": [
+     {
+      "face": "Green street",
+      "floor": 1,
+      "items": [
+       "blank 4 stained"
+      ]
+     }
+    ],
+    "extras": [
+     "garden plants in front"
+    ]
+   },
+   {
+    "share": 0.4,
+    "floors": 2,
+    "lower": {
+     "mat": "sheet",
+     "color": "#4f9d88"
+    },
+    "upper": {
+     "mat": "sheet",
+     "color": "#4f9d88"
+    },
+    "roof": {
+     "form": "shed",
+     "color": "#5a4a42",
+     "mat": "sheet"
+    },
+    "state": "fresh",
+    "extras": [
+     "blank side wall of teal sheets #4f9d88"
+    ],
+    "front": [
+     {
+      "face": "Green street",
+      "floor": 1,
+      "items": [
+       "blank 2"
+      ]
+     },
+     {
+      "face": "Green street",
+      "floor": 2,
+      "items": [
+       "window 1 light blue"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "17977": {
+  "upper": {
+   "mat": "plaster",
+   "color": "#e6e4de"
+  },
+  "front": [
+   {
+    "face": "Calumpang-Tayabas Road (NW)",
+    "floor": 1,
+    "items": [
+     "open shop 4 slippers and bags on racks",
+     "blank 1"
+    ]
+   },
+   {
+    "face": "Calumpang-Tayabas Road (NW)",
+    "floor": 2,
+    "items": [
+     "balcony 7.9 solid yellow #d8c866 parapet with plants"
+    ]
+   },
+   {
+    "face": "unnamed lane 279 (NE)",
+    "floor": 1,
+    "items": [
+     "door 1.2 white frame",
+     "stairs 1.4 white picket rail"
+    ]
+   }
+  ],
+  "extras": [
+   "upper floor set back 2.5 m behind a terrace",
+   "orange-red canopy round the corner"
+  ]
+ },
+ "21304": {
+  "front": [
+   {
+    "face": "Regidor Street",
+    "floor": 1,
+    "items": [
+     "open shop 3 closed with blue plastic",
+     "blank 0.4",
+     "open shop 3 closed with blue plastic behind bars"
+    ]
+   },
+   {
+    "face": "Regidor Street",
+    "floor": 2,
+    "items": [
+     "balcony 8.7 dark red turned balusters",
+     "blank 1",
+     "window 1.4 white grille",
+     "door .9 white grille",
+     "blank 1"
+    ]
+   },
+   {
+    "face": "S. Reyes Street",
+    "floor": 1,
+    "items": [
+     "blank 3 grey wall 1.4 with blue plastic above"
+    ]
+   }
+  ],
+  "extras": [
+   "upper floor set back 2.5 m behind a terrace",
+   "dark red corrugated canopy 1.2 deep",
+   "steel water tank on the balcony",
+   "high grey side fin to the east"
+  ]
+ },
+ "16692": {
+  "parts": [
+   {
+    "floors": 2,
+    "wide": 4.2,
+    "share": 0.45,
+    "lower": {
+     "mat": "plaster",
+     "color": "#d9a03f"
+    },
+    "upper": {
+     "mat": "plaster",
+     "color": "#d9a03f"
+    },
+    "trim": "#4f8a6a",
+    "roof": {
+     "form": "parapet",
+     "color": "#9c8a6a",
+     "mat": "concrete"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Quezon Avenue (SW front)",
+      "floor": 1,
+      "items": [
+       "door 1 black grille",
+       "opening 2.4 over a waist-high orange wall with grille",
+       "blank .6"
+      ]
+     },
+     {
+      "face": "Quezon Avenue (SW front)",
+      "floor": 2,
+      "items": [
+       "window .9 dark",
+       "door .9 dark",
+       "window .9 dark"
+      ]
+     }
+    ],
+    "extras": [
+     "deep upper balcony with white balusters",
+     "green side pillars",
+     "red-brown #a8433f sheet awning over the ground porch",
+     "satellite dish",
+     "left side wall of green sheets #3f6a4a"
+    ],
+    "yard": "porch 1.5",
+    "state": "worn",
+    "src": "SV",
+    "date": "2024-05"
+   },
+   {
+    "floors": 2,
+    "wide": 5.5,
+    "share": 0.55,
+    "lower": {
+     "mat": "concrete",
+     "color": "#a09a90"
+    },
+    "upper": {
+     "mat": "concrete",
+     "color": "#a09a90"
+    },
+    "trim": "#5f8a6a",
+    "roof": {
+     "form": "parapet",
+     "color": "#8f897f",
+     "mat": "concrete"
+    },
+    "ground": "closed shop",
+    "front": [
+     {
+      "face": "Quezon Avenue (SW front)",
+      "floor": 1,
+      "items": [
+       "grey roller shutter 4",
+       "blank 1.5"
+      ]
+     },
+     {
+      "face": "Quezon Avenue (SW front)",
+      "floor": 2,
+      "items": [
+       "window 4 wide behind a green bar cage",
+       "blank 1.2"
+      ]
+     }
+    ],
+    "extras": [
+     "narrow ledge at the floor line",
+     "rusty green ladder at the side",
+     "bare stained wall"
+    ],
+    "state": "old",
+    "src": "SV",
+    "date": "2024-05"
+   }
+  ]
+ },
+ "21323": {
+  "half": "high wall, 5 m",
+  "extras": [
+   "terracotta coloured corner pillars",
+   "stains and climbing plant roots",
+   "turquoise lamp post",
+   "purple-leaved plants at the corner",
+   "tree over the gate",
+   "on Silang Street the south-western half is only one low storey 3 m high with a grey sheet roof, orange wall 1.6 high and brown steel grille",
+   "dark brown band #5a4030 at the top"
+  ]
+ },
+ "16522": {
+  "extras": [
+   "wood-lined gable soffit with a round vent",
+   "cream scalloped awning over floor 2",
+   "red sheet awning over the ground floor",
+   "air conditioner",
+   "north-west side wall of bare stained concrete #a39d95"
+  ]
+ }
+}

@@ -1,0 +1,802 @@
+{
+"20984": {
+"part": {
+"w": {
+"f": [
+"",
+"",
+"pane 13 39 .85 2.15 l3 r1; pane 51 63 .85 2.15 l2 round; pane 75 87 .85 2.15 l2 round",
+"pane 16 28 .85 2.15 l2 round; pane 43 55 .85 2.15 l2 round; pane 70 84 .85 2.15 l2; ac 73 81 2.2 2.65",
+"open 0 100 0 2.4 d130; balc 0 100 0 .95 bars round; leaf 25 34 0 2.1 r3 o-128; pane 59 75 .85 2.15 l2 o-128"
+],
+"r": [
+"",
+"pane 16 36 .5 2.1 l2 round #333333; trim 16 36 .5 2.1 #eeddbb; pane 64 84 .5 2.1 l2 round #333333; trim 64 84 .5 2.1 #eeddbb",
+"pane 16 36 .5 2.1 l2 round #333333; trim 16 36 .5 2.1 #eeddbb; pane 64 84 .5 2.1 l2 round #333333; trim 64 84 .5 2.1 #eeddbb",
+"pane 16 36 .5 2.1 l2 round #333333; trim 16 36 .5 2.1 #eeddbb; pane 64 84 .5 2.1 l2 round #333333; trim 64 84 .5 2.1 #eeddbb",
+"pane 16 36 .5 2.1 l2 round #333333; trim 16 36 .5 2.1 #eeddbb; pane 64 84 .5 2.1 l2 round #333333; trim 64 84 .5 2.1 #eeddbb"
+]
+},
+"m": [
+"plaster #e8e4d8",
+"plaster #eceae2"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"21018": {
+"part": {
+"in": [
+0,
+2.5,
+0,
+0
+],
+"roof": "shed #8f9296 8 .6",
+"t": "#eeeeec",
+"w": {
+"f": [
+"grid 3 48 0 2.3 #333322 slat; band 48.5 52 0 3 #888888 p8; grid 56 94 0 2.2 #eedddd level",
+"balc 2 50 0 .95 #333322 d90 bars; posts 2 50 0 2.4 n1 o90 #333322; leaf 8 18 0 2.1 r3; pane 24 44 .85 2.15 l2; pane 62 86 .85 2.15 l3 #333322; cloth 20 48 1.1 2.5 #5577aa stripe"
+],
+"r": [
+"",
+"band 0 100 0 2.8 #ccccaa sheet p2"
+]
+},
+"x": [
+"skirt f50-100 3 1.2 .28 #4466aa #4466aa"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"22335": {
+"part": {
+"w": {
+"f": [
+"open 2 31 0 2.4 d200 round; leaf 34 54 0 2.1 r3; grid 57 98 0 2.2 mesh; vent 40 60 2.3 2.7",
+"louv 24 68 0 2.1 l2 #775533; band 68 100 0 2.8 #ddcc88 stone p2; balc 0 100 0 .95 #eedddd d80 block"
+],
+"r": [
+"band 0 100 0 3 #998f80 boards p1",
+"band 0 100 0 2.8 #998f80 boards p1; jal 22 42 .7 2.1 l3 #665a4c + iron dia #bbaaaa"
+],
+"l": [
+"",
+"leaf 24 37 0 2.1 l2 #664433; pane 59 76 .85 2.15 l2 + iron dia #eedddd"
+]
+}
+},
+"src": "SV",
+"date": "2024-05"
+},
+"17816": {
+"part": {
+"m": [
+"plaster #e8e6e0",
+"plaster #eceae4"
+],
+"t": "#eeeeea",
+"so": "#e8e6e0",
+"roof": "hip #8f8f8a 20 1.1",
+"w": {
+"f": [
+"pane 5 24 0 2.2 l1 r1 #eeeeee; pane 27 47 0 2.2 l2 r1 #eeeeee; roll 54 94 0 2.6 #cccac0; band 0 100 2.75 3.3 #9a7460 boards p4; steps 1 50 0 .3",
+"pane 5 27 .7 2.15 l2 #eeeeee + iron ring #333333; pane 33 55 .7 2.15 l2 #eeeeee + iron ring #333333; balc 60 100 0 .95 #eeeeee d90 bars round; leaf 63 78 0 2.1 r3; pane 82 96 .85 2.15 l2"
+],
+"r": [
+"roll 6 17 0 2.6 #888888; grid 23 36 0 2.2 #333333; leaf 73 80 0 2.1 r3; pane 86 93 .9 2.15 l1; band 0 100 2.75 3.3 #9a7460 boards p4",
+"balc 13 22 0 .95 #eeeeee d90 bars; leaf 15 20 0 2.1 r3; pane 36 43 .85 2.15 l2 + iron ring #333333; pane 57 64 .85 2.15 l2 + iron ring #333333; pane 78 85 .85 2.15 l2 + iron ring #333333"
+]
+}
+},
+"src": "SV",
+"date": "2024-05"
+},
+"20684": {
+"part": {
+"m": [
+"boards #d9cdcc"
+],
+"x": [
+"skirt f 2.7 1.2 .3 #8f2f33 #8f2f33",
+"gutter #bbbbbb"
+],
+"y": [
+"f 1.3 | iron 0 38 0 1.1 #eeeeee; gate 38 60 0 1.2 #eeeeee slat; iron 60 100 0 1.1 #eeeeee; "
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"20706": {
+"part": [
+{
+"m": [
+"plaster #ecebe8",
+"plaster #efeeec"
+],
+"w": {
+"f": [
+"band 4 27 .02 .85 #8b8d96 split p2; pane 4 27 .9 2.15 l3 #447777; roll 30 60 0 2.5 #723238; roll 64 94 0 2.5 #333333; awn 0 100 2.5 3 #6e2432 #eeeeee d110 stripe; band 47 53 0 3.3 #ddcccc p8; steps 2 98 0 .15",
+"band 6 45 .05 .8 #8b8d96 split p2; pane 6 45 .85 2.15 l3 #447777; pane 49 72 .85 2.15 l2 #447777; band 76 100 0 2.8 #8b8d96 split p2; pane 82 94 .85 2.15 l1 #447777"
+]
+}
+}
+],
+"src": "SV",
+"date": "2024-05"
+},
+"20709": {
+"part": {
+"m": [
+"concrete #a39d92",
+"brick #b98f78"
+],
+"w": {
+"f": [
+"open 22 78 0 2.4 d400; open 26 45 0 2.6 d200 o-150; leaf 49 60 0 2.1 r3 #eedddd o-150; leaf 63 74 0 2.1 r3 #664433 o-150; band 0 100 2.8 3 #a39d92 concrete p4",
+"balc 3 42 0 .95 #cccccc d90 bars; leaf 12 26 0 2.1 r3; band 45 50 0 2.8 #a39d92 concrete p4; band 95 100 0 2.8 #a39d92 concrete p4; band 0 100 2.55 2.8 #a39d92 concrete p4; pane 54 91 .5 2.2 l3 #333322",
+"balc 3 42 0 .95 #cccccc d90 bars; leaf 12 26 0 2.1 r3; band 45 50 0 2.8 #a39d92 concrete p4; band 95 100 0 2.8 #a39d92 concrete p4; band 0 100 2.55 2.8 #a39d92 concrete p4; pane 54 91 .5 2.2 l3 #333322"
+]
+}
+},
+"src": "SV",
+"date": "2024-05"
+},
+"20721": {
+"part": {
+"w": {
+"f": [
+"grid 3 30 0 2.4 #eeeeee dia round; pane 36 72 .8 2.1 l4 round #eeeeee + iron #eeeeee; band 77 97 .4 2.2 #eeeeee block p3; vent 43 57 3.45 4.15 flat #eedddd; sign 34 74 2.65 3.35 #dddddd o6"
+]
+},
+"x": [
+"skirt f 2.6 .8 .25 #4f9b8c #4f9b8c scal",
+"ac n1"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"22131": {
+"part": {
+"m": [
+"plaster #b3ada6",
+"boards #eceae6"
+],
+"w": {
+"f": [
+"pane 3 47 .9 2.15 l5 #eedddd + iron #eedddd; band 47 60 0 3 #bbaaaa tiles p2; open 60 99 0 2.6 d400",
+"band 3 55 .03 .8 #b39a83 p3; pane 3 55 .85 2.2 l5 #333322 + iron #333333; balc 59 100 0 .95 #333322 d90 slat cage; leaf 64 74 0 2.1 r3; pane 80 94 .85 2.15 l2; band 0 100 2.5 2.8 #333333 p5"
+],
+"r": [
+"band 37 63 0 3 #776666 split p2",
+"balc 0 100 0 .95 #664433 d90 slat; leaf 27 34 0 2.1 r3; pane 60 73 .85 2.15 l2"
+]
+},
+"y": [
+"f 1.5 | wall 0 8 0 1.9 #c9ad7f stone; wall 8 52 0 1.4 #8d8078; iron 8 52 1.4 1.9 #333322 ring; wall 52 60 0 1.9 #c9ad7f stone; gate 60 100 0 1.8 #333322 ring",
+"f .8 | plant 4 50 0 n6"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"22043": {
+"part": {
+"t": "#5a2e2c",
+"w": {
+"f": [
+"meter 5 8 1.3 1.7 n3; fold 11 26 0 2.6 #553325; band 30 52 0 .9 #dddddd; shop 30 52 .9 2.6; show 56 73 .05 2.6 l3 #446699; show 76 97 .05 2.6 l4 #dddddd; steps 11 97 0 .3; sign 28 74 3.05 3.75 #eeeeee #aa3333 o8",
+"pane 36 53 .85 2.2 l4 #eeeeee + iron belly d40 #eeeeee; pane 57 66 .85 2.15 l2 + iron belly d25 #eeeeee; balc 76.5 100 0 .95 #333322 d90 glass belly; leaf 80 84.5 0 2.1 r3; pane 88 96.5 .85 2.15 l2"
+],
+"l": [
+"",
+"pane 17 34 .85 2.15 l3 #664433; pane 50 58 .85 2.15 l1; pane 74 83 .85 2.15 l1"
+]
+},
+"x": [
+"skirt f 2.95 1 .3 #5a3a34 #5a3a34 scal"
+],
+"y": [
+"f .5 | plant 0 9 0 n3"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"23251": {
+"part": {
+"m": [
+"plaster #e2d9c8"
+],
+"t": "#46534c",
+"roof": "hip #46534c 18 1.2",
+"y": [
+"f 2 | iron 0 8 0 1.1 #eeeeee; wall 8 9.5 0 1.3 #9a4f35 brick; iron 9.5 40 0 1.1 #eeeeee; wall 40 41.5 0 1.3 #9a4f35 brick; iron 41.5 70 0 1.1 #eeeeee; wall 70 71.5 0 1.3 #9a4f35 brick; gate 71.5 98 0 1.1 #eeeeee slat; wall 98 99.5 0 1.3 #9a4f35 brick",
+"f .4 | plant 0 100 0 n8"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"20851": {
+"part": {
+"m": [
+"plaster #8d98a4"
+],
+"t": "#6a2f33",
+"w": {
+"f": [
+"band 0 100 0 3 #8d98a4 p1",
+"band 0 100 0 2.8 #8d98a4 p1",
+"band 0 100 0 2.8 #8d98a4 p1"
+],
+"l": [
+"band 0 100 0 3 #8d98a4 p1",
+"band 0 100 0 2.8 #8d98a4 p1",
+"band 0 100 0 2.8 #8d98a4 p1"
+],
+"r": [
+"band 0 100 0 3 #8d98a4 p1",
+"band 0 100 0 2.8 #8d98a4 p1",
+"band 0 100 0 2.8 #8d98a4 p1"
+],
+"b": [
+"band 0 100 0 3 #8d98a4 p1",
+"band 0 100 0 2.8 #8d98a4 p1",
+"band 0 100 0 2.8 #8d98a4 p1"
+]
+}
+},
+"src": "SV",
+"date": "2024-05"
+},
+"22208": {
+"part": {
+"m": [
+"plaster #f0eeea"
+],
+"t": "#a9afc0",
+"roof": "parapet #b5b1aa",
+"w": {
+"f": [
+"open 34 66 0 2.7 d130 round #a9afc0; pane 41 59 .9 2.1 l3 #eeeeee o-128; steps 36 64 0 .3; band 0 100 2.8 3 #dddddd p5",
+"band 32 68 0 2.8 #a9afc0 p3; pane 37 63 .5 2.3 l4 #eeeeee + iron h #eeeeee"
+],
+"r": [
+"band 0 100 0 3 #f0eeea p1",
+"band 0 100 0 2.8 #f0eeea p1"
+],
+"l": [
+"band 0 100 0 3 #f0eeea p1",
+"band 0 100 0 2.8 #f0eeea p1"
+]
+}
+},
+"src": "SV",
+"date": "2024-05"
+},
+"22243": {
+"part": {
+"h": [
+2.7
+],
+"m": [
+"plaster #4f9a5a"
+],
+"t": "#7a5a44",
+"roof": "shed #a9a49a 7 1.2",
+"w": {
+"f": [
+"leaf 4 13 0 2.1 r3 #775533; pane 17 36 .9 2.05 l4 #333322 + iron #333322; leaf 42 49 0 2.1 r3 #775533; pane 53 74 .9 2.05 l4 #333322 + iron #333322; leaf 79 87 0 2.1 r3 #664433"
+]
+},
+"x": [
+"lamp n1"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"22319": {
+"part": {
+"h": [
+4.6
+],
+"m": [
+"concrete #8f8f8a"
+],
+"t": "#7a7a76",
+"roof": "parapet #7f7d78",
+"w": {
+"f": [
+"band 0 100 0 4.6 #8f8f8a concrete p1; awn 2 49 2.3 2.9 #3f4a44 d190; awn 52 99 2.3 2.9 #3f4a44 d190; stall 4 46 0 .8 d90 #6a5a48; stall 55 96 0 .8 d90 #6a5a48; wash 5 45 2.25 n6; wash 55 95 2.25 n5; posts 3 98 0 2.3 #777777 n3 o180"
+],
+"l": [
+"band 0 100 0 4.6 #8f8f8a concrete p1"
+],
+"r": [
+"band 0 100 0 4.6 #8f8f8a concrete p1"
+],
+"b": [
+"band 0 100 0 4.6 #8f8f8a concrete p1"
+]
+}
+},
+"src": "SV",
+"date": "2024-05"
+},
+"20700": {
+"part": {
+"m": [
+"stone #b9a27c",
+"plaster #e6dcc0"
+],
+"w": {
+"f": [
+"fold 1 30 0 2.6 see #eedddd; shop 33 80 0 2.6; stall 38 73 0 .85 d60 glass; leaf 82 97 0 2.1 r3; awn 32 100 2.3 2.75 #ddccbb #44aa66 d100 stripe; sign 28 72 2.75 3.25 #eeeedd o6",
+"balc 2 98 0 1 #ddccaa #b9a27c d100 round turned; leaf 10 24 0 2.1 r3 #333322; pane 34 62 .3 2.15 l3 #333322; pane 68 92 .3 2.15 l2 #333322",
+"balc 2 98 0 1 #ddccaa #b9a27c d100 round turned; leaf 10 24 0 2.1 r3 #333322; pane 34 62 .3 2.15 l3 #333322; pane 68 92 .3 2.15 l2 #333322",
+"balc 2 98 0 1 #ddccaa #b9a27c d100 round turned; leaf 10 24 0 2.1 r3 #333322; pane 34 62 .3 2.15 l3 #333322; pane 68 92 .3 2.15 l2 #333322"
+],
+"r": [
+"band 0 100 0 3.3 #884433 sheet p1",
+"band 0 100 0 2.8 #884433 sheet p1",
+"band 0 100 0 2.8 #884433 sheet p1",
+"band 0 100 0 2.8 #884433 sheet p1"
+]
+},
+"x": [
+"skirt f 3.3 1.1 .28 #8a3230 #8a3230",
+"lamp n2"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"16911": {
+"part": {
+"roof": "hip #9a9c9e 14 .8",
+"t": "#882a2a"
+},
+"src": "SV",
+"date": "2024-05"
+},
+"22276": {
+"part": {
+"roof": "shed #c4c6c6 8 .6",
+"t": "#9aa0a2",
+"m": [
+"sheet #a9aeb0"
+],
+"w": {
+"f": [
+"open 1.5 98.5 0 2.65 d400"
+],
+"r": [
+"grid 1 99 0 2.3 #aaaabb mesh"
+],
+"l": [
+"grid 1 99 0 2.3 #aaaabb mesh"
+]
+},
+"y": [
+"f .3 | gate 1 99 0 2.4 #aaaabb mesh"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"22289": {
+"part": {
+"m": [
+"plaster #eceae6"
+],
+"t": "#eeeeec",
+"roof": "parapet #9f9c94",
+"in": [
+4.5
+],
+"w": {
+"f": [
+"open 3 45 0 2.5 d300; leaf 50 60 0 2.1 r3 #664433; pane 65 95 .5 2.3 l3 #333333",
+"band 34 66 0 2.8 #b98a66 tiles p4; pane 5 29 .5 2.2 l3 #333333; pane 42 58 .5 2.2 l2 #333333; pane 72 95 .5 2.2 l3 #333333"
+]
+},
+"x": [
+"skirt f0-46 2.8 1.6 .15 #eeeeee deck"
+],
+"y": [
+"f 4 | gate 0 42 0 2.2 #443322 level; wall 43 68 0 2.4 #b98a66 stone; gate 69 100 0 2.2 #443322 level"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"20857": {
+"part": [
+{
+"in": [
+0.7
+]
+},
+{
+"in": [
+0.7
+]
+},
+{
+"in": [
+0.7
+],
+"t": "#6b6460",
+"x": [
+"skirt fr 3 .9 .25 #4f7f63 #4f7f63",
+"ac n1"
+]
+}
+],
+"src": "SV",
+"date": "2024-05"
+},
+"21942": {
+"part": {
+"w": {
+"f": [
+"vine 0 38 0 2.9; pane 24 40 .9 2.15 l2 + iron; vine 42 100 0 2.9; leaf 6 18 0 2.1 r1 #447755",
+"pane 4 24 .85 2.15 l2 #333322; pots 3 25 .7 n5 d25; pane 62 94 .8 2.15 l4 #ddccbb; band 0 100 2.65 2.8 #8a5238 p6"
+],
+"r": [
+"open 7 29 0 2.6 d200; iron 7 29 0 2.6; open 37 62 0 2.6 d200; iron 37 62 0 2.6; hang 8 28 2.5 n3",
+"louv 4 16 .85 2.15 l2; open 19 45 0 2.45 d150; wash 50 95 2.2 n4"
+],
+"l": [
+"",
+"pane 6 58 .85 2.15 l6 r1; band 62 96 0 2.8 #333333 boards p2"
+]
+}
+},
+"src": "SV",
+"date": "2024-05"
+},
+"17969": {
+"part": {
+"w": {
+"f": [
+"leaf 5 17 0 2.1 #447755; awn 0 46 2.2 2.75 #335544 d90; pane 21 43 .9 2.1 l2 #664433; grid 54 92 0 2.3 #447755 slat; band 0 100 2.8 3 #dd7766 p4",
+"balc 15 38 0 .95 #664433 d90 bars; leaf 20 33 0 2.1 r3; pane 55 81 .85 2.15 l2 #664433 + iron dia #eedddd"
+]
+},
+"y": [
+"f .3 | plant 20 45 0 n4"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"18112": {
+"part": {
+"m": [
+"boards #7d7466",
+"boards #7a6e60"
+],
+"w": {
+"f": [
+"pane 3 38 .9 2.15 l3 #554433 + iron #333333; grid 53 81 0 2.2 #888877; pane 85 97 .9 2.15 l1 #554433 + iron",
+"shell 3 34 .85 2.15 l4 #665544; shell 55 85 .85 2.15 l4 #665544; balc 0 100 0 .8 #776655 slat"
+]
+}
+},
+"src": "SV",
+"date": "2024-05"
+},
+"22426": {
+"part": {
+"y": [
+"f .4 | plant 0 100 0 n7",
+"l -4 | wall 106 111 0 4.8 #1f4f48",
+"l -3.96 | wall 106.5 110.5 3.9 4.6 #cc3333; wall 106.5 110.5 2.0999999999999996 3.6999999999999997 #e8e8e4",
+"l -4.04 | wall 106.5 110.5 3.9 4.6 #cc3333; wall 106.5 110.5 2.0999999999999996 3.6999999999999997 #e8e8e4"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"22436": {
+"part": {
+"y": [
+"f .9 | tree 80 0; tree 80 0",
+"l 0.4 | wall 111 118 0 4.6 #2f66c4",
+"l 0.44 | wall 111.7 117.3 3.6999999999999997 4.3999999999999995 #eeeeee; wall 111.7 117.3 1.8999999999999995 3.4999999999999996 #e8e8e4",
+"l 0.36 | wall 111.7 117.3 3.6999999999999997 4.3999999999999995 #eeeeee; wall 111.7 117.3 1.8999999999999995 3.4999999999999996 #e8e8e4"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"22117": {
+"part": {
+"w": {
+"f": [
+"roll 7 22 0 2.6 #ddddcc; roll 29.5 44.5 0 2.6 #ddddcc; open 52 70.5 0 2.4 d400; band 0 50 2.75 3.3 #886644 tiles p2; steps 4 48 0 .3 #a65f4c",
+"balc 2.5 20 0 .95 d90 glass; leaf 6 16.5 0 2.1 l2 r3 #664433; band 22.5 57 0 2.8 #886644 boards p2; pane 59.5 64.5 .85 2.15 l1 #664433; band 67 97.5 0 2.8 #778899 sheet p2",
+"louv 18.5 26 .85 2.15 l2 #333322; louv 43.5 51 .85 2.15 l2 #333322; balc 69 83 0 .95 d90 bars; leaf 70.5 74.5 0 2.1 r3; pane 76.5 81 .85 2.15 l2"
+],
+"l": [
+"roll 19 39 0 2.6 #ddddcc; roll 58 81 0 2.6 #ddddcc; steps 4 96 0 .3 #a65f4c",
+"pane 4 29 .85 2.15 l3 #664433; ac 40 48 2.15 2.6; pane 59 83 .85 2.15 l3 #664433; band 85 98 0 2.8 boards p2"
+]
+}
+},
+"src": "SV",
+"date": "2024-05"
+},
+"21318": {
+"part": [
+{},
+{
+"m": [
+"plaster #ecebe6"
+],
+"t": "#e8e6e0",
+"roof": "deck #a8a59c #e8e8e2 shade slat",
+"w": {
+"f": [
+"roll 13 22 0 2.6 #8796a2; roll 24 33 0 2.6 #8796a2; roll 35 44 0 2.6 #8796a2; roll 46 55 0 2.6 #8796a2; roll 57 66 0 2.6 #8796a2; band 70 74 .4 2 #a8553c brick p2; leaf 76 80 0 2.1 #ddaa33; band 84 92 .2 1.6 #a8553c brick p2; band 11.5 12.7 0 3.3 #eeeeee p6; band 22.4 23.599999999999998 0 3.3 #eeeeee p6; band 33.4 34.6 0 3.3 #eeeeee p6; band 44.4 45.6 0 3.3 #eeeeee p6; band 55.4 56.6 0 3.3 #eeeeee p6; band 66.4 67.60000000000001 0 3.3 #eeeeee p6; band 98.8 100.0 0 3.3 #eeeeee p6; cloth 1 10 1.3 2.1 #dddddd; balc 0 100 3.42 4.3 #eeeeee bars"
+]
+}
+}
+],
+"src": "SV",
+"date": "2024-05"
+},
+"21206": {
+"part": {
+"w": {
+"f": [
+"leaf 2 45 0 2.6 l2 #d2d6d6; grid 48 86 0 2.6 #c6c9c6 lattice; band 0 100 2.75 3 #75806c p6",
+"balc 6 88 0 .95 #e6e6e4 d90 scroll round; band 60 65 0 2.8 #e6e5e0 p9; leaf 28 38 0 2.1 r3; pane 44 58 .85 2.15 l2; pane 68 84 .85 2.15 l2",
+"balc 6 88 0 .95 #e6e6e4 d90 scroll round; band 60 65 0 2.8 #e6e5e0 p9; leaf 28 38 0 2.1 r3; pane 44 58 .85 2.15 l2; pane 68 84 .85 2.15 l2",
+"balc 6 88 0 .95 #e6e6e4 d90 scroll round; band 60 65 0 2.8 #e6e5e0 p9; leaf 28 38 0 2.1 r3; pane 44 58 .85 2.15 l2; pane 68 84 .85 2.15 l2",
+"balc 6 88 0 .95 #e6e6e4 d90 scroll round; band 60 65 0 2.8 #e6e5e0 p9; leaf 28 38 0 2.1 r3; pane 44 58 .85 2.15 l2; pane 68 84 .85 2.15 l2"
+],
+"b": [
+"pane 22 26.5 1.9 2.8 l2 round; pane 47.5 52.5 1.9 2.8 l2 round; pane 73.5 78 1.9 2.8 l2 round",
+"pane 22 26.5 .85 2.15 l2 round; pane 47.5 52.5 .85 2.15 l2 round; pane 73.5 78 .85 2.15 l2 round",
+"pane 22 26.5 .85 2.15 l2 cur; pane 47.5 52.5 .85 2.15 l2 cur; pane 73.5 78 .85 2.15 l2 cur",
+"pane 27.5 72.5 .85 2.15 l6 cur",
+"pane 27.5 72.5 .85 2.15 l6 cur"
+]
+},
+"y": [
+"f .9 | tree 96 0"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"21009": {
+"part": {
+"w": {
+"f": [
+"shop 1 37 0 2.6; leaf 38 49 0 2.1 r3 #664433; leaf 50 68 0 2.1 l2 r3 #334466; grid 69 78 0 2.2 #eedddd; band 78 100 0 3.3 #334466 p2; pane 85 94 .9 2.15 l1 #eedddd; sign 30 70 2.65 3.85 #cc3333 o6",
+"pane 14 31 .85 2.15 l3 + iron dia #664433; vent 14 31 .1 .75 #bbaaaa flat o4; hood 13 32 2.15 2.45 #333333 d55; pane 44 58 .85 2.15 l2 + iron dia #664433; vent 44 58 .1 .75 #bbaaaa flat o4; hood 44 58 2.15 2.45 #333333 d55; pane 71 86 .85 2.15 l2 + iron dia #664433; vent 71 86 .1 .75 #bbaaaa flat o4; hood 70 86 2.15 2.45 #333333 d55; blade 96 99 .4 2 #cc3333"
+],
+"l": [
+"band 0 77 0 3.3 #ccbb88 boards p2; open 77 99 0 2.9 d200",
+"pane 4 24 .85 2.15 l2 + iron dia #664433; vent 4 24 .1 .75 #bbaaaa flat o4; hood 3 25 2.15 2.45 #333333 d55; band 24 100 0 2.8 sheet p2"
+],
+"b": [
+"band 0 100 0 3 #5a463a boards p1; pane 20 40 .9 2.15 l2 #444433",
+"band 0 100 0 2.8 #5a463a boards p1"
+]
+}
+},
+"src": "SV",
+"date": "2024-05"
+},
+"18273": {
+"part": [
+{},
+{
+"w": {
+"f": [
+"open 2 39 .9 2.6 d200; band 2 39 0 .9 #aaaa99 p3; open 42 98 .9 2.6 d200; band 42 98 0 .9 #aaaa99 p3; wash 3 97 2.35 n9 o45",
+"pane 6 29 .85 2.15 l1 + iron #333333; pane 32 55 .85 2.15 l1 + iron #333333; band 55 100 0 2.8 boards p2"
+]
+}
+},
+{}
+],
+"src": "SV",
+"date": "2024-05"
+},
+"21304": {
+"part": {
+"w": {
+"f": [
+"shop 3 48 0 2.6; band 52 97 0 .4 #888888 p2; band 52 97 .4 2.6 #3366bb sheet p1; iron 52 97 0 2.6 #eeeeee",
+"pane 19 54 .85 2.15 l2 + iron #eedddd; leaf 58 81 0 2.1 r2 + iron #eedddd; balc 0 100 0 .95 #663322 turned d250"
+],
+"l": [
+""
+]
+},
+"x": [
+"skirt f 3 2.4 .4 #7a2a2a #7a2a2a",
+"tank n1 #bbbbbb"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"16914": {
+"part": {
+"h": [
+2.6
+],
+"roof": "gable side #7d5a48 7 .5"
+},
+"src": "SV",
+"date": "2024-05"
+},
+"16912": {
+"part": {
+"h": [
+2.6
+],
+"roof": "gable side #6f6a60 7 .5"
+},
+"src": "SV",
+"date": "2024-05"
+},
+"-17.5,-95.5": {
+"part": {
+"m": [
+"sheet #7f9c88"
+],
+"t": "#46705a",
+"roof": "gable front #5c8474 18 .6"
+},
+"src": "SV",
+"date": "2024-05"
+},
+"22329": {
+"part": {
+"w": {
+"f": [
+"roll 1 29 0 2.6 #664433; leaf 30 37 0 2.1 r3 #663322; pane 38 44 .9 2.15 l1 + iron #333322; pane 44 57 .9 2.15 l2 round + iron #333322; pane 58 64 .9 2.15 l1; pane 65 82 .9 2.15 l3 round + iron #333322; pane 83 98 .9 2.15 l3 round + iron #333322; band 0 100 2.7 3 #995544 p4; vent 45 55 2.3 2.7; band 0 100 2.8 3 #8899aa p4; band 0 100 0 .8 #a89a84 split p2",
+"pane 2 17 .85 2.15 l3 round + iron belly d25 #333322; pane 18 32 .85 2.15 l3 round + iron belly d25 #333322; pane 33 47 .85 2.15 l3 round + iron belly d25 #333322; pane 48 63 .85 2.15 l3 round + iron belly d25 #333322; pane 64 81 .85 2.15 l3 round + iron belly d25 #333322; balc 81 100 0 .95 #333322 d90 bars cage; leaf 84 89 0 2.1 r3; pane 91 98 .85 2.15 l2"
+],
+"r": [
+"",
+"pane 29 71 .85 2.15 l3 + iron #333322; balc 0 100 0 .95 #333322 d90 bars cage"
+]
+},
+"y": [
+"f 1.4 | wall 0 100 0 1.2 #bbbbbb; iron 0 100 1.2 2.1 #333322",
+"f 1.35 | pots 4 96 1.2 n9",
+"f .4 | plant 0 100 0 n8"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"559.5,498.8": {
+"part": {
+"y": [
+"f 1.2 | plant 0 100 0 n5 big",
+"f 3 | plant 0 30 0 n6 big; gate 30 100 0 1.7 #aa3333 solid",
+"l .5 | plant 0 100 0 n8 big",
+"r .5 | plant 0 100 0 n8 big"
+]
+},
+"src": "SV",
+"date": "2024-05"
+},
+"446.7,538.7": {
+"part": {
+"roof": "deck #b5b3ac #77864a shade",
+"w": {
+"f": [
+"leaf 32 68 0 2.1 l3 r1 #888888; pane 81 97 .9 2.15 l2 + iron; band 0 100 2.45 2.8 #9cb8a4 tiles p3; band 0 100 2.95 3.25 #ddbb44 p5; balc 0 100 3.42 4.25 #cccccc bars"
+],
+"l": [
+"grid 8 32 0 2.3 #888888 slat; pane 62 78 .9 2.1 l2 #eeeeee + iron #eeeeee; band 0 100 2.45 2.8 #9cb8a4 tiles p3; band 0 100 2.95 3.25 #ddbb44 p5; balc 0 100 3.42 4.25 #cccccc bars"
+]
+}
+},
+"src": "SV",
+"date": "2024-05"
+},
+"footprints": [
+{
+"where": "left of 16692, centre about x -111.0, z -284.9",
+"what": "missing: low open eatery 5.6 x 5, centre about x -111.0, z -284.9",
+"poly": [
+[
+-107.22270004195954,
+-284.793815424574
+],
+[
+-111.25100292385599,
+-288.68390229914434
+],
+[
+-114.72429477615097,
+-285.087203297451
+],
+[
+-110.69599189425452,
+-281.1971164228807
+]
+],
+"record": {
+"floors": 1,
+"wide": 5.6,
+"lower": {
+"mat": "boards",
+"color": "#7a8a72"
+},
+"upper": {
+"mat": "boards",
+"color": "#7a8a72"
+},
+"trim": "#5f8a6a",
+"roof": {
+"form": "shed",
+"color": "#9a9c96",
+"mat": "sheet"
+},
+"ground": "open",
+"front": [
+{
+"face": "Quezon Avenue",
+"floor": 1,
+"items": [
+"open shop 5"
+]
+}
+],
+"shop": "eatery",
+"yard": "none",
+"state": "worn",
+"src": "SV",
+"date": "2024-05",
+"place": 0.8,
+"look": 0.8,
+"part": {
+"n": "food",
+"k": "shop",
+"w": {
+"f": [
+"shop 3 97 0 2.4; stall 8 60 0 .8 d50 glass"
+]
+},
+"x": [
+"skirt f 2.7 1.1 .3 #6a9a78 #e8e8e0 scal"
+]
+}
+}
+}
+],
+"trees": [
+[
+102,
+16.4,
+6,
+0.9
+]
+],
+"20399": {
+"part": {
+"y": [
+"f 4 | wall 0 14 0 1.1 #664433; iron 0 14 1.1 1.6 #333322; gate 14 27 0 1.6 #664433 solid; wall 93 100 0 1.6 #664433"
+]
+}
+}
+}
