@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { Q, lit } from './light.js';
 
 // Surfaces, the `type` of every shape. LIME flakes to stone and BLOCK gets darker joints as m.age goes 0 to 1; GLOW and CAPIZ shine at night when age > 0.
-export const LIME = 0, BLOCK = 1, TRIM = 2, WOOD = 3, SHEET = 4, CAPIZ = 5, DARK = 6, PAVE = 7, PAINT = 8, GLOW = 9, BOND = 10, LAWN = 11;   // BOND: interlocking pavers in herringbone; LAWN: short dry grass
+export const LIME = 0, BLOCK = 1, TRIM = 2, WOOD = 3, SHEET = 4, CAPIZ = 5, DARK = 6, PAVE = 7, PAINT = 8, GLOW = 9, BOND = 10, LAWN = 11, GLASS = 12;   // BOND: interlocking pavers in herringbone; LAWN: short dry grass; GLASS: a dark pane that mirrors the sky, lit from inside at night when age > 0
 
 const MAP = { uBlk: { value: null }, uGrn: { value: null } };
 const MAPGL = `varying vec2 v; uniform float uWhat;
@@ -66,6 +66,11 @@ export function masonryMaterial() {
         else if(ty<9.5) glow=vec3(1.,.74,.42)*4.*age;
         else if(ty<10.5){ vec2 p=q/.11, i=floor(p), f=p-i; float h=mod(i.x-i.y,4.), px=length(fwidth(q)); bool H=h<1.5; if(H) f.x+=h; else f.y+=3.-h; vec2 a=H?min(f,vec2(2.,1.)-f):min(f,vec2(1.,2.)-f), id=H?vec2(i.x-h,i.y):vec2(i.x,i.y-3.+h);
           float t=fract(sin(dot(id,vec2(12.9,78.2)))*437.5), j=(1.-smoothstep(.006,.010+px,min(a.x,a.y)*.11))*(1.-smoothstep(.04,.14,px)); k*=(.80+.34*mid)*(.84+.32*t)*(.88+.24*blo); k=mix(k,vec3(dot(k,vec3(.33)))*.55,j*.7); k=mix(k,k*vec3(.60,.57,.48),.8*smoothstep(.42,.72,blo*.62+mid*.38)); bump=gg*.4*(1.-j); }
+        else if(ty>11.5){ vec2 e=q/vec2(.13,.42),c=floor(e); float t=fract(sin(dot(c,vec2(12.9,78.2)))*437.5),s=smoothstep(.02,.14,fract(e.y))*step(fract(e.y),.35+.5*t); k*=.7+.5*blo; ruf=.07; glow=vec3(1.,.84,.62)*mix(vec3(1.),.12+.5*vec3(fract(t*7.),fract(t*13.),fract(t*29.)),.75*s)*age*(.1+.16*blo);
+          #ifndef STANDARD
+            k=mix(k,vec3(.50,.58,.64),.12+.3*blo);
+          #endif
+        }
         else { vec4 b1=texture2D(uGrn,q*.93), b2=texture2D(uGrn,q.yx*vec2(1.71,1.37)+.3); float px=length(fwidth(q)), h=mix(.5,b1.b*.55+b2.b*.45,1.-smoothstep(.02,.12,px)); k=mix(k,vec3(.33,.40,.16),.75*smoothstep(.40,.72,blo*.75+mid*.25)); k=mix(k,vec3(.47,.40,.29),.7*smoothstep(.70,.86,g1.b*.6+g2.a*.4)); k*=.62+.76*h; float s1=texture2D(uGrn,vec2(q.x*4.6+q.y*2.,q.y*3.8-q.x*1.1)+g1.rg*.22).a, s2=texture2D(uGrn,vec2(q.y*5.+q.x*1.1,q.y*1.2-q.x*3.6+.3)-g1.rg*.22).a; k*=mix(1.,.55+.95*max(s1,s2)*(.45+.8*h),1.-smoothstep(.003,.022,px)); bump=(b1.rg-.5)*2.4; ruf=1.; }
         if(old||ty>7.5&&ty<8.5||ty>2.5&&ty<3.5){ float d=smoothstep(.93-.66*wear,1.30-.70*wear,st*.50+blo*.54+fin*.05+(ty>6.5&&ty<7.5?0.:up*.30*wear)); k=mix(k,vec3(.118,.107,.092)*(.6+.8*fin),min(d*1.1,1.)*(.42+.26*mid));
           float ms=old?smoothstep(.66,1.05,moss*.70+blo*.36+mid*.26+up*wear*.22-.08):0.; k=mix(k,mix(vec3(.15,.165,.08),vec3(.35,.37,.17),mid*mid),ms*.75); bump*=1.-.4*ms; }

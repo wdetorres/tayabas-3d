@@ -39,11 +39,12 @@ const LIT = new Set([290, 1479, 2591, 2232]), POSTS = new Set([...LIT, 52, 2646]
 // ---------- poles: one every 42 m on one side; js/people.js walks round the same places
 const PLACES = [[1, 1.3, .8, .42], [-1, 1.1, .42]].flatMap(([e, ...l]) => [0, 3, -3, 6, -6, 9, -9].flatMap(by => l.map(off => [e, off, by])));   // which side, how far from the edge, how far along: the first spot with nothing above it
 const poles = new Map(), pick = (a, r) => Math.floor(a + r);
+const FIXED = { [62 * 1024 + 2]: [-1, .42, 19], [272 * 1024 + 1]: [1, .3, -6.3], [1600 * 1024 + 1]: [-1, .42, -14.1] };                      // poles round the mall that stand elsewhere in street view (2024): which side, how far from the edge, metres along (less than half a step)
 export function poleAt(o, k) {
   const key = o.id * 1024 + k; let p = poles.get(key); if (p !== undefined) return p; p = null; const s = k * STEP, r = i => hash(key, i), side = o.id & 1 ? 1 : -1;
   if (k > 0 && s < o.len - 3 && o.c < 7) {
-    const [X, Z] = along(o, s), lv = level(X, Z), main = o.c < 4; if (o.len > 60 && (main || lv > 1 || lv && o.paved)) for (const [e, off, by] of lv > 2 ? PLACES : [[1, 1.3, 0]]) {
-      const s = k * STEP + by, f = spot(o, s, e * side, off); if (s > o.len - 3 || wall(f.x, f.z, false).d < .27 || roadGap(f.x, f.z) < Math.min(off, .75) - .15 || onMark(f.x, f.z, .8) || (main ? yard(f.x, f.z) : paved(f.x, f.z) < 3) || riverGap(f.x, f.z) < .6 || under(f.x, f.z) || fenced(f.x, f.z, .25)) continue; const q = .55 * hash(o.id, 61) + .45 * r(1), h = 8.5 + 1.7 * r(2) + (lv > 2 ? .9 : 0);
+    const [X, Z] = along(o, s), lv = level(X, Z), main = o.c < 4; if (o.len > 60 && (main || lv > 1 || lv && o.paved)) for (const [e, off, by] of FIXED[key] ? [FIXED[key]] : lv > 2 ? PLACES : [[1, 1.3, 0]]) {
+      const s = k * STEP + by, f = spot(o, s, e * side, off); if (!FIXED[key] && (s > o.len - 3 || wall(f.x, f.z, false).d < .27 || roadGap(f.x, f.z) < Math.min(off, .75) - .15 || onMark(f.x, f.z, .8) || (main ? yard(f.x, f.z) : paved(f.x, f.z) < 3) || riverGap(f.x, f.z) < .6 || under(f.x, f.z) || fenced(f.x, f.z, .25))) continue; const q = .55 * hash(o.id, 61) + .45 * r(1), h = 8.5 + 1.7 * r(2) + (lv > 2 ? .9 : 0);
       p = { ...f, y: surface(f.x, f.z), o, k, e: e * side, s, lv, seed: key % 60000, kind: POSTS.has(o.id) ? 0 : lv ? q < .52 ? 0 : q < .76 ? 1 : 2 : q < .3 ? 0 : 1, h, paint: r(3) < [.12, .35, .6, .8, .92][lv] ? .02 + .97 * (o.id === 135 || Math.hypot(X - 20, Z + 40) < 170 ? .8 : hash(o.id, 62)) : 0, arms: lv > 2 || main ? [.35, 1.15] : [.35], can: lv && r(4) < .2, coil: lv > 1 && r(5) < .4 ? 1 + (r(6) < .4) : 0, meters: lv > 2 && r(7) < .4 ? 3 + pick(0, 3 * r(8)) : 0, lampY: r(9) < (lv > 2 || o.c < 2 ? .97 : lv > 1 ? .75 : main ? .5 : .3) ? 6.1 + .8 * r(10) : 0, dead: r(11) < .06 }; if (lv > 2 && r(12) < .07 * lv - .06) p.tarp = pick(0, 12 * r(13)); break;
     }
   }
@@ -98,7 +99,8 @@ const STANDS = [['motorbike', 33.5, 17.2, 2, .1], ['motorbike', 34.4, 17.3, 2, .
   ['tricycle', -2.4, 67.2, 3, .33], ['tricycle', .8, 67.2, 3, .36], ['tricycle', 4, 67.1, 3, .3], ['motorbike', 7, 66.7, 2, .5], ['motorbike', 7.9, 66.7, 2, .15], ['counter', 138.7, 26, 1, .93]];
 // streets whose things are all written down (W.parked, the houses): no bay puts anything there
 const KNOWN = new Set([891, 889, 55]);
-const reserved = (x, z) => { const a = (x + 36.4) * .5878 - (z + 28.3) * .809, b = (x + 36.4) * .809 + (z + 28.3) * .5878; return a > 25.5 && a < 64 && b > 8 && b < 34 || a > -46 && a < 14 && b > 64 && b < 71 || churchyard(x, z); };
+const reserved = (x, z) => { const a = (x + 36.4) * .5878 - (z + 28.3) * .809, b = (x + 36.4) * .809 + (z + 28.3) * .5878; return a > 25.5 && a < 64 && b > 8 && b < 34 || a > -46 && a < 14 && b > 64 && b < 71 || churchyard(x, z) || mallside(x, z); };
+const mallside = (x, z) => { const a = (x - 296.6) * .5885 - (z - 173.1) * .8085, b = (x - 296.6) * .8085 + (z - 173.1) * .5885; return a > -5 && a < 49 && b > -59 && b < 16 || a > 64 && a < 75 && b > 13 && b < 20; };        // the streets round the mall and the eatery beside the market (js/sights-primark.js, js/sights-lmtown2.js)
 function stand(c, [kind, X, Z, turn, seed]) {
   const x = -36.4 + X * .5878 + Z * .809, z = -28.3 - X * .809 + Z * .5878; if (Math.floor(x / C) !== c.i || Math.floor(z / C) !== c.j) return;
   const S = [0, 1, 0, -1][turn], K = [1, 0, -1, 0][turn], F = P.frame(x, z, K * .809 + S * .5878, K * .5878 - S * .809), y = surface(x, z), go = Math.atan2(F.nx, -F.nz);
@@ -194,7 +196,7 @@ function doorstep(c, U, lv, wires) {
 
 // ---------- the plan of one square
 const DRAINS = new Set([21, 61, 62, 63, 64, 109, 125, 135, 259, 284, 809, 831, 1600, 2047]);                  // streets with iron grates over the gutter
-const FIESTA = ['A. Mabini Street', 'M. Ponce Street'], FLAGS = { 21: 0, 64: 0, 112: [165, 275], 134: [92, 423], 135: [18, 48], 258: [0, 155], 275: [0, 60], 279: [105, 165], 284: [120, 235], 288: [0, 50], 297: [173, 306], 304: 0, 306: [0, 105], 309: [0, 166], 809: [0, 100], 831: [135, 165], 834: 0, 890: 0, 891: [8, 45], 1162: 0, 1233: [0, 55], 1348: 0, 1439: [50, 140], 1449: [22, 38], 1600: 0, 2047: 0, 2552: 0 };      // the streets, and the ways that had strings of flags over them in 2024, from metre to metre
+const FIESTA = ['A. Mabini Street', 'M. Ponce Street'], FLAGS = { 21: 0, 64: 0, 112: [165, 275], 134: [92, 423], 135: [18, 48], 258: [0, 155], 275: [0, 60], 279: [105, 165], 284: [120, 235], 288: [0, 50], 297: [173, 306], 304: 0, 306: [0, 105], 309: [0, 166], 809: [0, 100], 831: [135, 165], 834: 0, 890: 0, 891: [8, 45], 1162: 0, 1233: [0, 55], 1348: 0, 1439: [50, 140], 1449: [22, 38], 2047: 0, 2552: 0 };      // the streets, and the ways that had strings of flags over them in 2024, from metre to metre
 // what is painted on the road: crossings (metres along), and one hump
 const ZEBRA = { 159: [19], 62: [42, 110], 63: [64], 64: [243], 89: [167], 109: [129, 143], 262: [85], 272: [6, 64], 275: [7], 292: [58], 1226: [8], 1500: [1173, 1386], 1600: [8, 35] }, HUMP = { 21: 45 }
 const LANDMARKS = [['lattice', 128, -271, .48, -.88], ['sunArch', 155.1, -268.2, .91, .41, 3]];             // seen from far: the telephone mast by the Trece de Agosto Street, the arch over the mouth of the Pagbilao road; x, z, along the street, half the span
