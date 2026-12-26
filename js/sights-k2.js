@@ -326,7 +326,14 @@ function* arch(m) {
   for (let i = 0; i <= 8; i++) for (const h of H) bar(m, [l * i / 8, y + h, -.14], [l * i / 8, y + h, .14], .016, K);
   m.twice(() => { words(m, 'WELCOME', l / 2, y + 5.1, .17, .3, G, { t: .16, wide: 1.2 }); text(m, 'GREEN HEIGHTS SUBDIVISION', l / 2, y + 4.65, .17, .34, G, { t: .16, wide: 1.1, gap: 1.2 }); text(m, 'BRGY LALO TAYABAS', l / 2, y + 4.2, .17, .34, G, { t: .16, wide: 1.2, gap: 1.4 }); }); yield;
 }
-const fronts = () => { car(['car', -249.3, -467.4, 329, .95]); return [sight('churchfront', spot(-351.8, 165.8, 35), [clean(.12, churchfront)]), sight('hallgate', spot(-290.9, 256.5, 307), [clean(.1, hallgate)]), sight('water', spot(-243.2, -456.9, 59), [clean(.1, water)]), sight('arch', spot(-142.25, -216.24, 118.6), [clean(.2, arch)]), sight('health', spot(146.3, 95.6, 127.8), [clean(.12, health)])]; };
+// iron arch over the side road off the Tayabas-Pagbilao Road (way 854): two dark clad posts, masts on them, a lattice beam with a slightly bent top; no lettering can be read on it
+function* roadArch(m) {
+  const l = 8.8, I = hex('#7d766c'), y = soil(m, l / 2, 0), top = x => y + 6.3 + .4 * sin(x / l * PI); m.age = .4;
+  for (const x of [0, l]) { m.box(x - .3, x + .3, soil(m, x, 0) - .4, y + 5, -.3, .3, hex('#54443a'), WOOD, .6, ALL); for (const a of m.lo ? [0] : [-.18, .18]) bar(m, [x + a, y + 5, 0], [x + a, y + 6.6, 0], m.lo ? .1 : .04, I); }
+  const n = m.lo ? 4 : 14; for (const z of m.lo ? [0] : [-.15, .15]) for (let i = 0; i < n; i++) { const a = l * i / n, b = l * (i + 1) / n, r = m.lo ? .07 : .035; bar(m, [a, y + 5.45, z], [b, y + 5.45, z], r, I); bar(m, [a, top(a), z], [b, top(b), z], r, I); if (!m.lo) bar(m, [a, y + 5.85, z], [b, y + 5.85, z], .025, I), bar(m, [a, y + 5.45, z], [b, top(b), z], .016, I), bar(m, [b, y + 5.45, z], [b, top(b), z], .016, I); }
+  yield;
+}
+const fronts = () => { car(['car', -249.3, -467.4, 329, .95]); return [sight('churchfront', spot(-351.8, 165.8, 35), [clean(.12, churchfront)]), sight('hallgate', spot(-290.9, 256.5, 307), [clean(.1, hallgate)]), sight('water', spot(-243.2, -456.9, 59), [clean(.1, water)]), sight('arch', spot(-142.25, -216.24, 118.6), [clean(.2, arch)]), sight('road arch', spot(656.85, -8.84, 206.2), [clean(.1, roadArch)]), sight('health', spot(146.3, 95.6, 127.8), [clean(.12, health)])]; };
 
 export const K2 = [16469, 17753, 17384, 17354, 17363, 17373, 17381, 17382, 17425, 17426, 17451, 17516, 17526, 17449, ...NICHES, 16436, 16463, 16450, 16452, 16488, 17247, ...TOMBHOUSES];       // footprints that this file draws
 export function west() { const g = new THREE.Group(); g.name = 'west'; W.clear ??= []; g.add(...college(), ...precincts(), ...cemetery(), ...school4(), ...garden(), ...fronts()); return g; }

@@ -1,0 +1,361 @@
+{
+ "18252": {
+  "part": {
+   "at": "f3",
+   "k": "home",
+   "h": [
+    2.8
+   ],
+   "m": [
+    "plaster #cfc9bc"
+   ],
+   "age": 0.6,
+   "roof": "gable front #a5483a 16 .6",
+   "w": {}
+  }
+ },
+ "324.78,-401.78": {
+  "part": {
+   "k": "home",
+   "h": [
+    2.9,
+    2.7
+   ],
+   "m": [
+    "plaster #d9c7a6"
+   ],
+   "roof": "gable front #8f9292 18 .6",
+   "age": 0.5,
+   "at": "f1"
+  }
+ },
+ "573.42,-143.40": {
+  "part": {
+   "k": "home",
+   "h": [
+    3.1
+   ],
+   "m": [
+    "plaster #d8cdbc"
+   ],
+   "t": "#8a8078",
+   "age": 0.6,
+   "roof": "gable side #8a4a3a 18 .5",
+   "x": [],
+   "y": [],
+   "at": "f0"
+  }
+ },
+ "587.97,-132.77": {
+  "part": {
+   "k": "home",
+   "h": [
+    3.1
+   ],
+   "m": [
+    "plaster #dcdad2"
+   ],
+   "t": "#8a8078",
+   "age": 0.5,
+   "roof": "gable side #4f9a94 18 .5",
+   "x": [],
+   "y": [],
+   "at": "f2"
+  }
+ },
+ "757.00,-105.00": {
+  "part": {
+   "k": "home",
+   "h": [
+    3.1
+   ],
+   "m": [
+    "plaster #dbd6ca"
+   ],
+   "t": "#8a8078",
+   "age": 0.45,
+   "roof": "gable side #7a5646 18 .5",
+   "x": [],
+   "y": [],
+   "at": "f3"
+  }
+ },
+ "748.00,-96.00": {
+  "part": {
+   "k": "home",
+   "h": [
+    3.1
+   ],
+   "m": [
+    "plaster #dbd6ca"
+   ],
+   "t": "#8a8078",
+   "age": 0.45,
+   "roof": "gable side #7a5646 18 .5",
+   "x": [],
+   "y": [],
+   "at": "f3"
+  }
+ },
+ "740.00,-90.00": {
+  "part": {
+   "k": "home",
+   "h": [
+    3.1
+   ],
+   "m": [
+    "plaster #dbd6ca"
+   ],
+   "t": "#8a8078",
+   "age": 0.45,
+   "roof": "gable side #4a78b0 18 .5",
+   "x": [],
+   "y": [],
+   "at": "f3"
+  }
+ },
+ "786.00,-134.00": {
+  "part": {
+   "k": "home",
+   "h": [
+    3.1
+   ],
+   "m": [
+    "plaster #dbd6ca"
+   ],
+   "t": "#8a8078",
+   "age": 0.45,
+   "roof": "gable side #a9c8b0 18 .5",
+   "x": [],
+   "y": [],
+   "at": "f2"
+  }
+ },
+ "717.00,-62.00": {
+  "part": {
+   "k": "home",
+   "h": [
+    3.1
+   ],
+   "m": [
+    "plaster #dbd6ca"
+   ],
+   "t": "#8a8078",
+   "age": 0.45,
+   "roof": "gable side #a04438 18 .5",
+   "x": [],
+   "y": [],
+   "at": "f3"
+  }
+ },
+ "803.57,-85.01": {
+  "part": {
+   "k": "home",
+   "h": [
+    3.1
+   ],
+   "m": [
+    "plaster #dbd6ca"
+   ],
+   "t": "#8a8078",
+   "age": 0.45,
+   "roof": "gable front #c49a90 18 .5",
+   "x": [],
+   "y": [],
+   "at": "f0"
+  }
+ },
+ "812.00,-83.00": {
+  "part": {
+   "k": "home",
+   "h": [
+    3.1
+   ],
+   "m": [
+    "plaster #dbd6ca"
+   ],
+   "t": "#8a8078",
+   "age": 0.45,
+   "roof": "gable front #7f3630 18 .5",
+   "x": [],
+   "y": [],
+   "at": "f2"
+  }
+ },
+ "796.00,-81.00": {
+  "part": {
+   "k": "home",
+   "h": [
+    3.1
+   ],
+   "m": [
+    "plaster #dbd6ca"
+   ],
+   "t": "#8a8078",
+   "age": 0.45,
+   "roof": "gable front #a04438 18 .5",
+   "x": [],
+   "y": [],
+   "at": "f2"
+  }
+ },
+ "23453": {
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #a59c8e"
+   ],
+   "age": 0.6,
+   "roof": "gable side #7f5444 16 .6",
+   "y": [],
+   "k": "home",
+   "at": "f0"
+  }
+ },
+ "21467": {
+  "part": {
+   "at": "f2",
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b9b5aa"
+   ],
+   "roof": "gable front #b0453c",
+   "k": "home",
+   "age": 0.6
+  }
+ },
+ "21514": {
+  "part": {
+   "at": "f2",
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b9b5aa"
+   ],
+   "roof": "gable front #7a4a40",
+   "k": "home",
+   "age": 0.6
+  }
+ },
+ "23297": {
+  "part": {
+   "at": "f1",
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b9b5aa"
+   ],
+   "roof": "gable side #8a8d86",
+   "k": "home",
+   "age": 0.6
+  }
+ },
+ "23409": {
+  "part": {
+   "at": "f2",
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b9b5aa"
+   ],
+   "roof": "gable front #a5948e",
+   "k": "home",
+   "age": 0.6
+  }
+ },
+ "23456": {
+  "part": {
+   "at": "f3",
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b9b5aa"
+   ],
+   "roof": "gable front #8a6a5c",
+   "k": "home",
+   "age": 0.6
+  }
+ },
+ "23457": {
+  "part": {
+   "at": "f0",
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b9b5aa"
+   ],
+   "roof": "gable front #a9abad",
+   "k": "home",
+   "age": 0.6
+  }
+ },
+ "22532": {
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b5b0a0"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable front #4a5f54 16 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f1"
+  }
+ },
+ "22987": {
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c5c2b4"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable front #6f8f86 14 .5",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f3"
+  }
+ },
+ "23011": {
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #bfb5a2"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable front #6b4a40 16 .5",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f2"
+  }
+ }
+}

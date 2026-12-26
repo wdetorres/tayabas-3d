@@ -1,0 +1,6668 @@
+{
+ "22545": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d9d5c8"
+  },
+  "upper": {
+   "mat": "plaster",
+   "color": "#d9d5c8"
+  },
+  "trim": "#8c8d8b",
+  "roof": {
+   "form": "hip",
+   "color": "#8d8f8e",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.85,
+  "best": [
+   14.020796,
+   121.595549,
+   225
+  ],
+  "part": {
+   "h": [
+    3,
+    2.9
+   ],
+   "m": [
+    "plaster #d9d5c8",
+    "plaster #d9d5c8"
+   ],
+   "t": "#8c8d8b",
+   "roof": "hip #8d8f8e 18 .8",
+   "age": 0.25,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 6 30 .8 2.2 l3 #f2f1ec; leaf 36 46 0 2.1 #6b4a34 r3; pane 52 72 .8 2.2 l2 #f2f1ec; pane 80 98 .7 2.3 l3 #f2f1ec",
+     "pane 6 26 .7 2.2 l2 #f2f1ec; balc 30 72 0 .95 #b3a893 d90 solid stone; leaf 38 52 0 2.1 l2 #f2f1ec; pane 80 98 .5 2.3 l3 #f2f1ec"
+    ]
+   },
+   "x": [
+    "gutter #8a8b8a"
+   ],
+   "y": [
+    "f 5.5 | wall 0 60 0 .8 #a9b5a4; iron 0 60 .8 1.8 #24382c; gate 64 88 0 2 #24382c bars; wall 88 100 0 .8 #a9b5a4; iron 88 100 .8 1.8 #24382c; plant 4 56 0 n6"
+   ],
+   "cut": [
+    0,
+    1.6
+   ],
+   "cutr": 1,
+   "at": "f3"
+  },
+  "wide": 14.3
+ },
+ "22556": {
+  "floors": 1,
+  "lower": {
+   "mat": "sheet",
+   "color": "#8c7f72"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "shed",
+   "color": "#7d6a5c",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "sheet #8c7f72"
+   ],
+   "t": "#e6e2d6",
+   "roof": "shed #7d6a5c 8 .4",
+   "age": 0.75,
+   "k": "home",
+   "w": {
+    "f": [
+     "leaf 30 60 0 2"
+    ]
+   },
+   "at": "f3"
+  },
+  "wide": 4.5
+ },
+ "22557": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#cfc7b4"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#7b6456",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #cfc7b4"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #7b6456 18 .6",
+   "age": 0.55,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "y": [
+    "f 3.0 | wall 0 55 0 1 #8f8b80 stone; iron 0 55 1 1.9 #2b2b2b; gate 58 92 0 2 #2b2b2b mesh; wall 92 100 0 1 #8f8b80 stone; tree 20 0"
+   ],
+   "at": "f1"
+  },
+  "wide": 7.5
+ },
+ "22580": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#9fb48f"
+  },
+  "trim": "#b9c8ab",
+  "roof": {
+   "form": "deck",
+   "color": "#a9a79c",
+   "mat": "concrete"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "part": {
+   "h": [
+    3
+   ],
+   "m": [
+    "plaster #9fb48f"
+   ],
+   "t": "#b9c8ab",
+   "roof": "deck #a9a79c",
+   "age": 0.6,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 6 40 .9 2.1 l3 #e8e8dc + iron h #e8e8dc; leaf 48 60 0 2.1 r3 + iron h #3a3a38; band 66 96 .9 2 #8ea37f block"
+    ]
+   },
+   "par": 0.8,
+   "at": "f3"
+  },
+  "wide": 7.2
+ },
+ "22585": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e6d9a8"
+  },
+  "upper": {
+   "mat": "plaster",
+   "color": "#e8dcae"
+  },
+  "trim": "#a4553c",
+  "roof": {
+   "form": "hip",
+   "color": "#6a3a30",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.85,
+  "best": [
+   14.020525,
+   121.595818,
+   225
+  ],
+  "part": {
+   "h": [
+    2.9,
+    2.8
+   ],
+   "m": [
+    "plaster #e6d9a8",
+    "plaster #e8dcae"
+   ],
+   "t": "#a4553c",
+   "roof": "hip #6a3a30 20 .8",
+   "age": 0.3,
+   "k": "home",
+   "w": {
+    "f": [
+     "open 4 52 0 2.6 d300; pane 60 78 .9 2.1 l2 #6b4a34; leaf 84 94 0 2.1 #6b4a34 r3",
+     "balc 2 54 0 .95 #2e2a28 d110; leaf 20 36 0 2.1 l2 #6b4a34; pane 60 92 .8 2.1 l4 #6b4a34 + band 58 94 2.2 2.6 #9a5a40"
+    ]
+   },
+   "y": [
+    "f 2.0 | wall 0 52 0 .8 #e6dcb8; iron 0 52 .8 1.7 #222222; gate 56 92 0 2 #7a5236 slat; wall 92 100 0 1.9 #e3cf86; plant 2 50 0 n8 big"
+   ],
+   "at": "f3"
+  },
+  "wide": 13.0
+ },
+ "22613": {
+  "floors": 1,
+  "lower": {
+   "mat": "concrete",
+   "color": "#6b6660"
+  },
+  "trim": "#5d5953",
+  "roof": {
+   "form": "parapet",
+   "color": "#77726a",
+   "mat": "concrete"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "concrete #6b6660"
+   ],
+   "t": "#5d5953",
+   "roof": "parapet #77726a",
+   "age": 0.75,
+   "k": "home",
+   "w": {
+    "f": [
+     "leaf 10 22 0 2.1 r3 #7a5a44; pane 30 50 1 2 l2 + iron h; leaf 62 74 0 2.1 r3 #7a5a44; pane 80 94 1 2 l2 + iron h"
+    ]
+   },
+   "x": [
+    "skirt f0-26 2.5 1 .25 #8a5a42",
+    "skirt f58-80 2.5 1 .25 #5f7f63"
+   ],
+   "par": 0.4,
+   "at": "f1"
+  },
+  "wide": 8.0
+ },
+ "22610": {
+  "floors": 1,
+  "lower": {
+   "mat": "concrete",
+   "color": "#8f8b83"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#4a4a5c",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "concrete #8f8b83"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #4a4a5c 14 .5",
+   "age": 0.65,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 34 1 2.1 l3 + iron h; leaf 44 60 0 2.1 #9c3a32; pane 70 92 1 2.1 l2 + iron h"
+    ]
+   },
+   "x": [
+    "skirt f 2.6 1.3 .3 #a2443a"
+   ],
+   "at": "f1"
+  },
+  "wide": 7.2
+ },
+ "22623": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#a3a39e"
+  },
+  "upper": {
+   "mat": "plaster",
+   "color": "#a3a39e"
+  },
+  "trim": "#7d7f7e",
+  "roof": {
+   "form": "shed",
+   "color": "#6f8580",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.6,
+  "part": {
+   "h": [
+    2.9,
+    2.8
+   ],
+   "m": [
+    "plaster #a3a39e",
+    "plaster #a3a39e"
+   ],
+   "t": "#7d7f7e",
+   "roof": "shed #6f8580 6 .7",
+   "age": 0.35,
+   "k": "home",
+   "w": {
+    "f": [
+     "open 5 45 0 2.5 d200; pane 55 90 .8 2.2 l3 #3a3a3a",
+     "balc 4 60 0 .95 #55585a d80 level; leaf 16 40 0 2.2 l2 #3a3a3a; pane 66 92 .6 2.2 l2 #3a3a3a"
+    ]
+   },
+   "at": "f1"
+  },
+  "wide": 7.8
+ },
+ "22630": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#8fae86"
+  },
+  "trim": "#3f7f7a",
+  "roof": {
+   "form": "gable-to-street",
+   "color": "#4f7d73",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "best": [
+   14.020398,
+   121.596031,
+   45
+  ],
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #8fae86"
+   ],
+   "t": "#3f7f7a",
+   "roof": "gable front #4f7d73 24 .6 n2",
+   "age": 0.4,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 6 34 .9 2.1 l3 #e4eadf + iron h #e4eadf; leaf 44 56 0 2.1 #6a4a34 r3; pane 66 94 .9 2.1 l3 #e4eadf + iron h #e4eadf"
+    ]
+   },
+   "y": [
+    "f 7.5 | wall 0 50 0 1.6 #a3c398; gate 53 95 0 2 #a9d49c solid; wall 95 100 0 2.1 #3f7f7a"
+   ],
+   "at": "f1"
+  },
+  "wide": 9.7
+ },
+ "22649": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e3d8c0"
+  },
+  "trim": "#7a302c",
+  "roof": {
+   "form": "gable-to-street",
+   "color": "#8f3a34",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.85,
+  "best": [
+   14.020163,
+   121.596179,
+   45
+  ],
+  "part": {
+   "h": [
+    3
+   ],
+   "m": [
+    "plaster #e3d8c0"
+   ],
+   "t": "#7a302c",
+   "roof": "gable front #8f3a34 26 .8",
+   "age": 0.3,
+   "k": "home",
+   "w": {
+    "f": [
+     "band 2 12 0 2.6 #a39a8a split p8; open 14 46 0 2.6 d180 round; leaf 24 36 0 2.1 #6b3a30 r3 o-180; band 47 56 0 2.6 #a39a8a split p8; pane 62 92 .8 2.1 l3 #7a302c"
+    ]
+   },
+   "x": [
+    "pots 6"
+   ],
+   "y": [
+    "f 10.5 | wall 0 50 0 .8 #d6c8ab; iron 0 50 .8 1.5 #f0efe9 slat; gate 54 92 0 1.8 #f0efe9 level; wall 92 100 0 1.5 #d6c8ab; plant 2 48 0 n9"
+   ],
+   "at": "f1"
+  },
+  "wide": 11.0
+ },
+ "22672": {
+  "floors": 1,
+  "lower": {
+   "mat": "sheet",
+   "color": "#dcd0b4"
+  },
+  "trim": "#a2473e",
+  "roof": {
+   "form": "gable",
+   "color": "#a2473e",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "sheet #dcd0b4"
+   ],
+   "t": "#a2473e",
+   "roof": "gable side #a2473e 20 .6",
+   "age": 0.45,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 34 .9 2.1 l3 #a2473e; leaf 44 56 0 2.1 #a2473e r3; pane 66 92 .9 2.1 l3 #a2473e"
+    ]
+   },
+   "y": [
+    "f 8.5 | wall 0 60 0 1.2 #b5ab98; gate 64 90 0 1.8 #a2473e bars"
+   ],
+   "at": "f1"
+  },
+  "wide": 10.8
+ },
+ "22629": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d8d3c6"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "shed",
+   "color": "#e2e0da",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "best": [
+   14.020145,
+   121.596188,
+   225
+  ],
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #d8d3c6"
+   ],
+   "t": "#e6e2d6",
+   "roof": "shed #e2e0da 5 .6",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "band 4 9 0 2.7 #93513f brick p8; louv 12 34 .8 2.1; leaf 42 54 0 2.1 r3; louv 60 82 .8 2.1; band 86 91 0 2.7 #93513f brick p8; band 0 100 0 .6 #5a3a32 brick p2"
+    ]
+   },
+   "y": [
+    "f 5.0 | wall 0 60 0 .8 #a5a297; iron 0 60 .8 1.6 #4a4a48; gate 63 92 0 1.8 #e6e6e0 mesh; tree 20 0; plant 30 58 0 n5 big"
+   ],
+   "at": "f1"
+  },
+  "rect": [
+   518.8,
+   621.6,
+   6.4,
+   6.6,
+   0.829
+  ],
+  "wide": 12.8
+ },
+ "22648": {
+  "floors": 1,
+  "lower": {
+   "mat": "concrete",
+   "color": "#96948c"
+  },
+  "trim": "#7d7b74",
+  "roof": {
+   "form": "deck",
+   "color": "#8b8d88",
+   "mat": "concrete"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Ilang-ilang Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "part": {
+   "h": [
+    3
+   ],
+   "m": [
+    "concrete #96948c"
+   ],
+   "t": "#7d7b74",
+   "roof": "deck #8b8d88",
+   "age": 0.6,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 6 26 .9 2 l2 + iron h; leaf 40 50 0 2.1; pane 60 90 .9 2 l3 + iron h"
+    ]
+   },
+   "par": 0.4,
+   "at": "f0"
+  },
+  "rect": [
+   526.8,
+   652.6,
+   7.6,
+   6.2,
+   0.8203
+  ],
+  "wide": 15.2
+ },
+ "22688": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e6e0b4"
+  },
+  "trim": "#4f8f6a",
+  "roof": {
+   "form": "gable-to-street",
+   "color": "#3f7d74",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "best": [
+   14.019748,
+   121.596586,
+   225
+  ],
+  "part": {
+   "h": [
+    2.8
+   ],
+   "m": [
+    "plaster #e6e0b4"
+   ],
+   "t": "#4f8f6a",
+   "roof": "gable front #3f7d74 24 .5",
+   "age": 0.45,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 38 .9 2.1 l2 + iron h; leaf 48 62 0 2.1 r3; pane 70 94 .9 2.1 l2 + iron h"
+    ]
+   },
+   "x": [
+    "skirt f 2.4 2.4 .15 #8d918f post"
+   ],
+   "y": [
+    "f 6.0 | wall 0 40 0 1.2 #d9d3a8; gate 42 90 0 1.9 #333a36 mesh"
+   ],
+   "at": "f2"
+  },
+  "wide": 8.4
+ },
+ "22690": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#a9cdb8"
+  },
+  "trim": "#a2473e",
+  "roof": {
+   "form": "gable",
+   "color": "#a2473e",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #a9cdb8"
+   ],
+   "t": "#a2473e",
+   "roof": "gable side #a2473e 18 .6",
+   "age": 0.45,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "y": [
+    "f 3.5 | wall 0 100 0 1.4 #9d998c; plant 5 95 0 n8 big"
+   ],
+   "at": "f1"
+  },
+  "wide": 12.5
+ },
+ "22707": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c9c3b6"
+  },
+  "trim": "#3a3a3c",
+  "roof": {
+   "form": "gable",
+   "color": "#6a6c94",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "part": {
+   "h": [
+    3
+   ],
+   "m": [
+    "plaster #c9c3b6"
+   ],
+   "t": "#3a3a3c",
+   "roof": "gable side #6a6c94 16 .7",
+   "age": 0.3,
+   "k": "home",
+   "w": {
+    "f": [
+     "open 2 60 0 2.6 d400; leaf 30 42 0 2.1 #6a4a34 r3 o-400; pane 68 94 .8 2.1 l3 #2f2f2f"
+    ]
+   },
+   "x": [
+    "skirt f0-60 2.6 2.5 .1 #3d3d3f post"
+   ],
+   "y": [
+    "f 8.0 | wall 0 8 0 1.9 #8f8f8c; gate 8 56 0 1.9 #8a5f3e slat; wall 56 60 0 1.9 #8f8f8c; gate 60 92 0 1.9 #8a5f3e slat; wall 92 100 0 1.9 #8f8f8c"
+   ],
+   "at": "f7"
+  },
+  "wide": 10.9
+ },
+ "22708": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e6dfca"
+  },
+  "upper": {
+   "mat": "plaster",
+   "color": "#e6dfca"
+  },
+  "trim": "#4a4442",
+  "roof": {
+   "form": "hip",
+   "color": "#2f4a50",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.85,
+  "best": [
+   14.019639,
+   121.596827,
+   45
+  ],
+  "part": {
+   "h": [
+    3.1,
+    2.9
+   ],
+   "m": [
+    "plaster #e6dfca",
+    "plaster #e6dfca"
+   ],
+   "t": "#4a4442",
+   "roof": "hip #2f4a50 20 .9",
+   "age": 0.3,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 6 32 .8 2.2 l3 #f0efe8; leaf 42 56 0 2.2 l2 #6b4a34; pane 66 92 .8 2.2 l3 #f0efe8",
+     "balc 4 62 0 .95 #efeadb d110 turned; leaf 24 42 0 2.1 l2 #f0efe8; pane 68 92 .8 2.1 l3 #f0efe8"
+    ]
+   },
+   "x": [
+    "skirt f 2.9 1 .5 #3f3a3a"
+   ],
+   "y": [
+    "f 8.0 | wall 0 50 0 .9 #efece2; iron 0 50 .9 1.8 #2f5a40; gate 54 86 0 2.1 #2f6b45 solid; wall 86 100 0 1.8 #efece2; tree 20 0; plant 26 48 0 n4 big"
+   ],
+   "at": "f1"
+  },
+  "wide": 10.7
+ },
+ "22714": {
+  "floors": 1,
+  "lower": {
+   "mat": "sheet",
+   "color": "#9a9186"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "hip",
+   "color": "#b8a89c",
+   "mat": "sheet"
+  },
+  "ground": "shops",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "best": [
+   14.019558,
+   121.596753,
+   225
+  ],
+  "part": {
+   "h": [
+    2.5
+   ],
+   "m": [
+    "sheet #9a9186"
+   ],
+   "t": "#e6e2d6",
+   "roof": "hip #b8a89c 24 .5",
+   "age": 0.7,
+   "k": "open",
+   "w": {
+    "f": [
+     "open 4 96 0 2.4 d900; posts 4 96 0 2.5 n4 #6b5444"
+    ]
+   },
+   "y": [
+    "f 1.5 | wall 0 70 0 .7 #8b887d; plant 6 66 0 n7 big; tree 80 0"
+   ],
+   "at": "f2"
+  },
+  "rect": [
+   577.5,
+   674.5,
+   3.6,
+   3.6,
+   0.8029
+  ],
+  "wide": 7.2
+ },
+ "23233": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#eeebe2"
+  },
+  "trim": "#f4f2ea",
+  "roof": {
+   "form": "gable",
+   "color": "#a1423a",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.85,
+  "best": [
+   14.019531,
+   121.59691,
+   45
+  ],
+  "part": {
+   "h": [
+    3
+   ],
+   "m": [
+    "plaster #eeebe2"
+   ],
+   "t": "#f4f2ea",
+   "roof": "gable side #a1423a 18 .7",
+   "age": 0.3,
+   "k": "home",
+   "w": {
+    "f": [
+     "band 4 8 0 2.6 #9a4a3c round p14; band 34 38 0 2.6 #9a4a3c round p14; band 62 66 0 2.6 #9a4a3c round p14; pane 11 31 .8 2.2 l2 round #ffffff; leaf 44 55 0 2.2 #6b3a30 r3; pane 70 92 .8 2.2 l2 round #ffffff"
+    ]
+   },
+   "x": [
+    "skirt f0-66 2.7 1.7 .1 #d9d6cc deck"
+   ],
+   "y": [
+    "f 6.5 | wall 0 56 0 1.5 #efece4; gate 60 90 0 1.9 #3a2f2c bars; wall 90 100 0 1.5 #efece4"
+   ],
+   "at": "f1"
+  },
+  "wide": 11.7
+ },
+ "22711": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#f0efea"
+  },
+  "upper": {
+   "mat": "plaster",
+   "color": "#f4f3ef"
+  },
+  "trim": "#4a4648",
+  "roof": {
+   "form": "hip",
+   "color": "#4a4648",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.9,
+  "best": [
+   14.019422,
+   121.596901,
+   225
+  ],
+  "part": {
+   "h": [
+    3.1,
+    3
+   ],
+   "m": [
+    "plaster #f0efea",
+    "plaster #f4f3ef"
+   ],
+   "t": "#4a4648",
+   "roof": "hip #4a4648 16 1.3",
+   "age": 0.15,
+   "k": "home",
+   "w": {
+    "f": [
+     "open 4 44 0 2.7 d350; pane 52 74 .3 2.4 l3 #333333; leaf 80 92 0 2.3 #5b3d2b r3",
+     "balc 2 96 0 1 #b9cdd2 d120 glass; leaf 10 40 0 2.3 l4 #333333; pane 52 90 .3 2.3 l4 #333333"
+    ]
+   },
+   "at": "f3"
+  },
+  "wide": 12.6
+ },
+ "23234": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e3c766"
+  },
+  "trim": "#7a4a34",
+  "roof": {
+   "form": "hip",
+   "color": "#a4473c",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "best": [
+   14.01926,
+   121.597049,
+   225
+  ],
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #e3c766"
+   ],
+   "t": "#7a4a34",
+   "roof": "hip #a4473c 16 .9",
+   "age": 0.35,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 6 34 .8 2.1 l3 #f1ead2; leaf 44 55 0 2.1 #6b3a30 r3; pane 64 94 .8 2.1 l3 #f1ead2"
+    ]
+   },
+   "at": "f3"
+  },
+  "wide": 12.5
+ },
+ "23219": {
+  "floors": 1,
+  "lower": {
+   "mat": "block",
+   "color": "#ddd3b8"
+  },
+  "trim": "#a63a30",
+  "roof": {
+   "form": "gable",
+   "color": "#a9a59a",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "best": [
+   14.01916,
+   121.597141,
+   225
+  ],
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "block #ddd3b8"
+   ],
+   "t": "#a63a30",
+   "roof": "gable side #a9a59a 14 .7",
+   "age": 0.45,
+   "k": "home",
+   "w": {
+    "f": [
+     "iron 4 48 0 2.5 #f0efe9 h; open 4 48 0 2.6 d160; leaf 20 32 0 2.1 r3 o-160; pane 60 92 .9 2.1 l3 #f0efe9 + iron h #f0efe9"
+    ]
+   },
+   "x": [
+    "skirt f50-100 2.4 1.8 .2 #a2443a post",
+    "pots 8"
+   ],
+   "at": "f3"
+  },
+  "wide": 12.1
+ },
+ "23217": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#ecebe6"
+  },
+  "upper": {
+   "mat": "plaster",
+   "color": "#ecebe6"
+  },
+  "trim": "#4b4546",
+  "roof": {
+   "form": "hip",
+   "color": "#4b4546",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosal Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.85,
+  "best": [
+   14.019133,
+   121.597178,
+   45
+  ],
+  "part": {
+   "h": [
+    3,
+    2.9
+   ],
+   "m": [
+    "plaster #ecebe6",
+    "plaster #ecebe6"
+   ],
+   "t": "#4b4546",
+   "roof": "hip #4b4546 18 .9",
+   "age": 0.2,
+   "k": "home",
+   "w": {
+    "f": [
+     "open 4 44 0 2.6 d300; leaf 54 66 0 2.1 #5b3d2b r3; pane 74 94 .7 2.2 l2 #333333",
+     "balc 2 52 0 .95 #333333 d110 level; leaf 14 36 0 2.1 l2 #333333; band 56 68 0 2.8 #7d6450 split p12; pane 74 94 .7 2.1 l2 #333333"
+    ]
+   },
+   "y": [
+    "f 6.5 | wall 0 46 0 1.6 #ecebe6; gate 50 88 0 1.9 #4a3a30 slat; wall 88 100 0 1.6 #ecebe6; plant 3 44 0 n6 big"
+   ],
+   "at": "f1"
+  },
+  "wide": 10.6
+ },
+ "22706": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e8d06a"
+  },
+  "upper": {
+   "mat": "plaster",
+   "color": "#e8d06a"
+  },
+  "trim": "#a65a34",
+  "roof": {
+   "form": "gable",
+   "color": "#8f4a3c",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaguita Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.85,
+  "best": [
+   14.020096,
+   121.596924,
+   250
+  ],
+  "part": {
+   "h": [
+    2.9,
+    2.8
+   ],
+   "m": [
+    "plaster #e8d06a",
+    "plaster #e8d06a"
+   ],
+   "t": "#a65a34",
+   "roof": "gable side #8f4a3c 18 .7",
+   "age": 0.4,
+   "k": "home",
+   "w": {
+    "f": [
+     "open 6 60 0 2.5 d160; pane 14 34 .8 2.1 l2 o-160; leaf 40 52 0 2.1 #5b3d2b r3 o-160; pane 68 94 .8 2.1 l2 #a65a34 + iron h #3a3a38",
+     "pane 10 34 .8 2.1 l2 #a65a34 + iron h #d8c070; pane 56 86 .4 2.3 l3 round #a65a34"
+    ]
+   },
+   "x": [
+    "skirt f0-62 2.7 1.7 .5 #7c4a3e tile"
+   ],
+   "at": "f2"
+  },
+  "wide": 12.7
+ },
+ "23235": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#dcc3c4"
+  },
+  "upper": {
+   "mat": "plaster",
+   "color": "#dcc3c4"
+  },
+  "trim": "#5b4a42",
+  "roof": {
+   "form": "hip",
+   "color": "#7a4a40",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaguita Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.9,
+  "best": [
+   14.020096,
+   121.596924,
+   205
+  ],
+  "part": {
+   "h": [
+    3,
+    2.8
+   ],
+   "m": [
+    "plaster #dcc3c4",
+    "plaster #dcc3c4"
+   ],
+   "t": "#5b4a42",
+   "roof": "hip #7a4a40 12 1.1",
+   "age": 0.35,
+   "k": "home",
+   "w": {
+    "f": [
+     "band 4 18 0 2.9 #7d6a5c split p10; pane 24 50 .7 2.2 l3 #3a302c; leaf 56 68 0 2.1 #5b3d2b r3; band 72 84 0 2.9 #7d6a5c split p10; pane 86 98 .8 2.1 l2 #3a302c",
+     "pane 4 22 .7 2.1 l3 #3a302c; band 26 42 0 2.8 #7d6a5c split p12; pane 48 70 1.2 2.1 l4 #3a302c; pane 78 94 1.2 2.1 l3 #3a302c"
+    ]
+   },
+   "x": [
+    "skirt f 2.9 1.5 .15 #8b8478 deck"
+   ],
+   "y": [
+    "f 5.0 | wall 0 72 0 .3 #55544f; bal 0 72 .3 1 #e2d6da turned; iron 0 72 1 1.6 #5a5a58; gate 75 96 0 1.7 #55544f bars; plant 2 70 0 n9; plant 4 60 0 n6 big"
+   ],
+   "at": "f3"
+  },
+  "wide": 13.5
+ },
+ "23240": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c9bfae"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#a1453a",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaguita Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c9bfae"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #a1453a 20 .5",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f3"
+  },
+  "wide": 3.7
+ },
+ "23241": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c8ccd0"
+  },
+  "trim": "#3a3a3a",
+  "roof": {
+   "form": "gable-to-street",
+   "color": "#5d7f9c",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaguita Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c8ccd0"
+   ],
+   "t": "#3a3a3a",
+   "roof": "gable front #5d7f9c 22 .6",
+   "age": 0.35,
+   "k": "home",
+   "w": {
+    "f": [
+     "band 2 10 0 2.6 #9a9184 tiles p10; open 12 62 0 2.5 d400; band 64 72 0 2.6 #9a9184 tiles p10; pane 78 96 .9 2.1 l2"
+    ]
+   },
+   "y": [
+    "f 3.0 | wall 0 5 0 2 #9a9184 tiles; gate 6 48 0 1.9 #7d5a40 slat; gate 50 92 0 1.9 #7d5a40 slat; wall 93 100 0 2 #9a9184 tiles"
+   ],
+   "at": "f0"
+  },
+  "wide": 10.3
+ },
+ "23194": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b3b1aa"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#9b978f",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaguita Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b3b1aa"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #9b978f 16 .6",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "x": [
+    "skirt f 2.5 1.6 .2 #6f9079"
+   ],
+   "at": "f3"
+  },
+  "wide": 7.4
+ },
+ "23154": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d3cec0"
+  },
+  "upper": {
+   "mat": "plaster",
+   "color": "#d3cec0"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#30505a",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaguita Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "part": {
+   "h": [
+    2.8,
+    2.7
+   ],
+   "m": [
+    "plaster #d3cec0",
+    "plaster #d3cec0"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #30505a 16 .8",
+   "age": 0.45,
+   "k": "home",
+   "w": {
+    "f": [
+     "open 4 40 0 2.5 d200; leaf 48 58 0 2.1 r3; pane 66 94 .8 2.1 l3 #55504a",
+     "pane 6 44 .8 2.1 l4 #55504a; pane 54 94 .8 2.1 l4 #55504a"
+    ]
+   },
+   "y": [
+    "f 4.5 | wall 0 60 0 1.1 #9d998e; gate 64 92 0 1.7 #55504a mesh; plant 4 56 0 n6 big"
+   ],
+   "at": "f1"
+  },
+  "wide": 6.3
+ },
+ "23129": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d5d0c4"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#e0ded8",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaguita Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.55,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #d5d0c4"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #e0ded8 14 .7",
+   "age": 0.45,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f0"
+  },
+  "wide": 12.0
+ },
+ "23122": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d8c8a8"
+  },
+  "trim": "#8a5a3c",
+  "roof": {
+   "form": "hip",
+   "color": "#b08a5c",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaguita Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "best": [
+   14.019305,
+   121.59766,
+   40
+  ],
+  "part": {
+   "h": [
+    3
+   ],
+   "m": [
+    "plaster #d8c8a8"
+   ],
+   "t": "#8a5a3c",
+   "roof": "hip #b08a5c 24 .9 tile",
+   "age": 0.35,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "y": [
+    "f 8.5 | wall 0 52 0 1.9 #c9764a; gate 55 88 0 2 #d79aa0 solid; wall 88 100 0 1.9 #c9764a; tree 20 0"
+   ],
+   "at": "f1"
+  },
+  "wide": 11.0
+ },
+ "23197": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c3bcab"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#a4433a",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaguita Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c3bcab"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #a4433a 16 .7",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "x": [
+    "skirt f0-45 2.6 3 .3 #2f6f5c post"
+   ],
+   "y": [
+    "f 2.5 | wall 0 60 0 .5 #8d897e; iron 0 60 .5 1.6 #86bf7a slat; wall 62 100 0 .6 #b5b1a6"
+   ],
+   "at": "f0"
+  },
+  "wide": 11.7
+ },
+ "23094": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e6dfcd"
+  },
+  "trim": "#7a302c",
+  "roof": {
+   "form": "gable",
+   "color": "#a4433a",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaguita Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "best": [
+   14.019251,
+   121.597715,
+   236
+  ],
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #e6dfcd"
+   ],
+   "t": "#7a302c",
+   "roof": "gable side #a4433a 18 .7",
+   "age": 0.35,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 6 34 .8 2.1 l3 #7a302c; leaf 44 54 0 2.1 #7a302c r3; pane 64 94 .8 2.1 l3 #7a302c"
+    ]
+   },
+   "at": "f3"
+  },
+  "wide": 12.0
+ },
+ "23198": {
+  "gone": true
+ },
+ "22689": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c5bca8"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "shed",
+   "color": "#a14c40",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Ilang-ilang Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c5bca8"
+   ],
+   "t": "#e6e2d6",
+   "roof": "shed #a14c40 8 .5",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f3"
+  },
+  "wide": 5.2
+ },
+ "22626": {
+  "floors": 1,
+  "lower": {
+   "mat": "block",
+   "color": "#a5a095"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#a39c90",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Ilang-ilang Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "block #a5a095"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #a39c90 14 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f3"
+  },
+  "wide": 6.9
+ },
+ "22627": {
+  "floors": 1,
+  "lower": {
+   "mat": "block",
+   "color": "#a5a095"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#a8a196",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Ilang-ilang Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "block #a5a095"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #a8a196 14 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f1"
+  },
+  "wide": 9.9
+ },
+ "22631": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b9b2a4"
+  },
+  "trim": "#2e2e34",
+  "roof": {
+   "form": "gable",
+   "color": "#a9503f",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaga Nangka Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "best": [
+   14.019549,
+   121.59616,
+   226
+  ],
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b9b2a4"
+   ],
+   "t": "#2e2e34",
+   "roof": "gable side #a9503f 14 .5",
+   "age": 0.45,
+   "k": "home",
+   "w": {
+    "f": [
+     "open 2 96 0 2.3 d250; band 0 100 0 1.1 #a08c7c tiles p6; iron 2 46 1.1 2.1 #26262a level; iron 54 96 1.1 2.1 #26262a level; leaf 40 52 0 2.1 r3 o-250"
+    ]
+   },
+   "x": [
+    "skirt f 2.4 1.2 .2 #c9c7c0"
+   ],
+   "at": "f2"
+  },
+  "wide": 14.7
+ },
+ "22600": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d6c99e"
+  },
+  "trim": "#d8b84a",
+  "roof": {
+   "form": "gable",
+   "color": "#a85f52",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1013",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #d6c99e"
+   ],
+   "t": "#d8b84a",
+   "roof": "gable side #a85f52 14 .5",
+   "age": 0.45,
+   "k": "home",
+   "w": {
+    "f": [
+     "band 2 8 0 2.6 #d8b84a p10; iron 12 42 0 2.3 #efeee8 h; leaf 50 60 0 2.1 r3; pane 70 94 .9 2.1 l2 #efeee8 + iron h #efeee8"
+    ]
+   },
+   "x": [
+    "skirt f 2.5 1.2 .25 #9c4a40"
+   ],
+   "at": "f1"
+  },
+  "wide": 5.3
+ },
+ "22601": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d3cf9e"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#a85f52",
+   "mat": "sheet"
+  },
+  "ground": "shops",
+  "front": [
+   {
+    "face": "way 1013",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #d3cf9e"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #a85f52 14 .5",
+   "age": 0.5,
+   "k": "shop",
+   "w": {
+    "f": [
+     "shop 6 52 .9 2.2; leaf 60 72 0 2.1 r3; pane 78 95 .9 2.1 l2 + iron h"
+    ]
+   },
+   "x": [
+    "skirt f 2.5 1.1 .25 #8a8f86"
+   ],
+   "n": "store",
+   "at": "f1"
+  },
+  "wide": 7.6
+ },
+ "22602": {
+  "floors": 2,
+  "lower": {
+   "mat": "block",
+   "color": "#9b9992"
+  },
+  "upper": {
+   "mat": "block",
+   "color": "#9b9992"
+  },
+  "trim": "#8f8d86",
+  "roof": {
+   "form": "parapet",
+   "color": "#8f8d86",
+   "mat": "concrete"
+  },
+  "ground": "shops",
+  "front": [
+   {
+    "face": "way 1013",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.85,
+  "best": [
+   14.019251,
+   121.596086,
+   310
+  ],
+  "part": {
+   "h": [
+    2.9,
+    2.8
+   ],
+   "m": [
+    "block #9b9992",
+    "block #9b9992"
+   ],
+   "t": "#8f8d86",
+   "roof": "parapet #8f8d86",
+   "age": 0.55,
+   "k": "shop",
+   "w": {
+    "f": [
+     "stall 4 30 0 .9 #7fc06a d50; open 4 30 .9 2.2 d150; leaf 52 64 0 2.1 #3a3a3a; grid 74 96 0 2.2 #6b5040",
+     "pane 10 40 1.1 2.1 l4 #5d7f86; pane 54 92 1.1 2.1 l4 #5d7f86"
+    ]
+   },
+   "x": [
+    "skirt f0-34 2.4 1.1 .2 #cfd0ca"
+   ],
+   "par": 0.5,
+   "n": "store",
+   "at": "f1"
+  },
+  "wide": 6.5
+ },
+ "22603": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c5bca8"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#a14a40",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1013",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c5bca8"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #a14a40 16 .6",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f1"
+  },
+  "wide": 12.2
+ },
+ "22656": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b9ae9a"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#7d5a48",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1013",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b9ae9a"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #7d5a48 18 .6",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f0"
+  },
+  "rect": [
+   530.2,
+   706,
+   4.6,
+   4.4,
+   0.8029
+  ],
+  "wide": 9.2
+ },
+ "22650": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c9c0ac"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#9c4a40",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaga Nangka Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c9c0ac"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #9c4a40 18 .6",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f2"
+  },
+  "rect": [
+   548,
+   706.4,
+   4.6,
+   4.4,
+   0.8029
+  ],
+  "wide": 9.2
+ },
+ "22671": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c5bca8"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#a24c40",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaga Nangka Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c5bca8"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #a24c40 18 .6",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f2"
+  },
+  "rect": [
+   538.6,
+   715.2,
+   5,
+   4.6,
+   0.8029
+  ],
+  "wide": 10.0
+ },
+ "22674": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e8e4da"
+  },
+  "trim": "#4a3630",
+  "roof": {
+   "form": "hip",
+   "color": "#b98d62",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaga Nangka Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #e8e4da"
+   ],
+   "t": "#4a3630",
+   "roof": "hip #b98d62 20 .8",
+   "age": 0.35,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "y": [
+    "f 3.0 | wall 0 60 0 1.2 #7f9a7c; iron 0 60 1.2 1.8 #3a3a38; gate 63 92 0 1.9 #3a3a38 bars"
+   ],
+   "at": "f0"
+  },
+  "wide": 18.0
+ },
+ "22668": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#eceae4"
+  },
+  "trim": "#3f2a26",
+  "roof": {
+   "form": "gable-to-street",
+   "color": "#b98d62",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaga Nangka Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.9,
+  "best": [
+   14.019407,
+   121.596401,
+   46
+  ],
+  "part": {
+   "h": [
+    3
+   ],
+   "m": [
+    "plaster #eceae4"
+   ],
+   "t": "#3f2a26",
+   "roof": "gable front #b98d62 20 1",
+   "age": 0.2,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 6 32 .6 2.2 l3 #3a2f2a; band 34 38 0 2.7 #cbb99a split p8; leaf 44 56 0 2.2 #4a2c28 r3; band 62 66 0 2.7 #cbb99a split p8; pane 70 94 .6 2.2 l3 #3a2f2a"
+    ]
+   },
+   "y": [
+    "f 4.5 | wall 0 40 0 1.5 #eeece6; iron 2 38 1.5 2 #3a2a2a level; wall 40 44 0 2.2 #8f9096 split; gate 44 56 0 2.2 #4a2028 solid; wall 56 60 0 2.2 #8f9096 split; wall 60 100 0 1.5 #eeece6; iron 62 98 1.5 2 #3a2a2a level; plant 46 54 -1 n1 big"
+   ],
+   "at": "f0"
+  },
+  "wide": 12.3
+ },
+ "22666": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#cfcabd"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "hip",
+   "color": "#30505a",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaga Nangka Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.5,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #cfcabd"
+   ],
+   "t": "#e6e2d6",
+   "roof": "hip #30505a 18 .8",
+   "age": 0.4,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f1"
+  },
+  "wide": 10.0
+ },
+ "22715": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e6e4dc"
+  },
+  "trim": "#efeee8",
+  "roof": {
+   "form": "gable-to-street",
+   "color": "#d5cfb8",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaga Nangka Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "best": [
+   14.019204,
+   121.596592,
+   20
+  ],
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #e6e4dc"
+   ],
+   "t": "#efeee8",
+   "roof": "gable front #d5cfb8 22 .9",
+   "age": 0.35,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 6 36 .8 2.1 l3 #3a3a3a + iron h #2f2f2f; leaf 46 56 0 2.1 r3; pane 66 94 .8 2.1 l3 #3a3a3a + iron h #2f2f2f"
+    ]
+   },
+   "y": [
+    "f 4.0 | gate 0 92 0 2.2 #2f66a8 solid; wall 92 100 0 2.2 #c98a74"
+   ],
+   "at": "f1"
+  },
+  "wide": 11.2
+ },
+ "22713": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#4fae9a"
+  },
+  "trim": "#3f7f6c",
+  "roof": {
+   "form": "gable",
+   "color": "#3f7f6c",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaga Nangka Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.75,
+  "best": [
+   14.019204,
+   121.596592,
+   46
+  ],
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #4fae9a"
+   ],
+   "t": "#3f7f6c",
+   "roof": "gable side #3f7f6c 12 .6",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "open 4 60 0 2.5 d300; leaf 20 32 0 2.1 r3 o-300; pane 68 94 .9 2.1 l2 + iron h"
+    ]
+   },
+   "x": [
+    "skirt f0-66 2.6 2.4 .2 #7fae98 post"
+   ],
+   "y": [
+    "f 4.0 | gate 4 62 0 1.3 #ecebe6 solid; iron 4 62 1.3 2.3 #5a5a58; wall 64 100 0 1.7 #8b877d block"
+   ],
+   "at": "f7"
+  },
+  "wide": 10.8
+ },
+ "22710": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c5bca8"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#b0503f",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaga Nangka Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c5bca8"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #b0503f 18 .7",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f1"
+  },
+  "wide": 10.3
+ },
+ "22716": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d9cfa8"
+  },
+  "trim": "#b0332c",
+  "roof": {
+   "form": "shed",
+   "color": "#a5a39c",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaga Nangka Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.9,
+  "best": [
+   14.019204,
+   121.596592,
+   226
+  ],
+  "part": {
+   "h": [
+    2.7
+   ],
+   "m": [
+    "plaster #d9cfa8"
+   ],
+   "t": "#b0332c",
+   "roof": "shed #a5a39c 6 .6",
+   "age": 0.45,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 14 40 .9 2.1 l2 #ecebe6 + iron belly d25 #2f2f2f; band 44 48 0 2.6 #efeee8 p10; leaf 54 66 0 2.1 + iron h #2f2f2f; pane 76 92 .9 2 l2"
+    ]
+   },
+   "x": [
+    "pots 6"
+   ],
+   "y": [
+    "f 1.0 | plant 2 46 0 n9 big; plant 68 98 0 n6 big"
+   ],
+   "at": "f2"
+  },
+  "rect": [
+   565.8,
+   719.7,
+   4.4,
+   4.4,
+   0.8029
+  ],
+  "wide": 8.8
+ },
+ "22982": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#6b4a3a"
+  },
+  "trim": "#5a2f2a",
+  "roof": {
+   "form": "hip",
+   "color": "#6b3630",
+   "mat": "sheet"
+  },
+  "ground": "shops",
+  "front": [
+   {
+    "face": "way 1073",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.85,
+  "best": [
+   14.019309,
+   121.59828,
+   60
+  ],
+  "part": {
+   "h": [
+    2.5
+   ],
+   "m": [
+    "plaster #6b4a3a"
+   ],
+   "t": "#5a2f2a",
+   "roof": "hip #6b3630 34 1 tile",
+   "age": 0.35,
+   "k": "open",
+   "w": {
+    "f": [
+     "open 4 96 0 2.4 d900; posts 4 96 0 2.4 n3 #5a3a2c; bal 4 96 0 .8 #5a3a2c slat"
+    ]
+   },
+   "at": "f2"
+  },
+  "rect": [
+   780.4,
+   686.8,
+   3,
+   3,
+   5.6898
+  ],
+  "wide": 6.0
+ },
+ "22981": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#f0eee8"
+  },
+  "trim": "#f0eee8",
+  "roof": {
+   "form": "hip",
+   "color": "#7d7a4e",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "C. M. Recto Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.85,
+  "best": [
+   14.019309,
+   121.59828,
+   95
+  ],
+  "part": {
+   "h": [
+    2.8
+   ],
+   "m": [
+    "plaster #f0eee8"
+   ],
+   "t": "#f0eee8",
+   "roof": "hip #7d7a4e 30 .9 tile",
+   "age": 0.3,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 6 24 0 2.2 l2 round #ffffff; leaf 34 46 0 2.3 round #7a4a30; leaf 56 68 0 2.3 round #7a4a30; pane 78 94 0 2.2 l2 round #ffffff"
+    ]
+   },
+   "y": [
+    "f 8.5 | wall 0 60 0 .7 #77756c stone; plant 0 58 0 n10 big"
+   ],
+   "at": "f1"
+  },
+  "wide": 7.2
+ },
+ "22980": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c5bca8"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#6f7f95",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "C. M. Recto Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c5bca8"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #6f7f95 16 .6",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f1"
+  },
+  "wide": 7.3
+ },
+ "22958": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c9c0ac"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#a1453a",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1108",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c9c0ac"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #a1453a 18 .7",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f2"
+  },
+  "wide": 17.1
+ },
+ "22956": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d0c7b2"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#a8503f",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1108",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #d0c7b2"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #a8503f 18 .7",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f1"
+  },
+  "wide": 8.5
+ },
+ "22912": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#cbb38a"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#7d6054",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Rosales Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.6,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #cbb38a"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #7d6054 18 .6",
+   "age": 0.4,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "y": [
+    "f 2.5 | wall 0 60 0 .9 #b9754f; plant 2 58 0 n9 big; gate 64 92 0 1.6 #ecebe6 bars"
+   ],
+   "at": "f2"
+  },
+  "wide": 10.8
+ },
+ "23008": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#ddd6c4"
+  },
+  "upper": {
+   "mat": "plaster",
+   "color": "#ddd6c4"
+  },
+  "trim": "#4a3a34",
+  "roof": {
+   "form": "hip",
+   "color": "#5f463e",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1073",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.85,
+  "best": [
+   14.019797,
+   121.598511,
+   330
+  ],
+  "part": {
+   "h": [
+    3,
+    2.9
+   ],
+   "m": [
+    "plaster #ddd6c4",
+    "plaster #ddd6c4"
+   ],
+   "t": "#4a3a34",
+   "roof": "hip #5f463e 16 1",
+   "age": 0.2,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .6 2.2 l3 #4fa3a0; leaf 46 56 0 2.2 #4a3630 r3; open 64 96 0 2.6 d400",
+     "pane 6 40 .5 2.2 l4 #4fa3a0; balc 50 96 0 .95 #3a3a3a d100 glass; leaf 60 80 0 2.2 l2 #4fa3a0"
+    ]
+   },
+   "y": [
+    "f 5.0 | wall 0 44 0 1.9 #cfc6b2; gate 46 80 0 2 #4a3a36 slat; wall 80 100 0 1.9 #cfc6b2; plant 2 42 0 n4 big"
+   ],
+   "at": "f1"
+  },
+  "wide": 11.5
+ },
+ "22983": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e0dccf"
+  },
+  "trim": "#6b4a34",
+  "roof": {
+   "form": "hip",
+   "color": "#2f6b62",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1073",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "SV",
+  "date": "2024-05",
+  "place": 0.85,
+  "look": 0.85,
+  "best": [
+   14.019928,
+   121.598771,
+   245
+  ],
+  "part": {
+   "h": [
+    3
+   ],
+   "m": [
+    "plaster #e0dccf"
+   ],
+   "t": "#6b4a34",
+   "roof": "hip #2f6b62 22 .9 tile",
+   "age": 0.25,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 6 30 .8 2.2 l3 #6b4a34; leaf 42 58 0 2.3 l2 round #7a4a2c; pane 70 94 .8 2.2 l3 #6b4a34"
+    ]
+   },
+   "y": [
+    "f 1.5 | wall 0 34 0 1.4 #ecebe4; wall 34 38 0 2.4 #8a8579 stone; gate 38 56 0 2.3 #7a4a2c solid; wall 56 60 0 2.4 #8a8579 stone; wall 60 100 0 1.4 #ecebe4; plant 0 34 -1 n5; plant 62 98 -1 n6"
+   ],
+   "at": "f1"
+  },
+  "wide": 9.7
+ },
+ "22990": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#bdb8ac"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#7f8a9c",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1073",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #bdb8ac"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #7f8a9c 16 .6",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f1"
+  },
+  "wide": 6.9
+ },
+ "22911": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#bdb8ac"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "shed",
+   "color": "#5f6c94",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1073",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #bdb8ac"
+   ],
+   "t": "#e6e2d6",
+   "roof": "shed #5f6c94 8 .5",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f1"
+  },
+  "wide": 4.2
+ },
+ "22987": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c5c2b4"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#6f8f86",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1073",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c5c2b4"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #6f8f86 14 .5",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f2"
+  },
+  "wide": 10.1
+ },
+ "23011": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#bfb5a2"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#6b4a40",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1038",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #bfb5a2"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #6b4a40 16 .5",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f1"
+  },
+  "wide": 6.1
+ },
+ "22699": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#bfb5a2"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#6a4a42",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1036",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #bfb5a2"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #6a4a42 16 .5",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f2"
+  },
+  "wide": 13.4
+ },
+ "22700": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b5ab98"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#6e5046",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1036",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b5ab98"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #6e5046 14 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f3"
+  },
+  "wide": 5.0
+ },
+ "23244": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c9b9a0"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#a1483c",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1036",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c9b9a0"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #a1483c 16 .5",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f3"
+  },
+  "wide": 7.5
+ },
+ "23255": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#cfc8b0"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#b9bfa0",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1036",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #cfc8b0"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #b9bfa0 14 .5",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f3"
+  },
+  "wide": 6.3
+ },
+ "23256": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c0b8aa"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#7e838f",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1036",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c0b8aa"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #7e838f 14 .5",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f3"
+  },
+  "wide": 8.0
+ },
+ "23174": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b5ab98"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#5f4a44",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1053",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b5ab98"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #5f4a44 14 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f3"
+  },
+  "wide": 5.1
+ },
+ "23181": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b9ae9a"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#6a4c42",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1053",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b9ae9a"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #6a4c42 16 .5",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f3"
+  },
+  "wide": 6.0
+ },
+ "23190": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#a9b5a9"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "shed",
+   "color": "#5f8f84",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1053",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #a9b5a9"
+   ],
+   "t": "#e6e2d6",
+   "roof": "shed #5f8f84 8 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f2"
+  },
+  "wide": 11.1
+ },
+ "23136": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#a9a69c"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "shed",
+   "color": "#6f8088",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1064",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #a9a69c"
+   ],
+   "t": "#e6e2d6",
+   "roof": "shed #6f8088 8 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f2"
+  },
+  "wide": 9.2
+ },
+ "23045": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b9ae9a"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "parapet",
+   "color": "#7a5a4c",
+   "mat": "concrete"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1064",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b9ae9a"
+   ],
+   "t": "#e6e2d6",
+   "roof": "parapet #7a5a4c",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f1"
+  },
+  "wide": 8.5
+ },
+ "22532": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b5b0a0"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#4a5f54",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1016",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b5b0a0"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #4a5f54 16 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f2"
+  },
+  "wide": 7.8
+ },
+ "22547": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b5ab98"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#6e4c42",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 2201",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b5ab98"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #6e4c42 16 .5",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f2"
+  },
+  "wide": 10.7
+ },
+ "22470": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d0c8b4"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#a04c40",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1014",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #d0c8b4"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #a04c40 18 .6",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f3"
+  },
+  "wide": 9.3
+ },
+ "23137": {
+  "gone": true
+ },
+ "22673": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c5bca8"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#b9b9b4",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Sampaguita Street",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c5bca8"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #b9b9b4 14 .6",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f2"
+  },
+  "rect": [
+   545.4,
+   573.4,
+   4.2,
+   4.2,
+   0.8203
+  ],
+  "wide": 8.4
+ },
+ "23022": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#bfb8a8"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#a08878",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1071",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #bfb8a8"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #a08878 14 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f3"
+  },
+  "rect": [
+   731.4,
+   467.4,
+   3.1,
+   3.6,
+   0.0
+  ],
+  "wide": 6.2
+ },
+ "23021": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c9c5b8"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "shed",
+   "color": "#d5d3cc",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "way 1071",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c9c5b8"
+   ],
+   "t": "#e6e2d6",
+   "roof": "shed #d5d3cc 8 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f0"
+  },
+  "rect": [
+   739.2,
+   467.6,
+   2.8,
+   2.6,
+   0.0
+  ],
+  "wide": 5.6
+ },
+ "21932": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b9ae9a"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#b0685a",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Shortcut",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b9ae9a"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #b0685a 16 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f1"
+  },
+  "wide": 6.1
+ },
+ "21934": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b9ae9a"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#a8674a",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Shortcut",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b9ae9a"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #a8674a 16 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f1"
+  },
+  "wide": 6.9
+ },
+ "21957": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b5ab98"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#3c4f4c",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Shortcut",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b5ab98"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #3c4f4c 16 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f3"
+  },
+  "wide": 6.6
+ },
+ "22473": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c0bbb0"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "shed",
+   "color": "#d8d5cf",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Shortcut",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #c0bbb0"
+   ],
+   "t": "#e6e2d6",
+   "roof": "shed #d8d5cf 8 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f2"
+  },
+  "wide": 6.9
+ },
+ "22519": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b5b0a8"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#7d7f93",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Shortcut",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b5b0a8"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #7d7f93 14 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f0"
+  },
+  "wide": 7.3
+ },
+ "22540": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b5ab98"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#9a6248",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Shortcut",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b5ab98"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #9a6248 16 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f0"
+  },
+  "wide": 12.3
+ },
+ "22570": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b5ab98"
+  },
+  "trim": "#e6e2d6",
+  "roof": {
+   "form": "gable",
+   "color": "#8a7566",
+   "mat": "sheet"
+  },
+  "ground": "home",
+  "front": [
+   {
+    "face": "Shortcut",
+    "floor": 1,
+    "items": [
+     "door 1",
+     "window 1.6 grille"
+    ]
+   }
+  ],
+  "state": "lived in",
+  "src": "satellite",
+  "date": "2026",
+  "place": 0.7,
+  "look": 0.35,
+  "part": {
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #b5ab98"
+   ],
+   "t": "#e6e2d6",
+   "roof": "gable side #8a7566 16 .4",
+   "age": 0.5,
+   "k": "home",
+   "w": {
+    "f": [
+     "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+    ]
+   },
+   "at": "f1"
+  },
+  "wide": 4.6
+ },
+ "footprints": [
+  {
+   "where": "Rosal Street, lane side opposite the cream house with the balcony",
+   "what": "open green carport with a sheet roof",
+   "poly": [
+    [
+     487.96,
+     563.26
+    ],
+    [
+     492.61,
+     568.22
+    ],
+    [
+     498.44,
+     562.74
+    ],
+    [
+     493.79,
+     557.78
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#3f5f47"
+    },
+    "trim": "#4d7a5c",
+    "roof": {
+     "form": "shed",
+     "color": "#7fa58c",
+     "mat": "sheet"
+    },
+    "ground": "shops",
+    "front": [
+     {
+      "face": "Rosal Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.75,
+    "part": {
+     "h": [
+      2.6
+     ],
+     "m": [
+      "plaster #3f5f47"
+     ],
+     "t": "#4d7a5c",
+     "roof": "shed #7fa58c 6 .5",
+     "age": 0.5,
+     "k": "open",
+     "w": {
+      "f": [
+       "open 4 96 0 2.4 d600; posts 4 96 0 2.5 n3 #4d7a5c"
+      ]
+     },
+     "at": "f1"
+    },
+    "wide": 6.8
+   }
+  },
+  {
+   "where": "Rosal Street, narrow lot north-west of the cream bungalow",
+   "what": "grey concrete house with a terrace over the ground floor and a long red canopy",
+   "poly": [
+    [
+     513.14,
+     583.44
+    ],
+    [
+     518.07,
+     588.69
+    ],
+    [
+     528.86,
+     578.56
+    ],
+    [
+     523.93,
+     573.31
+    ]
+   ],
+   "replaces": [
+    22632,
+    22647
+   ],
+   "record": {
+    "floors": 2,
+    "lower": {
+     "mat": "concrete",
+     "color": "#96928a"
+    },
+    "upper": {
+     "mat": "concrete",
+     "color": "#96928a"
+    },
+    "trim": "#7d7a73",
+    "roof": {
+     "form": "shed",
+     "color": "#8a8680",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Rosal Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.75,
+    "best": [
+     14.020245,
+     121.596095,
+     45
+    ],
+    "part": {
+     "h": [
+      2.9,
+      2.8
+     ],
+     "m": [
+      "concrete #96928a",
+      "concrete #96928a"
+     ],
+     "t": "#7d7a73",
+     "roof": "shed #8a8680 6 .5",
+     "age": 0.6,
+     "k": "home",
+     "w": {
+      "f": [
+       "grid 6 60 0 2.3 #b2463c; leaf 68 84 0 2.1 #6a4a34 r3",
+       "balc 2 98 0 .95 #b2463c; open 2 98 0 2.7 d220; leaf 20 40 0 2.1 r3 o-220; pane 54 86 .9 2.1 l2 o-220"
+      ]
+     },
+     "x": [
+      "skirt f 2.7 1.6 .3 #b0443a"
+     ],
+     "at": "f3"
+    },
+    "wide": 7.2
+   }
+  },
+  {
+   "where": "Rosal Street, south-west side",
+   "what": "old two-storey wooden house with a rusty skirt roof",
+   "poly": [
+    [
+     490.87,
+     594.37
+    ],
+    [
+     497.72,
+     601.66
+    ],
+    [
+     504.13,
+     595.63
+    ],
+    [
+     497.28,
+     588.34
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 2,
+    "lower": {
+     "mat": "plaster",
+     "color": "#b9b3a2"
+    },
+    "upper": {
+     "mat": "boards",
+     "color": "#8d877b"
+    },
+    "trim": "#6f685c",
+    "roof": {
+     "form": "gable",
+     "color": "#7d5a48",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Rosal Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.85,
+    "best": [
+     14.020326,
+     121.596003,
+     225
+    ],
+    "part": {
+     "h": [
+      2.9,
+      2.7
+     ],
+     "m": [
+      "plaster #b9b3a2",
+      "boards #8d877b"
+     ],
+     "t": "#6f685c",
+     "roof": "gable side #7d5a48 26 .7",
+     "age": 0.8,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 5 30 .8 2.1 l3 #e9e7dd + iron ring #e9e7dd; open 38 66 0 2.4 d140; iron 38 66 0 2.4 #6a625a h; leaf 46 58 0 2.1 #5a4434 r3 o-140; pane 74 94 .8 2.1 l2 + iron h",
+       "shell 6 32 .75 2 l4 #8b8374; shell 38 64 .75 2 l4 #8b8374; shell 70 94 .75 2 l3 #8b8374"
+      ]
+     },
+     "x": [
+      "skirt fr 2.75 1.3 .45 #8a5a40"
+     ],
+     "y": [
+      "f 4.0 | wall 0 44 0 .7 #77786c; wall 46 49 0 1.5 #8a897c; gate 49 62 0 1.4 #5b534a bars; wall 62 65 0 1.5 #8a897c; wall 67 100 0 .7 #77786c; plant 5 40 0 n5; plant 70 96 0 n5 big"
+     ],
+     "at": "f2"
+    },
+    "wide": 10.0
+   }
+  },
+  {
+   "where": "Rosal Street, corner of Ilang-ilang Street",
+   "what": "light-blue house with a wide teal hip roof behind a stone wall full of vines",
+   "poly": [
+    [
+     549.17,
+     616.37
+    ],
+    [
+     558.27,
+     625.93
+    ],
+    [
+     567.83,
+     616.83
+    ],
+    [
+     558.73,
+     607.27
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#a9c3cc"
+    },
+    "trim": "#eef2f2",
+    "roof": {
+     "form": "hip",
+     "color": "#4f8580",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Rosal Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.75,
+    "best": [
+     14.019946,
+     121.596392,
+     45
+    ],
+    "part": {
+     "h": [
+      3.1
+     ],
+     "m": [
+      "plaster #a9c3cc"
+     ],
+     "t": "#eef2f2",
+     "roof": "hip #4f8580 20 .9",
+     "age": 0.35,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 34 .8 2.1 l3 #eef2f2 + iron h #eef2f2; leaf 44 56 0 2.1 #6a4a34 r3; pane 66 92 .8 2.1 l3 #eef2f2 + iron h #eef2f2"
+      ]
+     },
+     "y": [
+      "f 7.5 | wall 0 60 0 1.7 #837f74 stone; vine 0 60 0 1.8; gate 63 86 0 1.9 #3a3a38 bars; wall 86 100 0 1.7 #837f74 stone; tree 15 0; tree 45 0"
+     ],
+     "at": "f2"
+    },
+    "wide": 13.2
+   }
+  },
+  {
+   "where": "Rosal Street, south-west side after Ilang-ilang Street",
+   "what": "house with a big red mansard canopy and white folding garage doors",
+   "poly": [
+    [
+     530.42,
+     641.33
+    ],
+    [
+     540.15,
+     651.4
+    ],
+    [
+     548.78,
+     643.07
+    ],
+    [
+     539.05,
+     633.0
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e4dfd2"
+    },
+    "trim": "#a8493c",
+    "roof": {
+     "form": "gable",
+     "color": "#a8493c",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Rosal Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.75,
+    "best": [
+     14.019937,
+     121.596401,
+     225
+    ],
+    "part": {
+     "h": [
+      3
+     ],
+     "m": [
+      "plaster #e4dfd2"
+     ],
+     "t": "#a8493c",
+     "roof": "gable side #a8493c 20 .1",
+     "age": 0.35,
+     "k": "home",
+     "w": {
+      "f": [
+       "fold 5 52 0 2.4 #ecebe5; leaf 60 70 0 2.1 #f0efe9; pane 76 94 .9 2.1 l2 #f0efe9 + iron h #f0efe9"
+      ]
+     },
+     "x": [
+      "skirt f 2.45 .7 1.1 #a8493c"
+     ],
+     "at": "f0"
+    },
+    "wide": 14.0
+   }
+  },
+  {
+   "where": "Rosal Street, south-west side (2)",
+   "what": "blue-grey two-storey house with a roof deck",
+   "poly": [
+    [
+     543.94,
+     648.78
+    ],
+    [
+     549.22,
+     654.25
+    ],
+    [
+     555.26,
+     648.42
+    ],
+    [
+     549.98,
+     642.95
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 2,
+    "lower": {
+     "mat": "plaster",
+     "color": "#8d9aa6"
+    },
+    "upper": {
+     "mat": "plaster",
+     "color": "#8d9aa6"
+    },
+    "trim": "#dfe2e2",
+    "roof": {
+     "form": "deck",
+     "color": "#a3a49e",
+     "mat": "concrete"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Rosal Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.75,
+    "part": {
+     "h": [
+      2.9,
+      2.8
+     ],
+     "m": [
+      "plaster #8d9aa6",
+      "plaster #8d9aa6"
+     ],
+     "t": "#dfe2e2",
+     "roof": "deck #a3a49e",
+     "age": 0.45,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38",
+       "pane 10 40 .85 2.1 l3; pane 58 90 .85 2.1 l3"
+      ]
+     },
+     "par": 0.9,
+     "at": "f1"
+    },
+    "wide": 7.6
+   }
+  },
+  {
+   "where": "Rosal Street, south-west side (3)",
+   "what": "low tan house with a red canopy",
+   "poly": [
+    [
+     550.36,
+     655.93
+    ],
+    [
+     554.53,
+     660.24
+    ],
+    [
+     558.84,
+     656.07
+    ],
+    [
+     554.67,
+     651.76
+    ]
+   ],
+   "replaces": [
+    22687
+   ],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#bfa582"
+    },
+    "trim": "#e6e2d6",
+    "roof": {
+     "form": "shed",
+     "color": "#9c5145",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Rosal Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.75,
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #bfa582"
+     ],
+     "t": "#e6e2d6",
+     "roof": "shed #9c5145 8 .5",
+     "age": 0.55,
+     "k": "home",
+     "w": {
+      "f": [
+       "leaf 12 30 0 2.1 r3; pane 42 90 .9 2.1 l3 + iron h"
+      ]
+     },
+     "x": [
+      "skirt f 2.4 1.4 .3 #a8433a"
+     ],
+     "at": "f0"
+    },
+    "wide": 6.0
+   }
+  },
+  {
+   "where": "Sampaguita Street, corner of Ilang-ilang Street",
+   "what": "weathered concrete house with a tall fin wall and a tiled hood over the window",
+   "poly": [
+    [
+     567.77,
+     599.8
+    ],
+    [
+     575.8,
+     607.03
+    ],
+    [
+     583.03,
+     599.0
+    ],
+    [
+     575.0,
+     591.77
+    ]
+   ],
+   "replaces": [
+    22691
+   ],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "concrete",
+     "color": "#8f8c84"
+    },
+    "trim": "#6e6a62",
+    "roof": {
+     "form": "hip",
+     "color": "#7b5444",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Sampaguita Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.9,
+    "best": [
+     14.020308,
+     121.596734,
+     222
+    ],
+    "part": {
+     "h": [
+      3
+     ],
+     "m": [
+      "concrete #8f8c84"
+     ],
+     "t": "#6e6a62",
+     "roof": "hip #7b5444 22 .2 tile",
+     "age": 0.6,
+     "k": "home",
+     "w": {
+      "f": [
+       "band 2 42 0 4.9 #87847b concrete p30; pane 13 31 1.7 2.8 l2 #4a4038 + iron box d30 #4a4038 h; open 46 92 0 2.5 d160; iron 46 64 0 2.3 #f0efe9 ring; iron 66 92 0 2.3 #f0efe9 ring; leaf 60 70 0 2.1 #5b3d2b r3 o-160"
+      ]
+     },
+     "x": [
+      "skirt f11-33 2.95 .6 .35 #7b5444 tile"
+     ],
+     "y": [
+      "f 3.0 | wall 0 5 0 1.8 #8b867a stone; iron 5 48 .4 1.7 #2f2f2f; wall 5 48 0 .4 #8b867a stone; wall 48 53 0 1.8 #8b867a stone; gate 53 80 0 1.7 #2f2f2f bars; wall 80 84 0 1.8 #8b867a stone; iron 84 100 .4 1.7 #2f2f2f; wall 84 100 0 .4 #8b867a stone; plant 5 98 0 n16 big"
+     ],
+     "at": "f2"
+    },
+    "wide": 10.8
+   }
+  },
+  {
+   "where": "Sampaguita Street, south-west side",
+   "what": "low house with brown roofs behind a brown gate",
+   "poly": [
+    [
+     617.09,
+     647.17
+    ],
+    [
+     625.42,
+     654.66
+    ],
+    [
+     632.11,
+     647.23
+    ],
+    [
+     623.78,
+     639.74
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#b7ad9b"
+    },
+    "trim": "#e6e2d6",
+    "roof": {
+     "form": "gable",
+     "color": "#6a443c",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Sampaguita Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.55,
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #b7ad9b"
+     ],
+     "t": "#e6e2d6",
+     "roof": "gable side #6a443c 18 .7",
+     "age": 0.55,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+      ]
+     },
+     "y": [
+      "f 7.0 | wall 0 40 0 1.6 #9f998b; gate 42 84 0 1.9 #6b4a38 solid; wall 84 100 0 1.6 #9f998b"
+     ],
+     "at": "f0"
+    },
+    "wide": 11.2
+   }
+  },
+  {
+   "where": "Sampaguita Street, south-west side (2)",
+   "what": "low shed roof in orange-red at the street",
+   "poly": [
+    [
+     627.39,
+     639.68
+    ],
+    [
+     632.74,
+     644.5
+    ],
+    [
+     635.41,
+     641.52
+    ],
+    [
+     630.06,
+     636.7
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#b7ad9b"
+    },
+    "trim": "#e6e2d6",
+    "roof": {
+     "form": "shed",
+     "color": "#b5694f",
+     "mat": "sheet"
+    },
+    "ground": "shops",
+    "front": [
+     {
+      "face": "Sampaguita Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.5,
+    "part": {
+     "h": [
+      2.5
+     ],
+     "m": [
+      "plaster #b7ad9b"
+     ],
+     "t": "#e6e2d6",
+     "roof": "shed #b5694f 8 .5",
+     "age": 0.55,
+     "k": "open",
+     "w": {
+      "f": [
+       "open 4 96 0 2.3 d300; posts 4 96 0 2.4 n3 #6b5444"
+      ]
+     },
+     "at": "f2"
+    },
+    "wide": 7.2
+   }
+  },
+  {
+   "where": "Sampaguita Street, behind the grey house",
+   "what": "house with a violet-blue sheet roof",
+   "poly": [
+    [
+     638.75,
+     674.46
+    ],
+    [
+     648.45,
+     668.86
+    ],
+    [
+     644.45,
+     661.94
+    ],
+    [
+     634.75,
+     667.54
+    ]
+   ],
+   "replaces": [
+    23192,
+    23193
+   ],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#bdb8ae"
+    },
+    "trim": "#e6e2d6",
+    "roof": {
+     "form": "gable",
+     "color": "#75749c",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Sampaguita Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.7,
+    "look": 0.35,
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #bdb8ae"
+     ],
+     "t": "#e6e2d6",
+     "roof": "gable side #75749c 16 .6",
+     "age": 0.5,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+      ]
+     },
+     "at": "f1"
+    },
+    "wide": 8.0
+   }
+  },
+  {
+   "where": "Sampaguita Street, north-east side",
+   "what": "low house with brown sheet roofs and beige iron gates",
+   "poly": [
+    [
+     648.23,
+     629.06
+    ],
+    [
+     656.88,
+     639.81
+    ],
+    [
+     667.17,
+     631.54
+    ],
+    [
+     658.52,
+     620.79
+    ]
+   ],
+   "replaces": [
+    23161
+   ],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#b2aa9a"
+    },
+    "trim": "#e6e2d6",
+    "roof": {
+     "form": "gable",
+     "color": "#5f4238",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Sampaguita Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.75,
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #b2aa9a"
+     ],
+     "t": "#e6e2d6",
+     "roof": "gable side #5f4238 14 .7",
+     "age": 0.6,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+      ]
+     },
+     "x": [
+      "skirt f0-30 2.5 1.5 .2 #55708f"
+     ],
+     "y": [
+      "f 10.0 | wall 0 48 0 1.6 #97938a; gate 50 92 0 2 #d8cba8 bars; wall 92 100 0 1.6 #97938a"
+     ],
+     "at": "f0"
+    },
+    "wide": 13.8
+   }
+  },
+  {
+   "where": "Sampaguita Street, north-east side (2)",
+   "what": "grey two-storey house with a white pierced parapet",
+   "poly": [
+    [
+     657.32,
+     640.34
+    ],
+    [
+     663.59,
+     648.13
+    ],
+    [
+     673.88,
+     639.86
+    ],
+    [
+     667.61,
+     632.07
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 2,
+    "lower": {
+     "mat": "concrete",
+     "color": "#a09d95"
+    },
+    "upper": {
+     "mat": "concrete",
+     "color": "#a09d95"
+    },
+    "trim": "#ecebe4",
+    "roof": {
+     "form": "gable-to-street",
+     "color": "#d6cda9",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Sampaguita Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.75,
+    "best": [
+     14.019721,
+     121.597391,
+     40
+    ],
+    "part": {
+     "h": [
+      2.9,
+      2.8
+     ],
+     "m": [
+      "concrete #a09d95",
+      "concrete #a09d95"
+     ],
+     "t": "#ecebe4",
+     "roof": "gable front #d6cda9 10 .6",
+     "age": 0.45,
+     "k": "home",
+     "w": {
+      "f": [
+       "open 4 48 0 2.5 d200; pane 56 74 .9 2.1 l2 + iron h; leaf 82 94 0 2.1 r3",
+       "balc 2 60 0 .95 #ecebe4 d120 block; leaf 16 34 0 2.1 r3; pane 66 94 .9 2.1 l3 + iron h #3a3a38"
+      ]
+     },
+     "x": [
+      "skirt f 2.75 1.1 .12 #a8a59c deck"
+     ],
+     "y": [
+      "f 7.5 | wall 0 50 0 1.7 #a09d95; wall 50 54 0 2.4 #a09d95; gate 54 80 0 2 #ecebe6 bars; wall 80 84 0 2.4 #a09d95; wall 84 100 0 1.7 #a09d95"
+     ],
+     "at": "f3"
+    },
+    "wide": 10.0
+   }
+  },
+  {
+   "where": "Sampaguita Street, north-east side (3)",
+   "what": "narrow bare concrete house at the street",
+   "poly": [
+    [
+     676.31,
+     679.64
+    ],
+    [
+     680.0,
+     685.11
+    ],
+    [
+     683.49,
+     682.76
+    ],
+    [
+     679.8,
+     677.29
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 2,
+    "lower": {
+     "mat": "concrete",
+     "color": "#8e8a82"
+    },
+    "upper": {
+     "mat": "concrete",
+     "color": "#8e8a82"
+    },
+    "trim": "#6b3f38",
+    "roof": {
+     "form": "shed",
+     "color": "#6b3f38",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Sampaguita Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.9,
+    "best": [
+     14.019437,
+     121.59758,
+     56
+    ],
+    "part": {
+     "h": [
+      2.8,
+      2.7
+     ],
+     "m": [
+      "concrete #8e8a82",
+      "concrete #8e8a82"
+     ],
+     "t": "#6b3f38",
+     "roof": "shed #6b3f38 6 .4",
+     "age": 0.75,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 30 66 .9 2.1 l2 #a08a78 + iron h #6a5a50",
+       "pane 24 46 1.1 2.1 l2 #4a4038"
+      ]
+     },
+     "x": [
+      "skirt f28-68 2.3 .3 .25 #b5a593",
+      "skirt f20-50 5 .6 .35 #a2433c"
+     ],
+     "at": "f0"
+    },
+    "wide": 6.6
+   }
+  },
+  {
+   "where": "Ilang-ilang Street, behind the white-roofed corner house",
+   "what": "low house with a brown sheet roof",
+   "poly": [
+    [
+     502.37,
+     630.84
+    ],
+    [
+     508.37,
+     637.27
+    ],
+    [
+     513.63,
+     632.36
+    ],
+    [
+     507.63,
+     625.93
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#b5ab98"
+    },
+    "trim": "#e6e2d6",
+    "roof": {
+     "form": "gable",
+     "color": "#6e4a3e",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Ilang-ilang Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.7,
+    "look": 0.35,
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #b5ab98"
+     ],
+     "t": "#e6e2d6",
+     "roof": "gable side #6e4a3e 18 .5",
+     "age": 0.5,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+      ]
+     },
+     "at": "f3"
+    },
+    "wide": 7.2
+   }
+  },
+  {
+   "where": "Lane from Sampaga Nangka Street to Jasmin Street, west side",
+   "what": "two-storey house in green stone with a blue eave",
+   "poly": [
+    [
+     492.26,
+     699.23
+    ],
+    [
+     507.39,
+     704.44
+    ],
+    [
+     509.34,
+     698.77
+    ],
+    [
+     494.21,
+     693.56
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 2,
+    "lower": {
+     "mat": "plaster",
+     "color": "#bcb6a8"
+    },
+    "upper": {
+     "mat": "split",
+     "color": "#5f7060"
+    },
+    "trim": "#2f4f94",
+    "roof": {
+     "form": "gable",
+     "color": "#6f7096",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "way 1013",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.85,
+    "best": [
+     14.019251,
+     121.596086,
+     285
+    ],
+    "part": {
+     "h": [
+      2.9,
+      2.8
+     ],
+     "m": [
+      "plaster #bcb6a8",
+      "split #5f7060"
+     ],
+     "t": "#2f4f94",
+     "roof": "gable side #6f7096 14 1",
+     "age": 0.4,
+     "k": "home",
+     "w": {
+      "f": [
+       "fold 4 60 0 2.3 #1f5a45; leaf 74 90 0 2.1 #1f5a45",
+       "pane 8 44 .8 2.1 l3 #efeee8 + iron ring #efeee8; pane 60 90 .8 2.1 l2 #d8b84a + iron belly d25 #d8b84a"
+      ]
+     },
+     "x": [
+      "skirt f 2.7 1.3 .25 #3f5f96"
+     ],
+     "at": "f1"
+    },
+    "wide": 6.0
+   }
+  },
+  {
+   "where": "Sampaga Nangka Street, corner of the lane",
+   "what": "house with a white roof behind a high grey wall",
+   "poly": [
+    [
+     523.81,
+     688.13
+    ],
+    [
+     531.31,
+     695.9
+    ],
+    [
+     538.79,
+     688.67
+    ],
+    [
+     531.29,
+     680.9
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#d5d2c8"
+    },
+    "trim": "#e6e2d6",
+    "roof": {
+     "form": "gable",
+     "color": "#e6e4de",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Sampaga Nangka Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.75,
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #d5d2c8"
+     ],
+     "t": "#e6e2d6",
+     "roof": "gable side #e6e4de 12 .6",
+     "age": 0.4,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+      ]
+     },
+     "y": [
+      "f 3.5 | wall 0 100 0 2.4 #a6a298; plant 4 96 0 n7"
+     ],
+     "at": "f2"
+    },
+    "wide": 10.8
+   }
+  },
+  {
+   "where": "Sampaga Nangka Street, south-west side",
+   "what": "low green house with a teal roof and a white gate",
+   "poly": [
+    [
+     532.56,
+     697.95
+    ],
+    [
+     539.78,
+     705.43
+    ],
+    [
+     547.84,
+     697.65
+    ],
+    [
+     540.62,
+     690.17
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#cfd8cc"
+    },
+    "trim": "#2f7f74",
+    "roof": {
+     "form": "hip",
+     "color": "#35605e",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Sampaga Nangka Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.75,
+    "best": [
+     14.019407,
+     121.596401,
+     226
+    ],
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #cfd8cc"
+     ],
+     "t": "#2f7f74",
+     "roof": "hip #35605e 18 .8",
+     "age": 0.4,
+     "k": "home",
+     "w": {
+      "f": [
+       "open 4 46 0 2.5 d300; leaf 26 38 0 2.1 r3 o-300; pane 56 92 .9 2.1 l3 + iron h #e6e6e0"
+      ]
+     },
+     "y": [
+      "f 3.0 | wall 0 40 0 1.8 #a6a298; wall 40 44 0 2 #2f7f74; gate 44 84 0 1.9 #ecebe6 mesh; wall 84 88 0 2 #2f7f74; wall 88 100 0 1.6 #3f8f70; plant 0 40 0 n6 big"
+     ],
+     "at": "f3"
+    },
+    "wide": 10.4
+   }
+  },
+  {
+   "where": "C. M. Recto Street, filling station",
+   "what": "small hall of the filling station with a teal roof",
+   "poly": [
+    [
+     724.37,
+     713.5
+    ],
+    [
+     728.73,
+     720.21
+    ],
+    [
+     734.43,
+     716.5
+    ],
+    [
+     730.07,
+     709.79
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e6e8e4"
+    },
+    "trim": "#2f7d74",
+    "roof": {
+     "form": "gable",
+     "color": "#2f7d74",
+     "mat": "sheet"
+    },
+    "ground": "shops",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.75,
+    "best": [
+     14.019309,
+     121.59828,
+     237
+    ],
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #e6e8e4"
+     ],
+     "t": "#2f7d74",
+     "roof": "gable side #2f7d74 14 .8",
+     "age": 0.35,
+     "k": "shop",
+     "w": {
+      "f": [
+       "pane 10 60 .4 2.3 l4 #ecebe6; leaf 70 84 0 2.2 #3f8f86"
+      ]
+     },
+     "x": [
+      "skirt f 2.5 1.2 .3 #2f7d74"
+     ],
+     "n": "parts",
+     "at": "f2"
+    },
+    "wide": 8.0
+   }
+  },
+  {
+   "where": "C. M. Recto Street, beside the filling station",
+   "what": "open workshop with a red sheet roof",
+   "poly": [
+    [
+     729.95,
+     721.56
+    ],
+    [
+     734.74,
+     728.94
+    ],
+    [
+     740.45,
+     725.24
+    ],
+    [
+     735.66,
+     717.86
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "sheet",
+     "color": "#8a5a48"
+    },
+    "trim": "#a03c34",
+    "roof": {
+     "form": "shed",
+     "color": "#a03c34",
+     "mat": "sheet"
+    },
+    "ground": "shops",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.75,
+    "best": [
+     14.019309,
+     121.59828,
+     222
+    ],
+    "part": {
+     "h": [
+      2.8
+     ],
+     "m": [
+      "sheet #8a5a48"
+     ],
+     "t": "#a03c34",
+     "roof": "shed #a03c34 8 .7",
+     "age": 0.65,
+     "k": "open",
+     "w": {
+      "f": [
+       "open 4 96 0 2.6 d500; posts 4 96 0 2.6 n4 #6b4a3a"
+      ]
+     },
+     "y": [
+      "f 3 | iron 0 100 0 1.1 #ecebe6 mesh"
+     ],
+     "n": "parts",
+     "at": "f2"
+    },
+    "wide": 8.8
+   }
+  },
+  {
+   "where": "Waling-waling Street, south-east side",
+   "what": "house with a blue-grey roof",
+   "poly": [
+    [
+     716.52,
+     728.41
+    ],
+    [
+     721.41,
+     723.68
+    ],
+    [
+     716.68,
+     718.79
+    ],
+    [
+     711.79,
+     723.52
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#c5bca8"
+    },
+    "trim": "#e6e2d6",
+    "roof": {
+     "form": "gable",
+     "color": "#7d8c99",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "Waling-waling Street",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.7,
+    "look": 0.35,
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #c5bca8"
+     ],
+     "t": "#e6e2d6",
+     "roof": "gable side #7d8c99 16 .5",
+     "age": 0.5,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+      ]
+     },
+     "at": "f2"
+    },
+    "wide": 6.8
+   }
+  },
+  {
+   "where": "way 1071",
+   "what": "house with a brown sheet roof",
+   "poly": [
+    [
+     718.2,
+     471.2
+    ],
+    [
+     727.4,
+     471.2
+    ],
+    [
+     727.4,
+     463.6
+    ],
+    [
+     718.2,
+     463.6
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#b9ae9a"
+    },
+    "trim": "#e6e2d6",
+    "roof": {
+     "form": "gable",
+     "color": "#6a4c44",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "way 1071",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.7,
+    "look": 0.35,
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #b9ae9a"
+     ],
+     "t": "#e6e2d6",
+     "roof": "gable side #6a4c44 16 .5",
+     "age": 0.5,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+      ]
+     },
+     "at": "f0"
+    },
+    "wide": 9.2
+   }
+  },
+  {
+   "where": "way 1071 (2)",
+   "what": "long house with a dark blue roof",
+   "poly": [
+    [
+     730.89,
+     483.33
+    ],
+    [
+     740.74,
+     481.6
+    ],
+    [
+     739.91,
+     476.87
+    ],
+    [
+     730.06,
+     478.6
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#b5b5b0"
+    },
+    "trim": "#e6e2d6",
+    "roof": {
+     "form": "gable",
+     "color": "#3f4668",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "way 1071",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.7,
+    "look": 0.35,
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #b5b5b0"
+     ],
+     "t": "#e6e2d6",
+     "roof": "gable side #3f4668 14 .4",
+     "age": 0.5,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+      ]
+     },
+     "at": "f0"
+    },
+    "wide": 10.0
+   }
+  },
+  {
+   "where": "way 1064",
+   "what": "house with a grey sheet roof",
+   "poly": [
+    [
+     753.77,
+     505.29
+    ],
+    [
+     762.08,
+     499.03
+    ],
+    [
+     758.23,
+     493.91
+    ],
+    [
+     749.92,
+     500.17
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#bab5aa"
+    },
+    "trim": "#e6e2d6",
+    "roof": {
+     "form": "gable",
+     "color": "#8a8a92",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "way 1064",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.7,
+    "look": 0.35,
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #bab5aa"
+     ],
+     "t": "#e6e2d6",
+     "roof": "gable side #8a8a92 14 .5",
+     "age": 0.5,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+      ]
+     },
+     "at": "f2"
+    },
+    "wide": 10.4
+   }
+  },
+  {
+   "where": "way 1064 (2)",
+   "what": "house with a red sheet roof",
+   "poly": [
+    [
+     734.77,
+     518.48
+    ],
+    [
+     740.52,
+     514.15
+    ],
+    [
+     736.43,
+     508.72
+    ],
+    [
+     730.68,
+     513.05
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#c5bca8"
+    },
+    "trim": "#e6e2d6",
+    "roof": {
+     "form": "gable",
+     "color": "#8f4a3f",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "way 1064",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.7,
+    "look": 0.35,
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #c5bca8"
+     ],
+     "t": "#e6e2d6",
+     "roof": "gable side #8f4a3f 18 .5",
+     "age": 0.5,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+      ]
+     },
+     "at": "f2"
+    },
+    "wide": 7.2
+   }
+  },
+  {
+   "where": "way 1016",
+   "what": "red-roofed house behind the row",
+   "poly": [
+    [
+     447.52,
+     441.57
+    ],
+    [
+     454.3,
+     437.33
+    ],
+    [
+     450.48,
+     431.23
+    ],
+    [
+     443.7,
+     435.47
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#c5bca8"
+    },
+    "trim": "#e6e2d6",
+    "roof": {
+     "form": "gable",
+     "color": "#a8483c",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "way 1016",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.7,
+    "look": 0.35,
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #c5bca8"
+     ],
+     "t": "#e6e2d6",
+     "roof": "gable side #a8483c 18 .5",
+     "age": 0.5,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+      ]
+     },
+     "at": "f3"
+    },
+    "wide": 7.2
+   }
+  },
+  {
+   "where": "way 1016 (2)",
+   "what": "low shed with a brown roof",
+   "poly": [
+    [
+     452.07,
+     460.93
+    ],
+    [
+     458.52,
+     456.9
+    ],
+    [
+     455.13,
+     451.47
+    ],
+    [
+     448.68,
+     455.5
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#a89c8a"
+    },
+    "trim": "#e6e2d6",
+    "roof": {
+     "form": "gable",
+     "color": "#5b4038",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "way 1016",
+      "floor": 1,
+      "items": [
+       "door 1",
+       "window 1.6 grille"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.7,
+    "look": 0.35,
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #a89c8a"
+     ],
+     "t": "#e6e2d6",
+     "roof": "gable side #5b4038 16 .4",
+     "age": 0.5,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 36 .9 2.1 l3 + iron h #3a3a38; leaf 44 55 0 2.1 r3; pane 63 92 .9 2.1 l3 + iron h #3a3a38"
+      ]
+     },
+     "at": "f3"
+    },
+    "wide": 6.4
+   }
+  }
+ ]
+}
