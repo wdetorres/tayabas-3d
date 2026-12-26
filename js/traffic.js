@@ -122,6 +122,7 @@ function step(dt, car) {
       g.px *= slow; g.pz *= slow; pt(g, g.s, P, g.out); const a = Math.atan2(P[2], -P[3]) - g.h - g.spin * dt; if (Math.abs(Math.sin(a)) > .64 && g.spin * a < 0 || g.spin && blocked(g, 0, 0, g.spin * dt)) g.spin = 0; g.spin *= Math.exp(-3 * dt);
     } else g.spin = 0;
     g.x0 = g.x; g.z0 = g.z; g.h0 = g.h; X += Math.sin(g.h + k / 2) * d + g.px * dt; Z += g.pz * dt - Math.cos(g.h + k / 2) * d; g.h += k + g.spin * dt; g.x = X + Math.sin(g.h) * m; g.z = Z - Math.cos(g.h) * m;
+    if (shove) g.hurt = clock; if (clock - g.hurt < 15) { const w = blocked(g, 0, 0, 1e-9); if (w && w.d < 0) { g.x -= w.nx * w.d; g.z -= w.nz * w.d; } }           // on its way back to its lane after a bump it slides along a house corner instead of cutting it
     pt(g, g.s, P, g.out); g.s += clamp(((g.x - P[0]) * P[2] + (g.z - P[1]) * P[3]) * .35, -.6 * d, .6);            // a curve is longer or shorter than the lanes it joins; it always gets on, or it would circle around a spot it can't reach
     const sx = Math.sin(g.h) * g.len * .35, cx = Math.cos(g.h) * g.len * .35, f1 = surface(g.x + sx, g.z - cx, g.y + 1.5), b1 = surface(g.x - sx, g.z + cx, g.y + 1.5); g.y0 = g.y1; g.p0 = g.p1; g.y1 = (f1 + b1) / 2; g.p1 = Math.atan2(f1 - b1, g.len * .7);
     const X1 = g.x - car.x, Z1 = g.z - car.z, away = Math.hypot(X1, Z1), back = X1 * S0 - Z1 * C0 < -25; if (away > limit(car, X1, Z1) * 1.04 || g.wait > (back ? 12 : 45) && (back || away > 150)) drop(g);   // jams dissolve behind the player's back or far away, never in plain view

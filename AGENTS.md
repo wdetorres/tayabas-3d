@@ -50,6 +50,6 @@ node tools/check_survey.mjs <three folder>
 
 ## Known gaps
 
-- The Spanish bridges are being corrected with better research.
+- The Lucban welcome arch and Despedidas falls are not built.
 - Not tested on a real phone, in Safari, in Firefox or with a controller.
 - Houses outside the town centre are made up from their outlines.

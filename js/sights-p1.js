@@ -21,7 +21,7 @@ const WEST = [
     for (const x of [l * .2, l * .78]) { m.box(x - .7, x + .7, y + .66, y + .72, D + .7, D + 1.3, hex('#3f6fb0'), PAINT, .2, 'fblrtu'); for (const u of [-.6, .6]) m.box(x + u - .03, x + u + .03, y - .1, y + .66, D + .97, D + 1.03, IRON, PAINT, .1, 'fblr'); }
   }],
   ['22240', (m, l) => {
-    text(m, 'BARANGAY MULTI-PURPOSE BUILDING', l * .54, 3.5, .14, .2, hex('#8a9296')); text(m, 'SAN DIEGO ZONE II', l * .54, 3.18, .14, .19, hex('#8a9296')); text(m, 'TAYABAS CITY', l * .54, 2.86, .14, .16, hex('#8a9296'));
+    text(m, 'BARANGAY MULTI-PURPOSE BUILDING', l * .54, 3.79, .14, .15, hex('#8a9296')); text(m, 'SAN DIEGO ZONE II', l * .54, 3.59, .14, .14, hex('#8a9296')); text(m, 'TAYABAS CITY', l * .54, 3.42, .14, .12, hex('#8a9296'));
     const a = l * .42, b = a + 2.4, z0 = 1, z1 = 2.1, y = soil(m, a + 1, 1.5); for (const x of [a, b]) for (const z of [z0, z1]) m.box(x - .03, x + .03, y - .3, y + 2.1, z - .03, z + .03, YEL, PAINT, .2, 'fblr'); m.box(a, b, y + .05, y + .8, z0, z1, YEL, PAINT, .3, 'fblr');
     m.twice(() => m.quad([a - .2, y + 2.05, z1 + .25], [b + .2, y + 2.05, z1 + .25], [b + .2, y + 2.35, z0 - .2], [a - .2, y + 2.35, z0 - .2], YEL, SHEET, .2)); if (m.lo) return;
     for (let x = a; x < b; x += .12) for (const z of [z0, z1]) bar(m, [x, y + .8, z], [x, y + 2.05, z], .014, YEL);
