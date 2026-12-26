@@ -116,15 +116,16 @@
   <h2 id="report-title" tabindex="-1" autofocus>Something wrong?</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <form id="wrong-form" novalidate>
     <p>You know Tayabas. Tell us how it really is, and we will correct the map.</p>
-    <div id="wrong-still"><canvas id="wrong-shot" role="img" aria-label="The picture you were looking at"></canvas><i id="wrong-mark" hidden></i></div>
+    <div id="wrong-still"><canvas id="wrong-shot" role="application" tabindex="0" aria-label="The picture you were looking at. The arrow keys move the pointer to the spot."></canvas><i id="wrong-mark" hidden></i></div>
     <p id="wrong-about">Tap the picture to point at the spot.<strong id="wrong-place" role="status"></strong></p>
+    <button id="wrong-fresh" type="button" hidden>Use the view I see now</button>
     <div id="wrong-kinds" class="pick" role="group" aria-label="What kind of mistake"></div>
     <label for="wrong-text">What is wrong, and how is it really?</label>
     <textarea id="wrong-text" rows="3" maxlength="600" aria-describedby="wrong-warn wrong-small"></textarea>
     <input id="wrong-site" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p id="wrong-warn" role="alert"></p>
     <button id="wrong-send" class="go" type="submit">Send</button>
-    <p id="wrong-small">We keep only your words and the spot. Please leave out names and phone numbers.</p>
+    <p id="wrong-small">We keep your words, the spot and, against spam, a scrambled mark of your connection for a short time. Please leave out names and phone numbers.</p>
   </form>
   <div id="wrong-thanks" tabindex="-1" hidden><p><strong>Salamat!</strong>We will check it against the real place and correct the map.</p><button id="wrong-done" class="go" type="button">Done</button></div>
 </dialog>

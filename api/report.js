@@ -22,7 +22,7 @@ export async function POST(request) {
   if (b?.website) return answer(200);                        // a field no person sees: only a robot fills it in
   const r = clean(b); if (!r) return answer(400, 'not complete');
   try {
-    const url = process.env.DATABASE_URL, sql = neon(url), day = new Date().toISOString().slice(0, 10), sender = createHmac('sha256', url).update(`${day} ${h.get('x-real-ip')}`).digest('hex').slice(0, 24);      // no address is kept, only a mark that changes every day and is wiped after it
+    const url = process.env.DATABASE_URL, sql = neon(url), day = new Date().toISOString().slice(0, 10), sender = createHmac('sha256', url).update(`${day} ${h.get('x-real-ip')}`).digest('hex').slice(0, 24);      // no address is kept, only a mark that changes every day and is wiped by the next report or reading after it. The log gets no message: one of a broken address would hold the password
     const [, added, known] = await sql.transaction([
       sql`update reports set sender = null where sender is not null and at < now() - interval '1 day'`,
       sql`insert into reports (id, kind, text, place, x, z, house, view, sender)
@@ -31,5 +31,5 @@ export async function POST(request) {
         where h < ${HOUR} and d < ${DAY} and a < ${ALL} on conflict (id) do nothing returning id`,
       sql`select 1 from reports where id = ${r.id}::uuid`]);
     return added.length || known.length ? answer(200) : answer(429, 'too many');      // known: the same one sent twice after a bad connection
-  } catch (e) { console.error('report not kept:', e.message); return answer(503, 'not kept'); }
+  } catch (e) { console.error('report not kept:', e.code || e.name); return answer(503, 'not kept'); }
 }

@@ -2,3 +2,5 @@
 __pycache__/
 data/houses-old.json
 .vercel
+node_modules
+.env*
