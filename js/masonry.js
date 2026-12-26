@@ -8,9 +8,9 @@ import * as THREE from 'three';
 import { Q, lit } from './light.js';
 
 // Surfaces, the `type` of every shape. LIME flakes to stone and BLOCK gets darker joints as m.age goes 0 to 1; GLOW and CAPIZ shine at night when age > 0.
-export const LIME = 0, BLOCK = 1, TRIM = 2, WOOD = 3, SHEET = 4, CAPIZ = 5, DARK = 6, PAVE = 7, PAINT = 8, GLOW = 9, BOND = 10, LAWN = 11, GLASS = 12;   // BOND: interlocking pavers in herringbone; LAWN: short dry grass; GLASS: a dark pane that mirrors the sky, lit from inside at night when age > 0
+export const LIME = 0, BLOCK = 1, TRIM = 2, WOOD = 3, SHEET = 4, CAPIZ = 5, DARK = 6, PAVE = 7, PAINT = 8, GLOW = 9, BOND = 10, LAWN = 11, GLASS = 12, RUBBLE = 13, COAT = 14, ADOBE = 15, STONES = 16, PLASTER = 17;   // BOND: interlocking pavers in herringbone; LAWN: short dry grass; RUBBLE: rounded river stones, wear 0 to 1 = 14 to 44 cm, age = darker joints; COAT: chalky paint on concrete, algae from m.ground up over m.damp and where wear says; GLASS: a dark pane that mirrors the sky, lit from inside at night when age > 0; ADOBE: the squared blocks of the old bridges, colour = bare stone, wear = how much black growth covers it; STONES: river stones in mortar; PLASTER: ADOBE under an old coat of lime plaster, blocks show where it fell
 
-const MAP = { uBlk: { value: null }, uGrn: { value: null } };
+const MAP = { uBlk: { value: null }, uGrn: { value: null }, uCob: { value: null } };
 const MAPGL = `varying vec2 v; uniform float uWhat;
   float h2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
   float vn(vec2 p,vec2 w){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(mod(i,w)),h2(mod(i+vec2(1,0),w)),f.x),mix(h2(mod(i+vec2(0,1),w)),h2(mod(i+vec2(1,1),w)),f.x),f.y); }
@@ -22,13 +22,16 @@ const MAPGL = `varying vec2 v; uniform float uWhat;
     vec2 d=vec2(min(x-l,g-x)/n,min(y-b,t-y)/R)*5.2, c=max(.07-d,0.); float e=.07-length(c), id=h2(vec2(r*3.+1.,j)); e+=(vn(u*90.,vec2(90.))-.5)*.035; return vec2(smoothstep(.005,.05,e)*(.72+.28*id)+.22*vn(u*70.,vec2(70.))+.1*vn(u*200.,vec2(200.)),id); }
   float run(vec2 u,vec2 w){ float s=0.,a=.5; for(int i=0;i<4;i++){ s+=a*vn(u*w,w); w=vec2(w.x*2.,w.y+1.); a*=.5; } return s/.94; }                          // drips: fine across, long downwards
   float grain(vec2 u){ float a=fb(u,vec2(20.)),p=vn(u*46.+1.8*vec2(vn(u*31.,vec2(31.)),vn(u*31.+.27,vec2(31.))),vec2(46.)); return a-.2*smoothstep(.8,.97,p); }
-  void main(){ const float e=1./1024.; if(uWhat<.5){ vec2 c=blk(v); float x=blk(v+vec2(e,0.)).x-c.x,y=blk(v+vec2(0.,e)).x-c.x; gl_FragColor=vec4(.5+vec2(x,y)*1.6,smoothstep(.3,.75,c.x),c.y); }
+  // river stones laid by hand in loose rows: x = height, y = tone of the stone, z = where stone and not mortar
+  vec3 cob(vec2 u){ const vec2 N=vec2(14.,20.); vec2 p=u*N+(vec2(vn(u*31.,vec2(31.)),vn(u*31.+9.,vec2(31.)))-.5)*.42, i=floor(p); float h=0.,id=0.; for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec2 c=i+vec2(x,y), w=mod(c,N); vec2 o=c+vec2(.5*mod(w.y,2.),0.)+.5+.38*(vec2(h2(w+3.),h2(w+17.))-.5)-p, r=vec2(.44,.42)+vec2(.24,.20)*vec2(h2(w+31.),h2(w+5.)); o=abs(o/r); float d=1.-pow(pow(o.x,2.5)+pow(o.y,2.5),.8); if(d>h){ h=d; id=h2(w+47.); } }
+    h=sqrt(h); return vec3(h*(.7+.3*id)+.07*vn(u*90.,vec2(90.))+.04*vn(u*210.,vec2(210.)),id,smoothstep(.10,.48,h)); }
+  void main(){ const float e=1./1024.; if(uWhat>1.5){ vec3 c=cob(v); gl_FragColor=vec4(.5+vec2(cob(v+vec2(e,0.)).x-c.x,cob(v+vec2(0.,e)).x-c.x)*5.,c.z*(.35+.65*c.x),c.y); } else if(uWhat<.5){ vec2 c=blk(v); float x=blk(v+vec2(e,0.)).x-c.x,y=blk(v+vec2(0.,e)).x-c.x; gl_FragColor=vec4(.5+vec2(x,y)*1.6,smoothstep(.3,.75,c.x),c.y); }
     else { float c=grain(v); gl_FragColor=vec4(.5+vec2(grain(v+vec2(e,0.))-c,grain(v+vec2(0.,e))-c)*5.,smoothstep(.22,.78,fb(v,vec2(5.))),smoothstep(.24,.76,.5*run(v,vec2(38.,2.))+.5*run(v+.31,vec2(11.,2.)))); } }`;
 // Draws the two surface maps on the graphics card (about 1 ms). Call once with the renderer before the first frame, and again after a lost context.
 export function drawMasonry(renderer) {
   const n = Q.low ? 512 : 1024, quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { uWhat: { value: 0 } }, vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: MAPGL, depthTest: false, depthWrite: false })), was = renderer.getRenderTarget();
   quad.frustumCulled = false; const scene = new THREE.Scene(), cam = new THREE.Camera(); scene.add(quad);
-  for (const [i, u] of [MAP.uBlk, MAP.uGrn].entries()) {
+  for (const [i, u] of [MAP.uBlk, MAP.uGrn, MAP.uCob].entries()) {
     u.value?.renderTarget?.dispose(); const rt = new THREE.WebGLRenderTarget(n, n, { depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, anisotropy: Q.low ? 2 : 8 });
     quad.material.uniforms.uWhat.value = i; renderer.setRenderTarget(rt); renderer.render(scene, cam); u.value = rt.texture;
   }
@@ -43,7 +46,7 @@ export function masonryMaterial() {
     Object.assign(s.uniforms, MAP);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 tint, face; attribute float flood; varying vec4 vC, vFc; varying vec3 vWn; varying float vFl;').replace('#include <project_vertex>', '#include <project_vertex>\nvC=tint; vFc=face; vWn=normal; vFl=flood;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec4 vC, vFc; varying vec3 vWn; varying float vFl; uniform sampler2D uBlk, uGrn; uniform float uWet, uNight; vec2 bump=vec2(0.); float ruf=.93; vec3 glow=vec3(0.);
+      varying vec4 vC, vFc; varying vec3 vWn; varying float vFl; uniform sampler2D uBlk, uGrn, uCob; uniform float uWet, uNight; vec2 bump=vec2(0.); float ruf=.93; vec3 glow=vec3(0.);
       float bar(float x,float p,float w){ float f=fwidth(x)/p, d=abs(fract(x/p)-.5)*p; return (1.-smoothstep(w,w+fwidth(x)+.002,d))*(1.-smoothstep(.25,.7,f)); }`)
       .replace('#include <color_fragment>', `{
         float ty=floor(vFc.z+.02), age=clamp((fract(vFc.z+.02)-.02)/.9,0.,1.), wear=vC.a, moss=vFc.w, up=smoothstep(.4,.85,vWn.y); vec2 q=vFc.xy; vec3 k=vC.rgb;
@@ -51,7 +54,13 @@ export function masonryMaterial() {
         vec4 b=texture2D(uBlk,q/5.2); vec2 gb=(b.rg-.5)*2., gg=(g1.rg-.5)*1.3+(g4.rg-.5)*1.1;
         vec3 rock=mix(vec3(.47,.45,.41),vec3(.63,.60,.54),b.a); rock=mix(rock,vec3(.55,.46,.37),step(.86,b.a)*.45); rock=mix(rock,vec3(.40,.39,.37),step(b.a,.14)*.7);
         bool old=ty<2.5||ty>6.5&&ty<7.5||ty>9.5&&ty<10.5;
-        if(ty<.5){ k*=.93+.11*mid; k=mix(k,vec3(dot(k,vec3(.33)))*vec3(.94,.90,.82),.7*smoothstep(.40,.75,blo*.8+mid*.2)); k*=.94+.12*fin; k*=.88+.2*smoothstep(.2,.7,g3.b);
+        if(ty>14.5){ bool cb=ty>15.5&&ty<16.5; float sh=ty>16.5?smoothstep(.20,.34,g2.a*.5+blo*.35+mid*.15):0.; b=cb?texture2D(uCob,q/2.8):texture2D(uBlk,q/5.9); gb=(b.rg-.5)*2.; float r1=texture2D(uGrn,vec2(q.x*.083+.02*g2.b,q.y*.019)+.6).a, r2=texture2D(uGrn,vec2(q.x*.19+.05*mid,q.y*.017)+.17).a, side=1.-up, own=smoothstep(.12,.01,fwidth(b.a)), odd=mix(.5,fract(b.a*7.31),own), od2=mix(.5,fract(b.a*23.7),own), jo=(1.-b.b)*(1.-.93*sh); b.a=mix(b.a,.5,sh); gb*=1.-.9*sh; odd=mix(odd,.5,sh); od2=mix(od2,.5,sh);      // between two blocks the tone runs through all values: no lots drawn there
+          vec3 bare=k*mix(.66,1.26,b.a)*(.76+.46*mid)*(.86+.28*blo); bare*=mix(vec3(1.),vec3(1.10,.95,.78),smoothstep(.74,.95,odd)*.45); bare=mix(bare,vec3(dot(bare,vec3(.33)))*vec3(1.,1.,.98),.28+.45*smoothstep(.40,.75,g2.a*.6+od2*.4));
+          float cv=blo*.40+mix(r1,mid,up)*.20+mid*.32+(od2-.5)*.20+.05, t=mix(.92,.12,wear); cv=mix(cv,r1*.30+blo*.32+mid*.30+fin*.10,sh*(1.-up)); float e=mix(.13,.30,sh); cv=smoothstep(t-e,t+e,cv); vec3 blk=vec3(.142,.144,.132)*(.62+.62*fin)*(.62+.72*odd);
+          vec3 mor=cb?mix(bare*.34,vec3(.42,.40,.36)*(.6+.6*fin),.35):mix(vec3(.70,.67,.60)*(.66+.5*fin),bare,.3); k=mix(bare,blk,cv*(cb?.70:.93)); k=mix(k,mix(mor,cb?blk*.5:mix(blk*1.15,vec3(.34,.335,.31)*(.4+.85*mid),smoothstep(.40,.74,g1.b*.6+blo*.4)),cv),jo*(cb?1.:.92)); if(cb) k*=.72+.42*b.b;
+          float li=smoothstep(.60,.86,r2*.66+mid*.30)*side*smoothstep(.2,.6,blo+.15)*mix(1.,.30,age); k=mix(k,vec3(.70,.69,.665)*(.70+.45*fin),li*(cb?.25:mix(.62,.34,sh)));
+          float ms=smoothstep(.62,.98,moss*.50+blo*.34+mid*.26+up*.20*wear-.06); k=mix(k,mix(vec3(.12,.14,.05),vec3(.33,.37,.15),mid*mid),ms*.8); bump=gb*(cb?1.:.42)*(1.-.35*ms)+gg*.9; }
+        else if(ty<.5){ k*=.93+.11*mid; k=mix(k,vec3(dot(k,vec3(.33)))*vec3(.94,.90,.82),.7*smoothstep(.40,.75,blo*.8+mid*.2)); k*=.94+.12*fin; k*=.88+.2*smoothstep(.2,.7,g3.b);
           float f=blo*.55+st*.07+mid*.50+wear*.10-1.+age*.62, fl=smoothstep(.0,.035,f), rim=smoothstep(-.05,.0,f)*(1.-fl); vec3 bare=mix(vec3(.70,.68,.63)*(.75+.35*mid),mix(vec3(.60,.585,.55),rock,.45)*(.62+.5*mid),b.b);
           k*=1.-.42*smoothstep(.35,.8,age); k=mix(k,bare,fl); k=mix(k,k*1.12+.03,rim*.6); bump=gg*.35+gb*.9*fl; }
         else if(ty<1.5){ k=mix(mix(vec3(.70,.68,.62),vec3(.24,.23,.21),age)*(.8+.3*mid),k*(rock/vec3(.55,.52,.47))*(.78+.34*mid),b.b); k*=.9+.2*blo; k=mix(k,vec3(.74,.73,.66),.35*smoothstep(.72,.85,mid*.6+st*.5)); bump=gb*1.15+gg*.45; }
@@ -66,6 +75,15 @@ export function masonryMaterial() {
         else if(ty<9.5) glow=vec3(1.,.74,.42)*4.*age;
         else if(ty<10.5){ vec2 p=q/.11, i=floor(p), f=p-i; float h=mod(i.x-i.y,4.), px=length(fwidth(q)); bool H=h<1.5; if(H) f.x+=h; else f.y+=3.-h; vec2 a=H?min(f,vec2(2.,1.)-f):min(f,vec2(1.,2.)-f), id=H?vec2(i.x-h,i.y):vec2(i.x,i.y-3.+h);
           float t=fract(sin(dot(id,vec2(12.9,78.2)))*437.5), j=(1.-smoothstep(.006,.010+px,min(a.x,a.y)*.11))*(1.-smoothstep(.04,.14,px)); k*=(.80+.34*mid)*(.84+.32*t)*(.88+.24*blo); k=mix(k,vec3(dot(k,vec3(.33)))*.55,j*.7); k=mix(k,k*vec3(.60,.57,.48),.8*smoothstep(.42,.72,blo*.62+mid*.38)); bump=gg*.4*(1.-j); }
+        else if(ty>13.5){ float al=smoothstep(.62,.94,moss*.62+wear*.55+blo*.34+mid*.22+st*.10-.10); k=mix(k,vec3(dot(k,vec3(.33)))*.55+k*.62+.05,.55*smoothstep(.42,.74,blo*.55+mid*.45)); k*=.90+.20*mid; k=mix(k,k*.55+vec3(.05,.055,.03),.6*smoothstep(.40,.72,moss*.6+wear*.4+mid*.35-.12)); k=mix(k,vec3(.085,.080,.058)*(.6+.9*fin),al*.93); bump=gg*(.22+.4*al); ruf=.86; }
+        else if(ty>12.5&&vWn.y>.3){ float px=length(fwidth(q)); vec3 o=k*vec3(.60,.53,.43)*(.55+.55*mid+.30*fin); o=mix(o,o*1.28,smoothstep(.45,.7,blo)); vec2 bp=gg*.7;      // lying: a river bed, grit with small and large round stones in it
+          for(int s=0;s<3;s++){ float R=s==0?.062:s==1?.14:.33, dens=s==0?.97:s==1?.90:.30+.62*blo, n=9.; vec2 p=q/R, c0=floor(p), at=vec2(0.); vec3 id=vec3(0.);
+            for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ vec2 c=c0+vec2(x,y); vec3 r=fract(sin(vec3(dot(c,vec2(127.1,311.7)),dot(c,vec2(269.5,183.3)),dot(c,vec2(419.2,371.9)))+float(s)*3.1)*43758.5453); if(r.z>dens) continue; vec2 e=p-(c+.5+(r.xy-.5)*.62); float a=r.x*37., C=cos(a), D=sin(a); vec2 f=vec2(C*e.x+D*e.y,(C*e.y-D*e.x)*(1.15+.5*r.y)); float l=length(f)/(.42+.24*fract(r.z*7.3)); if(l<n){ n=l; at=e; id=vec3(r.xy,fract(r.z*23.7)); } }
+            float far=smoothstep(.22,.75,px/R), m=1.-smoothstep(.88,1.,n); vec3 w=k*mix(vec3(.90,.95,1.02),vec3(1.08,1.,.86),id.x)*(.60+.50*id.z)*(.84+.30*mid)*(1.08-.46*n*n*n); o*=mix(1.,mix(.60,1.,smoothstep(.95,1.35,n)),1.-far); o=mix(mix(o,w,m),mix(o,k*.74,s==2?dens*.45:.6),far); bp=mix(bp,-at*(s==2?2.4:1.6)+gg*.35,m*(1.-far)); }
+          k=o; bump=bp; }
+        else if(ty>12.5){ float R=.14+.30*wear, px=length(fwidth(q))/R, n1=9., n2=9.; vec2 p=q/vec2(R*1.18,R*.86), c0=floor(p), at=vec2(0.); vec3 id=vec3(0.); p+=(g1.rg-.5)*.35;
+          for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ vec2 c=c0+vec2(x,y); vec3 r=fract(sin(vec3(dot(c,vec2(127.1,311.7)),dot(c,vec2(269.5,183.3)),dot(c,vec2(419.2,371.9))))*43758.5453); vec2 o=c+vec2(.5*mod(c.y,2.),0.)+.5+(r.xy-.5)*.55-p; o.x*=.82+.36*r.z; float l=length(o)*(.74+.55*r.x); if(l<n1){ n2=n1; n1=l; at=o; id=r; } else n2=min(n2,l); }
+          float e=n2-n1, st1=mix(smoothstep(.03,.15,e)*(1.-smoothstep(.44,.60,n1)),.8,smoothstep(.12,.5,px)), dome=1.-smoothstep(.0,.55,n1); k*=mix(vec3(.96,.98,1.),vec3(1.12,1.,.86),id.y)*(.60+.62*id.z)*(.84+.32*mid)*(.86+.22*dome); k=mix(vec3(.46,.44,.39)*(1.-.72*age)*(.7+.5*mid),k,st1); float ms=smoothstep(.62,1.02,moss*.60+blo*.40+mid*.30+(1.-st1)*.16-.06); k=mix(k,mix(vec3(.13,.15,.065),vec3(.31,.35,.14),mid*mid),ms*.82); bump=at*1.1*st1*(1.-smoothstep(.12,.4,px))*1.5+gg*.4; }
         else if(ty>11.5){ vec2 e=q/vec2(.13,.42),c=floor(e); float t=fract(sin(dot(c,vec2(12.9,78.2)))*437.5),s=smoothstep(.02,.14,fract(e.y))*step(fract(e.y),.35+.5*t); k*=.7+.5*blo; ruf=.07; glow=vec3(1.,.84,.62)*mix(vec3(1.),.12+.5*vec3(fract(t*7.),fract(t*13.),fract(t*29.)),.75*s)*age*(.1+.16*blo);
           #ifndef STANDARD
             k=mix(k,vec3(.50,.58,.64),.12+.3*blo);
@@ -75,7 +93,7 @@ export function masonryMaterial() {
         if(old||ty>7.5&&ty<8.5||ty>2.5&&ty<3.5){ float d=smoothstep(.93-.66*wear,1.30-.70*wear,st*.50+blo*.54+fin*.05+(ty>6.5&&ty<7.5?0.:up*.30*wear)); k=mix(k,vec3(.118,.107,.092)*(.6+.8*fin),min(d*1.1,1.)*(.42+.26*mid));
           float ms=old?smoothstep(.66,1.05,moss*.70+blo*.36+mid*.26+up*wear*.22-.08):0.; k=mix(k,mix(vec3(.15,.165,.08),vec3(.35,.37,.17),mid*mid),ms*.75); bump*=1.-.4*ms; }
         #ifdef STANDARD
-          float wet=uWet*(ty>10.5?.25:ty>3.5&&ty<4.5?1.:.55+.45*up); ruf=mix(ruf,mix(.5,.62-.44*smoothstep(.48,.80,blo*.7+mid*.3),up),wet);   // water stands in patches
+          float wet=uWet*(ty>10.5&&ty<12.5?.25:ty>3.5&&ty<4.5?1.:.55+.45*up); ruf=mix(ruf,mix(.5,.62-.44*smoothstep(.48,.80,blo*.7+mid*.3),up),wet);   // water stands in patches
         #endif
         k*=mix(vec3(1.),vec3(.97,.97,1.14),smoothstep(.3,.9,-vWn.y));        // the light thrown up from the ground is green-gold; here it comes off grey paving
         k*=1.-.32*uWet*(ty<8.5||ty>9.5?1.:0.)*(ty>3.5&&ty<4.5?.3:1.);
@@ -143,7 +161,7 @@ export class Mason {
   }
   // upright wall in the plane z with real openings cut through it, side by side; for windows above each other build one wall on another. y0 and y1 may be functions of x (curved pediment, sloping ground). Streaks run down from the top by `wear`. N0, N1 = normals at its ends and u0 = metres so far, for walls made of short pieces round a curve.
   wall(x0, x1, y0, y1, z, col, type = LIME, { holes = [], wear = .5, N0 = null, N1 = null, u0 = 0 } = {}) {
-    const lo = curve(y0), hi = curve(y1), bent = typeof y1 === 'function' || typeof y0 === 'function', L = x1 - x0, W = (x, y) => wear * lerp(.22, 1, Math.max(0, Math.min(1, (y - lo(x)) / (hi(x) - lo(x) || 1)))), nn = x => { const t = (x - x0) / L, n = [lerp(N0[0], N1[0], t), 0, lerp(N0[2], N1[2], t)]; return n; };
+    const lo = curve(y0), hi = curve(y1), bent = typeof y1 === 'function' || typeof y0 === 'function', L = x1 - x0, W = (x, y) => type === RUBBLE ? wear : wear * lerp(.22, 1, Math.max(0, Math.min(1, (y - lo(x)) / (hi(x) - lo(x) || 1)))), nn = x => { const t = (x - x0) / L, n = [lerp(N0[0], N1[0], t), 0, lerp(N0[2], N1[2], t)]; return n; };
     const f = (xa, xb, ya, yb, yc, yd) => { if (yc - yb > 1e-4 || yd - ya > 1e-4) this.quad([xa, ya, z], [xb, yb, z], [xb, yc, z], [xa, yd, z], col, type, [W(xa, ya), W(xb, yb), W(xb, yc), W(xa, yd)], N0 && [nn(xa), nn(xb), nn(xb), nn(xa)], N0 && [[xa, ya], [xb, yb], [xb, yc], [xa, yd]].map(p => [u0 + p[0], this.o[1] + p[1]])); };
     const strip = (a, b) => { if (b - a < 1e-4) return; const n = bent ? Math.ceil((b - a) / (this.lo ? 1.6 : .4)) : 1; for (let i = 0; i < n; i++) { const p = lerp(a, b, i / n), q = lerp(a, b, (i + 1) / n); f(p, q, lo(p), lo(q), hi(q), hi(p)); } };
     if (this.lo) { strip(x0, x1); for (const h of holes) this.pane(h, z + .04, h.fill, 3); return; }
