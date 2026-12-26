@@ -86,22 +86,24 @@
 
 <dialog id="menu" class="sheet" aria-labelledby="menu-title">
   <h2 id="menu-title" tabindex="-1" autofocus>Menu</h2><button class="shut" type="button" aria-label="Close the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h3 id="hour-title">Time and weather</h3><div id="hours" class="pick" role="group" aria-labelledby="hour-title"></div>
+  <h3 id="hour-title" class="heard">Time and weather</h3><div id="hours" class="pick" role="group" aria-labelledby="hour-title"></div>
   <div class="in-drive">
-    <h3 id="ride-title">Ride</h3><div id="ride" class="pick" role="group" aria-labelledby="ride-title"></div>
-    <h3 id="cam-title">Seat</h3><div id="cam" class="pick" role="group" aria-labelledby="cam-title"></div>
-    <button id="sound" class="row" type="button" role="switch" aria-checked="true">Sound<i></i></button>
-    <button id="reset" class="row" type="button">Put me back on the road</button>
+    <h3 id="ride-title" class="heard">Ride</h3><div id="ride" class="pick" role="group" aria-labelledby="ride-title"></div>
+    <h3 id="cam-title" class="heard">Seat</h3><div id="cam" class="pick" role="group" aria-labelledby="cam-title"></div>
   </div>
-  <div class="in-map">
-    <button id="whole" class="row" type="button">See the whole city</button>
-    <button id="flat" class="row" type="button">Look straight down</button>
-    <button id="north" class="row" type="button">Turn north up</button>
+  <div class="in-map pick">
+    <button id="whole" type="button" title="See the whole city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20v-7h4M9 20V5h6v15M15 11h4v9M12 9v0M12 13v0"/></svg><span>Whole city</span></button>
+    <button id="flat" type="button" title="Look straight down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.500l8.500 4-8.500 4-8.500-4zM12 2.500v6.500M9 6.200l3 3 3-3"/></svg><span>From above</span></button>
+    <button id="north" type="button" title="Turn north up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 17-6-4-6 4z"/></svg><span>North up</span></button>
   </div>
-  <button id="menu-wrong" class="row" type="button" hidden>Something wrong?</button>
-  <button id="keys-open" class="row" type="button">How to move around</button>
-  <button id="full" class="row" type="button">Full screen</button>
-  <button id="about-open" class="row" type="button">About this map</button>
+  <div class="tools">
+    <button id="sound" class="in-drive" type="button" role="switch" aria-checked="true" title="Sound on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span>Sound</span></button>
+    <button id="reset" class="in-drive" type="button" title="Put me back on the road"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 13.500L4 9l4.500-4.500M4 9h10.500a5.200 5.200 0 0 1 0 10.500H11"/></svg><span>To road</span></button>
+    <button id="menu-wrong" type="button" title="Something wrong? Tell us" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 19.500l1-4.500L16 4.500l3.500 3.500L9 18.500zM13.500 7l3.500 3.500"/></svg><span>Report</span></button>
+    <button id="keys-open" type="button" title="How to move around"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.500 9.500a2.500 2.500 0 1 1 3.700 2.200c-.8.500-1.200 1-1.200 1.900M12 16.700v0"/></svg><span>Help</span></button>
+    <button id="about-open" type="button" title="About this map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 11v5.500M12 7.600v0"/></svg><span>About</span></button>
+    <button id="full" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full screen</span></button>
+  </div>
 </dialog>
 
 <dialog id="keys" class="sheet" aria-labelledby="keys-title">
