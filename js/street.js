@@ -7,6 +7,7 @@ import { roadAt, raised, walkOf, kerbed } from './roads.js';
 import { along, wallAt, wallOf } from './verge.js';
 import { Kit } from './kit.js';
 import { plans, under, fenced, atDoor } from './city.js';
+import { K2 } from './sights-k2.js';
 import { isSurveyed } from './houses.js';
 import { solidMaterial, gone } from './facade.js';
 import { paved, yard } from './resort-ground.js';
@@ -53,7 +54,7 @@ export function poleAt(o, k) {
 // where a town street has no room for a post the lamp hangs on a house
 function bracket(o, s, e, key) { for (const side of [e, -e]) { const f = spot(o, s, side, .3), w = wall(f.x, f.z, false); if (w.i < 0 || w.i >= W.bld.length || Math.abs(w.d) > 1.8 || w.nx * f.nx + w.nz * f.nz < .7) continue; const y = surface(f.x, f.z), U = plans(W.bld[w.i], w.i)[0], g = frame(f.x - w.nx * w.d, f.z - w.nz * w.d, w.nx, w.nz); if (U && !U.hut && (U.top - y > 5.2 || !under(f.x, f.z))) return { ...g, y, o, e: side, s, seed: key % 60000 + 47, kind: 5, h: 1, lampY: clamp(U.top - .5 - y, 2.7, 4.7), out: .95, dead: hash(key, 67) < .05 }; } return null; }
 // in town one more lamp stands between two poles, on the other side: a glass ball in the lanes, a steel post on the wider streets
-function globeAt(o, k) { const [x, z] = along(o, k * STEP + 21); const lv = level(x, z), post = o.c < 4; if (o.c > 6 || k * STEP + 24 > o.len || !LIT.has(o.id) && (lv < 3 || hash(o.id, 64) > (lv > 3 ? .95 : .6))) return null; const e = o.id & 1 ? -1 : 1, f = spot(o, k * STEP + 21, e, .5), key = o.id * 1024 + k; if (onMark(f.x, f.z, .8)) return null; return wall(f.x, f.z, false).d < .25 || roadGap(f.x, f.z) < .3 || riverGap(f.x, f.z) < .6 || under(f.x, f.z) || fenced(f.x, f.z, .2) ? bracket(o, k * STEP + 21, e, key) : { ...f, y: foot(f.x, f.z, f), o, k, e, s: k * STEP + 21, seed: key % 60000 + 31, ...(post ? { kind: 4, h: 6.3, lampY: 6.4 } : { kind: 3, h: 3.5 + .4 * hash(key, 65) }), dead: hash(key, 66) < .07 }; }
+function globeAt(o, k) { const [x, z] = along(o, k * STEP + 21); const lv = level(x, z), post = o.c < 4; if (o.c > 6 || o.id === 1008 || k * STEP + 24 > o.len || !LIT.has(o.id) && (lv < 3 || hash(o.id, 64) > (lv > 3 ? .95 : .6))) return null; const e = o.id & 1 ? -1 : 1, f = spot(o, k * STEP + 21, e, .5), key = o.id * 1024 + k; if (onMark(f.x, f.z, .8)) return null; return wall(f.x, f.z, false).d < .25 || roadGap(f.x, f.z) < .3 || riverGap(f.x, f.z) < .6 || under(f.x, f.z) || fenced(f.x, f.z, .2) ? bracket(o, k * STEP + 21, e, key) : { ...f, y: foot(f.x, f.z, f), o, k, e, s: k * STEP + 21, seed: key % 60000 + 31, ...(post ? { kind: 4, h: 6.3, lampY: 6.4 } : { kind: 3, h: 3.5 + .4 * hash(key, 65) }), dead: hash(key, 66) < .07 }; }
 const lines = new Map();
 function polesIn(i, j) { const k = id(i, j); let c = lines.get(k); if (!c) { c = { i, j, poles: [], cables: null }; const segs = pieces(i, j); stations(i, j, segs, STEP, 0, (o, n) => { const p = poleAt(o, n) || n > 0 && o.c < 7 && level(...along(o, n * STEP)) > 2 && bracket(o, n * STEP, 1, o.id * 1024 + n); if (p) c.poles.push(p); }); stations(i, j, segs, STEP, 21, (o, n) => { const p = globeAt(o, n); if (p) c.poles.push(p); }); lines.set(k, c); } return c; }
 // a cable is 10 numbers: from x y z, sag, to x y z, width, lightness, and 1 for the one thick line that stands for all of them far away
@@ -99,7 +100,7 @@ const STANDS = [['motorbike', 33.5, 17.2, 2, .1], ['motorbike', 34.4, 17.3, 2, .
   ['tricycle', -2.4, 67.2, 3, .33], ['tricycle', .8, 67.2, 3, .36], ['tricycle', 4, 67.1, 3, .3], ['motorbike', 7, 66.7, 2, .5], ['motorbike', 7.9, 66.7, 2, .15], ['counter', 138.7, 26, 1, .93]];
 // streets whose things are all written down (W.parked, the houses): no bay puts anything there
 const KNOWN = new Set([891, 889, 55]);
-const reserved = (x, z) => { const a = (x + 36.4) * .5878 - (z + 28.3) * .809, b = (x + 36.4) * .809 + (z + 28.3) * .5878; return a > 25.5 && a < 64 && b > 8 && b < 34 || a > -46 && a < 14 && b > 64 && b < 71 || churchyard(x, z) || mallside(x, z); };
+const reserved = (x, z) => { const a = (x + 36.4) * .5878 - (z + 28.3) * .809, b = (x + 36.4) * .809 + (z + 28.3) * .5878; return a > 25.5 && a < 64 && b > 8 && b < 34 || a > -46 && a < 14 && b > 64 && b < 71 || Math.hypot(x + 463, z - 582) < 11 || churchyard(x, z) || mallside(x, z); };
 const mallside = (x, z) => { const a = (x - 296.6) * .5885 - (z - 173.1) * .8085, b = (x - 296.6) * .8085 + (z - 173.1) * .5885; return a > -5 && a < 49 && b > -59 && b < 16 || a > 64 && a < 75 && b > 13 && b < 20; };        // the streets round the mall and the eatery beside the market (js/sights-primark.js, js/sights-lmtown2.js)
 function stand(c, [kind, X, Z, turn, seed]) {
   const x = -36.4 + X * .5878 + Z * .809, z = -28.3 - X * .809 + Z * .5878; if (Math.floor(x / C) !== c.i || Math.floor(z / C) !== c.j) return;
@@ -115,7 +116,7 @@ const BUYERS = { 831: [[-1, 15.4, 24.6, 25.5, 29.3, 32.4, 33.3, 35.6]] };       
 function bayAt(o, b, e) {
   const key = (o.id * 1024 + b) * 2 + (e > 0); let v = bays.get(key); if (v !== undefined) return v; v = null; const r = i => hash(key, 300 + i), s = b * BAY + BAY / 2 + (r(1) - .5) * 1.2, [x, z] = along(o, s), lv = level(x, z), share = KNOWN.has(o.id) && Math.min(Math.hypot(x - 28, z + 90), Math.hypot(x + 35, z - 34) * 2) < 56 || reserved(x, z) ? [] : lv > 3 && MARKET.some(m => Math.hypot(x - m[0], z - m[1]) < m[2]) ? BUSY : SHARE[lv]; let q = r(0), kind = null; for (let i = 0; i < 9; i++) if ((q -= share[i]) < 0) { kind = KIND[i]; break; }
   if (kind && paved(x, z) < 9 || kind === 'tent' && wallAt(o.id, s, e) >= 0) kind = null;      // a wall seen in the photos stays; a tent would take its place
-  pumps ??= Object.keys(W.houses || {}).filter(i => W.houses[i].some(S => S.n === 'gas')).map(i => W.bld[i]); if (kind && pumps.some(B => Math.hypot(B.x - x, B.z - z) < 16)) kind = null;      // the way to the pumps stays free
+  pumps ??= Object.keys(W.houses || {}).filter(i => W.houses[i].some(S => S.n === 'gas')).map(i => W.bld[i]).concat([[333, 284], [348, 300], [368, 312], [380, 322], [647, 562], [670, 584], [661, 594], [945, 112], [960, 122], [882, 89]].map(([x, z]) => ({ x, z }))); if (kind && pumps.some(B => Math.hypot(B.x - x, B.z - z) < 16)) kind = null;      // the way to the pumps stays free
   if (kind && b >= 0 && s < o.len && !rowAt(o, s, e, 3)) {
     let f = FORM[kind], many = 1; if (kind === 'motorbike') { many = lv > 2 ? 1 + pick(0, 3.6 * r(2)) : 1 + (r(2) < .3); f = [.92, (many - 1) * .4, .85]; }
     const ok = f => !near(o, s, e, f[1] + f[2]) && !marksOf(o).some(m => m.e === e && Math.abs(m.s - s) < f[1] + f[2] + (m.what === 'shed' ? 2.6 : .3)) && fits(o, s, e, ...f, f[2] > .35 ? 2.6 : 1.2);      // the big things leave a corner free, for the wheel of a jeepney and for those of the other street
@@ -198,8 +199,8 @@ function doorstep(c, U, lv, wires) {
 const DRAINS = new Set([21, 61, 62, 63, 64, 109, 125, 135, 259, 284, 809, 831, 1600, 2047]);                  // streets with iron grates over the gutter
 const FIESTA = ['A. Mabini Street', 'M. Ponce Street'], FLAGS = { 21: 0, 64: 0, 112: [165, 275], 134: [92, 423], 135: [18, 48], 258: [0, 155], 275: [0, 60], 279: [105, 165], 284: [120, 235], 288: [0, 50], 297: [173, 306], 304: 0, 306: [0, 105], 309: [0, 166], 809: [0, 100], 831: [135, 165], 834: 0, 890: 0, 891: [8, 45], 1162: 0, 1233: [0, 55], 1348: 0, 1439: [50, 140], 1449: [22, 38], 2047: 0, 2552: 0 };      // the streets, and the ways that had strings of flags over them in 2024, from metre to metre
 // what is painted on the road: crossings (metres along), and one hump
-const ZEBRA = { 159: [19], 62: [42, 110], 63: [64], 64: [243], 89: [167], 109: [129, 143], 262: [85], 272: [6, 64], 275: [7], 292: [58], 1226: [8], 1500: [1173, 1386], 1600: [8, 35] }, HUMP = { 21: 45 }
-const LANDMARKS = [['lattice', 128, -271, .48, -.88], ['sunArch', 155.1, -268.2, .91, .41, 3]];             // seen from far: the telephone mast by the Trece de Agosto Street, the arch over the mouth of the Pagbilao road; x, z, along the street, half the span
+const ZEBRA = { 159: [19], 62: [42, 110], 63: [64], 64: [243], 109: [129, 143], 272: [6, 64], 275: [7], 292: [58], 1226: [8], 1500: [1173, 1386], 1600: [8, 35], 2231: [12] }, HUMP = { 21: 45 }
+const LANDMARKS = [['lattice', 128, -271, .48, -.88], ['sunArch', 155.1, -268.2, .91, .41, 3], ['lattice', 636, 385, .7, .7]];             // seen from far: the telephone masts by the Trece de Agosto Street and west of Recto Street, the arch over the mouth of the Pagbilao road; x, z, along the street, half the span
 export function* plan(i, j) {
   const c = { i, j, x: (i + .5) * C, z: (j + .5) * C, y: 0, big: [], small: [], solids: [], cables: [], plants: [], no: [], parked: [], folk: [], loose: [] }, segs = pieces(i, j), jobs = []; c.y = height(c.x, c.z);
   for (const p of polesIn(i, j).poles) { c.big.push(k => p.kind === 3 ? P.globe(k, p) : p.kind === 5 ? P.lampArm(k, p, 0, p.y + p.lampY) : P.pole(k, p)); if (p.kind < 5) c.solids.push([p.x, p.z, p.x, p.z, p.kind > 2 ? .1 : .18]); c.no.push([p.x, p.z, .4]); } yield;
@@ -226,7 +227,7 @@ export function* plan(i, j) {
     for (const s of ZEBRA[o.id] || []) here(s, (F, k) => P.zebra(k, on(F), o.hw - .35)); if (HUMP[o.id]) here(HUMP[o.id], (F, k) => P.hump(k, on(F), o.hw));
   } yield;
   const wires = around(i, j), seen = new Set(); for (const [u, v] of [[0, 0], [63.9, 0], [0, 63.9], [63.9, 63.9]]) { const B = W.bldB, q = B.cell(i * C + u, j * C + v); if (q >= 0) for (let k = B.start[q]; k < B.start[q + 1]; k++) seen.add(B.items[k]); }
-  for (const b of seen) { const B = W.bld[b]; if (!B || Math.floor(B.x / C) !== i || Math.floor(B.z / C) !== j) continue; for (const U of plans(B, b)) doorstep(c, U, level(B.x, B.z), wires); yield; }
+  for (const b of seen) { const B = W.bld[b]; if (!B || K2.includes(b) || Math.floor(B.x / C) !== i || Math.floor(B.z / C) !== j) continue; for (const U of plans(B, b)) doorstep(c, U, level(B.x, B.z), wires); yield; }
   return c;
 }
 // the solid ones are known to wall() as long as their square is there: lines with a radius, listed in every square of world.js they come near
