@@ -8,7 +8,7 @@ import { posts } from './posts.js';
 import { makeMarks, mark, showMarks } from './marks.js';
 import { makeProps, updateProps } from './props.js';
 import { agents, parked } from './traffic.js';
-export const car = { x: 0, z: 0, y: 0, h: 0, vx: 0, vz: 0, vy: 0, w: 0, steer: 0, pitch: 0, roll: 0, wp: 0, wr: 0, speed: 0, road: null, bump: 0, body: null, travelled: 0, rpm: 700, gear: 1, load: 0, slip: 0, shift: 0, air: 0, brake: false, under: 'asphalt', skid: [0, 0, 0], ax: 0, ay: 0, scrape: 0, rub: [0, 0, 0, 0], splash: 0, clatter: 0, sort: 0, ride: '', size: null };       // rub: where it scrapes [x, z, metres ahead], and whether that strikes sparks
+export const car = { x: 0, z: 0, y: 0, h: 0, vx: 0, vz: 0, vy: 0, w: 0, turn: 0, steer: 0, pitch: 0, roll: 0, wp: 0, wr: 0, speed: 0, road: null, bump: 0, body: null, travelled: 0, rpm: 700, gear: 1, load: 0, slip: 0, shift: 0, air: 0, brake: false, under: 'asphalt', skid: [0, 0, 0], ax: 0, ay: 0, scrape: 0, rub: [0, 0, 0, 0], splash: 0, aid: 0, clatter: 0, sort: 0, ride: '', size: null };       // turn: where the handlebar is, -1 to 1 of what this speed allows. aid: 1 when it starts to back out by itself, 2 when it was put back on the street. rub: where it scrapes [x, z, metres ahead], and whether that strikes sparks
 export const input = { up: 0, down: 0, left: 0, right: 0, hand: 0, back: 0 };       // 0 to 1; back: look behind
 export const rides = Object.keys(GARAGE);
 let V, J, pool; const models = {}, SHADE = { uBody: { value: new THREE.Vector4() }, uTyre: { value: [0, 0, 0, 0].map(() => new THREE.Vector2()) }, uFall: { value: new THREE.Vector4() } };       // uFall: where the shadow of a point .16 m up falls [right, ahead], the tyre's radius, how dark
@@ -24,8 +24,8 @@ function dress() {
   SHADE.uTyre.value.forEach((q, i) => { const w = V.wheels[i]; w ? q.set(w.x, w.f + off) : q.set(99, 99); });
 }
 export function choose(name) {
-  V = GARAGE[name]; Object.assign(car, { ride: name, size: V.size, gear: 1, shift: 0, rpm: V.idle, steer: 0, wr: 0, wp: 0, roll: 0, skid: [0, 0, 0] }); ground.fill(0); squash.fill(0); fresh = true; if (!pool) return;
-  dress(); trail.length = out = wedged = tried = 0; for (let i = 0; i < 40; i++) rails(); const q = room(); if (!q) { place(car.x, car.z, car.h); return; }
+  V = GARAGE[name]; Object.assign(car, { ride: name, size: V.size, gear: 1, shift: 0, rpm: V.idle, turn: 0, steer: 0, wr: 0, wp: 0, roll: 0, skid: [0, 0, 0] }); ground.fill(0); squash.fill(0); fresh = true; if (!pool) return;
+  dress(); trail.length = out = wedged = tried = pent = foot = swerve = solidly = 0; for (let i = 0; i < 40; i++) rails(); const q = room(); if (!q) { place(car.x, car.z, car.h); return; }
   car.x = q[0]; car.z = q[1]; stand(); sync(0);         // ponytail: other vehicles are not looked at; one that stands closer than the new nose is pushed off in a single frame
 }
 // the nearest spot, seen from here and with the same heading, where no wall is inside the vehicle
@@ -36,60 +36,74 @@ function room() {
 }
 
 // ---------- numbers: grip, and which tyre stands where
-const GRIP = { asphalt: .92, concrete: .95, dirt: .62, gravel: .55, grass: .48 }, WET = { asphalt: .66, concrete: .68, dirt: .68, gravel: .86, grass: .7 }, ROUGH = { asphalt: .004, concrete: .007, dirt: .022, gravel: .028, grass: .028 }, LOOSE = { asphalt: 0, concrete: 0, dirt: .35, gravel: .5, grass: 1 };
+const GRIP = { asphalt: .92, concrete: .95, dirt: .62, gravel: .55, grass: .48 }, WET = { asphalt: .61, concrete: .63, dirt: .68, gravel: .86, grass: .7 }, ROUGH = { asphalt: .004, concrete: .007, dirt: .022, gravel: .028, grass: .028 }, LOOSE = { asphalt: 0, concrete: 0, dirt: .35, gravel: .5, grass: 1 };
 const bumps = (x, z) => Math.sin(x * 3.1 + Math.sin(z * 1.7) * 1.3) * Math.sin(z * 2.7 + Math.sin(x * 1.3) * 1.1), torque = r => { const T = V.torque; for (let i = 1; i < T.length; i++) if (r < T[i][0]) { const [a, b] = T[i - 1], [c, d] = T[i]; return b + (d - b) * clamp((r - a) / (c - a), 0, 1); } return 0; };
 const squash = [0, 0, 0, 0], ground = [0, 0, 0, 0]; export const pad = { steer: 0, gas: 0, hand: 0, back: 0, horn: 0, press: null }; let fresh = true, under = 'asphalt', water = -1e9;
 
-export function place(x, z, want) {                     // park on the nearest street, right-hand side, facing along it
-  const r = nearestRoad(x, z, 70, 7) || nearestRoad(x, z, 3000, 7); if (!r) return false; let { dx, dz } = r; if (r.way.one === -1 || (r.way.one !== 1 && want != null && dx * Math.sin(want) - dz * Math.cos(want) < 0)) { dx = -dx; dz = -dz; }
+// nothing hard inside the vehicle at this spot, nor in the metres before its nose
+function vacant(x, z, h, ahead) {
+  const s = Math.sin(h), c = Math.cos(h), at = (e, u) => [x + s * e + c * u, z - c * e + s * u], hits = (X, Z, long, wide, far) => { const a = (X - x) * s - (Z - z) * c, b = (X - x) * c + (Z - z) * s; return a > -V.back - long && a < V.front + far + long && Math.abs(b) < V.half + wide; };
+  if (V.probes.some(([e, u, R]) => wall(...at(e, u), 'hard').d < R + .08)) return false; for (let e = V.front; e < V.front + ahead; e += .8) if (wall(...at(e, 0), 'hard').d < V.half) return false;
+  for (const e of [0, V.front + ahead]) if (posts(...at(e, 0)).some(q => hits(q[0], q[1], q[2], q[2], ahead))) return false;
+  return !agents.some(g => hits(g.x, g.z, g.len / 2 + .5, g.kind.wide / 2 + .1, 1)) && ![...parked.values()].some(l => l.some(g => hits(g.x, g.z, g.len / 2 + .3, g.kind.wide / 2 + .1, ahead)));
+}
+const HOPS = [0]; for (let i = 5; i < 45; i += 5) HOPS.push(i, -i);
+export function place(x, z, want) {                     // park on the nearest street, right-hand side, facing along it; a few metres on or back where that is not free
+  let r = nearestRoad(x, z, 70, 7) || nearestRoad(x, z, 3000, 7); if (!r) return false; let { dx, dz } = r; if (r.way.one === -1 || (r.way.one !== 1 && want != null && dx * Math.sin(want) - dz * Math.cos(want) < 0)) { dx = -dx; dz = -dz; }
   const o = r.way.one ? 0 : Math.min(r.way.hw * .5, 1.9); car.x = r.x - dz * o; car.z = r.z + dx * o; if (wall(car.x, car.z).d < V.size.half + .4) { car.x = r.x; car.z = r.z; }
-  Object.assign(car, { h: Math.atan2(dx, -dz), road: r, vx: 0, vz: 0, vy: 0, w: 0, steer: 0, wp: 0, wr: 0, gear: 1, rpm: V.idle, shift: 0, air: 0, scrape: 0, y: surface(car.x, car.z) }); fresh = true; trail.length = 0; out = wedged = tried = 0; stand(); view.fresh = true; sync(0); return true;
+  search: for (const ahead of [8, 0]) for (const hop of HOPS) {
+    const q = hop ? nearestRoad(r.x + dx * hop, r.z + dz * hop, 4, 7) : r; if (!q) continue; const w = q.way.one === 1 || (q.way.one !== -1 && q.dx * dx + q.dz * dz >= 0) ? 1 : -1, a = q.dx * w, b = q.dz * w, h = Math.atan2(a, -b), side = q.way.one ? 0 : Math.min(q.way.hw * .5, 1.9);
+    for (const u of side ? [side, 0, -side] : [0]) if (vacant(q.x - b * u, q.z + a * u, h, ahead)) { car.x = q.x - b * u; car.z = q.z + a * u; r = q; dx = a; dz = b; break search; }
+  }
+  Object.assign(car, { h: Math.atan2(dx, -dz), road: r, vx: 0, vz: 0, vy: 0, w: 0, speed: 0, turn: 0, steer: 0, wp: 0, wr: 0, gear: 1, rpm: V.idle, shift: 0, air: 0, scrape: 0, y: surface(car.x, car.z) }); fresh = true; trail.length = 0; out = wedged = tried = pent = foot = swerve = solidly = 0; stand(); view.fresh = true; sync(0); return true;
 }
 function stand() { look(); car.pitch = V.pitch(ground); car.roll = V.roll(ground); car.y = V.mid(ground); }
 function look(rough = 0, climb = 1e9) { const s = Math.sin(car.h), c = Math.cos(car.h); V.wheels.forEach(({ f, x: e }, i) => { const x = car.x + s * f + c * e, z = car.z - c * f + s * e; const d = surface(x, z, car.y + 1.2) + (rough ? rough * bumps(x, z) : 0) - ground[i]; ground[i] += clamp(d, -climb * (1 + Math.max(0, -d - .3) * 40), climb); }); }       // kerbs are climbed bit by bit; over a drop nothing holds it up
 function kind() { const r = car.road; if (r && r.d < r.way.hw + .5) return r.way.paved ? r.way.c < 3 ? 'asphalt' : 'concrete' : 'dirt'; return r && r.d < r.way.hw + 1.3 ? 'gravel' : 'grass'; }
 
-let swerve = 0, solidly = 0, firm = 0;               // firm: the pull to one side that the rider has already countered at the handlebar
+let swerve = 0, solidly = 0, firm = 0, foot = 0, rest = 0, idle = 0;               // idle: seconds since the handlebar was let go. foot: how far the pedal is down, -1 to 1. rest: it stands a moment between braking and going back. firm: the pull to one side that the rider has already countered at the handlebar
 function step(dt) {
   const s = Math.sin(car.h), c = Math.cos(car.h); const { M, IZ, wheels, brake, lock: full, hands } = V; let vl = car.vx * s - car.vz * c, vs = car.vx * c + car.vz * s; const fast = Math.abs(vl), wet = AIR.uWet.value, grip = GRIP[under] * (1 - (1 - WET[under]) * wet);
   // springs: each wheel looks at the ground under it
   look(fast > .5 ? ROUGH[under] : 0, (fast * .45 + .4) * dt); let F = 0, turnP = 0, turnR = 0; const N = [0, 0, 0, 0];
   for (let i = 0; i < wheels.length; i++) {
-    const { f, x: e, arm, spring: [k, damp, rest] } = wheels[i], x = rest + ground[i] - (car.y + car.pitch * f + car.roll * e), v = fresh ? 0 : clamp((x - squash[i]) / dt, -2.5, 2.5); squash[i] = x;
-    N[i] = x > 0 ? clamp(k * x + damp * v + (x > rest + V.travel ? k * (v > 0 ? 9 : 1.5) * (x - rest - V.travel) : 0), 0, M * G * V.most) : 0; F += N[i]; turnP += N[i] * f; turnR += N[i] * arm;
+    const { f, x: e, arm, spring: [k, damp, rest] } = wheels[i], x = rest + ground[i] - (car.y + car.pitch * f + car.roll * e), v = fresh ? 0 : clamp((x - squash[i]) / dt, -2.5, 5); squash[i] = x;
+    N[i] = x > 0 ? clamp(k * x + damp * v * (v > 1.5 ? V.soak : 1) + (x > rest + V.travel ? k * (v > 0 ? 9 : 1.5) * (x - rest - V.travel) : 0), 0, M * G * V.most) : 0; F += N[i]; turnP += N[i] * f; turnR += N[i] * arm;
   }
   fresh = false; const down = F > M * G * .12; if (down && car.air > .1 && car.vy < -1) car.bump = Math.max(car.bump, Math.min(1, -car.vy / 6)); car.air = down ? 0 : car.air + dt;
   // steering: full lock when slow, only what the tyres can use when fast
-  const hand = input.hand || pad.hand, dir = clamp(input.right - input.left + pad.steer, -1, 1), lim = Math.min(full, (Math.atan((V.A + V.B) * grip * G * V.hold / Math.max(vl * vl, 1)) + .035) * (hand ? V.slide : 1)), want = dir * lim, rate = (dir && Math.sign(want) === Math.sign(car.steer || want) ? hands[0] : hands[1]) / (1 + fast * hands[2]); car.steer += clamp(want - car.steer, -rate * dt, rate * dt);
+  const hand = input.hand || pad.hand, dir = clamp(input.right - input.left + pad.steer, -1, 1), hold = V.hold * (1 + V.town * (1 - smooth((fast - 5) / 9))), less = vl > 0 && foot < 0 ? 1 + foot * .32 : 1, lim = Math.min(full, Math.atan((V.A + V.B) * grip * G * hold * less / Math.max(vl * vl, 1)) * (hand ? V.slide : 1)), rate = dir * car.turn < 0 || Math.abs(dir) < Math.abs(car.turn) ? hands[1] : hands[0] * (.55 + 1 * Math.abs(car.turn)); car.turn += clamp((dir - car.turn) * 14, -rate, rate) * dt; const aim = car.turn * lim; car.steer = car.turn * Math.min(full, lim + .035);
   // engine and gearbox
-  const gas = clamp(input.up - input.down + pad.gas, -1, 1), reverse = vl < .4 && gas < 0 || vl < -.3 && gas <= 0, ratio = (reverse ? V.reverse : V.gears[car.gear - 1]) * V.final, wr = fast / V.RW * ratio * 9.549;
+  const ask = clamp((input.down && vl > .4 ? 0 : input.up) - input.down + pad.gas, -1, 1); if (ask * foot < 0) foot = 0; const press = Math.abs(ask) < Math.abs(foot) ? 12 : ask < 0 && vl > .4 ? V.press : 7; foot += clamp(ask - foot, -press * dt, press * dt); rest = foot < 0 && vl > .4 ? .32 : rest - dt; const gas = foot < 0 && rest > 0 && vl <= .4 ? 0 : foot, reverse = vl < .4 && gas < 0 || vl < -.3 && gas <= 0, ratio = (reverse ? V.reverse : V.gears[car.gear - 1]) * V.final, wr = fast / V.RW * ratio * 9.549;
   if (car.shift > 0) car.shift -= dt; else if (!reverse) { if (wr > V.up && car.gear < V.gears.length && gas > 0) { car.gear++; car.shift = V.shift[0]; } else if (wr < V.down && car.gear > 1) { car.gear--; car.shift = V.shift[1]; } }
-  const braking = gas < 0 && vl > .4 || gas > 0 && vl < -.4, pull = braking ? 0 : Math.abs(gas); car.brake = braking || !!hand; car.load += (pull * (car.shift > 0 ? .1 : 1) - car.load) * (1 - Math.exp(-9 * dt));
+  const braking = gas < 0 && vl > .4 || gas > 0 && vl < -.4, pull = braking ? 0 : Math.abs(gas); car.brake = braking || !!hand || ask < 0 && !gas; car.load += (pull * (car.shift > 0 ? .1 : 1) - car.load) * (1 - Math.exp(-9 * dt));
   const spin = Math.max(wr, V.idle + pull * V.clutch); car.rpm += (clamp(car.shift > 0 ? spin * .86 : spin, ...V.revs) - car.rpm) * (1 - Math.exp(-14 * dt));
   let push = pull && car.shift <= 0 ? torque(Math.max(car.rpm, V.idle + 200)) * V.boost[reverse ? 0 : car.gear - 1] * ratio * .88 / V.RW * pull * (reverse ? -1 : 1) : 0; if (reverse && vl < -V.astern) push = 0; if (!pull && fast > 1) push = -Math.sign(vl) * M * V.drag;
-  // tyres: sideways force grows with the slip angle, then lets go; what pulls or brakes is missing for turning
-  let ahead = 0, aside = 0, twist = 0; const cs = Math.cos(car.steer), sn = Math.sin(car.steer); let slip = 0;
+  // tyres (spare: what braking may take of their grip, so that a bend is held on the brakes): sideways force grows with the slip angle, then lets go; what pulls or brakes is missing for turning
+  let ahead = 0, aside = 0, twist = 0; const spare = Math.sqrt(1 - Math.min(.85, (car.turn * hold * less) ** 2 * 1.4)), cs = Math.cos(car.steer), sn = Math.sin(car.steer); let slip = 0;
   for (let a = 0; a < V.axles.length; a++) {
     const { f, x: side, on, share } = V.axles[a]; let load = 0; for (const i of on) load += N[i]; const vy = vs + car.w * f, go = vl - car.w * side, u = a ? go : go * cs + vy * sn, v = a ? vy : vy * cs - go * sn, cap = grip * load * (a ? 1.06 : 1); let X = a === 1 ? push : 0; if (braking) X -= Math.sign(vl) * M * brake[0] * Math.abs(gas) * (brake[a + 1] || 0);
-    const lock = a === 1 && hand && fast > .2, want = Math.abs(X) / (cap || 1); if (lock) X = -Math.sign(vl) * cap * V.grab; const crawl = a === 1 && pull ? (1 - smooth((fast - 2) / 4)) * M * G * .62 : 0, most = Math.max(cap, crawl), lost = Math.abs(X) > most; X = clamp(X, -most, most);            // crawl: help out of ditches at walking pace
+    const lock = a === 1 && hand && fast > .2, want = Math.abs(X) / (cap || 1); if (braking) { const most = cap * spare ** (a + 1); X = clamp(X, -most, most); }; if (lock) X = -Math.sign(vl) * cap * V.grab; const crawl = a === 1 && pull ? (1 - smooth((fast - 2) / 4)) * M * G * .62 : 0, most = Math.max(cap, crawl), lost = Math.abs(X) > most; X = clamp(X, -most, most);            // crawl: help out of ditches at walking pace
     const angle = Math.atan2(v, Math.max(Math.abs(u), 1.2)), stop = share * Math.abs(v) / dt * .35, Y = clamp(-cap * Math.sin(1.35 * Math.atan(8 * angle)) * Math.sqrt(Math.max(1 - (X / (cap || 1)) ** 2, .12)) * (lock ? V.locked : 1), -stop, stop);   // never more than stops the slide: no jitter when slow
     car.skid[a] = down ? Math.max(lock && fast > 1 ? 1 : 0, Math.abs(v) > .8 ? smooth((Math.abs(angle) - .14) / .16) : 0, fast > 2 && (braking || a) ? smooth((want - (braking ? .85 : 1.05)) / .2) : 0) : 0; slip = Math.max(slip, Math.abs(v) > .8 ? Math.min(1, Math.abs(angle) / .2) : 0, lost || lock && fast > 1 ? 1 : 0); const F = a ? X : X * cs - Y * sn, D = a ? Y : Y * cs + X * sn; ahead += F; aside += D; twist += f * D;
   }
   firm += (ahead - firm) * dt * 2; car.slip += (slip - car.slip) * (1 - Math.exp(-12 * dt)); const slopeP = V.pitch(ground), slopeR = V.roll(ground), off = LOOSE[under], ax = ahead / M, ay = aside / M; car.ax += (ax - car.ax) * Math.min(1, dt * 25); car.ay += (ay - car.ay) * Math.min(1, dt * 25);
   vl += (ax - (down ? G * slopeP : 0)) * dt; vl -= Math.sign(vl) * Math.min(Math.abs(vl), (down ? .14 + off * (.6 + fast * .045) + V.air * vl * vl : 0) * dt); if (water > car.y) vl *= Math.exp(-Math.min(1, water - car.y) * V.wade * dt); vs += (ay - (down ? G * slopeR * .35 : 0)) * dt; car.w = (car.w + (twist + V.tug[ahead < firm ? 1 : 0] * (ahead - firm)) / IZ * dt) * Math.exp(-V.spin[down && !hand ? 0 : 1] * dt);
+  let lane = 0; const road = car.road; idle = dir ? 0 : idle + dt; if (idle > .5 && vl > 3 && road && road.d < road.way.hw) { const a = Math.atan2(s * road.dz + c * road.dx, s * road.dx - c * road.dz), e = Math.abs(a) > Math.PI / 2 ? a - Math.sign(a) * Math.PI : a; if (Math.abs(e) < .35) lane = clamp(e, -.12, .12) * smooth(idle - .5); }      // hands off, it comes round gently to the way the street runs
+  if (down && !hand && solidly <= 0 && fast > 1.5) car.w += (vl * Math.tan(aim) / (V.A + V.B) + lane + (Math.abs(vs) > fast * .12 ? Math.sign(vl) * Math.atan(vs / fast) * (braking ? 3 : 1.6) : 0) - car.w) * (1 - Math.exp(-V.keep * (1 - off * .6) * dt));             // the rider's own balance: the nose follows the handlebar, and out of a slide it follows the way
   if (!gas && Math.abs(vl) < .35) { vl = 0; vs *= Math.exp(-20 * dt); car.w *= Math.exp(-20 * dt); } if (hand && !gas && Math.abs(vl) < .4) vl = 0; car.h += car.w * dt;
   const S = Math.sin(car.h), K = Math.cos(car.h); car.vx = s * vl + c * vs; car.vz = -c * vl + s * vs; const X = car.x + car.vx * dt, Z = car.z + car.vz * dt; car.x = clamp(X, W.x0 + 40, W.x1 - 40); car.z = clamp(Z, W.z0 + 40, W.z1 - 40); if (car.x !== X) car.vx = 0; if (car.z !== Z) car.vz = 0;
   // the body rides on the springs
   car.vy += (F / M - G) * dt; car.y += car.vy * dt; car.wp = (car.wp + (turnP + M * ax * V.HCG) / V.IP * dt) * Math.exp(-(down ? .3 : 1.5) * dt); car.pitch += car.wp * dt;
-  if (V.bank) { const w = solidly > 0 ? car.w : vl * Math.tan(want) / (V.A + V.B), to = vl > 0 ? -clamp(Math.atan(vl * w / G), -V.bank, V.bank) * smooth(vl / 3) : 0; car.wr += ((to - car.roll) * 140 - car.wr * 21) * dt; } else car.wr = (car.wr + (turnR + M * ay * V.lever) / V.IR * dt) * Math.exp(-2 * dt); car.roll += car.wr * dt;
+  if (V.bank) { const w = solidly > 0 ? car.w : vl * Math.tan(aim) / (V.A + V.B), to = vl > 0 ? -clamp(Math.atan(vl * w / G), -V.bank, V.bank) * smooth(vl / 3) : 0; car.wr += ((to - car.roll) * 140 - car.wr * 21) * dt; } else car.wr = (car.wr + (turnR + M * ay * V.lever) / V.IR * dt) * Math.exp(-2 * dt); car.roll += car.wr * dt;
   const [tipP, tipR] = V.tilt, both = wheels.length === 4 ? [(N[0] + N[1]) * (N[2] + N[3]), (N[0] + N[2]) * (N[1] + N[3])] : [N[0] * N[1], down && tipR]; if (Math.abs(car.pitch - slopeP) > tipP && both[0]) { car.pitch = slopeP + clamp(car.pitch - slopeP, -tipP, tipP); car.wp = 0; } if (Math.abs(car.roll - slopeR) > tipR && both[1]) { car.roll = slopeR + clamp(car.roll - slopeR, -tipR, tipR); car.wr = 0; } car.pitch = clamp(car.pitch, -.7, .7); car.roll = clamp(car.roll, -.7, .7);
   const room = V.hubs.map(e => Math.min(3, wall(car.x + S * e, car.z - K * e, 'hard').d));                                       // 3 m is as far as wall() is sure about
-  let veer = 0; const rub = Math.exp(-V.rubs * dt), hit = (e, u, deep, nx, nz, hard = 1) => { solidly = .5;         // something solid stops, turns and scrapes the body at the point e ahead, u to the right
-    const out = Math.min(deep, .4), arm = e * (K * nx + S * nz) + u * (K * nz - S * nx), n = car.vx * nx + car.vz * nz + car.w * arm, part = Math.abs(e) > V.tip ? 1 / (1 + arm * arm * V.knock) : 1; car.x += nx * out * part; car.z += nz * out * part; if (part < 1) car.h += out * part * arm * V.knock;
+  let veer = 0; const swing = Math.min(2, V.knock), rub = Math.exp(-V.rubs * dt), hit = (e, u, deep, nx, nz, hard = 1) => { solidly = .5;         // something solid stops, turns and scrapes the body at the point e ahead, u to the right
+    const out = Math.min(deep, .4), arm = e * (K * nx + S * nz) + u * (K * nz - S * nx), n = car.vx * nx + car.vz * nz + car.w * arm, way = e < 0 ? -1 : 1, into = -way * (S * nx - K * nz), turning = way * gas > 0 && into > 0 && fast < 4, part = Math.abs(e) > V.tip && !turning ? 1 / (1 + arm * arm * swing) : 1; car.x += nx * out * part; car.z += nz * out * part; if (part < 1) car.h += out * part * arm * swing;
     const along = Math.abs(car.vx * -nz + car.vz * nx + car.w * (e * (K * -nz + S * nx) + u * (K * nx + S * nz))); if (along > 1.5 && along / 11 > car.scrape) { car.scrape = Math.min(1, along / 11); car.rub = [car.x + S * e + K * u - nx * .3, car.z - K * e + S * u - nz * .3, e, hard]; }
     if (n < 0) { const j = -n * 1.12 / (1 + arm * arm * V.knock); car.vx += j * nx; car.vz += j * nz; car.w = clamp(car.w + j * arm * V.knock, -V.whirl, V.whirl); const by = car.vx * -nz + car.vz * nx, f = -Math.sign(by) * Math.min(Math.abs(by), .3 * j); if (fast > 3 && n < -.4) { car.vx += f * -nz; car.vz += f * nx; } if (n < -1.5) car.bump = Math.max(car.bump, Math.min(1, -n / 9)); }
     if (along > 1.5 && dir * (K * nx + S * nz) < 0) { const lost = (car.vx * -nz + car.vz * nx) * (1 - rub); car.vx += nz * lost; car.vz -= nx * lost; }      // pressed against it by the handlebar
-    const way = e < 0 ? -1 : 1, into = -way * (S * nx - K * nz), side = K * nx + S * nz; if (way * gas > 0 && into > 0 && fast < 4) veer += way * Math.sign(Math.abs(side) > .08 ? side : car.steer || 1) * into * 1.7;
+    const side = K * nx + S * nz; if (turning) { const to = Math.sign(Math.abs(side) > .35 ? side : dir || (Math.abs(side) > .08 ? side : 1)); veer += way * to * Math.sqrt(into) * (dir * to < 0 ? .5 : 2); }      // nose to the wall: it swings to the side that is steered to, else to the open one; hardly against the handlebar, or nobody could turn round in a street
   };
   for (const [e, u, R, hub, reach, corner] of V.probes) { if (room[hub] > reach) continue; const x = car.x + S * e + K * u, z = car.z - K * e + S * u, q = wall(x, z, 'hard'); if (q.d >= R) continue; let { nx, nz } = q;
     if (corner && q.d > .05 && S * nx - K * nz < -.48) { const t = u < 0 ? 1 : -1, free = wall(x + K * t * .55, z + S * t * .55, 'hard').d; if (free > R && free > q.d + .55 * t * (K * nx + S * nz) + .04) { nx = nx * .3 + K * t; nz = nz * .3 + S * t; const l = Math.hypot(nx, nz); nx /= l; nz /= l; } }      // only a front corner catches on a house that stands out a little: glance off
@@ -99,7 +113,7 @@ function step(dt) {
     const X = x - car.x, Z = z - car.z, f = X * S - Z * K, l = X * K + Z * S, e = clamp(f, -V.back, V.front), u = clamp(l, -V.half, V.half), d = Math.hypot(f - e, l - u); if (d >= r) continue; let a = e - f, b = u - l, deep = r - d;
     if (d < .001) { const out = [[V.front - f, -1, 0], [f + V.back, 1, 0], [V.half - l, 0, -1], [l + V.half, 0, 1]].sort((p, q) => p[0] - q[0])[0]; deep = out[0] + r; a = out[1]; b = out[2]; } else { a /= d; b /= d; } hit(e, u, deep, S * a + K * b, -K * a + S * b, hard);
   }
-  swerve += (clamp(veer, -1.7, 1.7) - swerve) * Math.min(1, dt * 7); car.h += swerve * dt;                // swing the nose along the wall so nobody gets wedged; eased, or it trembles between two things
+  swerve += (clamp(veer, -1.7, 1.7) - swerve) * Math.min(1, dt * (veer * swerve > 0 || !swerve ? 9 : 3.5)); car.h += swerve * dt;                // swing the nose along the wall so nobody gets wedged; eased, or it trembles between two things
   rails(); const low = surface(car.x, car.z, car.y + 1.2) - .2; if (car.y < low) { car.y = low; if (car.vy < 0) car.vy *= -.2; }
 }
 function rails() {                                      // parapets keep it on a bridge deck
@@ -115,14 +129,14 @@ function gamepad(dt) {                                  // left stick steers, tr
   const x = axis(2), y = axis(3); if (x || y) gaze(x * 2.8 * dt, y * 1.7 * dt);
   const strong = Math.min(1, car.bump), weak = Math.min(1, car.slip * .4 + car.scrape * .6); buzz -= dt; if (buzz <= 0 && !still.matches && strong + weak > .12) { buzz = .1; p.vibrationActuator?.playEffect?.('dual-rumble', { duration: 120, strongMagnitude: strong, weakMagnitude: weak })?.catch?.(() => {}); }
 }
-// wedged: a pedal held for 2.5 s without getting anywhere (8 s when neither a wall nor water is in the way, only traffic), and it eases back the way it came; if that way is shut too it is put on the street
-const trail = [], from = { x: 0, z: 0 }; let out = 0, wedged = 0, tried = 0;
+// wedged: a pedal held for 2.5 s without getting anywhere (6 s when neither a wall nor water is in the way, only traffic), and it eases back the way it came; if that way is shut too it is put on the street
+const trail = [], from = { x: 0, z: 0 }, pen = { x: 0, z: 0 }; let out = 0, wedged = 0, tried = 0, pent = 0;     // pent: seconds of pedal within 4 m of pen since it touched something or was helped there, half as fast while free
 function ease(dt) {
   const last = trail.at(-1); if (!last) { out = 0; return; } const dx = last[0] - car.x, dz = last[1] - car.z, d = Math.hypot(dx, dz), go = Math.min(d, 2.6 * dt), k = d > .01 ? go / d : 1; car.x += dx * k; car.z += dz * k; car.h += clamp(Math.atan2(Math.sin(last[2] - car.h), Math.cos(last[2] - car.h)) * k, -1.2 * dt, 1.2 * dt); car.vx = dx * k / dt; car.vz = dz * k / dt; car.w = 0; out -= go; if (d < .06) trail.pop(); if (out <= 0) car.vx = car.vz = out = 0;
 }
 function unwedge(dt) {
-  const moved = Math.hypot(car.x - from.x, car.z - from.z) > 1; if (moved) tried = 0;
-  if (moved || Math.abs(input.up - input.down + pad.gas) < .3 || input.hand || pad.hand) { from.x = car.x; from.z = car.z; wedged = 0; } else if (!out && (wedged += solidly > 0 || water > car.y ? dt : dt * .3) > 2.5) { wedged = 0; if (trail.length && !tried) { out = 4; tried = 1; } else place(car.x, car.z, car.h); }
+  const moved = Math.hypot(car.x - from.x, car.z - from.z) > 1; if (moved) tried = 0; const pedal = Math.abs(input.up - input.down + pad.gas) > .3; if (Math.hypot(car.x - pen.x, car.z - pen.z) > 4) { pen.x = car.x; pen.z = car.z; pent = 0; } else if (pedal && (solidly > 0 || pent) && (pent += solidly > 0 ? dt : dt / 2) > 8) { place(car.x, car.z, car.h); car.aid = 2; return; }
+  if (moved || !pedal || input.hand || pad.hand) { from.x = car.x; from.z = car.z; wedged = 0; } else if (!out && (wedged += solidly > 0 || water > car.y ? dt : dt * .4) > 2.5) { wedged = 0; if (trail.length && !tried) { out = 4; tried = car.aid = 1; pent += 4; } else { place(car.x, car.z, car.h); car.aid = 2; } }
   const t = trail.at(-1); if (!out && car.scrape < .05 && !car.air && (!t || Math.hypot(t[0] - car.x, t[1] - car.z) > .5) && wall(car.x, car.z).d > V.size.half + .1) { trail.push([car.x, car.z, car.h]); if (trail.length > 40) trail.shift(); } solidly -= dt;
 }
 let solid = [], tick = 0;                                           // equal steps that fill the frame exactly, so motion is even on any screen
