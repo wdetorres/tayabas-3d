@@ -1,0 +1,9439 @@
+{
+"20213": {
+"gone": true,
+"src": "satellite"
+},
+"20214": {
+"gone": true,
+"src": "satellite"
+},
+"20215": {
+"gone": true,
+"src": "satellite"
+},
+"20217": {
+"gone": true,
+"src": "satellite"
+},
+"20174": {
+"gone": true,
+"src": "satellite"
+},
+"20069": {
+"gone": true,
+"src": "satellite"
+},
+"20477": {
+"gone": true,
+"src": "satellite"
+},
+"20238": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#9a9992"
+},
+"roof": {
+"form": "gable",
+"color": "#6e6a63",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #9a9992",
+"plaster #a5a39a"
+],
+"roof": "gable side #6e6a63 16 .6 gutter",
+"age": 0.75,
+"w": {
+"f": [
+"grid 4 46 0 2.4 #55585a; grid 52 96 0 2.4 #55585a",
+"pane 8 32 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 42 54 0 2.1 r2 #5a3a2c; pane 64 92 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; balc 0 100 0 .95 #d8b53c d70 turned belly; pots 4 96 .95 n9"
+]
+},
+"x": [
+"skirt f 2.7 1.8 .5 #7a4a36",
+"gutter #3f7a55"
+],
+"at": "f0"
+}
+},
+"20239": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#a9c4cf"
+},
+"roof": {
+"form": "shed",
+"color": "#6b6f70",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+3.1,
+3.0
+],
+"m": [
+"plaster #a9c4cf",
+"brick #8a6248"
+],
+"roof": "shed #6b6f70 6 .7",
+"age": 0.15,
+"w": {
+"f": [
+"pane 12 44 .4 2.3 l4 #222222; leaf 58 70 0 2.1 r2 #5a3a2c; pane 76 94 .9 2.1 l2 #222222",
+"band 0 100 0 .45 #e8e8e4 p5; pane 10 44 .7 2.4 l4 r2 #222222; pane 56 90 .7 2.4 l4 r2 #222222; band 0 100 2.75 3 #a9c4cf p5"
+]
+},
+"y": [
+"f 1.5 | wall 0 68 0 .6 #a6a6a0; iron 0 68 .6 1.8 #b06a3c slat; gate 68 100 0 1.9 #a03a30 bars"
+],
+"so": "#9a6b42",
+"at": "f1"
+}
+},
+"20240": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#ddd0b0"
+},
+"roof": {
+"form": "shed",
+"color": "#6f3a33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #ddd0b0",
+"sheet #7c3630"
+],
+"roof": "shed #6f3a33 8 .5",
+"age": 0.6,
+"w": {
+"f": [
+"leaf 8 20 0 2.1 r2 #8c2f28; pane 28 52 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 60 72 0 2.1 r2 #8c2f28; pane 78 96 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"band 60 100 0 2.6 #c9b48c p3; pane 14 44 .9 2 l3; pane 68 92 .9 2 l2"
+]
+},
+"x": [
+"skirt f 2.7 1.3 .35 #8f3b33 #eeeeea"
+],
+"at": "f1"
+}
+},
+"20245": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#ddd0b0"
+},
+"roof": {
+"form": "shed",
+"color": "#7a423a",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #ddd0b0",
+"sheet #7c3630"
+],
+"roof": "shed #7a423a 8 .5",
+"age": 0.6,
+"w": {
+"f": [
+"pane 6 36 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 46 58 0 2.1 r2 #8c2f28; pane 68 94 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"pane 20 46 .9 2 l3; pane 62 88 .9 2 l3"
+]
+},
+"x": [
+"skirt f 2.7 1.2 .35 #8f3b33 #eeeeea"
+],
+"at": "f1"
+}
+},
+"20162": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#e9e9e4"
+},
+"roof": {
+"form": "shed",
+"color": "#8fb3cb",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+3.0
+],
+"m": [
+"plaster #e9e9e4"
+],
+"roof": "shed #8fb3cb 8 .5",
+"age": 0.35,
+"w": {
+"f": [
+"roll 3 27 0 2.5 #e4e4e0; roll 30 54 0 2.5 #e4e4e0; pane 62 82 .9 2.1 l3 #3a6ea5 + iron #3a6ea5; leaf 87 95 0 2 #3a6ea5; band 0 100 2.7 3 #3a6ea5 p4"
+]
+},
+"x": [
+"pots 5",
+"tank n1 #b9bcbc"
+],
+"par": 0.5,
+"at": "f1"
+}
+},
+"20163": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#cbbfa2"
+},
+"roof": {
+"form": "gable",
+"color": "#7a5a48",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #cbbfa2",
+"plaster #d2c8ae"
+],
+"roof": "gable side #7a5a48 16 .6",
+"age": 0.8,
+"w": {
+"f": [
+"pane 6 30 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 40 52 0 2.1 r2 #5a3a2c; pane 62 92 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"pane 10 40 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; pane 58 90 .9 2.1 l2 #c9c4b8 + iron #e6e4dc"
+]
+},
+"x": [
+"skirt f 2.7 1.5 .4 #8a5038"
+],
+"at": "f3"
+}
+},
+"20164": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d9a6a0"
+},
+"roof": {
+"form": "shed",
+"color": "#6b4a3c",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #d9a6a0",
+"plaster #dba9a4"
+],
+"roof": "shed #6b4a3c 9 .7",
+"age": 0.6,
+"w": {
+"f": [
+"pane 6 34 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 44 56 0 2.1 r2 #5a3a2c; pane 64 94 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"open 4 96 0 2.4 d130; balc 0 100 0 .95 #e8dcd4 turned; cloth 20 60 1.1 2 #7f9db8; leaf 42 54 0 2.1 #5a3a2c o-128"
+]
+},
+"at": "f2"
+}
+},
+"20101": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#9c9a93"
+},
+"roof": {
+"form": "gable",
+"color": "#7a4a40",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #9c9a93",
+"plaster #a6a49c"
+],
+"roof": "gable side #7a4a40 16 1",
+"age": 0.7,
+"w": {
+"f": [
+"grid 5 34 0 2.4 #ecebe6; leaf 42 62 0 2.2 l2 #6a4634 sheet; pane 70 94 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"open 8 92 0 2.4 d110; balc 0 100 0 1 #e9e8e2 #8c8478 d50 block; pane 14 40 .9 2.1 l2 #c9c4b8 o-108 + iron #e6e4dc; leaf 56 68 0 2.1 #5a3a2c o-108"
+]
+},
+"x": [
+"skirt f 2.7 1.3 .4 #6b4a3c"
+],
+"at": "f1"
+}
+},
+"20112": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#dcc35e"
+},
+"roof": {
+"form": "gable",
+"color": "#7d5546",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #dcc35e",
+"plaster #e0ca6e"
+],
+"roof": "gable side #7d5546 16 .6",
+"age": 0.5,
+"w": {
+"f": [
+"grid 6 46 0 2.4 #d9bb45; grid 54 94 0 2.4 #d9bb45",
+"open 5 95 0 2.4 d110; balc 0 100 0 1 #d9b93c #8e7256 d60 scroll; leaf 44 56 0 2.1 #6a4634 o-108"
+]
+},
+"at": "f1"
+}
+},
+"20111": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#cdbd9b"
+},
+"roof": {
+"form": "gable",
+"color": "#75564a",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #cdbd9b",
+"plaster #d2c4a4"
+],
+"roof": "gable side #75564a 16 .6",
+"age": 0.6,
+"w": {
+"f": [
+"pane 8 40 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 54 66 0 2.1 r2 #5a3a2c; pane 72 94 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"pane 10 40 .8 2.3 l3 round; pane 62 90 .85 2.1 l2"
+]
+},
+"at": "f1"
+}
+},
+"20119": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#a5d3bd"
+},
+"roof": {
+"form": "gable",
+"color": "#6c7a76",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #a5d3bd",
+"plaster #aed9c4"
+],
+"roof": "gable side #6c7a76 16 .6",
+"age": 0.4,
+"w": {
+"f": [
+"grid 5 45 0 2.4 #ecebe6; grid 55 95 0 2.4 #ecebe6",
+"open 5 95 0 2.4 d120; balc 0 100 0 1 #3aa6a6 d50 block; leaf 44 56 0 2.1 #6a4634 o-118"
+]
+},
+"x": [
+"skirt f 2.7 1.5 .4 #3aa6a6"
+],
+"at": "f1"
+}
+},
+"20067": {
+"floors": 1,
+"lower": {
+"mat": "sheet",
+"color": "#8b9cab"
+},
+"roof": {
+"form": "shed",
+"color": "#6f8496",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"sheet #8b9cab"
+],
+"roof": "shed #6f8496 9 .6",
+"age": 0.7,
+"w": {
+"f": [
+"leaf 20 32 0 2.1 r2 #5a3a2c; pane 50 84 .9 2 l3"
+]
+},
+"x": [
+"skirt f 2.6 .8 .3 #3f5f96"
+],
+"y": [
+"f 1 | plant 0 100 0 n6"
+],
+"at": "f1"
+}
+},
+"20068": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#b9d6ae"
+},
+"roof": {
+"form": "gable",
+"color": "#3f6fa0",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #b9d6ae",
+"plaster #c0dbb6"
+],
+"roof": "gable side #3f6fa0 18 .6",
+"age": 0.45,
+"w": {
+"f": [
+"grid 6 48 0 2.4 #c98a35; leaf 60 72 0 2.1 r2 #5a3a2c; pane 78 95 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"open 6 94 0 2.4 d110 round; balc 0 100 0 1 #cf9438 d40 cage; pots 5 95 1 n7"
+]
+},
+"at": "f1"
+}
+},
+"20074": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#b9d6ae"
+},
+"roof": {
+"form": "gable-to-street",
+"color": "#3f6fa0",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #b9d6ae",
+"plaster #c0dbb6"
+],
+"roof": "gable front #3f6fa0 20 .6",
+"age": 0.45,
+"w": {
+"f": [
+"grid 10 60 0 2.4 #c98a35; leaf 70 82 0 2.1 r2 #5a3a2c",
+"open 10 90 0 2.4 d90 round; balc 0 100 0 1 #cf9438 cage; pots 8 92 1 n4 o0"
+]
+},
+"at": "f2"
+}
+},
+"20079": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#e2b795"
+},
+"roof": {
+"form": "gable",
+"color": "#7a4a40",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #e2b795",
+"plaster #e6bf9f"
+],
+"roof": "gable side #7a4a40 16 .6",
+"age": 0.4,
+"w": {
+"f": [
+"pane 10 44 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 56 68 0 2.1 r2 #5a3a2c",
+"pane 14 46 .8 2.1 l2 + iron #ecebe6 belly d25; pane 58 88 .8 2.1 l2 + iron #ecebe6 belly d25"
+]
+},
+"y": [
+"f 1 | wall 0 45 0 1.1 #e2b795; gate 45 100 0 1.7 #f0f0ec bars"
+],
+"at": "f2"
+}
+},
+"20075": {
+"floors": 2,
+"lower": {
+"mat": "concrete",
+"color": "#8f8e88"
+},
+"roof": {
+"form": "shed",
+"color": "#8a8f8f",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"concrete #8f8e88"
+],
+"roof": "shed #8a8f8f 8 .4",
+"age": 0.65,
+"w": {
+"f": [
+"leaf 10 22 0 2.1 r2 #5a3a2c; pane 40 80 .9 2.1 l3",
+"pane 10 40 .9 2.1 l2; pane 58 90 .9 2.1 l2"
+]
+},
+"x": [
+"skirt f 2.6 1.5 .4 #8a8d8c"
+],
+"y": [
+"f 1.4 | wall 0 100 0 1.6 #8a6a48 bam"
+],
+"at": "f1"
+}
+},
+"20027": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#a8a59c"
+},
+"roof": {
+"form": "gable",
+"color": "#8a5f48",
+"mat": "sheet"
+},
+"ground": "shop",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "shop",
+"h": [
+2.9
+],
+"m": [
+"plaster #a8a59c"
+],
+"roof": "gable side #8a5f48 14 .7",
+"age": 0.8,
+"w": {
+"f": [
+"open 5 95 0 2.4 d150; cloth 8 80 .7 2.3 #d8b53c; stall 20 70 0 .9 d50"
+]
+},
+"n": "store",
+"at": "f3"
+}
+},
+"20028": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#9a9992"
+},
+"roof": {
+"form": "gable-to-street",
+"color": "#7f8484",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #9a9992",
+"plaster #a5a49c"
+],
+"roof": "gable front #7f8484 18 .5",
+"age": 0.7,
+"w": {
+"f": [
+"leaf 12 24 0 2.1 r2 #5a3a2c; pane 44 84 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"pane 30 70 .9 2.1 l3"
+]
+},
+"at": "f3"
+}
+},
+"20025": {
+"floors": 2,
+"lower": {
+"mat": "tiles",
+"color": "#c9cbc8"
+},
+"roof": {
+"form": "shed",
+"color": "#7f9a92",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"tiles #c9cbc8",
+"plaster #a4d6c8"
+],
+"roof": "shed #7f9a92 8 .6",
+"age": 0.35,
+"w": {
+"f": [
+"pane 8 36 .9 2.1 l2 #c9c4b8 + iron #3aa6a6; leaf 46 58 0 2.1 r2 #5a3a2c; pane 68 92 .9 2.1 l2 #c9c4b8 + iron #3aa6a6",
+"open 5 95 0 2.4 d120; balc 0 100 0 1 #3aa6a6 level; iron 5 95 1 2.3 #3aa6a6 level; band 0 100 2.45 2.8 #b9ab94 split p4"
+]
+},
+"x": [
+"skirt f 2.7 1.4 .4 #a4d6c8"
+],
+"at": "f3"
+}
+},
+"20035": {
+"floors": 2,
+"lower": {
+"mat": "block",
+"color": "#9d9b94"
+},
+"roof": {
+"form": "shed",
+"color": "#7d8583",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"block #9d9b94"
+],
+"roof": "shed #7d8583 8 .5",
+"age": 0.7,
+"w": {
+"f": [
+"iron 8 60 .8 2.2 #55585a; leaf 72 90 0 2.1 #5a3a2c",
+"leaf 38 60 0 2.1 #5a3a2c; balc 25 75 0 1 #55585a d60 belly cage"
+]
+},
+"x": [
+"gutter #3f7a55",
+"steps 2"
+],
+"at": "f1"
+}
+},
+"21373": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9a39c"
+},
+"roof": {
+"form": "shed",
+"color": "#a03f34",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9a39c"
+],
+"roof": "shed #a03f34 9 .6",
+"age": 0.55,
+"w": {
+"f": [
+"pane 10 42 .9 2.1 l2 #c9c4b8 + iron #55585a; leaf 58 70 0 2.1 r2 #5a3a2c"
+]
+},
+"x": [
+"skirt f 2.6 .7 .2 #a03f34"
+],
+"at": "f3"
+}
+},
+"21371": {
+"floors": 2,
+"lower": {
+"mat": "concrete",
+"color": "#97958e"
+},
+"roof": {
+"form": "flat",
+"color": "#8d8b85",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"concrete #97958e"
+],
+"roof": "deck #8d8b85 raw",
+"age": 0.5,
+"w": {
+"f": [
+"leaf 6 18 0 2.1 r2 #5a3a2c; pane 22 46 .9 2.1 l2 #6a4634 + iron #6a4634; leaf 56 68 0 2.1 r2 #5a3a2c; pane 72 95 .9 2.1 l2 #6a4634 + iron #6a4634",
+"leaf 8 20 0 2.1 #6a4634; pane 26 46 .9 2.1 l2 #6a4634; leaf 56 68 0 2.1 #6a4634; pane 74 95 .9 2.1 l2 #6a4634; balc 0 100 0 1 #97958e d90 solid"
+]
+},
+"y": [
+"f 1.5 | gate 78 100 0 1.8 #a03a30 bars"
+],
+"at": "f1"
+}
+},
+"21366": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#a3a29b"
+},
+"roof": {
+"form": "hip",
+"color": "#6a5148",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #a3a29b"
+],
+"roof": "hip #6a5148 20 .7",
+"age": 0.5,
+"w": {
+"f": [
+"leaf 10 22 0 2.1 r2 #5a3a2c; pane 40 80 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"pane 12 42 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; pane 58 88 .9 2.1 l2 #c9c4b8 + iron #e6e4dc"
+]
+},
+"at": "f1"
+}
+},
+"21347": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d98a4e"
+},
+"roof": {
+"form": "hip",
+"color": "#8f4a3a",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d98a4e"
+],
+"roof": "hip #8f4a3a 20 .7",
+"age": 0.4,
+"w": {
+"f": [
+"open 5 60 0 2.4 d160; balc 5 60 0 .9 #f0eee8 turned; leaf 24 36 0 2.1 r2 #5a3a2c o-158; pane 70 94 .9 2.1 l2 #c9c4b8 + iron #e6e4dc"
+]
+},
+"y": [
+"f 2.5 | wall 0 100 0 1.2 #8c8a82 stone; iron 0 100 1.2 2.1 #8f9292 mesh; plant 0 100 0 n8"
+],
+"at": "f3"
+}
+},
+"21436": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#e8e7e1"
+},
+"roof": {
+"form": "hip",
+"color": "#4f7f5e",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #e8e7e1"
+],
+"roof": "hip #4f7f5e 22 .9",
+"age": 0.35,
+"w": {
+"f": [
+"pane 6 30 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 42 54 0 2.1 r2 #5a3a2c; pane 64 92 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"open 5 95 0 2.4 d120; balc 0 100 0 1 #ecebe6 #7d6350 d60 block; leaf 44 56 0 2.1 #5a3a2c o-118"
+]
+},
+"y": [
+"f 2 | wall 0 70 0 1.4 #5b5852; gate 70 100 0 1.9 #ecebe6 bars"
+],
+"so": "#c4703c",
+"at": "f3"
+}
+},
+"21443": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#b4d3cc"
+},
+"roof": {
+"form": "shed",
+"color": "#7f9a96",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #b4d3cc",
+"plaster #b7cfd8"
+],
+"roof": "shed #7f9a96 8 .6",
+"age": 0.5,
+"w": {
+"f": [
+"pane 6 34 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 46 58 0 2.1 r2 #5a3a2c; pane 68 94 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"open 40 96 0 2.4 d120; balc 40 100 0 1 #ecebe6 bars; pane 8 30 .9 2.1 l2; leaf 60 72 0 2.1 #5a3a2c o-118"
+]
+},
+"x": [
+"skirt f 2.7 1.3 .4 #6b4a3c"
+],
+"at": "f2"
+}
+},
+"20416": {
+"floors": 2,
+"lower": {
+"mat": "block",
+"color": "#97958e"
+},
+"roof": {
+"form": "shed",
+"color": "#8a5a48",
+"mat": "sheet"
+},
+"ground": "shop",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "shop",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"block #97958e"
+],
+"roof": "shed #8a5a48 7 .6",
+"age": 0.8,
+"w": {
+"f": [
+"open 3 97 0 2.7 d400; posts 3 97 0 2.7 #6b4a3c n4; stall 10 40 0 .9 d60",
+"pane 12 36 .9 2.1 l2 #3f7a55; pane 60 86 .9 2.1 l2 #3f7a55"
+]
+},
+"x": [
+"skirt f 2.8 1.6 .5 #9a5038 post"
+],
+"n": "parts",
+"at": "f1"
+}
+},
+"20538": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#e4e3dd"
+},
+"roof": {
+"form": "gable",
+"color": "#7a5a50",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #e4e3dd"
+],
+"roof": "gable side #7a5a50 18 .6",
+"age": 0.4,
+"w": {
+"f": [
+"pane 6 40 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 54 66 0 2.1 r2 #5a3a2c",
+"open 8 92 0 2.4 d110; balc 0 100 0 1 #f0efe9 turned; leaf 44 56 0 2.1 #5a3a2c o-108"
+]
+},
+"at": "f2"
+}
+},
+"20418": {
+"floors": 2,
+"lower": {
+"mat": "stone",
+"color": "#8f7a64"
+},
+"roof": {
+"form": "shed",
+"color": "#4f7f5e",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"stone #8f7a64",
+"plaster #a09e97"
+],
+"roof": "shed #4f7f5e 8 .5",
+"age": 0.6,
+"w": {
+"f": [
+"leaf 12 24 0 2.1 r2 #5a3a2c; pane 40 86 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"pane 14 44 .9 2.1 l2; pane 58 88 .9 2.1 l2"
+]
+},
+"x": [
+"skirt f 2.7 1.2 .35 #a03f34"
+],
+"at": "f5"
+}
+},
+"20438": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#7fae7d"
+},
+"roof": {
+"form": "gable",
+"color": "#5f6e62",
+"mat": "sheet"
+},
+"ground": "shop",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "shop",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #7fae7d",
+"plaster #86b584"
+],
+"roof": "gable side #5f6e62 16 .6",
+"age": 0.5,
+"w": {
+"f": [
+"shop 6 62 .8 2.4; stall 8 60 0 .9 d40 glass; leaf 74 90 0 2.1 #5a3a2c",
+"open 5 95 0 2.4 d110; balc 0 100 0 1 #8a5f3e #7fae7d d50 slat; iron 5 95 1 2.3 #333333; leaf 44 56 0 2.1 #5a3a2c o-108"
+]
+},
+"n": "store",
+"at": "f3"
+}
+},
+"20338": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#5fb3b0"
+},
+"roof": {
+"form": "hip",
+"color": "#5f8a68",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #5fb3b0"
+],
+"roof": "hip #5f8a68 20 .8",
+"age": 0.45,
+"w": {
+"f": [
+"open 5 95 0 2.4 d180; posts 5 95 0 2.4 #c9743a n3; iron 5 60 .9 2.3 #e3d8b8"
+]
+},
+"x": [
+"skirt f 2.6 1.2 .4 #4f8a5a #eeeeea"
+],
+"y": [
+"f 1.2 | gate 55 100 0 1.7 #3f7a55 bars; wall 0 55 0 1 #5fb3b0"
+],
+"at": "f0"
+}
+},
+"20332": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#4fb0b4"
+},
+"roof": {
+"form": "gable",
+"color": "#6e7f7c",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #4fb0b4"
+],
+"roof": "gable side #6e7f7c 16 .6",
+"age": 0.45,
+"w": {
+"f": [
+"leaf 12 24 0 2.1 r2 #5a3a2c; pane 44 86 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"pane 12 42 .9 2.1 l2; pane 58 88 .9 2.1 l2"
+]
+},
+"at": "f3"
+}
+},
+"20439": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#97958d"
+},
+"roof": {
+"form": "gable",
+"color": "#83543f",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #97958d",
+"boards #7d6650"
+],
+"roof": "gable side #83543f 16 .7",
+"age": 0.85,
+"w": {
+"f": [
+"pane 8 38 .9 2.1 l2 #c9c4b8 + iron #55585a; leaf 48 60 0 2.1 r2 #5a3a2c; pane 68 94 .9 2.1 l2 #c9c4b8 + iron #55585a",
+"open 4 60 0 2.3 d120; balc 4 60 0 .9 #6a4f3a bars; pane 68 92 .9 2.1 l3"
+]
+},
+"x": [
+"skirt f 2.6 .9 .35 #8a5038"
+],
+"at": "f1"
+}
+},
+"20440": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#a3a199"
+},
+"roof": {
+"form": "shed",
+"color": "#8a5a48",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #a3a199",
+"plaster #d8cfb4"
+],
+"roof": "shed #8a5a48 8 .5",
+"age": 0.6,
+"w": {
+"f": [
+"leaf 12 24 0 2.1 r2 #5a3a2c; pane 46 88 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"open 6 94 0 2.3 d90; balc 0 100 0 1 #3f6fa0 bars; leaf 40 58 0 2.1 #5a3a2c o-88"
+]
+},
+"at": "f2"
+}
+},
+"20334": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#aaa594"
+},
+"roof": {
+"form": "gable",
+"color": "#7a4a40",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #aaa594",
+"plaster #b0ab9b"
+],
+"roof": "gable side #7a4a40 15 .6",
+"age": 0.45,
+"w": {
+"f": [
+"grid 6 46 0 2.4 #55585a; leaf 58 70 0 2.1 r2 #5a3a2c; pane 76 95 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"open 5 60 0 2.5 d140; cloth 6 34 .3 2.4 #1c1f1f net; band 36 58 .9 2.4 #9a3a30 sheet; pane 68 92 .9 2.1 l2; balc 0 100 0 1 #ecebe6 #b39a7c d60 bars; pots 5 95 1 n6"
+]
+},
+"x": [
+"tank n1 #b9bcbc"
+],
+"at": "f1"
+}
+},
+"20335": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#c4ab8a"
+},
+"roof": {
+"form": "gable",
+"color": "#6b4a3c",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #c4ab8a",
+"plaster #cdb795"
+],
+"roof": "gable side #6b4a3c 16 .6",
+"age": 0.5,
+"w": {
+"f": [
+"pane 6 34 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 46 58 0 2.1 r2 #5a3a2c; pane 66 94 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"open 6 94 0 2.4 d110; balc 0 100 0 1 #ecebe6 bars; leaf 44 56 0 2.1 #5a3a2c o-108"
+]
+},
+"at": "f0"
+}
+},
+"20420": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#dfded8"
+},
+"roof": {
+"form": "gable",
+"color": "#5f8a68",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #dfded8"
+],
+"roof": "gable side #5f8a68 14 .5",
+"age": 0.5,
+"w": {
+"f": [
+"leaf 44 56 0 2.1 #5a3a2c",
+"pane 30 50 .9 2.1 l2"
+],
+"r": [
+"band 0 100 0 .5 #b4b2aa p2",
+""
+],
+"l": [
+"band 0 100 0 .5 #b4b2aa p2",
+""
+]
+},
+"at": "f3"
+}
+},
+"20442": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#dfae8c"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "shop",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "shop",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #dfae8c",
+"plaster #e2b898"
+],
+"roof": "gable side #8f3b33 16 .7",
+"age": 0.45,
+"w": {
+"f": [
+"band 0 40 0 2.7 #3f74b5 p3; shop 4 36 .3 2.4; iron 46 96 .3 2.4 #6a4634 level",
+"open 5 95 0 2.4 d120; balc 0 100 0 1 #3a2f2a d60 bars; leaf 30 40 0 2.1 #5a3a2c o-118; pane 60 80 .9 2.1 l2 o-118"
+]
+},
+"x": [
+"skirt f 2.8 1.4 .4 #6b3a30"
+],
+"n": "store",
+"at": "f1"
+}
+},
+"20330": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#c9bcc6"
+},
+"roof": {
+"form": "gable",
+"color": "#8a6a60",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #c9bcc6",
+"plaster #dedbe0"
+],
+"roof": "gable side #8a6a60 16 .5",
+"age": 0.5,
+"w": {
+"f": [
+"leaf 10 22 0 2.1 r2 #5a3a2c; pane 40 64 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; pane 74 94 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"pane 14 34 .9 2.1 l2; pane 62 82 .9 2.1 l2"
+]
+},
+"at": "f5"
+}
+},
+"20331": {
+"floors": 2,
+"lower": {
+"mat": "boards",
+"color": "#7a6552"
+},
+"roof": {
+"form": "gable",
+"color": "#83543f",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"boards #7a6552",
+"boards #857060"
+],
+"roof": "gable side #83543f 18 .7",
+"age": 0.9,
+"w": {
+"f": [
+"leaf 10 22 0 2.1 r2 #5a3a2c; pane 40 80 .9 2 l3",
+"pane 12 42 .9 2 l3; pane 58 88 .9 2 l3"
+]
+},
+"x": [
+"skirt f 2.6 1.2 .4 #8a5038"
+],
+"at": "f3"
+}
+},
+"21441": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#ebeae5"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #ebeae5"
+],
+"roof": "gable side #6f5143 14 .5",
+"age": 0.3,
+"w": {
+"f": [
+"leaf 5 13 0 2.1 #5a3a2c; pane 16 28 .9 2.1 l2; leaf 37 45 0 2.1 #5a3a2c; pane 48 60 .9 2.1 l2; leaf 69 77 0 2.1 #5a3a2c; pane 80 92 .9 2.1 l2",
+"leaf 5 13 0 2.1 #5a3a2c; pane 16 28 .9 2.1 l2; leaf 37 45 0 2.1 #5a3a2c; pane 48 60 .9 2.1 l2; leaf 69 77 0 2.1 #5a3a2c; pane 80 92 .9 2.1 l2; balc 0 100 0 1 #e4e3dd #8f9292 d110 solid"
+]
+},
+"y": [
+"f 2 | iron 0 80 0 1.6 #f0f0ec bars; gate 80 100 0 1.7 #f0f0ec bars"
+],
+"at": "f0"
+}
+},
+"21444": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#e6c3a4"
+},
+"roof": {
+"form": "gable-to-street",
+"color": "#a04a38",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #e6c3a4",
+"plaster #ead0b4"
+],
+"roof": "gable front #a04a38 24 .7 tile n2",
+"age": 0.3,
+"w": {
+"f": [
+"open 4 44 0 2.5 d250; pane 54 74 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 80 92 0 2.1 r2 #5a3a2c",
+"open 8 60 0 2.5 d120; balc 0 100 0 1 #ecd9c4 d60 turned; leaf 28 40 0 2.1 #5a3a2c o-118; pane 70 92 .9 2.1 l2"
+]
+},
+"x": [
+"skirt f 2.8 2 .5 #a04a38 post"
+],
+"y": [
+"f 2.5 | wall 0 50 0 1.2 #e6c3a4; gate 50 100 0 1.9 #4a3428 slat"
+],
+"at": "f1"
+}
+},
+"21344": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cdbf9f"
+},
+"roof": {
+"form": "hip",
+"color": "#6b5a52",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cdbf9f"
+],
+"roof": "hip #6b5a52 22 .6 tile",
+"age": 0.4,
+"w": {
+"f": [
+"pane 8 40 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 54 66 0 2.1 r2 #5a3a2c; pane 74 94 .9 2.1 l2 #c9c4b8 + iron #e6e4dc"
+]
+},
+"x": [
+"dish"
+],
+"y": [
+"f 2 | wall 0 60 0 1.2 #cdbf9f; gate 60 100 0 1.7 #f0f0ec slat"
+],
+"at": "f1"
+}
+},
+"21491": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#a8cc3e"
+},
+"roof": {
+"form": "flat",
+"color": "#b5b3aa",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #a8cc3e",
+"plaster #b2d44a"
+],
+"roof": "deck #b5b3aa",
+"age": 0.2,
+"w": {
+"f": [
+"band 0 100 0 .5 #3f74b5 p3; pane 10 40 .9 2.1 l2 #f4f4f0; leaf 56 68 0 2.1 r2 #5a3a2c",
+"leaf 30 44 0 2.1 #f4f4f0; pane 60 90 .9 2.1 l2 #f4f4f0; balc 0 100 0 1 #2a2c2c d70 level"
+]
+},
+"par": 0.4,
+"at": "f3"
+}
+},
+"20029": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#e6dfc8"
+},
+"roof": {
+"form": "gable",
+"color": "#e6e7e4",
+"mat": "sheet"
+},
+"ground": "chapel",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "chapel",
+"h": [
+4.4
+],
+"m": [
+"plaster #e6dfc8"
+],
+"roof": "gable side #e6e7e4 16 .9",
+"age": 0.2,
+"w": {
+"f": [
+"pane 4 10 1 3.2 l2 #f4f4f0; pane 13 19 1 3.2 l2 #f4f4f0; pane 22 28 1 3.2 l2 #f4f4f0; pane 31 37 1 3.2 l2 #f4f4f0; pane 63 69 1 3.2 l2 #f4f4f0; pane 72 78 1 3.2 l2 #f4f4f0; pane 81 87 1 3.2 l2 #f4f4f0; pane 90 96 1 3.2 l2 #f4f4f0; leaf 45 55 0 2.6 l2 #f0f0ec; band 0 100 0 .4 #b9ab94 p4"
+]
+},
+"x": [
+"skirt f43-57 3.1 2 .4 #e6e7e4 post"
+],
+"y": [
+"f 3.6 | iron 0 44 .3 1.6 #22282a bars; wall 0 44 0 .3 #9a9a94; gate 44 56 0 1.8 #22282a bars; iron 56 100 .3 1.6 #22282a bars; wall 56 100 0 .3 #9a9a94; tree 20 2; tree 80 2"
+],
+"at": "f2"
+}
+},
+"20031": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#e4bd98"
+},
+"roof": {
+"form": "gable-to-street",
+"color": "#96513c",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #e4bd98"
+],
+"roof": "gable front #96513c 24 .7 tile",
+"age": 0.35,
+"w": {
+"f": [
+"open 6 50 0 2.4 d200; pane 60 80 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 84 96 0 2.1 r2 #5a3a2c"
+]
+},
+"y": [
+"f 2 | iron 0 60 0 1.6 #22282a bars; gate 60 100 0 1.7 #22282a bars"
+],
+"at": "f1"
+}
+},
+"20167": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#e9e9e4"
+},
+"roof": {
+"form": "shed",
+"color": "#8fb3cb",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+3.0
+],
+"m": [
+"plaster #e9e9e4"
+],
+"roof": "shed #8fb3cb 8 .5",
+"age": 0.35,
+"w": {
+"f": [
+"leaf 20 32 0 2.1 r2 #5a3a2c; pane 50 84 .9 2.1 l2 #c9c4b8 + iron #e6e4dc"
+]
+},
+"at": "f1"
+}
+},
+"20107": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+},
+"rect": [
+527.018,
+-178.547,
+3.527,
+6.172,
+0.646
+]
+},
+"20038": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#a3a199"
+},
+"roof": {
+"form": "gable",
+"color": "#7a5a48",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #a3a199"
+],
+"roof": "gable side #7a5a48 16 .6",
+"age": 0.8,
+"w": {
+"f": [
+"pane 6 34 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 46 58 0 2.1 r2 #5a3a2c; pane 66 94 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"open 4 96 0 2.4 d150; balc 0 100 0 1 #cfcdc4 #8a8880 d40 block; iron 4 96 1 2.3 #55585a; leaf 42 54 0 2.1 #5a3a2c o-148"
+]
+},
+"x": [
+"skirt f 2.7 1.4 .45 #8a5038"
+],
+"at": "f2"
+},
+"rect": [
+594.893,
+-232.573,
+4.935,
+4.556,
+-0.733
+]
+},
+"20121": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+},
+"rect": [
+542.705,
+-192.664,
+4.899,
+4.899,
+0.489
+]
+},
+"21374": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+},
+"rect": [
+601.848,
+-195.408,
+4.899,
+4.899,
+0.663
+]
+},
+"21416": {
+"gone": true,
+"src": "satellite"
+},
+"21413": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#c4c5c0"
+},
+"roof": {
+"form": "hip",
+"color": "#44474a",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #c4c5c0",
+"plaster #ddd3b8"
+],
+"roof": "hip #44474a 22 .9",
+"age": 0.3,
+"w": {
+"f": [
+"pane 5 22 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 30 42 0 2.1 r2 #5a3a2c; pane 46 64 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; pane 74 94 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"pane 6 24 .9 2.1 l2; pane 40 60 .9 2.1 l2; pane 76 94 .9 2.1 l2"
+]
+},
+"at": "f3"
+},
+"rect": [
+702.65,
+-167.438,
+10.251,
+7.593,
+-0.75
+]
+},
+"21440": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+},
+"rect": [
+674.0,
+-189.0,
+7.0,
+5.0,
+0.611
+]
+},
+"21478": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#3f5f96",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #3f5f96 18 .6",
+"age": 0.5
+},
+"rect": [
+715.023,
+-262.496,
+7.418,
+5.805,
+0.506
+]
+},
+"21484": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#8f9292",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #8f9292 18 .6",
+"age": 0.5
+},
+"rect": [
+733.475,
+-252.639,
+4.899,
+4.899,
+0.733
+]
+},
+"21418": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f9292",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f9292 18 .6",
+"age": 0.5
+},
+"rect": [
+687.753,
+-259.23,
+2.809,
+4.915,
+0.559
+]
+},
+"21486": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#55585a",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #55585a 18 .6",
+"age": 0.5
+},
+"rect": [
+735.894,
+-222.726,
+3.41,
+3.527,
+0.611
+]
+},
+"21475": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#7d473b",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #7d473b 18 .6",
+"age": 0.5
+},
+"rect": [
+733.269,
+-214.876,
+4.556,
+4.935,
+0.611
+]
+},
+"21417": {
+"gone": true,
+"src": "satellite"
+},
+"21476": {
+"gone": true,
+"src": "satellite"
+},
+"20446": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#d9d9d4",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #d9d9d4 18 .6",
+"age": 0.5
+},
+"rect": [
+374.892,
+-502.727,
+5.062,
+6.123,
+0.489
+]
+},
+"20326": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#2b5257",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #2b5257 18 .6",
+"age": 0.5
+},
+"rect": [
+391.005,
+-527.057,
+5.062,
+5.307,
+0.436
+]
+},
+"20207": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+},
+"rect": [
+422.737,
+-581.76,
+8.818,
+5.062,
+0.506
+]
+},
+"20466": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+},
+"rect": [
+413.724,
+-575.686,
+3.674,
+4.491,
+0.646
+]
+},
+"20467": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#d9d9d4",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #d9d9d4 18 .6",
+"age": 0.5
+},
+"rect": [
+420.614,
+-570.003,
+5.062,
+4.735,
+0.611
+]
+},
+"20324": {
+"gone": true,
+"src": "satellite"
+},
+"20327": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+},
+"rect": [
+399.059,
+-474.497,
+7.756,
+8.573,
+0.122
+]
+},
+"20313": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#3f5f96",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #3f5f96 18 .6",
+"age": 0.5
+},
+"rect": [
+428.452,
+-446.737,
+5.062,
+4.735,
+0.227
+]
+},
+"20303": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+},
+"rect": [
+447.557,
+-408.854,
+5.307,
+4.735,
+0.175
+]
+},
+"20223": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+},
+"rect": [
+471.724,
+-466.332,
+3.674,
+4.082,
+0.035
+]
+},
+"20300": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#3f5f96",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #3f5f96 18 .6",
+"age": 0.5
+},
+"rect": [
+438.184,
+-369.893,
+7.756,
+5.715,
+-0.227
+]
+},
+"20232": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#8f9292",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #8f9292 18 .6",
+"age": 0.5
+},
+"rect": [
+448.863,
+-372.113,
+2.939,
+5.879,
+-0.157
+]
+},
+"20501": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+},
+"rect": [
+342.834,
+-376.195,
+9.634,
+4.735,
+0.052
+]
+},
+"20493": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+},
+"rect": [
+350.725,
+-396.444,
+5.307,
+4.246,
+0.157
+]
+},
+"20500": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#cdbf9f",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #cdbf9f 18 .6",
+"age": 0.5
+},
+"rect": [
+348.876,
+-431.715,
+4.246,
+4.082,
+0.052
+]
+},
+"20494": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+},
+"rect": [
+353.938,
+-455.229,
+4.491,
+3.919,
+0.175
+]
+},
+"20444": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "hip",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "hip #2f7374 20 .6",
+"age": 0.5
+},
+"rect": [
+393.508,
+-441.349,
+7.185,
+4.899,
+0.192
+]
+},
+"20447": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+},
+"rect": [
+370.377,
+-392.524,
+5.062,
+4.735,
+0.017
+]
+},
+"20631": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+},
+"rect": [
+331.143,
+-425.797,
+5.879,
+7.511,
+0.192
+]
+},
+"20637": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+},
+"rect": [
+320.309,
+-426.45,
+4.246,
+4.246,
+0.419
+]
+},
+"20629": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+},
+"rect": [
+319.28,
+-409.794,
+4.899,
+5.062,
+-0.244
+]
+},
+"20636": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#7f9db8",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #7f9db8 18 .6",
+"age": 0.5
+},
+"rect": [
+320.529,
+-488.991,
+5.307,
+4.491,
+-0.035
+]
+},
+"20441": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+},
+"rect": [
+379.571,
+-311.512,
+7.511,
+4.491,
+0.07
+]
+},
+"20244": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#d9d9d4",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #d9d9d4 18 .6",
+"age": 0.5
+},
+"rect": [
+473.834,
+-297.959,
+4.899,
+4.899,
+0.681
+]
+},
+"20155": {
+"gone": true,
+"src": "satellite"
+},
+"20158": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#5f7f82",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #5f7f82 18 .6",
+"age": 0.5
+},
+"rect": [
+482.87,
+-289.183,
+6.45,
+6.128,
+0.75
+]
+},
+"20294": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#b5603a",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #b5603a 18 .6",
+"age": 0.5
+},
+"rect": [
+448.55,
+-251.094,
+6.94,
+8.165,
+-0.698
+]
+},
+"20242": {
+"gone": true,
+"src": "satellite"
+},
+"20156": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+},
+"rect": [
+479.987,
+-330.35,
+5.477,
+10.532,
+-0.698
+]
+},
+"20098": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+},
+"rect": [
+527.136,
+-286.323,
+5.483,
+7.095,
+-0.698
+]
+},
+"20116": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+},
+"rect": [
+536.934,
+-275.219,
+4.915,
+4.564,
+-0.698
+]
+},
+"20113": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+},
+"rect": [
+529.759,
+-269.351,
+4.899,
+4.491,
+-0.698
+]
+},
+"20082": {
+"gone": true,
+"src": "satellite"
+},
+"20081": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#d9d9d4",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #d9d9d4 18 .6",
+"age": 0.5
+},
+"rect": [
+567.385,
+-310.985,
+5.062,
+4.491,
+-0.698
+]
+},
+"20023": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+},
+"rect": [
+571.973,
+-303.674,
+3.862,
+4.213,
+-0.663
+]
+},
+"20021": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#55585a",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #55585a 18 .6",
+"age": 0.5
+},
+"rect": [
+576.292,
+-296.615,
+3.797,
+4.556,
+-0.663
+]
+},
+"20445": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20464": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "hip",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "hip #8f3b33 20 .6",
+"age": 0.5
+}
+},
+"20320": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20307": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20312": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20177": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20176": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20228": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20311": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#3d4348",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #3d4348 18 .6",
+"age": 0.5
+}
+},
+"20321": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "hip",
+"color": "#5a2f2c",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "hip #5a2f2c 20 .6",
+"age": 0.5
+}
+},
+"20498": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20641": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20760": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20647": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20639": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20492": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "hip",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "hip #8f3b33 20 .6",
+"age": 0.5
+}
+},
+"20630": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20236": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "hip",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "hip #8f3b33 20 .6",
+"age": 0.5
+}
+},
+"20302": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20084": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20175": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20083": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20071": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"21499": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"21412": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"21415": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"21341": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"21488": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20323": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+},
+"20457": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#3f5f96",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #3f5f96 18 .6",
+"age": 0.5
+}
+},
+"20315": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+},
+"20325": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+},
+"20210": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+},
+"20304": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+},
+"20299": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+},
+"20301": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+},
+"20491": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+},
+"20632": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#4b3a34",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #4b3a34 18 .6",
+"age": 0.5
+}
+},
+"20642": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+},
+"20499": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+},
+"20072": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+},
+"20022": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+},
+"20020": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+},
+"20036": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+},
+"21414": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+},
+"21411": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+},
+"20318": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#3f5f96",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #3f5f96 18 .6",
+"age": 0.5
+}
+},
+"20490": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#3f5f96",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #3f5f96 18 .6",
+"age": 0.5
+}
+},
+"20361": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#3f5f96",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #3f5f96 18 .6",
+"age": 0.5
+}
+},
+"20284": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#3f5f96",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #3f5f96 18 .6",
+"age": 0.5
+}
+},
+"20088": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#3f5f96",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #3f5f96 18 .6",
+"age": 0.5
+}
+},
+"20319": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+}
+},
+"20231": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+}
+},
+"20226": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+}
+},
+"20227": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#2b5257",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #2b5257 18 .6",
+"age": 0.5
+}
+},
+"20448": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+}
+},
+"20360": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+}
+},
+"20297": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+}
+},
+"20114": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+}
+},
+"20094": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+}
+},
+"20085": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+}
+},
+"20221": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#5f8a68",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #5f8a68 18 .6",
+"age": 0.5
+}
+},
+"20450": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#8f9292",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #8f9292 18 .6",
+"age": 0.5
+}
+},
+"20099": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#8f9292",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #8f9292 18 .6",
+"age": 0.5
+}
+},
+"20298": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f9292",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f9292 18 .6",
+"age": 0.5
+}
+},
+"20308": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#7d8f80",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #7d8f80 18 .6",
+"age": 0.5
+}
+},
+"20451": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#34456b",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #34456b 18 .6",
+"age": 0.5
+}
+},
+"20073": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#55585a",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #55585a 18 .6",
+"age": 0.5
+}
+},
+"20097": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#55585a",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #55585a 18 .6",
+"age": 0.5
+}
+},
+"20224": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#55585a",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #55585a 18 .6",
+"age": 0.5
+}
+},
+"21495": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#55585a",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #55585a 18 .6",
+"age": 0.5
+}
+},
+"20314": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#cdbf9f",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #cdbf9f 18 .6",
+"age": 0.5
+}
+},
+"20322": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#cdbf9f",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #cdbf9f 18 .6",
+"age": 0.5
+}
+},
+"20230": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#cdbf9f",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #cdbf9f 18 .6",
+"age": 0.5
+}
+},
+"20229": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#cdbf9f",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #cdbf9f 18 .6",
+"age": 0.5
+}
+},
+"20449": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#d9d9d4",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #d9d9d4 18 .6",
+"age": 0.5
+}
+},
+"20443": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#d9d9d4",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #d9d9d4 18 .6",
+"age": 0.5
+}
+},
+"20243": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#d9d9d4",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #d9d9d4 18 .6",
+"age": 0.5
+}
+},
+"footprints": [
+{
+"where": "area C, about 512,-170",
+"what": "missing: single house with a red tile look roof behind an ochre wall",
+"poly": [
+[
+504.15,
+-167.33
+],
+[
+512.23,
+-161.24
+],
+[
+520.58,
+-172.33
+],
+[
+512.5,
+-178.42
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9b98a"
+},
+"roof": {
+"form": "gable",
+"color": "#a04a38",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9b98a"
+],
+"roof": "gable side #a04a38 22 .7 tile",
+"age": 0.5,
+"w": {
+"f": [
+"pane 8 40 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 54 66 0 2.1 r2 #5a3a2c; pane 72 94 .9 2.1 l2 #c9c4b8 + iron #e6e4dc"
+]
+},
+"y": [
+"f 2 | wall 0 66 0 1.6 #c99a3c; gate 66 100 0 1.9 #f0f0ec bars"
+],
+"at": "f2"
+}
+}
+},
+{
+"where": "area C, about 520,-181",
+"what": "missing: high grey plaster house with a rust-red gate",
+"poly": [
+[
+515.34,
+-180.29
+],
+[
+521.11,
+-175.94
+],
+[
+525.46,
+-181.71
+],
+[
+519.69,
+-186.06
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#8f8d86"
+},
+"roof": {
+"form": "shed",
+"color": "#7a5546",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #8f8d86"
+],
+"roof": "shed #7a5546 8 .6",
+"age": 0.7,
+"w": {
+"f": [
+"roll 5 45 0 2.5 #9a4a34; iron 55 96 0 2.5 #55585a",
+"pane 60 85 .9 2.1 l2"
+]
+},
+"at": "f2"
+}
+}
+},
+{
+"where": "area C, about 551,-204",
+"what": "missing: store with an open upper veranda and iron bars",
+"poly": [
+[
+546.02,
+-202.11
+],
+[
+551.88,
+-199.0
+],
+[
+555.21,
+-205.27
+],
+[
+549.36,
+-208.39
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#a9a8a1"
+},
+"roof": {
+"form": "shed",
+"color": "#7c7a74",
+"mat": "sheet"
+},
+"ground": "shop",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "shop",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #a9a8a1",
+"plaster #c9c8c1"
+],
+"roof": "shed #7c7a74 8 .7",
+"age": 0.7,
+"w": {
+"f": [
+"iron 4 62 0 2.5 #55585a mesh; stall 8 58 0 1.2 d60; leaf 74 90 0 2.1 #5a3a2c",
+"open 4 96 0 2.4 d150; balc 4 96 0 .95 #55585a cage; pots 6 94 .95 n6 o0; leaf 42 54 0 2.1 #5a3a2c o-148"
+]
+},
+"x": [
+"skirt f 2.7 1.7 .45 #3f7a55"
+],
+"n": "store",
+"at": "f0"
+}
+}
+},
+{
+"where": "area C, about 560,-200",
+"what": "missing: cream house at the Yakal corner with a white and yellow lattice balcony",
+"poly": [
+[
+554.73,
+-196.24
+],
+[
+559.92,
+-193.48
+],
+[
+565.03,
+-203.1
+],
+[
+559.85,
+-205.85
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d8cba8"
+},
+"roof": {
+"form": "shed",
+"color": "#3d4348",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #d8cba8",
+"plaster #dfd4b6"
+],
+"roof": "shed #3d4348 6 1",
+"age": 0.45,
+"w": {
+"f": [
+"pane 6 38 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 50 62 0 2.1 r2 #5a3a2c; pane 70 94 .9 2.1 l2 #c9c4b8 + iron #e6e4dc",
+"open 5 95 0 2.4 d120; balc 0 100 0 1 #e8d679 d60 lattice; leaf 42 56 0 2.1 #5a3a2c o-118"
+]
+},
+"x": [
+"skirt f 2.7 1.3 .3 #8f9292"
+],
+"at": "f2"
+}
+}
+},
+{
+"where": "area C, about 585,-234",
+"what": "missing: yellow house with an arched porch",
+"poly": [
+[
+584.35,
+-228.53
+],
+[
+589.85,
+-233.84
+],
+[
+584.83,
+-239.03
+],
+[
+579.34,
+-233.72
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#e0c04e"
+},
+"roof": {
+"form": "gable",
+"color": "#d9d9d4",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #e0c04e"
+],
+"roof": "gable side #d9d9d4 18 .7",
+"age": 0.4,
+"w": {
+"f": [
+"open 6 32 0 2.4 d160 round; open 36 62 0 2.4 d160 round; pane 72 92 .9 2.1 l2"
+]
+},
+"at": "f2"
+}
+}
+},
+{
+"where": "area C, about 542,-247",
+"what": "missing: red and cream roofs between St Agnes and Gen. Luna",
+"poly": [
+[
+540.6,
+-239.96
+],
+[
+548.9,
+-247.44
+],
+[
+543.24,
+-253.73
+],
+[
+534.94,
+-246.25
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 541,-166",
+"what": "missing: Tanguile Street",
+"poly": [
+[
+533.26,
+-162.7
+],
+[
+544.76,
+-158.51
+],
+[
+548.95,
+-170.01
+],
+[
+537.44,
+-174.2
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 607,-189",
+"what": "missing: house seen from the air",
+"poly": [
+[
+602.06,
+-186.99
+],
+[
+606.9,
+-183.72
+],
+[
+611.65,
+-190.76
+],
+[
+606.81,
+-194.03
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 406,-380",
+"what": "missing: large mint-green row apartment with a red roof, four units",
+"poly": [
+[
+394.28,
+-371.55
+],
+[
+416.13,
+-368.86
+],
+[
+418.54,
+-388.46
+],
+[
+396.68,
+-391.14
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#a9d3bf"
+},
+"roof": {
+"form": "gable",
+"color": "#93402f",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+3,
+2.9
+],
+"m": [
+"plaster #a9d3bf",
+"plaster #b2dac7"
+],
+"roof": "gable side #93402f 16 .7",
+"age": 0.3,
+"w": {
+"f": [
+"leaf 4 10 0 2.1 #5a3a2c; pane 13 24 .9 2.1 l2 #f0f0ec; leaf 28 34 0 2.1 #5a3a2c; pane 37 48 .9 2.1 l2 #f0f0ec; leaf 52 58 0 2.1 #5a3a2c; pane 61 72 .9 2.1 l2 #f0f0ec; leaf 76 82 0 2.1 #5a3a2c; pane 85 96 .9 2.1 l2 #f0f0ec",
+"leaf 4 10 0 2.1 #5a3a2c; pane 13 24 .9 2.1 l2 #f0f0ec; balc 1 25 0 1 #ecebe6 #a9d3bf d90 bars; band 25.4 27 0 2.8 #8a4a38 p90; leaf 28 34 0 2.1 #5a3a2c; pane 37 48 .9 2.1 l2 #f0f0ec; balc 25 49 0 1 #ecebe6 #a9d3bf d90 bars; band 49.4 51 0 2.8 #8a4a38 p90; leaf 52 58 0 2.1 #5a3a2c; pane 61 72 .9 2.1 l2 #f0f0ec; balc 49 73 0 1 #ecebe6 #a9d3bf d90 bars; band 73.4 75 0 2.8 #8a4a38 p90; leaf 76 82 0 2.1 #5a3a2c; pane 85 96 .9 2.1 l2 #f0f0ec; balc 73 97 0 1 #ecebe6 #a9d3bf d90 bars; band 97.4 99 0 2.8 #8a4a38 p90"
+]
+},
+"y": [
+"f 1 | wall 0 20 0 1.6 #9a5038 sheet"
+],
+"at": "f1"
+}
+}
+},
+{
+"where": "area C, about 385,-383",
+"what": "missing: house seen from the air",
+"poly": [
+[
+380.93,
+-380.14
+],
+[
+388.11,
+-379.77
+],
+[
+388.45,
+-386.29
+],
+[
+381.27,
+-386.67
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 630,-219",
+"what": "missing: large villa at the Finland and Ireland corner, behind trees",
+"poly": [
+[
+625.85,
+-209.07
+],
+[
+640.02,
+-215.38
+],
+[
+634.37,
+-228.06
+],
+[
+620.2,
+-221.75
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "hip",
+"color": "#b9bcba",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "hip #b9bcba 20 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 673,-201",
+"what": "missing: three townhouses in a row with a dark stepped parapet",
+"poly": [
+[
+668.14,
+-200.0
+],
+[
+673.41,
+-196.3
+],
+[
+677.0,
+-201.43
+],
+[
+671.72,
+-205.12
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#e6c9ac"
+},
+"roof": {
+"form": "flat",
+"color": "#c4c3bd",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #e6c9ac",
+"plaster #ebd4ba"
+],
+"roof": "parapet #c4c3bd",
+"age": 0.25,
+"w": {
+"f": [
+"leaf 3 10 0 2.1 #5a3a2c; pane 13 29 .9 2.1 l2; leaf 36 43 0 2.1 #5a3a2c; pane 46 62 .9 2.1 l2; leaf 69 76 0 2.1 #5a3a2c; pane 79 95 .9 2.1 l2",
+"pane 6 27 .8 2.1 l2; pane 39 60 .8 2.1 l2; pane 72 93 .8 2.1 l2; band 0 100 2.65 2.8 #4a3a36 p8"
+]
+},
+"x": [
+"skirt f 2.7 .9 .2 #4a3a36"
+],
+"y": [
+"f 1.8 | iron 0 100 0 1.5 #5a3a2c slat"
+],
+"par": 0.8,
+"at": "f1"
+}
+}
+},
+{
+"where": "area C, about 687,-179",
+"what": "missing: new white townhouses",
+"poly": [
+[
+680.63,
+-176.47
+],
+[
+687.7,
+-172.38
+],
+[
+692.59,
+-180.87
+],
+[
+685.52,
+-184.95
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#eeeeea"
+},
+"roof": {
+"form": "shed",
+"color": "#55606c",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #eeeeea"
+],
+"roof": "shed #55606c 7 .5",
+"age": 0.1,
+"w": {
+"f": [
+"open 4 46 0 2.5 d120; leaf 12 24 0 2.1 #5a3a2c o-118; open 54 96 0 2.5 d120; leaf 62 74 0 2.1 #5a3a2c o-118",
+"pane 10 40 .8 2.1 l3; pane 60 90 .8 2.1 l3"
+]
+},
+"at": "f3"
+}
+}
+},
+{
+"where": "area C, about 726,-259",
+"what": "missing: house seen from the air",
+"poly": [
+[
+719.31,
+-255.79
+],
+[
+726.46,
+-251.84
+],
+[
+732.39,
+-262.55
+],
+[
+725.25,
+-266.51
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#5f8a68",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #5f8a68 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 722,-225",
+"what": "missing: white and blue-grey house with a red canopy and white gate",
+"poly": [
+[
+714.39,
+-223.89
+],
+[
+722.64,
+-217.21
+],
+[
+730.35,
+-226.73
+],
+[
+722.1,
+-233.41
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#e9e9e6"
+},
+"roof": {
+"form": "gable-to-street",
+"color": "#4b4f52",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #e9e9e6",
+"plaster #aab6c0"
+],
+"roof": "gable front #4b4f52 20 .6",
+"age": 0.25,
+"w": {
+"f": [
+"open 4 46 0 2.5 d250; pane 56 76 .9 2.1 l2 #c9c4b8 + iron #e6e4dc; leaf 82 94 0 2.1 r2 #5a3a2c",
+"pane 10 34 .9 2.1 l2; leaf 48 60 0 2.1 #5a3a2c; pane 70 92 .9 2.1 l2; balc 0 100 0 1 #f4f4f0 d90 lattice"
+]
+},
+"x": [
+"skirt f 2.8 1.8 .5 #a04a38 tile post"
+],
+"y": [
+"f 2.2 | wall 0 50 0 1.1 #e9e9e6; gate 50 100 0 1.8 #f4f4f0 lattice"
+],
+"at": "f1"
+}
+}
+},
+{
+"where": "area C, about 729,-221",
+"what": "missing: house seen from the air",
+"poly": [
+[
+724.95,
+-220.1
+],
+[
+729.22,
+-217.11
+],
+[
+732.2,
+-221.38
+],
+[
+727.94,
+-224.37
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 742,-218",
+"what": "missing: house seen from the air",
+"poly": [
+[
+737.66,
+-217.22
+],
+[
+742.95,
+-213.51
+],
+[
+746.87,
+-219.09
+],
+[
+741.57,
+-222.8
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 676,-218",
+"what": "missing: house seen from the air",
+"poly": [
+[
+671.04,
+-215.42
+],
+[
+676.91,
+-211.89
+],
+[
+681.96,
+-220.29
+],
+[
+676.08,
+-223.82
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#bfae90",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #bfae90 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 715,-203",
+"what": "missing: taupe house with white trims",
+"poly": [
+[
+711.13,
+-200.38
+],
+[
+716.62,
+-198.27
+],
+[
+719.36,
+-205.41
+],
+[
+713.87,
+-207.51
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#a08c78"
+},
+"roof": {
+"form": "shed",
+"color": "#e4e4e0",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "SV 2024-05",
+"date": "2024-05",
+"place": 0.9,
+"look": 0.85,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.8
+],
+"m": [
+"plaster #a08c78",
+"plaster #a89480"
+],
+"roof": "shed #e4e4e0 5 .8",
+"age": 0.15,
+"w": {
+"f": [
+"band 0 26 0 2.8 #9a5f4a split p4; pane 34 60 .9 2.1 l2 #c9c4b8 + iron #22282a; leaf 70 82 0 2.1 r2 #5a3a2c",
+"pane 8 36 .8 2.2 l2 #f4f4f0; leaf 50 64 0 2.1 #f4f4f0; balc 40 100 0 1 #22282a d80 bars"
+]
+},
+"x": [
+"skirt f 2.8 1.4 .3 #6b3a30"
+],
+"y": [
+"f 2 | wall 0 60 0 .7 #ecebe6; iron 0 60 .7 1.8 #4a3428 slat; gate 60 100 0 1.9 #4a3428 slat"
+],
+"t": "#f4f4f0",
+"so": "#e4e4e0",
+"at": "f1"
+}
+}
+},
+{
+"where": "area C, about 725,-191",
+"what": "missing: house seen from the air",
+"poly": [
+[
+717.41,
+-185.6
+],
+[
+726.55,
+-182.09
+],
+[
+731.82,
+-195.81
+],
+[
+722.67,
+-199.32
+]
+],
+"replaces": [
+21476
+],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 735,-189",
+"what": "missing: house seen from the air",
+"poly": [
+[
+730.88,
+-187.63
+],
+[
+736.37,
+-185.52
+],
+[
+738.3,
+-190.55
+],
+[
+732.81,
+-192.66
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#8f9292",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #8f9292 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 621,-196",
+"what": "missing: house seen from the air",
+"poly": [
+[
+614.16,
+-192.62
+],
+[
+623.24,
+-188.76
+],
+[
+627.69,
+-199.25
+],
+[
+618.61,
+-203.1
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 364,-507",
+"what": "missing: house seen from the air",
+"poly": [
+[
+359.28,
+-503.49
+],
+[
+363.95,
+-501.01
+],
+[
+369.19,
+-510.87
+],
+[
+364.52,
+-513.35
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 389,-540",
+"what": "missing: house seen from the air",
+"poly": [
+[
+382.78,
+-534.2
+],
+[
+388.04,
+-531.75
+],
+[
+394.31,
+-545.19
+],
+[
+389.05,
+-547.65
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#4b3a34",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #4b3a34 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 388,-565",
+"what": "missing: house seen from the air",
+"poly": [
+[
+382.86,
+-564.14
+],
+[
+389.09,
+-560.25
+],
+[
+392.73,
+-566.07
+],
+[
+386.49,
+-569.96
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "shed",
+"color": "#d9d9d4",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "shed #d9d9d4 8 .5",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 434,-586",
+"what": "missing: house seen from the air",
+"poly": [
+[
+427.36,
+-584.44
+],
+[
+436.22,
+-579.53
+],
+[
+440.97,
+-588.1
+],
+[
+432.11,
+-593.01
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 362,-559",
+"what": "missing: house seen from the air",
+"poly": [
+[
+354.12,
+-557.61
+],
+[
+364.5,
+-551.12
+],
+[
+370.13,
+-560.12
+],
+[
+359.74,
+-566.61
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 410,-520",
+"what": "missing: house seen from the air",
+"poly": [
+[
+404.8,
+-514.3
+],
+[
+417.0,
+-515.36
+],
+[
+416.15,
+-525.12
+],
+[
+403.95,
+-524.06
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 427,-438",
+"what": "missing: house seen from the air",
+"poly": [
+[
+420.6,
+-435.96
+],
+[
+431.1,
+-433.53
+],
+[
+432.71,
+-440.53
+],
+[
+422.21,
+-442.96
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 441,-428",
+"what": "missing: house seen from the air",
+"poly": [
+[
+435.17,
+-424.78
+],
+[
+445.51,
+-422.39
+],
+[
+447.53,
+-431.14
+],
+[
+437.19,
+-433.53
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 450,-420",
+"what": "missing: house seen from the air",
+"poly": [
+[
+445.31,
+-416.7
+],
+[
+453.35,
+-415.28
+],
+[
+454.71,
+-423.0
+],
+[
+446.67,
+-424.42
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 458,-477",
+"what": "missing: house seen from the air",
+"poly": [
+[
+452.46,
+-472.21
+],
+[
+462.57,
+-471.86
+],
+[
+462.91,
+-481.33
+],
+[
+452.79,
+-481.68
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 471,-440",
+"what": "missing: house seen from the air",
+"poly": [
+[
+465.34,
+-436.31
+],
+[
+475.24,
+-434.2
+],
+[
+477.35,
+-444.1
+],
+[
+467.45,
+-446.21
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#8f9292",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #8f9292 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 342,-401",
+"what": "missing: house seen from the air",
+"poly": [
+[
+337.21,
+-397.91
+],
+[
+345.46,
+-396.6
+],
+[
+346.6,
+-403.8
+],
+[
+338.35,
+-405.11
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 347,-425",
+"what": "missing: house seen from the air",
+"poly": [
+[
+342.83,
+-421.65
+],
+[
+351.31,
+-421.21
+],
+[
+351.65,
+-427.73
+],
+[
+343.17,
+-428.18
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 346,-416",
+"what": "missing: house seen from the air",
+"poly": [
+[
+341.25,
+-412.13
+],
+[
+350.7,
+-411.63
+],
+[
+351.17,
+-420.6
+],
+[
+341.72,
+-421.1
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#7f7468",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #7f7468 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 355,-464",
+"what": "missing: house seen from the air",
+"poly": [
+[
+350.1,
+-459.91
+],
+[
+358.94,
+-458.35
+],
+[
+360.5,
+-467.2
+],
+[
+351.65,
+-468.76
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#cdbf9f",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #cdbf9f 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 353,-447",
+"what": "missing: house seen from the air",
+"poly": [
+[
+347.82,
+-444.24
+],
+[
+355.86,
+-442.82
+],
+[
+357.22,
+-450.54
+],
+[
+349.18,
+-451.96
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 358,-435",
+"what": "missing: house seen from the air",
+"poly": [
+[
+353.05,
+-429.37
+],
+[
+362.83,
+-428.85
+],
+[
+363.43,
+-440.27
+],
+[
+353.64,
+-440.78
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#55585a",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #55585a 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 382,-452",
+"what": "missing: house seen from the air",
+"poly": [
+[
+376.58,
+-449.01
+],
+[
+386.52,
+-447.08
+],
+[
+388.23,
+-455.89
+],
+[
+378.29,
+-457.83
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 381,-443",
+"what": "missing: house seen from the air",
+"poly": [
+[
+375.59,
+-438.7
+],
+[
+384.41,
+-436.99
+],
+[
+386.28,
+-446.61
+],
+[
+377.46,
+-448.32
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 326,-450",
+"what": "missing: house seen from the air",
+"poly": [
+[
+320.54,
+-448.1
+],
+[
+330.96,
+-446.08
+],
+[
+332.27,
+-452.81
+],
+[
+321.85,
+-454.83
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "shed",
+"color": "#d9d9d4",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "shed #d9d9d4 8 .5",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 324,-442",
+"what": "missing: house seen from the air",
+"poly": [
+[
+317.89,
+-440.54
+],
+[
+326.84,
+-436.55
+],
+[
+330.03,
+-443.71
+],
+[
+321.08,
+-447.7
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "shed",
+"color": "#8f9292",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "shed #8f9292 8 .5",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 322,-434",
+"what": "missing: house seen from the air",
+"poly": [
+[
+316.88,
+-432.66
+],
+[
+325.09,
+-429.0
+],
+[
+327.88,
+-435.27
+],
+[
+319.67,
+-438.92
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 325,-402",
+"what": "missing: house seen from the air",
+"poly": [
+[
+320.8,
+-396.81
+],
+[
+330.61,
+-399.26
+],
+[
+328.75,
+-406.75
+],
+[
+318.94,
+-404.3
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#8f9292",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #8f9292 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 305,-381",
+"what": "missing: house seen from the air",
+"poly": [
+[
+299.28,
+-376.57
+],
+[
+307.2,
+-374.59
+],
+[
+309.77,
+-384.89
+],
+[
+301.85,
+-386.87
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#d9d9d4",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #d9d9d4 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 292,-364",
+"what": "missing: house seen from the air",
+"poly": [
+[
+286.77,
+-359.78
+],
+[
+295.04,
+-357.87
+],
+[
+297.47,
+-368.37
+],
+[
+289.19,
+-370.28
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#7d8f80",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #7d8f80 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 321,-357",
+"what": "missing: house seen from the air",
+"poly": [
+[
+314.0,
+-353.92
+],
+[
+320.85,
+-349.47
+],
+[
+327.25,
+-359.33
+],
+[
+320.4,
+-363.78
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f9292",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f9292 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 275,-455",
+"what": "missing: house seen from the air",
+"poly": [
+[
+272.66,
+-449.97
+],
+[
+279.61,
+-452.36
+],
+[
+276.95,
+-460.08
+],
+[
+270.0,
+-457.69
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 313,-484",
+"what": "missing: house seen from the air",
+"poly": [
+[
+310.23,
+-479.99
+],
+[
+315.94,
+-480.19
+],
+[
+315.69,
+-487.54
+],
+[
+309.98,
+-487.34
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#7d473b",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #7d473b 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 381,-322",
+"what": "missing: house seen from the air",
+"poly": [
+[
+374.66,
+-316.6
+],
+[
+386.99,
+-315.74
+],
+[
+387.75,
+-326.67
+],
+[
+375.43,
+-327.53
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 379,-304",
+"what": "missing: house seen from the air",
+"poly": [
+[
+371.53,
+-301.83
+],
+[
+387.01,
+-300.75
+],
+[
+387.4,
+-306.29
+],
+[
+371.92,
+-307.37
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 383,-296",
+"what": "missing: house seen from the air",
+"poly": [
+[
+379.48,
+-293.75
+],
+[
+387.21,
+-293.48
+],
+[
+387.4,
+-298.9
+],
+[
+379.67,
+-299.17
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#cdbf9f",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #cdbf9f 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 383,-290",
+"what": "missing: house seen from the air",
+"poly": [
+[
+379.7,
+-287.15
+],
+[
+386.88,
+-286.89
+],
+[
+387.07,
+-292.44
+],
+[
+379.89,
+-292.69
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 381,-276",
+"what": "missing: house seen from the air",
+"poly": [
+[
+377.05,
+-272.39
+],
+[
+385.54,
+-272.09
+],
+[
+385.8,
+-279.44
+],
+[
+377.31,
+-279.73
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 379,-264",
+"what": "missing: house seen from the air",
+"poly": [
+[
+374.71,
+-260.79
+],
+[
+381.74,
+-259.3
+],
+[
+383.24,
+-266.32
+],
+[
+376.21,
+-267.82
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 415,-288",
+"what": "missing: house seen from the air",
+"poly": [
+[
+410.04,
+-282.0
+],
+[
+420.16,
+-282.35
+],
+[
+419.75,
+-294.1
+],
+[
+409.63,
+-293.75
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#d9d9d4",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #d9d9d4 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 443,-336",
+"what": "missing: house seen from the air",
+"poly": [
+[
+440.73,
+-330.21
+],
+[
+448.51,
+-332.89
+],
+[
+445.64,
+-341.22
+],
+[
+437.86,
+-338.55
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 454,-331",
+"what": "missing: house seen from the air",
+"poly": [
+[
+453.28,
+-325.48
+],
+[
+459.28,
+-330.52
+],
+[
+454.25,
+-336.53
+],
+[
+448.24,
+-331.49
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "hip",
+"color": "#3f5f96",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "hip #3f5f96 20 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 459,-326",
+"what": "missing: house seen from the air",
+"poly": [
+[
+458.05,
+-322.25
+],
+[
+462.93,
+-326.34
+],
+[
+459.52,
+-330.41
+],
+[
+454.64,
+-326.32
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 458,-317",
+"what": "missing: house seen from the air",
+"poly": [
+[
+456.35,
+-311.25
+],
+[
+463.78,
+-317.26
+],
+[
+458.77,
+-323.45
+],
+[
+451.34,
+-317.44
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#cdbf9f",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #cdbf9f 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 476,-307",
+"what": "missing: house seen from the air",
+"poly": [
+[
+472.32,
+-306.59
+],
+[
+476.37,
+-303.32
+],
+[
+479.95,
+-307.73
+],
+[
+475.9,
+-311.01
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "gable",
+"color": "#bfae90",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "gable side #bfae90 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 493,-275",
+"what": "missing: house seen from the air",
+"poly": [
+[
+492.19,
+-268.38
+],
+[
+500.14,
+-274.16
+],
+[
+494.37,
+-282.11
+],
+[
+486.41,
+-276.34
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#2b5257",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #2b5257 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 437,-248",
+"what": "missing: house seen from the air",
+"poly": [
+[
+437.19,
+-240.45
+],
+[
+444.1,
+-246.25
+],
+[
+436.94,
+-254.79
+],
+[
+430.03,
+-248.99
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#7d473b",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #7d473b 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 441,-261",
+"what": "missing: house seen from the air",
+"poly": [
+[
+439.97,
+-254.57
+],
+[
+448.1,
+-261.4
+],
+[
+442.33,
+-268.27
+],
+[
+434.19,
+-261.45
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#cdbf9f",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #cdbf9f 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 501,-310",
+"what": "missing: house seen from the air",
+"poly": [
+[
+490.26,
+-306.61
+],
+[
+499.22,
+-298.25
+],
+[
+512.58,
+-312.58
+],
+[
+503.62,
+-320.94
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d9c7a6"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d9c7a6"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 511,-296",
+"what": "missing: house seen from the air",
+"poly": [
+[
+510.61,
+-288.31
+],
+[
+518.11,
+-294.61
+],
+[
+510.76,
+-303.36
+],
+[
+503.26,
+-297.07
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#b9b5aa"
+},
+"roof": {
+"form": "gable",
+"color": "#6f5143",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #b9b5aa"
+],
+"roof": "gable side #6f5143 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 519,-299",
+"what": "missing: house seen from the air",
+"poly": [
+[
+519.14,
+-292.51
+],
+[
+525.4,
+-297.75
+],
+[
+519.62,
+-304.63
+],
+[
+513.37,
+-299.39
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#dcd9d0"
+},
+"roof": {
+"form": "gable",
+"color": "#76889a",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #dcd9d0"
+],
+"roof": "gable side #76889a 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 565,-287",
+"what": "missing: house seen from the air",
+"poly": [
+[
+564.35,
+-280.37
+],
+[
+571.24,
+-286.36
+],
+[
+564.79,
+-293.78
+],
+[
+557.9,
+-287.79
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#c9d3cf"
+},
+"roof": {
+"form": "hip",
+"color": "#8f9292",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #c9d3cf"
+],
+"roof": "hip #8f9292 20 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 561,-318",
+"what": "missing: house seen from the air",
+"poly": [
+[
+559.93,
+-310.6
+],
+[
+568.43,
+-317.73
+],
+[
+561.93,
+-325.49
+],
+[
+553.42,
+-318.35
+]
+],
+"replaces": [],
+"record": {
+"floors": 1,
+"lower": {
+"mat": "plaster",
+"color": "#d6c0ac"
+},
+"roof": {
+"form": "gable",
+"color": "#2f7374",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9
+],
+"m": [
+"plaster #d6c0ac"
+],
+"roof": "gable side #2f7374 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 490,-356",
+"what": "missing: house seen from the air",
+"poly": [
+[
+485.28,
+-351.11
+],
+[
+495.07,
+-350.94
+],
+[
+495.25,
+-360.74
+],
+[
+485.45,
+-360.91
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#d8cfb8"
+},
+"roof": {
+"form": "gable",
+"color": "#bfae90",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #d8cfb8"
+],
+"roof": "gable side #bfae90 18 .6",
+"age": 0.5
+}
+}
+},
+{
+"where": "area C, about 526,-351",
+"what": "missing: house seen from the air",
+"poly": [
+[
+521.4,
+-345.1
+],
+[
+530.37,
+-345.57
+],
+[
+529.82,
+-356.17
+],
+[
+520.85,
+-355.7
+]
+],
+"replaces": [],
+"record": {
+"floors": 2,
+"lower": {
+"mat": "plaster",
+"color": "#cfd2cc"
+},
+"roof": {
+"form": "gable",
+"color": "#8f3b33",
+"mat": "sheet"
+},
+"ground": "home",
+"src": "satellite",
+"date": "2026",
+"place": 0.9,
+"look": 0.4,
+"part": {
+"k": "home",
+"h": [
+2.9,
+2.7
+],
+"m": [
+"plaster #cfd2cc"
+],
+"roof": "gable side #8f3b33 18 .6",
+"age": 0.5
+}
+}
+}
+]
+}

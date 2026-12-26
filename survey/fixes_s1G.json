@@ -1,0 +1,1253 @@
+{
+ "634.6,588.4": {
+  "gone": true
+ },
+ "620.4,565.4": {
+  "gone": true
+ },
+ "footprints": [
+  {
+   "where": "C. M. Recto Street, corner of Ilang-ilang Street, behind the waiting shed",
+   "what": "house with green roofs behind a garden wall",
+   "poly": [
+    [
+     597.4,
+     564.6
+    ],
+    [
+     607.6,
+     553.9
+    ],
+    [
+     615.8,
+     561.0
+    ],
+    [
+     605.6,
+     571.7
+    ]
+   ],
+   "replaces": [
+    23238
+   ],
+   "record": {
+    "floors": 2,
+    "wide": 10.9,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e4e2d8"
+    },
+    "upper": {
+     "mat": "plaster",
+     "color": "#e4e2d8"
+    },
+    "trim": "#f0efe8",
+    "roof": {
+     "form": "hip",
+     "color": "#2f6b5e",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "window 1.8 grille",
+       "door 1",
+       "window 1.8 grille"
+      ]
+     },
+     {
+      "face": "C. M. Recto Street",
+      "floor": 2,
+      "items": [
+       "window 1.8",
+       "window 1.8"
+      ]
+     }
+    ],
+    "extras": [
+     "green sheet eave over the ground floor"
+    ],
+    "state": "lived in",
+    "best": [
+     14.0206124,
+     121.5971198,
+     245
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.9,
+    "look": 0.7
+   }
+  },
+  {
+   "where": "C. M. Recto Street, behind the mango trees of the tricycle terminal",
+   "what": "low ochre building with a brown sheet roof",
+   "poly": [
+    [
+     634.91,
+     578.22
+    ],
+    [
+     627.88,
+     572.79
+    ],
+    [
+     622.76,
+     579.42
+    ],
+    [
+     629.79,
+     584.85
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "wide": 8.9,
+    "lower": {
+     "mat": "plaster",
+     "color": "#a8976c"
+    },
+    "trim": "#6b4a38",
+    "roof": {
+     "form": "shed",
+     "color": "#6e4c3c",
+     "mat": "sheet"
+    },
+    "ground": "shops",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "open shop 2.6",
+       "door 1 wood",
+       "window 1.4 grille"
+      ]
+     }
+    ],
+    "state": "worn",
+    "best": [
+     14.0204825,
+     121.5972679,
+     225
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.85,
+    "look": 0.75
+   }
+  },
+  {
+   "where": "C. M. Recto Street, orange house with the pointed gable",
+   "what": "two-storey brick-orange house",
+   "poly": [
+    [
+     722.47,
+     622.07
+    ],
+    [
+     715.85,
+     626.2
+    ],
+    [
+     719.93,
+     632.73
+    ],
+    [
+     726.55,
+     628.6
+    ]
+   ],
+   "replaces": [
+    23038
+   ],
+   "record": {
+    "floors": 2,
+    "lower": {
+     "mat": "plaster",
+     "color": "#a5604a"
+    },
+    "trim": "#d8d0c0",
+    "roof": {
+     "form": "gable",
+     "color": "#a9a49a",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "door 1"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "best": [
+     14.01984,
+     121.59792,
+     40
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.9,
+    "look": 0.8,
+    "part": {
+     "h": [
+      2.9,
+      3
+     ],
+     "m": [
+      "plaster #a5604a",
+      "plaster #a8634c"
+     ],
+     "t": "#d8d0c0",
+     "roof": "gable front #a9a49a 30 .5",
+     "age": 0.35,
+     "w": {
+      "f": [
+       "open 6 94 0 2.5 d120; leaf 40 56 0 2.1 r3 #664433 o-120; pane 64 88 .85 2.15 l2 o-120",
+       "pane 10 40 .8 2.2 l2 #e8e4da; pane 62 88 0 2.2 l2 #e8e4da; balc 50 97 0 .95 #d8d0c0 d70 turned; pane 44 54 3.3 3.95 l1 round #e8e4da flat"
+      ]
+     },
+     "x": [
+      "skirt f 2.75 1.7 .2 #7d8a72 #7d8a72"
+     ],
+     "y": [
+      "f 1.8 | iron 0 100 0 2.4 #a8402f h"
+     ]
+    }
+   }
+  },
+  {
+   "where": "C. M. Recto Street, orange house beside the pointed gable",
+   "what": "orange house behind the blue store",
+   "poly": [
+    [
+     726.42,
+     628.35
+    ],
+    [
+     719.88,
+     632.6
+    ],
+    [
+     722.38,
+     636.45
+    ],
+    [
+     728.92,
+     632.2
+    ]
+   ],
+   "replaces": [
+    23040
+   ],
+   "record": {
+    "floors": 2,
+    "lower": {
+     "mat": "plaster",
+     "color": "#b97f60"
+    },
+    "trim": "#d8d0c0",
+    "roof": {
+     "form": "shed",
+     "color": "#b5afa2",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "door 1"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "best": [
+     14.01984,
+     121.59792,
+     62
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.9,
+    "look": 0.8,
+    "part": {
+     "h": [
+      2.8,
+      2.7
+     ],
+     "m": [
+      "plaster #b97f60",
+      "plaster #bd8465"
+     ],
+     "t": "#d8d0c0",
+     "roof": "shed #b5afa2 8 .7",
+     "age": 0.4,
+     "w": {
+      "f": [
+       "leaf 20 36 0 2.1 r3",
+       "pane 12 32 .9 2.1 l2 #333333; pane 42 82 .9 2.1 l4 #333333"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "where": "C. M. Recto Street, blue sari-sari stall",
+   "what": "small store with a blue sheet awning",
+   "poly": [
+    [
+     718.47,
+     636.24
+    ],
+    [
+     721.22,
+     640.65
+    ],
+    [
+     723.93,
+     638.96
+    ],
+    [
+     721.18,
+     634.55
+    ]
+   ],
+   "replaces": [
+    23037
+   ],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#3568a4"
+    },
+    "trim": "#2f5f9a",
+    "roof": {
+     "form": "shed",
+     "color": "#3568a4",
+     "mat": "sheet"
+    },
+    "ground": "shops",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "door 1"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "best": [
+     14.01984,
+     121.59792,
+     75
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.9,
+    "look": 0.8,
+    "part": {
+     "h": [
+      2.5
+     ],
+     "m": [
+      "sheet #3568a4"
+     ],
+     "t": "#2f5f9a",
+     "n": "store",
+     "roof": "shed #3568a4 6 .4",
+     "age": 0.45,
+     "w": {
+      "f": [
+       "open 6 94 .95 2.2; stall 6 94 0 .9 #c9713f d40"
+      ]
+     },
+     "x": [
+      "skirt f 2.4 1.5 .25 #9aa0a2 #2f66a8"
+     ]
+    }
+   }
+  },
+  {
+   "where": "C. M. Recto Street, white house with the long terrace",
+   "what": "two-storey white house behind a white wall and a brown gate",
+   "poly": [
+    [
+     726.49,
+     638.09
+    ],
+    [
+     733.62,
+     649.08
+    ],
+    [
+     742.51,
+     643.31
+    ],
+    [
+     735.38,
+     632.32
+    ]
+   ],
+   "replaces": [
+    23043
+   ],
+   "record": {
+    "floors": 2,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e2e0d8"
+    },
+    "trim": "#6b4436",
+    "roof": {
+     "form": "hip",
+     "color": "#6e3b34",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "door 1"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "best": [
+     14.01971,
+     121.59803,
+     50
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.9,
+    "look": 0.8,
+    "part": {
+     "h": [
+      2.8,
+      2.9
+     ],
+     "m": [
+      "plaster #e2e0d8",
+      "plaster #ebe9e2"
+     ],
+     "t": "#6b4436",
+     "roof": "hip #6e3b34 18 1.2",
+     "age": 0.25,
+     "w": {
+      "f": [
+       "pane 8 24 .9 2.1 l2; pane 34 50 .9 2.1 l2; leaf 58 68 0 2.1 r3; open 74 98 0 2.4 d250; ac 28 32 2.2 2.6",
+       "pane 12 36 .8 2.1 l3 #e8e4da; pane 58 82 .8 2.1 l3 #e8e4da; balc 0 100 0 .9 #a59c8e d160 solid"
+      ]
+     },
+     "y": [
+      "f 3.6 | wall 0 60 0 1.5 #eceae2; band 0 60 0 .35 #7a4638; wall 60 62 0 1.9 #7a4638; gate 62 96 0 1.8 #8b6a3e solid; wall 96 98 0 1.9 #7a4638"
+     ]
+    }
+   }
+  },
+  {
+   "where": "C. M. Recto Street, red and grey house behind the orange ones",
+   "what": "two-storey house with a red sloping side wall",
+   "poly": [
+    [
+     737.04,
+     616.39
+    ],
+    [
+     728.81,
+     621.53
+    ],
+    [
+     732.36,
+     627.21
+    ],
+    [
+     740.59,
+     622.07
+    ]
+   ],
+   "replaces": [
+    23044
+   ],
+   "record": {
+    "floors": 2,
+    "lower": {
+     "mat": "plaster",
+     "color": "#8f8a82"
+    },
+    "trim": "#6b6a66",
+    "roof": {
+     "form": "shed",
+     "color": "#8a3b30",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "door 1"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "best": [
+     14.01971,
+     121.59803,
+     20
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.9,
+    "look": 0.8,
+    "part": {
+     "h": [
+      2.8,
+      2.9
+     ],
+     "m": [
+      "plaster #8f8a82",
+      "plaster #a84a3a"
+     ],
+     "t": "#6b6a66",
+     "roof": "shed #8a3b30 14 .3",
+     "age": 0.4,
+     "w": {
+      "f": [
+       "leaf 10 22 0 2.1 r3; pane 40 66 .9 2.1 l2",
+       "open 6 60 0 2.4 d120; balc 6 60 0 .95 #6b6a66 bars; pane 70 90 .9 2.1 l2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "where": "C. M. Recto Street, corner opposite Waling-waling",
+   "what": "long white three-storey building with arched balconies",
+   "poly": [
+    [
+     765.4,
+     653.13
+    ],
+    [
+     743.99,
+     669.26
+    ],
+    [
+     753.8,
+     682.27
+    ],
+    [
+     775.21,
+     666.14
+    ]
+   ],
+   "replaces": [
+    23009
+   ],
+   "record": {
+    "floors": 3,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e9e9e4"
+    },
+    "trim": "#f2f1ec",
+    "roof": {
+     "form": "hip",
+     "color": "#6f4238",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "door 1"
+      ]
+     }
+    ],
+    "state": "worn",
+    "best": [
+     14.01948,
+     121.59822,
+     50
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.9,
+    "look": 0.8,
+    "part": {
+     "h": [
+      3,
+      2.9,
+      2.6
+     ],
+     "m": [
+      "plaster #e9e9e4",
+      "plaster #ecece8",
+      "plaster #e6e5de"
+     ],
+     "t": "#f2f1ec",
+     "so": "#cfcabf",
+     "roof": "hip #6f4238 20 1.4",
+     "age": 0.35,
+     "w": {
+      "f": [
+       "open 0 100 0 2.7 d260; band 0 100 2.65 3 #e4e4de p3; posts 1 99 0 2.8 n6 #e4e4de; roll 70 88 0 2.4 #b9bcbc o-260; leaf 40 47 0 2.1 r3 o-260",
+       "open 1 19 0 2.5 d200 round; open 21 39 0 2.5 d200 round; open 41 59 0 2.5 d200 round; open 61 79 0 2.5 d200 round; open 81 99 0 2.5 d200 round; balc 0 100 0 .95 #4a4038 turned; pane 4 15 .3 2.1 l2 #333322 o-200; pane 24 36 .3 2.1 l2 #333322 o-200; leaf 46 54 0 2.1 r3 o-200; pane 64 76 .3 2.1 l2 #333322 o-200; pane 84 95 .3 2.1 l2 #333322 o-200",
+       "open 1 99 0 2.3 d300; posts 1 99 0 2.3 n6 #e4e4de; balc 0 100 0 .9 #7b736a level"
+      ]
+     },
+     "x": [
+      "skirt fr 5.9 1.3 .3 #7c3a30 #7c3a30"
+     ]
+    }
+   }
+  },
+  {
+   "where": "C. M. Recto Street, low white house with the arched gate",
+   "what": "one-storey house with a red roof and a red gate",
+   "poly": [
+    [
+     704.54,
+     645.41
+    ],
+    [
+     687.99,
+     658.34
+    ],
+    [
+     693.66,
+     665.59
+    ],
+    [
+     710.21,
+     652.66
+    ]
+   ],
+   "replaces": [
+    23134
+   ],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#ece6d8"
+    },
+    "trim": "#8e2f2c",
+    "roof": {
+     "form": "gable",
+     "color": "#8f3a34",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "door 1"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "best": [
+     14.0198459,
+     121.5979215,
+     225
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.9,
+    "look": 0.8,
+    "part": {
+     "h": [
+      3
+     ],
+     "m": [
+      "plaster #ece6d8"
+     ],
+     "t": "#8e2f2c",
+     "roof": "gable side #8f3a34 14 .6",
+     "age": 0.35,
+     "w": {
+      "f": [
+       "grid 6 26 0 2.3 #2c2c2c round; band 0 34 0 3 #f0ebde p3; open 40 98 0 2.5 d160; pane 46 66 .8 2.1 l3 o-160 + iron h #333333; leaf 74 84 0 2.1 r3 #6b3a2c o-160; iron 40 98 0 1 #a03630 bars"
+      ]
+     },
+     "x": [
+      "skirt f38-100 2.7 1.2 .3 #8f3a34 #8f3a34"
+     ],
+     "y": [
+      "f 2 | plant 40 100 0 n6"
+     ]
+    }
+   }
+  },
+  {
+   "where": "C. M. Recto Street, light-green house",
+   "what": "two-storey light-green house with a red roof",
+   "poly": [
+    [
+     715.7,
+     660.2
+    ],
+    [
+     710.1,
+     652.8
+    ],
+    [
+     703.79,
+     657.51
+    ],
+    [
+     709.32,
+     664.95
+    ]
+   ],
+   "replaces": [
+    23135
+   ],
+   "record": {
+    "floors": 2,
+    "lower": {
+     "mat": "plaster",
+     "color": "#a9d48a"
+    },
+    "trim": "#e6ecd8",
+    "roof": {
+     "form": "hip",
+     "color": "#8c3a34",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "door 1"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "best": [
+     14.01968,
+     121.59805,
+     242
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.9,
+    "look": 0.8,
+    "part": {
+     "h": [
+      2.8,
+      2.8
+     ],
+     "m": [
+      "plaster #a9d48a",
+      "plaster #b0da92"
+     ],
+     "t": "#e6ecd8",
+     "roof": "hip #8c3a34 24 .8 g",
+     "age": 0.3,
+     "w": {
+      "f": [
+       "pane 40 62 .9 2.1 l2 + iron h #eeeeee; leaf 72 84 0 2.1 r3; pane 12 28 .9 2.1 l2",
+       "pane 40 60 .9 2.1 l2; pane 72 92 .9 2.1 l2; balc 0 34 0 .95 #a03630 d80 turned; leaf 8 22 0 2.1 r3"
+      ]
+     },
+     "x": [
+      "skirt f 2.75 .8 .2 #8c3a34 #8c3a34"
+     ],
+     "y": [
+      "f 2 | wall 0 60 0 .6 #a9d48a; iron 0 60 .6 1.3 #a03630; gate 62 98 0 1.6 #b03a34 solid"
+     ]
+    }
+   }
+  },
+  {
+   "where": "C. M. Recto Street, bare concrete block behind the light-green house",
+   "what": "tall unpainted concrete building without windows",
+   "poly": [
+    [
+     703.63,
+     657.64
+    ],
+    [
+     693.5,
+     665.2
+    ],
+    [
+     698.9,
+     672.7
+    ],
+    [
+     709.15,
+     665.08
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 2,
+    "lower": {
+     "mat": "plaster",
+     "color": "#a59a8c"
+    },
+    "trim": "#8d867b",
+    "roof": {
+     "form": "gable",
+     "color": "#8f8c86",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "door 1"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "best": [
+     14.0198459,
+     121.5979215,
+     205
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.9,
+    "look": 0.8,
+    "part": {
+     "h": [
+      3.2,
+      3.2
+     ],
+     "m": [
+      "concrete #a59a8c"
+     ],
+     "t": "#8d867b",
+     "roof": "gable side #8f8c86 10 .1",
+     "age": 0.6,
+     "w": {
+      "f": [
+       "band 0 100 3 3.2 #978d80 p2",
+       ""
+      ],
+      "r": [
+       "band 0 100 3 3.2 #978d80 p2",
+       ""
+      ],
+      "l": [
+       "band 0 100 3 3.2 #978d80 p2",
+       ""
+      ]
+     }
+    }
+   }
+  },
+  {
+   "where": "C. M. Recto Street, red carport",
+   "what": "low red-roofed carport behind a red gate",
+   "poly": [
+    [
+     719.15,
+     664.63
+    ],
+    [
+     711.72,
+     670.22
+    ],
+    [
+     717.25,
+     677.57
+    ],
+    [
+     724.68,
+     671.98
+    ]
+   ],
+   "replaces": [
+    23053
+   ],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#b9a892"
+    },
+    "trim": "#8c3a34",
+    "roof": {
+     "form": "shed",
+     "color": "#8c3a34",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "door 1"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "best": [
+     14.01968,
+     121.59805,
+     226
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.9,
+    "look": 0.8,
+    "part": {
+     "h": [
+      2.6
+     ],
+     "m": [
+      "plaster #b9a892"
+     ],
+     "t": "#8c3a34",
+     "roof": "shed #8c3a34 8 .6",
+     "age": 0.45,
+     "k": "open",
+     "w": {
+      "f": [
+       "open 2 98 0 2.4 d600; posts 2 98 0 2.5 n3 #7a3a34"
+      ]
+     },
+     "y": [
+      "f 2.5 | gate 20 80 0 1.7 #b03a34 solid; wall 0 20 0 1.3 #a59a8c block; wall 80 100 0 1.3 #a59a8c block"
+     ]
+    }
+   }
+  },
+  {
+   "where": "Corner of C. M. Recto and Waling-waling Street, north side",
+   "what": "small white shop with a canopy",
+   "poly": [
+    [
+     731.6,
+     678.0
+    ],
+    [
+     735.0,
+     682.6
+    ],
+    [
+     728.2,
+     687.6
+    ],
+    [
+     724.8,
+     683.0
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e6e6e2"
+    },
+    "trim": "#7a3f34",
+    "roof": {
+     "form": "shed",
+     "color": "#7e4a3e",
+     "mat": "sheet"
+    },
+    "ground": "shops",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "door 1"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "best": [
+     14.01948,
+     121.59822,
+     255
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.9,
+    "look": 0.8,
+    "part": {
+     "h": [
+      2.5
+     ],
+     "m": [
+      "plaster #e6e6e2"
+     ],
+     "t": "#7a3f34",
+     "n": "food",
+     "roof": "shed #7e4a3e 8 .5",
+     "age": 0.5,
+     "w": {
+      "f": [
+       "open 8 60 .9 2.2; stall 8 60 0 .9 #b0392f d50; leaf 72 88 0 2.1 r3"
+      ]
+     },
+     "x": [
+      "skirt f 2.4 1.6 .3 #d9d8d2 #d9d8d2"
+     ]
+    }
+   }
+  },
+  {
+   "where": "Corner of C. M. Recto and Waling-waling Street, old gas station",
+   "what": "closed gas station: pink canopy on red posts",
+   "poly": [
+    [
+     737.11,
+     695.35
+    ],
+    [
+     729.68,
+     702.04
+    ],
+    [
+     733.29,
+     706.05
+    ],
+    [
+     740.72,
+     699.36
+    ]
+   ],
+   "replaces": [
+    23052
+   ],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#b9b2a6"
+    },
+    "trim": "#c98a86",
+    "roof": {
+     "form": "flat",
+     "color": "#cf9a94",
+     "mat": "sheet"
+    },
+    "ground": "wall",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "door 1"
+      ]
+     }
+    ],
+    "state": "closed",
+    "best": [
+     14.01948,
+     121.59822,
+     205
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.9,
+    "look": 0.8,
+    "part": {
+     "h": [
+      0.15
+     ],
+     "m": [
+      "concrete #b9b2a6"
+     ],
+     "t": "#c98a86",
+     "k": "wall",
+     "roof": "deck #cf9a94 shade y4.2 #cf9a94",
+     "age": 0.6,
+     "w": {}
+    }
+   }
+  },
+  {
+   "where": "C. M. Recto Street, stall under the trees opposite the three-storey house",
+   "what": "red and blue sheet stall",
+   "poly": [
+    [
+     705.6,
+     610.6
+    ],
+    [
+     709.4,
+     615.9
+    ],
+    [
+     712.0,
+     614.0
+    ],
+    [
+     708.2,
+     608.7
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#33619e"
+    },
+    "trim": "#b53a32",
+    "roof": {
+     "form": "shed",
+     "color": "#8d8a86",
+     "mat": "sheet"
+    },
+    "ground": "shops",
+    "front": [
+     {
+      "face": "C. M. Recto Street",
+      "floor": 1,
+      "items": [
+       "door 1"
+      ]
+     }
+    ],
+    "state": "lived in",
+    "best": [
+     14.02002,
+     121.59778,
+     78
+    ],
+    "src": "SV",
+    "date": "2024-05",
+    "place": 0.9,
+    "look": 0.8,
+    "part": {
+     "h": [
+      2.3
+     ],
+     "m": [
+      "sheet #33619e"
+     ],
+     "t": "#b53a32",
+     "n": "store",
+     "roof": "shed #8d8a86 6 .4",
+     "age": 0.5,
+     "w": {
+      "f": [
+       "open 8 92 .95 1.8; band 4 96 1.85 2.3 #b53a32 p4; stall 8 92 0 .9 #c2453a d30"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "682.9,619.6": {
+  "floors": 3,
+  "ground": "shops",
+  "part": {
+   "h": [
+    3.1,
+    3,
+    2.9
+   ],
+   "m": [
+    "plaster #e3d9be",
+    "plaster #e6dcc2"
+   ],
+   "t": "#cdbf9d",
+   "k": "shop",
+   "n": "parts",
+   "roof": "gable front #7d766c 26 1",
+   "age": 0.35,
+   "w": {
+    "f": [
+     "shop 6 40 0 2.5 l3; roll 46 62 0 2.5 #7a4a3e; leaf 70 82 0 2.1 r3; band 2 66 2.55 3.05 #2f55a0 p20",
+     "open 2 46 0 2.5 d140; balc 2 46 0 .95 #4f8a72 solid; leaf 14 28 0 2.1 r3 o-140; pane 58 88 .6 2.2 l3 round #3f8f6a",
+     "pane 58 88 .5 2.1 l3 round #3f8f6a; pane 14 36 .9 2.1 l2"
+    ]
+   },
+   "x": [
+    "skirt f 5.95 1 .25 #cfc6b0 #cfc6b0"
+   ]
+  }
+ },
+ "673.6,614.4": {
+  "floors": 1,
+  "part": {
+   "h": [
+    3
+   ],
+   "m": [
+    "plaster #c3c58a"
+   ],
+   "t": "#8e3a30",
+   "k": "shop",
+   "n": "store",
+   "roof": "gable side #8e3a30 14 .6",
+   "age": 0.45,
+   "w": {
+    "f": [
+     "grid 30 74 0 2.3 #2e2e2e h; band 6 26 .6 1.7 #d9c94a p3; leaf 80 92 0 2.1 r3"
+    ],
+    "l": [
+     "band 0 100 0 3 #8f8a80 block p1"
+    ]
+   },
+   "x": [
+    "skirt f 2.7 1.1 .25 #8e3a30 #8e3a30"
+   ]
+  }
+ },
+ "593.1,509.8": {
+  "part": {
+   "m": [
+    "plaster #cfc9b6"
+   ],
+   "t": "#d8d0bc",
+   "w": {
+    "f": [
+     "open 3 26 0 2.4 d300; band 2 3 0 2.6 #a83a34 p6; band 26 27 0 2.6 #a83a34 p6; band 2 27 2.4 2.65 #a83a34 p6; band 28 34 .3 2.4 #d8d4c4 p3; roll 36 62 0 2.45 #8f9498; roll 65 95 0 2.45 #8f9498"
+    ]
+   },
+   "x": [
+    "skirt f35-63 2.75 .8 .3 #d98a9a #e8e4e4"
+   ]
+  }
+ },
+ "-272,596": {
+  "part": {
+   "k": "wall",
+   "h": [
+    0.15
+   ],
+   "m": [
+    "concrete #a5a29a"
+   ],
+   "roof": "deck #a5a29a shade y5.6 #7288a0",
+   "w": {}
+  }
+ }
+}
