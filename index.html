@@ -3,97 +3,94 @@
 <head>
 <meta charset="utf-8">
 <title>Tayabas City in 3D</title>
-<meta name="claude:search" content="Interactive 3D map of Tayabas City, Quezon, Philippines, with real terrain, all 66 barangays, about 31,000 buildings, rivers, heritage bridges and landmarks such as the Tayabas Basilica and Malagonlong Bridge. You can search for barangays and streets, and drive a tricycle, a motorcycle or a jeepney on the real street network among made-up traffic and people, by day, at night or in rain.">
+<meta name="claude:search" content="Interactive 3D map of Tayabas City, Quezon, Philippines, with real terrain, all 66 barangays, about 31,000 buildings, rivers, heritage bridges and landmarks such as the Tayabas Basilica and Malagonlong Bridge. Take a guided look around, search for barangays and streets, then go down and ride a tricycle, a motorcycle or a jeepney on the real street network among made-up traffic and people, by day, at night or in rain.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400..700&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
 </head>
-<body>
+<body data-layer="map">
 <canvas id="view" tabindex="0" aria-label="3D map of Tayabas City. Arrow keys move the map, plus and minus zoom, comma and period turn it, page up and page down tilt it."></canvas>
 <div id="labels" aria-hidden="true"></div>
 
+<!-- the same bar in both layers: the switch between them never moves -->
+<header id="top" hidden>
+  <button id="brand" type="button" aria-label="Tayabas: back to the town centre">Tayabas</button>
+  <div id="switch" role="group" aria-label="Look from above or from the street">
+    <button id="to-map" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3.500 6.500v13.500L9 17.500l6 2.500 5.500-2.500V4L15 6.500zM9 4v13.500M15 6.500V20"/></svg>Map</button>
+    <button id="to-street" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 3.500L4 20.500M15.500 3.500L20 20.500M12 4v3M12 10.500v3M12 17v3.500"/></svg>Street</button>
+  </div>
+  <button id="menu-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h16M4 16.500h16"/></svg><span>Menu</span></button>
+</header>
+
 <div id="map-ui" hidden>
-  <div class="sign" id="title-sign"><h1>Tayabas City</h1><p>Quezon, Philippines</p></div>
-  <div id="find-ui">
-  <section id="panel" aria-label="Places">
+  <nav id="dock" aria-label="Places to see"><button id="find-open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Find a place</span></button></nav>
+  <section id="panel" aria-label="Places" hidden>
     <div id="grab" aria-hidden="true"></div>
-    <div id="search">
-      <label for="find">Find a barangay, street or landmark</label>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-      <input id="find" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-expanded="false" aria-controls="results" aria-autocomplete="list" placeholder="Find a place">
-      <button id="list-open" type="button" aria-expanded="false" aria-controls="places" aria-label="List of places"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></button>
-      <button id="drive-start" class="go" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 14.4V21M9.7 11.3L3.4 9.6M14.3 11.3l6.3-1.7"/></svg><span>Drive<i> the streets</i></span></button>
+    <button id="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="search" hidden>
+      <label for="find">Find a street, barangay or landmark</label>
+      <input id="find" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+      <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
     </div>
-    <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
+    <div id="places" hidden></div>
     <section id="card" aria-labelledby="card-title" hidden>
-      <button id="card-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button id="card-list" type="button"></button>
       <h2 id="card-title" tabindex="-1"></h2>
       <p id="card-sub"></p>
-      <p id="card-far"></p>
-      <div id="card-go"><button id="card-way" class="go" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V11a4 4 0 0 1 4-4h9M15 3l4 4-4 4"/></svg>Show the way</button><button id="card-drive" type="button">Drive here</button></div>
       <p id="card-body"></p>
-      <p id="card-note"></p>
+      <div id="card-go"><button id="card-drive" class="go" type="button">See it from the street</button><button id="card-way" type="button">Ride there<span id="card-far"></span></button></div>
+      <details id="card-more"><summary>About this model</summary><p id="card-note"></p></details>
+      <div id="card-walk"><button id="card-prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><button id="card-next" type="button"><span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </section>
-    <nav id="places" aria-label="Landmarks" hidden><div id="place-list"><p id="list-from"></p></div></nav>
   </section>
+  <div id="zoom" role="group" aria-label="Zoom"><button id="zoom-in" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="zoom-out" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
   <p id="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, Overture Maps</p>
-  </div>
-
-  <div id="tools" role="group" aria-label="Map view">
-    <button id="north" type="button" aria-label="Turn north up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 10H7z" fill="#c7372b"/><path d="M12 22l5-10H7z" fill="#8b9a92"/></svg><span>North</span></button>
-    <div id="zoom"><button id="zoom-in" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="zoom-out" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
-    <button id="flat" type="button" aria-label="See the map from straight above"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.500M12 12v9M12 12L4 7.5"/></svg><span>2D</span></button>
-    <button id="whole" type="button" aria-label="See the whole city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>City</span></button>
-    <label class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.600L7 7M17 17l1.4 1.400M18.4 5.600L17 7M7 17l-1.4 1.4"/></svg><span>Time</span><select class="hour" aria-label="Time and weather"><option value="dawn" selected>Early</option><option value="morning">Morning</option><option value="noon">Noon</option><option value="afternoon">Afternoon</option><option value="golden">Sunset</option><option value="night">Night</option><option value="overcast">Cloudy</option><option value="rain">After rain</option></select></label>
-    <button id="more-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span>More</span></button>
-  </div>
 </div>
 
 <div id="drive-ui" hidden>
-  <button id="mini-open" type="button" aria-haspopup="dialog" aria-label="Open the large map to choose a place"><canvas id="mini" width="380" height="380"></canvas></button>
+  <button id="mini-open" type="button" aria-label="Go up to the map"><canvas id="mini" width="380" height="380"></canvas></button>
+  <p id="now"><strong id="street"></strong><span id="where"></span></p>
   <div id="signs">
-    <div id="guide" class="sign" hidden><svg id="guide-arrow" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><p><strong id="guide-far"></strong><span id="guide-text"></span></p></div>
-    <div id="street-sign"><strong id="street"></strong><span id="where"></span></div>
+    <div id="guide" hidden><svg id="guide-arrow" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><p><strong id="guide-far"></strong><span id="guide-text"></span></p><button id="ferry" type="button"></button><button id="way-end" type="button" aria-label="End this ride"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p id="help" class="off"></p>
+    <p id="here"><strong></strong><span></span></p>
   </div>
-  <button id="menu-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h16"/></svg><span>Menu</span></button>
-  <div id="speed"><strong id="kph">0</strong><span id="unit">km/h</span></div>
-  <p id="help"></p>
+  <p id="speed"><strong id="kph">0</strong><span id="unit">km/h</span></p>
   <div id="pads" aria-hidden="true">
     <div id="steer"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg><i></i><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></div>
     <button data-k="down" type="button" tabindex="-1">Brake</button>
-    <button data-k="up" type="button" tabindex="-1">Gas</button>
+    <button data-k="up" type="button" tabindex="-1">Go</button>
   </div>
 </div>
 
 <dialog id="menu" class="sheet" aria-labelledby="menu-title">
   <h2 id="menu-title" tabindex="-1" autofocus>Menu</h2><button class="shut" type="button" aria-label="Close the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h3 id="ride-title">Ride</h3><div id="ride" class="pick" role="group" aria-labelledby="ride-title"></div>
-  <h3 id="cam-title">View</h3><div id="cam" class="pick" role="group" aria-labelledby="cam-title"></div>
-  <label class="row">Time and weather<select class="hour"><option value="dawn" selected>Early</option><option value="morning">Morning</option><option value="noon">Noon</option><option value="afternoon">Afternoon</option><option value="golden">Sunset</option><option value="night">Night</option><option value="overcast">Cloudy</option><option value="rain">After rain</option></select></label>
-  <button id="sound" class="row" type="button" role="switch" aria-checked="true">Sound<i></i></button>
-  <div class="two"><button id="atlas-open" type="button">Map and places</button><button id="way-end" type="button">End route</button><button id="reset" type="button">Back to road</button><button class="keys-open" type="button">How to drive</button><button class="about-open" type="button">About and credits</button><button class="full" type="button">Full screen</button></div>
-  <button id="leave" class="go" type="button">Leave and see the map</button>
-</dialog>
-
-<dialog id="more" class="sheet" aria-labelledby="more-title">
-  <h2 id="more-title" tabindex="-1" autofocus>More</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="two"><button id="more-whole" type="button">Whole city</button><button class="full" type="button">Full screen</button><button id="more-in" type="button">Zoom in</button><button id="more-out" type="button">Zoom out</button><button class="keys-open" type="button">Keys and gestures</button><button id="about-open" class="about-open" type="button">About this map</button></div>
+  <h3 id="hour-title">Time and weather</h3><div id="hours" class="pick" role="group" aria-labelledby="hour-title"></div>
+  <div class="in-drive">
+    <h3 id="ride-title">Ride</h3><div id="ride" class="pick" role="group" aria-labelledby="ride-title"></div>
+    <h3 id="cam-title">Seat</h3><div id="cam" class="pick" role="group" aria-labelledby="cam-title"></div>
+    <button id="sound" class="row" type="button" role="switch" aria-checked="true">Sound<i></i></button>
+    <button id="reset" class="row" type="button">Put me back on the road</button>
+  </div>
+  <div class="in-map">
+    <button id="whole" class="row" type="button">See the whole city</button>
+    <button id="flat" class="row" type="button">Look straight down</button>
+    <button id="north" class="row" type="button">Turn north up</button>
+  </div>
+  <button id="keys-open" class="row" type="button">How to move around</button>
+  <button id="full" class="row" type="button">Full screen</button>
+  <button id="about-open" class="row" type="button">About this map</button>
 </dialog>
 
 <dialog id="keys" class="sheet" aria-labelledby="keys-title">
-  <h2 id="keys-title" tabindex="-1" autofocus>Keys and gestures</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <section data-for="touch"><h3>Driving on a touch screen</h3><dl><dt>Gas, Brake</dt><dd>Hold to go or to stop. Hold Brake longer to go back</dd><dt>Arrows</dt><dd>Slide a thumb on them to steer</dd><dt>Drag the picture</dt><dd>Look around</dd><dt>Small map</dt><dd>Opens large, to choose a place</dd></dl></section>
-  <section data-for="keys"><h3>Driving with a keyboard</h3><dl><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</dt><dd>Drive and steer</dd><dt><kbd>Space</kbd></dt><dd>Handbrake</dd><dt><kbd>C</kbd> or mouse wheel</dt><dd>View: nearer, farther, driver, high</dd><dt><kbd>B</kbd></dt><dd>Look behind, while held</dd><dt><kbd>M</kbd></dt><dd>Large map</dd><dt><kbd>E</kbd></dt><dd>Horn</dd><dt><kbd>V</kbd></dt><dd>Other vehicle</dd><dt><kbd>R</kbd></dt><dd>Back to the road</dd><dt><kbd>T</kbd></dt><dd>Next time or weather</dd><dt><kbd>N</kbd></dt><dd>Sound on or off</dd><dt><kbd>H</kbd></dt><dd>Hide all text, and show it again</dd><dt>Click the picture</dt><dd>Look around with the mouse</dd><dt><kbd>Esc</kbd></dt><dd>Free the mouse, or leave</dd></dl></section>
-  <section data-for="pad"><h3>Driving with a controller</h3><dl><dt>Right, left trigger</dt><dd>Gas, brake</dd><dt>Left stick</dt><dd>Steer. Press it for the horn</dd><dt>Right stick</dt><dd>Look around. Press it to look behind</dd><dt>A, B, X, Y</dt><dd>Handbrake, horn, other vehicle, view</dd><dt>Start</dt><dd>Menu. Move in it with the cross, A chooses, B closes</dd><dt>Cross up</dt><dd>Large map</dd><dt>Select</dt><dd>Back to the road</dd></dl></section>
-  <section data-for="map"><h3>On the map</h3><dl><dt>Drag, pinch, turn two fingers</dt><dd>Move, zoom, turn</dd><dt>Mouse wheel, right button</dt><dd>Zoom, turn and tilt</dd><dt>Arrow keys</dt><dd>Move</dd><dt><kbd>+</kbd> <kbd>-</kbd></dt><dd>Zoom</dd><dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>Turn</dd><dt><kbd>Page up</kbd> <kbd>Page down</kbd></dt><dd>Tilt</dd></dl></section>
-</dialog>
-
-<dialog id="atlas" aria-label="Large map">
-  <canvas id="atlas-map" tabindex="0" role="img" aria-label="Flat map of the streets, north up. Arrow keys move it, plus and minus zoom. Use the search field to choose a place."></canvas>
-  <div id="atlas-tools" role="group" aria-label="Large map view"><button id="atlas-close" type="button" aria-label="Close the map and drive on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Close</span></button><button id="atlas-me" type="button" aria-label="Show my vehicle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 17-7-4-7 4z"/></svg><span>Me</span></button><button id="atlas-in" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="atlas-out" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+  <h2 id="keys-title" tabindex="-1" autofocus>How to move around</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <section data-for="touch"><h3>In the street, on a touch screen</h3><dl><dt>Go, Brake</dt><dd>Hold to go or to stop. Hold Brake longer to go back</dd><dt>Arrows</dt><dd>Slide a thumb on them to steer</dd><dt>Drag the picture</dt><dd>Look around</dd><dt>Small map, or Map</dt><dd>Go up to choose a place</dd></dl></section>
+  <section data-for="keys"><h3>In the street, with a keyboard</h3><dl><dt>Arrow keys, or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Go, stop and steer</dd><dt><kbd>M</kbd> or <kbd>Esc</kbd></dt><dd>Up to the map. <kbd>M</kbd> also brings you down again</dd><dt>Click the picture</dt><dd>Look around with the mouse. <kbd>Esc</kbd> frees it</dd><dt><kbd>C</kbd> or mouse wheel</dt><dd>Another seat: nearer, farther, driver, high</dd><dt><kbd>Space</kbd></dt><dd>Handbrake</dd><dt><kbd>B</kbd></dt><dd>Look behind, while held</dd><dt><kbd>E</kbd></dt><dd>Horn</dd><dt><kbd>V</kbd></dt><dd>Other vehicle</dd><dt><kbd>R</kbd></dt><dd>Back to the road</dd><dt><kbd>T</kbd></dt><dd>Next time or weather</dd><dt><kbd>N</kbd></dt><dd>Sound on or off</dd><dt><kbd>H</kbd></dt><dd>Hide all text, and show it again</dd></dl></section>
+  <section data-for="pad"><h3>In the street, with a controller</h3><dl><dt>Right, left trigger</dt><dd>Go, brake</dd><dt>Left stick</dt><dd>Steer. Press it for the horn</dd><dt>Right stick</dt><dd>Look around. Press it to look behind</dd><dt>A, B, X, Y</dt><dd>Handbrake, horn, other vehicle, seat</dd><dt>Start</dt><dd>Menu. Move in it with the cross, A chooses, B closes</dd><dt>Cross up</dt><dd>Up to the map. There the cross moves between the buttons, A chooses, B goes back down</dd><dt>Select</dt><dd>Back to the road</dd></dl></section>
+  <section data-for="map"><h3>On the map</h3><dl><dt>Drag, pinch, turn two fingers</dt><dd>Move, zoom, turn</dd><dt>Tap a house, street or name</dt><dd>See what it is, and go there</dd><dt>Mouse wheel, right button</dt><dd>Zoom, turn and tilt</dd><dt>Arrow keys</dt><dd>Move</dd><dt><kbd>+</kbd> <kbd>-</kbd></dt><dd>Zoom</dd><dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>Turn</dd><dt><kbd>Page up</kbd> <kbd>Page down</kbd></dt><dd>Tilt</dd></dl></section>
 </dialog>
 
 <dialog id="about" class="sheet" aria-labelledby="about-title">
@@ -132,10 +129,16 @@
 </dialog>
 
 <p id="say" role="status"></p>
-<div id="loader">
-  <div class="sign"><h1>Tayabas City</h1><p id="load-text">Loading the 3D map</p><div id="bar"><i></i></div></div>
-  <button id="retry" class="go" type="button" hidden>Try again</button>
-</div>
+
+<!-- the opening: one screen from the first byte to the first choice -->
+<main id="welcome" class="loading">
+  <div>
+    <h1>Tayabas</h1>
+    <p>The whole city in 3D, at true scale. See it from above, then go down and ride through its streets.</p>
+    <div id="loader"><div id="bar"><i></i></div><p id="load-text">Loading</p><button id="retry" class="go" type="button" hidden>Try again</button></div>
+    <div id="doors" hidden><button id="door-tour" class="go" type="button">Show me around</button><button id="door-map" type="button">Explore the map</button><button id="door-street" type="button">Ride the streets</button></div>
+  </div>
+</main>
 <noscript>This 3D map needs JavaScript.</noscript>
 <script>
   function loadFailed() { for (const id of ['load-text', 'say']) document.getElementById(id).textContent = 'The 3D map did not load. Check your connection.'; document.getElementById('bar').hidden = true; const b = document.getElementById('retry'); b.hidden = false; b.onclick = () => location.reload(); }

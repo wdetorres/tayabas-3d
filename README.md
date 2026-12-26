@@ -1,6 +1,6 @@
 # Tayabas City in 3D
 
-A 3D map of Tayabas City, Quezon, Philippines, that runs in the browser. You can look around the city, search for streets and landmarks, and drive a tricycle, a motorcycle or a jeepney. The town centre (poblacion) is the most detailed part.
+A 3D map of Tayabas City, Quezon, Philippines, that runs in the browser. There are two views. **Map** shows the city from above, with the landmarks in six sets, a guided walk through ten of them and a search. **Street** puts you down there: ride a tricycle, a motorcycle or a jeepney yourself, or let a driver take you to a place. The town centre (poblacion) is the most detailed part.
 
 Live page: https://claude.ai/artifact/AbQ9Jzjb7dNrdAwdCfuU2V
 

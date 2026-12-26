@@ -1,6 +1,9 @@
 // Loads the data, builds the scene and runs the two modes: map and drive.
 import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
+import { Line2 } from 'three/addons/lines/Line2.js';
+import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { W, CLASS, PATH, build, ground, height, nearestRoad, barangayAt, coverAt, wall, clamp, smooth } from './world.js';
 import { U, NOISE, groundTextures, initPaint, updatePaint, redrawGround, terrain, initTerrain, updateTerrain } from './ground.js';
 import { city, initCity, updateCity, buildLandmarks, at } from './city.js';
@@ -10,7 +13,7 @@ import { PLACES } from './places.js';
 import { Q, AIR, makeRenderer, initLight, updateLight, day, bakeSky, skyBusy, lostContext, setAO, NOW, lampLight } from './light.js';
 import { initRain, updateRain } from './rain.js';
 import { people as folk, initPeople, updatePeople, redrawPeople } from './people.js';
-import { initTraffic, fillTraffic, clearTraffic, updateTraffic, wanted, nearest } from './traffic.js';
+import { initTraffic, fillTraffic, clearTraffic, updateTraffic, wanted, nearest, agents } from './traffic.js';
 import { initVehicles, updateVehicles } from './vehicles.js';
 import { drawMasonry } from './masonry.js';
 import { lamps as church } from './basilica.js';
@@ -20,7 +23,7 @@ import { lamps as outside } from './sights-lmbridges.js';
 import { falls } from './sights-river.js';
 import { lamps as gardens, building } from './resort-kit.js';
 import { lamps, initStreet, updateStreet } from './street.js';
-import { findWay, keepUp, point, drawMini, drawAtlas } from './nav.js';
+import { findWay, keepUp, point, drawMini } from './nav.js';
 import { startSound, stopSound, updateSound, mute, tune } from './sound.js';
 
 const $ = id => document.getElementById(id), canvas = $('view'), touch = matchMedia('(pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -29,7 +32,7 @@ if (LITE) Object.assign(Q, { low: true, shadow: 1024, reach: 120, sky: [1536, 38
 
 // ---------- loading
 const FILES = ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses'], TOTAL = 6.8;
-let got = 0, failed = false; const progress = n => { if (failed) return; got += n; const mb = got / 1e6; $('load-text').textContent = `Loading the 3D map, ${mb.toFixed(1)} of ${TOTAL} MB`; $('bar').firstElementChild.style.transform = `scaleX(${Math.min(1, mb / TOTAL)})`; };
+let got = 0, failed = false; const progress = n => { if (failed) return; got += n; const mb = got / 1e6; $('load-text').textContent = `Loading, ${mb.toFixed(1)} of ${TOTAL} MB`; $('bar').firstElementChild.style.transform = `scaleX(${Math.min(1, mb / TOTAL)})`; };
 async function bytes(path) {
   const r = await fetch(path); if (!r.ok) throw new Error(`${path} answered ${r.status}`); const parts = [], rd = r.body.getReader();
   for (;;) { const { done, value } = await rd.read(); if (done) return new Blob(parts); parts.push(value); progress(value.length); }
@@ -51,14 +54,14 @@ async function start() {
   initLight(scene, camera); day('dawn'); bakeSky(); await pause();
   groundTextures(sat); await pause(); initPaint(renderer, LITE ? 1024 : 2048); await pause(); initTerrain(); scene.add(terrain.group); await pause();
   drawMasonry(renderer); initCity(); buildLandmarks(); scene.add(city.group); initNature(LITE ? 1800 : 5000, renderer); if (LITE) { nature.reach = 420; terrain.detail = 1.2; } scene.add(nature.group); initPeople(); scene.add(folk.group);
-  initRain(scene, LITE); scene.add(buildCar(city.mat)); car.body.visible = false; initTraffic(); scene.add(initVehicles(), initStreet());
+  initRain(scene, LITE); scene.add(buildCar(city.mat)); car.body.visible = false; initTraffic(); scene.add(initVehicles(), initStreet(), route);
   controls = new MapControls(camera, canvas); Object.assign(controls, { enableDamping: true, dampingFactor: .14, zoomToCursor: true, minDistance: 45, maxDistance: 36000, maxPolarAngle: 1.5, rotateSpeed: .6 });
   controls.addEventListener('change', wake); controls.addEventListener('start', still);
   canvas.addEventListener('wheel', e => { if (mode === 'drive' || e === fed || e.ctrlKey) return; e.preventDefault(); e.stopImmediatePropagation(); roll = clamp(roll + e.deltaY * (e.deltaMode ? 30 : 1) * 2.6, -1500, 1500); rollAt = { clientX: e.clientX, clientY: e.clientY }; wake(); }, { capture: true, passive: false });       // a notch goes a good step nearer, spread over a few pictures
   for (const b of W.barangays) for (const r of b.rings) for (let i = 0; i < r.length; i += 2) { EDGE[0] = Math.min(EDGE[0], r[i]); EDGE[1] = Math.min(EDGE[1], r[i + 1]); EDGE[2] = Math.max(EDGE[2], r[i]); EDGE[3] = Math.max(EDGE[3], r[i + 1]); }
   const h = HOME(); setPose({ ...h, d: h.d * 4, el: h.el + 20 * deg, from: h.from + .5 }); resize(); addEventListener('resize', resize); updatePaint(0, 0, true);
   canvas.addEventListener('webglcontextrestored', () => { lostContext(); drawMasonry(renderer); redrawNature(); redrawPeople(); const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); });   // phones drop the context in the background, and the street pictures with it
-  ui(); $('map-ui').hidden = false; requestAnimationFrame(t => { last = t; tick(t); warm(); $('loader').classList.add('off'); setTimeout(() => { $('loader').remove(); document.body.style.background = '#0d1416'; }, 600); flyTo(HOME(), 7000); });
+  ui(); requestAnimationFrame(t => { last = t; tick(t); warm(); $('loader').remove(); $('doors').hidden = false; $('welcome').classList.remove('loading'); flyTo(HOME(), 7000, { turn: .012 }); });
 }
 
 // what only a drive shows is hidden on the map: have its shaders made in the background now, not all at once on the first metre
@@ -72,21 +75,20 @@ const EDGE = [0, 0, 0, 0], FLAT = 88.9 * deg;                                   
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 function pose() { const o = camera.position.clone().sub(controls.target), d = o.length(); return { x: controls.target.x, z: controls.target.z, y: controls.target.y, d, el: Math.asin(clamp(o.y / d, -1, 1)), from: Math.atan2(o.x, -o.z) }; }
 function setPose(p) { const y = p.y ?? ground(p.x, p.z); controls.target.set(p.x, y, p.z); camera.position.set(p.x + Math.sin(p.from) * Math.cos(p.el) * p.d, y + Math.sin(p.el) * p.d, p.z - Math.cos(p.from) * Math.cos(p.el) * p.d); lift(); camera.lookAt(controls.target); }
-let roof = 3, needle = 0;
+let roof = 3;
 function lift(dt = 0) {                                    // over the ground, over the roofs (the church is the tallest of them), and gliding up to a roof instead of jumping
   const c = camera.position, x = clamp(c.x, W.x0, W.x1), z = clamp(c.z, W.z0, W.z1), g = height(x, z); if (c.y > g + 60) { roof = 3; return; }
   const w = flight?.low ? null : wall(x, z, false), top = !w ? 2 : Math.hypot(x + 77, z + 58) < 75 ? 34 : w.d < 9 ? (W.bld[w.i]?.h || 9) + 4 : 6; roof += (top - roof) * (dt ? Math.min(1, dt * 7) : 1); if (c.y < g + roof) c.y = g + roof;
 }
-let roll = 0, rollAt = null, fed = null, flight = null, orbit = false, flat = false, held = null, pending = 1; const still = () => { flight = null; orbit = false; }, keys = new Set(), push = [0, 0, 0, 0, 0];   // orbit: turning round a landmark; flat: seen from straight above; push: how strongly the keys move the map now
+let roll = 0, rollAt = null, fed = null, flight = null, orbit = 0, flat = false, held = null, pending = 1; const still = () => { flight = null; orbit = 0; }, keys = new Set(), push = [0, 0, 0, 0, 0];   // orbit: how fast it turns round a landmark; flat: seen from straight above; push: how strongly the keys move the map now
                                                              // held: a fixed camera for test pictures
 function flyTo(p, ms = 1700, then) {
-  if (mode === 'drive') return atlasTo(p.x, p.z);
   still(); const a = pose(), b = { ...a, ...p }; if (flat) b.el = FLAT; if (p.y == null) b.y = ground(b.x, b.z); b.from = a.from + wrap(b.from - a.from); const hop = Math.hypot(b.x - a.x, b.z - a.z);
-  if (calm.matches || document.hidden) { setPose(b); wake(); return; } flight = { a, b, t: 0, ms: ms * clamp(.6 + hop / 9000, .6, 1.6), top: Math.log(Math.max(a.d, b.d, hop * .9)), ...then }; wake();
+  if (calm.matches || document.hidden) { setPose(b); wake(); return then?.end?.(); } flight = { a, b, t: 0, ms: ms * clamp(.6 + hop / 9000, .6, 1.6), top: Math.log(Math.max(a.d, b.d, hop * .9)), ...then }; wake();
 }
 function stepFlight(dt) {
   const f = flight; f.t = Math.min(1, f.t + dt * 1000 / f.ms); const e = f.t < .5 ? 4 * f.t ** 3 : 1 - (2 - 2 * f.t) ** 3 / 2, L = (k) => f.a[k] + (f.b[k] - f.a[k]) * e, la = Math.log(f.a.d), lb = Math.log(f.b.d), base = la + (lb - la) * e, peak = Math.max(0, f.top - Math.max(la, lb));
-  setPose({ x: L('x'), z: L('z'), y: L('y'), el: L('el'), from: L('from'), d: Math.exp(base + peak * 4 * e * (1 - e)) }); if (f.t === 1) { flight = null; orbit = !!f.turn; } wake();
+  setPose({ x: L('x'), z: L('z'), y: L('y'), el: L('el'), from: L('from'), d: Math.exp(base + peak * 4 * e * (1 - e)) }); if (f.t === 1) { flight = null; orbit = f.turn || 0; f.end?.(); } wake();
 }
 const MOVE = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowUp: [1, 1], ArrowDown: [1, -1], '-': [2, 1], '+': [2, -1], '=': [2, -1], '.': [3, 1], ',': [3, -1], PageUp: [4, 1], PageDown: [4, -1] };
 function steer(dt) {                                       // held keys: right, forward, away, round, up
@@ -96,13 +98,12 @@ function steer(dt) {                                       // held keys: right, 
 function mapStep(dt) {
   if (roll) { const part = calm.matches || Math.abs(roll) < 4 ? roll : roll * (1 - Math.exp(-11 * dt)); roll -= part; canvas.dispatchEvent(fed = new WheelEvent('wheel', { ...rollAt, deltaY: part, cancelable: true })); wake(); }
   if (flight) stepFlight(dt); else {
-    if (flat) controls.maxPolarAngle = Math.max(Math.PI / 2 - FLAT, Math.min(controls.maxPolarAngle, Math.PI / 2 - pose().el) - dt * 2); controls.update(); if (orbit) { const p = pose(); setPose({ ...p, from: p.from + dt * .07 }); wake(); } steer(dt);
+    if (flat) controls.maxPolarAngle = Math.max(Math.PI / 2 - FLAT, Math.min(controls.maxPolarAngle, Math.PI / 2 - pose().el) - dt * 2); controls.update(); if (orbit) { const p = pose(); setPose({ ...p, from: p.from + dt * orbit }); wake(); } steer(dt);
     const t = controls.target, x = clamp(t.x, EDGE[0], EDGE[2]), z = clamp(t.z, EDGE[1], EDGE[3]), dy = (ground(x, z) - t.y) * Math.min(1, dt * 8);
     camera.position.x += x - t.x; camera.position.z += z - t.z; camera.position.y += dy; t.set(x, t.y + dy, z); if (Math.abs(dy) > .05) wake(); lift(dt); camera.lookAt(t);
   }
   const d = camera.position.distanceTo(controls.target); const over = camera.position.y - ground(clamp(camera.position.x, W.x0, W.x1), clamp(camera.position.z, W.z0, W.z1)); camera.near = clamp(Math.min(d * .02, over * .25), 1, 300); camera.far = d * 2 + 45000; camera.fov = Math.abs(camera.fov - 45) < .1 ? 45 : camera.fov + (45 - camera.fov) * Math.min(1, dt * 4);
-  const o = camera.position.clone().sub(controls.target), turn = Math.round(-(Math.atan2(o.x, -o.z) + Math.PI) / deg); if (turn !== needle) $('north').firstElementChild.style.transform = `rotate(${needle = turn}deg)`;
-  const el = Math.asin(clamp(o.y / d, -1, 1)), low = room[1] ? 0 : innerHeight * -.16 * (1 - smooth((el - 14 * deg) / (22 * deg))); slid.forEach((v, i) => { const to = room[i] + (i ? low : 0); slid[i] = Math.abs(to - v) < .3 || calm.matches ? to : v + (to - v) * Math.min(1, dt * 6); if (slid[i] !== to) wake(); }); offset(1); return d;       // looking far, the horizon gets the upper part of the screen
+  const el = Math.asin(clamp((camera.position.y - controls.target.y) / d, -1, 1)), low = room[1] ? 0 : innerHeight * -.16 * (1 - smooth((el - 14 * deg) / (22 * deg))); slid.forEach((v, i) => { const to = room[i] + (i ? low : 0); slid[i] = Math.abs(to - v) < .3 || calm.matches ? to : v + (to - v) * Math.min(1, dt * 6); if (slid[i] !== to) wake(); }); offset(1); return d;       // looking far, the horizon gets the upper part of the screen
 }
 
 // ---------- every frame
@@ -110,9 +111,9 @@ let lod = 0, blend = null; const perf = { n: 0, ms: 0, at: 0, step: 0, ratio: 1,
 const beside = () => innerWidth > 860 || innerHeight <= 520 && innerWidth >= 600;              // the panel stands at the side; otherwise it is a sheet at the bottom (style.css)
 const room = [0, 0], slid = [0, 0], offset = k => { if (k && (slid[0] || slid[1])) camera.setViewOffset(innerWidth, innerHeight, slid[0] * k, slid[1] * k, innerWidth, innerHeight); else { camera.clearViewOffset(); camera.updateProjectionMatrix(); } };
 function frameView() {                                     // keep the subject in the part of the screen the panels leave free
-  const side = beside(), up = !$('card').hidden || !$('places').hidden; room[0] = side && up ? innerWidth > 860 ? -177 : -160 : 0; room[1] = !side && !$('card').hidden ? innerHeight * .19 : 0; wake();
+  const side = beside(), up = !$('panel').hidden; room[0] = side && up ? -$('panel').offsetWidth / 2 : 0; room[1] = !side && up ? innerHeight * .22 : 0; wake();
 }
-function resize() { perf.max = Math.min(devicePixelRatio || 1, 2, Math.sqrt(Q.pixels / (innerWidth * innerHeight))); perf.ratio = perf.max * [1, .82, .66][perf.step]; miniN = 0; if (atlas.on) drawSoon(); renderer.setPixelRatio(perf.ratio); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; frameView(); if (mode === 'drive') { camera.clearViewOffset(); camera.updateProjectionMatrix(); } else { slid[0] = room[0]; slid[1] = room[1]; } }
+function resize() { perf.max = Math.min(devicePixelRatio || 1, 2, Math.sqrt(Q.pixels / (innerWidth * innerHeight))); perf.ratio = perf.max * [1, .82, .66][perf.step]; miniN = 0; renderer.setPixelRatio(perf.ratio); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; frameView(); if (mode === 'drive') { camera.clearViewOffset(); camera.updateProjectionMatrix(); } else { slid[0] = room[0]; slid[1] = room[1]; } }
 const setRatio = r => { perf.ratio = r; renderer.setPixelRatio(r); renderer.setSize(innerWidth, innerHeight, false); };
 function adapt(ms, now) {                                  // fewer pixels only when that really makes frames faster; some screens are simply capped at 30 a second
   perf.ms += ms; perf.n++; if (now - perf.at < 5000 || perf.n < 50) return; const avg = perf.ms / perf.n, was = perf.trial, set = k => { perf.step = k; setAO(Q.ao && k < 2); setRatio(perf.max * [1, .82, .66][k]); }; perf.n = perf.ms = 0; perf.at = now; perf.avg = avg;
@@ -122,10 +123,10 @@ function adapt(ms, now) {                                  // fewer pixels only 
 }
 function tick(now) {
   requestAnimationFrame(tick); const ms = now - last, dt = Math.min(ms / 1000, .1); last = now;
-  const driving = mode === 'drive'; if (!driving && !flight && awake <= 0) { controls.update(); if (awake <= 0) return; } awake--; frame++;
+  const driving = mode === 'drive'; padKeys(); if (!driving && !flight && awake <= 0) { controls.update(); if (awake <= 0) return; } awake--; frame++;
   let d, fx, fz;
-  if (driving) padKeys(); if (driving && halt) { fx = car.x; fz = car.z; d = 60; } else if (driving) {        // a menu or the large map is open: everything waits
-    car.horn = horn || pad.horn || input.horn || 0; car.bump = Math.max(car.bump, updateTraffic(dt, car, wanted(car, LITE, busy()))); drive(dt); updatePeople(dt, car, AIR.uNight.value, LITE ? 18 : 60); follow(camera, dt); hear(dt); fx = car.x; fz = car.z; d = 60;
+  if (driving && halt) { fx = car.x; fz = car.z; d = 60; } else if (driving) {        // a menu or the large map is open: everything waits
+    car.horn = horn || pad.horn || input.horn || 0; car.bump = Math.max(car.bump, updateTraffic(dt, car, wanted(car, LITE, busy()))); chauffeur(); drive(dt); updatePeople(dt, car, AIR.uNight.value, LITE ? 18 : 60); follow(camera, dt); hear(dt); fx = car.x; fz = car.z; d = 60;
     if (blend) { blend.t = Math.min(1, blend.t + dt / 1.8); const e = 1 - (1 - blend.t) ** 4 * (1 + 4 * blend.t), p = camera.position.clone(); camera.position.lerpVectors(blend.p, p, e).y = Math.max(blend.p.y + (p.y - blend.p.y) * e ** 3, p.y); camera.lookAt(V.lerpVectors(blend.look, view.look, e)); offset(1 - e); if (blend.t > .55 && U.uMap.value) { U.uMap.value = 0; updatePaint(car.x, car.z, true); } if (blend.t === 1) { blend = null; slid.fill(0); } }      // over the roofs first, then down to the street
   } else { d = mapStep(dt); fx = controls.target.x; fz = controls.target.z; if (!U.uMap.value && !(flight?.low && flight.t < .3)) { U.uMap.value = 1; updatePaint(fx, fz, true); } }
   if (held) { camera.clearViewOffset(); camera.position.set(...held.p); camera.fov = held.fov; camera.near = 1; camera.far = 32000; camera.lookAt(...held.look); camera.updateProjectionMatrix(); }
@@ -140,18 +141,20 @@ function tick(now) {
 
 // ---------- labels
 const marks = [], roadLabels = [], V = new THREE.Vector3(); let chosen = null, pin = null, seen = null, taken = [];      // seen: the landmark on the card; taken: what the panels cover
+const unmark = m => { marks.splice(marks.indexOf(m), 1); m.el.remove(); };
 function mark(cls, text, x, z, up, rank, click) { const el = document.createElement('div'); el.className = cls; el.textContent = text; $('labels').append(el); const m = { el, cls, text, click, x, z, y: ground(x, z) + up, rank, w: 0, on: false }; marks.push(m); return m; }
 function screen(x, y, z) { V.set(x, y, z).project(camera); return V.z > 1 || V.z < -1 ? null : [(V.x * .5 + .5) * innerWidth, (.5 - V.y * .5) * innerHeight]; }
 const NEAR = [['Lucban', 14.1133, 121.5569], ['Sariaya', 13.9636, 121.5256], ['Lucena City', 13.9373, 121.6172], ['Pagbilao', 13.972, 121.687]];      // the towns around, only to find one's way
 function wants(m, d, far, driving) {                       // the names that belong to this height: the city, the town, the street
   if (driving) return m.goal ? far > 12 : m.cls === 'l-place' && far < 170 && far > 30 && !(goal?.p && goal.p === m.p);
-  if (m.cls === 'l-place') return m.p !== seen && (m.p.id === 'banahaw' || far < d * 3 + 1200) && d < (m.town ? m.p.top ? 9000 : 2400 : m.p.top ? 1e9 : 10000);
+  if (m.goal || m.me) return true;
+  if (m.cls === 'l-place') return m.p !== seen && m.p !== goal?.p && (group ? inSet(m.p, group) : m.p.id === 'banahaw' || far < d * 3 + 1200 && (m.p.top || d < 450));      // the set that is open; otherwise what one must see, and close by everything
   if (m.cls === 'l-area') return m === chosen || (m.b.km2 < .25 ? d > 450 && d < 1700 : d > 900 && (d < 5000 || d < 13000 && m.b.km2 > 2.4 || m.b.km2 > 5.5 || m.b.pop > 5000));
   return m.cls === 'l-road' ? d < 1900 && camera.position.y - controls.target.y > d * .2 : m.cls === 'l-town' ? d > 2400 : m.cls === 'l-near' ? d > 6000 : true;
 }
 const boxOf = id => { const r = $(id).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, r.width / 2, r.height / 2]; };
 function covered() {                                       // the screen that is not free for names: the panels, and the landmark that was picked
-  taken = [...['title-sign', 'panel', 'tools', 'drive-start', 'credit', 'guide', 'street-sign', 'mini-open', 'menu-open', 'speed', 'help'].map($).filter(e => !e.classList.contains('off')), ...$('pads').children].map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.x + r.width / 2, r.y + r.height / 2, r.width / 2, r.height / 2]);
+  taken = [...['brand', 'switch', 'menu-open', 'panel', 'dock', 'zoom', 'credit', 'guide', 'now', 'mini-open', 'speed', 'help', 'here'].map($).filter(e => e.checkVisibility({ visibilityProperty: true, opacityProperty: true })), ...$('pads').children].map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.x + r.width / 2, r.y + r.height / 2, r.width / 2, r.height / 2]);
 }
 function hiddenByHill(m) { const c = camera.position; for (let i = 1; i < 14; i++) { const t = i / 14; if (ground(c.x + (m.x - c.x) * t, c.z + (m.z - c.z) * t) > c.y + (m.y - c.y) * t + 6) return true; } return false; }
 function labels(driving, d) {
@@ -180,21 +183,32 @@ function streets(d) {                                      // names of the stree
 const people = n => n.toLocaleString('en'), roadName = o => o.name || `Unnamed ${CLASS[o.c].toLowerCase()}`;
 let spot = null, trial = null, goal = null, way = null, driven = false;                                       // spot: what the card is about; trial: the way there; goal, way: where the player is being led, and how
 const span = m => m < 995 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`, from = () => driven ? [car.x, car.z, null, car.h] : DRIVE_FROM;
-function card(title, sub, body, note, x, z, look) {
-  $('say').textContent = sub ? `${title}. ${sub}` : title; $('card-title').textContent = title; $('card-sub').textContent = sub || ''; $('card-body').textContent = body || ''; $('card-note').textContent = note || ''; spot = { x, z, look, name: look ? look.short : title };
-  const to = stop(x, z, look), [a, b, , h] = from(); trial = to && findWay(a, b, to.x, to.z, mode === 'drive' ? h : undefined); $('card-far').textContent = trial ? `${span(trial.L)} by road from ${driven ? 'your vehicle' : 'the start by the church'}` : ''; $('card-way').hidden = !trial; $('card-drive').hidden = !to; $('find').blur(); if (!beside()) openList(false); $('card').hidden = false; frameView(); $('card').scrollTop = 0; drawSoon();
-  for (const b of $('place-list').querySelectorAll('button')) b.setAttribute('aria-current', b.dataset.id === (look && look.id) ? 'true' : 'false');
+// one panel, with one thing in it: 'search', 'places' (the set that is open), 'card', or nothing
+const MUST = 'Must see', SETS = [MUST, 'Bridges', 'Churches', 'Old town', 'Daily life', 'Nature and food'], inSet = (p, s) => s === MUST ? !!p.top : p.group[0] === s, setOf = s => s === MUST ? PLACES.filter(p => p.top).sort((a, b) => a.top - b.top) : PLACES.filter(p => inSet(p, s)); let group = null;
+function panel(what) { for (const id of ['search', 'places', 'card']) $(id).hidden = id !== what; $('panel').hidden = !what; document.body.classList.toggle('open', !!what); frameView(); }
+function setGroup(s) { group = s; for (const b of $('dock').querySelectorAll('[aria-pressed]')) b.setAttribute('aria-pressed', b.textContent === s); wake(); }
+const shut = () => { closeCard(); setGroup(null); panel(null); canvas.focus({ preventScroll: true }); };
+function openSet(s) {                                       // its list, its names on the map, and the map far enough back to hold them; far Banahaw is seen from anywhere
+  closeCard(); setGroup(s); const list = setOf(s), h = Object.assign(document.createElement('h2'), { textContent: s, tabIndex: -1 });
+  $('places').replaceChildren(h, ...list.map(p => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: p.short, onclick: () => showPlace(p) }); b.dataset.id = p.id; b.append(Object.assign(document.createElement('span'), { textContent: p.group[1] })); return b; })); panel('places'); $('places').scrollTop = 0;
+  const [X, Z] = [0, 1].map(i => list.filter(p => p.id !== 'banahaw').map(p => at(...p.at)[i])), span = Math.hypot(Math.max(...X) - Math.min(...X), Math.max(...Z) - Math.min(...Z)); flyTo({ x: (Math.max(...X) + Math.min(...X)) / 2, z: (Math.max(...Z) + Math.min(...Z)) / 2, d: span * (beside() ? 1.25 : 2) + 350, el: 48 * deg });
 }
-function closeCard() { $('card').hidden = true; $('find').value = ''; trial = null; drawSoon(); frameView(); U.uSel.value = -1; if (chosen) { chosen.el.classList.remove('pick'); chosen.w = 0; chosen.rank = chosen.home; chosen = null; } seen = null; orbit = false; if (flight) flight.turn = false; if (pin) { marks.splice(marks.indexOf(pin), 1); pin.el.remove(); pin = null; } for (const b of $('place-list').querySelectorAll('button')) b.setAttribute('aria-current', 'false'); wake(); }
-function showPlace(p) { closeCard(); const [x, z] = at(...p.at); seen = p; card(p.name, p.year, p.fact, `Model: ${p.look}`, x, z, p); flyTo({ x, z, d: p.d * (innerWidth < 700 ? 1.5 : 1.15), el: (p.id === 'banahaw' ? 14 : 27) * deg, from: p.from * deg }, 1700, { turn: true }); }
-function showArea(i, fly = true) { closeCard(); const b = W.barangays[i], m = b.mark, [x, z] = b.at; U.uSel.value = i + 1; chosen = m; m.el.classList.add('pick'); m.w = 0; m.rank = -1; card(`Barangay ${b.name}`, `${people(b.pop)} people in 2020, ${b.km2 < 1 ? b.km2.toFixed(2) : b.km2.toFixed(1)} km²`, '', b.src === 'osm' ? '' : 'The border comes from a national file and is approximate.', x, z); if (fly) flyTo({ x, z, d: Math.sqrt(b.km2) * 2100 + 500, el: 45 * deg }); wake(); }
+function card(title, sub, body, note, x, z, look) {
+  $('say').textContent = sub ? `${title}. ${sub}` : title; $('card-title').textContent = title; $('card-sub').textContent = sub || ''; $('card-body').textContent = body || ''; $('card-note').textContent = note || ''; $('card-more').hidden = !note; $('card-more').open = false; spot = { x, z, look, name: title };
+  const to = stop(x, z, look), [a, b] = from(); trial = to && findWay(a, b, to.x, to.z); $('card-far').textContent = trial ? span(trial.L) : ''; $('card-way').hidden = !trial; $('card-drive').hidden = !to; $('card-go').hidden = !to;
+  $('card-list').hidden = $('card-walk').hidden = !look; if (look) { const list = setOf(group), i = list.indexOf(look), step = (id, k) => { $(id).onclick = () => { showPlace(list[i + k]); if ($(id).disabled) $('card-title').focus({ preventScroll: true }); else $(id).focus({ preventScroll: true }); }; $(id).disabled = !list[i + k]; }; $('card-list').textContent = `${group}, ${i + 1} of ${list.length}`; $('card-list').onclick = () => { const s = group; openSet(s); $('places').firstElementChild.focus({ preventScroll: true }); }; step('card-prev', -1); step('card-next', 1); }
+  panel('card'); $('card').scrollTop = 0; trace();
+}
+function closeCard() { if (!$('card').hidden) panel(null); $('find').value = ''; trial = spot = null; trace(); U.uSel.value = -1; if (chosen) { chosen.el.classList.remove('pick'); chosen.w = 0; chosen.rank = chosen.home; chosen = null; } seen = null; orbit = 0; if (flight) flight.turn = 0; if (pin) { unmark(pin); pin = null; } wake(); }
+function showPlace(p) { closeCard(); if (!group || !inSet(p, group)) setGroup(p.top ? MUST : p.group[0]); const [x, z] = at(...p.at); seen = p; card(p.short, p.group[1], p.fact, [p.name !== p.short && `${p.name}.`, p.year && !/^Year/.test(p.year) && `${p.year}.`, p.look].filter(Boolean).join(' '), x, z, p); flyTo({ x, z, d: p.d * (innerWidth < 700 ? 1.5 : 1.15), el: (p.id === 'banahaw' ? 14 : 27) * deg, from: p.from * deg }, 1700, { turn: .07 }); }
+function showArea(i, fly = true) { closeCard(); setGroup(null); const b = W.barangays[i], m = b.mark, [x, z] = b.at; U.uSel.value = i + 1; chosen = m; m.el.classList.add('pick'); m.w = 0; m.rank = -1; card(`Barangay ${b.name}`, `${people(b.pop)} people in 2020, ${b.km2 < 1 ? b.km2.toFixed(2) : b.km2.toFixed(1)} km²`, '', b.src === 'osm' ? '' : 'The border comes from a national file and is approximate.', x, z); if (fly) flyTo({ x, z, d: Math.sqrt(b.km2) * 2100 + 500, el: 45 * deg }); wake(); }
 function showSpot(x, z, fly, house = -1) {
   const w = house >= 0 && W.bld[house], p = !fly && PLACES.find(p => { const [a, b] = at(...p.at); return Math.hypot(a - x, b - z) < (w ? 16 : 9) || w && !w.gone && inRing(w.ring, a, b); }); if (p) return showPlace(p);
-  closeCard(); const river = !fly && !w && waterAt(x, z), r = nearestRoad(x, z, fly ? 200 : 60, PATH), id = barangayAt(x, z), b = id && W.barangays[id - 1]; if (r && fly) { x = r.x; z = r.z; }
-  pin = mark('l-pin', '', x, z, 1, -2); const where = b ? `Barangay ${b.name}` : 'Outside Tayabas City', y = Math.round(ground(x, z));
-  if (w) card(r ? `Building on ${roadName(r.way).replace(/^Unnamed/, 'an unnamed')}` : 'Building', where, `About ${Math.round(w.h)} m high; heights of ordinary houses are estimated. The ground is ${y} m above sea level.`, '', x, z);
-  else if (river) card(river, where, `The ground here is ${y} m above sea level.`, '', x, z);
-  else if (r) card(roadName(r.way), `${CLASS[r.way.c]}${r.way.bridge ? ' bridge' : ''}, ${where}`, `${y} m above sea level.`, '', x, z); else card(where, b ? `${people(b.pop)} people in 2020` : '', `${y} m above sea level. No street within 60 m.`, '', x, z);
+  closeCard(); setGroup(null); const river = !fly && !w && waterAt(x, z), r = nearestRoad(x, z, fly ? 200 : 60, PATH), id = barangayAt(x, z), b = id && W.barangays[id - 1]; if (r && fly) { x = r.x; z = r.z; }
+  pin = mark('l-pin', '', x, z, 1, -2); const where = b ? `Barangay ${b.name}` : 'Outside Tayabas City';
+  if (w) card(r ? `Building on ${roadName(r.way).replace(/^Unnamed/, 'an unnamed')}` : 'Building', where, '', '', x, z);
+  else if (river) card(river, where, '', '', x, z);
+  else if (r) card(roadName(r.way), `${CLASS[r.way.c]}${r.way.bridge ? ' bridge' : ''}, ${where}`, '', '', x, z); else card(where, b ? `${people(b.pop)} people in 2020` : '', '', '', x, z);
   if (fly) flyTo({ x, z, d: 620, el: 45 * deg }); wake();
 }
 const inRing = (q, x, z) => { let on = false; for (let i = 0, j = q.length - 2; i < q.length; j = i, i += 2) if (q[i + 1] > z !== q[j + 1] > z && x < (q[j] - q[i]) * (z - q[i + 1]) / (q[j + 1] - q[i + 1]) + q[i]) on = !on; return on; };
@@ -206,12 +220,9 @@ function pick(e) {
   for (let i = 0; i < 900; i++) { const x = o.x + v.x * t, z = o.z + v.z * t, y = o.y + v.y * t; if (t > 80000) return; const inside = x > W.x0 && x < W.x1 && z > W.z0 && z < W.z1, gap = y - (inside ? ground(x, z) : -260), w = inside && gap < 45 && wall(x, z, false); if (w && w.d < 0 && gap > 0 && w.i < W.bld.length && !W.bld[w.i].gone && gap < W.bld[w.i].h) return showSpot(x, z, false, w.i); if (gap < 0) { if (!inside) return; let a = was, b = t; for (let k = 0; k < 18; k++) { const m = (a + b) / 2; if (o.y + v.y * m < ground(o.x + v.x * m, o.z + v.z * m)) b = m; else a = m; } return showSpot(o.x + v.x * b, o.z + v.z * b); } was = t; t += Math.max(2, gap * .5); }
 }
 function ui() {
-  const make = (tag, text, cls = '') => Object.assign(document.createElement(tag), { textContent: text, className: cls }), kin = p => p.group || [Math.hypot(...at(...p.at)) > 1500 ? 'Out of town' : /bridge|puente/i.test(p.name) ? 'Spanish bridges' : 'Church and square', p.year];
-  for (const [n, name] of ['Spanish bridges', 'Church and square', 'Chapels', 'Out of town'].entries()) {
-    const box = make('section', ''), h = make('h3', name); h.id = 'group' + n; box.setAttribute('aria-labelledby', h.id); box.append(h); $('place-list').append(box);
-    PLACES.forEach((p, i) => { const [group, line] = kin(p); if (group !== name) return; const [x, z] = at(...p.at), w = wall(x, z, false), m = mark('l-place', p.short, x, z, p.id === 'basilica' ? 36 : p.id === 'banahaw' ? -250 : (w.d < 3 && W.bld[w.i]?.h || 5) + 5, p.top ? 1 : 5 + i * .01, () => showPlace(p)); m.p = p; m.town = Math.hypot(x, z) < 900; const b = make('button', ''); b.type = 'button'; b.dataset.id = p.id; b.append(make('b', p.short), make('span', ''), make('span', line)); b.onclick = () => { showPlace(p); if (!b.offsetParent) $('card-title').focus({ preventScroll: true }); }; box.append(b); });
-  }
-  mark('l-town', 'Poblacion', 120, 0, 12, .5, () => { closeCard(); flyTo({ ...HOME(), d: 900, el: 40 * deg }); }); for (const [name, ...o] of NEAR) mark('l-near', name, ...at(...o), 6, 9);
+  for (const [i, p] of PLACES.entries()) { const [x, z] = at(...p.at), w = wall(x, z, false); mark('l-place', p.short, x, z, p.id === 'basilica' ? 36 : p.id === 'banahaw' ? -250 : (w.d < 3 && W.bld[w.i]?.h || 5) + 5, p.top ? 1 : 5 + i * .01, () => showPlace(p)).p = p; }
+  for (const s of SETS) { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: s, onclick: () => group === s && !$('places').hidden ? shut() : openSet(s) }); b.setAttribute('aria-pressed', false); $('dock').append(b); }
+  mark('l-town', 'Poblacion', 120, 0, 12, .5, home); for (const [name, ...o] of NEAR) mark('l-near', name, ...at(...o), 6, 9);
   W.barangays.forEach((b, i) => { b.mark = mark('l-area', b.name, b.at[0], b.at[1], 6, 20 - Math.min(b.km2, 9), () => showArea(i)); b.mark.b = b; b.mark.home = b.mark.rank; });
   const roads = new Map(); for (const o of W.ways) if (o.name && o.c < PATH) { const m = Math.max(0, Math.floor(o.p.length / 6) * 3 - 3), x = (o.p[m] + o.p[m + 3]) / 2, z = (o.p[m + 1] + o.p[m + 4]) / 2; if (barangayAt(x, z) && (roads.get(o.name)?.len || 0) < o.len + (Math.hypot(x, z) < 1500 ? 1e5 : 0)) roads.set(o.name, { len: o.len + (Math.hypot(x, z) < 1500 ? 1e5 : 0), x, z }); }      // of streets with the same name the one in the town, then the longest
   const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), tight = s => plain(s).replace(/[^a-z0-9]/g, ''), index = [...PLACES.map(p => ({ name: p.short, long: p.name, key: plain([p.name, p.short, p.also || ''].join(' ')), kind: 'Landmark', go: () => showPlace(p) })), ...W.barangays.map((b, i) => ({ name: b.name, key: plain('barangay ' + b.name), kind: 'Barangay', go: () => showArea(i) })), ...[...roads].map(([name, r]) => ({ name, key: plain(name), kind: 'Street', go: () => showSpot(r.x, r.z, true) }))];
@@ -223,14 +234,14 @@ function ui() {
     const q = plain(box.value.trim()), tq = tight(q); if (!q) return close(); const rank = k => k.key.startsWith(q) || k.key.startsWith('barangay ' + q) ? 0 : k.key.includes(' ' + q) ? 1 : 2;
     found = index.filter(k => k.key.includes(q) || (tq && tight(k.key).includes(tq))).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)).slice(0, 7); list.replaceChildren(...(found.length ? found.map((f, i) => { const li = document.createElement('li'), s = document.createElement('span'); li.id = 'r' + i; li.setAttribute('role', 'option'); li.append(f.long && !tight(f.name).includes(tq) && tight(f.long).includes(tq) ? f.long : f.name, s); s.textContent = f.kind; li.addEventListener('pointerdown', e => e.preventDefault()); li.onclick = () => choose(i); return li; }) : [Object.assign(document.createElement('li'), { className: 'none', textContent: 'No match in Tayabas City' })])); list.hidden = false; box.setAttribute('aria-expanded', 'true'); cur = -1; if (found.length) move(0);
   });
-  box.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (found.length && !list.hidden) { e.preventDefault(); move((cur + (e.key === 'ArrowDown' ? 1 : found.length - 1)) % found.length); } } else if (e.key === 'Enter') { e.preventDefault(); choose(Math.max(cur, 0)); } else if (e.key === 'Escape') { e.preventDefault(); if (!list.hidden) close(); else { openList(false); (atlas.on ? $('atlas-map') : canvas).focus({ preventScroll: true }); } } });
-  box.addEventListener('blur', () => { close(); $('panel').classList.remove('typing'); }); box.addEventListener('focus', () => { if (box.value) box.select(); openList(true); $('panel').classList.add('typing'); });
+  box.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (found.length && !list.hidden) { e.preventDefault(); move((cur + (e.key === 'ArrowDown' ? 1 : found.length - 1)) % found.length); } } else if (e.key === 'Enter') { e.preventDefault(); choose(Math.max(cur, 0)); } else if (e.key === 'Escape') { e.preventDefault(); if (!list.hidden) close(); else shut(); } });
+  box.addEventListener('blur', close); $('find-open').onclick = () => { closeCard(); setGroup(null); panel('search'); box.focus({ preventScroll: true }); };
   const zoom = k => { const p = flight ? flight.b : pose(); flyTo({ ...p, d: clamp(p.d * k, 45, 36000) }, 450); };
-  $('zoom-in').onclick = () => zoom(.55); $('zoom-out').onclick = () => zoom(1.8); $('north').onclick = () => flyTo({ ...pose(), from: Math.PI }, 700); $('flat').onclick = () => { flat = !flat; $('flat').lastElementChild.textContent = flat ? '3D' : '2D'; $('flat').setAttribute('aria-label', flat ? 'See the map in 3D' : 'See the map from straight above'); if (!flat) controls.maxPolarAngle = 1.5; const p = pose(); flyTo({ ...p, el: 35 * deg }, 900); }; $('whole').onclick = $('more-whole').onclick = () => { closeAll(); closeCard(); flyTo(WHOLE()); }; $('more-in').onclick = $('zoom-in').onclick; $('more-out').onclick = $('zoom-out').onclick;
-  $('card-close').onclick = () => { closeCard(); (atlas.on ? $('atlas-map') : canvas).focus({ preventScroll: true }); }; $('card-drive').onclick = () => startDrive(spot.x, spot.z, spot.look, spot.look || mode === 'drive' ? null : pose().from + Math.PI);
-  $('card-way').onclick = () => { const to = spot; if (mode === 'map') { const [x, z] = from(), [, , dx, dz] = point(trial, 3); startDrive(x, z, null, Math.atan2(dx, -dz)); } else { closeAll(); view.yaw = view.tilt = 0; } lead(to); };      // set down facing the way
-  $('list-open').onclick = () => { const on = $('places').hidden || !$('card').hidden; closeCard(); openList(on); }; $('find-ui').addEventListener('keydown', e => { if (e.key !== 'Escape' || e.target === $('find')) return; if (!$('card').hidden) { e.preventDefault(); $('card-close').click(); } else if (!$('places').hidden) { e.preventDefault(); openList(false); $('list-open').focus(); } }); sheet(); openList(innerWidth > 860 && innerHeight > 620); let kind = beside(); addEventListener('resize', () => { if (kind !== (kind = beside()) && !kind) openList(false); });
-  $('drive-start').onclick = () => { const p = pose(); if (p.d < 2500 && barangayAt(p.x, p.z) && nearestRoad(p.x, p.z, 1500, 7)) startDrive(p.x, p.z, null, p.from + Math.PI); else startDrive(...DRIVE_FROM); };
+  $('zoom-in').onclick = () => zoom(.55); $('zoom-out').onclick = () => zoom(1.8); const turned = (id, f) => { $(id).onclick = () => { closeAll(); f(); }; }; turned('north', () => flyTo({ ...pose(), from: Math.PI }, 900)); turned('whole', () => { shut(); flyTo(WHOLE()); });
+  turned('flat', () => { flat = !flat; $('flat').textContent = flat ? 'Look at an angle' : 'Look straight down'; if (!flat) controls.maxPolarAngle = 1.5; flyTo({ ...pose(), el: 35 * deg }, 900); }); $('brand').onclick = () => { if (mode === 'drive') leaveDrive(); home(); };
+  $('panel-close').onclick = shut; $('card-drive').onclick = () => startDrive(spot.x, spot.z, spot.look, spot.look ? null : pose().from + Math.PI);
+  $('card-way').onclick = () => { const to = spot, [x, z] = from(), [, , dx, dz] = point(trial, 3); startDrive(x, z, null, Math.atan2(dx, -dz)); lead(to); if (goal) ride(true); };      // set down facing the way, with someone who drives
+  $('panel').addEventListener('keydown', e => { if (e.key === 'Escape' && e.target !== box) { e.preventDefault(); shut(); } }); sheet(); $('to-street').onclick = toStreet; $('to-map').onclick = $('mini-open').onclick = leaveDrive; $('door-tour').onclick = () => { enter(); setGroup(MUST); showPlace(setOf(MUST)[0]); $('card-title').focus({ preventScroll: true }); }; $('door-map').onclick = () => { enter(); home(); canvas.focus({ preventScroll: true }); }; $('door-street').onclick = () => { enter(); startDrive(...DRIVE_FROM); };
   let down = null; canvas.addEventListener('pointerdown', e => { down = e.isPrimary || mode === 'drive' ? { x: e.clientX, y: e.clientY, X: e.clientX, Y: e.clientY, t: e.timeStamp, id: e.pointerId } : null; if (mode === 'drive') { if (!free) canvas.setPointerCapture(e.pointerId); view.idle = -1e9; } });
   canvas.addEventListener('pointermove', e => {
     if (mode === 'drive') { const held = down?.id === e.pointerId && e.buttons; if (free === 'lock') gaze(clamp(e.movementX, -150, 150) * .003, clamp(e.movementY, -150, 150) * .0024); else if (held || free && e.pointerType === 'mouse') { const o = held ? down : free, k = e.pointerType === 'mouse' ? .005 : .008; gaze((e.clientX - (o.x ?? e.clientX)) * k, (e.clientY - (o.y ?? e.clientY)) * k * .8); for (const q of [down, free]) if (q) { q.x = e.clientX; q.y = e.clientY; } } }
@@ -241,66 +252,42 @@ function ui() {
   let rolled = 0, rolledAt = 0; canvas.addEventListener('wheel', e => { if (mode !== 'drive') return; e.preventDefault(); if (e.timeStamp - rolledAt > 250) rolled = 0; rolledAt = e.timeStamp; rolled += e.deltaY * (e.deltaMode ? 30 : 1); if (Math.abs(rolled) < 50) return; const i = NEARER.indexOf(seat()), j = clamp(i + Math.sign(rolled), 0, NEARER.length - 1); rolled = -Math.sign(rolled) * 60; if (i !== j) sit(NEARER[j]); }, { passive: false });
   const tips = new Map(); canvas.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') tips.set(e.pointerId, [e.clientX, e.clientY]); }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(n, e => tips.delete(e.pointerId));
   canvas.addEventListener('pointermove', e => { if (mode !== 'map' || !tips.has(e.pointerId)) return; const lean = () => { const [a, b] = [...tips.values()]; return Math.atan2(b[1] - a[1], b[0] - a[0]); }, two = tips.size === 2, was = two && lean(); tips.set(e.pointerId, [e.clientX, e.clientY]); if (two) { const p = pose(); setPose({ ...p, from: p.from - wrap(lean() - was) }); wake(); } });      // two fingers turned: the map turns with them
-  canvas.addEventListener('keydown', e => { if (mode !== 'map' || e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Escape' && !$('card').hidden) closeCard(); if (!MOVE[e.key]) return; still(); clearTimeout(keys.last?.[e.key]); keys.add(e.key); wake(); e.preventDefault(); });
+  canvas.addEventListener('keydown', e => { if (mode !== 'map' || e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Escape' && !$('panel').hidden) shut(); if (!MOVE[e.key]) return; still(); clearTimeout(keys.last?.[e.key]); keys.add(e.key); wake(); e.preventDefault(); });
   addEventListener('keyup', e => { if (keys.has(e.key)) (keys.last ??= {})[e.key] = setTimeout(() => keys.delete(e.key), 90); }); addEventListener('blur', () => keys.clear()); canvas.addEventListener('blur', () => keys.clear());      // a short tap still moves the map a step
-  for (const s of document.querySelectorAll('.hour')) s.onchange = () => { setHour(s.value); canvas.focus({ preventScroll: true }); };
-  driveUi(); windows(); atlasUi();
+  driveUi(); windows();
 }
+const HOURS = [['dawn', 'Early'], ['morning', 'Morning'], ['noon', 'Noon'], ['afternoon', 'Afternoon'], ['golden', 'Sunset'], ['night', 'Night'], ['overcast', 'Cloudy'], ['rain', 'After rain']]; let hour = 'dawn';
+const home = () => { shut(); flyTo({ ...HOME(), d: 900, el: 40 * deg }); };
+function enter() { const w = $('welcome'); if (!w || w.inert) return; w.classList.add('off'); w.inert = true; setTimeout(() => w.remove(), 600); $('top').hidden = false; $('map-ui').hidden = mode === 'drive'; }      // the opening makes way
 // a new hour needs a new sky picture, so the view dips to dark while it is drawn
 function setHour(name) {
-  for (const s of document.querySelectorAll('.hour')) s.value = name; canvas.style.opacity = 0; wake();
+  hour = name; choices(); canvas.style.opacity = 0; wake();
   setTimeout(() => { day(name); wake(); const back = setInterval(() => { wake(); if (!skyBusy()) { clearInterval(back); canvas.style.opacity = 1; } }, 40); }, calm.matches ? 0 : 360);
 }
 
-// ---------- the panel with the places, the windows over the picture, and the large map
-function openList(on) {
-  $('places').hidden = !on; $('panel').classList.toggle('open', on); $('list-open').setAttribute('aria-expanded', on); $('list-open').setAttribute('aria-label', on ? 'Close the list of places' : 'List of places'); frameView();
-  if (on) { $('list-from').textContent = `Straight distances from ${driven ? 'your vehicle' : 'the start by the church'}`; const [x, z] = from(); for (const b of $('place-list').querySelectorAll('button')) { const [a, c] = at(...PLACES.find(p => p.id === b.dataset.id).at); b.children[1].textContent = span(Math.hypot(a - x, c - z)); } }
-}
-function sheet() {                                         // on a phone it is pulled up and down with a finger, or tapped
-  const panel = $('panel'); let from = null; const end = e => { if (!from) return; const by = e.clientY - from.y, moved = from.moved; from = null; panel.style.height = panel.style.transition = ''; if (e.type !== 'pointerup') return; if (!moved) { if (e.target.id === 'grab') $('card').hidden ? openList($('places').hidden) : closeCard(); return; } if (!$('card').hidden) { if (by > 40) closeCard(); } else if (Math.abs(by) > 30) openList(by < 0); };
-  for (const part of ['grab', 'search']) { $(part).addEventListener('pointerdown', e => { if (!beside() && e.isPrimary) from = { y: e.clientY, h: panel.offsetHeight, moved: false }; }); $(part).addEventListener('pointermove', e => { if (!from || !e.buttons) return; const by = e.clientY - from.y; if (!from.moved && Math.abs(by) < 8) return; if (!from.moved) { from.moved = true; e.currentTarget.setPointerCapture(e.pointerId); if ($('card').hidden) $('places').hidden = false; panel.style.transition = 'none'; } panel.style.height = clamp(from.h - by, 72, innerHeight * .9) + 'px'; }); for (const n of ['pointerup', 'pointercancel']) $(part).addEventListener(n, end); }
-  const v = window.visualViewport; v?.addEventListener('resize', () => { if (v.scale < 1.05) panel.style.setProperty('--kb', Math.max(0, innerHeight - v.height) + 'px'); });       // the keyboard of the phone
+// ---------- the sheet of a phone, and the windows over the picture
+function sheet() {                                         // pulled down with a finger, or tapped, it closes
+  const panel = $('panel'), grab = $('grab'); let y = null; grab.addEventListener('pointerdown', e => { y = e.clientY; grab.setPointerCapture(e.pointerId); }); grab.addEventListener('pointermove', e => { if (y !== null) panel.style.transform = `translateY(${Math.max(0, e.clientY - y)}px)`; });
+  for (const n of ['pointerup', 'pointercancel']) grab.addEventListener(n, e => { if (y === null) return; const by = e.clientY - y; y = null; panel.style.transform = ''; if (n === 'pointerup' && (by > 40 || Math.abs(by) < 6)) shut(); });
 }
 let halt = 0, by = touch ? 'touch' : 'keys';                // halt: how many windows are open; by: what the player drives with, for the help
-const HELP = { touch: '<b>Hold Gas</b> to go, slide a thumb on the arrows to steer. Tap the small map to choose a place.', keys: '<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows drive, <kbd>M</kbd> opens the map. All keys are in the menu.', pad: '<kbd>RT</kbd> go, <kbd>LT</kbd> brake, left stick steers. <kbd>Start</kbd> opens the menu.' };
+const HELP = { touch: 'Hold <b>Go</b> to ride. Slide a thumb on the arrows to steer.', keys: '<kbd>↑</kbd><kbd>←</kbd><kbd>→</kbd> to ride, <kbd>↓</kbd> to stop.', pad: '<kbd>RT</kbd> go, <kbd>LT</kbd> brake, left stick steers.' };
 function show(id) {                                         // the browser keeps the focus inside, closes on Escape and gives the focus back
-  if ($(id).open) return; if (id === 'keys') for (const s of $('keys').querySelectorAll('section')) s.classList.toggle('first', s.dataset.for === (mode === 'map' ? 'map' : by)); if (id === 'menu') { choices(); $('way-end').hidden = !goal; }
+  if ($(id).open) return; if (id === 'keys') for (const s of $('keys').querySelectorAll('section')) s.classList.toggle('first', s.dataset.for === (mode === 'map' ? 'map' : by)); if (id === 'menu') choices();
   if (!halt++ && mode === 'drive') { unlook(); horn = 0; for (const k in input) input[k] = 0; stopSound(); } $(id).showModal(); $(id).scrollTop = 0; wake();
 }
 const closeAll = () => { for (const d of [...document.querySelectorAll('dialog[open]')].reverse()) d.close(); };
 function windows() {
   for (const d of document.querySelectorAll('dialog')) { d.addEventListener('close', () => { if (!--halt && mode === 'drive') startSound(); wake(); }); d.addEventListener('click', e => { const r = d.getBoundingClientRect(); if (e.target.closest('.shut') || e.target === d && e.detail && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close(); }); }
-  const opens = (list, f) => { for (const b of list) b.onclick = e => { if (mode === 'drive' && !halt && e.detail) canvas.focus({ preventScroll: true }); f(); }; }, all = s => document.querySelectorAll(s);       // after a click the keys go back to the vehicle, not to the button
-  opens([$('more-open')], () => show('more')); opens([$('menu-open')], () => show('menu')); opens([$('mini-open'), $('atlas-open')], openAtlas); opens(all('.keys-open'), () => { closeAll(); show('keys'); }); opens(all('.about-open'), () => { closeAll(); show('about'); }); $('about-close').onclick = () => $('about').close();
-  for (const b of all('.full')) { b.hidden = !document.fullscreenEnabled; b.onclick = () => { closeAll(); (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); }; } document.addEventListener('fullscreenchange', () => { for (const b of all('.full')) b.textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; });
+  const opens = (list, f) => { for (const b of list) b.onclick = e => { if (mode === 'drive' && !halt && e.detail) canvas.focus({ preventScroll: true }); f(); }; };       // after a click the keys go back to the vehicle, not to the button
+  opens([$('menu-open')], () => show('menu')); opens([$('keys-open')], () => { closeAll(); show('keys'); }); opens([$('about-open')], () => { closeAll(); show('about'); }); $('about-close').onclick = () => $('about').close();
+  const full = $('full'); full.hidden = !document.fullscreenEnabled; full.onclick = () => { closeAll(); (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); }; document.addEventListener('fullscreenchange', () => { full.textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; });
   addEventListener('pointerdown', e => { by = e.pointerType === 'touch' ? 'touch' : by === 'touch' ? 'keys' : by; }, true); addEventListener('keydown', e => { if (e.target.tagName !== 'INPUT') by = 'keys'; }, true); addEventListener('gamepadconnected', () => { by = 'pad'; });
 }
-const atlas = { x: 0, z: 0, k: .4, on: false, hits: [], due: 0 };
-const drawSoon = () => { if (atlas.on && !atlas.due) atlas.due = requestAnimationFrame(() => {
-  atlas.due = 0; if (!atlas.on) return; const cv = $('atlas-map'), w = innerWidth, h = innerHeight, ratio = Math.min(devicePixelRatio || 1, 2), W2 = Math.round(w * ratio), H2 = Math.round(h * ratio), t = performance.now(); if (cv.width !== W2 || cv.height !== H2) { cv.width = W2; cv.height = H2; }
-  atlas.x = clamp(atlas.x, EDGE[0], EDGE[2]); atlas.z = clamp(atlas.z, EDGE[1], EDGE[3]); const open = !$('card').hidden; atlas.hits = drawAtlas(cv.getContext('2d'), w, h, ratio, atlas, car, open ? trial : way, open ? { x: spot.x, z: spot.z, name: spot.name, p: spot.look } : goal, ['panel', 'atlas-tools', 'credit'].map(boxOf)); atlas.ms = performance.now() - t;
-}); };
-function atlasTo(x, z) {                                    // to the place, with the way there from the vehicle in the free part of the screen
-  if (trial) { const side = beside(); atlas.k = clamp(Math.min((innerWidth - (side ? 440 : 150)) / Math.abs(x - car.x), innerHeight * (side ? .7 : .3) / Math.abs(z - car.z)), .02, .8); x = (x + car.x) / 2; z = (z + car.z) / 2; } else atlas.k = Math.max(atlas.k, .45);
-  atlas.x = x; atlas.z = z; if (!beside()) { atlas.z += innerHeight * .21 / atlas.k; if (trial) atlas.x += 28 / atlas.k; } else atlas.x -= 170 / atlas.k; drawSoon(); }
-function openAtlas() {                                      // the panel with the search and the places moves over to it, and back afterwards
-  if (mode !== 'drive' || atlas.on) return; if ($('menu').open) $('menu').close(); show('atlas'); atlas.on = true; openList(false); $('atlas').append($('find-ui')); atlas.x = car.x; atlas.z = car.z; atlas.k = .7;
-  if (goal && way) { const r = Math.max(Math.abs(goal.x - car.x), Math.abs(goal.z - car.z), 150); atlas.x = (car.x + goal.x) / 2; atlas.z = (car.z + goal.z) / 2; atlas.k = clamp(Math.min(innerWidth, innerHeight) * .4 / r, .03, .8); } $('atlas-map').focus({ preventScroll: true }); drawSoon();
-}
-function atlasUi() {
-  const cv = $('atlas-map'), tips = new Map(), zoom = (f, X = innerWidth / 2, Y = innerHeight / 2) => { const k = clamp(atlas.k * f, .018, 3); atlas.x += (X - innerWidth / 2) * (1 / atlas.k - 1 / k); atlas.z += (Y - innerHeight / 2) * (1 / atlas.k - 1 / k); atlas.k = k; drawSoon(); }; let moved = 0;
-  $('atlas').addEventListener('close', () => { atlas.on = false; $('map-ui').insertBefore($('find-ui'), $('tools')); closeCard(); openList(false); }); $('atlas-close').onclick = () => $('atlas').close(); $('atlas-in').onclick = () => zoom(1.7); $('atlas-out').onclick = () => zoom(1 / 1.7); $('atlas-me').onclick = () => { closeCard(); atlas.x = car.x; atlas.z = car.z; atlas.k = Math.max(atlas.k, .4); drawSoon(); };
-  cv.addEventListener('pointerdown', e => { if (!tips.size) moved = 0; tips.set(e.pointerId, [e.clientX, e.clientY]); cv.setPointerCapture(e.pointerId); }); for (const n of ['pointercancel', 'lostpointercapture']) cv.addEventListener(n, e => tips.delete(e.pointerId));
-  cv.addEventListener('pointermove', e => { const a = tips.get(e.pointerId); if (!a) return; const b = [e.clientX, e.clientY], other = [...tips].find(q => q[0] !== e.pointerId)?.[1]; moved += Math.hypot(b[0] - a[0], b[1] - a[1]); if (moved < 5) return; if (other) zoom(Math.hypot(b[0] - other[0], b[1] - other[1]) / (Math.hypot(a[0] - other[0], a[1] - other[1]) || 1), other[0], other[1]); else { atlas.x -= (b[0] - a[0]) / atlas.k; atlas.z -= (b[1] - a[1]) / atlas.k; drawSoon(); } tips.set(e.pointerId, b); });
-  cv.addEventListener('pointerup', e => { if (moved >= 5 || tips.size !== 1) return; const X = e.clientX, Y = e.clientY, near = atlas.hits.map(q => [Math.hypot(q.x - X, q.y - Y), q.p]).sort((a, b) => a[0] - b[0])[0]; if (near?.[0] < 22) showPlace(near[1]); else { const x = atlas.x + (X - innerWidth / 2) / atlas.k, z = atlas.z + (Y - innerHeight / 2) / atlas.k; if (x > W.x0 && x < W.x1 && z > W.z0 && z < W.z1) showSpot(x, z, false); } });
-  cv.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * (e.deltaMode ? 30 : 1) * .0022), e.clientX, e.clientY); }, { passive: false });
-  $('atlas').addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return; if (e.code === 'KeyM') return $('atlas').close(); if (e.target !== cv || !MOVE[e.key]) return; e.preventDefault(); const [i, s] = MOVE[e.key]; if (i === 2) zoom(s < 0 ? 1.4 : 1 / 1.4); else if (i < 2) { atlas[i ? 'z' : 'x'] += (i ? -s : s) * 90 / atlas.k; drawSoon(); } });
-}
-const padWas = {}; function padKeys() {                     // what the controller does with the menus; the driving itself is in js/drive.js
+const padWas = {}; function padKeys() {                     // what the controller does with the menus and on the map; the driving itself is in js/drive.js
   let p; try { p = [...navigator.getGamepads()].find(q => q?.connected); } catch {} if (!p) return; const [a, b, start, up, down, left, right] = [0, 1, 9, 12, 13, 14, 15].map(i => { const on = !!p.buttons[i]?.pressed, hit = on && !padWas[i]; padWas[i] = on; return hit; }), box = [...document.querySelectorAll('dialog[open]')].at(-1), e = document.activeElement;
-  if (!box) { if (start) show('menu'); else if (up) openAtlas(); return; } if (start || b) return box.close(); if (a) return e.click(); if (e.tagName === 'SELECT' && (left || right)) { e.selectedIndex = clamp(e.selectedIndex + (right ? 1 : -1), 0, e.options.length - 1); return e.dispatchEvent(new Event('change')); }
-  if (up || down || left || right) { const all = [...box.querySelectorAll('button, select, input, a')].filter(q => q.getClientRects().length); all.at((all.indexOf(e) + (down || right ? 1 : -1)) % all.length)?.focus({ focusVisible: true }); }
+  const onMap = mode === 'map' && !box; if (start) return box ? box.close() : $('top').hidden || show('menu'); if (!box && !onMap) { if (up) leaveDrive(); return; } if (b) return box ? box.close() : $('panel').hidden ? toStreet() : shut(); if (a) return e.click();
+  if (up || down || left || right) { const all = [...(box || document).querySelectorAll('button, a, summary')].filter(q => q.checkVisibility({ visibilityProperty: true }) && !q.disabled); all.at((all.indexOf(e) + (down || right ? 1 : -1)) % all.length)?.focus({ focusVisible: true }); }
 }
 
 // ---------- drive mode
@@ -319,11 +306,32 @@ function stop(x, z, look) {
 }
 function startDrive(x, z, look, want) {
   const r = stop(x, z, look), again = mode === 'drive'; if (!r) return; if (look && look.at) { const [a, b] = at(...look.at); want = Math.atan2(a - r.x, -(b - r.z)); } if (!place(r.x, r.z, want)) return;
-  closeAll(); closeCard(); still(); keys.clear(); mode = 'drive'; driven = true; lead(null); if (again) clearTraffic(); frameView(); controls.enabled = false; car.body.visible = true; car.travelled = 0; U.uSel.value = -1; Object.keys(input).forEach(k => input[k] = 0); view.tilt = 0; view.yaw = look && Math.hypot(x - car.x, z - car.z) > 8 ? wrap(Math.atan2(x - car.x, car.z - z) - car.h) : 0; tipTill = 0; blend = calm.matches || again ? null : { t: 0, p: camera.position.clone(), look: controls.target.clone() }; if (!blend) { U.uMap.value = 0; slid.fill(0); offset(0); }
+  enter(); closeAll(); closeCard(); setGroup(null); panel(null); still(); keys.clear(); mode = 'drive'; driven = true; lead(null); ride(false); if (me) { unmark(me); me = null; } layer(); if (again) clearTraffic(); frameView(); controls.enabled = false; car.body.visible = true; car.travelled = 0; U.uSel.value = -1; Object.keys(input).forEach(k => input[k] = 0); view.tilt = 0; view.yaw = look && Math.hypot(x - car.x, z - car.z) > 8 ? wrap(Math.atan2(x - car.x, car.z - z) - car.h) : 0; tipTill = 0; blend = calm.matches || again ? null : { t: 0, p: camera.position.clone(), look: controls.target.clone() }; if (!blend) { U.uMap.value = 0; slid.fill(0); offset(0); }
   for (const a of [view.yaw, view.yaw / 2, 0]) { view.yaw = a; view.fresh = true; follow(camera, 0); if (Math.hypot(view.p.x - car.x, view.p.z - car.z) > 3) break; } view.fresh = true;      // it looks at the landmark; with a house right behind the camera has no room, so then less far aside, or ahead
-  fillTraffic(car, wanted(car, LITE, busy())); updatePaint(car.x, car.z, true); $('map-ui').hidden = true; $('drive-ui').hidden = false; tipTill = 0; startSound(); resize(); canvas.focus({ preventScroll: true });
+  fillTraffic(car, wanted(car, LITE, busy())); updatePaint(car.x, car.z, true); $('map-ui').hidden = true; $('drive-ui').hidden = false; tipTill = 0; startSound(); resize(); canvas.focus({ preventScroll: true }); met = null; metTill = 0; if (look?.group) meet(look, performance.now() + 1000);
 }
-function leaveDrive() { closeAll(); lead(null); unlook(); mode = 'map'; stopSound(); clearTraffic(); horn = 0; frameView(); controls.enabled = true; car.body.visible = false; blend = null; $('drive-ui').hidden = true; $('map-ui').hidden = false; if (calm.matches) camera.fov = 45; controls.target.copy(view.look); flyTo({ x: car.x, z: car.z, d: 300, el: 38 * deg }, 2600, { low: true }); if (!flight) { U.uMap.value = 1; updatePaint(car.x, car.z, true); } $('drive-start').focus({ preventScroll: true }); }
+function leaveDrive() {                                     // up over the vehicle, which waits there; so does the way it was on
+  if (mode !== 'drive') return; closeAll(); driver = ferry; ride(false); unlook(); mode = 'map'; stopSound(); clearTraffic(); horn = 0; for (const k in input) input[k] = 0; frameView(); controls.enabled = true; car.body.visible = false; blend = null; $('drive-ui').hidden = true; $('map-ui').hidden = false; layer(); me = mark('l-place', 'You are here', car.x, car.z, 3, -1.5, toStreet); me.me = true; me.el.classList.add('me'); trace(); if (calm.matches) camera.fov = 45; controls.target.copy(view.look); flyTo({ x: car.x, z: car.z, d: 300, el: 38 * deg }, 2600, { low: true }); if (!flight) { U.uMap.value = 1; updatePaint(car.x, car.z, true); } canvas.focus({ preventScroll: true });
+}
+let me = null, driver = false; const layer = () => { document.body.dataset.layer = mode === 'drive' ? 'street' : 'map'; $('to-map').setAttribute('aria-pressed', mode === 'map'); $('to-street').setAttribute('aria-pressed', mode === 'drive'); };
+function toStreet() {                                       // down to the place on the card, back to the vehicle when it is in view, or to the street under the middle of the map
+  if (mode === 'drive') return; if (!$('card').hidden && !$('card-drive').hidden) return $('card-drive').click(); const p = pose(), back = driven && Math.hypot(p.x - car.x, p.z - car.z) < Math.max(80, p.d * .35), to = back && goal, [x, z, , h] = back ? [car.x, car.z, , car.h] : barangayAt(p.x, p.z) && nearestRoad(p.x, p.z, 1500, 7) ? [p.x, p.z, , p.from + Math.PI] : DRIVE_FROM;
+  const land = () => { startDrive(x, z, null, h); if (to) { lead({ ...to, look: to.p }); if (goal && driver) ride(true); } }; if (p.d > 1000 || Math.hypot(p.x - x, p.z - z) > 600) flyTo({ x, z, d: 420, el: 32 * deg }, 1500, { end: land }); else land();
+}
+// ---------- the one who drives: follows the way on the right-hand side, slows for corners, stops behind others, and gives way the moment the player touches anything
+let ferry = false, parking = false, waiting = 0, stuck = 0, best = [null, 0, 0]; const mine = () => { if (ferry || parking) { ride(false); tip('You drive now.', 2.5); } };
+function ride(on) { if (ferry || parking) for (const k in input) input[k] = 0; ferry = on; parking = false; waiting = stuck = 0; $('ferry').textContent = on ? 'I will drive' : 'Drive me there'; if (on) { taught = true; tip('Sit back. The driver takes you there.', 5); } }
+function chauffeur() {
+  if (!ferry && !parking) return; if (Math.abs(pad.gas) > .2 || Math.abs(pad.steer) > .2) return mine(); const v = car.speed; input.hand = input.up = input.down = input.left = input.right = 0;
+  if (parking) { if (v > .5) input.down = 1; else ride(false); return; } if (!way) return ride(false);
+  if (best[0] !== way || way.L - way.at < best[1] - 1) best = [way, way.L - way.at, 0]; else if (++best[2] > 900) { const [x, z, dx, dz] = point(way, Math.min(way.L, way.at + 6)); best = [null, 0, 0]; stuck = 0; if (place(x, z, Math.atan2(dx, -dz))) view.fresh = true; return; }      // fifteen seconds without getting nearer: set down again a little farther on
+  const wide = car.ride === 'jeepney' ? 2 : 1.5, ahead = Math.min(way.L, way.at + 3.5 + Math.abs(v) * .7), [x, z, dx, dz] = point(way, ahead), hw = car.road?.way.hw || 3, off = way.L - way.at < 8 ? 0 : clamp(Math.min(hw * .42, hw - wide), 0, 1.7) * (car.road?.way.one ? .4 : 1), X = x - dz * off, Z = z + dx * off, e = wrap(Math.atan2(X - car.x, car.z - Z) - car.h);
+  let top = Math.hypot(car.x, car.z) < 1500 ? 8 : 13; for (const s of [6, 14, 24, 36]) { const [, , a, b] = point(way, Math.min(way.L, way.at + s)), bend = Math.abs(wrap(Math.atan2(a, -b) - car.h)); top = Math.min(top, Math.sqrt((3.2 / (1 + bend * 1.6)) ** 2 + Math.max(0, s - 5) * 2.6 + (bend < .25 ? 1e3 : 0))); }
+  const S = Math.sin(car.h), C = Math.cos(car.h); let gap = 1e9; for (const g of agents) { const f = (g.x - car.x) * S - (g.z - car.z) * C, r = (g.x - car.x) * C + (g.z - car.z) * S; if (f > 0 && f < 26 && Math.abs(r - Math.sin(e) * f * .6) < wide) gap = Math.min(gap, f - g.kind.L / 2 - 3.2); }
+  waiting = gap < 2 ? waiting + 1 : 0; if (waiting < 300) top = Math.min(top, Math.max(0, gap - 1) * .55); else if (waiting > 420) waiting = 0;      // after five seconds behind something that does not move it squeezes past
+  stuck = stuck < 0 ? stuck + 1 : top > .5 && Math.abs(v) < .4 ? stuck + 1 : 0; if (stuck > 90) stuck = -110; if (stuck < 0) { input.down = .7; input.left = e > 0 ? 1 : 0; input.right = e > 0 ? 0 : 1; return; }      // against a wall in a tight bend: back a little with the wheel the other way
+  top = Math.max(top / (1 + Math.abs(e) * 1.6), top > .5 ? 1.8 : 0); input.left = clamp(-e * 2.6, 0, 1); input.right = clamp(e * 2.6, 0, 1); input.up = v < top ? clamp((top - v) * .8, .25, 1) : 0; input.down = v > top + .8 && v > .4 ? clamp((v - top) * .4, .2, 1) : 0;
+}
 const busy = () => AIR.uNight.value > .5 ? .45 : NOW.wet > .5 ? .7 : NOW.el > 55 ? .75 : 1;   // fewer vehicles at midday, in rain and at night
 let horn = 0, around = { road: 'asphalt', trees: 0, night: 0, rain: 0, bell: 1e4, others: [] }; const quiet = () => $('sound').setAttribute('aria-checked', !mute());
 function hear(dt) {                                        // what the ears need to know, looked up a few times a second
@@ -332,38 +340,47 @@ function hear(dt) {                                        // what the ears need
 }
 const toRoad = () => { closeAll(); place(car.x, car.z, car.h); }, nextView = () => sit((seat() + 1) % VIEWS.length),
   takeRide = name => { choose(name); choices(); }, nextRide = () => takeRide(rides[(rides.indexOf(car.ride) + 1) % rides.length]),
-  choices = () => { for (const b of $('ride').children) b.setAttribute('aria-pressed', b.dataset.v === car.ride); for (const b of $('cam').children) b.setAttribute('aria-pressed', +b.dataset.v === seat()); };
+  choices = () => { for (const b of $('ride').children) b.setAttribute('aria-pressed', b.dataset.v === car.ride); for (const b of $('cam').children) b.setAttribute('aria-pressed', +b.dataset.v === seat()); for (const b of $('hours').children) b.setAttribute('aria-pressed', b.dataset.v === hour); };
 function driveUi() {
-  const pick = (id, list, f) => $(id).append(...list.map(([v, name]) => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: name, onclick: () => f(v) }); b.dataset.v = v; return b; })); pick('ride', rides.map(n => [n, n[0].toUpperCase() + n.slice(1)]), takeRide); pick('cam', VIEWS.map((n, i) => [i, n]), sit);
+  const pick = (id, list, f) => $(id).append(...list.map(([v, name]) => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: name, onclick: () => f(v) }); b.dataset.v = v; return b; })); pick('ride', rides.map(n => [n, n[0].toUpperCase() + n.slice(1)]), takeRide); pick('cam', VIEWS.map((n, i) => [i, n]), sit); pick('hours', HOURS, setHour);
   document.addEventListener('visibilitychange', () => { if (mode === 'drive') document.hidden || halt ? stopSound() : startSound(); }); $('sound').onclick = quiet;
-  $('reset').onclick = toRoad; $('leave').onclick = leaveDrive; $('way-end').onclick = () => { closeAll(); lead(null); };
-  addEventListener('keydown', e => { if (mode !== 'drive' || halt || e.ctrlKey || e.metaKey || e.altKey) return; const k = KEYS[e.code]; if (k) { if (k === 'hand' && e.target.tagName === 'BUTTON') return; input[k] = 1; e.preventDefault(); } else if (e.repeat) return; else if (e.code === 'KeyH') document.body.classList.toggle('clean'); else if (e.code === 'KeyE') horn = 1; else if (e.code === 'KeyM') openAtlas(); else if (e.code === 'KeyN') { quiet(); tip($('sound').ariaChecked === 'true' ? 'Sound on' : 'Sound off', 1.5); } else if (e.code === 'KeyT') { const s = document.querySelector('.hour'); setHour(s.options[(s.selectedIndex + 1) % s.options.length].value); } else if (e.code === 'KeyV') nextRide(); else if (e.code === 'KeyC') nextView(); else if (e.code === 'KeyR') toRoad(); else if (e.code === 'Escape') { if (free) unlook(); else if (performance.now() - freed > 500) leaveDrive(); } });
+  $('reset').onclick = toRoad; $('way-end').onclick = () => { ride(false); lead(null); canvas.focus({ preventScroll: true }); }; $('ferry').onclick = () => { ride(!ferry); if (!ferry) { taught = false; tipTill = 0; } canvas.focus({ preventScroll: true }); };
+  addEventListener('keydown', e => { if (mode === 'map' && !halt && !$('top').hidden && e.code === 'KeyM' && e.target.tagName !== 'INPUT' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) return toStreet(); if (mode !== 'drive' || halt || e.ctrlKey || e.metaKey || e.altKey) return; const k = KEYS[e.code]; if (k) { if (k === 'hand' && e.target.tagName === 'BUTTON') return; if (k !== 'back') mine(); input[k] = 1; e.preventDefault(); } else if (e.repeat) return; else if (e.code === 'KeyH') document.body.classList.toggle('clean'); else if (e.code === 'KeyE') horn = 1; else if (e.code === 'KeyM') leaveDrive(); else if (e.code === 'KeyN') { quiet(); tip($('sound').ariaChecked === 'true' ? 'Sound on' : 'Sound off', 1.5); } else if (e.code === 'KeyT') { setHour(HOURS[(HOURS.findIndex(h => h[0] === hour) + 1) % HOURS.length][0]); } else if (e.code === 'KeyV') nextRide(); else if (e.code === 'KeyC') nextView(); else if (e.code === 'KeyR') toRoad(); else if (e.code === 'Escape') { if (free) unlook(); else if (performance.now() - freed > 500) leaveDrive(); } });
   addEventListener('keyup', e => { const k = KEYS[e.code]; if (k) input[k] = 0; if (e.code === 'KeyE') horn = 0; }); addEventListener('blur', () => { unlook(); horn = 0; for (const k in input) input[k] = 0; });
   pad.press = what => ({ ride: nextRide, view: nextView, road: toRoad })[what]?.(); const wheel = $('steer'), aim = e => { const r = wheel.getBoundingClientRect(), x = e ? clamp((e.clientX - r.left - r.width / 2) / (r.width / 2 - 20), -1, 1) : 0, v = Math.sign(x) * (Math.max(0, Math.abs(x) - .06) / .94) ** 1.5; input.left = Math.max(0, -v); input.right = Math.max(0, v); wheel.style.setProperty('--x', x); };       // soft in the middle, full lock at the ends
-  wheel.addEventListener('pointerdown', e => { e.preventDefault(); wheel.setPointerCapture(e.pointerId); aim(e); }); wheel.addEventListener('pointermove', e => { if (wheel.hasPointerCapture(e.pointerId)) aim(e); }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) wheel.addEventListener(n, () => aim()); wheel.addEventListener('contextmenu', e => e.preventDefault());
-  for (const b of $('pads').querySelectorAll('button')) { const k = b.dataset.k, set = v => { input[k] = v; b.classList.toggle('held', !!v); }; b.addEventListener('pointerdown', e => { e.preventDefault(); set(1); b.setPointerCapture(e.pointerId); }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(n, () => set(0)); b.addEventListener('contextmenu', e => e.preventDefault()); }
+  wheel.addEventListener('pointerdown', e => { e.preventDefault(); mine(); wheel.setPointerCapture(e.pointerId); aim(e); }); wheel.addEventListener('pointermove', e => { if (wheel.hasPointerCapture(e.pointerId)) aim(e); }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) wheel.addEventListener(n, () => aim()); wheel.addEventListener('contextmenu', e => e.preventDefault());
+  for (const b of $('pads').querySelectorAll('button')) { const k = b.dataset.k, set = v => { input[k] = v; b.classList.toggle('held', !!v); }; b.addEventListener('pointerdown', e => { e.preventDefault(); mine(); set(1); b.setPointerCapture(e.pointerId); }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(n, () => set(0)); b.addEventListener('contextmenu', e => e.preventDefault()); }
 }
 const shown = {}, text = (id, v) => { if (shown[id] !== v) { shown[id] = v; $(id).textContent = v; } }; let miniAt = 0, miniN = 0, miniR = 300, lostAt = 0, backAt = 0, foundAt = 0, there = 0; const note = html => { if (shown.help !== html) { shown.help = html; $('help').innerHTML = html; } };       // miniN: the pixels of the small map, 0 when they have to be looked up; there: until when it says that one has arrived
 function hud(now) {
   text('kph', String(Math.round(Math.abs(car.speed) * 3.6))); text('unit', car.speed < -.4 ? 'km/h back' : 'km/h'); if (car.aid) { tip(car.aid === 1 ? 'Stuck: backing out by itself.' : 'Stuck: put back on the road.', 3); car.aid = 0; } if (now - miniAt < 80 || halt) return; miniAt = now;
   if (now > tipTill) { if (!taught) note(HELP[by]); taught ||= car.travelled > 20; $('help').classList.toggle('off', taught); }
-  const r = car.road, id = barangayAt(car.x, car.z); text('street', r && r.d < r.way.hw + 5 ? roadName(r.way) : 'Off the road'); text('where', id ? `Barangay ${W.barangays[id - 1].name}` : car.x < W.x0 + 45 || car.x > W.x1 - 45 || car.z < W.z0 + 45 || car.z > W.z1 - 45 ? 'Edge of the map' : 'Outside Tayabas City'); guide(now);
+  const r = car.road, id = barangayAt(car.x, car.z); const area = id ? `Barangay ${W.barangays[id - 1].name}` : car.x < W.x0 + 45 || car.x > W.x1 - 45 || car.z < W.z0 + 45 || car.z > W.z1 - 45 ? 'Edge of the map' : 'Outside Tayabas City', road = r && r.d < r.way.hw + 5 && r.way.name; text('street', road || area); text('where', road ? area : ''); guide(now); greet(now);
   const cv = $('mini'); if (!miniN) { miniR = 130 + .8 * (cv.clientWidth || 150); miniN = Math.round((cv.clientWidth || 150) * Math.min(devicePixelRatio || 1, 2.5)); cv.width = cv.height = miniN; } drawMini(cv.getContext('2d'), miniN, car, way, goal, miniR);
 }
 // ---------- the way to a place
 const ARROW = { on: 'M12 21V4M6 10l6-6 6 6', turn: 'M7 21v-8a4 4 0 0 1 4-4h8M14 4l5 5-5 5', back: 'M7 21V9.5a5 5 0 0 1 10 0V17M12.5 12.5L17 17l4.5-4.5', end: 'M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 10h.01', ok: 'M4 12.5l5.5 5.5L20 7' };
+// its name, large, when one comes to a landmark
+let met = null, metTill = 0; const meet = (p, now) => { met = p; metTill = now + 6000; $('here').children[0].textContent = p.short; $('here').children[1].textContent = p.group[1]; $('here').classList.add('on'); };
+function greet(now) {
+  if (now > metTill) $('here').classList.remove('on'); if (frame % 5 || there || car.travelled < 15) return; let best = null, least = 1; for (const p of PLACES) { const [x, z] = at(...p.at), d = Math.hypot(x - car.x, z - car.z) / clamp(p.d * .45, 26, 75); if (d < least) { least = d; best = p; } }
+  if (best && best !== met) meet(best, now);
+}
+// the way on the map from above: over the ground, and through the houses that stand before it
+const route = new Line2(new LineGeometry(), new LineMaterial({ color: '#ff6a3d', linewidth: 6, depthTest: false, transparent: true, toneMapped: false })); route.frustumCulled = route.visible = false; route.renderOrder = 50;
+function trace() { const w = mode === 'map' && (trial && driven ? trial : way); route.visible = !!w && w.s.length > 1; if (route.visible) { route.geometry.dispose(); route.geometry = new LineGeometry(); route.geometry.setPositions(w.x.flatMap((x, i) => [x, ground(x, w.z[i]) + 1.5, w.z[i]])); } wake(); }
 function lead(to) {                                         // to: { x, z, look, name }, or null for no way
-  const old = marks.findIndex(m => m.goal); if (old >= 0) marks.splice(old, 1)[0].el.remove(); goal = way = null; there = lostAt = backAt = 0; $('guide').hidden = true; if (!to) return;
+  const old = marks.findIndex(m => m.goal); if (old >= 0) marks.splice(old, 1)[0].el.remove(); goal = way = null; there = lostAt = backAt = 0; $('guide').hidden = true; $('guide').classList.remove('done'); trace(); if (!to) return;
   const s = stop(to.x, to.z, to.look); goal = { x: to.x, z: to.z, name: to.name, p: to.look, s }; if (!seek()) { lead(null); return tip('No street leads there.', 4); }
   const m = mark('l-place', goal.name, goal.x, goal.z, 12, -1); m.el.classList.add('goal'); m.goal = true; $('say').textContent = `The way to ${goal.name}: ${span(way.L)}`;
 }
-const seek = () => { foundAt = performance.now(); lostAt = 0; way = findWay(car.x, car.z, goal.s.x, goal.s.z, car.h); perf.way = performance.now() - foundAt; return way; };
+const seek = (now = performance.now()) => { const t = performance.now(); foundAt = now; lostAt = 0; way = findWay(car.x, car.z, goal.s.x, goal.s.z, car.h); perf.way = performance.now() - t; return way; };
 function guide(now) {
-  if (there) { if (now > there) { there = 0; $('guide').hidden = true; } return; } if (!way) return; keepUp(way, car.x, car.z); const left = way.L - way.at, sign = (d, flip, far, say) => { if (shown.arrow !== d + flip) { shown.arrow = d + flip; $('guide-arrow').firstElementChild.setAttribute('d', ARROW[d]); $('guide-arrow').style.transform = flip ? 'scaleX(-1)' : ''; } text('guide-far', far); text('guide-text', say); $('guide').hidden = false; };
-  if (left < 15 && way.off < 22) { const name = goal.name; lead(null); sign('ok', false, 'Arrived', name); there = now + 6000; $('say').textContent = `You have arrived: ${name}`; return; }
-  if (way.off < 30) lostAt = 0; else { lostAt ||= now; if (now - foundAt > 2000 && (now - lostAt > 1200 || way.off > 70)) seek(); }        // the player took another street: a new way from there
-  if (way.off > 30) return sign('on', false, span(way.off), 'to the nearest street'); const [, , dx, dz] = point(way, way.at + 5), t = way.turns.find(t => (t.e ?? t.s) > way.at - 3), wrong = dx * Math.sin(car.h) - dz * Math.cos(car.h) < -.5; if (!wrong) backAt = 0; else { backAt ||= now; if (car.speed > 2 && now - backAt > 2500 && now - foundAt > 2500) seek(); }        // who drives on gets a way that goes on
+  if (there) { if (now > there) { there = 0; $('guide').hidden = true; $('guide').classList.remove('done'); } return; } if (!way) return; keepUp(way, car.x, car.z); const left = way.L - way.at, sign = (d, flip, far, say) => { if (shown.arrow !== d + flip) { shown.arrow = d + flip; $('guide-arrow').firstElementChild.setAttribute('d', ARROW[d]); $('guide-arrow').style.transform = flip ? 'scaleX(-1)' : ''; } text('guide-far', far); text('guide-text', say); $('guide').hidden = false; };
+  if (left < 15 && way.off < 22) { const { name, p } = goal, was = ferry; lead(null); $('guide').classList.add('done'); sign('ok', false, 'Arrived', name); there = now + 6000; tipTill = 0; if (was) { ferry = false; parking = true; } if (p) { const [x, z] = at(...p.at); view.yaw = wrap(Math.atan2(x - car.x, car.z - z) - car.h); view.idle = 0; } $('say').textContent = `You have arrived: ${name}`; return; }
+  if (way.off < 30) lostAt = 0; else { lostAt ||= now; if (now - foundAt > 2000 && (now - lostAt > 1200 || way.off > 70)) seek(now); }        // the player took another street: a new way from there
+  if (way.off > 30) return sign('on', false, span(way.off), 'to the nearest street'); const [, , dx, dz] = point(way, way.at + 5), t = way.turns.find(t => (t.e ?? t.s) > way.at - 3), wrong = dx * Math.sin(car.h) - dz * Math.cos(car.h) < -.5; if (!wrong) backAt = 0; else { backAt ||= now; if (car.speed > 2 && now - backAt > 2500 && now - foundAt > 2500) seek(now); }        // who drives on gets a way that goes on
   if (wrong) sign('back', false, 'Turn round', goal.name); else if (t) { const u = Math.abs(t.a) > 2.6, side = t.a < 0 ? 'left' : 'right'; if (t.ring && way.at > t.s) sign('turn', false, span(Math.max(0, t.e - way.at)), t.name || 'Leave the roundabout'); else sign(t.ring && Math.abs(t.a) < .6 ? 'on' : u ? 'back' : 'turn', t.a < 0, span(t.s - way.at), t.ring ? `Roundabout${t.name ? `, ${t.name}` : ''}` : u ? 'Turn round' : t.soft ? `Keep ${side}${t.name ? `, ${t.name}` : ''}` : t.name || (t.a < 0 ? 'Left' : 'Right')); } else sign(left < 60 ? 'end' : 'on', false, span(left), goal.name);
 }
-export const inside = () => ({ atlas, openAtlas, closeAll, lead, get way() { return way; }, get goal() { return goal; },  busy: () => pending, day, draw: () => renderer.render(scene, camera), hold: h => { held = h; car.body.visible = !h && mode === 'drive'; }, LITE, renderer, scene, camera, controls, perf, pose, setPose, flyTo, startDrive, leaveDrive, terrain, city, nature });   // for tests and the console
+export const inside = () => ({ enter, openSet, shut, toStreet, ride, chauffeur, guide, SETS, setOf, get ferry() { return ferry; }, get hour() { return hour; }, route, closeAll, lead, get way() { return way; }, get goal() { return goal; },  busy: () => pending, day, draw: () => renderer.render(scene, camera), hold: h => { held = h; car.body.visible = !h && mode === 'drive'; }, LITE, renderer, scene, camera, controls, perf, pose, setPose, flyTo, startDrive, leaveDrive, terrain, city, nature });   // for tests and the console
 start().catch(e => { console.error(e); fail('Something went wrong while building the map.'); });

@@ -8,7 +8,7 @@ People from Tayabas should recognise the place. The real look of the town centre
 
 - Static site with ES modules and three.js 0.187.0 through the import map in `index.html`. No build step. Do not add a bundler or minify.
 - World frame in metres: `x` is east, `z` is south, `y` is up. `x = (lon - 121.5913) * 108021.95`, `z = -(lat - 14.0256) * 110638.86`. A vehicle with heading `h` faces `(sin h, -cos h)`.
-- `js/main.js` starts the page: map camera, labels, cards, menus and small map.
+- `js/main.js` starts the page: map camera, labels, cards, menus, small map, and the driver of "Ride there" (`chauffeur`). `#top` with the Map/Street switch stays in both views; `#map-ui` and `#drive-ui` belong to one each. The sets and the order of the walk are `group[0]` and `top` in `js/places.js`.
 - `js/world.js` has terrain and solid objects. `js/city.js` places buildings and landmarks. `js/roads.js` and `js/street.js` draw the streets.
 - `js/drive.js` has the physics and driving camera. `js/garage.js` has each vehicle's numbers. `js/nav.js` finds routes.
 - `js/sights-*.js` and `js/basilica.js` are the landmarks. `js/places.js` has their cards.
@@ -39,7 +39,7 @@ node tools/check_street.mjs <three folder>
 node tools/check_survey.mjs <three folder>
 ```
 
-`tools/check_*.js` run inside the page. Import one from the browser console while the site is served, for example `(await import('/tools/check_drive.js')).run()`.
+`tools/check_*.js` run inside the page. Import one from the browser console while the site is served, for example `(await import('/tools/check_drive.js')).run()`. After a change to the page or its menus run `check_nav.js` (desktop and phone sizes) and `check_map.js`; after a change to the driver `check_ride.js`.
 
 ## Rules
 
