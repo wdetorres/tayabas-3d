@@ -11,21 +11,25 @@ import { crossing } from './sights-patio.js';
 import { primark } from './sights-primark.js';
 import { rizalPark, oldHall, silungan, sanAgustin, sunYatSen, legaspi, palad } from './sights-lmtown2.js';
 import { malagonlong, puli, cityhall, labanan } from './sights-lmbridges.js';
-import { isabel, lakawan, ese, despedidas, princesa, gibanga, mate, bai } from './sights-lmspans.js';
+import { isabel, lakawan, ese, despedidas, princesa, gibanga, mate, bai, baawin, ubli, baguio, rio, malao, putol, asis, urbiztondo, anos, bend } from './sights-lmspans.js';
 import { cityroad } from './sights-lmroads.js';
 import { ermita, santuario, mortuario } from './sights-chapels.js';
 import { alitao, esplanade, mallari, callebudin } from './sights-river.js';
 import { themePark, kamayan, paraiso } from './sights-lmresorts.js';
-import { eastCentral, playground, schoolLane, market, sumilang, recto, hospital, alfamart, station, bakery, substation, pagasa, chapel } from './sights-k1.js';
+import { eastCentral, playground, schoolLane, sumilang, recto, hospital, alfamart, station, bakery, substation, pagasa, chapel } from './sights-k1.js';
+import { market } from './sights-mk.js';
 import { mainit, graceland, airsummit, candyfarm, terraces, cloudcap } from './sights-lmresorts2.js';
 import { luisPalad } from './sights-school.js';
 import { west, K2 } from './sights-k2.js';
+import { polito, cornerHouse } from './sights-po.js';
 import { iglesia, westOne, westThree, pttCorner, bdo, lucbanStalls, arches, funeralHouse, fronts } from './sights-k3.js';
+import { poblacionWest } from './sights-p1.js';
+import { eastFronts, eastPlaces } from './sights-p2.js';
 import { isOld, oldPlans, oldShell, oldDetails, HINTS, hinted, words } from './oldhouses.js';
 import { isSurveyed, surveyPlans, surveyShell, surveyDetails, surveyFine, hangs, initHouses } from './houses.js';
 import { Q } from './light.js';
 export const at = (lat, lon) => [(lon - LO) * KX, -(lat - LA) * KY];
-export const TAKEN = new Set([16909, 16910, 16915, 16918, 18111, 21188, 21189, 21190, 22164, 22190, 22206, 22241, 22315, 22322, 21204, 16801, 22640, 17419, 17420, 17421, 22318, 22316, 20720, 21215, 18051, 22034, 22002, 15830, 16965, 21165, 16946].concat(K2));   // buildings in the map data that a landmark model replaces
+export const TAKEN = new Set([16909, 16910, 16915, 16918, 18111, 21188, 21189, 21190, 22164, 22190, 22206, 22241, 22315, 22322, 21204, 16801, 22640, 17419, 17420, 17421, 22318, 22316, 20720, 21215, 18051, 22034, 22002, 15830, 16965, 21165, 16946, 21205, 22265].concat(K2));   // buildings in the map data that a landmark model replaces
 export const city = { group: new THREE.Group(), cells: new Map(), mat: null, far: null };
 
 // ---------- colours, with how often each one is seen
@@ -51,10 +55,12 @@ export function under(x, z, r = .3) {
     if (plans(b, i).some(U => U.sv ? hangs(U, hit) : U.walls.some(F => hit(F, Math.max(U.skirt || 0, U.porch || 0, Math.min(U.over || 0, F.free < 1.5 ? .4 : 9), ...(U.spec?.c || []).map(c => words(c).v[1])))))) return true; }
   return false;
 }
-// does a garden wall of the nearest house stand within r metres of this point?
+// does a garden wall stand within r metres of this point?
 export function fenced(x, z, r) {
-  const i = wall(x, z, false).i; if (i < 0 || i >= W.bld.length || TAKEN.has(i) || W.bld[i].gone) return false;
-  return plans(W.bld[i], i).some(U => U.sv && U.fences.some(([a, b, c, d, w]) => { const X = c - a, Z = d - b, t = clamp(((x - a) * X + (z - b) * Z) / (X * X + Z * Z), 0, 1); return Math.hypot(x - a - X * t, z - b - Z * t) < r + w; }));
+  const B = W.bldB, cell = B.cell(x, z); if (cell < 0) return false;
+  for (let k = B.start[cell]; k < B.start[cell + 1]; k++) { const i = B.items[k], b = W.bld[i], q = b?.rect; if (!b || !isSurveyed(i) || TAKEN.has(i) || b.gone || q && Math.hypot(x - q[0], z - q[1]) > Math.hypot(q[2], q[3]) + 9) continue;
+    if (plans(b, i).some(U => U.sv && U.fences.some(([a, b, c, d, w]) => { const X = c - a, Z = d - b, t = clamp(((x - a) * X + (z - b) * Z) / (X * X + Z * Z), 0, 1); return Math.hypot(x - a - X * t, z - b - Z * t) < r + w; }))) return true; }
+  return false;
 }
 // is there a door in the wall of the nearest house within r metres to the left or right of this point?
 export function atDoor(x, z, r) {
@@ -332,5 +338,5 @@ export function updateCity(cam, reach, budget = 6) {
   for (const [, c, part] of todo) { if (!work(c, part ? part.draw : shell, part ? part.mat : city.mat, end)) break; if (part) part.live.push(c); left--; if (performance.now() > end) break; }
   return left;
 }
-const SIGHTS = [basilica, crossing, casa, glorietta, rizalPark, oldHall, silungan, sanAgustin, sunYatSen, legaspi, palad, primark, ermita, santuario, mortuario, alitao, esplanade, mallari, callebudin, malagonlong, puli, cityhall, cityroad, labanan, isabel, lakawan, ese, despedidas, princesa, gibanga, mate, bai, themePark, kamayan, paraiso, mainit, graceland, airsummit, candyfarm, terraces, cloudcap, luisPalad, eastCentral, playground, schoolLane, market, sumilang, recto, hospital, alfamart, station, bakery, substation, pagasa, chapel, west, iglesia, westOne, westThree, pttCorner, bdo, lucbanStalls, arches, funeralHouse, fronts];   // each returns a group with its near and far versions
+const SIGHTS = [basilica, crossing, casa, glorietta, rizalPark, oldHall, silungan, sanAgustin, sunYatSen, legaspi, palad, primark, ermita, santuario, mortuario, alitao, esplanade, mallari, callebudin, malagonlong, puli, cityhall, cityroad, labanan, isabel, lakawan, ese, despedidas, princesa, gibanga, mate, bai, baawin, ubli, baguio, rio, malao, putol, asis, urbiztondo, anos, bend, themePark, kamayan, paraiso, mainit, graceland, airsummit, candyfarm, terraces, cloudcap, luisPalad, eastCentral, playground, schoolLane, market, sumilang, recto, hospital, alfamart, station, bakery, substation, pagasa, chapel, west, iglesia, westOne, westThree, pttCorner, bdo, lucbanStalls, arches, funeralHouse, fronts, polito, cornerHouse, poblacionWest, eastFronts, eastPlaces];   // each returns a group with its near and far versions
 export function buildLandmarks() { city.sights = SIGHTS.map(f => f()); city.group.add(...city.sights); bridges(); }

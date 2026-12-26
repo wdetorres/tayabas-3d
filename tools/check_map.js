@@ -17,7 +17,7 @@ function free(where, bad) {                                // the camera is over
   if (!(up > 1.9)) bad.push(`${where}: ${up.toFixed(1)} m over the ground`); if (b && !b.gone && up < b.h) bad.push(`${where}: in a house`); if (t.x < -12100 || t.x > 16900 || t.z < -7850 || t.z > 9000) bad.push(`${where}: looks at ${t.x | 0}, ${t.z | 0}, outside the city`); const d = c.distanceTo(t); if (d < 5 || d > 36500) bad.push(`${where}: ${d | 0} m away`);
 }
 export async function run() {
-  const bad = [], out = {}, groups = ['Church and square', 'Chapels', 'Old bridges', 'Out of town']; if (!document.getElementById('drive-ui').hidden) M.leaveDrive();
+  const bad = [], out = {}, groups = ['Spanish bridges', 'Church and square', 'Chapels', 'Out of town']; if (!document.getElementById('drive-ui').hidden) M.leaveDrive();
   // the list
   const buttons = $('#place-list button'); if (buttons.length !== PLACES.length) bad.push(`${buttons.length} buttons for ${PLACES.length} landmarks`); if (new Set(PLACES.map(p => p.id)).size !== PLACES.length) bad.push('two landmarks with the same id');
   for (const p of PLACES) { const b = buttons.find(b => b.dataset.id === p.id), h = b?.closest('section')?.querySelector('h3')?.textContent; if (!b) { bad.push(`${p.id} is not in the list`); continue; } if (p.group && (!groups.includes(p.group[0]) || h !== p.group[0])) bad.push(`${p.id}: group ${p.group[0]}, listed under ${h}`); if (p.group && !(p.group[1].length > 8 && p.group[1].length < 46)) bad.push(`${p.id}: line of ${p.group[1].length} letters`); }

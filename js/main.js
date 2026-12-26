@@ -17,6 +17,7 @@ import { lamps as church } from './basilica.js';
 import { lamps as square } from './sights-lmtown.js';
 import { lamps as chapels } from './sights-chapels.js';
 import { lamps as outside } from './sights-lmbridges.js';
+import { falls } from './sights-river.js';
 import { lamps as gardens, building } from './resort-kit.js';
 import { lamps, initStreet, updateStreet } from './street.js';
 import { findWay, keepUp, point, drawMini, drawAtlas } from './nav.js';
@@ -205,8 +206,8 @@ function pick(e) {
   for (let i = 0; i < 900; i++) { const x = o.x + v.x * t, z = o.z + v.z * t, y = o.y + v.y * t; if (t > 80000) return; const inside = x > W.x0 && x < W.x1 && z > W.z0 && z < W.z1, gap = y - (inside ? ground(x, z) : -260), w = inside && gap < 45 && wall(x, z, false); if (w && w.d < 0 && gap > 0 && w.i < W.bld.length && !W.bld[w.i].gone && gap < W.bld[w.i].h) return showSpot(x, z, false, w.i); if (gap < 0) { if (!inside) return; let a = was, b = t; for (let k = 0; k < 18; k++) { const m = (a + b) / 2; if (o.y + v.y * m < ground(o.x + v.x * m, o.z + v.z * m)) b = m; else a = m; } return showSpot(o.x + v.x * b, o.z + v.z * b); } was = t; t += Math.max(2, gap * .5); }
 }
 function ui() {
-  const make = (tag, text, cls = '') => Object.assign(document.createElement(tag), { textContent: text, className: cls }), kin = p => p.group || [Math.hypot(...at(...p.at)) > 1500 ? 'Out of town' : /bridge|puente/i.test(p.name) ? 'Old bridges' : 'Church and square', p.year];
-  for (const [n, name] of ['Church and square', 'Chapels', 'Old bridges', 'Out of town'].entries()) {
+  const make = (tag, text, cls = '') => Object.assign(document.createElement(tag), { textContent: text, className: cls }), kin = p => p.group || [Math.hypot(...at(...p.at)) > 1500 ? 'Out of town' : /bridge|puente/i.test(p.name) ? 'Spanish bridges' : 'Church and square', p.year];
+  for (const [n, name] of ['Spanish bridges', 'Church and square', 'Chapels', 'Out of town'].entries()) {
     const box = make('section', ''), h = make('h3', name); h.id = 'group' + n; box.setAttribute('aria-labelledby', h.id); box.append(h); $('place-list').append(box);
     PLACES.forEach((p, i) => { const [group, line] = kin(p); if (group !== name) return; const [x, z] = at(...p.at), w = wall(x, z, false), m = mark('l-place', p.short, x, z, p.id === 'basilica' ? 36 : p.id === 'banahaw' ? -250 : (w.d < 3 && W.bld[w.i]?.h || 5) + 5, p.top ? 1 : 5 + i * .01, () => showPlace(p)); m.p = p; m.town = Math.hypot(x, z) < 900; const b = make('button', ''); b.type = 'button'; b.dataset.id = p.id; b.append(make('b', p.short), make('span', ''), make('span', line)); b.onclick = () => { showPlace(p); if (!b.offsetParent) $('card-title').focus({ preventScroll: true }); }; box.append(b); });
   }
@@ -326,7 +327,7 @@ function leaveDrive() { closeAll(); lead(null); unlook(); mode = 'map'; stopSoun
 const busy = () => AIR.uNight.value > .5 ? .45 : NOW.wet > .5 ? .7 : NOW.el > 55 ? .75 : 1;   // fewer vehicles at midday, in rain and at night
 let horn = 0, around = { road: 'asphalt', trees: 0, night: 0, rain: 0, bell: 1e4, others: [] }; const quiet = () => $('sound').setAttribute('aria-checked', !mute());
 function hear(dt) {                                        // what the ears need to know, looked up a few times a second
-  if (frame % 12 === 0) { let t = 0; for (let i = 0; i < 9; i++) t += coverAt(car.x + (i % 3 - 1) * 45, car.z + (Math.floor(i / 3) - 1) * 45) === 1; around = { trees: t / 9, night: AIR.uNight.value, rain: NOW.falling || 0, wet: AIR.uWet.value, bell: Math.hypot(car.x + 40, car.z + 30) }; }
+  if (frame % 12 === 0) { let t = 0; for (let i = 0; i < 9; i++) t += coverAt(car.x + (i % 3 - 1) * 45, car.z + (Math.floor(i / 3) - 1) * 45) === 1; around = { trees: t / 9, night: AIR.uNight.value, rain: NOW.falling || 0, wet: AIR.uWet.value, bell: Math.hypot(car.x + 40, car.z + 30), weir: falls.reduce((m, [x, z, w]) => Math.max(m, w / (1 + (Math.hypot(car.x - x, car.z - z) / 16) ** 2)), 0) }; }
   around.road = car.under; around.others = nearest(car, 4); updateSound(car, around, car.horn, dt);
 }
 const toRoad = () => { closeAll(); place(car.x, car.z, car.h); }, nextView = () => sit((seat() + 1) % VIEWS.length),

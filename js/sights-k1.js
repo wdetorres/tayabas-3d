@@ -68,25 +68,6 @@ function* laneShops(m) {
 }
 export const schoolLane = () => sight('schoollane', on(476, 136.4, 15), [laneShops]);
 
-// ==================== Tayabas Public Market: name and torn cloths on the gallery to Luis Palad Street, the row of stalls in the lane on its north-east side
-const HA = [345.7, 173.65], HB = [328.1, 195.4], HC = [387.5, 207.4];
-function* marketFront(m) {
-  front(m, HA, HB, l => { const y = soil(m, l / 2, 1); text(m, 'TAYABAS PUBLIC MARKET', l / 2, y + 5.72, .2, .6, hex('#3a3f3c'), { t: .16 }); if (m.lo) return;
-    for (let i = 0; i < 15; i++) { const x = 1 + i * 1.75, h = .25 + .5 * rnd(i); m.twice(() => m.quad([x, y + 5.5 - h, .2], [x + .9 + .6 * rnd(i + 9), y + 5.5 - h * .6, .24], [x + 1.4, y + 5.55, .2], [x, y + 5.55, .2], shade(hex(['#cfcabd', '#8f8a80', '#b9a9a4', '#7d8a94'][i % 4]), .9), PAINT, .6)); }
-    cloth(m, .4, l - .4, .1, 1.7, y + 3.05, y + 2.75, hex('#6b4a3c'), SHEET); });
-}
-const AWN = ['#5a5d60', '#4a4d52', '#7b7f80', '#3f5f8c', '#5a5d60', '#8c3a36', '#686b6c'].map(hex);
-function* marketLane(m) {
-  front(m, HC, HA, l => { const n = 14, s = (l - 3) / n; for (let i = 0; i < n; i++) { const x = 1.5 + i * s, y = soil(m, x + s / 2, 1.4), c = AWN[i % 7]; cloth(m, x + .08, x + s - .08, .12, 2.1, y + 2.75 - .1 * rnd(i), y + 2.2 - .15 * rnd(i + 3), c, i % 3 ? PAINT : SHEET); if (!m.lo) for (const q of [x + .15, x + s - .15]) post(m, q, 2.05, 2.15, .025, STEEL, y); if (i % 5 !== 3) stall(m, x + .3, x + s - .5, 1.75, 1.05, i * 7 + 2); if (i % 5 === 1) glow(m, x + s / 2, y + 2.2, 1.2, .06, .06); } }); yield;
-  if (!m.lo) front(m, HC, HA, l => { for (const [x, z, k] of [[8.5, 2.7, 0], [19.2, 2.6, 1], [33.4, 2.7, 2], [45.8, 2.6, 0]]) { const y = soil(m, x, z), C = ['#2f8a55', '#c8322e', '#e08aa6'].map(hex)[k]; post(m, x, z, 2.3, .03, PALE, y); for (let i = 0; i < 8; i++) { const a = i * TAU / 8, b = a + TAU / 8, p = t => [x + sin(t) * 1.15, y + 2.05, z + cos(t) * 1.15], T = [x, y + 2.5, z]; m.twice(() => m.quad(p(a), p(b), T, T, i % 2 ? C : PALE, PAINT, .15)); } } });
-}
-const TA = [348.5, 146.3], TB = [340.2, 158.6], TLOT = [[331.5, 154.6], [341.5, 139.6], [346, 141], [350.3, 146.5], [359, 153], [354.5, 172.5]], TM = mapAt(TA, TB); park(...times(5, i => ['tricycle', ...TM(1.7 + i * 2.85, -.3 + .3 * rnd(i)), 2.16 + .12 * (rnd(i + 5) - .5), (.13 + i * .31) % 1]));
-function* marketTents(m) {                                                      // two white tents over the waiting tricycles, left of the lane
-  carpet(m, TLOT, CEMENT, { type: TRIM, wear: .08, bend: 2.5, step: 2, up: .04 }); yield;
-  front(m, TA, TB, l => { for (const a of [0, l / 2]) { const b = a + l / 2 - .1, y = soil(m, (a + b) / 2, 0); cloth(m, a, b, 2.5, 0, y + 2.15, y + 3.1, PALE); cloth(m, a, b, -2.5, 0, y + 2.15, y + 3.1, PALE); for (const x of [a, b]) m.twice(() => m.quad([x, y + 2.15, 2.5], [x, y + 2.15, -2.5], [x, y + 3.1, 0], [x, y + 3.1, 0], PALE, PAINT, .3)); m.twice(() => { for (const z of [2.5, -2.5]) m.quad([a, y + 1.95, z], [b, y + 1.95, z], [b, y + 2.15, z], [a, y + 2.15, z], hex('#c98aa8'), PAINT, .3); }); for (const x of [a, b]) for (const z of [-2.45, 2.45]) post(m, x, z, 2.15, .03, STEEL); } });
-}
-export const market = () => { clear(TLOT.flat()); return sight('market', on(357, 192, 310), [marketFront, marketLane, marketTents]); };
-
 // ==================== Sumilang mansion: roofless concrete shell of two high storeys behind fruit stalls. The street front and the side towards the market are seen, the other two walls are assumed plain
 const SA = [366.04, 113.85], SB = [358.33, 123.04], DEEP = [.766, .643], back = (p, d) => [p[0] + DEEP[0] * d, p[1] + DEEP[1] * d], OLD = hex('#b9b4a7'), SOOT = hex('#8d897d');
 function shell(m, l, n) {                                                      // one wall in n bays: pairs of pilasters with sunk panels, two string courses with small lights between them, balustrade, beam, bracketed cornice
@@ -262,3 +243,4 @@ function* rotunda(m) {
   { const at = (x, z) => { const [a, b] = local(m, x, z); return [a, y + 5.02 + (24.34 - hypot(a, b) * cos((Math.atan2(a, b) + TAU + TAU / 24) % (TAU / 12) - TAU / 24)) * .21, b]; }; for (const [x, z] of [[319.5, 537], [312, 543.4]]) for (let i = 0; i < 8; i++) { const P = (s, t) => at(x + .57 * s - .82 * t, z + .82 * s + .57 * t), a = i * 1.95 - 7.8, b = a + 1.85; m.twice(() => m.quad(P(a, 2.1), P(b, 2.1), P(b, -2.1), P(a, -2.1), hex('#1f2b42'), PAINT, 0)); if (m.lo) m.quad(P(a, -2.1), P(b, -2.1), P(b, 2.1), P(a, 2.1), hex('#1f2b42'), PAINT, 0); } }      // two long rows of sun panels
 }
 export function chapel() { clear(times(16, i => [TC[0] + sin(i * TAU / 16) * 32.5, TC[1] + cos(i * TAU / 16) * 32.5]).flat(), [304, 440, 340, 436, 378, 447, 383, 500, 380, 537, 341, 547, 336, 518, 322, 498, 304, 497]); return sight('therese', on(...TC, 148), [rotunda]); }
+export { on, post, glow, cloth, park, clear };

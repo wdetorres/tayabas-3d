@@ -7,6 +7,7 @@ import { lit, Q } from './light.js';
 import { makeSurfaces, redrawSurfaces, SURF, TILE } from './surfaces.js';
 import { FIELD, LOOP, fieldCells, paving } from './roads.js';
 import { updateExtras } from './extras.js';
+import { gap } from './resort-ground.js';
 import { photos, loadPhotos } from './photos.js';
 
 const v3s = n => Array.from({ length: n }, () => new THREE.Vector3(1e9, 1e9, 1));
@@ -207,7 +208,7 @@ const MAIN = `
       float ed=bund-.30-.22*q4; float in_=smoothstep(-.05,.10,ed); float kind=id<.36?0.:id<.70?1.:id<.88?2.:3.; for(int i=2;i<8;i++) w[i]=mix(w[i],0.,k);
       w[4]+=k*(1.-in_)*(.9+.5*(.5-q1)); w[5]+=k*(1.-in_)*(.55+(q3-.5)); w[6]+=k*in_*step(kind,.5)*3.; w[4]+=k*in_*step(.5,kind)*step(kind,1.5)*3.; w[3]+=k*in_*step(1.5,kind)*step(kind,2.5)*2.4; w[5]+=k*in_*step(1.5,kind)*(1.6+q3*1.2); wet=k*in_*step(kind,.5);
       if(kind>.5&&kind<1.5) dye=mix(dye,vec3(1.05,1.18,.80),k*in_); macro=mix(macro,.25,k); vec2 dir=dxb<dyb?vec2(.94,.34)*sign(fract(cx)-.5):vec2(-.34,.94)*sign(fract(v.y/19.)-.5); float ramp=smoothstep(.0,.25,bund)*smoothstep(.75,.4,bund); grad+=dir*ramp*-.75*k; }
-    if(up<3.){ float b=1.-smoothstep(.5,1.6,up+(q3-.5)*1.6); w[8]+=b*1.7*smoothstep(.25,.55,q2+.12); w[5]+=1.5*(1.-smoothstep(.1,.8,up+(q3-.5)))*(1.-smoothstep(.35,.65,q2)); for(int i=2;i<8;i++) if(i!=5) w[i]-=b*1.2; }
+    if(up<3.){ float b=1.-smoothstep(.5,1.6,up+(q3-.5)*1.6); float cob=1.-smoothstep(45.,75.,min(length(vW.xz-vec2(2757.,1397.)),min(length(vW.xz-vec2(-1105.,1743.)),length(vW.xz-vec2(3986.,1965.))))); b=mix(b,1.-smoothstep(.55,1.05,up+(q3-.5)*.7),cob); w[8]+=b*mix(1.7*smoothstep(.25,.55,q2+.12),4.,cob); w[5]+=(1.-cob)*1.5*(1.-smoothstep(.1,.8,up+(q3-.5)))*(1.-smoothstep(.35,.65,q2)); for(int i=2;i<8;i++) if(i!=5) w[i]-=b*1.2; }
     // ---- beside the road: dust and gravel, then a trodden verge
     float strip=step(.44,tar)*step(tar,.75), soft=paved>.5?mix(.13,.03,max(step(.5,kind),smoothstep(.12,.25,f1.a))):.8, e=d+((q4-.5)*1.1+(q3-.5)*.8)*soft; if(d<5.){
       float sh=(1.-smoothstep(-.15,.45,e-.35-1.3*q2))*(1.-.7*rais); w[2]+=sh*2.2*smoothstep(.2,.7,q4+.3); w[5]+=sh*1.4; float vg=(1.-smoothstep(1.5,4.5,d))*(1.-sh); w[3]+=vg*.25*q2; w[4]+=vg*.30*(1.-bu); }
@@ -219,7 +220,8 @@ const MAIN = `
     if(paved>.5) for(int i=2;i<9;i++) w[i]*=1.-body; w[0]=body*paved*am; w[1]=body*paved*(1.-am);
     if(paved>.5&&kind<.5&&deck<.5){ float sp=body*smoothstep(-1.1,.05,d+(q4-.5)*1.4-.35*track)*.62; w[2]+=sp; }                  // dirt washed onto the edge
     if(paved<.5){ float mid2=exp(-o*o/(.05+.35*q4))*smoothstep(.42,.62,q2*.6+q4*.4)*step(hw,3.2); for(int i=2;i<9;i++) w[i]*=1.-body; w[5]+=body*(.75+.4*(q3-.5)); w[2]+=body*(.45+.5*track+(q4-.5)); w[3]+=body*mid2*1.1; }
-    if(deck<.5&&f1.a<.75){ ap=smoothstep(.17,.25,f1.a+(q4-.5)*.14+(q3-.5)*.10)*(1.-body)*step(3.,up); for(int i=2;i<9;i++) w[i]*=1.-ap; w[1]=max(w[1],ap); w[5]+=ap*.75*smoothstep(.56,.80,q4*.6+q2*.4); }
+    float by=0.; if(deck<.5&&f1.a>.02&&f1.a<.75){ vec2 px1=1./vec2(textureSize(uF[1],0)); by=max(max(textureLod(uF[1],fu+vec2(px1.x,0.),0.).a,textureLod(uF[1],fu-vec2(px1.x,0.),0.).a),max(textureLod(uF[1],fu+vec2(0.,px1.y),0.).a,textureLod(uF[1],fu-vec2(0.,px1.y),0.).a)); }          // next to a bridge the values between 0 and its 1 are no forecourt
+    if(deck<.5&&f1.a<.75&&by<.75){ ap=smoothstep(.17,.25,f1.a+(q4-.5)*.14+(q3-.5)*.10)*(1.-body)*step(3.,up); for(int i=2;i<9;i++) w[i]*=1.-ap; w[1]=max(w[1],ap); w[5]+=ap*.75*smoothstep(.56,.80,q4*.6+q2*.4); }
     int A=0,B=1; float wA=-1.,wB=-1.; for(int i=0;i<9;i++){ if(w[i]>wA){ B=A; wB=wA; A=i; wA=w[i]; } else if(w[i]>wB){ B=i; wB=w[i]; } }
     vec2 gA,gB=vec2(0.); float lA=float(A), t=0.; vec3 mean=textureLod(uCol,vec3(.5,.5,lA),12.).rgb; vec4 a=vec4(mean,.5); gA=vec2(0.); float crisp=1.-smoothstep(110.,150.,dc); if(crisp>0.) a=mix(a,tap(lA,dx,dy,q1,gA),crisp); a.rgb*=a.rgb; mean*=mean; vec4 c=a; vec2 g=gA;
     if(wB>.02){ vec4 b=tap(float(B),dx,dy,q1,gB); b.rgb*=b.rgb; float far=smoothstep(.004,.05,px)*(1.-road), k=mix(.15,.9,far), x=(wB-wA)/(wA+wB)+(b.a-a.a)*.75; t=smoothstep(-k,k,x); if(wB<.25) t*=wB*4.; c=mix(a,b,t); g=mix(gA,gB,t); }
@@ -246,7 +248,7 @@ const MAIN = `
               vec2 G=(textureGrad(uSlope,at,e1,e2).rg-.5)*4., X=dx, Y=dy, O=normalize(vec2(oo_.x*Y.y-oo_.y*X.y,oo_.y*X.x-oo_.x*Y.x)*sign(X.x*Y.y-X.y*Y.x)+1e-6)*(o<0.?-1.:1.), L=normalize(vec2(ss_.x*Y.y-ss_.y*X.y,ss_.y*X.x-ss_.x*Y.x)*sign(X.x*Y.y-X.y*Y.x)+1e-6); c.rgb=mix(c.rgb,D.rgb*D.rgb*mix(vec3(1.15),vec3(.80,.70,.58),step(.6,fract(id*71.))*smoothstep(.3,.7,q4)),hole); g=mix(g,L*G.x+O*G.y,hole); h=mix(h,.15,hole); } }
         #endif
         // paint, worn thin where wheels and grit rub it
-        if(f1.b>.4){ float wear=smoothstep(.12,.70,h*.95+(q4-.5)*.8+r3*1.1+.12), edge=line(d+.30,.11,pn)*(1.-strip), dash=clamp((1.5-abs(fract(s/9.)-.5)*9.)/ps+.5,0.,1.), four=step(5.6,abs(o)-d)*(1.-strip), mid3=max(line(o,.12,pn)*max(dash,four*step(f1.b,.75)),line(abs(o)-(abs(o)-d)*.5,.11,pn)*dash*four), dbl=f1.b>.75?max(line(o-.19,.11,pn),line(o+.19,.11,pn)):0.; vec3 white=vec3(.52,.52,.49), yel2=vec3(.55,.30,.05); float k=vis*wear*.92; c.rgb=mix(c.rgb,white*(.75+.5*h),k*max(edge,mid3)); c.rgb=mix(c.rgb,yel2*(.75+.5*h),k*dbl); gR=mix(gR,.6,k*max(max(edge,mid3),dbl)); g*=1.-.5*k*max(max(edge,mid3),dbl); }
+        if(f1.b>.4){ float wear=smoothstep(.12,.70,h*.95+(q4-.5)*.8+r3*1.1+.12), edge=line(d+.30,.11,pn)*(1.-strip), dash=clamp((1.5-abs(fract(s/9.)-.5)*9.)/ps+.5,0.,1.), four=step(5.6,abs(o)-d)*(1.-strip), mid3=max(line(o,.12,pn)*max(dash,four*step(f1.b,.75)),line(abs(o)-(abs(o)-d)*.5,.11,pn)*dash*four), dbl=f1.b>.75?max(line(o-.19,.11,pn),line(o+.19,.11,pn)):0.; vec3 white=vec3(.52,.52,.49), yel2=vec3(.55,.30,.05); float k=vis*wear*.92; c.rgb=mix(c.rgb,white*(.75+.5*h),max(vis*mix(wear,1.,.65)*.92*edge,k*mid3)); c.rgb=mix(c.rgb,yel2*(.75+.5*h),k*dbl); gR=mix(gR,.6,k*max(max(edge,mid3),dbl)); g*=1.-.5*k*max(max(edge,mid3),dbl); }
         if(strip>.5){ float lip=abs(o)-sw+(q4-.5)*.05+(q3-.5)*.12; c.rgb*=1.-.45*line(lip,.03,pn); } if(rais>.5){ float k=smoothstep(-.55,-.03,d); c.rgb=mix(c.rgb,vec3(.085,.072,.050)*(.7+.6*h),k*(.30+.50*smoothstep(.36,.64,q4+r3*.3)));
           if(k>0.&&px<.05){ vec2 u=vW.xz*7.5, i=floor(u); float r=h21(mod(i,509.)+1.), a=r*39.; vec2 v=fract(u)-.5-(vec2(fract(r*91.),fract(r*173.))-.5)*.35; v=vec2(v.x*cos(a)+v.y*sin(a),(v.y*cos(a)-v.x*sin(a))*2.3); float lf=step(r,.30*k*smoothstep(.40,.60,q3*.5+q4*.5))*(1.-smoothstep(.26,.32+px*7.5,length(v)))*(1.-smoothstep(.02,.05,px)); c.rgb=mix(c.rgb,mix(vec3(.13,.075,.03),vec3(.20,.17,.05),fract(r*47.)),lf); } }
       } else if(walk>.5){ float kerb=kind>5.5?1.:1.-smoothstep(.15,.16,d), ks=atan(f0.w,f0.z)*${(LOOP / 6.2831853).toFixed(5)}, pw=max(px,.004), rub=smoothstep(.16,.42,q4+r3*.2+.12*q2);
@@ -298,9 +300,9 @@ export const terrain = { group: new THREE.Group(), queue: [], built: 0, detail: 
 let index;
 function tile(lv, i, j) { const sx = (W.x1 - W.x0) / GX / 2 ** lv, sz = (W.z1 - W.z0) / GZ / 2 ** lv; return { lv, i, j, sx, sz, x: W.x0 + i * sx, z: W.z0 + j * sz, y0: 0, y1: 400, mesh: null, kids: null, seen: 0, queued: false }; }
 function make(t) {
-  const n = N + 3, p = new Float32Array(n * n * 3), cs = t.sx / N, ds = t.sz / N, near = cs < 32, f = near ? height : ground, H = new Float32Array(n * n), nb = near && new Int8Array(n * n * 4); let lo = 1e9, hi = -1e9, k = 0;
+  const n = N + 3, p = new Float32Array(n * n * 3), cs = t.sx / N, ds = t.sz / N, near = cs < 32, f = near ? (x, z) => height(x, z, cs) : ground, H = new Float32Array(n * n), nb = near && new Int8Array(n * n * 4); let lo = 1e9, hi = -1e9, k = 0;
   for (let b = -1; b <= N + 1; b++) for (let a = -1; a <= N + 1; a++) {
-    const ca = a < 0 ? 0 : a > N ? N : a, cb = b < 0 ? 0 : b > N ? N : b, x = t.x + ca / N * t.sx, z = t.z + cb / N * t.sz; H[k / 3] = near ? f(t.x + a * cs, t.z + b * ds) : 0; let y = near && a === ca && b === cb ? H[k / 3] : f(x, z); if (y < lo) lo = y; if (y > hi) hi = y;
+    const ca = a < 0 ? 0 : a > N ? N : a, cb = b < 0 ? 0 : b > N ? N : b, x = t.x + ca / N * t.sx, z = t.z + cb / N * t.sz; H[k / 3] = near ? f(t.x + a * cs, t.z + b * ds) : 0; let y = near && a === ca && b === cb ? H[k / 3] : f(x, z); if (near && W.sunk && gap(W.sunk, x, z) < 0) y -= .5; if (y < lo) lo = y; if (y > hi) hi = y;
     if (a !== ca || b !== cb) y -= cs * .7 + 1.5; p[k++] = x; p[k++] = y; p[k++] = z;           // hanging edge hides seams between sizes
   }
   if (near) for (let b = 0, q = 0; b < n; b++) for (let a = 0; a < n; a++, q += 4) {                                      // slope from the neighbours; w = metres above a river close by, over 3
