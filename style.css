@@ -101,6 +101,7 @@ body.clean #drive-ui > :not(#pads):not(:focus-within), body.clean #labels { opac
 #speed span { font-size: 18px; font-weight: 500; margin-left: 6px; }
 #help { color: var(--ink); font-family: Barlow, "Segoe UI", system-ui, sans-serif; line-height: 1.7; position: fixed; left: 50%; bottom: calc(var(--gap) + var(--sb)); transform: translateX(-50%); width: max-content; max-width: min(520px, calc(100% - 1040px)); background: var(--panel); border-radius: 10px; padding: 7px 16px; text-align: center; text-wrap: balance; transition: opacity .4s; pointer-events: none; }
 #help.off { opacity: 0; visibility: hidden; }
+@media (min-width: 861px) and (max-width: 1400px) { #help { bottom: auto; top: calc(84px + var(--st)); max-width: min(520px, calc(100% - 240px)); } }      /* no room between the small map and the speed: over the sky */
 kbd { font: 600 14px/1 Barlow, "Segoe UI", system-ui, sans-serif; display: inline-block; min-width: 24px; padding: 4px 7px 5px; margin: 0 2px 0 0; text-align: center; border-radius: 5px; background: var(--wash); box-shadow: inset 0 0 0 1px #a9b9af; white-space: nowrap; }
 #pads { display: none; } #pads button { text-shadow: none; }
 
