@@ -93,7 +93,7 @@ function* flowers(m) {
 }
 export function taaw() {
   const at = [AT[0], height(AT[0], AT[2]), AT[2], AT[3]], P = (x, z) => [AT[0] + .335 * x + .942 * z, AT[2] - .942 * x + .335 * z], E = Math.atan2(.942, -.335);      // E: heading of a vehicle that looks down the street to the east
-  (W.parked ??= []).push(...[['tricycle', -.6, -7, .1, .3], ['tricycle', -1, -9.7, -.08, .7], ['motorbike', .35, -5, 1.3, .2], ['motorbike', .4, -4.1, 1.45, .6], ['jeepney', -3.7, 24.8, .12, .4], ['jeepney', -5, 31.6, .1, .8]].map(([k, x, z, t, s]) => [k, ...P(x, z), E + t, s]));
+  (W.parked ??= []).push(...[['tricycle', -.6, -7, .1, .3], ['tricycle', -1, -9.7, -.08, .7], ['motorbike', .35, -5, 1.3, .2], ['motorbike', .4, -4.1, 1.45, .6], ['tricycle', -3.7, 24.8, .12, .4], ['tricycle', -5, 31.6, .1, .8]].map(([k, x, z, t, s]) => [k, ...P(x, z), E + t, s]));
   (W.clear ??= []).push([[-7, -12], [6, -17], [6.8, 26], [-7, 26]].flatMap(p => P(...p))); (W.planted ??= []).push([-43.4, -338.4, 8, .8], [-44.6, -331.8, 5, .75], [-42.3, -320.6, 8, 1], [-48.4, -353.2, 17, .9], [-51.6, -353, 15, .8], ...POTS.map(([x, z], i) => [...P(x, z), ...[[15, .42], [21, 1], [20, .8], [15, .5]][i % 4]]));
   return sight('taaw', at, [ground, obelisk, plaza, bust, poles], [shrubs, flowers]);
 }

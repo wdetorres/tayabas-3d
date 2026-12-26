@@ -1,6 +1,6 @@
 // How the player's vehicle moves and where its camera sits: a weight on springs, tyres with limited grip, a real gearbox. The numbers of each vehicle are in garage.js.
 import * as THREE from 'three';
-import { W, surface, river, coverAt, nearestRoad, wall, clamp, smooth, PATH } from './world.js';
+import { W, surface, river, coverAt, nearestRoad, street, wall, clamp, smooth, PATH } from './world.js';
 import { AIR, Q } from './light.js';
 import { makePuffs, puff, bit, stepPuffs } from './jeepney.js';
 import { GARAGE, G } from './garage.js';
@@ -48,11 +48,11 @@ function vacant(x, z, h, ahead) {
   return !agents.some(g => hits(g.x, g.z, g.len / 2 + .5, g.kind.wide / 2 + .1, 1)) && ![...parked.values()].some(l => l.some(g => hits(g.x, g.z, g.len / 2 + .3, g.kind.wide / 2 + .1, ahead)));
 }
 const HOPS = [0]; for (let i = 5; i < 45; i += 5) HOPS.push(i, -i);
-export function place(x, z, want) {                     // park on the nearest street, right-hand side, facing along it; a few metres on or back where that is not free
-  let r = nearestRoad(x, z, 70, 7) || nearestRoad(x, z, 3000, 7); if (!r) return false; let { dx, dz } = r; if (r.way.one === -1 || (r.way.one !== 1 && want != null && dx * Math.sin(want) - dz * Math.cos(want) < 0)) { dx = -dx; dz = -dz; }
+export function place(x, z, want, on = street) {                     // park on the nearest street, right-hand side, facing along it; a few metres on or back where that is not free
+  let r = nearestRoad(x, z, 70, 7, on) || nearestRoad(x, z, 3000, 7, on); if (!r) return false; let { dx, dz } = r; if (r.way.one === -1 || (r.way.one !== 1 && want != null && dx * Math.sin(want) - dz * Math.cos(want) < 0)) { dx = -dx; dz = -dz; }
   const o = r.way.one ? 0 : Math.min(r.way.hw * .5, 1.9); car.x = r.x - dz * o; car.z = r.z + dx * o; if (wall(car.x, car.z).d < V.size.half + .4) { car.x = r.x; car.z = r.z; }
   search: for (const ahead of [8, 0]) for (const hop of HOPS) {
-    const q = hop ? nearestRoad(r.x + dx * hop, r.z + dz * hop, 4, 7) : r; if (!q) continue; const w = q.way.one === 1 || (q.way.one !== -1 && q.dx * dx + q.dz * dz >= 0) ? 1 : -1, a = q.dx * w, b = q.dz * w, h = Math.atan2(a, -b), side = q.way.one ? 0 : Math.min(q.way.hw * .5, 1.9);
+    const q = hop ? nearestRoad(r.x + dx * hop, r.z + dz * hop, 4, 7, on) : r; if (!q) continue; const w = q.way.one === 1 || (q.way.one !== -1 && q.dx * dx + q.dz * dz >= 0) ? 1 : -1, a = q.dx * w, b = q.dz * w, h = Math.atan2(a, -b), side = q.way.one ? 0 : Math.min(q.way.hw * .5, 1.9);
     for (const u of side ? [side, 0, -side] : [0]) if (vacant(q.x - b * u, q.z + a * u, h, ahead)) { car.x = q.x - b * u; car.z = q.z + a * u; r = q; dx = a; dz = b; break search; }
   }
   Object.assign(car, { h: Math.atan2(dx, -dz), road: r, vx: 0, vz: 0, vy: 0, w: 0, speed: 0, turn: 0, steer: 0, wp: 0, wr: 0, gear: 1, rpm: V.idle, shift: 0, air: 0, scrape: 0, y: surface(car.x, car.z) }); fresh = true; trail.length = 0; out = wedged = tried = pent = foot = swerve = solidly = 0; stand(); view.fresh = true; sync(0); return true;

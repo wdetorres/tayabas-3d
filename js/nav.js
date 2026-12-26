@@ -1,10 +1,10 @@
 // Finding the way on the real street network, and the small round map drawn from it while driving. Nothing here knows the page.
-import { W, nearestRoad, clamp } from './world.js';
+import { W, nearestRoad, clamp, street } from './world.js';
 import { PLACES } from './places.js';
 import { at } from './city.js';
 
 // ---------- the network: junctions, and the stretches of street between them, both ways
-const PACE = [60, 45, 42, 36, 30, 22, 15, 10].map(v => v / 3.6), open = o => o.c < 8 && o.id !== 139 && o.id !== 2650;      // usual speed per class of road. The two left out are no streets one can drive through, as in js/traffic.js
+const PACE = [60, 45, 42, 36, 30, 22, 15, 10].map(v => v / 3.6), open = o => o.c < 8 && street(o);      // usual speed per class of road
 let nodes = null, parts, main, rings;                              // parts: way number -> its stretches; main: the ways that hang together, about 96 in 100
 const bend = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a)), face = (S, i) => Math.atan2(S.bx[i] - S.ax[i], S.az[i] - S.bz[i]);
 function graph() {

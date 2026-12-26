@@ -4,7 +4,7 @@ import { MapControls } from 'three/addons/controls/MapControls.js';
 import { Line2 } from 'three/addons/lines/Line2.js';
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
-import { W, CLASS, PATH, build, ground, height, nearestRoad, barangayAt, coverAt, wall, clamp, smooth } from './world.js';
+import { W, CLASS, PATH, build, ground, height, nearestRoad, street, barangayAt, coverAt, wall, clamp, smooth } from './world.js';
 import { U, NOISE, groundTextures, initPaint, updatePaint, redrawGround, terrain, initTerrain, updateTerrain } from './ground.js';
 import { city, initCity, updateCity, buildLandmarks, at } from './city.js';
 import { nature, initNature, updateNature, redrawNature } from './nature.js';
@@ -299,13 +299,13 @@ document.addEventListener('pointerlockchange', () => { if (document.pointerLockE
 const sit = n => { seat(n); choices(); };
 const DRIVE_FROM = [57, -127, null, 3.77], KEYS = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', Space: 'hand', KeyB: 'back' };
 // the street where one stops for a landmark or any other spot
-function stop(x, z, look) {
-  const side = (look?.from ?? 0) * deg, front = look?.from == null ? null : [0, .5, -.5, 1, -1].flatMap(a => [18, 30, 45, 65, 85].map(k => nearestRoad(x + Math.sin(side + a) * k, z - Math.cos(side + a) * k, 16, 7))).find(r => r && Math.hypot(r.x - x, r.z - z) > (look.id === 'basilica' ? 75 : look.d < 100 ? 10 : look.d * .2) && (look.d < 200 || wall(r.x, r.z, false).d > 6));      // the street before the landmark, on the side it is looked at from
-  const on = look && nearestRoad(x, z, 8, 7), before = on && Array.from({ length: 32 }, (_, i) => nearestRoad(x + Math.sin(i / 5.1) * 32, z - Math.cos(i / 5.1) * 32, 6, 7)).filter(r => r && r.way.c === on.way.c).sort((a, b) => Math.abs(b.dx * (x - b.x) + b.dz * (z - b.z)) - Math.abs(a.dx * (x - a.x) + a.dz * (z - a.z)))[0];      // a bridge: some way before it on its own street
-  return before || front || nearestRoad(x, z, 25, 7) || nearestRoad(x, z, 130, 5) || nearestRoad(x, z, 1500, 7);
+function stop(x, z, look, ways = street) {
+  const side = (look?.from ?? 0) * deg, front = look?.from == null ? null : [0, .5, -.5, 1, -1].flatMap(a => [18, 30, 45, 65, 85].map(k => nearestRoad(x + Math.sin(side + a) * k, z - Math.cos(side + a) * k, 16, 7, ways))).find(r => r && Math.hypot(r.x - x, r.z - z) > (look.id === 'basilica' ? 75 : look.d < 100 ? 10 : look.d * .2) && (look.d < 200 || wall(r.x, r.z, false).d > 6));      // the street before the landmark, on the side it is looked at from
+  const on = look && nearestRoad(x, z, 8, 7, ways), before = on && Array.from({ length: 32 }, (_, i) => nearestRoad(x + Math.sin(i / 5.1) * 32, z - Math.cos(i / 5.1) * 32, 6, 7, ways)).filter(r => r && r.way.c === on.way.c).sort((a, b) => Math.abs(b.dx * (x - b.x) + b.dz * (z - b.z)) - Math.abs(a.dx * (x - a.x) + a.dz * (z - a.z)))[0];      // a bridge: some way before it on its own street
+  return before || front || nearestRoad(x, z, 25, 7, ways) || nearestRoad(x, z, 130, 5, ways) || nearestRoad(x, z, 1500, 7, ways);
 }
 function startDrive(x, z, look, want) {
-  const r = stop(x, z, look), again = mode === 'drive'; if (!r) return; if (look && look.at) { const [a, b] = at(...look.at); want = Math.atan2(a - r.x, -(b - r.z)); } if (!place(r.x, r.z, want)) return;
+  const near = look ? null : street, r = stop(x, z, look, near), again = mode === 'drive'; if (!r) return; if (look && look.at) { const [a, b] = at(...look.at); want = Math.atan2(a - r.x, -(b - r.z)); } if (!place(r.x, r.z, want, near)) return;      // to look at a landmark also on its footpath
   enter(); closeAll(); closeCard(); setGroup(null); panel(null); still(); keys.clear(); mode = 'drive'; driven = true; lead(null); ride(false); if (me) { unmark(me); me = null; } layer(); if (again) clearTraffic(); frameView(); controls.enabled = false; car.body.visible = true; car.travelled = 0; U.uSel.value = -1; Object.keys(input).forEach(k => input[k] = 0); view.tilt = 0; view.yaw = look && Math.hypot(x - car.x, z - car.z) > 8 ? wrap(Math.atan2(x - car.x, car.z - z) - car.h) : 0; tipTill = 0; blend = calm.matches || again ? null : { t: 0, p: camera.position.clone(), look: controls.target.clone() }; if (!blend) { U.uMap.value = 0; slid.fill(0); offset(0); }
   for (const a of [view.yaw, view.yaw / 2, 0]) { view.yaw = a; view.fresh = true; follow(camera, 0); if (Math.hypot(view.p.x - car.x, view.p.z - car.z) > 3) break; } view.fresh = true;      // it looks at the landmark; with a house right behind the camera has no room, so then less far aside, or ahead
   fillTraffic(car, wanted(car, LITE, busy())); updatePaint(car.x, car.z, true); $('map-ui').hidden = true; $('drive-ui').hidden = false; tipTill = 0; startSound(); resize(); canvas.focus({ preventScroll: true }); met = null; metTill = 0; if (look?.group) meet(look, performance.now() + 1000);
@@ -320,12 +320,16 @@ function toStreet() {                                       // down to the place
 }
 // ---------- the one who drives: follows the way on the right-hand side, slows for corners, stops behind others, and gives way the moment the player touches anything
 let ferry = false, parking = false, waiting = 0, stuck = 0, best = [null, 0, 0]; const mine = () => { if (ferry || parking) { ride(false); tip('You drive now.', 2.5); } };
-function ride(on) { if (ferry || parking) for (const k in input) input[k] = 0; ferry = on; parking = false; waiting = stuck = 0; $('ferry').textContent = on ? 'I will drive' : 'Drive me there'; if (on) { taught = true; tip('Sit back. The driver takes you there.', 5); } }
+function ride(on) {
+  if (on && way && car.road && !street(car.road.way)) { const [, , dx, dz] = point(way, 3); place(car.x, car.z, Math.atan2(dx, -dz)); }      // no turning between the walls of a footpath: the driver starts on the street
+  if (ferry || parking) for (const k in input) input[k] = 0; ferry = on; parking = false; waiting = stuck = 0; $('ferry').textContent = on ? 'I will drive' : 'Drive me there'; if (on) { taught = true; tip('Sit back. The driver takes you there.', 5); } }
 function chauffeur() {
   if (!ferry && !parking) return; if (Math.abs(pad.gas) > .2 || Math.abs(pad.steer) > .2) return mine(); const v = car.speed; input.hand = input.up = input.down = input.left = input.right = 0;
   if (parking) { if (v > .5) input.down = 1; else ride(false); return; } if (!way) return ride(false);
   if (best[0] !== way || way.L - way.at < best[1] - 1) best = [way, way.L - way.at, 0]; else if (++best[2] > 900) { const [x, z, dx, dz] = point(way, Math.min(way.L, way.at + 6)); best = [null, 0, 0]; stuck = 0; if (place(x, z, Math.atan2(dx, -dz))) view.fresh = true; return; }      // fifteen seconds without getting nearer: set down again a little farther on
-  const wide = car.ride === 'jeepney' ? 2 : 1.5, ahead = Math.min(way.L, way.at + 3.5 + Math.abs(v) * .7), [x, z, dx, dz] = point(way, ahead), hw = car.road?.way.hw || 3, off = way.L - way.at < 8 ? 0 : clamp(Math.min(hw * .42, hw - wide), 0, 1.7) * (car.road?.way.one ? .4 : 1), X = x - dz * off, Z = z + dx * off, e = wrap(Math.atan2(X - car.x, car.z - Z) - car.h);
+  const wide = car.ride === 'jeepney' ? 2 : 1.5, ahead = Math.min(way.L, way.at + 3.5 + Math.abs(v) * .7), [x, z, dx, dz] = point(way, ahead), hw = car.road?.way.hw || 3, off = way.L - way.at < 8 ? 0 : clamp(Math.min(hw * .42, hw - wide), 0, 1.7) * (car.road?.way.one ? .4 : 1);
+  let keep = off, room = 0; for (const k of [0, -.3, .3, -.6, .6, -.9, .9, -1.3, 1.3, -1.7]) { const o = clamp(off + k, 0, Math.max(off, hw - 1)), d = Math.min(wide + .1, wall(x - dz * o, z + dx * o, 'hard').d); if (d > room + .05) { room = d; keep = o; } }      // on the right, or a little beside that where a wall, a post or a guard house stands
+  const X = x - dz * keep, Z = z + dx * keep, e = wrap(Math.atan2(X - car.x, car.z - Z) - car.h);
   let top = Math.hypot(car.x, car.z) < 1500 ? 8 : 13; for (const s of [6, 14, 24, 36]) { const [, , a, b] = point(way, Math.min(way.L, way.at + s)), bend = Math.abs(wrap(Math.atan2(a, -b) - car.h)); top = Math.min(top, Math.sqrt((3.2 / (1 + bend * 1.6)) ** 2 + Math.max(0, s - 5) * 2.6 + (bend < .25 ? 1e3 : 0))); }
   const S = Math.sin(car.h), C = Math.cos(car.h); let gap = 1e9; for (const g of agents) { const f = (g.x - car.x) * S - (g.z - car.z) * C, r = (g.x - car.x) * C + (g.z - car.z) * S; if (f > 0 && f < 26 && Math.abs(r - Math.sin(e) * f * .6) < wide) gap = Math.min(gap, f - g.kind.L / 2 - 3.2); }
   waiting = gap < 2 ? waiting + 1 : 0; if (waiting < 300) top = Math.min(top, Math.max(0, gap - 1) * .55); else if (waiting > 420) waiting = 0;      // after five seconds behind something that does not move it squeezes past

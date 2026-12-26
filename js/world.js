@@ -14,7 +14,7 @@ export const W = { thin: new Map(), low: [] };      // low: roofs over a way, [x
 // ---- buckets: which items touch each 64 m square
 const CELL = 64;
 export const BAI = [-3717.9, -4099.6], MATE = [4593.7, 2335.3], PUTOL = [-2179.4, 3105.8];
-const GONE = [28716, 28717, 10209, 18563, 18564, 18567, 18124, 18125, 18152, 18153, 18155, 18158, 17384, 17449, 17451, 17516, 17354, 17373, 17381, 17382, 17425, 17426];          // houses on the map that stand in the river at Malagonlong, on the Hermano Puli court and in the yard of the city hall: not there in photos; the last seven lie askew under the college, the Hall of Justice, the terminal and a tomb of js/sights-k2.js
+const GONE = [18613, 28716, 28717, 10209, 18563, 18564, 18567, 18124, 18125, 18152, 18153, 18155, 18158, 17384, 17449, 17451, 17516, 17354, 17373, 17381, 17382, 17425, 17426];          // houses on the map that stand in the river at Malagonlong, on the Hermano Puli court and in the yard of the city hall: not there in photos; the first is the guard house of the city hall a second time; the last seven lie askew under the college, the Hall of Justice, the terminal and a tomb of js/sights-k2.js
 function buckets(n, box) {
   const nx = Math.ceil((W.x1 - W.x0) / CELL), nz = Math.ceil((W.z1 - W.z0) / CELL), count = new Uint32Array(nx * nz + 1);
   const each = (i, f) => {
@@ -343,6 +343,9 @@ export function surface(x, z, from = 1e9) {
   }
   return y;
 }
+// footpaths and yards that count as streets in the map data: no traffic, and no way leads there. A vehicle is set down there only to look at the landmark.
+// 139 to the cemetery chapel, 2650 along the river, 2550 and 2551 behind the wall of the Iglesia ni Cristo
+const PATHS = new Set([139, 2650, 2550, 2551]); export const street = o => !PATHS.has(o.id);
 // nearest street within r metres: {way, seg, t, d, x, z, y, dx, dz}
 export function nearestRoad(x, z, r = 60, max = PATH - 1, test) {
   const S = W.seg, B = W.segB, n = Math.ceil(r / CELL); let hit = null, best = r;

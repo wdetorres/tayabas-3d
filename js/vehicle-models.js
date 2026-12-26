@@ -1,4 +1,4 @@
-// The shapes of the other vehicles, made in code: tricycle, motorbike, sedan, jeepney, truck and people carrier, each in three levels of detail,
+// The shapes of the other vehicles, made in code: tricycle, motorbike, sedan, truck and people carrier, each in three levels of detail,
 // and the one picture with their lettering, door lines, grilles, plates and faces. Metres; the nose points to -z, the right side is +x, y = 0 is the road.
 import * as THREE from 'three';
 const TAU = Math.PI * 2, PI = Math.PI, lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => v < a ? a : v > b ? b : v, mix3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
@@ -14,7 +14,7 @@ const GLASS = mat('#0a0f11', .05, 0, T.GLASS), CLEAR = mat('#cfd6d6', .12, 0, T.
 // ---------- the picture: where everything sits, in pixels of 2048
 export const SHEET = 2048;
 const R = {
-  jSide: [0, 0, 1024, 150], jTop: [0, 154, 700, 48], jSign: [704, 154, 320, 48], jHood: [0, 206, 330, 48], jBack: [334, 206, 240, 48], jDoor: [578, 206, 240, 48],      // four rows of 256, one per paint design
+  // four rows of 256, one per paint design
   tSide: [1026, 0, 330, 150], tFront: [1360, 0, 172, 150], tBack: [1026, 154, 330, 98], tTop: [1360, 154, 172, 98], kBox: [1536, 0, 512, 254],
   cSide: [0, 1026, 1022, 254], aSide: [0, 1282, 1022, 254], cNose: [1026, 1026, 508, 254], cTail: [1538, 1026, 508, 254], aNose: [1026, 1282, 508, 254], aTail: [1538, 1282, 508, 254],
   plate: [0, 1538, 190, 72], face: [0, 1614, 126, 126], lens: [130, 1614, 126, 126], round: [260, 1614, 126, 126], lamp: [390, 1614, 126, 62], spokes: [0, 1744, 254, 254], alloy: [258, 1744, 254, 254], grille: [516, 1744, 254, 190],
@@ -240,45 +240,6 @@ function car(k, S) {
   }
 }
 
-// ---------- passenger jeepney, open sided
-function jeepney(k) {
-  const q = k.q, floor = .64, rear = 3.12, side = (r, a, b, y0, y1, s) => s > 0 ? flat(r, 2, b, a, y0, y1, 1) : flat(r, 2, a, b, y0, y1, 1);
-  k.use(UNDER).box(0, .56, .15, 1.1, .14, 5.6); k.box(0, .42, -1.9, .5, .3, 1.2); k.use(IRON).tube([[-.7, .39, -2.05], [.7, .39, -2.05]], .05, 5); k.tube([[-.7, .39, 1.7], [.7, .39, 1.7]], .06, 5);
-  k.both(s => {
-    carWheel(k, .72, -2.05, .39, .2, 1, 1); carWheel(k, .72, 1.7, .39, .3, 0, 1);
-    // front wing
-    const arc = q ? [[-2.72, .56], [-2.6, .93], [-2.05, 1.0], [-1.6, .9], [-1.44, .58]] : [[-2.75, .52], [-2.73, .72], [-2.66, .87], [-2.52, .965], [-2.3, 1.0], [-2.05, 1.005], [-1.85, .985], [-1.68, .92], [-1.55, .78], [-1.46, .58]]; k.use(STEEL).grid([[.48, .02], [.7, .015], [.87, 0], [.925, -.022], [.935, -.075]].map(([x, d]) => arc.map(([z, y]) => [x, y + d, z])), { out: [0, 1, 0] }); k.use(TRIM).tube(arc.map(([z, y]) => [.937, y - .075, z]), .012, 4); k.use(UNDER).box(.5, .8, -2.05, .03, .35, 1.1);
-    // body side with the rear wheel cut out, rolled at both edges
-    const cols = [[-.72, .6], [.4, .6], [1.7 - .473, .6]]; for (let i = 0, n = q ? 4 : 10; i <= n; i++) { const t = PI - i / n * PI; cols.push([1.7 + .47 * Math.cos(t), .4 + .47 * Math.sin(t)]); } cols.push([1.7 + .473, .6], [rear, .6]);
-    k.use(PAINT).art(side('jSide', -.72, rear, .6, 1.34, s), () => k.grid((q ? [[.6, .85], [.75, .9], [1.28, .895], [1.345, .85]] : [[.6, .84], [.64, .875], [.74, .896], [.9, .903], [1.1, .903], [1.26, .896], [1.32, .88], [1.345, .85]]).map(([y, x]) => cols.map(([z, y0]) => [x, Math.max(y, y0), z])), { out: [1, 0, 0] }));
-    k.use(CHROME).tube([[.9, 1.35, -.74], [.9, 1.35, rear]], .019, q ? 3 : 6); if (!q) { k.tube(Array.from({ length: 11 }, (_, i) => [.905, .4 + .48 * Math.sin(PI - i / 10 * PI), 1.7 + .48 * Math.cos(PI - i / 10 * PI)]), .012, 5); k.tube([[.9, .61, -.7], [.9, .61, 1.2]], .014, 5); }
-    k.use(PAINT).art(side('jDoor', -1.6, -.7, .56, 1.42, s), () => k.sheet([[-1.58, .58], [-.72, .58], [-.72, 1.345], [-.84, 1.2], [-.95, 1.02], [-1.3, 1.0], [-1.44, 1.14], [-1.5, 1.42], [-1.58, 1.42]], (z, y, t) => [.875 + t, y, z], [], .02)); k.use(STEEL).box(.8, .5, -1.05, .24, .03, .7, .01);
-    for (const z of [-.72, .06, .83, 1.6, 2.37, rear - .03]) k.use(STEEL).bar([.872, 1.33, z], [.862, 2.0, z], .035, .05); k.use(STEEL).box(.872, 1.99, .8, .05, .05, 4.7); k.use(CHROME).tube([[.875, 1.52, -.7], [.875, 1.52, rear - .04]], .011, 4); k.use(TRIM).tube([[.84, 1.91, -.68], [.84, 1.9, 1], [.84, 1.91, rear - .06]], .045, q ? 4 : 8);
-    k.use(PAINT).art(side('jTop', -1.62, rear + .06, 2.0, 2.19, s), () => k.quad([.925, 2.0, rear + .06], [.925, 2.0, -1.62], [.915, 2.19, -1.62], [.915, 2.19, rear + .06])); 
-    k.use(SEAT).box(.63, 1.0, 1.24, .42, .1, 3.7, .03); k.box(.84, 1.24, 1.24, .05, .26, 3.7, .02); k.use(GREY).box(.46, .8, 1.24, .03, .32, 3.7); k.use(CHROME).tube([[.27, 1.86, -.6], [.27, 1.86, rear - .1]], .013, 5);
-    if (q < 1) { mirrorOn(k, [.86, 1.5, -1.6], [1.02, 1.62, -1.78], .13, .25, CHROME); for (const [z, d] of [[-.2, 0], [.62, .06], [1.42, -.04], [2.3, .03]]) k.at(.62, 0, z + d * s, () => person(k, s > 0 ? [2, 5, 7, 10][z < 0 ? 0 : z < 1 ? 1 : z < 2 ? 2 : 3] : [6, 3, 9, 8][z < 0 ? 0 : z < 1 ? 1 : z < 2 ? 2 : 3], { hip: [0, 1.12, 0], lean: -.06, hands: [[-.1, 1.19, -.34], [.12, 1.19, -.34]], feet: [[-.12, .72, -.4], [.12, .72, -.42]], look: d * 8 }), 0, PI / 2); }
-    else for (const [z, w] of [[-.1, 2], [1.0, 5], [2.0, 7]]) k.crew(w + (s < 0), () => { k.use(SHIRT).box(.66, 1.4, z, .22, .56, .38); k.use(HAIR).box(.64, 1.8, z, .18, .22, .16); });
-    // tail: panels either side of the open entrance
-    k.use(PAINT).art(flat('jBack', 0, .34, .9, .6, 1.34, 1), () => k.sheet([[.35, .6], [.86, .6], [.9, .7], [.9, 1.3], [.86, 1.345], [.35, 1.345]], (x, y, t) => [x, y, rear + t], [], .03)); k.use(CHROME).tube([[.35, .62, rear + .02], [.35, 1.36, rear + .02], [.35, 1.96, rear]], .016, 5); k.at(.68, .86, rear + .04, () => { k.use(CHROME).lathe([[0, .062], [.02, .06], [.03, .05]], q ? 8 : 18); k.use(TAIL).lathe([[.028, .052], [.04, .001]], q ? 8 : 16); }, 0, -PI / 2); if (!q) k.at(.68, .72, rear + .04, () => { k.use(CHROME).lathe([[0, .046], [.02, .045], [.028, .036]], 14); k.use(AMBER).lathe([[.026, .038], [.034, .001]], 14); }, 0, -PI / 2);
-    k.use(TRIM).box(.64, .47, rear + .1, .52, .13, .07, .02); if (!q) k.use(DARK).art(flat('mudflap', 0, .56, .88, .2, .5), () => k.quad([.57, .2, 2.18], [.87, .2, 2.18], [.87, .5, 2.16], [.57, .5, 2.16]));
-  });
-  // bonnet, grille and lamps
-  k.use(STEEL).body([[-3.0, .5, .74, 1.23, 6], [-2.8, .52, .72, 1.275, 5], [-2.3, .575, .72, 1.33, 4.6], [-1.6, .66, .72, 1.4, 4.6]], q ? 8 : 20); k.both(s => { k.use(PAINT).art(side('jHood', -2.95, -1.62, .98, 1.26, s), () => k.grid([1.0, 1.1, 1.22].map((y, i) => [-2.92, -2.6, -2.1, -1.63].map(z => [line([[-3, .505], [-2.8, .527], [-2.3, .582], [-1.6, .667]], z) + .003 - (i === 2 ? .012 : 0), y, z])), { out: [1, 0, 0] })); if (!q) { k.use(CHROME).box(.36, 1.34, -2.55, .018, .012, .8); k.use(DARK).box(.6, .88, -2.3, .02, .1, .5); } });
-  k.use(CHROME).box(0, .98, -3.02, 1.1, .56, .06, .03); k.use(GLOSS).box(0, 1.0, -3.048, .56, .42, .02); if (!q) for (let i = 0; i < 9; i++) k.use(CHROME).box(-.24 + i * .06, 1.0, -3.06, .022, .4, .03, .006); else k.use(CHROME).box(0, 1.0, -3.06, .2, .38, .02); k.use(TRIM).box(0, 1.245, -3.04, .62, .05, .05, .015);
-  k.both(() => { k.use(STEEL).box(.415, 1.03, -3.055, .22, .22, .035, .015); k.use(CHROME).at(.415, 1.03, -3.07, () => k.lathe([[0, .092], [-.02, .094], [-.032, .084]], q ? 8 : 20), 0, -PI / 2); k.use(HEAD).at(.415, 1.03, -3.09, () => k.disc(0, .084, .001, 'round', -.018, q ? 8 : 20), 0, -PI / 2); k.use(AMBER).box(.415, .82, -3.06, .16, .06, .03, .012); });
-  k.use(TRIM).box(0, .5, -3.17, 1.88, .22, .07, .025); k.use(CHROME).box(0, .63, -3.16, 1.86, .035, .09, .012); plate(k, 0, .49, -3.216, -1); if (!q) { k.both(() => { k.use(CHROME).tube([[.78, .62, -3.17], [.78, 1.25, -3.12]], .008, 4); k.ball(.78, 1.26, -3.12, .02, .02, .02, { nu: 8, nv: 6 }); k.use(CHROME).tube([[.3, 1.36, -2.75], [.3, 1.39, -2.82], [.3, 1.4, -2.94]], [.012, .02, .045], 10, false); }); k.use(CHROME).body([[-2.98, .015, 1.25, 1.3, 2], [-2.9, .035, 1.26, 1.35, 2], [-2.7, .02, 1.3, 1.34, 2]], 8); }
-  // cab front, windscreen, roof with its signs and rack
-  k.use(PAINT).box(0, 1.05, -1.6, 1.72, .72, .05, .01); const pane = (x0, x1) => k.quad([x0, 1.45, -1.63], [x1, 1.45, -1.63], [x1, 1.98, -1.53], [x0, 1.98, -1.53]); k.use(GLASS); pane(-.82, -.02); pane(.02, .82); k.use(CHROME); for (const x of [-.85, 0, .85]) k.bar([x, 1.41, -1.64], [x, 2.02, -1.525], x ? .06 : .035, .04); k.bar([-.87, 1.425, -1.635], [.87, 1.425, -1.635], .05, .05); if (!q) for (const x of [-.6, .22]) k.use(DARK).tube([[x, 1.45, -1.65], [x + .3, 1.62, -1.625]], .007, 4);
-  const y = 2.19, n = q ? 4 : 10, rf = [-1.8, -1.72, .4, rear + .04, rear + .1].map((z, j) => Array.from({ length: n + 1 }, (_, i) => { const s = i / n * 2 - 1; return [s * .945, y + .07 * (1 - s ** 4) - (j % 4 ? 0 : .035) - (Math.abs(s) > .99 ? .025 : 0), z]; })); k.use(ZINC).grid(rf, { out: [0, 1, 0] });
-  k.use(PAINT).art(flat('jSign', 0, .86, -.86, 1.99, 2.24, 1), () => k.grid([[1.99, -1.67], [2.03, -1.75], [2.18, -1.79], [2.24, -1.74]].map(([y, z]) => [-.88, -.8, .8, .88].map((x, i) => [x, y, z + (i % 3 ? 0 : .06)])), { out: [0, 0, -1] })); k.use(PAINT).box(0, 2.1, rear + .07, 1.84, .19, .05, .01); k.art(flat('jSign', 0, -.86, .86, 2.0, 2.19, 1), () => k.quad([-.88, 2.01, rear + .1], [.88, 2.01, rear + .1], [.88, 2.19, rear + .1], [-.88, 2.19, rear + .1]));
-  if (!q) { const tb = (a, r = .013) => k.use(CHROME).tube(a, r, 5), L = [-.9, 2.75]; for (const h of [2.33, 2.43]) tb([[-.8, h, L[0]], [.8, h, L[0]], [.8, h, L[1]], [-.8, h, L[1]], [-.8, h, L[0]]]); for (const x of [-.8, .8]) for (let i = 0; i < 6; i++) tb([[x, 2.2, lerp(...L, i / 5)], [x, 2.43, lerp(...L, i / 5)]], .01); for (let i = 1; i < 6; i++) tb([[-.8, 2.31, lerp(...L, i / 6)], [.8, 2.31, lerp(...L, i / 6)]], .009); for (const x of [-.78, -.5]) tb([[x, .75, rear + .1], [x, 2.25, rear + .12], [x, 2.4, rear - .2]]); for (let i = 0; i < 6; i++) tb([[-.78, .9 + i * .24, rear + .11], [-.5, .9 + i * .24, rear + .11]], .009); }
-  else if (q === 1) { k.use(CHROME); for (const z of [-.9, 2.75]) k.bar([-.8, 2.43, z], [.8, 2.43, z], .03, .03); k.both(() => { for (const h of [2.33, 2.43]) k.bar([.8, h, -.9], [.8, h, 2.75], .03, .03); for (const z of [-.9, .3, 1.5, 2.75]) k.bar([.8, 2.2, z], [.8, 2.43, z], .025, .025); }); }
-  k.crew(13, () => { k.use(SACK); for (const [x, z, a, h] of [[-.35, .2, .1, .3], [.36, .35, -.15, .26], [-.3, 1.1, -.1, .28], [.3, 1.2, .2, .3]]) k.at(x, 2.3 + h / 2, z, () => q ? k.box(0, 0, 0, .55, h, .75) : k.ball(0, 0, 0, .33, h * .6, .44, { nu: 10, nv: 7 }), 0, a); });
-  // inside
-  k.use(GREY).box(0, floor, .8, 1.7, .04, 4.7); k.use(DARK).box(0, 1.33, -1.42, 1.6, .16, .28, .04); k.use(SEAT).box(0, 1.0, -.78, 1.5, .12, .44, .04); k.box(0, 1.28, -.56, 1.5, .44, .07, .03); k.use(DARK).at(-.42, 1.38, -1.18, () => k.tube(Array.from({ length: q ? 7 : 17 }, (_, i, n = q ? 6 : 16) => [Math.cos(i / n * TAU) * .21, Math.sin(i / n * TAU) * .21, 0]), .015, q ? 3 : 6, false), -.75); k.use(STEEL).box(0, .4, rear + .2, .74, .035, .3, .01); k.use(IRON).bar([-.3, .55, rear], [-.3, .4, rear + .3], .03); k.bar([.3, .55, rear], [.3, .4, rear + .3], .03); plate(k, .62, 1.12, rear + .046, 1);
-  k.at(-.42, 0, 0, () => person(k, 1, { hip: [0, 1.12, -.76], lean: -.03, hands: [[-.16, 1.4, -1.14], [.16, 1.4, -1.14]], feet: [[-.1, .75, -1.28], [.1, .75, -1.28]] })); k.at(.42, 0, 0, () => person(k, 4, { hip: [0, 1.12, -.76], lean: -.08, hands: [[-.1, 1.18, -1.1], [.1, 1.18, -1.1]], feet: [[-.1, .75, -1.2], [.1, .75, -1.2]] }));
-}
-
 // ---------- light truck, with a closed box or an open bed
 function truck(k) {
   const q = k.q, W = .93, r = .37, za = -2.18, zb = 1.42, bed = -1.28, end = 3.0, A = r + .07, nose = [[0, -2.98], [.45, -2.972], [.74, -2.94], [.87, -2.86], [W, -2.7]], cols = nose.map(([x, z]) => [x, z, .52]), n = q ? 4 : 8;
@@ -317,11 +278,10 @@ const far = {
 const FAR = [
   k => { far.bike(k, -.44); k.use(PAINT); slab(k, -.75, 1.0, .3, .7, .33, .33, .05, .05); k.at(.23, 0, 0, () => { k.use(PAINT); slab(k, -.78, 1.0, .3, .72, .34, .32, 0, .05); k.use(SEAT); slab(k, .1, .5, .7, 1.05, .3); k.use(CLEAR); slab(k, -.68, .55, .9, 1.5, .32, .32, .05, 0); k.use(PAINT); slab(k, -.78, .7, 1.52, 1.58, .4, .34); k.at(-.65, 0, 0, () => slab(k, -.62, .42, 1.66, 1.72, .4, .34)); }); k.use(RUBBER).at(.7, .29, .3, () => k.lathe([[.03, .001], [.03, .29], [-.03, .29]], 7)); k.use(TAIL).box(.23, .56, 1.01, .5, .07, .02); },
   k => far.bike(k), k => far.car(k, SEDAN),
-  k => { k.use(UNDER); slab(k, -3, 3.1, .45, .62, .8); k.use(STEEL); slab(k, -3.0, -1.6, .72, 1.32, .55, .55); slab(k, -2.75, -1.45, .6, 1.0, .92, .9, .15, .1); k.both(s => k.use(PAINT).art(s > 0 ? flat('jSide', 2, 3.12, -.72, .6, 1.34, 1) : flat('jSide', 2, -.72, 3.12, .6, 1.34, 1), () => k.quad([.9, .6, 3.12], [.9, .6, -.72], [.9, 1.34, -.72], [.9, 1.34, 3.12]))); k.use(PAINT); slab(k, -1.6, 3.12, .6, 1.3, .87, .87); k.use(UNDER); slab(k, -1.2, 3.0, 1.3, 1.95, .5, .5); k.use(PAINT); slab(k, -1.75, 3.15, 1.98, 2.2, .92, .92); k.use(ZINC); slab(k, -1.75, 3.15, 2.2, 2.26, .93, .8); k.use(STEEL).both(() => { for (const z of [-1.55, .8, 3.08]) k.box(.86, 1.66, z, .05, .66, .06); }); far.wheels(k, .74, [-2.05, 1.7], .39, .26); far.lamps(k, .42, 1.02, -3.02, 3.14); k.use(TRIM).box(0, .5, -3.1, 1.86, .2, .08); },
   k => { k.use(SHELL); slab(k, -2.98, -1.44, .5, 1.25, .93); slab(k, -2.96, -1.44, 1.25, 1.95, .92, .85, .14, 0, [GLASS, GLASS]); slab(k, -2.82, -1.44, 1.95, 2.15, .85, .75, .1, 0); k.crew(13, () => { k.use(PAINT); slab(k, -1.28, 3.0, .93, 2.72, .985); }); k.crew(14, () => { k.use(PAINT); slab(k, -1.28, 3.0, .93, 1.52, .985); k.use(SACK); slab(k, -1.0, 2.8, 1.5, 1.9, .85, .7); }); k.use(UNDER); slab(k, -2.8, 2.9, .5, .92, .5); far.wheels(k, .78, [-2.18, 1.42], .37, .28); far.lamps(k, .7, .77, -2.985, 3.02, .26); },
   k => far.car(k, CARRIER),
 ];
-export const SHAPES = [tricycle, k => bike(k, { pillion: true }), k => car(k, SEDAN), jeepney, truck, k => car(k, CARRIER)];
+export const SHAPES = [tricycle, k => bike(k, { pillion: true }), k => car(k, SEDAN), truck, k => car(k, CARRIER)];
 export const shape = (kind, q) => { const k = new Shape(q); (q > 1 ? FAR : SHAPES)[kind](k); return k.finish(); };
 
 // ---------- the picture itself: see-through where the paint of the vehicle shows
@@ -335,22 +295,7 @@ export function drawSheet(size) {
       text: (t, x, y, high, c, { font = '900 %px "Arial Black", Impact, sans-serif', edge, dark, wide, lean = 0 } = {}) => { g.save(); g.translate(X(x), Y(y)); g.transform(1, 0, -lean, 1, 0, 0); g.font = font.replace('%', Math.round(high * s)); g.textAlign = 'center'; g.textBaseline = 'middle'; const m = g.measureText(t).width; if (wide && m > wide * s) g.scale(wide * s / m, 1); if (dark) { g.fillStyle = dark; g.fillText(t, high * s * .09, high * s * .1); } if (edge) { g.strokeStyle = edge; g.lineWidth = high * s * .16; g.strokeText(t, 0, 0); } g.fillStyle = c; g.fillText(t, 0, 0); g.restore(); return P; }, end: () => g.restore() }; return P;
   };
   const fade = (P, y0, y1, a, b) => { const q = g.createLinearGradient(0, P.Y(y1), 0, P.Y(y0)); q.addColorStop(0, a); q.addColorStop(1, b); return q; }, star = (P, x, y, r, c, n = 5) => P.fill(Array.from({ length: n * 2 }, (_, i) => { const a = i * PI / n, q = i % 2 ? r * .42 : r; return [x + Math.sin(a) * q, y + Math.cos(a) * q]; }), c);
-  // jeepneys: four hands, four tastes
-  const J = [
-    { name: 'AMIHAN', to: 'TAYABAS - LUCENA', c: ['#f3c12e', '#c8271f', '#1b4f9c', '#f4efe2'] }, { name: 'BITUIN', to: 'LUCBAN - TAYABAS', c: ['#e9e4d4', '#15653a', '#e2a51c', '#b3221d'] },
-    { name: 'LAKBAY', to: 'TAYABAS - LUCENA', c: ['#ef7d1a', '#f6d84a', '#14233f', '#e9f0ef'] }, { name: 'DALISAY', to: 'MAUBAN - LUCENA', c: ['#d23a7b', '#f2d03c', '#2b2f7d', '#f5f1ea'] },
-  ];
-  J.forEach(({ name, to, c }, i) => {
-    let P = pen('jSide', 0, 3.84, .6, 1.34, i); if (i === 0) { P.rect(0, .6, 3.84, .78, c[2]).rect(0, .78, 3.84, .82, c[3]); for (let k = 0; k < 9; k++) for (const e of [0, 1]) { const x = e ? 3.84 - k * .13 : k * .13; P.fill([[x, .84], [x + (e ? -.09 : .09), .84], [x + (e ? -.3 : .3), 1.3 - k * .03], [x + (e ? -.2 : .2), 1.3 - k * .03]], c[k % 2]); } }
-    if (i === 1) { P.fill([[0, .6], [3.84, .6], [3.84, .86], [2.9, .82], [1.92, .74], [.94, .82], [0, .86]], c[1]).line([[0, .885], [.94, .845], [1.92, .765], [2.9, .845], [3.84, .885]], c[2], .022); for (let k = 0; k < 12; k++) star(P, .22 + k * .31, .69 + Math.abs(k - 5.5) * .012, .045, c[0]); for (const x of [.42, 3.42]) { star(P, x, 1.1, .2, c[2], 8); star(P, x, 1.1, .13, c[3], 8); } }
-    if (i === 2) { g.fillStyle = fade(P, .6, 1.34, c[1], c[0]); g.fillRect(P.X(0), P.Y(1.34), 9e3, 9e3); for (const [h, col] of [[1.12, '#6e8f9a'], [.98, '#3f6d5a'], [.84, '#1f4a35']]) P.fill([[0, .6], ...Array.from({ length: 25 }, (_, k) => [k * .16, h - .1 + .1 * Math.sin(k * .8 + h * 9) + (h > 1.1 ? .16 * Math.exp(-(((k - 6) / 2.6) ** 2)) : 0)]), [3.84, .6]], col); P.dot(3.1, 1.16, .11, '#fff3c8'); for (const x of [.25, .5, 3.3, 3.62]) { P.line([[x, .62], [x + .03, .98]], '#241a12', .016); for (let k = 0; k < 6; k++) P.line([[x + .03, .98], [x + .03 + Math.cos(k * 1.05) * .09, .98 + Math.sin(k * 1.05) * .05 - .02]], '#143d25', .014); } }
-    if (i === 3) for (let k = 0; k < 3; k++) for (const e of [1, -1]) { const x0 = e > 0 ? 0 : 3.84, w = (t, h) => [x0 + e * t * 1.4, .66 + k * .2 + h + .1 * Math.sin(t * 5 + k)]; P.fill([...Array.from({ length: 11 }, (_, t) => w(t / 10, .09 * (1 - t / 10))), ...Array.from({ length: 11 }, (_, t) => w(1 - t / 10, -.05 * (t / 10)))], c[k]); }
-    P.line([[0, 1.315], [3.84, 1.315]], c[3], .012).line([[0, .625], [3.84, .625]], c[3], .012).text(name, 1.92, 1.0, .33, c[i === 2 ? 3 : i === 1 ? 3 : 0], { edge: i === 1 ? c[3] === '#b3221d' ? '#2a0d08' : c[2] : '#10131c', dark: 'rgba(0,0,0,.55)', wide: 1.9, lean: i % 2 ? 0 : .2, font: i === 1 ? '700 %px Georgia, serif' : i === 3 ? 'italic 900 %px Georgia, serif' : undefined }).end();
-    P = pen('jTop', 0, 4.8, 2.0, 2.19, i); P.rect(0, 2.0, 4.8, 2.19, c[2]).rect(0, 2.0, 4.8, 2.015, c[0]).rect(0, 2.175, 4.8, 2.19, c[0]).text(to, 2.4, 2.095, .13, c[3] === '#b3221d' ? '#fff' : c[3], { wide: 2.2 }).text('MARKET', .75, 2.093, .1, c[0]).text('GRAND', 4.05, 2.093, .1, c[0]); star(P, 1.2, 2.095, .05, c[1]); star(P, 3.55, 2.095, .05, c[1]); P.end();
-    P = pen('jSign', 0, 1.72, 1.99, 2.24, i); P.rect(0, 1.9, 2, 2.3, c[1]).rect(.03, 2.015, 1.69, 2.215, i === 1 ? '#0f3d24' : '#141a2c').text(name, .86, 2.115, .15, c[0], { edge: '#000', wide: 1.2 }); star(P, .14, 2.115, .06, c[3]); star(P, 1.58, 2.115, .06, c[3]); P.end();
-    P = pen('jHood', 0, 1.33, .98, 1.26, i); P.fill([[.1, 1.02], [1.3, 1.0], [1.3, 1.2], [.7, 1.17]], c[0]).fill([[.3, 1.03], [1.3, 1.01], [1.3, 1.14], [.8, 1.12]], c[1]).line([[.02, 1.0], [1.33, .99]], c[2], .015).end();
-    P = pen('jBack', 0, .56, .6, 1.34, i); P.rect(0, .6, .56, .7, c[2]).rect(0, .7, .56, .72, c[3]); star(P, .28, 1.05, .13, c[1], 8); star(P, .28, 1.05, .07, c[3], 8); P.line([[.03, .74], [.53, .74], [.53, 1.32], [.03, 1.32], [.03, .74]], c[0], .012).end();
-    P = pen('jDoor', 0, .9, .56, 1.42, i); P.rect(0, .5, 2, .72, c[2]).rect(0, .72, 2, .745, c[3]).fill([[0, .78], [.9, .78], [.9, .86], [0, .92]], c[0]).end();
+  for (let i = 0, P; i < 4; i++) {
     // tricycles
     const t = [{ n: '127', a: '#f0e9d2', b: '#e3b12b' }, { n: '043', a: '#f4f4f0', b: '#d9342a' }, { n: '218', a: '#f2d24a', b: '#1c1c1e' }, { n: '086', a: '#c92a22', b: '#1d3f7a' }][i]; P = pen('tSide', 1.02, -.8, .3, .98, i);
     P.line([[-.8, .42], [.1, .42], [.4, .5], [1.02, .5]], t.a, .02).line([[-.8, .455], [.1, .455], [.4, .535], [1.02, .535]], t.b, .012); if (i % 2) P.fill([[.1, .6], [.9, .56], [.62, .68], [.12, .74]], t.b); P.text(t.n, .82, .585, .075, t.a, { edge: '#111' }).text('TODA', -.57, .68, .06, t.a).text(t.n, -.57, .6, .1, t.a).line([[-.45, .3], [-.45, .93]], 'rgba(0,0,0,.3)', .006).end();
@@ -359,7 +304,7 @@ export function drawSheet(size) {
     P = pen('tTop', 0, 1, 0, 1, i); for (let k = 0; k < 9; k++) P.line([[k / 8, 0], [k / 8, 1]], 'rgba(0,0,0,.13)', .012); P.rect(0, 0, 1, .06, t.b).rect(0, .94, 1, 1, t.b).end();
     // box trucks
     const b = [{ n: 'HABAGAT', s: 'MOVERS', a: '#1d4f91', b: '#e8a020' }, { n: 'SARIWA', s: 'ICE AND FISH', a: '#0f7f86', b: '#7ec8d8' }, { n: '', s: '', a: '#777', b: '#777' }, { n: '', s: '', a: '#777', b: '#777' }][i]; P = pen('kBox', 0, 4.28, .93, 2.72, i); if (b.n) { P.fill([[0, .93], [4.28, .93], [4.28, 1.2], [0, 1.45]], b.a).line([[0, 1.5], [4.28, 1.25]], b.b, .04).text(b.n, 2.14, 2.05, .5, b.a, { lean: .15, wide: 3 }).text(b.s, 2.14, 1.68, .17, b.b, { wide: 2 }); } for (let k = 0; k < 60; k++) { const x = rnd() * 4.3; P.line([[x, 2.72], [x + .01, 2.72 - rnd() * .9]], `rgba(60,52,40,${.03 + rnd() * .06})`, .02 + rnd() * .04); } P.end();
-  });
+  }
   // door lines, sills, handles and lamps of the two cars
   for (const [a, o] of [['c', { d: [-.86, .15, 1.0], belt: .93, sill: .27, zb: 1.28, r: .39 }], ['a', { d: [-1.05, .06, 1.02], belt: 1.05, sill: .33, zb: 1.3, r: .41 }]]) {
     const L = 'rgba(3,4,6,.9)', [d0, d1, d2] = o.d; let P = pen(a + 'Side', -2.24, 2.24, .12, 1.2);

@@ -1,13 +1,13 @@
 // Traffic on the real street network, right-hand side: vehicles follow lanes, keep their distance, take turns at junctions and stop for the player.
-import { W, hash, clamp, nearestRoad, surface, wall } from './world.js';
+import { W, hash, clamp, nearestRoad, street, surface, wall } from './world.js';
 
-// name, share of traffic, length, width, acceleration, how fast compared with the street's usual speed, mass
-export const KINDS = [['tricycle', .41, 2.1, 1.5, 1.2, .75, 350], ['motorbike', .24, 2, .7, 2, 1.1, 250], ['car', .12, 4.3, 1.75, 1.5, 1, 1100], ['jeepney', .10, 6.5, 1.9, .9, .85, 3400], ['truck', .06, 6.1, 2, .7, .8, 6000], ['auv', .07, 4.45, 1.78, 1.4, .95, 1700]]
+// no jeepneys: no jeepney route runs in Tayabas. Name, share of traffic, length, width, acceleration, how fast compared with the street's usual speed, mass
+export const KINDS = [['tricycle', .46, 2.1, 1.5, 1.2, .75, 350], ['motorbike', .29, 2, .7, 2, 1.1, 250], ['car', .12, 4.3, 1.75, 1.5, 1, 1100], ['truck', .06, 6.1, 2, .7, .8, 6000], ['auv', .07, 4.45, 1.78, 1.4, .95, 1700]]
   .map(([name, share, len, wide, acc, pace, mass], id) => ({ id, name, share, len, wide, acc, pace, mass }));
 const SPEED = [60, 45, 42, 36, 30, 22, 15].map(v => v / 3.6), WANT = [1, 1, .9, .75, .55, .35, .08];   // per road class: usual speed, and how likely a vehicle is there
 const PINCH = { 53: -1.55 }, SHIFT = 16;                      // Puente de Isabel II: half of the deck is closed, both directions take turns on the other half. Metres from the middle of the street to its right; metres on which they change over to it
 export const agents = [], parked = new Map();                // parked: group name -> vehicles that stand still (filled by vehicles.js)
-let lanes = [], nodes, byWay, into, seed = 1, clock = 0, late = 0, at = [0, 0], reach = 380; const STEP = 1 / 20, R = () => hash(seed++, 9), use = o => o.c < 7 && !(o.c === 6 && o.len < 60) && o.id !== 139 && o.id !== 2650;
+let lanes = [], nodes, byWay, into, seed = 1, clock = 0, late = 0, at = [0, 0], reach = 380; const STEP = 1 / 20, R = () => hash(seed++, 9), use = o => o.c < 7 && !(o.c === 6 && o.len < 60) && street(o);
 
 export function initTraffic() {                              // each street is cut at its junctions into one lane per direction
   const deg = new Map(), key = W.key; lanes = []; nodes = new Map(); byWay = new Map(); into = new Map();

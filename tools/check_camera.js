@@ -46,7 +46,7 @@ function scenes(P) {
 }
 
 // ---------- what the camera makes of it
-const size = v => ({ jeepney: 2.7, truck: 2.9, auv: 1.9, car: 1.5 })[v] || 1.75, cam = new THREE.PerspectiveCamera(60, 16 / 9, 1, 32000), P = new THREE.Vector3(), T = new THREE.Vector3();
+const size = v => ({ truck: 2.9, auv: 1.9, car: 1.5 })[v] || 1.75, cam = new THREE.PerspectiveCamera(60, 16 / 9, 1, 32000), P = new THREE.Vector3(), T = new THREE.Vector3();
 // the drawn houses themselves, triangle by triangle, in squares of 2 m: outlines know nothing of eaves, awnings and signs
 // garden and plaza walls are drawn from 1 to 3 m high, so their triangles decide, not the 3 m that an outline without a height gets
 const slim = new Map(), garden = i => { if (i < W.bld.length) return false; if (!slim.has(i)) { const r = W.solid[i]; let A = 0, L = 0; for (let k = 0, j = r.length - 2; k < r.length; j = k, k += 2) { A += r[j] * r[k + 1] - r[k] * r[j + 1]; L += Math.hypot(r[k] - r[j], r[k + 1] - r[j + 1]); } slim.set(i, Math.abs(A) / L < .6); } return slim.get(i); };
