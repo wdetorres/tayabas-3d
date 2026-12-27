@@ -101,7 +101,8 @@ const STANDS = [['motorbike', 33.5, 17.2, 2, .1], ['motorbike', 34.4, 17.3, 2, .
 // streets whose things are all written down (W.parked, the houses): no bay puts anything there
 const KNOWN = new Set([891, 889, 55]);
 const BARE = [[208, 240, 7], [243, 262, 9], [-24, -342, 19]];                                                            // no stalls there in the street views of 2024
-const reserved = (x, z) => { if (BARE.some(([a, b, r]) => Math.hypot(x - a, z - b) < r)) return true; const a = (x + 36.4) * .5878 - (z + 28.3) * .809, b = (x + 36.4) * .809 + (z + 28.3) * .5878; return a > 25.5 && a < 64 && b > 8 && b < 34 || a > -46 && a < 14 && b > 64 && b < 71 || Math.hypot(x + 463, z - 582) < 11 || churchyard(x, z) || mallside(x, z); };
+const reserved = (x, z) => { if (BARE.some(([a, b, r]) => Math.hypot(x - a, z - b) < r)) return true; const a = (x + 36.4) * .5878 - (z + 28.3) * .809, b = (x + 36.4) * .809 + (z + 28.3) * .5878; return a > 25.5 && a < 64 && b > 8 && b < 34 || a > -46 && a < 14 && b > 64 && b < 71 || Math.hypot(x + 463, z - 582) < 11 || churchyard(x, z) || mallside(x, z) || schooldrive(x, z); };
+const schooldrive = (x, z) => { const a = (x - 445.2) * .6019 - (z - 354.1) * .7986, b = (x - 445.2) * .7986 + (z - 354.1) * .6019; return a > 0 && a < 106 && Math.abs(b) < 9; };        // inside East Central School nothing of a street stands about
 const mallside = (x, z) => { const a = (x - 296.6) * .5885 - (z - 173.1) * .8085, b = (x - 296.6) * .8085 + (z - 173.1) * .5885; return a > -5 && a < 49 && b > -59 && b < 16 || a > 64 && a < 75 && b > 13 && b < 20; };        // the streets round the mall and the eatery beside the market (js/sights-primark.js, js/sights-lmtown2.js)
 function stand(c, [kind, X, Z, turn, seed]) {
   const x = -36.4 + X * .5878 + Z * .809, z = -28.3 - X * .809 + Z * .5878; if (Math.floor(x / C) !== c.i || Math.floor(z / C) !== c.j) return;

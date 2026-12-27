@@ -4,6 +4,7 @@
 import { W, height } from './world.js';
 import { hex } from './kit.js';
 import { BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW, LAWN } from './masonry.js';
+import { post as globe } from './resort-kit.js';
 import { lamps, lerp, rnd, shade, times, IRON, WHITE, sight, local, soil, bar, tube, skin, leaves, text, shrub, carpet } from './sights-lmtown.js';
 
 const { sin, cos, PI, hypot, min, max, abs } = Math, TAU = PI * 2;
@@ -42,6 +43,32 @@ function* schoolWall(m) {                                                      /
 function* gateStalls(m) {                                                      // the fruit and snack stalls left of the gate, under a yellow and a blue cloth
   front(m, [433.6, 344.2], [440.4, 352.4], l => { for (const [x, c] of [[2.6, '#d6b45a'], [6.6, '#2f62c0']]) { const y = soil(m, x, .3), T = [x, y + 2.95, .2], Q = [[-1.6, 1.7], [1.6, 1.7], [1.6, -1.3], [-1.6, -1.3]].map(([a, b]) => [x + a, y + 2.15, b]); m.twice(() => { for (let i = 0; i < 4; i++) m.quad(Q[i], Q[(i + 1) % 4], T, T, hex(c), PAINT, .2); }); for (const q of Q) post(m, q[0], q[2], 2.2, .025, STEEL); stall(m, x - 1.4, x + 1.2, 1.1, 1.1, x * 7 | 0); } });
 }
+// the yard behind the gate after visitors' pictures of 2019 and 2025: a wide cement drive under tall trees, a planter edged in coloured blocks, the covered walk on green posts with its notice boards, a green wall on the left. DRIVE_A is the gate, DRIVE_B the bend, DRIVE_C the end
+const DRIVE_A = [445.2, 354.1], DRIVE_B = [470.9, 320], DRIVE_C = [509.7, 272.5], DP = mapAt(DRIVE_A, DRIVE_B), DQ = mapAt(DRIVE_B, DRIVE_C);      // x along the drive, z to its right
+const BRIGHT = ['#c8322e', '#e2b21f', '#6a4a9a', '#3f9a4a', '#d9742a', '#2f6fd0', '#e8e4d8', '#b84a6a'].map(hex), LEAFGREEN = hex('#5fae3a');
+function* drive(m) {
+  for (const [at, x0, x1] of [[DP, .8, 42.7], [DQ, 0, 61.3]]) { carpet(m, [at(x0, -2.6), at(x1, -2.6), at(x1, 2.6), at(x0, 2.6)], CEMENT, { type: TRIM, wear: .1, bend: 2.5, step: 1.6, up: .07 }); yield; }
+  front(m, DRIVE_A, DRIVE_B, l => { const n = Math.ceil(33 / .9); for (let i = 0; i < n; i++) { const x = 5 + i * .9, y = soil(m, x + .45, 2.8); m.box(x, x + .9, y - .3, y + .42, 2.7, 2.88, BRIGHT[(i * 5 + (i >> 3)) % 8], PAINT, .25, 'fbtlr'); }
+    for (let x = 5; x < 38; x += 1.5) { const y = soil(m, x + .75, 3.3); m.box(x, x + 1.5, y - .3, y + .3, 2.88, 3.72, hex('#4a3a2c'), TRIM, .5, 'fblrt'); }
+    for (const x of [6.5, 17, 27.5, 37.5]) globe(m, x, 3.3, 4.4, hex('#c9c23a')); });
+}
+function* coveredWalk(m) {
+  const S = hex('#4d5552'); carpet(m, [DP(4.5, 3.75), DP(39, 3.75), DP(39, 6.5), DP(4.5, 6.5)], hex('#9a978e'), { type: TRIM, wear: .12, step: 1.5, up: .09 }); yield;
+  front(m, DRIVE_A, DRIVE_B, l => { const N = m.lo ? 4 : 9, K = 23, w = 34.5 / K, R = (x, i) => { const t = i / N * PI; return [x, soil(m, x, 5) + 2.55 + sin(t) * .8, 5 - cos(t) * 1.4]; };
+    m.twice(() => { for (let j = 0; j < K; j++) { const u = 4.5 + j * w, v = u + w; for (let i = 0; i < N; i++) m.quad(R(u, i + 1), R(v, i + 1), R(v, i), R(u, i), shade(S, .88 + .24 * rnd(j * 3 + 1)), SHEET, .45); } });
+    for (let j = 0; j <= K; j++) { const x = 4.5 + j * w; if (!m.lo) for (let i = 0; i < N; i++) bar(m, R(x, i), R(x, i + 1), .035, hex('#5a2f28')); if (j % 2) continue; post(m, x, 6.35, 2.55, .045, LEAFGREEN); bar(m, [x, soil(m, x, 5) + 2.55, 3.6], [x, soil(m, x, 5) + 2.55, 6.4], .045, hex('#5a2f28')); }
+    for (let j = 2; j < K - 2; j += 4) { const x = 4.5 + j * w, y = soil(m, x + w, 6.3); m.box(x + .1, x + 2 * w - .1, y + .9, y + 2.05, 6.3, 6.38, hex('#c9cdcc'), PAINT, .15, 'fblrtu'); if (!m.lo) { m.box(x + .18, x + 2 * w - .18, y + .97, y + 1.98, 6.27, 6.3, hex('#7fa08a'), PAINT, .1, 'b'); for (let i = 0; i < 5; i++) m.box(x + .3 + i * .5, x + .68 + i * .5, y + 1.1 + .3 * rnd(j + i), y + 1.8, 6.255, 6.27, shade(BRIGHT[(i * 3 + j) % 8], 1.1), PAINT, .05, 'b'); } }
+    if (!m.lo) for (let i = 0; i < 62; i++) { const x = 5 + i * .54, r = .14 + .09 * rnd(i * 3), y = soil(m, x, 6.75); m.lathe(x, y - .08, 6.75 + .1 * rnd(i), [[r, 0], [r * 1.05, r * .7], [r * .6, r * 1.35], [.01, r * 1.5]], BRIGHT[(i * 3 + (i >> 2)) % 6], PAINT, 6, .3); } });      // painted stones along its foot
+}
+function* yardWall(m) {                                                         // the green wall on the left of the drive, and the small white gable at its far end
+  front(m, DRIVE_A, DRIVE_B, l => { for (let i = 0; i < 9; i++) { const a = 1.5 + i * 4, y = min(soil(m, a, -9), soil(m, a + 4, -9)); m.box(a, a + 4, y - .6, y + 2.3, -9.15, -9, hex('#2b9440'), PAINT, .35, 'fbt'); m.box(a - .15, a + .15, y - .6, y + 2.36, -9.22, -8.93, hex('#268239'), PAINT, .35, 'fblrt'); } }); yield;
+  const A = DQ(62.6, 1.9), B = DQ(62.6, -1.9); front(m, B, A, l => { const y = soil(m, l / 2, 0); for (const x of [.15, l - .15]) m.box(x - .15, x + .15, y - .4, y + 2.5, -.3, 0, WHITE, PAINT, .2, 'fblr'); m.box(0, l, y + 2.5, y + 2.75, -.3, 0, WHITE, PAINT, .2, 'fblru'); m.slab([[0, y + 2.75], [l, y + 2.75], [l / 2, y + 3.7]], -.3, 0, WHITE, PAINT, .2, true); m.twice(() => { for (const e of [0, l]) m.quad([e + (e ? .3 : -.3), y + 2.62, .35], [l / 2, y + 3.85, .35], [l / 2, y + 3.85, -.65], [e + (e ? .3 : -.3), y + 2.62, -.65], hex('#2f5f9a'), SHEET, .2); }); });
+}
+function* tyres(m) {                                                            // the play corner under the trees: a blue ring planter with half tyres, and stacks of old tyres; its exact place is assumed
+  if (m.lo) return; const ring = (x, y, z, r, c, flat) => skin(m, times(4, k => times(12, j => { const t = j / 12 * TAU, q = PI * k / 3, d = r + .1 * cos(q); return flat ? [x + sin(t) * d, y + .1 + sin(q) * .1, z + cos(t) * d] : [x + sin(t) * d, y + cos(t) * d, z + sin(q) * .1]; })), c);
+  front(m, DRIVE_A, DRIVE_B, () => { const x = 20, z = 11.6, y = soil(m, x, z); m.lathe(x, y - .1, z, [[1.75, 0], [1.7, .5], [1.5, .5], [1.45, .36], [.01, .36]], hex('#6fa9d8'), PAINT, 18, .3); for (let i = 0; i < 7; i++) { const t = i / 7 * TAU; ring(x + sin(t) * 1.1, y + .42, z + cos(t) * 1.1, .27, BRIGHT[[0, 5, 1, 3][i % 4]]); }
+    for (const [a, b, n] of [[15.8, 12.2, 5], [16.7, 12.9, 4], [15.7, 13.4, 3]]) { const h = soil(m, a, b); for (let i = 0; i < n; i++) ring(a + .05 * rnd(i + a), h + i * .2, b, .3, BLACK, true); } });
+}
 function* yard(m) {
   carpet(m, [[477.5, 366], [490, 358], [521, 388], [515, 402], [508, 408]], CEMENT, { type: TRIM, wear: .08, bend: 2.5, step: 2.2, up: .04 }); carpet(m, [[481, 361], [498, 337], [503.5, 340.5], [487, 364.5]], CEMENT, { type: TRIM, wear: .08, bend: 2.5, step: 2.2, up: .05 }); yield;
   front(m, [477, 377.4], [503.8, 406.8], l => { const y = soil(m, l / 2, .5), K = hex('#cbc4b4'); for (let i = 0; i <= 5; i++) { const x = i * l / 5; m.box(x - .28, x + .28, y - .6, y + 9.5, -.1, .5, K, TRIM, .25, 'flr'); } for (const h of [3.05, 6.25]) m.box(0, l, y + h, y + h + .3, -.1, .3, K, TRIM, .3, 'fbtu'); });      // columns and floor edges of the new block
@@ -53,10 +80,14 @@ function* field(m) { for (const R of [FIELD, SOUTH]) { carpet(m, R, hex('#5c6e3c
 export const playground = () => sight('playground', on(518, 226, 180), [field]);
 export function eastCentral() {
   clear(EC.flat(), [490, 196, 502, 184, 529, 198, 547, 216, 538, 236, 536, 257, 526, 269, 511, 269, 504, 249, 497, 226]);      // the second ring is the grass field of East Central School III and West Central School II
-  plant([446, 349, 4, 1.7], [456, 342, 5, 1.7], [451, 361, 5, 1.35], [466, 330, 4, 1.6], [463, 352, 4, 1.75], [473, 341, 5, 1.6], [474, 362, 4, 1.4], [458.5, 363.5, 4, 1.45], [467, 371.5, 5, 1.4], [474.5, 381.5, 4, 1.1], [437.5, 339.5, 4, 1.5], [441, 332, 5, 1.5], [476, 326, 5, 1.4], [510, 283, 4, 1.4], [517, 330, 4, 1.7], [527, 318, 5, 1.7], [531, 335, 4, 1.7], [542, 325, 10, 1], [545, 343, 5, 1.6], [556, 333, 4, 1.6], [563, 345, 5, 1.4], [548, 311, 4, 1.5], [570, 331, 5, 1.3], [536, 304, 5, 1.4], [522, 297, 4, 1.5], [560, 318, 4, 1.4],
+  plant([451, 361, 5, 1.35], [474, 362, 4, 1.4], [458.5, 363.5, 4, 1.45], [467, 371.5, 5, 1.4], [474.5, 381.5, 4, 1.1], [437.5, 339.5, 4, 1.5], [441, 332, 5, 1.5], [476, 326, 5, 1.4], [510, 283, 4, 1.4], [517, 330, 4, 1.7], [527, 318, 5, 1.7], [531, 335, 4, 1.7], [542, 325, 10, 1], [545, 343, 5, 1.6], [556, 333, 4, 1.6], [563, 345, 5, 1.4], [548, 311, 4, 1.5], [570, 331, 5, 1.3], [536, 304, 5, 1.4], [522, 297, 4, 1.5], [560, 318, 4, 1.4],
     [506, 382.5, 7, 1.15], [517, 411, 5, 1], [524, 401, 4, .9], [512, 418, 14, 1.1], [521, 408, 17, 1.2], [507, 420, 18, 1], [530, 391, 14, 1], [536, 384, 7, .9], [503, 417, 17, 1.1], [528, 396, 16, 1.1],
     [521, 177, 4, 1.7], [532, 180, 5, 1.6], [528, 188, 4, 1.4], [543, 211, 8, 1], [546, 260, 4, 1.6], [539, 268, 5, 1.6], [553, 267, 4, 1.5], [543, 225, 9, 1.1], [500, 254, 4, 1.7], [493, 262, 5, 1.7], [502, 270, 4, 1.5], [514, 279, 5, 1.6], [494, 236, 9, 1.1], [463, 212, 4, 1.5], [455, 221, 5, 1.5], [465, 186, 4, 1.4], [461, 199, 7, 1.2], [569, 184, 14, 1.2], [577, 194, 8, 1.1], [572, 224, 5, 1.3], [566, 252, 4, 1.4], [500.5, 218, 1, .7]);
-  return sight('eastcentral', on(480, 385, 225), [schoolWall, yard], [gateStalls]);
+  // the tall trees along the drive, close as in the pictures; the left row leaves the mouth of Shortcut open
+  for (const [at, x0, x1, z] of [[DP, 5, 37, -4.8], [DP, 8, 36, -7.6], [DP, 9, 40, 9], [DP, 6, 30, 14.5], [DQ, 6, 58, -4.6], [DQ, 5, 58, 4.8]]) for (let x = x0, i = 0; x < x1; x += 5.6, i++) { const [a, b] = at(x + rnd(x + z) * 1.6, z + .8 * (rnd(x * 3 + z) - .5)); if (hypot(a - DP(20, 11.6)[0], b - DP(20, 11.6)[1]) > 3) plant([a, b, i % 3 ? 5 : 4, 1.35 + .35 * rnd(x * 7 + z)]); }
+  for (let x = 5.6, i = 0; x < 38; x += 1.15, i++) plant([...DP(x, 3.3), [20, 21, 20, 21, 17][i % 5], .42 + .16 * rnd(i)]); for (const [x, z] of [[19.6, 11.3], [20.4, 11.9]]) plant([...DP(x, z), 20, .85]);      // the plants of the planter and of the ring
+  (W.bed ??= []).push([DP(1, -9), DP(40, -9), DP(42, 16), DP(6, 16)].flat());      // bare trodden earth in the shade
+  return sight('eastcentral', on(480, 385, 225), [schoolWall, yard, drive, coveredWalk, yardWall], [gateStalls, tyres]);
 }
 
 // ==================== the lane to West Central School II: a closed row of small shops under striped cloths and rusty sheets
