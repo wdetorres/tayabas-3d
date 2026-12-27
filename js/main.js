@@ -23,7 +23,7 @@ import { lamps as outside } from './sights-lmbridges.js';
 import { falls } from './sights-river.js';
 import { lamps as gardens, building } from './resort-kit.js';
 import { lamps, initStreet, updateStreet } from './street.js';
-import { findWay, keepUp, point, drawMini } from './nav.js';
+import { findWay, keepUp, point, drawMini } from './nav.js'; import { searcher } from './search.js';
 import { setupReport } from './report.js';
 import { startSound, stopSound, updateSound, mute, tune } from './sound.js';
 
@@ -236,17 +236,17 @@ function ui() {
   mark('l-town', 'Poblacion', 120, 0, 12, .5, home); for (const [name, ...o] of NEAR) mark('l-near', name, ...at(...o), 6, 9);
   W.barangays.forEach((b, i) => { b.mark = mark('l-area', b.name, b.at[0], b.at[1], 6, 20 - Math.min(b.km2, 9), () => showArea(i)); b.mark.b = b; b.mark.home = b.mark.rank; });
   const roads = new Map(); for (const o of W.ways) if (o.name && o.c < PATH) { const m = Math.max(0, Math.floor(o.p.length / 6) * 3 - 3), x = (o.p[m] + o.p[m + 3]) / 2, z = (o.p[m + 1] + o.p[m + 4]) / 2; if (barangayAt(x, z) && (roads.get(o.name)?.len || 0) < o.len + (Math.hypot(x, z) < 1500 ? 1e5 : 0)) roads.set(o.name, { len: o.len + (Math.hypot(x, z) < 1500 ? 1e5 : 0), x, z }); }      // of streets with the same name the one in the town, then the longest
-  const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), tight = s => plain(s).replace(/[^a-z0-9]/g, ''), index = [...PLACES.map(p => ({ name: p.short, long: p.name, key: plain([p.name, p.short, p.also || ''].join(' ')), kind: 'Landmark', go: () => showPlace(p) })), ...W.barangays.map((b, i) => ({ name: b.name, key: plain('barangay ' + b.name), kind: 'Barangay', go: () => showArea(i) })), ...[...roads].map(([name, r]) => ({ name, key: plain(name), kind: 'Street', go: () => showSpot(r.x, r.z, true) }))];
+  const search = searcher([...PLACES.map(p => ({ name: p.short, long: p.name, also: [p.also, ...p.group].join(' '), kind: 'Landmark', go: () => showPlace(p) })), ...W.barangays.map((b, i) => ({ name: b.name, also: 'barangay', kind: 'Barangay', go: () => showArea(i) })), ...[...roads].sort((a, b) => a[0].localeCompare(b[0])).map(([name, r]) => ({ name, after: .6, kind: 'Street', go: () => showSpot(r.x, r.z, true) }))]);
   const box = $('find'), list = $('results'); let found = [], cur = -1;
   const close = () => { list.hidden = true; box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant'); cur = -1; found = []; };
   const move = i => { cur = i; [...list.children].forEach((li, k) => li.setAttribute('aria-selected', k === i)); if (i >= 0) { box.setAttribute('aria-activedescendant', 'r' + i); list.children[i].scrollIntoView({ block: 'nearest' }); } };
   const choose = i => { const f = found[i]; if (!f) return; box.value = f.name; close(); f.go(); $('card-title').focus({ preventScroll: true }); };
   box.addEventListener('input', () => {
-    const q = plain(box.value.trim()), tq = tight(q); if (!q) return close(); const rank = k => k.key.startsWith(q) || k.key.startsWith('barangay ' + q) ? 0 : k.key.includes(' ' + q) ? 1 : 2;
-    found = index.filter(k => k.key.includes(q) || (tq && tight(k.key).includes(tq))).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)).slice(0, 7); list.replaceChildren(...(found.length ? found.map((f, i) => { const li = document.createElement('li'), s = document.createElement('span'); li.id = 'r' + i; li.setAttribute('role', 'option'); li.append(f.long && !tight(f.name).includes(tq) && tight(f.long).includes(tq) ? f.long : f.name, s); s.textContent = f.kind; li.addEventListener('pointerdown', e => e.preventDefault()); li.onclick = () => choose(i); return li; }) : [Object.assign(document.createElement('li'), { className: 'none', textContent: 'No match in Tayabas City' })])); list.hidden = false; box.setAttribute('aria-expanded', 'true'); cur = -1; if (found.length) move(0);
+    if (!box.value.trim()) return close(); const hits = search(box.value).slice(0, 25); found = hits.map(h => h.f); list.scrollTop = $('search').scrollTop = 0;
+    list.replaceChildren(...(hits.length ? hits.map(({ f, title }, i) => { const li = document.createElement('li'), s = document.createElement('span'); li.id = 'r' + i; li.setAttribute('role', 'option'); li.append(title, s); s.textContent = f.kind; li.onclick = () => choose(i); return li; }) : [Object.assign(document.createElement('li'), { className: 'none', textContent: 'Not on this map. Try a street, a barangay or a landmark.' })])); list.hidden = false; box.setAttribute('aria-expanded', 'true'); cur = -1; if (found.length) move(0);
   });
   box.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (found.length && !list.hidden) { e.preventDefault(); move((cur + (e.key === 'ArrowDown' ? 1 : found.length - 1)) % found.length); } } else if (e.key === 'Enter') { e.preventDefault(); choose(Math.max(cur, 0)); } else if (e.key === 'Escape') { e.preventDefault(); if (!list.hidden) close(); else shut(); } });
-  box.addEventListener('blur', close); $('find-open').onclick = () => { closeCard(); setGroup(null); panel('search'); box.focus({ preventScroll: true }); };
+  list.addEventListener('touchmove', () => box.blur(), { passive: true }); $('find-open').onclick = () => { close(); closeCard(); setGroup(null); panel('search'); box.focus({ preventScroll: true }); };
   const zoom = k => { const p = flight ? flight.b : pose(); flyTo({ ...p, d: clamp(p.d * k, 45, 36000) }, 450); };
   $('zoom-in').onclick = () => zoom(.55); $('zoom-out').onclick = () => zoom(1.8); const turned = (id, f) => { $(id).onclick = () => { closeAll(); f(); }; }; turned('north', () => flyTo({ ...pose(), from: Math.PI }, 900)); turned('whole', () => { shut(); flyTo(WHOLE()); });
   turned('flat', () => { flat = !flat; $('flat').textContent = flat ? 'Look at an angle' : 'Look straight down'; if (!flat) controls.maxPolarAngle = 1.5; flyTo({ ...pose(), el: 35 * deg }, 900); }); $('brand').onclick = () => { if (mode === 'drive') leaveDrive(); home(); };
