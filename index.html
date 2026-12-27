@@ -184,5 +184,9 @@
   function loadFailed() { for (const id of ['load-text', 'say']) document.getElementById(id).textContent = 'The 3D map did not load. Check your connection.'; document.getElementById('bar').hidden = true; const b = document.getElementById('retry'); b.hidden = false; b.onclick = () => location.reload(); }
 </script>
 <script type="module" src="js/main.js" onerror="loadFailed()"></script>
+<script>
+  // counts visits on the website only: the test server and the Claude page have no counter
+  if (location.hostname === 'tayabas.wilsondetorres.com') document.head.append(Object.assign(document.createElement('script'), { src: '/_vercel/insights/script.js' }));
+</script>
 </body>
 </html>
