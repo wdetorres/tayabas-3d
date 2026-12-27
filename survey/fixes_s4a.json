@@ -1,0 +1,17 @@
+{
+ "22306": {
+  "floors": 2,
+  "src": "SV",
+  "date": "2024-05",
+  "shop": "bakery",
+  "place": 0.95,
+  "look": 0.95,
+  "extras": ["the steep front of the first 8.4 m is drawn by dizon() in js/sights-regidor.js", "cream two-floor block behind it, blue-grey sheet roof (satellite)"],
+  "parts": [{"share": 50}, {"share": 50}],
+  "part": [
+   {"s": [0, 100], "at": "f3", "d": [0, 32], "in": [1.4, 0, 0, 0], "h": [0.15], "m": ["concrete #a9a69c"], "roof": "none", "age": 0.5, "k": "wall", "w": {}, "x": []},
+   {"s": [0, 100], "at": "f3", "d": [32, 100], "in": [1.4, 0, 0, 0], "h": [3.0, 2.7], "m": ["plaster #dcd9c0", "plaster #e4e1c6"], "t": "#3f7a55", "roof": "hip #3f5866 8 .3", "age": 0.5, "k": "home",
+    "w": {"f": ["", "pane 62 78 1 1.9 l2 #3a2f28"], "r": ["", "pane 8 14 .9 2 l2; pane 40 48 .9 2 l2; pane 72 80 .9 2 l2"], "l": ["pane 20 27 .9 2 l2; leaf 45 50 0 2.1 r2; pane 70 77 .9 2 l2", "pane 12 19 .9 2 l2; pane 42 50 .9 2 l2; pane 74 82 .9 2 l2"]}, "x": []}
+  ]
+ }
+}
