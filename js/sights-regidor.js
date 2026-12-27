@@ -286,3 +286,36 @@ export function dizon(m, l) {
     const X = -1.25, Z = .95, v = gy(X, Z), P = hex('#9aa0a2'); m.lathe(X, v - .2, Z, [[.06, 0], [.045, 6.4]], P, PAINT, m.lo ? 4 : 8, .3); m.lathe(X, v - .1, Z, [[.17, 0], [.17, .75], [.05, .78]], hex('#d9b52f'), PAINT, m.lo ? 5 : 10, .5); if (!m.lo) { bar(m, [X, v + 6.1, Z], [X + .1, v + 6.35, Z + .7], .05, P); m.box(X - .02, X + .22, v + 6.3, v + 6.38, Z + .55, Z + 1, hex('#3c4043'), PAINT, .2, 'fblrtu'); m.quad([X - .25, v + 5.7, Z + .35], [X + .45, v + 5.7, Z + .35], [X + .45, v + 6, Z - .1], [X - .25, v + 6, Z - .1], hex('#26344a'), DARK, .1); }
     const gate = hex('#dfe0dc'); bars(m, l + .04, l + 1.1, F, F + 2.05, -.5, gate, .11, .02); m.box(l + 1.1, l + 1.16, F - .3, F + 2.1, -.54, -.48, gate, PAINT, .3, 'fblr'); }
 }
+
+// ==================== two places at Palale Kanluran that visitors asked for, Street View April 2024
+// small white chapel on the grass above the road: porch of red sheet on red posts, white gable with a red band, cross on the ridge, red ti plants along the wall
+export function palaleChapel(m, l) {
+  const R = hex('#9a3a34'), W = hex('#e6e4dc'), gy = (x, z) => soil(m, x, z), H = 2.9, c = l / 2, top = c * Math.tan(14 * PI / 180), D = 2.4; m.age = .35;
+  m.slab([[.1, H - .05], [l - .1, H - .05], [c, H + top - .05]], .02, .07, W, PAINT, .3); m.slab([[.1, H], [l - .1, H], [l - 1.3, H + .3], [1.3, H + .3]], .07, .1, R, PAINT, .3); for (const e of [-1, 1]) bar(m, [c + e * (c + .4), H - .1, .42], [c, H + top + .02, .42], .16, R, PAINT, .3);
+  m.box(c - .09, c + .09, H + top, H + top + 1.25, .1, .24, WHITE, PAINT, .15, 'fblrtu'); m.box(c - .42, c + .42, H + top + .68, H + top + .86, .1, .24, WHITE, PAINT, .15, 'fblrtu');
+  m.twice(() => m.quad([.5, 2.42, D], [l + .5, 2.42, D], [l + .5, 2.8, .06], [.5, 2.8, .06], R, SHEET, .5)); m.box(.5, l + .5, 2.3, 2.46, D - .02, D + .05, W, PAINT, .4, 'fblrtu'); m.box(.5, .56, 2.36, 2.7, .1, D, W, PAINT, .4, 'fblrtu');
+  const y = Math.max(gy(1, 1), gy(l - 1, 1), 0) + .06; m.box(-.1, l + .5, y - .6, y, 0, D + .1, hex('#a8a59b'), TRIM, .5, 'flrtu'); for (const [x, z] of [[.62, D - .12], [c + .5, D - .12], [l + .38, D - .12], [l + .38, .3]]) post(m, x, y, 2.42, z, .055, R);
+  { const x = -.9, z = D + 1.5, v = gy(x, z); post(m, x, v - .2, v + 2.7, z, .045, R); m.lathe(x, v + 2.7, z, [[.05, 0], [.17, .08], [.2, .2], [.15, .33], [.01, .4]], hex('#f1efe6'), PAINT, m.lo ? 6 : 12, .05); }
+  if (m.lo) { m.box(-1.3, -.7, -.6, .7, -9, -.6, hex('#96283c'), PAINT, .3, 'fblrtu'); return; }
+  for (const x of [.55, l - .55]) m.box(x - .3, x + .3, 2.05, 2.42, .05, .38, hex('#26262a'), PAINT, .2, 'fblrtu');
+  for (let i = 0; i < 26; i++) { const a = i < 17, x = a ? -.95 - .5 * rnd(i, 1) : l * (.62 + .085 * (i - 17)), z = a ? .4 - i * .58 : D + .9 + .7 * rnd(i, 2); leafy(m, x, gy(x, z), z, .42, .8 + .6 * rnd(i, 3), 46, shade(hex(i % 6 === 4 ? '#a9a24a' : '#96283c'), .8 + .4 * rnd(i, 4)), i * 13, .34); }
+  for (const [x, z, r] of [[-1.6, D + 1.9, .42], [l + 1.4, D + 2.6, .6]]) m.lathe(x, gy(x, z) - .1, z, [[r, 0], [r * 1.05, r * .3], [r * .7, r * .65], [.01, r * .8]], hex('#7d7a72'), PLASTER, 9, .6);
+}
+// roadside lugawan: a long slope of grey sheet that comes down low over the tables, plain board on the roof edge, creepers up the corner posts
+export function lugawan(m, l) {
+  const G = hex('#9b9d9f'), RED2 = hex('#8f3a2c'), O = hex('#d8622a'), VINE = hex('#4f7a35'), D = 3.1, H = 2.78, E = 2.15, a = -.7, b = l + .8, gy = (x, z) => soil(m, x, z); m.age = .6;
+  m.twice(() => { const n = m.lo ? 1 : 9; for (let i = 0; i < n; i++) m.quad([lerp(a, b, i / n), E, D + .35], [lerp(a, b, (i + 1) / n), E, D + .35], [lerp(a, b, (i + 1) / n), H + .06, -.05], [lerp(a, b, i / n), H + .06, -.05], shade(G, .86 + .25 * rnd(i, 3)), SHEET, .75); });
+  const y = Math.max(gy(1, 1), gy(l - 1, 1), 0) + .05; m.box(-.5, l + .5, y - .6, y, 0, D + .7, hex('#a29d91'), TRIM, .7, 'flrtu');
+  for (const [x, c] of [[-.2, RED2], [l * .55, O], [l + .2, RED2]]) { post(m, x, y, E + .06, D, .06, c); if (!m.lo) { bar(m, [x, E - .55, D], [x, E + .1, D - .7], .05, c, WOOD, .5); } } bar(m, [a, E + .03, D], [b, E + .03, D], .07, RED2, WOOD, .5);
+  const s0 = l * .16, s1 = l * .55, S = E + .22; m.box(s0, s1, S, S + 1.5, D - .1, D - .02, hex('#efeee8'), PAINT, .2, 'fblrtu'); m.slab([[s0 + .05, S + .42], [s1 - 1.25, S + .95], [s1 - .95, S + 1.45], [s0 + .05, S + 1.45]], D - .02, D - .01, O, PAINT, .2); say(m, 'KAINAN', s0 + .95, S + .92, D - .008, .3, WHITE, { d: .01 }); say(m, 'LUGAWAN', (s0 + s1) / 2, S + .12, D - .015, .22, hex('#22201f'), { d: .01 }); m.slab(times(m.lo ? 8 : 20, i => [s1 - .55 + sin(i * PI / (m.lo ? 4 : 10)) * .38, S + .95 + cos(i * PI / (m.lo ? 4 : 10)) * .38]), D - .02, D - .008, CREAM, PAINT, .1);
+  lamps.push(m.world(l * .4, 2.1, 1.6));
+  if (m.lo) return; for (const x of [s0 + .3, s1 - .3]) bar(m, [x, S + .1, D - .1], [x, H + .1, D - 1.4], .05, IRON, PAINT, .3);
+  // two tables with a flowered cloth and benches of planks
+  for (const [i, x] of [l * .5, l * .82].entries()) { const z = 1.5 + .25 * i, w = .62; m.box(x - w, x + w, y + .7, y + .75, z - .38, z + .38, hex(i ? '#8fa9b8' : '#b9b4a2'), PAINT, .2, 'fblrtu'); m.box(x - w - .01, x + w + .01, y + .56, y + .74, z - .39, z + .39, hex(i ? '#7d98a8' : '#a39d8a'), PAINT, .2, 'fblr'); for (const u of [-1, 1]) for (const v of [-1, 1]) m.box(x + u * (w - .08) - .03, x + u * (w - .08) + .03, y, y + .6, z + v * .3 - .03, z + v * .3 + .03, hex('#5a4030'), WOOD, .5, 'fblr'); for (const v of [-.72, .72]) { m.box(x - w, x + w, y + .4, y + .45, z + v - .13, z + v + .13, hex('#3f5d78'), WOOD, .5, 'fblrtu'); for (const u of [-1, 1]) m.box(x + u * (w - .15) - .03, x + u * (w - .15) + .03, y, y + .4, z + v - .1, z + v + .1, hex('#4a3a30'), WOOD, .5, 'fblr'); } for (const [u, c] of [[-.12, '#b5382c'], [.02, '#d9b23a'], [.16, '#efece2']]) m.lathe(x + u, y + .75, z, [[.035, 0], [.035, .15], [.012, .2], [.012, .24]], hex(c), PAINT, 7, .1); }
+  // rail of clothes for sale at the left, blue drum at the right, red paper lanterns under the eave
+  { const p = l * .06, q = l * .33, z = D + .25; for (const x of [p, q]) line(m, [x, y, z], [x, y + 1.55, z], .02, IRON); washing(m, p, q, y + 1.52, z, ['#3b4048', '#c9c4b8', '#27303f', '#8d8f93', '#e6e2d8', '#4a3a3a', '#6f7d92', '#d8d2c2'].map((c, i) => [c, .22, .75 + .2 * rnd(i, 1), 0])); }
+  m.lathe(l + .1, y, 1.1, [[.27, 0], [.28, .3], [.27, .6], [.28, .85], [.25, .85], [.25, .7], [.01, .7]], hex('#2f5f9a'), PAINT, 14, .3); for (const x of [.1, l * .55 + .35, l + .1]) { line(m, [x, E + .02, D + .1], [x, E - .12, D + .1], .008, IRON); m.lathe(x, E - .38, D + .1, [[.03, 0], [.11, .06], [.13, .13], [.11, .2], [.03, .26]], hex('#c22f28'), PAINT, 10, .05); }
+  // creepers on the corner posts and plants in pots before them
+  for (const [x, k] of [[-.2, 0], [l + .2, 40]]) { for (let i = 0; i < 6; i++) leafy(m, x, y + .1 + i * .33, D, .3, .5, 44, shade(VINE, .75 + .5 * rnd(i, k)), i * 7 + k, .16); for (let i = 0; i < 5; i++) pot(m, x + (k ? 1 : -1) * (.1 + .32 * (i % 3)), gy(x, D + .5), D + .35 + .38 * (i % 2) + .1 * i, .13, hex(['#3a3a3c', '#a5563c', '#4a6b78'][i % 3]), .55 + .4 * rnd(i, k + 1), 40, i % 2 ? LEAF : hex('#7c9a3f'), i * 11 + k, .2); }
+  pot(m, l * .55, y, D + .3, .14, hex('#2f6f86'), .7, 50, hex('#5f8a3f'), 5, .13);
+}

@@ -1,0 +1,986 @@
+{
+ "34743": {
+  "floors": 1,
+  "src": "SV",
+  "date": "2023-05",
+  "place": 0.9,
+  "look": 0.8,
+  "lower": {
+   "mat": "block",
+   "color": "#8f8a82"
+  },
+  "part": {
+   "at": "f1",
+   "h": [
+    2.6
+   ],
+   "m": [
+    "block #8f8a82"
+   ],
+   "t": "#cfcac0",
+   "k": "home",
+   "roof": "gable side #8f3f38 13 .6",
+   "age": 0.6,
+   "x": [],
+   "y": [
+    "f .7 | plant 20 95 0 n7"
+   ],
+   "w": {
+    "f": [
+     "open 5 44 .8 2.3 d180; open 51 94 0 2.3 d180; band 45 50 0 2.6 #d2cdc2 p6"
+    ]
+   }
+  }
+ },
+ "34744": {
+  "rect": [
+   6544.2,
+   -1754.0,
+   6.6,
+   3.3,
+   0.89
+  ],
+  "floors": 1,
+  "src": "SV",
+  "date": "2024-04",
+  "place": 0.95,
+  "look": 0.9,
+  "lower": {
+   "mat": "plaster",
+   "color": "#dcd9d0"
+  },
+  "part": {
+   "at": "f1",
+   "in": [
+    2.6,
+    0,
+    0,
+    0
+   ],
+   "h": [
+    2.9
+   ],
+   "m": [
+    "plaster #dcd9d0"
+   ],
+   "t": "#8f2f2b",
+   "k": "chapel",
+   "roof": "gable front #9a3a34 14 .4",
+   "age": 0.4,
+   "x": [],
+   "y": [],
+   "w": {
+    "f": [
+     "leaf 40 65 0 2.3 l2 r3 round #2b2a33 + iron #2b2a33; band 24 31 1.45 1.95 #6f7a80 p4; band 74 80 1.45 1.95 #6f7a80 p4"
+    ],
+    "l": [
+     "vent 6 14 1.2 2.1; pane 24 33 1 2.2 l2 #2b2a3a round + iron ring #2b2a3a; pane 42 53 1 2.3 l2 #2b2a3a round + iron ring #2b2a3a; pane 70 88 .6 2.5 l3 #2b2a3a round + iron ring #2b2a3a"
+    ],
+    "r": [
+     "pane 24 33 1 2.2 l2 #2b2a3a round; pane 42 53 1 2.3 l2 #2b2a3a round; pane 70 88 .6 2.5 l3 #2b2a3a round"
+    ]
+   }
+  }
+ },
+ "34739": {
+  "floors": 1,
+  "src": "SV",
+  "date": "2024-04",
+  "place": 0.95,
+  "look": 0.9,
+  "shop": "food",
+  "lower": {
+   "mat": "plaster",
+   "color": "#2f8f84"
+  },
+  "part": {
+   "in": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "h": [
+    2.75
+   ],
+   "m": [
+    "plaster #2f8f84"
+   ],
+   "t": "#b8552f",
+   "k": "shop",
+   "n": "food",
+   "roof": "gable side #96989a 15 .4",
+   "age": 0.6,
+   "x": [],
+   "y": [],
+   "w": {
+    "f": [
+     "band 0 45 0 2.75 #b8552f p2; shop 6 36 1 2.1; open 47 58 0 2.15 d150 #3a2f2a; shop 66 92 1.1 2; band 60 62 0 2.75 #b8552f p5"
+    ],
+    "l": [
+     "pane 60 80 1 2 l2"
+    ],
+    "r": [
+     "leaf 62 78 0 2.1 r1"
+    ]
+   },
+   "at": "f2"
+  }
+ },
+ "footprints": [
+  {
+   "where": "Rosal St., Ipilan: teal roof, x -1156.2, z -411.3",
+   "what": "teal roof missing in the map, seen from the air",
+   "poly": [
+    [
+     -1161.27,
+     -410.03
+    ],
+    [
+     -1153.48,
+     -406.88
+    ],
+    [
+     -1151.2,
+     -412.52
+    ],
+    [
+     -1158.99,
+     -415.66
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.8,
+    "look": 0.4,
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#d3ccbd"
+    },
+    "front": [
+     {
+      "face": "",
+      "floor": 1,
+      "items": [
+       "blank 1"
+      ]
+     }
+    ],
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #d3ccbd"
+     ],
+     "age": 0.5,
+     "w": {
+      "f": [
+       "pane 8 28 1 2.1 l2 + iron; leaf 40 53 0 2.1 r3; pane 66 90 1 2.1 l3 + iron"
+      ]
+     },
+     "at": "f2",
+     "roof": "gable side #5f8583 15 .5",
+     "x": [],
+     "y": []
+    }
+   }
+  },
+  {
+   "where": "Rosal St., Ipilan: green roof, x -1159.0, z -403.5",
+   "what": "green roof missing in the map, seen from the air",
+   "poly": [
+    [
+     -1164.24,
+     -401.64
+    ],
+    [
+     -1156.45,
+     -398.49
+    ],
+    [
+     -1153.68,
+     -405.35
+    ],
+    [
+     -1161.46,
+     -408.5
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.8,
+    "look": 0.4,
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#c9c4b6"
+    },
+    "front": [
+     {
+      "face": "",
+      "floor": 1,
+      "items": [
+       "blank 1"
+      ]
+     }
+    ],
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #c9c4b6"
+     ],
+     "age": 0.5,
+     "w": {
+      "f": [
+       "leaf 10 24 0 2.1 r3; pane 38 60 1 2.1 l3 + iron; pane 72 90 1 2.1 l2 + iron"
+      ]
+     },
+     "at": "f0",
+     "roof": "gable side #97a577 15 .5",
+     "x": [],
+     "y": []
+    }
+   }
+  },
+  {
+   "where": "Rosal St., Ipilan: brown roof, x -1148.2, z -407.1",
+   "what": "brown roof missing in the map, seen from the air",
+   "poly": [
+    [
+     -1153.93,
+     -405.25
+    ],
+    [
+     -1145.4,
+     -401.8
+    ],
+    [
+     -1142.48,
+     -409.04
+    ],
+    [
+     -1151.01,
+     -412.48
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.8,
+    "look": 0.4,
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#b9b6ac"
+    },
+    "front": [
+     {
+      "face": "",
+      "floor": 1,
+      "items": [
+       "blank 1"
+      ]
+     }
+    ],
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #b9b6ac"
+     ],
+     "age": 0.5,
+     "w": {
+      "f": [
+       "pane 8 32 1 2.1 l3 + iron; pane 44 62 1 2.1 l2 + iron; leaf 74 88 0 2.1 r3"
+      ]
+     },
+     "at": "f2",
+     "roof": "gable side #6e5a52 15 .5",
+     "x": [],
+     "y": []
+    }
+   }
+  },
+  {
+   "where": "Rosal St., Ipilan: brown 2 roof, x -1139.3, z -405.7",
+   "what": "brown 2 roof missing in the map, seen from the air",
+   "poly": [
+    [
+     -1143.43,
+     -405.35
+    ],
+    [
+     -1136.57,
+     -402.58
+    ],
+    [
+     -1135.19,
+     -405.99
+    ],
+    [
+     -1142.05,
+     -408.76
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.8,
+    "look": 0.4,
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#d8cfae"
+    },
+    "front": [
+     {
+      "face": "",
+      "floor": 1,
+      "items": [
+       "blank 1"
+      ]
+     }
+    ],
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #d8cfae"
+     ],
+     "age": 0.5,
+     "w": {
+      "f": [
+       "pane 8 28 1 2.1 l2 + iron; leaf 40 53 0 2.1 r3; pane 66 90 1 2.1 l3 + iron"
+      ]
+     },
+     "at": "f2",
+     "roof": "gable side #7a655b 15 .5",
+     "x": [],
+     "y": []
+    }
+   }
+  },
+  {
+   "where": "Rosal St., Ipilan: red roof, x -1164.2, z -415.7",
+   "what": "red roof missing in the map, seen from the air",
+   "poly": [
+    [
+     -1168.89,
+     -415.69
+    ],
+    [
+     -1160.92,
+     -412.47
+    ],
+    [
+     -1159.6,
+     -415.73
+    ],
+    [
+     -1167.57,
+     -418.95
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.8,
+    "look": 0.4,
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#c4cbc6"
+    },
+    "front": [
+     {
+      "face": "",
+      "floor": 1,
+      "items": [
+       "blank 1"
+      ]
+     }
+    ],
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #c4cbc6"
+     ],
+     "age": 0.5,
+     "w": {
+      "f": [
+       "leaf 10 24 0 2.1 r3; pane 38 60 1 2.1 l3 + iron; pane 72 90 1 2.1 l2 + iron"
+      ]
+     },
+     "at": "f2",
+     "roof": "gable side #b5523f 15 .5",
+     "x": [],
+     "y": []
+    }
+   }
+  },
+  {
+   "where": "Rosal St., Ipilan: dark green roof, x -1152.6, z -435.0",
+   "what": "dark green roof missing in the map, seen from the air",
+   "poly": [
+    [
+     -1157.07,
+     -434.08
+    ],
+    [
+     -1150.02,
+     -431.23
+    ],
+    [
+     -1148.15,
+     -435.86
+    ],
+    [
+     -1155.2,
+     -438.71
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.8,
+    "look": 0.4,
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#d9c3b4"
+    },
+    "front": [
+     {
+      "face": "",
+      "floor": 1,
+      "items": [
+       "blank 1"
+      ]
+     }
+    ],
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #d9c3b4"
+     ],
+     "age": 0.5,
+     "w": {
+      "f": [
+       "pane 8 32 1 2.1 l3 + iron; pane 44 62 1 2.1 l2 + iron; leaf 74 88 0 2.1 r3"
+      ]
+     },
+     "at": "f2",
+     "roof": "gable side #4f6058 15 .5",
+     "x": [],
+     "y": []
+    }
+   }
+  },
+  {
+   "where": "Rosal St., Ipilan: dark teal roof, x -1150.1, z -381.8",
+   "what": "dark teal roof missing in the map, seen from the air",
+   "poly": [
+    [
+     -1154.73,
+     -380.63
+    ],
+    [
+     -1147.5,
+     -377.71
+    ],
+    [
+     -1145.4,
+     -382.9
+    ],
+    [
+     -1152.63,
+     -385.82
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.8,
+    "look": 0.4,
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#d3ccbd"
+    },
+    "front": [
+     {
+      "face": "",
+      "floor": 1,
+      "items": [
+       "blank 1"
+      ]
+     }
+    ],
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #d3ccbd"
+     ],
+     "age": 0.5,
+     "w": {
+      "f": [
+       "pane 8 28 1 2.1 l2 + iron; leaf 40 53 0 2.1 r3; pane 66 90 1 2.1 l3 + iron"
+      ]
+     },
+     "at": "f2",
+     "roof": "gable side #3f5a5e 15 .5",
+     "x": [],
+     "y": []
+    }
+   }
+  },
+  {
+   "where": "Rosal St., Ipilan: dark teal 2 roof, x -1142.4, z -377.5",
+   "what": "dark teal 2 roof missing in the map, seen from the air",
+   "poly": [
+    [
+     -1147.19,
+     -375.72
+    ],
+    [
+     -1140.14,
+     -372.88
+    ],
+    [
+     -1137.52,
+     -379.37
+    ],
+    [
+     -1144.57,
+     -382.21
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.8,
+    "look": 0.4,
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#c9c4b6"
+    },
+    "front": [
+     {
+      "face": "",
+      "floor": 1,
+      "items": [
+       "blank 1"
+      ]
+     }
+    ],
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #c9c4b6"
+     ],
+     "age": 0.5,
+     "w": {
+      "f": [
+       "leaf 10 24 0 2.1 r3; pane 38 60 1 2.1 l3 + iron; pane 72 90 1 2.1 l2 + iron"
+      ]
+     },
+     "at": "f2",
+     "roof": "gable side #46646a 15 .5",
+     "x": [],
+     "y": []
+    }
+   }
+  },
+  {
+   "where": "Rosal St., Ipilan: pink roof, x -1133.9, z -374.9",
+   "what": "pink roof missing in the map, seen from the air",
+   "poly": [
+    [
+     -1138.25,
+     -374.06
+    ],
+    [
+     -1131.39,
+     -371.28
+    ],
+    [
+     -1129.59,
+     -375.73
+    ],
+    [
+     -1136.45,
+     -378.51
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.8,
+    "look": 0.4,
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#b9b6ac"
+    },
+    "front": [
+     {
+      "face": "",
+      "floor": 1,
+      "items": [
+       "blank 1"
+      ]
+     }
+    ],
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #b9b6ac"
+     ],
+     "age": 0.5,
+     "w": {
+      "f": [
+       "pane 8 32 1 2.1 l3 + iron; pane 44 62 1 2.1 l2 + iron; leaf 74 88 0 2.1 r3"
+      ]
+     },
+     "at": "f0",
+     "roof": "gable side #b8625a 15 .5",
+     "x": [],
+     "y": []
+    }
+   }
+  },
+  {
+   "where": "Rosal St., Ipilan: orange roof, x -1125.7, z -371.0",
+   "what": "orange roof missing in the map, seen from the air",
+   "poly": [
+    [
+     -1130.49,
+     -369.94
+    ],
+    [
+     -1123.07,
+     -366.95
+    ],
+    [
+     -1120.97,
+     -372.14
+    ],
+    [
+     -1128.39,
+     -375.13
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.8,
+    "look": 0.4,
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#d8cfae"
+    },
+    "front": [
+     {
+      "face": "",
+      "floor": 1,
+      "items": [
+       "blank 1"
+      ]
+     }
+    ],
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #d8cfae"
+     ],
+     "age": 0.5,
+     "w": {
+      "f": [
+       "pane 8 28 1 2.1 l2 + iron; leaf 40 53 0 2.1 r3; pane 66 90 1 2.1 l3 + iron"
+      ]
+     },
+     "at": "f2",
+     "roof": "gable side #b5503f 15 .5",
+     "x": [],
+     "y": []
+    }
+   }
+  },
+  {
+   "where": "Rosal St., Ipilan: brown 3 roof, x -1143.1, z -369.9",
+   "what": "brown 3 roof missing in the map, seen from the air",
+   "poly": [
+    [
+     -1148.65,
+     -367.48
+    ],
+    [
+     -1140.86,
+     -364.33
+    ],
+    [
+     -1137.64,
+     -372.3
+    ],
+    [
+     -1145.43,
+     -375.45
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.8,
+    "look": 0.4,
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#c4cbc6"
+    },
+    "front": [
+     {
+      "face": "",
+      "floor": 1,
+      "items": [
+       "blank 1"
+      ]
+     }
+    ],
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #c4cbc6"
+     ],
+     "age": 0.5,
+     "w": {
+      "f": [
+       "leaf 10 24 0 2.1 r3; pane 38 60 1 2.1 l3 + iron; pane 72 90 1 2.1 l2 + iron"
+      ]
+     },
+     "at": "f1",
+     "roof": "gable side #6b564e 15 .5",
+     "x": [],
+     "y": []
+    }
+   }
+  },
+  {
+   "where": "Rosal St., Ipilan: grey roof, x -1136.3, z -367.1",
+   "what": "grey roof missing in the map, seen from the air",
+   "poly": [
+    [
+     -1140.8,
+     -364.59
+    ],
+    [
+     -1134.79,
+     -362.16
+    ],
+    [
+     -1131.79,
+     -369.58
+    ],
+    [
+     -1137.8,
+     -372.01
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.8,
+    "look": 0.4,
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#d9c3b4"
+    },
+    "front": [
+     {
+      "face": "",
+      "floor": 1,
+      "items": [
+       "blank 1"
+      ]
+     }
+    ],
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #d9c3b4"
+     ],
+     "age": 0.5,
+     "w": {
+      "f": [
+       "pane 8 32 1 2.1 l3 + iron; pane 44 62 1 2.1 l2 + iron; leaf 74 88 0 2.1 r3"
+      ]
+     },
+     "at": "f1",
+     "roof": "gable side #8d8a86 15 .5",
+     "x": [],
+     "y": []
+    }
+   }
+  },
+  {
+   "where": "Rosal St., Ipilan: slate roof, x -1165.6, z -388.7",
+   "what": "slate roof missing in the map, seen from the air",
+   "poly": [
+    [
+     -1170.43,
+     -387.81
+    ],
+    [
+     -1162.83,
+     -384.74
+    ],
+    [
+     -1160.84,
+     -389.67
+    ],
+    [
+     -1168.44,
+     -392.74
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.8,
+    "look": 0.4,
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#d3ccbd"
+    },
+    "front": [
+     {
+      "face": "",
+      "floor": 1,
+      "items": [
+       "blank 1"
+      ]
+     }
+    ],
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #d3ccbd"
+     ],
+     "age": 0.5,
+     "w": {
+      "f": [
+       "pane 8 28 1 2.1 l2 + iron; leaf 40 53 0 2.1 r3; pane 66 90 1 2.1 l3 + iron"
+      ]
+     },
+     "at": "f2",
+     "roof": "gable side #565c66 15 .5",
+     "x": [],
+     "y": []
+    }
+   }
+  },
+  {
+   "where": "Rosal St., Ipilan: light teal roof, x -1160.6, z -379.8",
+   "what": "light teal roof missing in the map, seen from the air",
+   "poly": [
+    [
+     -1165.39,
+     -376.83
+    ],
+    [
+     -1159.27,
+     -374.35
+    ],
+    [
+     -1155.9,
+     -382.7
+    ],
+    [
+     -1162.02,
+     -385.17
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "src": "satellite",
+    "date": "2026",
+    "place": 0.8,
+    "look": 0.4,
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#c9c4b6"
+    },
+    "front": [
+     {
+      "face": "",
+      "floor": 1,
+      "items": [
+       "blank 1"
+      ]
+     }
+    ],
+    "part": {
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #c9c4b6"
+     ],
+     "age": 0.5,
+     "w": {
+      "f": [
+       "leaf 10 24 0 2.1 r3; pane 38 60 1 2.1 l3 + iron; pane 72 90 1 2.1 l2 + iron"
+      ]
+     },
+     "at": "f3",
+     "roof": "gable side #7fa39d 15 .5",
+     "x": [],
+     "y": []
+    }
+   }
+  }
+ ]
+}
