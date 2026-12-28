@@ -8,6 +8,7 @@ export const CLASS = ['Highway', 'Primary road', 'Secondary road', 'Tertiary roa
 export const PATH = 8;
 export const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 export const smooth = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+export const len = (a, b) => Math.sqrt(a * a + b * b);                                                            // several times faster than Math.hypot, and asked for millions of times while loading
 export const hash = (a, b = 0) => { let h = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
 export const W = { thin: new Map(), low: [] };      // low: roofs over a way, [x, z, x, z, half width, room under it], for the camera of js/drive.js
 
@@ -40,8 +41,8 @@ export function build(D) {
   const yard = (x, z, y) => { if (Math.hypot(x + 455, z - 1110) > 190) return y; const a = x + 489.4, b = z - 1091.25, u = -.866 * a - .5 * b, v = .5 * a - .866 * b, d = Math.hypot(Math.max(0, -158 - u, u - 84), Math.max(0, -60 - v, v - (u < -30 ? 36 : 52))); return y + (188.6 + .006 * u - .045 * Math.max(0, -60 - u) - y) * (1 - smooth(d / 24)); };
   // the grid also has the roof of the mall in it: P. Nadera Street and General Luna Street beside it lie about 1 and 2 m above the forecourt, not 2 and 3.5
   const block = (x, z, y) => { y = yard(x, z, y) - 2.2 * (1 - smooth(Math.hypot(x - 276, z - 116) / 80)); const a = x + 36.4, b = z + 28.3, X = a * .5878 - b * .809, Z = a * .809 + b * .5878; return Math.abs(X) < 62 && Z > -135 && Z < 45 ? Math.min(y, 199.15 - .037 * Math.min(Z, 0)) : y; };
-  const [w, h, x0, z0, px, pz] = D.terrain[0], dem = new Float32Array(w * h);
-  for (let j = 0; j < h; j++) { let v = 0; const r = D.terrain[j + 1]; for (let i = 0; i < w; i++) { v += r[i]; dem[j * w + i] = block(x0 + (i + .5) * px, z0 + (j + .5) * pz, v / 10); } }
+  const [w, h, x0, z0, px, pz] = D.terrain[0], dem = new Float32Array(w * h), run = new Int32Array(w);                 // each number: how much the step from its left neighbour differs from the same step one row up (tools/build_data.py)
+  for (let j = 0; j < h; j++) { let v = 0; const r = D.terrain[j + 1]; for (let i = 0; i < w; i++) { v += run[i] += r[i]; dem[j * w + i] = block(x0 + (i + .5) * px, z0 + (j + .5) * pz, v / 10); } }
   Object.assign(W, { dem, dw: w, dh: h, x0, z0, px, pz, x1: x0 + w * px, z1: z0 + h * pz });
   W.ids = unrle(D['grid-barangay']); W.cover = unrle(D['grid-cover']); relandscape(W.cover, W.x0, W.z0, (W.x1 - W.x0) / W.cover.w, (W.z1 - W.z0) / W.cover.h);
   for (const [x, z] of [[152, 18], [146, 28], [164, 26], [138, 38], [156, 38], [174, 38], [150, 48], [166, 52]]) W.cover.a[Math.floor((z - W.z0) / (W.z1 - W.z0) * W.cover.h) * W.cover.w + Math.floor((x - W.x0) / (W.x1 - W.x0) * W.cover.w)] = 4;   // Rizal Park is bare earth and worn concrete; the satellite grid calls it woodland
@@ -203,7 +204,7 @@ export function build(D) {
   for (const b of W.bld) { let x = 0, z = 0; for (let i = 0; i < b.ring.length; i += 2) { x += b.ring[i]; z += b.ring[i + 1]; } b.x = 2 * x / b.ring.length; b.z = 2 * z / b.ring.length; }
   for (const i of [...GONE, ...(survey?.gone || [])]) if (W.bld[i]) { W.bld[i].gone = true; W.bld[i].lot = W.bld[i].ring; W.bld[i].ring = W.solid[i] = []; W.bld[i].rect = null; }
   if (CITY) for (const i of CLEARED) Object.assign(W.bld[i], { gone: true, ring: W.solid[i] = [], rect: null }); W.solid.push(...SOLID);   // the resorts bring their own buildings
-  W.bldB = buckets(W.solid.length, i => { const r = W.solid[i]; let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let k = 0; k < r.length; k += 2) { a = Math.min(a, r[k]); c = Math.max(c, r[k]); b = Math.min(b, r[k + 1]); d = Math.max(d, r[k + 1]); } return [a - 3, b - 3, c + 3, d + 3]; });
+  W.box = new Float64Array(W.solid.length * 4); W.solid.forEach((_, i) => limitsOf(i)); W.bldB = buckets(W.solid.length, i => { const [a, b, c, d] = W.box.subarray(i * 4, i * 4 + 4); return [a - 3, b - 3, c + 3, d + 3]; });
   for (const e of W.old) e[2] = height(e[0], e[1]);
   return W;
 }
@@ -309,7 +310,7 @@ function bed(x, z, cell) {
   let y = level(x, z, ground(x, z)), c = W.rvB.cell(x, z); if (c < 0) return y;
   const RB = W.rvB; let bed = 1e9, deep = -1, low = 0;
   for (let k = RB.start[c]; k < RB.start[c + 1]; k++) {
-    const r = W.rv[RB.items[k]], dx = r[2] - r[0], dz = r[3] - r[1], t = clamp(((x - r[0]) * dx + (z - r[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1), u = Math.hypot(x - r[0] - t * dx, z - r[1] - t * dz) / r[4];
+    const r = W.rv[RB.items[k]], dx = r[2] - r[0], dz = r[3] - r[1], t = clamp(((x - r[0]) * dx + (z - r[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1), u = len(x - r[0] - t * dx, z - r[1] - t * dz) / r[4];
     const q = r[6] + t * (r[7] - r[6]) + (u < 1 ? r[5] * (u * u * u * u - 1) : r[4] === 1.6 ? .1 + (u - 1) * 2.2 : (u - 1) * r[4] * .8) + (r[4] > 9 ? .8 * Math.sin(x * .21 + z * .13) * Math.sin(x * .08 - z * .29 + 1.3) : 0); if (q < bed) bed = q; if (r[8]) { const L = Math.hypot(dx, dz), s = ((x - r[0]) * dx + (z - r[1]) * dz) / L, more = cell * 1.3; if (s > -more && s < L + more) { deep = Math.abs((x - r[0]) * dz - (z - r[1]) * dx) / L; low = r[6]; } }           // a rounded bed under the water, then banks; gravel bars where the river is wide
   }
   if (deep > (cell ? 2.2 + cell * 1.45 : 2)) bed = 1e9; else if (deep > 1.6) bed = low + .1; const pit = deep >= 0 && bed < 1e9;
@@ -317,8 +318,8 @@ function bed(x, z, cell) {
   const S = W.seg, B = W.segB; let sw = 0, sy = 0, best = 0, cap = 1e9;
   for (let k = B.start[c]; k < B.start[c + 1]; k++) {
     const i = B.items[k], o = W.ways[S.way[i]]; if (o.c === PATH) continue;
-    const dx = S.bx[i] - S.ax[i], dz = S.bz[i] - S.az[i], L = S.len[i], t0 = ((x - S.ax[i]) * dx + (z - S.az[i]) * dz) / (L * L), t = t0 < 0 ? 0 : t0 > 1 ? 1 : t0;
-    const d = Math.hypot(x - S.ax[i] - t * dx, z - S.az[i] - t * dz); if (d > o.hw + 12) continue; const yr = S.ay[i] + t * (S.by[i] - S.ay[i]);
+    const X = S.ax[i], Z = S.az[i], dx = S.bx[i] - X, dz = S.bz[i] - Z, far = o.hw + 12; if (x < X - far && x < X + dx - far || x > X + far && x > X + dx + far || z < Z - far && z < Z + dz - far || z > Z + far && z > Z + dz + far) continue; const L = S.len[i], t0 = ((x - S.ax[i]) * dx + (z - S.az[i]) * dz) / (L * L), t = t0 < 0 ? 0 : t0 > 1 ? 1 : t0;
+    const d = len(x - X - t * dx, z - Z - t * dz); if (d > far) continue; const yr = S.ay[i] + t * (S.by[i] - S.ay[i]);
     if (o.bridge) {                                   // keep the ground below a bridge deck, except at its two ends
       if (o.dig && t0 > 0 && t0 < 1) cap = Math.min(cap, bed + Math.max(8, o.dig + 1) * (1 - smooth(Math.min(S.s[i] + t * L, o.len - S.s[i] - t * L) / 2.5)));               // an open gully, not only a dip below the deck
       if (o.stub && t0 < 0 && !S.s[i] && d < o.hw + 4) { const w = 1 - smooth((d - o.hw - 1.5) / 2.5); sw += w; sy += w * yr; if (w > best) best = w; }
@@ -333,7 +334,7 @@ function bed(x, z, cell) {
 export function river(x, z) {
   const B = W.rvB, c = B.cell(x, z); let hit = null; if (c < 0) return hit;
   for (let k = B.start[c]; k < B.start[c + 1]; k++) {
-    const r = W.rv[B.items[k]], dx = r[2] - r[0], dz = r[3] - r[1], t = clamp(((x - r[0]) * dx + (z - r[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1), d = Math.hypot(x - r[0] - t * dx, z - r[1] - t * dz) - r[4]; if (!hit || d < hit.d) hit = { d, y: r[6] + t * (r[7] - r[6]) };
+    const r = W.rv[B.items[k]], dx = r[2] - r[0], dz = r[3] - r[1], t = clamp(((x - r[0]) * dx + (z - r[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1), d = len(x - r[0] - t * dx, z - r[1] - t * dz) - r[4]; if (!hit || d < hit.d) hit = { d, y: r[6] + t * (r[7] - r[6]) };
   }
   return hit;
 }
@@ -366,15 +367,18 @@ export const barangayAt = (x, z) => gridAt(W.ids, x, z);         // 0 is outside
 export const coverAt = (x, z) => gridAt(W.cover, x, z);          // 1 trees 2 grass 3 crops 4 built 5 bare 6 water
 // distance from a point to the closest wall; negative inside a building; i is its number in W.solid (map buildings come first). dir points out of the wall.
 // thin: also the garden walls, poles and stalls of js/street.js, which exist only near the player; 'hard' leaves out what the jeepney can knock over
+// W.box: the outer limits of every outline, so that only the near ones are measured edge by edge; call limitsOf() after moving an outline
+export function limitsOf(i) { const r = W.solid[i]; let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let k = 0; k < r.length; k += 2) { a = Math.min(a, r[k]); c = Math.max(c, r[k]); b = Math.min(b, r[k + 1]); d = Math.max(d, r[k + 1]); } W.box.set([a, b, c, d], i * 4); }
 export function wall(x, z, thin = true) {
-  const B = W.bldB, c = B.cell(x, z), out = { d: 1e9, nx: 0, nz: 0, i: -1 }; if (c < 0) return out;
+  const B = W.bldB, X = W.box, c = B.cell(x, z), out = { d: 1e9, nx: 0, nz: 0, i: -1 }; if (c < 0) return out;
   for (let k = B.start[c]; k < B.start[c + 1]; k++) {
-    const r = W.solid[B.items[k]], n = r.length; let inside = false, d = 1e9, nx = 0, nz = 0;
+    const id = B.items[k], e = id * 4, gx = Math.max(X[e] - x, x - X[e + 2], 0), gz = Math.max(X[e + 1] - z, z - X[e + 3], 0), off = gx * gx + gz * gz; if (out.d > 0 ? off >= out.d * out.d : off > 0) continue;
+    const r = W.solid[id], n = r.length; let inside = false, d = 1e18, nx = 0, nz = 0;
     for (let i = 0, j = n - 2; i < n; j = i, i += 2) {
       const ax = r[j], az = r[j + 1], bx = r[i], bz = r[i + 1], ex = bx - ax, ez = bz - az; if (az > z !== bz > z && x < ex * (z - az) / ez + ax) inside = !inside;
-      const t = clamp(((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1), 0, 1), qx = x - ax - t * ex, qz = z - az - t * ez, q = Math.hypot(qx, qz); if (q < d) { d = q; nx = qx / (q || 1); nz = qz / (q || 1); }
+      const t = clamp(((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1), 0, 1), qx = x - ax - t * ex, qz = z - az - t * ez, q = qx * qx + qz * qz; if (q < d) { d = q; nx = qx; nz = qz; }
     }
-    if (inside) { d = -d; nx = -nx; nz = -nz; } if (d < out.d) { out.d = d; out.nx = nx; out.nz = nz; out.i = B.items[k]; }
+    d = Math.hypot(nx, nz); nx /= d || 1; nz /= d || 1; if (inside) { d = -d; nx = -nx; nz = -nz; } if (d < out.d) { out.d = d; out.nx = nx; out.nz = nz; out.i = id; }
   }
   const low = thin && W.thin.get(c); if (low) for (const o of low) { if (o.soft && thin === 'hard') continue; const [ax, az, bx, bz, r] = o, ex = bx - ax, ez = bz - az, t = clamp(((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1), 0, 1), qx = x - ax - t * ex, qz = z - az - t * ez, q = Math.hypot(qx, qz) || 1e-6; if (q - r < out.d) { out.d = q - r; out.nx = qx / q; out.nz = qz / q; out.i = -1; } }
   return out;

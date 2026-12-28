@@ -48,10 +48,10 @@ export function pieces(W) {
 }
 // the same sum the graphics card does, for one point: {d: metres outside the edge, o: across, s: along, lines: 0..1, way, edge: what lies on this side}
 export function roadAt(W, x, z, skip) {
-  const P = pieces(W), B = W.segB, c = B.cell(x, z), near = []; if (c < 0) return null; let own = null, m = 99;
+  const P = pieces(W), B = W.segB, len = (a, b) => Math.sqrt(a * a + b * b), c = B.cell(x, z), near = []; if (c < 0) return null; let own = null, m = 99;
   for (let i = B.start[c]; i < B.start[c + 1]; i++) {
-    const k = B.items[i] * 12, hw = P[k + 4]; if (skip && skip(W.ways[P[k + 10]])) continue; const dx = P[k + 2] - P[k], dz = P[k + 3] - P[k + 1], l = Math.hypot(dx, dz) || .01, ux = dx / l, uz = dz / l, qx = x - P[k], qz = z - P[k + 1], a = qx * ux + qz * uz, lat = qx * uz - qz * ux, past = a < 0 ? -a : a > l ? a - l : 0;
-    const dist = Math.hypot(lat, past * (a < 0 ? P[k + 8] : P[k + 9])), d = dist - hw; if (d > REACH) continue; const e = { d, ux, uz, hw, past, c: P[k + 6] & 15, code: P[k + 6], way: P[k + 10], o: lat < 0 ? -dist : dist, s: P[k + 5] + (a < 0 ? 0 : a > l ? l : a), key: Math.max(d, 0) * 100 + past * 20 + (P[k + 6] & 15) * 10 + P[k + 7] * 8 + dist * .01 };
+    const k = B.items[i] * 12, hw = P[k + 4], out = hw + REACH; if (x < P[k] - out && x < P[k + 2] - out || x > P[k] + out && x > P[k + 2] + out || z < P[k + 1] - out && z < P[k + 3] - out || z > P[k + 1] + out && z > P[k + 3] + out) continue; if (skip && skip(W.ways[P[k + 10]])) continue; const dx = P[k + 2] - P[k], dz = P[k + 3] - P[k + 1], l = len(dx, dz) || .01, ux = dx / l, uz = dz / l, qx = x - P[k], qz = z - P[k + 1], a = qx * ux + qz * uz, lat = qx * uz - qz * ux, past = a < 0 ? -a : a > l ? a - l : 0;
+    const dist = len(lat, past * (a < 0 ? P[k + 8] : P[k + 9])), d = dist - hw; if (d > REACH) continue; const e = { d, ux, uz, hw, past, c: P[k + 6] & 15, code: P[k + 6], way: P[k + 10], o: lat < 0 ? -dist : dist, s: P[k + 5] + (a < 0 ? 0 : a > l ? l : a), key: Math.max(d, 0) * 100 + past * 20 + (P[k + 6] & 15) * 10 + P[k + 7] * 8 + dist * .01 };
     near.push(e); if (d < m) m = d; if (!own || e.key < own.key) own = e;
   }
   if (!own) return null; let r = m, lines = 1;

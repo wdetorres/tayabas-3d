@@ -42,7 +42,7 @@ px, pz = (X1-X0)/WD, (Z1-Z0)/H
 def h_at(x, z): return map_coordinates(dem, [(np.asarray(z)-Z0)/pz-.5, (np.asarray(x)-X0)/px-.5], order=1, mode='nearest')
 if 'terrain' in STEPS:
     q = np.round(dem*10).astype(int)
-    dump('terrain', [[WD, H, round(X0, 2), round(Z0, 2), round(px, 5), round(pz, 5)]] + [[int(r[0])] + np.diff(r).tolist() for r in q])
+    dump('terrain', [[WD, H, round(X0, 2), round(Z0, 2), round(px, 5), round(pz, 5)]] + np.diff(np.diff(np.pad(q, ((1, 0), (1, 0))), axis=1), axis=0).tolist())      # steps between neighbours, less the same steps one row up: js/world.js adds them up again
 
 # ---------- roads
 CLS = ['trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'service', 'track', 'path']

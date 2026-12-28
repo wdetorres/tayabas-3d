@@ -24,6 +24,101 @@
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400..700&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+<!-- preload -->
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/controls/MapControls.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/lights/SunLight.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/lights/SunLightShadow.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/lines/Line2.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/lines/LineGeometry.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/lines/LineMaterial.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/lines/LineSegments2.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/lines/LineSegmentsGeometry.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/math/SimplexNoise.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/GTAOPass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/Pass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/CopyShader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/GTAOShader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/LuminosityHighPassShader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/PoissonDenoiseShader.js">
+<link rel="modulepreload" href="js/basilica.js">
+<link rel="modulepreload" href="js/bridges.js">
+<link rel="modulepreload" href="js/city.js">
+<link rel="modulepreload" href="js/drive.js">
+<link rel="modulepreload" href="js/extras.js">
+<link rel="modulepreload" href="js/facade.js">
+<link rel="modulepreload" href="js/figure.js">
+<link rel="modulepreload" href="js/garage.js">
+<link rel="modulepreload" href="js/ground.js">
+<link rel="modulepreload" href="js/houses.js">
+<link rel="modulepreload" href="js/housetext.js">
+<link rel="modulepreload" href="js/jeepney.js">
+<link rel="modulepreload" href="js/kit.js">
+<link rel="modulepreload" href="js/light.js">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/marks.js">
+<link rel="modulepreload" href="js/masonry.js">
+<link rel="modulepreload" href="js/nature.js">
+<link rel="modulepreload" href="js/nav.js">
+<link rel="modulepreload" href="js/oldhouses.js">
+<link rel="modulepreload" href="js/people.js">
+<link rel="modulepreload" href="js/photos.js">
+<link rel="modulepreload" href="js/places.js">
+<link rel="modulepreload" href="js/plants.js">
+<link rel="modulepreload" href="js/posts.js">
+<link rel="modulepreload" href="js/props.js">
+<link rel="modulepreload" href="js/rain.js">
+<link rel="modulepreload" href="js/report.js">
+<link rel="modulepreload" href="js/resort-ground.js">
+<link rel="modulepreload" href="js/resort-kit.js">
+<link rel="modulepreload" href="js/ride.js">
+<link rel="modulepreload" href="js/roads.js">
+<link rel="modulepreload" href="js/school-ground.js">
+<link rel="modulepreload" href="js/sights-chapels.js">
+<link rel="modulepreload" href="js/sights-k1.js">
+<link rel="modulepreload" href="js/sights-k2.js">
+<link rel="modulepreload" href="js/sights-k3.js">
+<link rel="modulepreload" href="js/sights-lmbridges.js">
+<link rel="modulepreload" href="js/sights-lmresorts.js">
+<link rel="modulepreload" href="js/sights-lmresorts2.js">
+<link rel="modulepreload" href="js/sights-lmroads.js">
+<link rel="modulepreload" href="js/sights-lmspans.js">
+<link rel="modulepreload" href="js/sights-lmtown.js">
+<link rel="modulepreload" href="js/sights-lmtown2.js">
+<link rel="modulepreload" href="js/sights-mk.js">
+<link rel="modulepreload" href="js/sights-p1.js">
+<link rel="modulepreload" href="js/sights-p2.js">
+<link rel="modulepreload" href="js/sights-patio.js">
+<link rel="modulepreload" href="js/sights-po.js">
+<link rel="modulepreload" href="js/sights-primark.js">
+<link rel="modulepreload" href="js/sights-regidor.js">
+<link rel="modulepreload" href="js/sights-river.js">
+<link rel="modulepreload" href="js/sights-school.js">
+<link rel="modulepreload" href="js/sights-ta.js">
+<link rel="modulepreload" href="js/sights-tchi.js">
+<link rel="modulepreload" href="js/sound.js">
+<link rel="modulepreload" href="js/street-parts.js">
+<link rel="modulepreload" href="js/street.js">
+<link rel="modulepreload" href="js/surfaces.js">
+<link rel="modulepreload" href="js/traffic.js">
+<link rel="modulepreload" href="js/vehicle-models.js">
+<link rel="modulepreload" href="js/vehicles.js">
+<link rel="modulepreload" href="js/verge.js">
+<link rel="modulepreload" href="js/world.js">
+<link rel="preload" as="fetch" crossorigin href="data/terrain.json">
+<link rel="preload" as="fetch" crossorigin href="data/roads.json">
+<link rel="preload" as="fetch" crossorigin href="data/rivers.json">
+<link rel="preload" as="fetch" crossorigin href="data/buildings.json">
+<link rel="preload" as="fetch" crossorigin href="data/footprints.json">
+<link rel="preload" as="fetch" crossorigin href="data/barangays.json">
+<link rel="preload" as="fetch" crossorigin href="data/grid-barangay.json">
+<link rel="preload" as="fetch" crossorigin href="data/grid-cover.json">
+<link rel="preload" as="fetch" crossorigin href="data/houses.json">
+<link rel="preload" as="fetch" crossorigin fetchpriority="low" href="data/satellite.jpg">
+<!-- /preload -->
 </head>
 <body data-layer="map">
 <canvas id="view" tabindex="0" aria-label="3D map of Tayabas City. Arrow keys move the map, plus and minus zoom, comma and period turn it, page up and page down tilt it."></canvas>

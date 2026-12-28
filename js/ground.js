@@ -17,10 +17,12 @@ export const U = {                                     // shared shader inputs
 };
 const data = (a, w, h, fmt, filter, type) => { const t = new THREE.DataTexture(a, w, h, fmt, type); t.minFilter = t.magFilter = filter; t.unpackAlignment = 1; t.needsUpdate = true; return t; };
 
-export function groundTextures(sat) {
+export function satellite(image) {
+  const sat = U.uSat.value = new THREE.Texture(image); sat.wrapS = sat.wrapT = THREE.MirroredRepeatWrapping; sat.flipY = false; sat.colorSpace = THREE.NoColorSpace; sat.generateMipmaps = true; sat.minFilter = THREE.LinearMipmapLinearFilter; sat.anisotropy = 8; sat.needsUpdate = true;
+}
+export function groundTextures() {
   const { ids, cover, dem, dw, dh, px, pz } = W;
   U.uBox.value.set(W.x0, W.z0, W.x1 - W.x0, W.z1 - W.z0);
-  sat.wrapS = sat.wrapT = THREE.MirroredRepeatWrapping; sat.flipY = false; sat.colorSpace = THREE.NoColorSpace; sat.generateMipmaps = true; sat.minFilter = THREE.LinearMipmapLinearFilter; sat.anisotropy = 8; sat.needsUpdate = true; U.uSat.value = sat;
   const c = new Uint8Array(ids.a.length * 4); for (let i = 0, k = 0; i < ids.a.length; i++, k += 4) { const v = cover.a[i]; c[k] = ids.a[i]; c[k + 1] = v === 1 ? 255 : 0; c[k + 2] = v === 3 ? 255 : 0; c[k + 3] = v === 4 ? 255 : 0; }
   U.uId.value = data(c, ids.w, ids.h, THREE.RGBAFormat, THREE.LinearFilter);                             // barangay number, trees, crops, buildings
   for (let i = 0, k = 0; i < ids.a.length; i++, k += 4) if (cover.a[i] === 6 && !ids.a[i]) c[k] = 240;             // the bay: a number no barangay has

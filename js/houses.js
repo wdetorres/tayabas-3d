@@ -2,7 +2,7 @@
 // Openings, painted bands and flat signs are no geometry: they go into one table that the wall shader of js/facade.js reads, so a window has the same
 // place, size and colour from any distance. What stands out of a wall is built: roofs, canopies, balconies and awnings always, bars and small things near the camera.
 import * as THREE from 'three';
-import { W, height, hash, clamp, wall } from './world.js';
+import { W, height, hash, clamp, wall, len, limitsOf } from './world.js';
 import { hex, PLAIN, ROOF, GLASS, SIGN, METAL, HOUSE, SHOP, BLANK, PLASTER, CONCRETE, BLOCK, SHEET } from './kit.js';
 import { side, gap, street, roadGap, panel, strip, slab, turned, roofOver, mix, cloth, tank, dish, stubs, peak, TAKEN } from './city.js';
 import { words, items, HOLE, P, moved, turnBack, each, bar, reveal, pierce, grille, balusters, vents, hood, dormer, solid, fittings, canopy, yards, mend, bush, isOld, underside } from './oldhouses.js';
@@ -42,7 +42,7 @@ function push(o, by) {                                        // every wall move
   return o.map((p, i) => { const [a, b, c] = m[(i + n - 1) % n], [d, e, f] = m[i], D = a * e - b * d; return Math.abs(D) < .05 ? [p[0] + d * (by[i] || 0), p[1] + e * (by[i] || 0), ...p.slice(2)] : [(c * e - b * f) / D, (a * f - c * d) / D, ...p.slice(2)]; });
 }
 // metres from a point to the nearest carriageway, negative inside it
-export function kerb(x, z) { const S = W.seg, B = W.segB, c = B.cell(x, z); let best = 24; if (c >= 0) for (let k = B.start[c]; k < B.start[c + 1]; k++) { const s = B.items[k], o = W.ways[S.way[s]]; if (o.c > 6) continue; const ax = S.ax[s], az = S.az[s], dx = S.bx[s] - ax, dz = S.bz[s] - az, t = clamp(((x - ax) * dx + (z - az) * dz) / (S.len[s] ** 2), 0, 1); best = Math.min(best, Math.hypot(x - ax - t * dx, z - az - t * dz) - o.hw); } return best; }
+export function kerb(x, z) { const S = W.seg, B = W.segB, c = B.cell(x, z); let best = 24; if (c >= 0) for (let k = B.start[c]; k < B.start[c + 1]; k++) { const s = B.items[k], o = W.ways[S.way[s]]; if (o.c > 6) continue; const ax = S.ax[s], az = S.az[s], dx = S.bx[s] - ax, dz = S.bz[s] - az, m = best + o.hw; if (x < ax - m && x < ax + dx - m || x > ax + m && x > ax + dx + m || z < az - m && z < az + dz - m || z > az + m && z > az + dz + m) continue; const t = clamp(((x - ax) * dx + (z - az) * dz) / (S.len[s] ** 2), 0, 1); best = Math.min(best, len(x - ax - t * dx, z - az - t * dz) - o.hw); } return best; }
 const free = (F, a = 0, b = F.L) => { let m = 9; for (let i = 0, n = Math.max(2, Math.ceil((b - a) / 2)); i <= n; i++) { const u = a + (b - a) * i / n; m = Math.min(m, kerb(F.x + F.tx * u, F.z + F.tz * u)); } return m - .06; };
 // how far a wall must move so that it touches the house next door: gaps under .9 m are closed, overlaps up to 1.2 m shared
 function meet(F, id) {
@@ -59,12 +59,13 @@ function corners(b) {
   if (b.rect) { const [x, z, a, d, t] = b.rect, C = Math.cos(t), D = Math.sin(t); return [[-a, d], [a, d], [a, -d], [-a, -d]].map(([u, v]) => [x + u * C - v * D, z + u * D + v * C]); }
   const g = b.ring, m = g.length, V = []; let s = 0; for (let i = 0, j = m - 2; i < m; j = i, i += 2) s += g[j] * g[i + 1] - g[i] * g[j + 1]; for (let n = 0; n < m; n += 2) { const i = s > 0 ? m - 2 - n : n, k = s > 0 ? (i + 2) % m : i; V.push([g[k], g[k + 1], k]); } return V;
 }
-function settle(b, parts) {
+function settle(b, parts, id) {
   const by = [0, 1, 2, 3].map(i => Math.min(...parts.map(S => S.in?.[i] || 0))), at = +(parts[0].at || 'f0').slice(1) || 0; if (!b.rect) by.fill(0, 1); if (!by.some(v => v > 0)) return;
   if (b.rect) {
     const r = b.rect, [f, e, k, l] = [0, 1, 2, 3].map(i => by[(i - at + 4) % 4]), C = Math.cos(r[4]), D = Math.sin(r[4]), u = (l - e) / 2, v = (k - f) / 2; r[0] += u * C - v * D; r[1] += u * D + v * C; r[2] -= (l + e) / 2; r[3] -= (f + k) / 2;
     const q = corners(b); [3, 2, 1, 0].forEach((j, i) => { b.ring[2 * i] = q[j][0]; b.ring[2 * i + 1] = q[j][1]; });
   } else { const V = corners(b); for (const [x, z, k] of push(V, V.map((_, i) => i === at ? by[0] : 0))) { b.ring[k] = x; b.ring[k + 1] = z; } }
+  limitsOf(id);
   for (const S of parts) if (S.in) S.in = S.in.map((v, i) => v - by[i]);
 }
 const made = new Map(), DEEP = ['open', 'shop', 'grid', 'gate'], LEVEL = [...DEEP, 'leaf', 'louv', 'roll', 'fold', 'iron', 'stall'];
@@ -274,6 +275,6 @@ export function surveyFine(k, U) {                             // what is only w
   let sx = 0, sz = 0, safe = 0; if (U.lows.some(F => F.road < 1.5)) for (let i = from * 3; i < k.n * 3; i += 3) { const x = k.P[i], z = k.P[i + 2]; if (Math.hypot(x - sx, z - sz) < safe) continue; const d = safe = kerb(sx = x, sz = z); if (d < 0) { k.P[i] -= (kerb(x + .05, z) - d) * 20 * d; k.P[i + 2] -= (kerb(x, z + .05) - d) * 20 * d; } }   // leaves and pots bend back from the traffic
 }
 export function initHouses() {
-  if (TABLE.value) TABLE.value.dispose(); rows = []; seen = new Map(); made.clear(); if (W.houses) { const ids = Object.keys(W.houses).filter(id => !isOld(+id) && !TAKEN.has(+id) && W.bld[id] && !W.bld[id].gone); for (const id of ids) settle(W.bld[id], W.houses[id]); for (const id of ids) surveyPlans(W.bld[id], +id); }
+  if (TABLE.value) TABLE.value.dispose(); rows = []; seen = new Map(); made.clear(); if (W.houses) { const ids = Object.keys(W.houses).filter(id => !isOld(+id) && !TAKEN.has(+id) && W.bld[id] && !W.bld[id].gone); for (const id of ids) settle(W.bld[id], W.houses[id], +id); for (const id of ids) surveyPlans(W.bld[id], +id); }
   const h = Math.max(1, Math.ceil(rows.length / 8192)), a = new Uint32Array(8192 * h); a.set(rows); TABLE.items = rows.length / 8; const t = TABLE.value = new THREE.DataTexture(a, 2048, h, THREE.RGBAIntegerFormat, THREE.UnsignedIntType); t.internalFormat = 'RGBA32UI'; t.needsUpdate = true; rows = []; seen = new Map();
 }

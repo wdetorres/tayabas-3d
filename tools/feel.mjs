@@ -36,7 +36,7 @@ const [SLOW, MID, FAST, TOP, LEAP] = { tricycle: [15, 30, 50, 50, 45], motorcycl
 const strip = (x0, x1, gap, c, half, paved, grade) => { const r = []; for (let x = x0; x <= x1; x += gap) r.push([c, 0, half * 20, 0, 0, paved, x * 10, 19000, -grade * 19000, 0, -38000, grade * 38000]); return r; };
 const deck = (x, z, half, points) => [8, 0, half * 20, 0, 1, 1, ...points.flatMap(([d, y], i) => { const [a, b] = i ? points[i - 1] : [0, 0]; return i ? [0, -(d - a) * 10, (y - b) * 10] : [x * 10, (z - d) * 10, y * 10]; })];      // a foot bridge works as a kerb, hump or ramp: [metres north, height]
 function lay({ grade = 0, c = 1, paved = 1, walls = [], decks = [] } = {}) {
-  const n = 160, rows = Array.from({ length: n }, (_, j) => [-grade * (-2000 + (j + .5) * 25) * 10, ...new Array(n - 1).fill(0)]), one = [[1, 1], [0, 1]];
+  const n = 160, rows = Array.from({ length: n }, (_, j) => [-grade * (j ? 25 : -2000 + .5 * 25) * 10, ...new Array(n - 1).fill(0)]), one = [[1, 1], [0, 1]];
   build({ terrain: [[n, n, -2000, -2000, 25, 25], ...rows], roads: [[''], ...(c < 0 ? [[5, 0, 80, 0, 0, 1, -18000, 19000, 0, 0, -38000, 0]] : strip(-480, 480, 40, c, 20.5, paved, grade)), ...decks], rivers: [], buildings: walls.map(([x, z, a, b, t = 0]) => [0, 40, 1, x * 10, z * 10, a * 20, b * 20, t]), footprints: {}, barangays: [{ name: 'Test' }], 'grid-barangay': one, 'grid-cover': one }); W.solid.fill([1e6, 1e6, 1e6 + 1, 1e6, 1e6, 1e6 + 1], walls.length);      // world.js always adds the real town's patio and bridge: out of the way
 }
 // ---------- driving it

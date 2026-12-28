@@ -329,6 +329,7 @@ function work(c, draw, mat, end) {
   c.mesh = k.mesh(mat, draw === shell && c); c.kit = null; c.i = 0; c.mesh.updateMatrix(); c.mesh.matrixAutoUpdate = false; if (draw === shell && !Q.low) { c.first = new THREE.Mesh(c.mesh.geometry, DEPTH); c.first.renderOrder = -1; c.mesh.add(c.first); } city.group.add(c.mesh); return true;
 }
 export function updateCity(cam, reach, budget = 6) {
+  for (const s of city.sights || []) for (const o of s.children) if (o.matrixAutoUpdate) still(o);
   const end = performance.now() + budget, todo = [], off = (c, size) => Math.hypot(Math.max(0, Math.abs(c.x - cam.x) - size / 2), c.y - cam.y, Math.max(0, Math.abs(c.z - cam.z) - size / 2));
   for (const c of city.cells.values()) { const d = off(c, c.size); if (d < reach) { if (c.mesh) { c.mesh.visible = true; c.mesh.material = d > 180 ? city.far : city.mat; if (c.first) c.first.visible = d <= 100; c.mesh.castShadow = d < (Q.low ? 120 : 250); } else todo.push([d, c, false]); } else if (c.mesh) c.mesh.visible = false; }
   for (const t of TIERS) {
@@ -341,4 +342,6 @@ export function updateCity(cam, reach, budget = 6) {
   return left;
 }
 const SIGHTS = [tchi, basilica, crossing, casa, glorietta, rizalPark, oldHall, silungan, sanAgustin, sunYatSen, legaspi, palad, primark, ermita, santuario, mortuario, alitao, esplanade, mallari, callebudin, malagonlong, puli, cityhall, cityroad, labanan, isabel, lakawan, ese, despedidas, princesa, gibanga, mate, bai, baawin, ubli, baguio, rio, malao, putol, asis, urbiztondo, anos, bend, themePark, kamayan, paraiso, mainit, graceland, airsummit, candyfarm, terraces, cloudcap, luisPalad, eastCentral, playground, schoolLane, market, sumilang, recto, hospital, alfamart, station, bakery, substation, pagasa, chapel, west, iglesia, westOne, westThree, pttCorner, bdo, lucbanStalls, arches, funeralHouse, fronts, polito, cornerHouse, poblacionWest, eastFronts, eastPlaces, taaw];   // each returns a group with its near and far versions
-export function buildLandmarks() { city.sights = SIGHTS.map(f => f()); city.group.add(...city.sights); bridges(); }
+// nothing here moves: its place in the world is worked out once and not for every picture. Near versions are complete when they are added
+const still = o => o.traverse(m => { m.updateMatrix(); m.matrixAutoUpdate = false; });
+export function buildLandmarks() { city.sights = SIGHTS.map(f => f()); city.sights.forEach(still); city.group.add(...city.sights); bridges(); }

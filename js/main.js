@@ -5,7 +5,7 @@ import { Line2 } from 'three/addons/lines/Line2.js';
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { W, CLASS, PATH, build, ground, height, nearestRoad, street, barangayAt, coverAt, wall, clamp, smooth } from './world.js';
-import { U, NOISE, groundTextures, initPaint, updatePaint, redrawGround, terrain, initTerrain, updateTerrain } from './ground.js';
+import { U, NOISE, groundTextures, satellite, initPaint, updatePaint, redrawGround, terrain, initTerrain, updateTerrain } from './ground.js';
 import { city, TAKEN, initCity, updateCity, buildLandmarks, at } from './city.js';
 import { nature, initNature, updateNature, redrawNature } from './nature.js';
 import { car, input, pad, buildCar, place, choose, rides, drive, view, follow, VIEWS, seat, gaze } from './drive.js';
@@ -36,8 +36,8 @@ if (LITE) Object.assign(Q, { low: true, shadow: 1024, reach: 120, sky: [1536, 38
 if (LIGHT) Object.assign(Q, { smooth: false, shadow: 512, sky: [1024, 256], pixels: 7.5e5 });
 
 // ---------- loading
-const FILES = ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses'], TOTAL = 6.8;
-let got = 0, failed = false; const progress = n => { if (failed) return; got += n; const mb = got / 1e6; $('load-text').textContent = `Loading, ${mb.toFixed(1)} of ${TOTAL} MB`; $('bar').firstElementChild.style.transform = `scaleX(${Math.min(1, mb / TOTAL)})`; };
+const FILES = ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses'], TOTAL = 6.7;
+let got = 0, failed = false; let raising = false; const progress = n => { if (failed) return; got += n; const mb = got / 1e6; if (!raising) $('load-text').textContent = `Loading, ${mb.toFixed(1)} of ${TOTAL} MB`; $('bar').firstElementChild.style.transform = `scaleX(${Math.min(1, mb / TOTAL)})`; };
 async function bytes(path) {
   const r = await fetch(path); if (!r.ok) throw new Error(`${path} answered ${r.status}`); const parts = [], rd = r.body.getReader();
   for (;;) { const { done, value } = await rd.read(); if (done) return new Blob(parts); parts.push(value); progress(value.length); }
@@ -49,24 +49,26 @@ let renderer, scene, camera, controls, mode = 'map', frame = 0, awake = 90, last
 async function start() {
   try { renderer = makeRenderer(canvas); } catch { return fail('This map needs WebGL, and this browser has it turned off or does not support it.'); }
   canvas.addEventListener('webglcontextlost', () => setTimeout(gone, 3000));
-  const D = {}; let sat;
+  const D = {}; let picture;
   try {
     const jobs = FILES.map(async f => { D[f] = JSON.parse(await (await bytes(`data/${f}.json`)).text()); });
-    jobs.push(bytes('data/satellite.jpg').then(async b => { sat = new THREE.Texture(await createImageBitmap(b, LIGHT ? { resizeWidth: 1550, resizeQuality: 'high' } : {})); }));
+    picture = bytes('data/satellite.jpg').then(b => createImageBitmap(b, LIGHT ? { resizeWidth: 1550, resizeQuality: 'high' } : {})); picture.catch(() => {});      // the city is built while this one is still on its way
     await Promise.all(jobs);
   } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
-  $('load-text').textContent = 'Building the city'; await pause();
+  raising = true; $('load-text').textContent = 'Building the city'; await pause();
   build(D); scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(45, 1, 10, 60000);
   initLight(scene, camera); day('dawn'); bakeSky(); await pause();
-  groundTextures(sat); await pause(); initPaint(renderer, LIGHT ? 512 : LITE ? 1024 : 2048); await pause(); initTerrain(); scene.add(terrain.group); await pause();
+  groundTextures(); await pause(); initPaint(renderer, LIGHT ? 512 : LITE ? 1024 : 2048); await pause(); initTerrain(); scene.add(terrain.group); await pause();
   drawMasonry(renderer); initCity(); buildLandmarks(); scene.add(city.group); initNature(LIGHT ? 1000 : LITE ? 1800 : 5000, renderer); if (LITE) { nature.reach = 420; terrain.detail = 1.2; } scene.add(nature.group); initPeople(); scene.add(folk.group);
   initRain(scene, LITE); scene.add(buildCar(city.mat)); car.body.visible = false; initTraffic(); scene.add(initVehicles(), initStreet(), route);
+  for (const o of [scene, terrain.group, city.group, nature.group]) o.matrixAutoUpdate = false;       // they stay where they are (the people's group does not); otherwise every picture works out the place of everything in them again
   controls = new MapControls(camera, canvas); Object.assign(controls, { enableDamping: true, dampingFactor: .14, zoomToCursor: true, minDistance: 45, maxDistance: 36000, maxPolarAngle: 1.5, rotateSpeed: .6 });
   controls.addEventListener('change', wake); controls.addEventListener('start', still);
   canvas.addEventListener('wheel', e => { if (mode === 'drive' || e === fed || e.ctrlKey) return; e.preventDefault(); e.stopImmediatePropagation(); roll = clamp(roll + e.deltaY * (e.deltaMode ? 30 : 1) * 2.6, -1500, 1500); rollAt = { clientX: e.clientX, clientY: e.clientY }; wake(); }, { capture: true, passive: false });       // a notch goes a good step nearer, spread over a few pictures
   for (const b of W.barangays) for (const r of b.rings) for (let i = 0; i < r.length; i += 2) { EDGE[0] = Math.min(EDGE[0], r[i]); EDGE[1] = Math.min(EDGE[1], r[i + 1]); EDGE[2] = Math.max(EDGE[2], r[i]); EDGE[3] = Math.max(EDGE[3], r[i + 1]); }
   const h = HOME(); setPose({ ...h, d: h.d * 4, el: h.el + 20 * deg, from: h.from + .5 }); resize(); addEventListener('resize', resize); updatePaint(0, 0, true);
   canvas.addEventListener('webglcontextrestored', () => { $('lost').close(); lostContext(); drawMasonry(renderer); redrawNature(); redrawPeople(); const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); });   // phones drop the context in the background, and the street pictures with it
+  try { satellite(await picture); } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
   ui(); requestAnimationFrame(t => { last = t; tick(t); warm(); $('loader').remove(); $('doors').hidden = false; $('welcome').classList.remove('loading'); if (back) again(); else flyTo(HOME(), 7000, { turn: .012 }); });
 }
 // some devices take the picture away when graphics memory runs short, and not all give it back: say so instead of leaving a blank screen with only the names

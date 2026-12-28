@@ -2,7 +2,7 @@
 // shows trees), so they are typical, not surveyed. Every plant is planned once per 64 m square and then shown in one of three ways:
 // a full model near the viewer, a light model to 150 m, and one picture that faces the viewer out to nature.reach.
 import * as THREE from 'three';
-import { W, height, hash, wall, coverAt, clamp, smooth, river } from './world.js';
+import { W, height, hash, wall, coverAt, clamp, smooth, river, len } from './world.js';
 import { Kit, hex } from './kit.js';
 import { city, TAKEN } from './city.js';
 import { kept, open, leafy, paved as decked, bedded, gap } from './resort-ground.js';
@@ -20,7 +20,7 @@ const vn = (x, z) => { const i = Math.floor(x), j = Math.floor(z), f = smooth(x 
 // metres from a point to the nearest road edge, and to the nearest river's water
 export function roadGap(x, z, bridges = true) {
   const S = W.seg, B = W.segB, c = B.cell(x, z); if (c < 0) return -9; let best = 40; const [O, E] = W.old, ex = E[0] - O[0], ez = E[1] - O[1], u = clamp(((x - O[0]) * ex + (z - O[1]) * ez) / (ex * ex + ez * ez), 0, 1); if (bridges) best = Math.min(best, Math.hypot(x - O[0] - u * ex, z - O[1] - u * ez) - 5);
-  for (let q = B.start[c]; q < B.start[c + 1]; q++) { const s = B.items[q], o = W.ways[S.way[s]]; if (o.bridge && !bridges) continue; const dx = S.bx[s] - S.ax[s], dz = S.bz[s] - S.az[s], t = clamp(((x - S.ax[s]) * dx + (z - S.az[s]) * dz) / (S.len[s] ** 2), 0, 1), d = Math.hypot(x - S.ax[s] - t * dx, z - S.az[s] - t * dz) - o.hw; if (d < best) best = d; } return best;
+  for (let q = B.start[c]; q < B.start[c + 1]; q++) { const s = B.items[q], o = W.ways[S.way[s]]; if (o.bridge && !bridges) continue; const X = S.ax[s], Z = S.az[s], dx = S.bx[s] - X, dz = S.bz[s] - Z, m = best + o.hw; if (x < X - m && x < X + dx - m || x > X + m && x > X + dx + m || z < Z - m && z < Z + dz - m || z > Z + m && z > Z + dz + m) continue; const t = clamp(((x - S.ax[s]) * dx + (z - S.az[s]) * dz) / (S.len[s] ** 2), 0, 1), d = len(x - X - t * dx, z - Z - t * dz) - o.hw; if (d < best) best = d; } return best;
 }
 export function riverGap(x, z) { const r = river(x, z); return !r ? 40 : r.d < 1.5 && height(x, z) < r.y + .1 ? Math.min(r.d, 0) : Math.min(r.d, 40); }   // low ground at the edge is under water too
 const TURN = .35, cs = Math.cos(TURN), sn = Math.sin(TURN);
@@ -189,11 +189,13 @@ function layRings(up) {
 // ---------- the two calls main.js makes
 export const housed = (x, z) => { const w = wall(x, z); return w.d < 0 && w.i < W.bld.length && !TAKEN.has(w.i); };                    // inside an ordinary house: garden plants of the landmarks must not stand there
 export function initNature(max, r) {
+  const bare = new Map(); for (const q of W.bare || []) { const k = spot(q[0], q[1]); bare.has(k) ? bare.get(k).push(q) : bare.set(k, [q]); }                       // the paved points by square of 2 m: there are tens of thousands
+  const onBare = (x, z) => { for (const i of [-2, 0, 2]) for (const j of [-2, 0, 2]) if (bare.get(spot(x + i, z + j))?.some(q => Math.hypot(q[0] - x, q[1] - z) < 1.2)) return true; return false; };
   W.bld.forEach((b, i) => { if (!b.lot) return; const xs = b.lot.filter((_, k) => !(k & 1)), zs = b.lot.filter((_, k) => k & 1), at = (l, s) => { const lo = Math.min(...l); return lo + (Math.max(...l) - lo) * s; };   // where a house was pulled down the lot goes wild
-    for (let k = 0; k < 4; k++) { const x = at(xs, hash(i, k)), z = at(zs, hash(k + 40, i)); if (wall(x, z, false).d > 1.3 && roadGap(x, z) > 1.6 && riverGap(x, z) > 2 && !cleared(x, z) && !W.bare?.some(q => Math.hypot(q[0] - x, q[1] - z) < 1.2)) planted.push([x, z, [18, 15, 18, 17, 14][k % 5], .45 + hash(i, k + 80) * .4]); } });
+    for (let k = 0; k < 4; k++) { const x = at(xs, hash(i, k)), z = at(zs, hash(k + 40, i)); if (wall(x, z, false).d > 1.3 && roadGap(x, z) > 1.6 && riverGap(x, z) > 2 && !cleared(x, z) && !onBare(x, z)) planted.push([x, z, [18, 15, 18, 17, 14][k % 5], .45 + hash(i, k + 80) * .4]); } });
   planted.push(...growth().filter(([x, z]) => !cleared(x, z)), ...(W.planted || []).filter(p => p[2] > 13));      // bananas and shrubs have no trunk to run into
   for (const list of [planted, W.planted || []]) list.splice(0, list.length, ...list.filter(([x, z]) => !housed(x, z) && roadGap(x, z) > 0));
-  renderer = r; const L = Q.low, p = new THREE.Vector3(); for (const o of city.sights) { o.updateMatrixWorld(true); o.traverse(m => { const P = m.geometry?.attributes.position; if (P && !m.isInstancedMesh) for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); marks.add(spot(p.x, p.z)); } }); } for (const [x, z] of W.bare || []) { marks.add(spot(x, z)); paved.add(spot(x, z)); } for (const [x, z] of W.apron || []) paved.add(spot(x, z)); [R0, R1, LOW, CAST] = L ? [0, 75, 60, 40] : [32, 150, 100, 60]; buildModels(); drawPlants(r);
+  renderer = r; const L = Q.low; for (const o of city.sights) { o.updateMatrixWorld(true); o.traverse(m => { const P = m.geometry?.attributes.position; if (!P || m.isInstancedMesh) return; const D = P.data || P, a = D.array, e = m.matrixWorld.elements, n = D.stride || P.itemSize; let was; for (let i = P.offset || 0; i < a.length; i += n) { const x = a[i], y = a[i + 1], z = a[i + 2], k = 1 / (e[3] * x + e[7] * y + e[11] * z + e[15]), s = spot((e[0] * x + e[4] * y + e[8] * z + e[12]) * k, (e[2] * x + e[6] * y + e[10] * z + e[14]) * k); if (s !== was) marks.add(was = s); } }); } for (const [x, z] of W.bare || []) { marks.add(spot(x, z)); paved.add(spot(x, z)); } for (const [x, z] of W.apron || []) paved.add(spot(x, z)); [R0, R1, LOW, CAST] = L ? [0, 75, 60, 40] : [32, 150, 100, 60]; buildModels(); drawPlants(r);
   const fade = (a, b, c, d) => ({ uFade: { value: new THREE.Vector4(a, b, c, d) } }), m0 = leafMaterial('plant', fade(-2, -1, R0 * .86, R0)), m1 = leafMaterial('plant', fade(L ? -2 : R0 * .76, L ? -1 : R0 * .86, R1 * .9, R1), true), l0 = leafMaterial('plant', fade(-2, -1, LOW * .5, LOW * .6)), l1 = leafMaterial('plant', fade(L ? -2 : R0 * .76, L ? -1 : R0 * .86, LOW * .88, LOW), true), cast = leafShadow(fade(-2, -1, 1e8, 1e9));
   const uBox = { value: MODELS.filter(m => m.pic === true).map(m => new THREE.Vector4(...m.box, 0)) }; farMat = farMaterial({ ...fade(R1 * .82, R1 * .9, 1e8, 1e9), uFocus: focus, uBox, uSat: U.uSat, uLand: U.uBox, uMap: U.uMap }); farDepth = farShadow({ uFade: uCast, uFocus: focus, uBox });
   near = MODELS.map((m, i) => { const low = i > 13; return [L && m.row >= 0 ? null : mesh(m.g[0], m.row < 0 ? l0 : m0, 96, 1), m.row !== i ? null : mesh(m.g[1], low ? l1 : m1, max >> 3, 3), L || m.row !== i || i in TWIN ? null : mesh(m.g[1], m1, 128, 0, cast)]; });
