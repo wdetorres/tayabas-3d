@@ -3,12 +3,12 @@
 // a full model near the viewer, a light model to 150 m, and one picture that faces the viewer out to nature.reach.
 import * as THREE from 'three';
 import { W, height, hash, wall, coverAt, clamp, smooth, river, len } from './world.js';
-import { Kit, hex } from './kit.js';
+import './kit.js';
 import { city, TAKEN } from './city.js';
 import { kept, open, leafy, paved as decked, bedded, gap } from './resort-ground.js';
 import { lit, Q } from './light.js';
 import { U } from './ground.js';
-import { planted } from './sights-chapels.js';
+import { planted } from './landmarks/sights-chapels.js';
 import { growth } from './verge.js';
 import { MODELS, LIVE, WIND, corners, buildModels, drawPlants, leafMaterial, leafShadow, farMaterial, farShadow, bladePatch, tuftPatch, weedPatch } from './plants.js';
 export const nature = { group: new THREE.Group(), reach: 1500, time: LIVE.uT, near: false };

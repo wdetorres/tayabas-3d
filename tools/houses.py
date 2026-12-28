@@ -1265,7 +1265,7 @@ def check(D, B, M, marks):                          # the rules of the format, f
 def main(folder, path, long=None):
     B, M_ = buildings(), None; recs, notes, coloured, fixes = survey(folder); M_ = Map(*coloured); M_.cams = sorted({(round(x - .1, 1), round(z + 1.28, 1)) for rs in recs.values() for r in rs if r.get('best') and str(r.get('src')).startswith('SV') for x, z in [world(r['best'])]}); taken, old = city_sets(); late = repainted(old, recs) | {i for i in old if str(i) in fixes}; old -= late; marks = {k: [tuple(p) for p in v] for k, v in load(ROOT, 'data/footprints.json').items() if isinstance(v, list) and v and isinstance(v[0], list) and len(v[0]) == 2}
     for i in taken: marks[f'{i}'] = B[i].ring
-    marks['court'] = [(91.4, 73.7), (104.9, 58.7), (133, 80), (121, 96)]       # the public hall of js/sights-lmtown2.js, not in footprints.json
+    marks['court'] = [(91.4, 73.7), (104.9, 58.7), (133, 80), (121, 96)]       # the public hall of js/landmarks/sights-lmtown2.js, not in footprints.json
     gone, odd = gone_ids(notes, recs, taken | old); D = dict(houses={}, old={}, add=[], gone=[])
     gone.update(newer(recs, notes, B)); gone.update({int(k): 'fixed' for k, v in fixes.items() if k.isdigit() and v.get('gone')})
     for k, v in fixes.items():                      # a footprint that lies wrong: the record moves to a rectangle of its own

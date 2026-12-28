@@ -1,11 +1,11 @@
 // Polito: the store on the corner of J. Rizal and M. Ponce Streets, across from Casa Comunidad, and the names on the house beside it.
 // Measured in street views of August 2015, May 2023 and May 2024. Frame: x along M. Ponce towards J. Rizal Street, z out to M. Ponce, height 0 the shop floor.
 import * as THREE from 'three';
-import { W } from './world.js';
-import { hex } from './kit.js';
-import { surveyPlans } from './houses.js';
-import { TRIM, LIME, PAVE, WOOD, SHEET, DARK, PAINT, GLOW, GLASS } from './masonry.js';
-import { sight, lerp, rnd, shade, times, soil, bar, tube, text, leaves, shrub, WHITE } from './sights-lmtown.js';
+import { W } from '../world.js';
+import { hex } from '../kit.js';
+import { surveyPlans } from '../houses.js';
+import { TRIM, LIME, PAVE, WOOD, SHEET, DARK, PAINT, GLOW, GLASS } from '../masonry.js';
+import { sight, lerp, rnd, shade, times, soil, bar, tube, text, leaves, WHITE } from './sights-lmtown.js';
 
 const { sin, cos, PI, max, min, round } = Math, AT = [94.844, 195.9, -4.709, Math.atan2(-.643, -.766)], L = -10.3, R = 8, D = -6.7;
 const RAW = hex('#a19d94'), WALL = hex('#efede7'), PARA = hex('#cfc6b1'), RIB = hex('#2d2a29'), FLOOR = hex('#a7a39a'), SOFFIT = hex('#75604f'), IRONW = hex('#3a3532'), STEEL = hex('#a9adae'), RED = hex('#a3222c'), INK = hex('#6b1c26');

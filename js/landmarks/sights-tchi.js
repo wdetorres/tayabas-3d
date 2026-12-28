@@ -1,9 +1,9 @@
 // Across C. M. Recto Street from the Tayabas Community Hospital, after street views of May 2024 and the satellite picture of 2026: the white house with the horseshoes and its tower,
 // the house with two brown gables and the roller gate, the waiting shed, the tricycle terminal under the mango trees, the open lot at the corner. js/world.js has the walls that stop a vehicle, in the same axes.
 import * as THREE from 'three';
-import { W, height } from './world.js';
-import { hex } from './kit.js';
-import { TRIM, PAINT, SHEET, DARK, LIME, PAVE, opening } from './masonry.js';
+import { W, height } from '../world.js';
+import { hex } from '../kit.js';
+import { TRIM, PAINT, SHEET, DARK, LIME, opening } from '../masonry.js';
 import { sight, lerp, shade, times, soil, bar, tube, text, carpet, IRON, WHITE } from './sights-lmtown.js';
 
 const { sin, cos, PI } = Math, YAW = Math.atan2(-.79, .61), PURE = hex('#eceae3'), RED = hex('#9a4a35'), TILE = hex('#a34f3a'), CREAM = hex('#d9c9a2'), GATE = hex('#e9ebec'), BLACK = hex('#26262a'), BROWN = hex('#6e4531'), PANEL = hex('#80604c'), GREY = hex('#a7a49b'), NIGHT = [DARK, [30, 30, 32], .1];

@@ -3,9 +3,9 @@
 // place, size and colour from any distance. What stands out of a wall is built: roofs, canopies, balconies and awnings always, bars and small things near the camera.
 import * as THREE from 'three';
 import { W, height, hash, clamp, wall, len, limitsOf } from './world.js';
-import { hex, PLAIN, ROOF, GLASS, SIGN, METAL, HOUSE, SHOP, BLANK, PLASTER, CONCRETE, BLOCK, SHEET } from './kit.js';
+import { hex, PLAIN, ROOF, GLASS, SIGN, METAL, HOUSE, SHOP, BLANK, PLASTER, BLOCK } from './kit.js';
 import { side, gap, street, roadGap, panel, strip, slab, turned, roofOver, mix, cloth, tank, dish, stubs, peak, TAKEN } from './city.js';
-import { words, items, HOLE, P, moved, turnBack, each, bar, reveal, pierce, grille, balusters, vents, hood, dormer, solid, fittings, canopy, yards, mend, bush, isOld, underside } from './oldhouses.js';
+import { words, items, HOLE, P, moved, turnBack, each, reveal, pierce, grille, balusters, vents, hood, dormer, solid, fittings, canopy, yards, mend, bush, isOld, underside } from './oldhouses.js';
 
 const DARK = hex('#2a2521'), SLAB = hex('#b5b1a6'), WHITE = hex('#d8d6cc'), STEEL = hex('#8d9090'), LEFT = 1000, SKIN = 9, GOODS = ['#8f8a7d', '#7c4238', '#94794a', '#44586a', '#4f6650', '#a8a294'].map(hex);
 export const isSurveyed = id => !!W.houses && id in W.houses;

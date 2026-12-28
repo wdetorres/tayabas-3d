@@ -1,12 +1,12 @@
 // The smaller old bridges of Tayabas, each with its own face. js/bridges.js still lays the road deck; walls, arches, rails and plants are built here.
 // Local axes of every bridge: X along its road, Z across, 0 = middle of the deck. S.y(x) = deck height, S.w = outer edge of the rails, S.g(x, z) = ground.
-import { W, BAI, MATE, height, river, smooth, PUTOL, surface } from './world.js';
-import { hex } from './kit.js';
-import { Mason, opening, rim, BLOCK, LIME, TRIM, PAINT, DARK, WOOD, SHEET, ADOBE, STONES, PLASTER, cutout, GLOW } from './masonry.js';
-import { along } from './verge.js';
+import { W, BAI, MATE, height, river, smooth, PUTOL, surface } from '../world.js';
+import { hex } from '../kit.js';
+import { Mason, opening, rim, BLOCK, LIME, TRIM, PAINT, DARK, WOOD, SHEET, ADOBE, STONES, PLASTER, cutout, GLOW } from '../masonry.js';
+import { along } from '../verge.js';
 import { planted } from './sights-chapels.js';
 import { pools, boulders } from './sights-river.js';
-import { text, sight, lerp, rnd, shrub, ivy, strip, vault, arc, bar, post, COBBLE, soil, joined, boulder, rapids, drum, ring, GRASS } from './sights-lmbridges.js';
+import { text, sight, lerp, rnd, shrub, ivy, strip, vault, bar, post, COBBLE, soil, joined, boulder, rapids, drum, ring, GRASS } from './sights-lmbridges.js';
 
 const SPOT = { isabel: [-1114, 1748], lakawan: [3986, 1965], ese: [-828, -1226], despedidas: [-2187, -2544], princesa: [-2052, -4396], gibanga: [-4609, 6337], mate: MATE, bai: BAI, baawin: [-449, 531.6], ubli: [-378.4, 385.6], baguio: [-692.2, 1075.7], rio: [-799.9, 1374.5], malao: [-1399.1, 1958.2], asis: [-3016.9, 4407.7], anos: [-2500, 3621.7], bend: [-861.5, 1446.5], urbiztondo: [-1674.8, 2233.9], putol: PUTOL };
 const mid = o => [(o.p[0] + o.p.at(-3)) / 2, (o.p[1] + o.p.at(-2)) / 2], near = (o, [x, z]) => o.bridge && Math.hypot(mid(o)[0] - x, mid(o)[1] - z) < 3;

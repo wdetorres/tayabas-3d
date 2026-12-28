@@ -1,5 +1,5 @@
 // Luis Palad National High School on Pedro Orias Street, as plain numbers: buildings, walls, yards and trees.
-// resort-ground.js reads it for what is solid and what covers the ground, js/sights-school.js builds the campus from it.
+// resort-ground.js reads it for what is solid and what covers the ground, js/landmarks/sights-school.js builds the campus from it.
 // Places and roofs from the satellite view of 2026, street sides from street views of May 2024. World metres, angles in degrees.
 const D = Math.PI / 180, rect = (x, z, w, d, t = 0) => { const c = Math.cos(t), s = Math.sin(t); return [[-1, -1], [1, -1], [1, 1], [-1, 1]].flatMap(([a, b]) => [x + (a * w * c - b * d * s) / 2, z + (a * w * s + b * d * c) / 2]); };
 const bank = (a, b, t = .4) => rect((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.hypot(b[0] - a[0], b[1] - a[1]), t, Math.atan2(b[1] - a[1], b[0] - a[0])), post = (x, z, r = .3) => rect(x, z, 2 * r, 2 * r, .74);

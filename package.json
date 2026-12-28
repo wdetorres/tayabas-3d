@@ -2,5 +2,11 @@
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
-  "dependencies": { "@neondatabase/serverless": "1.2.2" }
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.2"
+  },
+  "scripts": {
+    "test": "node tools/check_world.mjs && node tools/check_roads.mjs && node tools/check_search.mjs && node tools/check_report.mjs",
+    "check:preloads": "node tools/preload.mjs check"
+  }
 }

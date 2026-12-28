@@ -1,11 +1,11 @@
 // Places the town knows: East Central School, the public market, the mansion ruin on Luis Palad Street, the filling stations on C. M. Recto Street, the community hospital, Alfamart,
 // the station with the town's name in letters, Pablitos, the substation, the weather station and the round chapel. After street views of May and June 2024, roofs and yards after satellite pictures of 2026.
 // Walls and roofs of the plain houses among them come from data/houses.json; what no camera reaches is plain and marked "assumed".
-import { W, height } from './world.js';
-import { hex } from './kit.js';
-import { BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW, LAWN } from './masonry.js';
-import { post as globe } from './resort-kit.js';
-import { lamps, lerp, rnd, shade, times, IRON, WHITE, sight, local, soil, bar, tube, skin, leaves, text, shrub, carpet } from './sights-lmtown.js';
+import { W, height } from '../world.js';
+import { hex } from '../kit.js';
+import { BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW, LAWN } from '../masonry.js';
+import { post as globe } from '../resort-kit.js';
+import { lamps, lerp, rnd, shade, times, WHITE, sight, local, soil, bar, tube, skin, leaves, text, shrub, carpet } from './sights-lmtown.js';
 
 const { sin, cos, PI, hypot, min, max, abs } = Math, TAU = PI * 2;
 const front = (m, p, q, fn) => m.along(local(m, ...p), local(m, ...q), fn), on = (x, z, b) => [x, height(x, z), z, Math.atan2(-cos(b * PI / 180), sin(b * PI / 180))];      // b = compass bearing the front looks at

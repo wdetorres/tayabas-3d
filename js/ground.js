@@ -120,7 +120,7 @@ function aprons() {
     const [x, z, a, d, t] = W.bld[i].rect, k = +S.at.slice(1), q = t - k * Math.PI / 2, C = Math.cos(q), D = Math.sin(q), A = k % 2 ? d : a, B = k % 2 ? a : d, at = (u, w) => [x + u * C - w * D, z + u * D + w * C], v = pos.length / 3; for (const [u, w] of [[-A, B], [A, B], [-A, B + far], [A, B + far]]) { const p = at(u, w); pos.push(p[0], 1, p[1]); } idx.push(v, v + 1, v + 2, v + 2, v + 1, v + 3);
     for (let u = -A; u <= A; u += 1.5) for (let w = B + .5; w <= B + far; w += 1.5) (W.bare ??= []).push(at(u, w));
   }
-  for (const [x, z, u, w] of [[-1, 0, 46, 10], [39, -52, 5.6, 52], [15, 17.5, 66, 32], [-8, 17, 23, 26]]) {                // the forecourts of the mall and the yard of the terminal: corner, length and depth along the front of the mall (js/sights-primark.js)
+  for (const [x, z, u, w] of [[-1, 0, 46, 10], [39, -52, 5.6, 52], [15, 17.5, 66, 32], [-8, 17, 23, 26]]) {                // the forecourts of the mall and the yard of the terminal: corner, length and depth along the front of the mall (js/landmarks/sights-primark.js)
     const at = (a, b) => [296.6 + (x + a) * .5885 + (z + b) * .8085, 173.1 - (x + a) * .8085 + (z + b) * .5885], v = pos.length / 3; for (const [a, b] of [[0, 0], [u, 0], [0, w], [u, w]]) { const p = at(a, b); pos.push(p[0], 1, p[1]); } idx.push(v, v + 1, v + 2, v + 2, v + 1, v + 3); for (let a = 0; a <= u; a += 1.5) for (let b = .5; b <= w; b += 1.5) (W.bare ??= []).push(at(a, b));
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); return g;

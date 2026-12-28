@@ -5,7 +5,7 @@ import { W, height, river, hash } from './world.js';
 import { hex, PLAIN, STONE } from './kit.js';
 import { SPANS } from './places.js';
 import { at } from './city.js';
-import { ownFace } from './sights-lmspans.js';
+import { ownFace } from './landmarks/sights-lmspans.js';
 import { lit, Q } from './light.js';
 import { SURF } from './surfaces.js';
 
@@ -68,7 +68,7 @@ export function bridges() {
   for (const o of W.ways) {
     if (!o.bridge || o.c > 7) continue; const path = []; for (let i = 0; i < o.p.length; i += 3) path.push([o.p[i], o.p[i + 2] + .03, o.p[i + 1]]);
     const mid = path[path.length >> 1], end = path[path.length - 1], h = span.find(s => Math.hypot((path[0][0] + end[0]) / 2 - s[0], (path[0][2] + end[2]) / 2 - s[1]) < 10), w = o.hw + .45, r = river(mid[0], mid[2]); wet = r ? r.y : -999; decks.push([path, w, o.snug || o.id === 2746 ? 2.4 : .5]); for (const e of [0, 1]) { const way = approach(o, e); if (way) decks.push([way, w + (Q.low && o.snug ? 1.4 : .3), 0]); }          // the drawn ground sinks a cell or two before the deck begins: a slab along the road covers that
-    if (ownFace(o) || h === span[0]) continue; begin();                      // the Alitao Bridge has its own stone and concrete too, in js/sights-river.js
+    if (ownFace(o) || h === span[0]) continue; begin();                      // the Alitao Bridge has its own stone and concrete too, in js/landmarks/sights-river.js
     if (h) { const w1 = o.len / (h[2] * 2.9); arches(0, path, w, Array.from({ length: h[2] }, (_, i) => [o.len * (i + 1) / (h[2] + 1), Math.min(w1, 7)]), h[3], .8); for (const e of [-1, 1]) {
         const o = [e * (w - .22) - .22, e * (w - .22) + .22]; if (h[4] === 'wall') beam(0, path, o[0] + .08, o[1] - .08, -.1, 1, h[5]); else beam(0, path, ...o, -.1, h[4] ? .62 : .95, h[5], STONE);
         if (h[4] === 'posts') dense(path, 2.4).forEach((q, i, p) => { const [x, z] = side(p, i, e * (w - .22)), P = r => [[x - r, z + r], [x - r, z - r], [x + r, z - r], [x + r, z + r]]; post(P(.27), q[1], q[1] + .85, h[5], BLOCK); post(P(.33), q[1] + .85, q[1] + .95, grey, CEMENT); });

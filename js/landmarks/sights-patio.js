@@ -1,9 +1,9 @@
 // What stands before the basilica's gate to the town: a timber pergola under a vine along the car park, the wall and net behind it, an advertising mast; and just inside the gate the old iron fence with its notice band.
-// Measured in street views of May 2024 (js/basilica.js has the axes; here X = 46 m to the right of the church door, Z = 12 m out). Carts, tents and motorcycles round it are in js/street.js, STANDS.
-import { height } from './world.js';
-import { hex } from './kit.js';
-import { Q } from './light.js';
-import { TRIM, WOOD, PAINT, LIME, SHEET } from './masonry.js';
+// Measured in street views of May 2024 (js/landmarks/basilica.js has the axes; here X = 46 m to the right of the church door, Z = 12 m out). Carts, tents and motorcycles round it are in js/street.js, STANDS.
+import { height } from '../world.js';
+import { hex } from '../kit.js';
+import { Q } from '../light.js';
+import { TRIM, WOOD, PAINT, LIME, SHEET } from '../masonry.js';
 import { plant } from './sights-chapels.js';
 import { sight, local, carpet, lerp, rnd, shade, soil, bar, leaves } from './sights-lmtown.js';
 

@@ -1,9 +1,9 @@
 // The mall at the foot of Luis Palad and P. Nadera Street with its forecourt and signs, and the red corner building across P. Nadera Street.
 // Sizes are scaled from the street view of May and June 2024 on the mapped outline. The names of the shops are invented; their places, sizes and colours are not.
-import { W, height } from './world.js';
-import { hex } from './kit.js';
-import { TRIM, WOOD, SHEET, DARK, PAINT, GLOW, GLASS } from './masonry.js';
-import { sight, lamps, lerp, rnd, shade, times, soil, bar, skin, text, shrub, carpet } from './sights-lmtown.js';
+import { W, height } from '../world.js';
+import { hex } from '../kit.js';
+import { TRIM, WOOD, SHEET, PAINT, GLOW, GLASS } from '../masonry.js';
+import { sight, lamps, lerp, rnd, shade, times, soil, bar, text, shrub, carpet } from './sights-lmtown.js';
 import { front, mapAt, fan, gratings } from './sights-lmtown2.js';
 
 const { sin, cos, PI, hypot, max } = Math, TAU = PI * 2;

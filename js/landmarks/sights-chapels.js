@@ -1,9 +1,9 @@
 // Chapels of Tayabas: the Ermita, the Santuario de las Almas and the mortuary chapel of the Cementerio de los Indios, each with its gate, walls and yard.
 import * as THREE from 'three';
-import { W, height, surface, hash, wall, nearestRoad } from './world.js';
-import { Q } from './light.js';
-import { hex } from './kit.js';
-import { Mason, LIME, BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW, opening, cutout, rim, breaks, bend, chamfer, cornice } from './masonry.js';
+import { W, height, surface, hash, wall, nearestRoad } from '../world.js';
+import { Q } from '../light.js';
+import { hex } from '../kit.js';
+import { Mason, LIME, BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW, opening, cutout, rim, breaks, bend, chamfer, cornice } from '../masonry.js';
 
 export const lamps = [];                                                     // lamp heads [x, y, z] in world metres, for lampLight(); filled when the places are called
 const PI = Math.PI, IRON = hex('#1d1f22'), STONE = hex('#b9b3a4'), WHITE = hex('#dcdad2'), GREY = hex('#a29d93');

@@ -2,13 +2,13 @@
 // Plan from the mapped outline; heights measured from four photos of the front (straightened, scaled on the 17 m width), so they are right to about 5 %. Roofs, crossing tower and patio compared with street and aerial views of May 2024 to July 2025.
 // Local axes: X = viewer's right along the front, Y = up from the terrace, Z = out of the front (south-east). The door is at 0,0,0.
 import * as THREE from 'three';
-import { height } from './world.js';
-import { hex } from './kit.js';
-import { Q } from './light.js';
+import { height } from '../world.js';
+import { hex } from '../kit.js';
+import { Q } from '../light.js';
 import { floor, plant } from './sights-chapels.js';
 import { bare, bar, leaves, rnd, shade } from './sights-lmtown.js';
 import { pine } from './sights-lmtown2.js';
-import { Mason, opening, cutout, rim, breaks, bend, chamfer, cornice, LIME, BLOCK, TRIM, WOOD, SHEET, CAPIZ, DARK, PAVE, PAINT, GLOW, BOND, LAWN } from './masonry.js';
+import { Mason, opening, cutout, rim, breaks, bend, chamfer, cornice, LIME, BLOCK, TRIM, WOOD, SHEET, CAPIZ, DARK, PAVE, PAINT, GLOW, BOND, LAWN } from '../masonry.js';
 
 const AT = [-36.4, 200, -28.3, .6283];
 export const lamps = [];                                                     // lamp heads [x, y, z] in world metres, for lampLight(); filled when basilica() is called

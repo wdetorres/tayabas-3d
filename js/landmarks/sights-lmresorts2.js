@@ -1,12 +1,12 @@
 // Resorts along the hills, part 2: Bokal na Mainit hot spring, Graceland lagoon, the airliner restaurant, the candy garden, the hut at the rice terraces and the cloud cap of Mount Banahaw.
 import * as THREE from 'three';
-import { height, hash, nearestRoad, W } from './world.js';
-import { Q, NOW, lit } from './light.js';
-import { SURF } from './surfaces.js';
-import { hex } from './kit.js';
-import { chamfer, opening, BLOCK, TRIM, WOOD, SHEET, PAVE, PAINT, LIME, DARK as GLASS } from './masonry.js';
-import { ROCK, THATCH, BAMBOO, LEAF, TILE, PEBBLE, SKIN, SHINGLE, LAWN, Site, figure, ell, limb, melt, carve, both, lump, words, path, pool, pavilion, ravenala, hut, hall, ceiling, wing, fence, parasol, post, shed, shoulder, tables, rotunda, soil, square, ngon, loft, lerp, pick, shade } from './resort-kit.js';
-import { POOLS, PONDS, PATHS, ISLE, RAFTS, rect, disc } from './resort-ground.js';
+import { height, hash, W } from '../world.js';
+import { NOW, lit } from '../light.js';
+import { SURF } from '../surfaces.js';
+import { hex } from '../kit.js';
+import { chamfer, opening, BLOCK, TRIM, WOOD, SHEET, PAVE, PAINT, LIME, DARK as GLASS } from '../masonry.js';
+import { ROCK, BAMBOO, LEAF, TILE, PEBBLE, SKIN, SHINGLE, LAWN, Site, figure, ell, limb, melt, carve, both, lump, words, path, pool, pavilion, hut, hall, ceiling, wing, fence, parasol, post, shed, shoulder, tables, rotunda, soil, square, ngon, loft, lerp, pick, shade } from '../resort-kit.js';
+import { POOLS, PONDS, PATHS, RAFTS, rect, disc } from '../resort-ground.js';
 
 const S90 = Math.PI / 2, sweepOf = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
 const WHITE = hex('#e9e8e2'), YELLOW = hex('#eec23a'), DEEP = hex('#1f55a8'), CLAY = hex('#b06f46'), GREY = hex('#8d8575'), STEEL = hex('#a9aba8'), ZINC = hex('#c3c7c6'), RAIL = hex('#8a5f3c'), RED = hex('#c8283a'), DARK = hex('#26221f');

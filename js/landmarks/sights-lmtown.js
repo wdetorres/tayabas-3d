@@ -1,11 +1,11 @@
 // The town square of Tayabas, first part: tools shared with sights-lmtown2.js, the Casa Comunidad and the Glorietta.
 // Sizes come from photos scaled on the mapped outlines (about 5 %); what no photo shows is marked "assumed".
 import * as THREE from 'three';
-import { W, height } from './world.js';
-import { roadAt } from './roads.js';
-import { hex } from './kit.js';
-import { Q } from './light.js';
-import { Mason, opening, cutout, rim, LIME, BLOCK, TRIM, WOOD, SHEET, CAPIZ, DARK, PAVE, PAINT, GLOW, BOND } from './masonry.js';
+import { W, height } from '../world.js';
+import { roadAt } from '../roads.js';
+import { hex } from '../kit.js';
+import { Q } from '../light.js';
+import { Mason, opening, rim, LIME, BLOCK, TRIM, WOOD, SHEET, CAPIZ, DARK, PAVE, PAINT, GLOW, BOND } from '../masonry.js';
 
 export const lamps = [];                                                     // lamp heads [x, y, z] in world metres, for lampLight(); filled when the sights are made
 const { sin, cos, PI, hypot, min, max, floor, ceil, abs } = Math, TAU = PI * 2;

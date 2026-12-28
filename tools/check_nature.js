@@ -1,6 +1,6 @@
 // Runs inside the page: (await import('/tools/check_nature.js')).default(). Asserts that no plant stands on a road, in a house or
 // in a river, that woods are full, and that driving at 60 km/h does not hold up frames. Returns the numbers.
-import { W, height, hash, wall, coverAt, river as water } from '../js/world.js'; import { nature, updateNature, plantsAt, housed } from '../js/nature.js'; import { planted } from '../js/sights-chapels.js'; import { inside } from '../js/main.js'; import { city } from '../js/city.js';
+import { W, height, hash, wall, coverAt, river as water } from '../js/world.js'; import { nature, updateNature, plantsAt, housed } from '../js/nature.js'; import { planted } from '../js/landmarks/sights-chapels.js'; import { inside } from '../js/main.js'; import { city } from '../js/city.js';
 const ok = (v, why) => { if (!v) throw new Error(why); };
 export default async function check(frames = 1800) {
   const near = (x, z, B, list, half) => { const c = B.cell(x, z); let d = 99; if (c >= 0) for (let q = B.start[c]; q < B.start[c + 1]; q++) { const [ax, az, bx, bz, w] = list(B.items[q]), dx = bx - ax, dz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); d = Math.min(d, Math.hypot(x - ax - t * dx, z - az - t * dz) - w); } return d; };

@@ -12,7 +12,7 @@ People from Tayabas should recognise the place. The real look of the town centre
 - `js/world.js` has terrain and solid objects. `js/city.js` places buildings and landmarks. `js/roads.js` and `js/street.js` draw the streets.
 - `js/drive.js` has the physics and driving camera. `js/garage.js` has each vehicle's numbers. `js/nav.js` finds routes.
 - `js/report.js` is the window "Something wrong?", `api/report.js` (Vercel, Node) checks and keeps what people send, `tools/reports.mjs` lists it. The window shows only where `canReport` finds a server. The table is `reports`; the firewall rule for `/api/` lives in the Vercel project.
-- `js/sights-*.js` and `js/basilica.js` are the landmarks. `js/places.js` has their cards.
+- `js/landmarks/sights-*.js` and `js/landmarks/basilica.js` are the landmarks. `js/places.js` has their cards.
 - `js/houses.js` draws the houses in `data/houses.json`. `js/oldhouses.js` has old houses described by hand; a surveyed house replaces the one with the same number.
 
 ## House data

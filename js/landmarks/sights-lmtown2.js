@@ -1,10 +1,10 @@
 // The town square of Tayabas, second part: Rizal Park, the old city hall, the public hall, the San Agustin ruin, the Sun Yat-Sen school.
 // Tools come from sights-lmtown.js. Sizes are scaled from photos on the mapped outlines; what no photo shows is marked "assumed".
-import { W, height } from './world.js';
-import { hex } from './kit.js';
-import { Q } from './light.js';
-import { opening, cutout, rim, cornice, LIME, BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW, GLASS } from './masonry.js';
-import { sight, lamps, lerp, rnd, shade, times, facing, local, soil, inset, finer, bar, skin, oval, tube, leaves, text, six, tiled, lampPost, shrub, bare, carpet, IRON, WHITE, NIGHT } from './sights-lmtown.js';
+import { W, height } from '../world.js';
+import { hex } from '../kit.js';
+import { Q } from '../light.js';
+import { opening, cutout, rim, cornice, LIME, BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW, GLASS } from '../masonry.js';
+import { sight, lamps, lerp, rnd, shade, times, facing, local, soil, inset, bar, skin, oval, tube, leaves, text, six, tiled, lampPost, shrub, bare, carpet, IRON, WHITE, NIGHT } from './sights-lmtown.js';
 
 const { sin, cos, PI, hypot, min, max, floor, ceil, abs } = Math, TAU = PI * 2, yaw = b => Math.atan2(-cos(b * PI / 180), sin(b * PI / 180)), on = (x, z, b, up = 0) => [x, height(x, z) + up, z, yaw(b)];
 const plant = (...list) => (W.planted ??= []).push(...list);                  // [x, z, model of js/plants.js, size]: trees that are known to stand there
