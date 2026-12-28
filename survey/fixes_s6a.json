@@ -1,0 +1,46 @@
+{
+ "16737": {
+  "floors": 2,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "The house on White Street, Green Heights, where Tagpo Cafe is: bare grey render, a bow balcony over a recessed porch, a round window, windows in plain frames. Seen from five street views of May 2024. The main block is about 9 m wide; the carport with the terrace on it is drawn in js/sights-regidor.js.",
+  "rect": [
+   -158.51,
+   -256.37,
+   4.55,
+   3.95,
+   -2.4981
+  ],
+  "part": {
+   "h": [
+    3.35,
+    3.2
+   ],
+   "m": [
+    "plaster #98958f",
+    "plaster #b2b0aa"
+   ],
+   "age": 0.45,
+   "w": {
+    "f": [
+     "pane 15 31 1 2.35 l2 #b8b5ab + iron; trim 13.6 32.4 .9 2.45 #a19e97 p5; open 39.5 72 0 2.95 d120",
+     "pane 15 31 .95 2.35 l2 cur #b8b5ab + iron; trim 13.6 32.4 .85 2.45 #b3b0a8 p5; open 39.5 72 0 2.6 d120; pane 79.5 91.5 .85 2.4 l2 #b8b5ab + iron h; trim 78 93 .75 2.52 #b3b0a8 p5"
+    ],
+    "l": [
+     "open 2 44 0 2.4 d150; pane 63 84 .95 2.3 l3 #b8b5ab + iron; trim 61.6 85.4 .85 2.4 #a19e97 p5",
+     "pane 16 37.5 .95 2.35 l3 cur #b8b5ab + iron; trim 14.6 39 .85 2.45 #b3b0a8 p5; pane 66 87 .95 2.35 l3 cur #b8b5ab + iron; trim 64.6 88.4 .85 2.45 #b3b0a8 p5; ac 91 98 1.7 2.1"
+    ],
+    "r": [
+     "",
+     "leaf 22 33 0 2.1 #5a2a22 r3; pane 60 78 .9 2.2 l2 #b8b5ab + iron"
+    ]
+   },
+   "roof": "hip #a39e94 14 1.1",
+   "so": "#d6cda9",
+   "y": [],
+   "x": [],
+   "c": [],
+   "t": "#d6d5cf"
+  }
+ }
+}
