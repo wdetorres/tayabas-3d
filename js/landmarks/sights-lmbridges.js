@@ -1,14 +1,14 @@
 // Malagonlong bridge, the Hermano Puli shrine, the new city hall and the Alitao battle marker. Shapes come from mapped outlines, sizes from photos
 // (sheets in landmarks/). Every place is a small group of builder calls on js/masonry.js; sight() makes the far and the near version from the same calls.
 import * as THREE from 'three';
-import { W, height, smooth, river, BARS } from './world.js';
-import { hex } from './kit.js';
+import { W, height, smooth, river, BARS } from '../world.js';
+import { hex } from '../kit.js';
 import { bare } from './sights-lmtown.js';
 import { plant } from './sights-chapels.js';
-import { lit, Q } from './light.js';
-import { SURF } from './surfaces.js';
+import { lit, Q } from '../light.js';
+import { SURF } from '../surfaces.js';
 import { boulders, pools } from './sights-river.js';
-import { Mason, opening, rim, chamfer, masonryMaterial, LIME, BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW, ADOBE, STONES, PLASTER } from './masonry.js';
+import { Mason, opening, rim, chamfer, masonryMaterial, LIME, BLOCK, TRIM, WOOD, SHEET, PAVE, PAINT, GLOW, ADOBE, STONES, PLASTER } from '../masonry.js';
 
 export const lamps = [];                                                     // lamp heads [x, y, z] in world metres, for lampLight(); filled when the places are built
 export const lerp = (a, b, t) => a + (b - a) * t, rnd = (a, b = 0) => { const v = Math.sin(a * 12.9898 + b * 78.233 + 3.1) * 43758.5453; return v - Math.floor(v); };

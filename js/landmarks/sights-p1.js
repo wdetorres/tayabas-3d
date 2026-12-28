@@ -1,10 +1,10 @@
 // Small things west of the church that people know by sight and the survey format cannot say (street views of May 2024): the day care centre of Barangay Baguio,
 // the name on the multi-purpose building of San Diego Zone II with the yellow kiosk before it, the road signs at Ponce Street, a planter on Regidor Street, gardens and yards whose plants the map only guessed at.
 import * as THREE from 'three';
-import { W, height } from './world.js';
-import { hex } from './kit.js';
-import { surveyPlans } from './houses.js';
-import { SHEET, PAINT, TRIM, WOOD } from './masonry.js';
+import { W, height } from '../world.js';
+import { hex } from '../kit.js';
+import { surveyPlans } from '../houses.js';
+import { SHEET, PAINT, TRIM } from '../masonry.js';
 import { sight, soil, bar, text, IRON, WHITE } from './sights-lmtown.js';
 
 const plant = (...l) => (W.planted ??= []).push(...l), park = (...l) => (W.parked ??= []).push(...l), clear = (...l) => (W.clear ??= []).push(...l);

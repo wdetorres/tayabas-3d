@@ -1,9 +1,9 @@
 // Tayabas Public Market from outside: the hall, its outside stairs, the stalls against its long sides, the lane and the forecourt.
 // After street views of June 2024 from Luis Palad Street, a visitor's picture of the front of December 2021, pictures of the lane of April 2018 and January 2024 and the satellite view of 2026.
 // No camera reaches the back, nor the far half of either side: they repeat what the near half shows, without anything of their own.
-import { W, height } from './world.js';
-import { hex } from './kit.js';
-import { TRIM, WOOD, SHEET, DARK, PAINT } from './masonry.js';
+import { W, height } from '../world.js';
+import { hex } from '../kit.js';
+import { TRIM, WOOD, SHEET, DARK, PAINT } from '../masonry.js';
 import { lerp, rnd, shade, times, facing, sight, soil, bar, text, carpet, local } from './sights-lmtown.js';
 import { front, mapAt, gratings } from './sights-lmtown2.js';
 import { on, post, glow, cloth, park, clear } from './sights-k1.js';

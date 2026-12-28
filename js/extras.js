@@ -5,7 +5,7 @@ import { lit, Q } from './light.js';
 import { SURF } from './surfaces.js';
 import { roadAt, raised, walkOf, kerbed } from './roads.js';
 import { bridgeMeshes } from './bridges.js';
-import { boulders, pools } from './sights-river.js';
+import { boulders, pools } from './landmarks/sights-river.js';
 
 // ---------- water: a strip along each river, level from bank to bank; the banks cut its edge
 const SQ = 800, squares = new Map(); let REACH = 1100;

@@ -1,11 +1,11 @@
 // The river side of Tayabas: the Alitao Bridge with its weirs and the soldier's traffic island, the river esplanade, the Mallari corner and Calle Budin.
 import * as THREE from 'three';
-import { W, W as LOW, height, surface, hash, table, quay, river as water, BACKS, LANE, RUN } from './world.js';
-import { hex } from './kit.js';
-import { Q } from './light.js';
-import { gap } from './resort-ground.js';
-import { along } from './verge.js';
-import { LIME, BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW, LAWN, RUBBLE, COAT, opening, rim } from './masonry.js';
+import { W, W as LOW, height, surface, hash, table, quay, river as water, BACKS, LANE, RUN } from '../world.js';
+import { hex } from '../kit.js';
+import { Q } from '../light.js';
+import { gap } from '../resort-ground.js';
+import { along } from '../verge.js';
+import { LIME, BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW, LAWN, RUBBLE, COAT, opening, rim } from '../masonry.js';
 import { lamps, place, soil, line, letters, limb, floor, plant, post, tuft } from './sights-chapels.js';
 import { bar as rod, leaves, lerp, shade } from './sights-lmtown.js';
 

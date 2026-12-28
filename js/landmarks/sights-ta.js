@@ -1,8 +1,8 @@
 // The Taaw monument at the west end of Trece de Agosto Street, with its small plaza and the crossing round it, as in pictures of September and October 2025 and September 2026.
 // Frame: 0,0 the middle of the obelisk, z out along the street to the east-south-east (over the plaza to its entrance), x to the houses on the north side. js/world.js lays the lanes and the walls that stop a vehicle in the same axes.
-import { W, height } from './world.js';
-import { hex } from './kit.js';
-import { BLOCK, TRIM, PAINT, GLOW, RUBBLE } from './masonry.js';
+import { W, height } from '../world.js';
+import { hex } from '../kit.js';
+import { BLOCK, TRIM, PAINT, GLOW, RUBBLE } from '../masonry.js';
 import { sight, lerp, rnd, shade, times, soil, bar, tube, skin, oval, text, leaves, shrub, carpet, finer, lamps } from './sights-lmtown.js';
 
 const { sin, cos, PI, max, min, hypot } = Math, TAU = PI * 2, AT = [-28.15, height, -344.05, .3417];

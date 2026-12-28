@@ -2,12 +2,12 @@
 // the car park between Quezon Avenue and Legaspi Street, and the yards, gates and boards along the streets that belong to no house.
 // Sizes are scaled on the mapped outlines and on the pictures; no name stands on a private house or a small shop.
 import * as THREE from 'three';
-import { W, height } from './world.js';
-import { hex } from './kit.js';
-import { surveyPlans } from './houses.js';
-import { BLOCK, TRIM, SHEET, DARK, PAINT } from './masonry.js';
+import { W, height } from '../world.js';
+import { hex } from '../kit.js';
+import { surveyPlans } from '../houses.js';
+import { BLOCK, TRIM, SHEET, DARK, PAINT } from '../masonry.js';
 import { sight, lerp, shade, times, soil, carpet, IRON, WHITE } from './sights-lmtown.js';
-import { along } from './verge.js';
+import { along } from '../verge.js';
 import { say, side, board, thick, bars, post, line, plant, park, clear, lift } from './sights-k3.js';
 
 const { sin, cos, PI, min } = Math, RED = hex('#c4262c'), FIRE = hex('#b3202a'), CREAM = hex('#efe9da'), STEEL = hex('#8b9298'), CONCRETE = hex('#b2aea4'), TYRE = hex('#1d1d1f');

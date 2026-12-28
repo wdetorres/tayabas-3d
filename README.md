@@ -19,14 +19,26 @@ Then open http://localhost:8000.
 | Folder | What it holds |
 | --- | --- |
 | `index.html`, `style.css` | Page, menus and About text, including sources and credits |
-| `js/` | The map: ground, streets, houses, landmarks, vehicles, driving, traffic |
+| `js/` | Map engine: ground, streets, houses, rendering, vehicles, driving and traffic |
+| `js/landmarks/` | Hand-built models of Tayabas landmarks, from the Basilica to bridges and shops |
 | `data/` | Map data the page loads |
 | `tex/` | Surface photos (CC0) |
 | `survey/` | Written notes on the houses, the source of `data/houses.json` |
 | `api/` | Keeps the corrections people send |
 | `tools/` | Data builders and checks |
 
-See [AGENTS.md](AGENTS.md) for how the code works and how to check a change.
+Start with `js/main.js` for how the two views fit together, `js/places.js` for the names and cards, and [the landmark index](js/landmarks/README.md) to find the code for a particular place.
+
+## Check a change
+
+Use Node.js 24 or later for the tests. The site itself still runs without a build step.
+
+```bash
+npm test
+npm run check:preloads
+```
+
+The first command checks the world, roads, search and report validation (using a fake database). The second checks that the page's module preloads are current; it needs access to the three.js CDN. See [AGENTS.md](AGENTS.md) for the geometry, driving and browser checks. Do not edit `data/houses.json` by hand; use the survey and generator instead.
 
 ## Help to correct it
 

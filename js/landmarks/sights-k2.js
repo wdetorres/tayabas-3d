@@ -1,12 +1,12 @@
 // West side of the poblacion: the city college, the Hall of Justice and the terminal beside them, the police station, the two cemeteries, the gates of West Central School IV, and the fronts of a barangay hall, a chapel and the water office.
 // Measured in street views of May and June 2024 and on satellite pictures of 2026 (about 5 %); what no camera reaches is plain and marked "assumed".
 import * as THREE from 'three';
-import { W, height } from './world.js';
-import { hex } from './kit.js';
-import { Q } from './light.js';
-import { opening, cutout, LIME, BLOCK, TRIM, WOOD, SHEET, PAVE, PAINT, GLOW, LAWN } from './masonry.js';
+import { W, height } from '../world.js';
+import { hex } from '../kit.js';
+import '../light.js';
+import { opening, cutout, LIME, BLOCK, TRIM, WOOD, SHEET, PAINT, GLOW, LAWN } from '../masonry.js';
 import { plant } from './sights-chapels.js';
-import { sight, local, carpet, lerp, rnd, shade, times, soil, finer, leaves, bar, tube, text, shrub, lamps, IRON, WHITE, NIGHT } from './sights-lmtown.js';
+import { sight, local, carpet, lerp, rnd, shade, times, soil, leaves, bar, tube, text, shrub, lamps, IRON, WHITE, NIGHT } from './sights-lmtown.js';
 
 const { sin, cos, atan2, PI, hypot, min, max, floor, round } = Math, ALL = 'fblrtu', SIDES = 'fblr', GLASS = [6, hex('#1b2328'), .22], UNLIT = [PAINT, hex('#1b2328'), .22];       // glass that stays dark at night
 const spot = (x, z, deg, y = height(x, z)) => [x, y, z, atan2(-cos(deg * PI / 180), sin(deg * PI / 180))];              // a front at map point x, z that looks towards the compass bearing deg

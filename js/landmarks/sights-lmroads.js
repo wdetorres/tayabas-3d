@@ -1,9 +1,9 @@
 // What stands beside the wide roads at the landmarks, as Street View shows it (June 2024): low walls, tubs, posts. The road itself, its kerbs, lamps and long walls
 // are numbers in js/roads.js, js/verge.js and js/street.js.
-import { W, height } from './world.js';
-import { hex } from './kit.js';
-import { Mason, LIME, TRIM, PAINT, SHEET } from './masonry.js';
-import { along } from './verge.js';
+import { W, height } from '../world.js';
+import { hex } from '../kit.js';
+import { LIME, PAINT, SHEET } from '../masonry.js';
+import { along } from '../verge.js';
 import { sight, bar, soil, rnd } from './sights-lmbridges.js';
 import { beside } from './sights-lmspans.js';
 

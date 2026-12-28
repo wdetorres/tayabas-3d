@@ -2,13 +2,13 @@
 // Seen from the street in May 2024: wall, gate, canopy, the yellow buildings. From visitor photos of 2023 and 2024: the arcade, the flag court, the welcome wall.
 // From the satellite view only: every other roof. The walls below those roofs are plain classrooms in the school's own colours (assumed).
 import * as THREE from 'three';
-import { W, height } from './world.js';
-import { hex } from './kit.js';
-import { opening, chamfer, LIME, BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW, BOND } from './masonry.js';
-import { roadGap } from './nature.js';
+import { W, height } from '../world.js';
+import { hex } from '../kit.js';
+import { opening, chamfer, LIME, BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW, BOND } from '../masonry.js';
+import { roadGap } from '../nature.js';
 import { place, letters, floor, lamps } from './sights-chapels.js';
 import { bar, rnd, shade, times } from './sights-lmtown.js';
-import { HALLS, ORN, COURTS, GATE, gateAt, FRONT, ANNEX, SIDE, BACK, FLAG, WELCOME, STAND, FIELD, DRIVE, COURT, TREES, CAMPUS, pillars } from './school-ground.js';
+import { HALLS, ORN, COURTS, GATE, gateAt, FRONT, ANNEX, SIDE, BACK, FLAG, WELCOME, STAND, FIELD, DRIVE, COURT, TREES, CAMPUS, pillars } from '../school-ground.js';
 
 const { sin, cos, PI, min, max, hypot, round, abs } = Math, D = PI / 180, lerp = (a, b, t) => a + (b - a) * t;
 const PANE = [DARK, hex('#39454a')], SLAT = hex('#b9c0bd'), DOOR = hex('#6b4a35'), CEMENT = hex('#a7a49b'), CREAM = hex('#d8c7a0'), FOOT = hex('#6b3232'), WHITE = hex('#e4e2da'), STEEL = hex('#a9adb0'), BRICK = hex('#a4604e'), LAMP = [236, 236, 226];

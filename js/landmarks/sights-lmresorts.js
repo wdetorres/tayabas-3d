@@ -1,11 +1,11 @@
 // Resorts along the hills, part 1: the theme park with the earth mother, Kamayan sa Palaisdaan, Nawawalang Paraiso.
 // Every place is written once; new Site() runs it coarse for far away and fine for close by. World positions, ponds and pools are in resort-ground.js.
-import { height, hash, W } from './world.js';
-import { Q } from './light.js';
-import { hex } from './kit.js';
-import { opening, bend, chamfer, rim, LIME, BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW } from './masonry.js';
-import { ROCK, THATCH, SHINGLE, BAMBOO, SCALE, LEAF, TILE, PEBBLE, SKIN, LAWN, Site, figure, ell, limb, melt, carve, both, lump, words, path, pool, pavilion, ravenala, hut, hall, wing, fence, post, soil, square, ngon, loft, shed, tables, rotunda, shoulder, parasol, lerp, pick, shade } from './resort-kit.js';
-import { POOLS, PONDS, PATHS, PALMS, disc, grow } from './resort-ground.js';
+import { height, hash, W } from '../world.js';
+import { Q } from '../light.js';
+import { hex } from '../kit.js';
+import { opening, bend, chamfer, LIME, BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT } from '../masonry.js';
+import { ROCK, THATCH, SHINGLE, BAMBOO, SCALE, LEAF, SKIN, LAWN, Site, figure, ell, limb, melt, carve, both, lump, words, path, pool, pavilion, ravenala, hut, hall, wing, fence, post, soil, square, ngon, loft, shed, tables, rotunda, shoulder, parasol, lerp, pick, shade } from '../resort-kit.js';
+import { POOLS, PONDS, PATHS, PALMS } from '../resort-ground.js';
 
 const S90 = Math.PI / 2, sweepOf = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
 const WHITE = hex('#e7eaf3'), CREAM = hex('#e3dfc5'), GREEN = hex('#5f8f2e'), LIGHT = hex('#a9c94a'), STONE = hex('#b3ad9f'), IRON = hex('#2c2c2a'), RED = hex('#b5261e'), ORANGE = hex('#c9743f'), YELLOW = hex('#f0b52a'), PLUM = hex('#8d7687'), MINT = hex('#a5dfa9'), DUSK = hex('#7f726b'), BROWN = hex('#6b4a33');

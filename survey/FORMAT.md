@@ -96,4 +96,4 @@ Never use the names a1, a2 ... as keys: they shift when a missing house is added
 - videoB.json counts only for the four houses where the check wrote "newer"; elsewhere its notes are often one house off.
 - 30 records with src "satellite" know only the roof; those houses keep the general town look.
 - data/houses.json may grow to 520 KB.
-- Landmarks are being corrected at the same time in work/lmfix (js/sights-*.js, js/basilica.js, js/landmarks.js, TAKEN in js/city.js): do not change them; the covered court becomes the real arcade hall.
+- Landmarks are being corrected at the same time in work/lmfix (js/landmarks/sights-*.js, js/landmarks/basilica.js, js/landmarks.js, TAKEN in js/city.js): do not change them; the covered court becomes the real arcade hall.

@@ -1,8 +1,8 @@
 // Fronts drawn piece by piece: three houses on Regidor Street, then Tayabas Bakery on Quezon Avenue and the vine house on Luis Palad Street.
 // The snack and sari-sari store on Regidor Street, after the street view of May 2024: snack stall behind wire mesh, folding gate, red posts, white tarpaulin with dark boards,
 // turned balusters and the bar cage that swells out over the whole upper floor. Walls, door and roof come from the survey (house 20876).
-import { hex } from './kit.js';
-import { BLOCK, TRIM, WOOD, SHEET, DARK, PAINT, PLASTER, GLOW } from './masonry.js';
+import { hex } from '../kit.js';
+import { BLOCK, TRIM, WOOD, SHEET, DARK, PAINT, PLASTER, GLOW } from '../masonry.js';
 import { lamps, lerp, rnd, shade, times, soil, bar, tube, finer, IRON, WHITE } from './sights-lmtown.js';
 import { say, bars, post, line } from './sights-k3.js';
 

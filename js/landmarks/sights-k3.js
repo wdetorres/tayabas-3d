@@ -2,10 +2,10 @@
 // the third West Central School, the filling station corner, the bank on Quezon Avenue, the fiesta arches of J. P. Rizal Street, and real names on fronts that js/houses.js builds.
 // Sizes are scaled on the mapped outlines; sides no street view reaches are kept plain and marked "assumed".
 import * as THREE from 'three';
-import { W, height } from './world.js';
-import { hex } from './kit.js';
-import { surveyPlans } from './houses.js';
-import { opening, BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW, LAWN } from './masonry.js';
+import { W, height } from '../world.js';
+import { hex } from '../kit.js';
+import { surveyPlans } from '../houses.js';
+import { opening, BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW, LAWN } from '../masonry.js';
 import { shrub as bush } from './sights-lmbridges.js';
 import { snackShop, porchHouse, newHouse, bakery, vineHouse, dizon, palaleChapel, lugawan, tagpo } from './sights-regidor.js';
 import { sight, lamps, lerp, rnd, shade, times, soil, bar, tube, text, shrub, carpet, IRON, WHITE } from './sights-lmtown.js';
@@ -227,7 +227,7 @@ const fiesta = dark => function* (m) {
 };
 export const arches = () => { const g = new THREE.Group(); for (const [x, z, dark] of [[219.9, 116.3, 0], [213.4, 111.5, 1], [205, 105.4, 1]]) g.add(sight('fiesta arch', [x, height(x, z), z, Math.atan2(TX, -TZ)], [fiesta(dark)])); return g; };
 
-// ==================== West Central School I: racks with bottle planters and hanging pots under the canopy that js/basilica.js builds, and the name in worn letters on the green wall
+// ==================== West Central School I: racks with bottle planters and hanging pots under the canopy that js/landmarks/basilica.js builds, and the name in worn letters on the green wall
 const WALL1 = [[-15.8, -96.1], [-29.2, -109.6], [-42.7, -123]];
 function* racks(m) {
   for (let j = 0; j < 2; j++) { side(m, WALL1[j], WALL1[j + 1], l => { const n = round(l / 4.6), Y = hex('#d9b53a'); if (m.lo) return; if (!j) say(m, 'WEST CENTRAL', 9.6, soil(m, 9.6, 0) + .85, .125, .85, hex('#4f8f62'), { t: .2 }); else say(m, 'SCHOOL I', 6.6, soil(m, 6.6, 0) + .85, .125, .85, hex('#4f8f62'), { t: .2 });

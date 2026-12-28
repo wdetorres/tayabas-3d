@@ -3,11 +3,11 @@
 // One 64 m square at a time is planned (no drawing, also used by tools/check_street.mjs) and then drawn into one mesh.
 import * as THREE from 'three';
 import { W, surface, height, hash, clamp, wall, coverAt, nearestRoad } from './world.js';
-import { roadAt, raised, walkOf, kerbed } from './roads.js';
+import { roadAt, walkOf, kerbed } from './roads.js';
 import { along, wallAt, wallOf } from './verge.js';
 import { Kit } from './kit.js';
 import { plans, under, fenced, atDoor } from './city.js';
-import { K2 } from './sights-k2.js';
+import { K2 } from './landmarks/sights-k2.js';
 import { isSurveyed } from './houses.js';
 import { solidMaterial, gone } from './facade.js';
 import { paved, yard } from './resort-ground.js';
@@ -91,7 +91,7 @@ function near(o, s, e, half) { const k = Math.round(s / STEP), p = poleAt(o, k),
 // ---------- what stands at the edge: every street side is cut into 7 m bays and each bay gets at most one thing
 const KIND = ['tricycle', 'motorbike', 'car', 'tricycle', 'tent', 'parasol', 'bin', 'goods', 'pots'], SHARE = [[.002, .006, 0, 0, 0, 0, 0, 0], [.02, .045, .008, 0, 0, .006, .01, .006, .02], [.07, .10, .025, .004, 0, .015, .03, .02, .12], [.14, .17, .05, .006, .004, .025, .05, .04, .2], [.24, .26, .07, .012, .02, .045, .05, .05, .2]], BUSY = [.24, .23, .03, .05, .22, .07, .03, .05, .08], MARKET = [[0, 0, 125], [142, 44, 115]];   // the plaza and the park: stalls stand there
 const FORM = { tricycle: [.92, .85, .78], car: [1.04, 1.45, .9], tent: [1.5, .7, 1.12], parasol: [.75, .3, .6], bin: [.5, .15, .3], goods: [.6, .5, .4], pots: [.3, .9, .17], bike: [.5, .65, .37] };
-// the churchyard, in the church's own axes (PATIO in js/basilica.js): nobody sells there
+// the churchyard, in the church's own axes (PATIO in js/landmarks/basilica.js): nobody sells there
 const churchyard = (x, z) => { const a = (x + 36.4) * .5878 - (z + 28.3) * .809, b = (x + 36.4) * .809 + (z + 28.3) * .5878; return a > -46 && a < 26 && b > 2 && b < 64.5; };
 // what stood round the basilica's gates in May 2024, in the same axes: kind, X, Z, quarter turns (0 = its back to the church, front to the garden), seed. Nothing else is put there
 const STANDS = [['motorbike', 33.5, 17.2, 2, .1], ['motorbike', 34.4, 17.3, 2, .7], ['motorbike', 35.4, 17.2, 2, .4], ['motorbike', 36.3, 17.3, 2, .9], ['motorbike', 37.2, 17.2, 2, .25], ['motorbike', 38.1, 17.4, 2, .55], ['counter', 41, 15, 0, .02], ['tent', 55.6, 16.6, 0, .31], ['parasol', 58.8, 16.6, 0, .1], ['bin', 32, 16.6, 0, .1], ['bin', 32.7, 16.6, 0, .4],
@@ -103,7 +103,7 @@ const KNOWN = new Set([891, 889, 55]);
 const BARE = [[208, 240, 7], [243, 262, 9], [-24, -342, 19], [-158, -264, 12]];                                                            // no stalls there in the street views of 2024
 const reserved = (x, z) => { if (BARE.some(([a, b, r]) => Math.hypot(x - a, z - b) < r)) return true; const a = (x + 36.4) * .5878 - (z + 28.3) * .809, b = (x + 36.4) * .809 + (z + 28.3) * .5878; return a > 25.5 && a < 64 && b > 8 && b < 34 || a > -46 && a < 14 && b > 64 && b < 71 || Math.hypot(x + 463, z - 582) < 11 || churchyard(x, z) || mallside(x, z) || schooldrive(x, z); };
 const schooldrive = (x, z) => { const a = (x - 445.2) * .6019 - (z - 354.1) * .7986, b = (x - 445.2) * .7986 + (z - 354.1) * .6019; return a > 0 && a < 106 && Math.abs(b) < 9; };        // inside East Central School nothing of a street stands about
-const mallside = (x, z) => { const a = (x - 296.6) * .5885 - (z - 173.1) * .8085, b = (x - 296.6) * .8085 + (z - 173.1) * .5885; return a > -5 && a < 49 && b > -59 && b < 16 || a > 64 && a < 75 && b > 13 && b < 20; };        // the streets round the mall and the eatery beside the market (js/sights-primark.js, js/sights-lmtown2.js)
+const mallside = (x, z) => { const a = (x - 296.6) * .5885 - (z - 173.1) * .8085, b = (x - 296.6) * .8085 + (z - 173.1) * .5885; return a > -5 && a < 49 && b > -59 && b < 16 || a > 64 && a < 75 && b > 13 && b < 20; };        // the streets round the mall and the eatery beside the market (js/landmarks/sights-primark.js, js/landmarks/sights-lmtown2.js)
 function stand(c, [kind, X, Z, turn, seed]) {
   const x = -36.4 + X * .5878 + Z * .809, z = -28.3 - X * .809 + Z * .5878; if (Math.floor(x / C) !== c.i || Math.floor(z / C) !== c.j) return;
   const S = [0, 1, 0, -1][turn], K = [1, 0, -1, 0][turn], F = P.frame(x, z, K * .809 + S * .5878, K * .5878 - S * .809), y = surface(x, z), go = Math.atan2(F.nx, -F.nz);
@@ -213,7 +213,7 @@ export function* plan(i, j) {
   stations(i, j, segs, BAY, BAY / 2, (o, n) => jobs.push([o, n])); for (const [o, n] of jobs) { for (const e of [1, -1]) { const v = bayAt(o, n, e); if (v) furnish(c, v); } yield; }
   for (const [kind, x, z, h, q] of W.parked || []) if (Math.floor(x / C) === i && Math.floor(z / C) === j) { c.parked.push([kind, x, surface(x, z), z, h, q]); c.solids.push(Object.assign([x - Math.sin(h) * .9, z + Math.cos(h) * .9, x + Math.sin(h) * .9, z - Math.cos(h) * .9, kind === 'motorbike' ? .4 : .75], { soft: true })); }     // vehicles that stand at a landmark
   const mine = (x, z) => Math.floor(x / C) === i && Math.floor(z / C) === j; for (const p of W.folk || []) if (mine(p.x, p.z)) c.folk.push({ ...p, y: surface(p.x, p.z) });      // people who belong to a landmark
-  for (const [x, z] of W.markers || []) if (mine(x, z)) { const y = surface(x, z); light(c, 'marker', frame(x, z, 0, 1), 0, 0, y, k => P.marker(k, x, z, y), true); } for (const q of W.beams || []) if (mine((q[0] + q[2]) / 2, (q[1] + q[3]) / 2)) c.solids.push(q);          // striped posts and the beams of js/sights-lmspans.js
+  for (const [x, z] of W.markers || []) if (mine(x, z)) { const y = surface(x, z); light(c, 'marker', frame(x, z, 0, 1), 0, 0, y, k => P.marker(k, x, z, y), true); } for (const q of W.beams || []) if (mine((q[0] + q[2]) / 2, (q[1] + q[3]) / 2)) c.solids.push(q);          // striped posts and the beams of js/landmarks/sights-lmspans.js
   const walls = []; stations(i, j, segs, EDGE, EDGE / 2, (o, n) => { if (o.c < 7) walls.push([o, n]); }); for (const e of [1, -1]) for (const [o, n] of walls) { const p = panelAt(o, n, e); if (p) fence(c, p); yield; }
   for (const o of new Set(segs.map(s => W.ways[W.seg.way[s]]))) { for (const [e, s0, s1, off] of ROWS[o.id] || []) for (let s = s0; s <= s1; s += Q.low ? 1.7 : 1.15) { const r = q => hash(o.id * 8 + Math.round(s * 10), q), f = spot(o, s, e, off + .25 * r(1)); if (Math.floor(f.x / C) !== i || Math.floor(f.z / C) !== j || fenced(f.x, f.z, .75)) continue; c.parked.push(['motorbike', f.x, foot(f.x, f.z, f), f.z, Math.atan2(-f.nx, f.nz) + .35 + (r(2) - .5) * .3, r(3)]); c.solids.push(Object.assign([f.x, f.z, f.x, f.z, .45], { soft: true })); }
     for (const m of marksOf(o)) { const [x, z, dx, dz] = along(o, m.s); if (Math.floor(x / C) !== i || Math.floor(z / C) !== j) continue; const f = spot(o, m.s, m.e, m.off), y = foot(f.x, f.z, f); if (m.what === 'shed') { c.big.push(k => P.shed(k, f, height(f.x, f.z), hash(o.id, 270 + Math.round(m.s)))); c.no.push([f.x, f.z, 2.9]); for (const [u, n, v, w] of [[-2.1, -.95, 2.1, -.95], [-2.1, -.95, -2.1, .4], [2.1, -.95, 2.1, .4]]) { const a = at(f, u, n, 0), b = at(f, v, w, 0); c.solids.push([a[0], a[2], b[0], b[2], .1]); } if (hash(o.id, 271) < .6) { const p = at(f, .8, -.68, height(f.x, f.z) + .02); c.folk.push({ x: p[0], z: p[2], y: p[1], h: Math.atan2(f.nx, -f.nz), pose: 'sit' }); } } else { const F = frame(f.x, f.z, -dx * m.e, -dz * m.e); c.big.push(k => P.roadSign(k, F, y, m.what)); c.solids.push([f.x, f.z, f.x, f.z, .08]); } }
