@@ -28,8 +28,12 @@ import { setupReport } from './report.js';
 import { startSound, stopSound, updateSound, mute, tune } from './sound.js';
 
 const $ = id => document.getElementById(id), canvas = $('view'), touch = matchMedia('(pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)');
-const want = new URLSearchParams(location.search).get('q'), LITE = want ? want === 'low' : touch || (navigator.hardwareConcurrency || 8) < 6;
+const kept = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch { return null; } };      // for this tab only; not every browser allows it
+const want = new URLSearchParams(location.search).get('q'), LITE = want ? want === 'low' || want === 'light' : touch || (navigator.hardwareConcurrency || 8) < 6 || !!kept('light');
+// after the picture was lost (gone): where it was, and lighter from then on in this tab. A phone that says it has little memory starts lighter
+const back = JSON.parse(kept('back') || 'null'), LIGHT = LITE && (+kept('light') > 1 || want === 'light' || touch && navigator.deviceMemory <= 2); kept('back', null);
 if (LITE) Object.assign(Q, { low: true, shadow: 1024, reach: 120, sky: [1536, 384], pixels: 1.3e6 }); else if (want === 'med') Object.assign(Q, { ao: false, reach: 220, pixels: 2.1e6 });
+if (LIGHT) Object.assign(Q, { smooth: false, shadow: 512, sky: [1024, 256], pixels: 7.5e5 });
 
 // ---------- loading
 const FILES = ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses'], TOTAL = 6.8;
@@ -44,26 +48,33 @@ function fail(text) { failed = true; $('say').textContent = text; $('load-text')
 let renderer, scene, camera, controls, mode = 'map', frame = 0, awake = 90, last = 0;
 async function start() {
   try { renderer = makeRenderer(canvas); } catch { return fail('This map needs WebGL, and this browser has it turned off or does not support it.'); }
+  canvas.addEventListener('webglcontextlost', () => setTimeout(gone, 3000));
   const D = {}; let sat;
   try {
     const jobs = FILES.map(async f => { D[f] = JSON.parse(await (await bytes(`data/${f}.json`)).text()); });
-    jobs.push(bytes('data/satellite.jpg').then(async b => { sat = new THREE.Texture(await createImageBitmap(b)); }));
+    jobs.push(bytes('data/satellite.jpg').then(async b => { sat = new THREE.Texture(await createImageBitmap(b, LIGHT ? { resizeWidth: 1550, resizeQuality: 'high' } : {})); }));
     await Promise.all(jobs);
   } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
   $('load-text').textContent = 'Building the city'; await pause();
   build(D); scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(45, 1, 10, 60000);
   initLight(scene, camera); day('dawn'); bakeSky(); await pause();
-  groundTextures(sat); await pause(); initPaint(renderer, LITE ? 1024 : 2048); await pause(); initTerrain(); scene.add(terrain.group); await pause();
-  drawMasonry(renderer); initCity(); buildLandmarks(); scene.add(city.group); initNature(LITE ? 1800 : 5000, renderer); if (LITE) { nature.reach = 420; terrain.detail = 1.2; } scene.add(nature.group); initPeople(); scene.add(folk.group);
+  groundTextures(sat); await pause(); initPaint(renderer, LIGHT ? 512 : LITE ? 1024 : 2048); await pause(); initTerrain(); scene.add(terrain.group); await pause();
+  drawMasonry(renderer); initCity(); buildLandmarks(); scene.add(city.group); initNature(LIGHT ? 1000 : LITE ? 1800 : 5000, renderer); if (LITE) { nature.reach = 420; terrain.detail = 1.2; } scene.add(nature.group); initPeople(); scene.add(folk.group);
   initRain(scene, LITE); scene.add(buildCar(city.mat)); car.body.visible = false; initTraffic(); scene.add(initVehicles(), initStreet(), route);
   controls = new MapControls(camera, canvas); Object.assign(controls, { enableDamping: true, dampingFactor: .14, zoomToCursor: true, minDistance: 45, maxDistance: 36000, maxPolarAngle: 1.5, rotateSpeed: .6 });
   controls.addEventListener('change', wake); controls.addEventListener('start', still);
   canvas.addEventListener('wheel', e => { if (mode === 'drive' || e === fed || e.ctrlKey) return; e.preventDefault(); e.stopImmediatePropagation(); roll = clamp(roll + e.deltaY * (e.deltaMode ? 30 : 1) * 2.6, -1500, 1500); rollAt = { clientX: e.clientX, clientY: e.clientY }; wake(); }, { capture: true, passive: false });       // a notch goes a good step nearer, spread over a few pictures
   for (const b of W.barangays) for (const r of b.rings) for (let i = 0; i < r.length; i += 2) { EDGE[0] = Math.min(EDGE[0], r[i]); EDGE[1] = Math.min(EDGE[1], r[i + 1]); EDGE[2] = Math.max(EDGE[2], r[i]); EDGE[3] = Math.max(EDGE[3], r[i + 1]); }
   const h = HOME(); setPose({ ...h, d: h.d * 4, el: h.el + 20 * deg, from: h.from + .5 }); resize(); addEventListener('resize', resize); updatePaint(0, 0, true);
-  canvas.addEventListener('webglcontextrestored', () => { lostContext(); drawMasonry(renderer); redrawNature(); redrawPeople(); const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); });   // phones drop the context in the background, and the street pictures with it
-  ui(); requestAnimationFrame(t => { last = t; tick(t); warm(); $('loader').remove(); $('doors').hidden = false; $('welcome').classList.remove('loading'); flyTo(HOME(), 7000, { turn: .012 }); });
+  canvas.addEventListener('webglcontextrestored', () => { $('lost').close(); lostContext(); drawMasonry(renderer); redrawNature(); redrawPeople(); const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); });   // phones drop the context in the background, and the street pictures with it
+  ui(); requestAnimationFrame(t => { last = t; tick(t); warm(); $('loader').remove(); $('doors').hidden = false; $('welcome').classList.remove('loading'); if (back) again(); else flyTo(HOME(), 7000, { turn: .012 }); });
 }
+// some devices take the picture away when graphics memory runs short, and not all give it back: say so instead of leaving a blank screen with only the names
+function gone() {
+  if (!renderer.getContext().isContextLost() || $('lost').open) return; if (document.hidden) return setTimeout(gone, 3000);
+  show('lost'); $('lost-again').onclick = () => { kept('light', LITE ? 2 : 1); kept('back', JSON.stringify(mode === 'drive' ? { street: true, x: car.x, z: car.z, h: car.h } : controls ? pose() : null)); location.reload(); };
+}
+function again() { enter(); if (back.street) startDrive(back.x, back.z, null, back.h); else setPose(back); }
 
 // what only a drive shows is hidden on the map: have its shaders made in the background now, not all at once on the first metre
 function warm() { car.body.visible = folk.group.visible = true; renderer.render(scene, camera); car.body.visible = folk.group.visible = false; setTimeout(tune, 400); const t = LITE ? null : new THREE.WebGLRenderTarget(1, 1); renderer.setRenderTarget(t); renderer.compileAsync(scene, camera).catch(() => {}); renderer.setRenderTarget(null); t?.dispose(); }
@@ -133,7 +144,7 @@ function tick(now) {
   if (held) { camera.clearViewOffset(); camera.position.set(...held.p); camera.fov = held.fov; camera.near = 1; camera.far = 32000; camera.lookAt(...held.look); camera.updateProjectionMatrix(); }
   camera.updateMatrixWorld(); updateVehicles(camera, driving && !halt ? dt : 0); const c = camera.position, low = c.y - ground(clamp(c.x, W.x0, W.x1), clamp(c.z, W.z0, W.z1));
   updatePaint(fx, fz, false, d); lod = updateTerrain(c, frame, driving ? 4 : 7);
-  const more = updateCity(c, driving ? (LITE ? 1500 : 2600) : (LITE ? 3200 : 6500), driving ? 3 : 7), trees = updateNature(driving ? fx + Math.sin(car.h) * 180 : fx, driving ? fz - Math.cos(car.h) * 180 : fz, driving || d < 2600, driving ? 3 : 7, camera);
+  const more = updateCity(c, driving ? (LIGHT ? 900 : LITE ? 1500 : 2600) : (LIGHT ? 2200 : LITE ? 3200 : 6500), driving ? 3 : 7), trees = updateNature(driving ? fx + Math.sin(car.h) * 180 : fx, driving ? fz - Math.cos(car.h) * 180 : fz, driving || d < 2600, driving ? 3 : 7, camera);
   const walls = updateStreet(fx, fz, driving ? 0 : d, driving ? 2 : 5); lampLight([...lamps, ...church, ...square, ...chapels, ...outside, ...gardens], driving ? fx + Math.sin(car.h) * 16 : fx, driving ? fz - Math.cos(car.h) * 16 : fz); nature.near = folk.group.visible = driving || !!flight?.low; pending = lod + more + trees + walls + building() + (blend || flight ? 1 : 0) + skyBusy(); if (pending) awake = Math.max(awake, 12); updateLight(driving && !blend, d, low, calm.matches ? 0 : now / 1000);
   updateRain(camera, driving ? car.vx : 0, driving ? car.vz : 0); if (!calm.matches) nature.time.value = now / 1000;
   if (ms < 90 && !document.hidden && !lod && !more && !trees && !walls) adapt(ms, now);   // loading work is not slowness; resizing clears the canvas, so do it before drawing
@@ -227,7 +238,7 @@ function sight(nx, ny, eye) {                               // the landmark mode
 }
 function snapshot(card) {                                      // for js/report.js: the picture as it stands, what a point in it shows, and where the eye is
   renderer.render(scene, camera); const eye = camera.clone(), street = mode === 'drive', c = street ? car : controls.target, name = q => q.p ? q.p.short : [q.title, q.title.includes(q.where) ? '' : q.where].filter(Boolean).join(', '), v = eye.getWorldDirection(new THREE.Vector3()), open = !street && spot, p = open && new THREE.Vector3(open.x, ground(open.x, open.z) + 4, open.z).project(eye), seen = open && p.z < 1 && Math.abs(p.x) < 1 && Math.abs(p.y) < 1;      // the open card counts only while its place is in the picture, unless its own button was pressed
-  return { canvas, x: c.x, z: c.z, near: `Near ${name(about(c.x, c.z, false))}`, spot: open && (seen || card) ? { x: open.x, z: open.z, name: open.name, at: seen ? [p.x * .5 + .5, .5 - p.y * .5] : null } : null, view: { street, hour, eye: eye.position.toArray(), look: v.toArray(), fov: eye.fov },
+  return { canvas, x: c.x, z: c.z, near: `Near ${name(about(c.x, c.z, false))}`, spot: open && (seen || card) ? { x: open.x, z: open.z, name: open.name, at: seen ? [p.x * .5 + .5, .5 - p.y * .5] : null } : null, view: { street, hour, eye: eye.position.toArray(), look: v.toArray(), fov: eye.fov, lost: renderer.getContext().isContextLost(), light: LIGHT ? 2 : LITE ? 1 : 0 },
     hit(nx, ny) { const q = aim(nx, ny, eye, true), s = sight(nx, ny, eye); if (s && !(q?.t < s.t - 1)) return { ...s, name: s.name || name(about(s.x, s.z, false)) }; return q && { ...q, name: name(about(q.x, q.z, false, q.house)) }; } };
 }
 function ui() {

@@ -11,7 +11,7 @@ const number = (v, most) => typeof v === 'number' && Math.abs(v) <= most ? Math.
 export function clean(b) {                                   // only known fields, each of the right kind and size
   if (!b || typeof b !== 'object' || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(b.id)) return null;
   const text = words(b.text, 600); if (text.length < 3) return null; const v = b.view || {}, x = number(b.x, 5e4), z = number(b.z, 5e4), spot = x !== null && z !== null;
-  return { id: b.id, kind: KINDS.includes(b.kind) ? b.kind : null, text, place: words(b.place, 160), x: spot ? x : null, z: spot ? z : null, house: Number.isInteger(b.house) && b.house >= 0 && b.house < 1e6 ? b.house : null, view: { street: v.street === true, hour: words(v.hour, 20), eye: three(v.eye), look: three(v.look), fov: number(v.fov, 180) } };
+  return { id: b.id, kind: KINDS.includes(b.kind) ? b.kind : null, text, place: words(b.place, 160), x: spot ? x : null, z: spot ? z : null, house: Number.isInteger(b.house) && b.house >= 0 && b.house < 1e6 ? b.house : null, view: { street: v.street === true, hour: words(v.hour, 20), eye: three(v.eye), look: three(v.look), fov: number(v.fov, 180), lost: v.lost === true, light: number(v.light, 2) } };
 }
 
 export async function POST(request) {
