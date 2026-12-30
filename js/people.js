@@ -63,7 +63,7 @@ function leave(p) { free.push(p.w); people.list.splice(people.list.indexOf(p), 1
 const CAST = { walk: [0, 0, 1, 2, 3, 4, 4, 7, 7, 8, 8, 9, 10, 10, 11], sit: [0, 1, 2, 3, 3, 10, 11, 9], chat: [0, 1, 2, 3, 4, 8, 9, 10, 11] };
 const settled = (x, z, o, s, m = .36, free = .55) => { const t = pole(o, s); if (t && Math.hypot(t.x - x, t.z - z) < free) return false; return wall(x, z).d > m && !wet(x, z) && !people.list.some(p => Math.hypot(p.x - x, p.z - z) < .75); };
 function rest(p, kind, time) { p.still = true; p.kind = kind; p.wait = time; if (!p.moving) turn(p); kit(p); }
-function go(p) { p.still = false; p.kind = 'stand'; p.stool = null; p.mate = null; turn(p); kit(p); }
+function go(p) { p.still = false; p.was = null; p.kind = 'stand'; p.stool = null; p.mate = null; turn(p); kit(p); }
 const turn = p => { p.from.set(p.q); p.fade = 1; };
 function chat(cx, cz, at) {
   if (kerb(cx, cz) < .55 || !settled(cx, cz, at.o, at.s, 1, 1.05)) return false; const n = R() < .3 ? 3 : 2, a0 = R() * TAU, t = 25 + R() * 90;
@@ -117,7 +117,7 @@ function plan(p, car) {                                     // a few times a sec
 const face = (p, h, dt) => { p.h += clamp(wrap(h - p.h) * 5, -3, 3) * dt; };
 function step(p, dt, car) {
   if (p.told > 0) { p.v = Math.max(0, p.v - 5 * dt); if (!p.stool) face(p, Math.atan2(car.x - p.x, p.z - car.z), dt); if (p.v > .02) move(p, dt); if ((p.told -= dt) <= 0 && p.post && !p.stool) p.still = false; return; }      // spoken to; whoever belongs to a spot then turns back to it
-  if (p.still) { p.v = Math.max(0, p.v - 3.5 * dt); if (p.mate && !p.moving) face(p, Math.atan2(p.mate.x - p.x, p.z - p.mate.z), dt); if (!p.stool && (p.v || p.sx || p.sz || p.ux || p.uz)) move(p, dt); return; }
+  if (p.still) { p.v = Math.max(0, p.v - 3.5 * dt); if (p.was) { face(p, p.was[1], dt); if (Math.abs(wrap(p.was[1] - p.h)) < .1) { turn(p); p.kind = p.was[0]; p.was = null; kit(p); } } else if (p.mate && !p.moving) face(p, Math.atan2(p.mate.x - p.x, p.z - p.mate.z), dt); if (!p.stool && (p.v || p.sx || p.sz || p.ux || p.uz)) move(p, dt); return; }
   let gx, gz, want = V0 * p.pace;
   if (p.post) { const [hx, hz, hh] = p.home, d = Math.hypot(hx - p.x, hz - p.z); if (d < .12) { face(p, hh, dt); p.v = 0; if (Math.abs(wrap(hh - p.h)) < .1) { p.x = hx; p.z = hz; rest(p, p.post.pose, 1e9); if (p.post.stool) { p.stool = [hx, p.y, hz, hh]; kit(p); } } return; } gx = hx; gz = hz; want = Math.min(want, d * 2 + .15); }
   else if (p.lead) { const l = p.lead, s = Math.sin(l.h), c = Math.cos(l.h), e = (p.place & 1 ? 1 : -1) * .68; gx = l.x + c * e; gz = l.z + s * e; if (p.tuck || wall(gx, gz).d < .32 || kerb(gx, gz) < -.2) { gx = l.x - s * .95 * p.place; gz = l.z + c * .95 * p.place; } const a = (gx - p.x) * s - (gz - p.z) * c; want = clamp(l.v + a * 1.3, 0, 2.2); gx += s * 1.6; gz -= c * 1.6; }
@@ -188,7 +188,7 @@ function pose(p, dt, car, near) {
 
 // somebody within reach to talk to, and what they do then: they stop and turn to the player for so many seconds
 export const beside = (x, z, reach) => { let best = null; for (const p of people.list) { const d = Math.hypot(p.x - x, p.z - z); if (d < reach && p.show > .5 && !p.gone && !(p.alarm > 0) && !p.post?.seller) { reach = d; best = p; } } return best; };
-export function greet(p, s) { if (!p.still || !p.post && p.wait < s) rest(p, 'talk', s); else if (!p.stool) { turn(p); p.kind = 'talk'; kit(p); } p.told = s; }
+export function greet(p, s) { if (!p.still) rest(p, 'talk', s); else { if (!p.post) p.wait = Math.max(p.wait, s); if (!p.stool && !(p.told > 0)) { if (!p.post) p.was = [p.kind, p.h]; turn(p); p.kind = 'talk'; kit(p); } } p.told = s; }
 // people who belong to a spot, for vendors and waiting passengers: [{x, z, h, pose, look, stool, y}]; look is an index or id in LOOKS. Returns a function that takes them away again
 export function placePeople(list) {
   const all = list.map(q => ({ pose: 'stand', ...q, look: typeof q.look === 'string' ? LOOKS.findIndex(l => l.id === q.look) : q.look ?? Math.floor(hash(q.x * 10, q.z * 10) * LOOKS.length), p: null })); posts.push(...all); return () => { for (const q of all) if (q.p) leave(q.p); posts = posts.filter(q => !all.includes(q)); };

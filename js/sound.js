@@ -85,7 +85,7 @@ export function updateSound(car, at, horn, dt) {
 }
 // people speaking, one at a time: the file of a voice is fetched once somebody with that voice is near. Words that arrive too late are left out, they are on the screen
 const SAID = {}; let mouth = null, turn = 0;
-export const warm = voice => SAID[voice] ||= fetch(`data/voices/${voice}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new OfflineAudioContext(1, 1, RATE).decodeAudioData(b)).catch(() => { delete SAID[voice]; });
+export const warm = voice => muted ? null : SAID[voice] ||= fetch(`data/voices/${voice}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new OfflineAudioContext(1, 1, RATE).decodeAudioData(b)).catch(() => { setTimeout(() => delete SAID[voice], 30000); });
 const hush = () => { turn++; try { mouth?.stop(); } catch {} mouth = null; };
 export async function speak(voice, from, long) {
   hush(); const mine = turn, t = performance.now(), b = await warm(voice); if (!b || !A || mine !== turn || performance.now() - t > 1200) return;

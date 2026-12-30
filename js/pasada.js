@@ -36,7 +36,7 @@ export function setupPasada(g) {
   function fetch() {
     hush(); const c = corner(320) || corner(1100); if (!c) { g.tip('Drive into the town: passengers wait there.', 5); now = { is: 'fetch', c: null, wait: 4 }; return g.lead(null); }
     const all = stops().map(p => { const [x, z] = at(...p.at), s = g.stop(x, z, p), w = s && Math.hypot(s.x - c.x, s.z - c.z) > 150 && !recent.includes(p.id) && findWay(c.x, c.z, s.x, s.z); return w && w.L < 1900 && { p, s, L: w.L }; }).filter(Boolean), fresh = all.filter(q => !book.stamps[q.p.id]), q = any(fresh.length && Math.random() < .8 ? fresh : all);
-    const look = any(['tee', 'polo', 'duster', 'cap', 'jeans', 'long', 'capri', 'bob']), who = fareVoice(look); warm(who); off(); away = placePeople([{ x: c.X, z: c.Z, h: c.h, look, pose: 'phone' }]); now = { is: 'fetch', c, ...q, look, who };
+    const look = any(['tee', 'polo', 'duster', 'cap', 'jeans', 'long', 'capri', 'bob']), who = fareVoice(look); warm(who); off(); away = placePeople([{ x: c.X, z: c.Z, h: c.h, look, voice: who, pose: 'phone' }]); now = { is: 'fetch', c, ...q, look, who };
     g.lead({ x: c.X, z: c.Z, name: 'Passenger', quiet: true, up: 2.1 });
   }
   function board() {
@@ -45,7 +45,7 @@ export function setupPasada(g) {
   function guide() { const [x, z] = at(...now.p.at); g.lead({ x, z, look: now.p, name: now.p.short, quiet: true }); }
   function pay() {
     const { p, L, hits, rough } = now, smooth = clamp(1 - hits * .25 - rough * .2, 0, 1), f = fare(L), t = tipFor(smooth); rider(null); g.lead(null); book.stamps[p.id] = (book.stamps[p.id] || 0) + 1; book.rides++; book.money += f + t; keep();
-    const s = Math.sin(car.h), c = -Math.cos(car.h); for (const e of [1.9, -1.9]) { const x = car.x - c * e, z = car.z + s * e; if (wall(x, z).d < .4) continue; const [a, b] = at(...p.at); off(); away = placePeople([{ x, z, h: Math.atan2(a - x, z - b), look: now.look }]); break; }      // gets out and looks at the place
+    const s = Math.sin(car.h), c = -Math.cos(car.h); for (const e of [1.9, -1.9]) { const x = car.x - c * e, z = car.z + s * e; if (wall(x, z).d < .4) continue; const [a, b] = at(...p.at); off(); away = placePeople([{ x, z, h: Math.atan2(a - x, z - b), look: now.look, voice: now.who }]); break; }      // gets out and looks at the place
     const bye = tell(now.who, 'bye'); now = { is: 'paid', x: car.x, z: car.z }; purse(); g.face(...at(...p.at)); say(bye, 6, `+₱${f + t}`); el.classList.add('paid');
   }
   const spend = n => { if (book.money < n) { purse(); return false; } book.money -= n; keep(); purse(); return true; };
@@ -71,5 +71,5 @@ export function setupPasada(g) {
     g.closeAll(); const [have, all] = tally(); $('book-sum').textContent = `${have} of ${all} visited`; pictures($('book-list'));
     $('book-go').textContent = now ? 'End Pasada' : 'Start Pasada'; $('book-go').className = now ? '' : 'go'; $('book-go').onclick = () => { g.closeAll(); now ? end() : start(); }; g.show('book');
   }
-  return { start, end, open, step, tally, say, spend, keep, get now() { return now; }, book };
+  return { start, end, open, step, tally, say, spend, keep, get now() { return now; }, get busy() { return left > 0; }, book };
 }

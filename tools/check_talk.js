@@ -13,7 +13,7 @@ export async function run() {
   const bad = [], has = (v, k) => LINES[v]?.some(l => l[0] === k), m = inside(), files = {};
   for (const l of LOOKS) for (const k of ['any', 'day', 'night', 'rain']) if (!has(voiceOf(l.id), k)) bad.push([l.id, k]);
   for (const l of LOOKS) for (const k of ['bump', 'para', 'bye']) if (!has(fareVoice(l.id), k)) bad.push([l.id, k]);
-  for (const s of shops()) for (const k of [s.shirt ? 'shirt' : 'food', 'poor']) if (!has(voiceOf(s.look), k)) bad.push([s.id, s.look, k]);
+  for (const s of shops()) for (const k of [s.shirt ? 'shirt' : 'food', 'poor', 'thanks']) if (!has(voiceOf(s.look), k)) bad.push([s.id, s.look, k]);
   const asked = LINES.paolo.filter(l => l[0].startsWith('to:')).map(l => l[0].slice(3)), town = targets().map(p => p.id); for (const id of asked) if (!town.includes(id)) bad.push(['no such place', id]);
   for (const v in LINES) { const b = await warm(v); if (!b) { bad.push([v, 'no file']); continue; } files[v] = +b.duration.toFixed(1); const d = b.getChannelData(0), loud = (a, e) => { let t = 0; for (let i = Math.max(0, a * b.sampleRate | 0); i < e * b.sampleRate; i++) t = Math.max(t, Math.abs(d[i] || 0)); return t; };
     for (const [k, words, from, long] of LINES[v]) { if (from + long > b.duration + .05) bad.push([v, words, 'past the end']); if (loud(from, from + long) < .4) bad.push([v, words, 'silent']); if (loud(from + long + .06, from + long + .13) > .05) bad.push([v, words, 'cut off']); if (long / words.length > .2 || long / words.length < .035) bad.push([v, words, long, 'odd length']); } }
