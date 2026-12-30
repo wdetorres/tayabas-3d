@@ -11,7 +11,7 @@ const { chromium } = require(process.env.PLAYWRIGHT || 'playwright-core'), A = O
       const out = await p.evaluate(big => {
         const top = [...document.querySelectorAll('dialog[open]')].pop() || document.body, seen = e => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && e.getClientRects().length, out = [], say = e => (e.id ? '#' + e.id : e.className ? '.' + e.className : e.tagName) + ' "' + (e.textContent.trim() || e.getAttribute('aria-label') || '').slice(0, 24) + '"';
         const words = [...top.querySelectorAll('*')].filter(e => seen(e) && !e.closest('svg,canvas,#labels') && e.clientWidth !== 1 && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()));
-        if (big > 1) for (const [e, s] of words.filter(e => getComputedStyle(e).textSizeAdjust !== '100%').map(e => [e, parseFloat(getComputedStyle(e).fontSize)])) e.style.fontSize = s * big + 'px';
+        if (big > 1) for (const [e, s] of words.filter(e => getComputedStyle(e).textSizeAdjust !== '100%').map(e => [e, parseFloat(getComputedStyle(e).fontSize)])) e.style.fontSize = s * big + 'px'; dispatchEvent(new Event('resize'));
         const lum = c => { const [r, g, b] = c.match(/[\d.]+/g).map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
         for (const e of top.querySelectorAll('button,a[href],input,textarea,select,summary,[tabindex="0"],[role=option]')) {
           if (!seen(e) || e.closest('[aria-hidden=true]') && !e.closest('#pads') || e.id === 'wrong-site' || top === document.body && e.closest('[inert]')) continue; e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(), t = getComputedStyle(e);

@@ -144,7 +144,7 @@ dialog h2 { font: 300 40px/1.1 var(--text); } dialog h3 { font-size: 18px; font-
   #zoom { bottom: calc(84px + var(--sb)); } #credit { left: 0; right: 0; text-align: center; bottom: calc(10px + var(--sb)); }
   #menu::backdrop { background: linear-gradient(rgba(var(--n),.3), rgba(var(--n),.1) 18%, rgba(var(--n),.78) 44%, rgba(var(--n),.95) 70%); }
   #corner { top: calc(16px + var(--st)); bottom: auto; align-items: start; column-gap: 10px; } #mini-open { width: 132px; height: 96px; }
-  #mini-open { grid-row: 1; } #guide { grid-row: 1; padding-top: 8px; column-gap: 6px; font-size: 21px; max-width: calc(100vw - 2 * var(--gap) - 192px); } #guide svg { width: 36px; height: 36px; } #guide strong { font-size: 18px; } #now, #guide:not([hidden]) ~ #now { grid-column: 1 / -1; grid-row: 2; margin-top: 6px; } #now strong { font-size: 20px; } #now span { font-size: 16px; }
+  #mini-open { grid-row: 1; } #guide { grid-row: 1; padding-top: 8px; column-gap: 6px; font-size: 21px; max-width: calc(100vw - 2 * var(--gap) - 192px); } #guide.big { grid-template-columns: auto; justify-items: start; max-width: none; line-height: 1; } #guide.big svg { grid-row: 1; } #guide.big strong { grid-column: 1; } #guide svg { width: 36px; height: 36px; } #guide strong { font-size: 18px; } #now, #guide:not([hidden]) ~ #now { grid-column: 1 / -1; grid-row: 2; margin-top: 6px; } #now strong { font-size: 20px; } #now span { font-size: 16px; }
   #signs { font-size: 21px; }
 }
 @media (max-width: 860px) and (max-height: 700px) { #menu::backdrop { background: rgba(var(--n),.86); } .list button { min-height: 54px; line-height: 54px; font-size: 34px; } }
