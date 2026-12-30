@@ -312,7 +312,7 @@
   const loader = id => document.getElementById(id), files = document.querySelectorAll('link[rel=modulepreload]').length; let stalled = 0, came = 0; loader('retry').onclick = () => location.reload();
   function loading(share) {
     clearTimeout(stalled); if (!loader('bar')) return; loader('retry').hidden = true; loader('load-text').textContent = 'Loading ' + Math.round(share * 100) + '%'; loader('bar').firstElementChild.style.transform = 'scaleX(' + share + ')';
-    stalled = setTimeout(() => { loader('load-text').textContent = 'The connection is slow. Wait a little, or try again.'; loader('retry').hidden = false; }, 20000);
+    stalled = setTimeout(() => { for (const id of ['load-text', 'say']) loader(id).textContent = 'The connection is slow. Wait a little, or try again.'; loader('retry').hidden = false; }, 20000);
   }
   const OLD = 'This browser is too old for the 3D map. Update it, or open this page in Chrome or Safari on a newer phone or computer.';
   function loadFailed(text = window.HTMLScriptElement?.supports?.('importmap') ? 'The 3D map did not load. Check your connection.' : OLD) { clearTimeout(stalled); came = -1; for (const id of ['load-text', 'say']) loader(id).textContent = text; loader('bar').hidden = true; loader('retry').hidden = false; }
