@@ -210,6 +210,13 @@ export function updatePeople(dt, car, night, count) {
     p.show = clamp(p.show + (p.gone ? -1.4 : 1.4) * dt, 0, 1); if (dodge(p, dt, car)) { if (p.hop > 0) hop(p, dt, car); else p.went = 0, p.gy = surface(p.x, p.z, p.y + 1); } else { p.think -= dt; if (p.think <= 0) { p.think += .2; if (p.think < 0) p.think = .2; plan(p, car); } if (p.alarm > 0) calm(p, dt, car); else step(p, dt, car); }
     if (p.far < 12) apart(p, car); pose(p, dt, car, p.far ?? 50);
   }
-  show(...order);
+  if (aboard) sidecar(car); show(...order);
 }
+// somebody in the sidecar of the player: rider(look), or rider(null) to let them out
+let aboard = null; export function rider(look) { if (aboard) { free.push(aboard.w); aboard = null; } if (!look) return; if (!free.length && people.list.length) leave(people.list.find(p => !p.post) || people.list[0]); const p = person(car0.x, car0.z, 0, LOOKS.findIndex(l => l.id === look)); if (!p) return; people.list.splice(people.list.indexOf(p), 1); aboard = p; }
+const car0 = { x: 0, z: 0 }; function sidecar(car) {
+  if (car.ride !== 'tricycle') return; const p = aboard, s = Math.sin(car.h), c = Math.cos(car.h), g = people.group.position; idle(p.q, 'sit', clock, p.style);
+  bend(p.w, p.look, p.q, car.x + c * SEAT[0] - s * SEAT[1] - g.x, car.y + SEAT[2] - g.y, car.z + s * SEAT[0] + c * SEAT[1] - g.z, car.h, p.size, p.girth); order[0].includes(p.w) || order[0].push(p.w);
+}
+const SEAT = [.275, .3, .1];                                   // right, back, up, from the middle of the vehicle
 export function redrawPeople() { show(...order); }           // every picture here also lives in memory, so three.js sends it again by itself

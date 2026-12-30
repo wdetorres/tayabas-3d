@@ -1,0 +1,79 @@
+{
+ "16682": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "The lane runs here, past the low red-roofed house at the corner; no building stands in it."
+ },
+ "footprints": [
+  {
+   "where": "C lane mouth, west side of the street over the culvert",
+   "what": "low green shed with a barred door, rusty sheet roof",
+   "poly": [
+    [
+     383.6,
+     -336.6
+    ],
+    [
+     387.7,
+     -336.6
+    ],
+    [
+     387.7,
+     -331.5
+    ],
+    [
+     383.6,
+     -331.5
+    ]
+   ],
+   "replaces": [],
+   "record": {
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#4f9a86"
+    },
+    "roof": {
+     "form": "shed",
+     "color": "#8a5a44",
+     "mat": "sheet"
+    },
+    "ground": "home",
+    "front": [
+     {
+      "face": "street",
+      "floor": 1,
+      "items": [
+       "door 1"
+      ]
+     }
+    ],
+    "yard": "none",
+    "state": "worn",
+    "place": 0.7,
+    "look": 0.75,
+    "src": "SV",
+    "date": "2024-06",
+    "part": {
+     "at": "f2", "k": "home",
+     "h": [
+      2.4
+     ],
+     "m": [
+      "plaster #4f9a86"
+     ],
+     "age": 0.8,
+     "roof": "shed #8a5a44 8 .3 slope f",
+     "w": {
+      "f": [
+       "leaf 58 96 0 2.05 #5a4238 + iron #6e4a3c h"
+      ]
+     },
+     "x": [],
+     "y": []
+    }
+   }
+  }
+ ]
+}
