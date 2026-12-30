@@ -16,6 +16,7 @@ const ask = p => { const c = CALLS[p.id] || p.short; return any([`Sa ${c} po.`, 
 export const fare = L => 15 + 5 * Math.floor(L / 400), tipFor = smooth => Math.round(20 * smooth);       // play money
 
 let book; try { book = JSON.parse(localStorage.getItem('pasada')); } catch {} book = { stamps: {}, rides: 0, money: 0, shirts: [0], shirt: 0, ...book };       // shirts: which of SHIRTS in js/shops.js are bought, shirt: the one that is worn
+book.money = Math.max(0, Math.floor(Number(book.money)) || 0); if (!Array.isArray(book.shirts)) book.shirts = [0];       // whatever was kept
 const keep = () => { try { localStorage.setItem('pasada', JSON.stringify(book)); } catch {} };
 
 // a spot at the edge of a street of the poblacion where somebody can stand, not too far to fetch
@@ -51,7 +52,7 @@ export function setupPasada(g) {
   }
   const spend = n => { if (book.money < n) { purse(); return false; } book.money -= n; keep(); purse(); return true; };
   function step(dt) {                                        // once per frame while driving
-    const v = Math.abs(car.speed); if (left > 0 && (left -= dt) <= 0) { hush(); if (now?.is === 'paid') return fetch(); } if (!now) return;
+    const v = Math.abs(car.speed); if (left > 0 && (left -= dt) <= 0) { hush(); if (now?.is === 'paid') return fetch(); } if (!now || car.foot && now.is !== 'paid') return;
     if (now.is === 'fetch') {
       if (!now.c) { if ((now.wait -= dt) < 0) fetch(); return; } const d = far(now.c.X, now.c.Z); if (d < 9 && v < .7) return board(); if (d > 40 && !g.goal()) g.lead({ x: now.c.X, z: now.c.Z, name: 'Passenger', quiet: true, up: 2.1 });
     } else if (now.is === 'ride') {

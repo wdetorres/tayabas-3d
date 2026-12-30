@@ -8,9 +8,8 @@ import { targets, fare, tipFor, ZONE } from '../js/pasada.js';
 export function buys() {
   const m = inside(), P = m.pasada, B = P.book, bad = [], was = JSON.stringify(B), list = shops(), kept = () => JSON.parse(localStorage.getItem('pasada'));
   for (const s of list) {
-    B.money = 1000; let o = m.shops.offer(s); if (!o) { B.shirt = 0; o = m.shops.offer(s); } if (o.price) { if (!(o.price > 0) || !o.run() || B.money !== 1000 - o.price || kept().money !== B.money) bad.push(['price', s.id]); } else o.run(); if (s.shirt && (B.shirt !== s.shirt || kept().shirt !== s.shirt || m.shops.offer(s))) bad.push(['shirt', s.id]);
-    if (o.price) { B.money = o.price - 1; if (!s.shirt) { m.shops.offer(s).run(); if (B.money !== o.price - 1) bad.push(['too poor', s.id]); } }
-    if (!m.shops.near(s.x, s.z, 9)) bad.push(['not found', s.id]);
+    if (!m.shops.near(s.x, s.z, 9)) bad.push(['not found', s.id]); B.money = 1000; const o = m.shops.offer(s); if (o.price) { if (!(o.price > 0) || !o.run() || B.money !== 1000 - o.price || kept().money !== B.money) bad.push(['price', s.id]); } else o.run(); if (s.shirt && (B.shirt !== s.shirt || kept().shirt !== s.shirt)) bad.push(['shirt', s.id]);
+    if (s.shirt) { m.shops.offer(s).run(); if (B.shirt) bad.push(['own shirt', s.id]); } else { B.money = o.price - 1; m.shops.offer(s).run(); if (B.money !== o.price - 1) bad.push(['too poor', s.id]); }
   }
   if (new Set(B.shirts).size !== B.shirts.length) bad.push('a shirt twice'); Object.assign(B, JSON.parse(was)); P.keep(); return { shops: list.length, bad };
 }

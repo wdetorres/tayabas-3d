@@ -114,9 +114,9 @@ function take(car, s, c) {
 }
 export function updateProps(dt, car) {
   if (Math.hypot(car.x - mesh.position.x, car.z - mesh.position.z) > 400) { mesh.position.set(Math.round(car.x), Math.round(car.y), Math.round(car.z)); mesh.updateMatrixWorld(); }
-  if ((ask -= dt) < 0) { ask = .1; gather(car); } const s = Math.sin(car.h), c = Math.cos(car.h); let any = false; take(car, s, c);
+  if ((ask -= dt) < 0) { ask = .1; gather(car); } const s = Math.sin(car.h), c = Math.cos(car.h); let any = false; if (!car.foot) take(car, s, c);
   for (const o of slots) {
-    if (!o.at) continue; const d = Math.hypot(o.x - car.x, o.z - car.z); if (d < 7) touch(o, car, s, c); if (o.t >= 0 && o.t < 90) tumble(o, dt, car); any = true;
+    if (!o.at) continue; const d = Math.hypot(o.x - car.x, o.z - car.z); if (d < 7 && !car.foot) touch(o, car, s, c); if (o.t >= 0 && o.t < 90) tumble(o, dt, car); any = true;
     const k = o.i * 8; pose[k] = o.x - mesh.position.x; pose[k + 1] = o.y - mesh.position.y; pose[k + 2] = o.z - mesh.position.z; pose[k + 3] = smooth((FAR - d) / 9); for (let i = 0; i < 4; i++) pose[k + 4 + i] = o.q[i];
   }
   mesh.visible = any;

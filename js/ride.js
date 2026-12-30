@@ -125,7 +125,7 @@ function rider(k, x, o) {                                // k.cloth: which corne
         k.detail(() => { for (let i = 0; i < 5; i++) k.ball(-e * 0 + (.034 - i * .0165), .003, -.143 + [.0, -.006, -.004, .004, .016][4 - i] * (e < 0 ? 1 : 1), .0098 - (i < 4 ? .001 : -.002), .0095, .017, 7); }); k.use('strap'); k.at(0, -.016, -.035, PI / 2, 0, 0, () => k.plate(Array.from({ length: 20 }, (_, i) => { const a = i * PI / 10; return [Math.cos(a) * mix(.041, .05, .5 - .5 * Math.sin(a)), Math.sin(a) * .132]; }), .017, .004)); k.both(() => k.tube(spline([[.043, -.008, -.02], [.03, .036, -.05], [0, .024, -.108], [0, .0, -.118]], 9), .007, 7, { r2: .0045 })); });
     });
     k.bone = HEAD; k.at(0, 1.565 - 1.752, .068, 0, 0, 0, () => { face(k, 0); if (o.car) hat(k, 0); else helmet(k); });
-  });
+  }); k.man = [from, k.p.length / 3];
 }
 const mix3 = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
 function helmet(k) {                                    // full face, over the head of face()
@@ -194,7 +194,7 @@ const make = o => () => {
   // a shirt from a shop is plain; without a colour he wears his own again, with the letters on it
   const T = mesh.geometry.attributes.tint, U = mesh.geometry.attributes.uv, own = [T.array.slice(), U.array.slice()], blank = [(ART.white[0] + 30) / 2048, 1 - (ART.white[1] + 30) / 2048];
   const shirt = hex => { T.array.set(own[0]); U.array.set(own[1]); if (hex) for (const [a, b] of k.cloth) for (let i = a; i < b; i++) { for (let j = 0; j < 3; j++) T.array[i * 4 + j] = parseInt(hex.slice(1 + j * 2, 3 + j * 2), 16); U.array.set(blank, i * 2); } T.needsUpdate = U.needsUpdate = true; };
-  return { group, mesh, shirt, hull, wheels, steer, tilt, head, chest: mesh.chest, dials: [needle, new THREE.Object3D()], ...(o.car ? {} : { foot: step }), ...(o.car ? pane(hull, REST) : {}), lamp: LAMP.value, street: STREET.value, spot: SPOT.value, triangles: (k.big.length + k.inner.length + k.small.length + k.body.length) / 3 };
+  return { group, mesh, shirt, man: mesh.without(k.man), hull, wheels, steer, tilt, head, chest: mesh.chest, dials: [needle, new THREE.Object3D()], ...(o.car ? {} : { foot: step }), ...(o.car ? pane(hull, REST) : {}), lamp: LAMP.value, street: STREET.value, spot: SPOT.value, triangles: (k.big.length + k.inner.length + k.small.length + k.body.length) / 3 };
 };
 const pane = (hull, rest) => { const glass = windscreen(X1 - X0 - .1, .72); glass.position.set(XM, 1.137 - rest, -.595); glass.rotation.x = .38; hull.add(glass); return { glass }; };
 const look = { bulb: `vec3(${XM.toFixed(3)},1.42,.1)`, hub: '.52', low: '.62,.05' };

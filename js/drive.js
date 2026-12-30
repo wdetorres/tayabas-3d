@@ -8,8 +8,8 @@ import { posts } from './posts.js';
 import { makeMarks, mark, showMarks } from './marks.js';
 import { makeProps, updateProps } from './props.js';
 import { agents, parked } from './traffic.js';
-export const car = { x: 0, z: 0, y: 0, h: 0, vx: 0, vz: 0, vy: 0, w: 0, turn: 0, steer: 0, pitch: 0, roll: 0, wp: 0, wr: 0, speed: 0, road: null, bump: 0, body: null, travelled: 0, rpm: 700, gear: 1, load: 0, slip: 0, shift: 0, air: 0, brake: false, under: 'asphalt', skid: [0, 0, 0], ax: 0, ay: 0, scrape: 0, rub: [0, 0, 0, 0], splash: 0, aid: 0, clatter: 0, sort: 0, ride: '', size: null };       // turn: where the handlebar is, -1 to 1 of what this speed allows. aid: 1 when it starts to back out by itself, 2 when it was put back on the street. rub: where it scrapes [x, z, metres ahead], and whether that strikes sparks
-export const input = { up: 0, down: 0, left: 0, right: 0, hand: 0, back: 0 };       // 0 to 1; back: look behind
+export const car = { x: 0, z: 0, y: 0, h: 0, vx: 0, vz: 0, vy: 0, w: 0, turn: 0, steer: 0, pitch: 0, roll: 0, wp: 0, wr: 0, speed: 0, road: null, bump: 0, body: null, travelled: 0, rpm: 700, gear: 1, load: 0, slip: 0, shift: 0, air: 0, brake: false, under: 'asphalt', skid: [0, 0, 0], ax: 0, ay: 0, scrape: 0, rub: [0, 0, 0, 0], splash: 0, aid: 0, clatter: 0, sort: 0, ride: '', size: null, foot: false, left: null, shirt: null, ghost: false };       // turn: where the handlebar is, -1 to 1 of what this speed allows. aid: 1 when it starts to back out by itself, 2 when it was put back on the street. rub: where it scrapes [x, z, metres ahead], and whether that strikes sparks
+export const input = { up: 0, down: 0, left: 0, right: 0, hand: 0, back: 0, run: 0, stick: 0 };       // 0 to 1; back: look behind; run and stick (a thumb steers) are for walking
 export const rides = Object.keys(GARAGE);
 let V, J, pool; const models = {}, SHADE = { uBody: { value: new THREE.Vector4() }, uTyre: { value: [0, 0, 0, 0].map(() => new THREE.Vector2()) }, uFall: { value: new THREE.Vector4() } };       // uFall: where the shadow of a point .16 m up falls [right, ahead], the tyre's radius, how dark
 
@@ -20,11 +20,18 @@ export function buildCar() {
 }
 // the drawn model of the chosen vehicle; built the first time it is chosen. ponytail: that first time the picture stands still for a moment; build it in idle time if that annoys
 function dress() {
-  const m = models[car.ride] ||= V.make(); m.rest ??= m.hull.position.y; if (J) car.body.remove(J.group); J = m; J.shirt?.(shirt); car.body.add(J.group); const [w, l, off, h, dark] = V.shade; SHADE.uBody.value.set(w, l, dark, h);
+  const m = models[car.ride] ||= V.make(); m.rest ??= m.hull.position.y; if (J) car.body.remove(J.group); J = m; J.shirt?.(car.shirt); J.man?.(!car.foot); car.body.add(J.group); const [w, l, off, h, dark] = V.shade; SHADE.uBody.value.set(w, l, dark, h);
   SHADE.uTyre.value.forEach((q, i) => { const w = V.wheels[i]; w ? q.set(w.x, w.f + off) : q.set(99, 99); });
 }
-let shirt = null; export const wear = hex => { shirt = hex; J?.shirt?.(hex); };       // the colour of the rider's shirt, null for his own
+export const wear = hex => { car.shirt = hex; J?.shirt?.(hex); };       // the colour of the rider's shirt, null for his own
+// off it and on again (js/walk.js): what was ridden stays where it stands, as car.left
+const ME = { front: .25, back: .25, half: .25, mass: 75, twist: 0, behind: .5, line: [0, 0], ring: [0, 0] };
+export function dismount(x, z, h) { car.left = { x: car.x, z: car.z, y: car.y, h: car.h, speed: 0, vx: 0, vz: 0, size: car.size, ride: car.ride }; sync(0); Object.assign(car, { x, z, h, foot: true, size: ME, vx: 0, vz: 0, w: 0, speed: 0, steer: 0, turn: 0 }); J.man?.(false); }
+const seated = () => { Object.assign(car, { foot: false, left: null, ghost: false, size: V.size }); J.man?.(true); };
+export function mount() { const l = car.left; if (!l) return; seated(); Object.assign(car, { x: l.x, z: l.z, y: l.y, h: l.h, vx: 0, vz: 0, vy: 0, w: 0, speed: 0, wp: 0, wr: 0, air: 0, bump: 0 }); settle(); for (const k in input) input[k] = 0; view.yaw = view.tilt = 0; }
+const settle = () => { fresh = true; trail.length = 0; out = wedged = tried = pent = foot = swerve = solidly = 0; stand(); view.fresh = true; sync(0); };
 export function choose(name) {
+  if (car.left) mount();
   V = GARAGE[name]; Object.assign(car, { ride: name, size: V.size, gear: 1, shift: 0, rpm: V.idle, turn: 0, steer: 0, wr: 0, wp: 0, roll: 0, skid: [0, 0, 0] }); ground.fill(0); squash.fill(0); fresh = true; if (!pool) return;
   dress(); trail.length = out = wedged = tried = pent = foot = swerve = solidly = 0; for (let i = 0; i < 40; i++) rails(); const q = room(); if (!q) { place(car.x, car.z, car.h); return; }
   car.x = q[0]; car.z = q[1]; stand(); sync(0);         // ponytail: other vehicles are not looked at; one that stands closer than the new nose is pushed off in a single frame
@@ -39,7 +46,7 @@ function room() {
 // ---------- numbers: grip, and which tyre stands where
 const GRIP = { asphalt: .92, concrete: .95, dirt: .62, gravel: .55, grass: .48 }, WET = { asphalt: .61, concrete: .63, dirt: .68, gravel: .86, grass: .7 }, ROUGH = { asphalt: .004, concrete: .007, dirt: .022, gravel: .028, grass: .028 }, LOOSE = { asphalt: 0, concrete: 0, dirt: .35, gravel: .5, grass: 1 };
 const bumps = (x, z) => Math.sin(x * 3.1 + Math.sin(z * 1.7) * 1.3) * Math.sin(z * 2.7 + Math.sin(x * 1.3) * 1.1), torque = r => { const T = V.torque; for (let i = 1; i < T.length; i++) if (r < T[i][0]) { const [a, b] = T[i - 1], [c, d] = T[i]; return b + (d - b) * clamp((r - a) / (c - a), 0, 1); } return 0; };
-const squash = [0, 0, 0, 0], ground = [0, 0, 0, 0]; export const pad = { steer: 0, gas: 0, hand: 0, back: 0, horn: 0, press: null }; let fresh = true, under = 'asphalt', water = -1e9;
+const squash = [0, 0, 0, 0], ground = [0, 0, 0, 0]; export const pad = { steer: 0, fore: 0, gas: 0, hand: 0, back: 0, horn: 0, press: null }; let fresh = true, under = 'asphalt', water = -1e9;
 
 // nothing hard inside the vehicle at this spot, nor in the metres before its nose
 function vacant(x, z, h, ahead) {
@@ -51,12 +58,12 @@ function vacant(x, z, h, ahead) {
 const HOPS = [0]; for (let i = 5; i < 45; i += 5) HOPS.push(i, -i);
 export function place(x, z, want, on = street) {                     // park on the nearest street, right-hand side, facing along it; a few metres on or back where that is not free
   let r = nearestRoad(x, z, 70, 7, on) || nearestRoad(x, z, 3000, 7, on); if (!r) return false; let { dx, dz } = r; if (r.way.one === -1 || (r.way.one !== 1 && want != null && dx * Math.sin(want) - dz * Math.cos(want) < 0)) { dx = -dx; dz = -dz; }
-  const o = r.way.one ? 0 : Math.min(r.way.hw * .5, 1.9); car.x = r.x - dz * o; car.z = r.z + dx * o; if (wall(car.x, car.z).d < V.size.half + .4) { car.x = r.x; car.z = r.z; }
+  if (car.left) seated(); const o = r.way.one ? 0 : Math.min(r.way.hw * .5, 1.9); car.x = r.x - dz * o; car.z = r.z + dx * o; if (wall(car.x, car.z).d < V.size.half + .4) { car.x = r.x; car.z = r.z; }
   search: for (const ahead of [8, 0]) for (const hop of HOPS) {
     const q = hop ? nearestRoad(r.x + dx * hop, r.z + dz * hop, 4, 7, on) : r; if (!q) continue; const w = q.way.one === 1 || (q.way.one !== -1 && q.dx * dx + q.dz * dz >= 0) ? 1 : -1, a = q.dx * w, b = q.dz * w, h = Math.atan2(a, -b), side = q.way.one ? 0 : Math.min(q.way.hw * .5, 1.9);
     for (const u of side ? [side, 0, -side] : [0]) if (vacant(q.x - b * u, q.z + a * u, h, ahead)) { car.x = q.x - b * u; car.z = q.z + a * u; r = q; dx = a; dz = b; break search; }
   }
-  Object.assign(car, { h: Math.atan2(dx, -dz), road: r, vx: 0, vz: 0, vy: 0, w: 0, speed: 0, turn: 0, steer: 0, wp: 0, wr: 0, gear: 1, rpm: V.idle, shift: 0, air: 0, scrape: 0, y: surface(car.x, car.z) }); fresh = true; trail.length = 0; out = wedged = tried = pent = foot = swerve = solidly = 0; stand(); view.fresh = true; sync(0); return true;
+  Object.assign(car, { h: Math.atan2(dx, -dz), road: r, vx: 0, vz: 0, vy: 0, w: 0, speed: 0, turn: 0, steer: 0, wp: 0, wr: 0, gear: 1, rpm: V.idle, shift: 0, air: 0, scrape: 0, y: surface(car.x, car.z) }); settle(); return true;
 }
 function stand() { look(); car.pitch = V.pitch(ground); car.roll = V.roll(ground); car.y = V.mid(ground); }
 function look(rough = 0, climb = 1e9) { const s = Math.sin(car.h), c = Math.cos(car.h); V.wheels.forEach(({ f, x: e }, i) => { const x = car.x + s * f + c * e, z = car.z - c * f + s * e; const d = surface(x, z, car.y + 1.2) + (rough ? rough * bumps(x, z) : 0) - ground[i]; ground[i] += clamp(d, -climb * (1 + Math.max(0, -d - .3) * 40), climb); }); }       // kerbs are climbed bit by bit; over a drop nothing holds it up
@@ -117,15 +124,15 @@ function step(dt) {
   swerve += (clamp(veer, -1.7, 1.7) - swerve) * Math.min(1, dt * (veer * swerve > 0 || !swerve ? 9 : 3.5)); car.h += swerve * dt;                // swing the nose along the wall so nobody gets wedged; eased, or it trembles between two things
   rails(); const low = surface(car.x, car.z, car.y + 1.2) - .2; if (car.y < low) { car.y = low; if (car.vy < 0) car.vy *= -.2; }
 }
-function rails() {                                      // parapets keep it on a bridge deck
+export function rails(a = V.rail[0], b = V.rail[1]) {                                      // parapets keep it on a bridge deck
   const B = W.segB, S = W.seg, c = B.cell(car.x, car.z); if (c < 0) return;
-  for (let k = B.start[c]; k < B.start[c + 1]; k++) { const i = B.items[k], o = W.ways[S.way[i]]; if (!o.bridge || o.c === PATH) continue; const L = S.len[i], dx = (S.bx[i] - S.ax[i]) / L, dz = (S.bz[i] - S.az[i]) / L, u = (car.x - S.ax[i]) * dx + (car.z - S.az[i]) * dz; if (u < 0 || u > L) continue; const o2 = (car.x - S.ax[i]) * -dz + (car.z - S.az[i]) * dx, m = Math.max(.3, o.hw - V.rail[0] - V.rail[1] * Math.abs(Math.sin(car.h) * dz + Math.cos(car.h) * dx)), y = S.ay[i] + (S.by[i] - S.ay[i]) * u / L; if (Math.abs(o2) < m || Math.abs(o2) > o.hw + .6 || Math.abs(car.y - y) > 1.6) continue; const e = Math.sign(o2), p = Math.min(Math.abs(o2) - m, .05); car.x += dz * e * p; car.z -= dx * e * p; const v = car.vx * -dz * e + car.vz * dx * e; if (v > 0) { car.vx += dz * e * v; car.vz -= dx * e * v; if (v > 1.5) car.bump = .3; } }
+  for (let k = B.start[c]; k < B.start[c + 1]; k++) { const i = B.items[k], o = W.ways[S.way[i]]; if (!o.bridge || o.c === PATH) continue; const L = S.len[i], dx = (S.bx[i] - S.ax[i]) / L, dz = (S.bz[i] - S.az[i]) / L, u = (car.x - S.ax[i]) * dx + (car.z - S.az[i]) * dz; if (u < 0 || u > L) continue; const o2 = (car.x - S.ax[i]) * -dz + (car.z - S.az[i]) * dx, m = Math.max(.3, o.hw - a - b * Math.abs(Math.sin(car.h) * dz + Math.cos(car.h) * dx)), y = S.ay[i] + (S.by[i] - S.ay[i]) * u / L; if (Math.abs(o2) < m || Math.abs(o2) > o.hw + .6 || Math.abs(car.y - y) > 1.6) continue; const e = Math.sign(o2), p = Math.min(Math.abs(o2) - m, .05); car.x += dz * e * p; car.z -= dx * e * p; const v = car.vx * -dz * e + car.vz * dx * e; if (v > 0) { car.vx += dz * e * v; car.vz -= dx * e * v; if (v > 1.5) car.bump = .3; } }
 }
 const held = {}; let buzz = 0;
-function gamepad(dt) {                                  // left stick steers, triggers are the pedals, A handbrake, B or left stick press horn, right stick looks around and pressed looks behind, X other vehicle, Y view, Select back to the road
+export function gamepad(dt) {                                  // left stick steers, triggers are the pedals, A handbrake, B or left stick press horn, right stick looks around and pressed looks behind, X other vehicle, Y view, Select back to the road
   let p; try { p = [...navigator.getGamepads()].find(q => q?.connected); } catch {}                       // some pages may not use controllers
   const axis = i => { const a = p?.axes[i] || 0; return Math.abs(a) < .12 ? 0 : Math.sign(a) * ((Math.abs(a) - .12) / .88) ** 1.6; }, on = i => p?.buttons[i]?.pressed ? 1 : 0;
-  pad.steer = axis(0); pad.gas = p ? p.buttons[7].value - p.buttons[6].value : 0; pad.hand = on(0); pad.back = on(11); pad.horn = on(1) || on(10); if (!p) return;
+  pad.steer = axis(0); pad.fore = -axis(1); pad.gas = p ? p.buttons[7].value - p.buttons[6].value : 0; pad.hand = on(0); pad.back = on(11); pad.horn = on(1) || on(10); if (!p) return;
   for (const [i, what] of [[2, 'ride'], [3, 'view'], [8, 'road']]) { if (on(i) && !held[i]) pad.press?.(what); held[i] = on(i); }
   const x = axis(2), y = axis(3); if (x || y) gaze(x * 2.8 * dt, y * 1.7 * dt);
   const strong = Math.min(1, car.bump), weak = Math.min(1, car.slip * .4 + car.scrape * .6); buzz -= dt; if (buzz <= 0 && !still.matches && strong + weak > .12) { buzz = .1; p.vibrationActuator?.playEffect?.('dual-rumble', { duration: 120, strongMagnitude: strong, weakMagnitude: weak })?.catch?.(() => {}); }
@@ -193,14 +200,14 @@ export const VIEWS = ['Near', 'Normal', 'Far', 'Driver', 'High'], view = { mode:
 export const seat = (n = view.mode ? view.mode + 2 : view.step) => { if (n !== (view.mode ? view.mode + 2 : view.step)) { if (n > 2 || view.mode) { view.fresh = true; view.yaw = view.tilt = 0; } view.mode = Math.max(0, n - 2); if (n < 3) view.step = n; } return n; };       // the place in VIEWS, and how to take another
 export const gaze = (x, y) => { const [lo, hi] = [[-.5, 1.2], [-1.1, V.cam.dip > .2 ? .1 : .4], [-.9, .6]][view.mode]; view.yaw += x; view.tilt = clamp(view.tilt + y, lo, hi); view.idle = Math.min(0, view.idle); };       // turns the player's eyes, all the way round and up and down within limits; idle below 0: a finger or button is still down. On a saddle not so far down that the ends of the arms show
 const spring = () => ({ x: 0, v: 0 }), glide = (o, to, w, dt, now) => { if (now) { o.x = to; o.v = 0; } else { const e = Math.exp(-w * dt), q = o.x - to, c = o.v + w * q; o.x = to + (q + c * dt) * e; o.v = (o.v - w * c * dt) * e; } return o.x; };       // moves there without a jerk at either end, the same at any number of pictures a second
-const near2 = (x, z, R) => { const l = []; for (const list of [agents, ...parked.values()]) for (const g of list) if (g.kind.mass > 3000 && Math.abs(g.sx - x) < R && Math.abs(g.sz - z) < R) l.push(g); return l; };
+export const near2 = (x, z, R) => { const l = []; for (const list of [agents, ...parked.values()]) for (const g of list) if (g.kind.mass > 3000 && Math.abs(g.sx - x) < R && Math.abs(g.sz - z) < R) l.push(g); return l; };
 // how far a camera can go back from a spot in one direction, and how far it should: a house stops it, and it stays out from under the eaves of that house; a jeepney or a truck, which are higher than the camera, only push it. Beside a wall it may come as close to it as the vehicle itself
 let fenced = false; const garden = new Map(), house = (x, z) => {       // how far the next house is; the walls of plazas, yards and gates among the outlines of world.js are no houses, but the picture rises to look over them
   const q = wall(x, z, false), r = q.i < W.mapped ? null : W.solid[q.i]; if (!r) return q.d;
   if (!garden.has(q.i)) { let A = 0, L = 0; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) { A += r[j] * r[i + 1] - r[i] * r[j + 1]; L += Math.hypot(r[i] - r[j], r[i + 1] - r[j + 1]); } garden.set(q.i, Math.abs(A) / L < .6); }
   if (!garden.get(q.i)) return q.d; fenced ||= q.d < .35; return Math.max(q.d, 1);
 };
-function sight(x, z, a, full, tall) {
+export function sight(x, z, a, full, tall) {
   const s = -Math.sin(a), c = Math.cos(a), own = house(x, z), r = clamp(own - .1, .15, .35), near = clamp(own * .6, r, 1); let d = .4, over = 0, good = 0; fenced = false; while (d < 1.6 && house(x + s * d, z + c * d) < r) d += .2; while (d < full) { const q = house(x + s * d, z + c * d); if (q < r) break; if (q >= near) good = d; if (fenced) over ||= 1; d += Math.max(.25, q - r); }
   let soft = d < full ? Math.max(d - .9, Math.min(d, 1)) : full; if (house(x + s * soft, z + c * soft) < near) soft = Math.max(soft * .6, Math.min(soft, good)); for (const g of tall) { const S = Math.sin(g.sh), C = Math.cos(g.sh), X = x - g.sx, Z = z - g.sz; let t0 = 0, t1 = full; for (const [p, v, h] of [[X * S - Z * C, s * S - c * C, g.len / 2 + .3], [X * C + Z * S, s * C + c * S, g.kind.wide / 2 + .3]]) { const k = Math.abs(v) < 1e-6 ? 1e-6 : v, a = (-h - p) / k, b = (h - p) / k; t0 = Math.max(t0, Math.min(a, b)); t1 = Math.min(t1, Math.max(a, b)); } if (t0 > .8 && t1 - t0 > .5) soft = Math.min(soft, t0); }
   return [Math.min(d, full), soft, over];

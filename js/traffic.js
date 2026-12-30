@@ -75,7 +75,7 @@ export function clearTraffic() { while (agents.length) drop(agents[0]); }
 const idm = (v, v0, a, gap, dv) => { const s = 2 + Math.max(0, v * 1.1 + v * dv / (2 * Math.sqrt(a * 2))); return a * (1 - (v / v0) ** 4 - (s / Math.max(gap, .5)) ** 2); };
 const P = [0, 0, 0, 0], F = [0, 0, 0, 0];
 function step(dt, car) {
-  clock += dt; for (const l of new Set(agents.map(g => g.l))) l.cars.sort((a, b) => a.s - b.s); const S0 = Math.sin(car.h), C0 = Math.cos(car.h), me = car.size;
+  clock += dt; for (const l of new Set(agents.map(g => g.l))) l.cars.sort((a, b) => a.s - b.s); const S0 = Math.sin(car.h), C0 = Math.cos(car.h), all = car.left ? [car, car.left] : [car];       // on foot there are two to look out for: the walker, and what waits at the roadside
   for (const g of agents.slice()) {
     const l = g.l, left = l.L - g.s; let gap = 1e3, dv = 0; const f = l.cars[l.cars.indexOf(g) + 1], v0 = l.v0 * g.pace;
     if (f) { gap = f.s - g.s - (f.len + g.len) / 2; dv = g.v - f.v; } else if (g.nx?.cars[0]) { const q = g.nx.cars[0]; gap = left + q.s - (q.len + g.len) / 2; dv = g.v - q.v; }
@@ -90,16 +90,16 @@ function step(dt, car) {
       if (ok && g.wait < 6) for (const m of into.get(n)) if (m !== l && m.o.c < l.o.c) for (const q of m.cars) if ((m.L - q.s) / Math.max(q.v, 2) < 3.2) ok = false; if (Math.hypot(car.x - n.x, car.z - n.z) < 10 && Math.abs(car.speed) > .5) ok = false;
       if (ok && left < Math.max(6, g.v * 1.2 + 4)) { free(g); n.hold = g; g.hold = n; g.t = clock; } else if (!ok) ac = Math.min(ac, idm(g.v, v0, g.kind.acc, Math.max(left - g.len / 2 - (wide ? 10 : 4), .3), g.v));
     }
-    const sg = Math.sin(g.h), cg = Math.cos(g.h); if (Math.hypot(car.x - g.x, car.z - g.z) < 45) {                                                                // the player counts as the vehicle in front when standing in the path
-      let hit = 0; for (let q = g.len / 2; q < g.len / 2 + 7 + g.v * 2.6; q += 1.5) { pt(g, g.s + q, P, g.pass); const X = P[0] - car.x, Z = P[1] - car.z; if (Math.abs(X * S0 - Z * C0) < (me.front + me.back) / 2 + .2 + g.kind.wide * .5 && Math.abs(X * C0 + Z * S0) < me.half + .25 + g.kind.wide * .5) { hit = q; break; } }
-      if (hit) { ac = Math.min(ac, idm(g.v, v0, g.kind.acc, hit - g.len / 2 + .6, g.v - Math.max(0, car.speed * Math.cos(car.h - g.h)))); g.honk = g.v < .3 ? g.honk + dt : 0; } else g.honk = 0;
-      const w = g.kind.wide / 2, need = me.half + .4 + w, facing = Math.cos(car.h - g.h), side = (car.x - g.x) * cg + (car.z - g.z) * sg - g.out, right = Math.max(.01, side + need), over = need + .1 - side, left = l.o.one ? 0 : l.o.hw + l.off - w - .15;                       // a parked player is passed on the right if the street is that wide, else on the left when the other lane is clear
-      if (g.honk > (facing < 0 ? .8 : 3) && Math.abs(car.speed) < 1.5 && !g.pass) {      // side: where the player stands in its lane; right, over: how far it has to move over to get by there
+    const sg = Math.sin(g.h), cg = Math.cos(g.h); if (all.some(o => Math.hypot(o.x - g.x, o.z - g.z) < 45)) {                                                                // the player counts as the vehicle in front when standing in the path
+      let hit = 0, who = car; search: for (let q = g.len / 2; q < g.len / 2 + 7 + g.v * 2.6; q += car.foot ? .75 : 1.5) { pt(g, g.s + q, P, g.pass); for (const o of all) { const X = P[0] - o.x, Z = P[1] - o.z, S = Math.sin(o.h), C = Math.cos(o.h), me = o.size; if (Math.abs(X * S - Z * C) < (me.front + me.back) / 2 + .2 + g.kind.wide * .5 && Math.abs(X * C + Z * S) < me.half + .25 + g.kind.wide * .5) { hit = q; who = o; break search; } } } if (!hit && g.pass && car.left) who = car.left;
+      if (hit) { ac = Math.min(ac, idm(g.v, v0, g.kind.acc, hit - g.len / 2 + .6, g.v - Math.max(0, who.speed * Math.cos(who.h - g.h)))); g.honk = g.v < .3 ? g.honk + dt : 0; } else g.honk = 0;
+      const w = g.kind.wide / 2, facing = Math.cos(who.h - g.h), both = all.filter(o => Math.hypot(o.x - who.x, o.z - who.z) < 6).map(o => [(o.x - g.x) * cg + (o.z - g.z) * sg - g.out, o.size.half + .4 + w]), right = Math.max(.01, ...both.map(([side, need]) => side + need)), over = Math.max(...both.map(([side, need]) => need + .1 - side)), left = l.o.one ? 0 : l.o.hw + l.off - w - .15;                       // a parked player is passed on the right if the street is that wide, else on the left when the other lane is clear
+      if (g.honk > (facing < 0 ? .8 : 3) && Math.abs(who.speed) < 1.5 && !g.pass) {      // side: where the player stands in its lane; right, over: how far it has to move over to get by there
         if (l.o.hw - l.off - w + .25 > right) g.pass = -right; else if (left > over && over > 0 && !agents.some(q => { const X = q.x - g.x, Z = q.z - g.z, a = X * sg - Z * cg; return q !== g && a > -4 && a < 28 && Math.abs(X * cg + Z * sg) < 6 && (q.pass || Math.cos(q.h - g.h) < 0); })) g.pass = over; g.passed = 0;
         if (g.honk > 1.5 && facing < 0 && !g.back && g.s > 8) g.back = 5;                    // nose to nose: it rolls back a little first, as people do here
       }
       if (g.pass) { g.v = Math.min(g.v, 4); if ((g.passed += g.v * dt) > g.len + 17) g.pass = 0; }
-      const X1 = g.x - car.x, Z1 = g.z - car.z, a = X1 * S0 - Z1 * C0; if (a > 0 && a < 32 && Math.abs(X1 * C0 + Z1 * S0) < 4) { g.tail = facing > .6 && a < 13 && car.speed > g.v - 1 ? (g.tail || 0) + dt : 0; if (car.horn || g.tail > 2.5) g.room = 3; } else g.tail = 0;       // the horn, or a player who stays close behind: it makes room
+      const X1 = g.x - car.x, Z1 = g.z - car.z, a = X1 * S0 - Z1 * C0; if (a > 0 && a < 32 && Math.abs(X1 * C0 + Z1 * S0) < 4) { g.tail = !car.foot && facing > .6 && a < 13 && car.speed > g.v - 1 ? (g.tail || 0) + dt : 0; if (car.horn || g.tail > 2.5) g.room = 3; } else g.tail = 0;       // the horn, or a player who stays close behind: it makes room
     }
     else g.pass = 0;
     g.shut = false; let aside = g.room > 0 ? Math.min(1.1, Math.max(0, l.o.hw - l.off - g.kind.wide / 2)) : 0; if (g.room > 0) { g.room -= dt; if (!g.pass && g.v > 3.5 && Math.cos(car.h - g.h) > .6) ac = Math.min(ac, -.7); } for (const q of agents) {                                          // whoever is right in front counts too, whatever lane it is in
@@ -156,7 +156,7 @@ export function updateTraffic(dt, car, count) {
   near(count);
   if (Math.hypot(car.x - at[0], car.z - at[1]) > 90) fillTraffic(car, count); at = [car.x, car.z];   // the player was put somewhere else
   while (agents.length > count + 6) drop(agents.reduce((a, b) => Math.hypot(a.x - car.x, a.z - car.z) > Math.hypot(b.x - car.x, b.z - car.z) ? a : b));
-  if (agents.length < count) spawn(car, !clock); late = Math.min(late + dt, STEP * 3); while (late >= STEP) { late -= STEP; step(STEP, car); } const hard = touch(car), t = late / STEP; for (const l of parked.values()) for (const g of l) if (g.slides) slide(g, dt);
+  if (agents.length < count) spawn(car, !clock); late = Math.min(late + dt, STEP * 3); while (late >= STEP) { late -= STEP; step(STEP, car); } const hard = car.foot ? 0 : touch(car), t = late / STEP; for (const l of parked.values()) for (const g of l) if (g.slides) slide(g, dt);
   for (const g of agents) { g.sx = g.x0 + (g.x - g.x0) * t; g.sz = g.z0 + (g.z - g.z0) * t; g.sh = g.h0 + Math.atan2(Math.sin(g.h - g.h0), Math.cos(g.h - g.h0)) * t; g.y = g.y0 + (g.y1 - g.y0) * t; g.pitch = g.p0 + (g.p1 - g.p0) * t; }
   return hard;
 }

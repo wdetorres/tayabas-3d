@@ -50,7 +50,7 @@ const pole = (o, s) => o.c > 0 && o.c < 7 && o.paved ? poleAt(o, Math.round(s / 
 const crowd = (x, z, r) => { let n = 0; const B = W.bldB; for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) { const c = B.cell(x + i * 64, z + j * 64); if (c >= 0) n += B.start[c + 1] - B.start[c]; } return n; };
 const CLASS = [.03, .4, .7, .8, 1, 1, .45, .12];
 // nobody on wheels is close enough to matter for someone who needs a few seconds on the road
-function clear(x, z, car) { if (Math.hypot(car.x - x, car.z - z) < 9 + Math.abs(car.speed) * 4) return false; for (const g of agents) if (Math.hypot(g.x - x, g.z - z) < 7 + g.v * 3.5) return false; return true; }
+function clear(x, z, car) { if (!car.foot && Math.hypot(car.x - x, car.z - z) < 9 + Math.abs(car.speed) * 4) return false; for (const g of agents) if (Math.hypot(g.x - x, g.z - z) < 7 + g.v * 3.5) return false; return true; }
 
 const seen = (car, x, z) => [0, 10].some(b => { const X = car.x - Math.sin(car.h) * b, Z = car.z + Math.cos(car.h) * b, n = Math.ceil(Math.hypot(x - X, z - Z) / 5); for (let i = 1; i < n; i++) if (wall(X + (x - X) * i / n, Z + (z - Z) * i / n).d < 0) return false; return true; });   // no house between them and the jeepney, or the camera behind it
 
@@ -99,7 +99,7 @@ const E = { x: 0, z: 0, dx: 0, dz: 0, i: 0 };
 function plan(p, car) {                                     // a few times a second: where to put the feet next
   const g = surface(p.x, p.z, p.y + 1), f = surface(p.x + Math.sin(p.h) * .6, p.z - Math.cos(p.h) * .6, p.y + 1); p.gy = g; p.tilt = clamp((f - g) / .6, -.35, .35); p.went = 0;
   p.sx = p.sz = 0; const shy = q => { const x = p.x - q.x, z = p.z - q.z, d = Math.hypot(x, z), r = p.still ? .46 : q.still ? .8 : .68; if (d < r && d > .01) { p.sx += x / d * (r - d) * 3; p.sz += z / d * (r - d) * 3; } else if (!p.still && d < 2.4) { const s = Math.sin(p.h), c = -Math.cos(p.h), a = -(x * s + z * c), l = -x * -c - z * s; if (a > .3 && Math.abs(l) < .55 && q !== p.lead && q.lead !== p) { const k = (l > 0 ? -1 : 1) * (.55 - Math.abs(l)) * 1.4; p.sx += -c * k; p.sz += s * k; } } }, t = p.o && pole(p.o, p.s);
-  for (const q of people.list) if (q !== p) shy(q); if (t) shy(t);
+  for (const q of people.list) if (q !== p) shy(q); if (t) shy(t); if (self) shy(self);
   if (p.umb !== undefined) kit(p); if (p.post || p.alarm > 0) return;
   if (p.still) { p.wait -= .2; if (p.wait <= 0) { if (p.lead && p.lead.still) { p.wait = 1; return; } if (p.o) go(p); } return; }
   if (p.lead) { const l = p.lead, x = l.x + Math.sin(l.h) * 1.3, z = l.z - Math.cos(l.h) * 1.3; p.tuck = people.list.some(q => q !== p && q !== l && q.lead !== l && Math.hypot(q.x - x, q.z - z) < 1.8); if (p.lead.still && Math.hypot(p.lead.x - p.x, p.lead.z - p.z) < 1.5) rest(p, any(['stand', 'listen', 'talk']), 2); return; }
@@ -134,7 +134,7 @@ let HALF, FRONT, BACK, R0, R1;                              // the player's vehi
 function outline({ half, behind, ring }) { HALF = half + .52; [R0, R1] = ring; FRONT = R1 + 1.2; BACK = behind; }
 function dodge(p, dt, car) {
   const s = Math.sin(car.h), c = -Math.cos(car.h), X = p.x - car.x, Z = p.z - car.z, v = car.speed, a = X * s + Z * c, l = -X * c + Z * s;     // a: metres ahead of the vehicle, l: metres to its right
-  if (p.hop > 0) { const k = Math.exp(-.6 * dt); car.vx *= k; car.vz *= k; return true; } const near = Math.abs(a) < 34 && Math.abs(l) < 12, reach = Math.abs(v) * 1.2 + 1.2, dir = v < 0 ? -1 : 1;
+  if (p.hop > 0) { const k = Math.exp(-.6 * dt); car.vx *= k; car.vz *= k; return true; } const near = !car.foot && Math.abs(a) < 34 && Math.abs(l) < 12, reach = Math.abs(v) * 1.2 + 1.2, dir = v < 0 ? -1 : 1;
   const close = near && Math.abs(l) < HALF && a < FRONT + Math.max(0, v) * .28 && a > -BACK + Math.min(0, v) * .28; if (!close) p.slip = 0;
   if (p.slip && Math.abs(l) > .4) {                          // between the vehicle and a wall: along its side to the end of it, while it waits
     const k = 1.5 * dt, x0 = p.x, z0 = p.z, in0 = Math.max(deep(car, x0, z0), .02); p.alarm = .5; p.run = null; p.v = 0;
@@ -197,7 +197,7 @@ function guard(car, count) {                                 // only the closest
 // ---------- once per frame while driving. count: how many at most; fewer where fewer people live, at night and in the rain
 let sortAt = 0, n = 0, order = [[], [], []];
 export function updatePeople(dt, car, night, count) {
-  outline(car.size);
+  outline((car.left || car).size); if (!car.foot !== !self || self && self.shirt !== car.shirt) walker(car);
   clock += dt; const g = people.group; if (Math.hypot(car.x - g.position.x, car.z - g.position.z) > 400) { g.position.set(Math.round(car.x), Math.round(car.y), Math.round(car.z)); g.updateMatrixWorld(); }   // positions are drawn relative to a nearby point, so they do not shake far from the plaza
   if (clock >= sortAt || first) {
     sortAt = clock + .12; n = Math.round(count * clamp((crowd(car.x, car.z, 2) / 130) ** .9, .05, 1) * (1 - .86 * night) * (1 - .4 * AIR.uWet.value)); if (posts.length) guard(car, count);
@@ -208,12 +208,20 @@ export function updatePeople(dt, car, night, count) {
   if (people.list.length < n) arrive(car, false);                          // one try per frame, so no frame waits for it
   for (const p of people.list) {
     p.show = clamp(p.show + (p.gone ? -1.4 : 1.4) * dt, 0, 1); if (dodge(p, dt, car)) { if (p.hop > 0) hop(p, dt, car); else p.went = 0, p.gy = surface(p.x, p.z, p.y + 1); } else { p.think -= dt; if (p.think <= 0) { p.think += .2; if (p.think < 0) p.think = .2; plan(p, car); } if (p.alarm > 0) calm(p, dt, car); else step(p, dt, car); }
-    if (p.far < 12) apart(p, car); pose(p, dt, car, p.far ?? 50);
+    if (!car.foot) { if (p.far < 12) apart(p, car); } else if (Math.hypot(p.x - car.left.x, p.z - car.left.z) < 5) apart(p, car.left); pose(p, dt, car, p.far ?? 50);
   }
-  if (aboard) sidecar(car); show(...order);
+  if (aboard) sidecar(car); if (self) onFoot(dt, car); show(...order);
 }
 // somebody in the sidecar of the player: rider(look), or rider(null) to let them out
 let aboard = null; export function rider(look) { if (aboard) { free.push(aboard.w); aboard = null; } if (!look) return; if (!free.length && people.list.length) leave(people.list.find(p => !p.post) || people.list[0]); const p = person(car0.x, car0.z, 0, LOOKS.findIndex(l => l.id === look)); if (!p) return; people.list.splice(people.list.indexOf(p), 1); aboard = p; }
+// the player on foot: in the shirt that was bought, always the same person
+let self = null; function walker(car) {
+  if (self) { free.push(self.w); self = null; } if (!car.foot) return; if (!free.length && people.list.length) leave(people.list.find(p => !p.post) || people.list[0]); const s0 = seed; seed = 7; const p = person(car.x, car.z, car.h, LOOKS.findIndex(l => l.id === 'cap')); seed = s0; if (!p) return; people.list.splice(people.list.indexOf(p), 1);
+  p.d.top = lin(car.shirt || '#d8601a'); p.d.pattern = 0; p.umb = p.bag = false; p.has = -1; p.shirt = car.shirt; p.shade = 1; p.style.stoop = 0; p.style.carry = 0; p.size = 1; p.girth = 1; dress(p.w, { ...p.d, has: 0 }); p.show = 1; self = p;
+}
+function onFoot(dt, car) {
+  const p = self; p.x = car.x; p.z = car.z; p.h = car.h; p.gy = car.y; p.went = 0; p.v = p.pacing = car.speed; p.run = car.speed > 2.6; p.still = car.eating > 0; p.kind = 'eat'; if (car.eating > 0) car.eating -= dt; p.show = clamp(p.show + (car.ghost ? -6 : 6) * dt, 0, 1); pose(p, dt, car, 50); order[0].includes(p.w) || order[0].push(p.w);
+}
 const car0 = { x: 0, z: 0 }; function sidecar(car) {
   if (car.ride !== 'tricycle') return; const p = aboard, s = Math.sin(car.h), c = Math.cos(car.h), g = people.group.position; idle(p.q, 'sit', clock, p.style);
   bend(p.w, p.look, p.q, car.x + c * SEAT[0] - s * SEAT[1] - g.x, car.y + SEAT[2] - g.y, car.z + s * SEAT[0] + c * SEAT[1] - g.z, car.h, p.size, p.girth); order[0].includes(p.w) || order[0].push(p.w);
