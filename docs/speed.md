@@ -1,6 +1,6 @@
 # Speed on weak devices
 
-Measured in December 2026, before and after the work on the branch `fast-everywhere`. Every cell reads "before → after".
+Measured in December 2026, with the passenger game in both versions: without and with the work on the branch `fast-everywhere`. Every cell reads "before → after".
 
 ## How it was measured
 
@@ -19,16 +19,16 @@ The versions are `q=high`, `med`, `low` and `light`. `js/device.js` chooses one 
 
 | Version, processor | First picture, s | Can drive, s | Longest freeze, s | All freezes, s | Download, kB |
 |---|---|---|---|---|---|
-| low, 4x | 25.2 → 22.3 | 27.2 → 24 | 3.8 → 0.5 | 5.7 → 4.6 | 4142 → 3153 |
-| low, 6x | 30.6 → 24.5 | 33.3 → 26.6 | 7.8 → 0.9 | 10.8 → 6.4 | 4142 → 3153 |
-| light, 4x | 24.8 → 22.2 | 26.8 → 24.1 | 3.6 → 0.5 | 5.1 → 4.4 | 4142 → 3153 |
-| light, 6x | 27 → 23.2 | 29.3 → 25.1 | 5.0 → 0.6 | 7.3 → 5.3 | 4142 → 3153 |
-| med, 4x | 25.6 → 23.1 | 28.4 → 25.7 | 4.1 → 0.5 | 6.2 → 5.6 | 4142 → 3157 |
-| med, 6x | 28.2 → 25 | 32 → 28.3 | 6.0 → 0.6 | 8.9 → 7.2 | 4142 → 3153 |
+| low, 4x | 26.8 → 24 | 29.5 → 26 | 4.9 → 0.6 | 7.0 → 5.6 | 4138 → 3157 |
+| low, 6x | 28.7 → 24.4 | 32.5 → 26.8 | 6.2 → 0.7 | 9.3 → 6.0 | 4146 → 3157 |
+| light, 4x | 24.7 → 21.3 | 26.8 → 23.3 | 3.4 → 0.5 | 5.1 → 3.7 | 4151 → 3157 |
+| light, 6x | 30.6 → 23.6 | 33.1 → 25.6 | 7.6 → 0.7 | 10.9 → 5.5 | 4146 → 3157 |
+| med, 4x | 25.2 → 21.8 | 27.9 → 24.1 | 3.8 → 0.4 | 5.8 → 4.9 | 4151 → 3157 |
+| med, 6x | 27.7 → 24.3 | 31.5 → 27.6 | 5.5 → 0.7 | 8.5 → 7.0 | 4146 → 3157 |
 
 - The first words show after 1 second in every run, before and after.
 - 107 requests before, 108 to 114 after. All versions but `light` fetch the finer ground picture (1.1 MB) once the town is on the screen. The table does not count it.
-- Single runs move by about a second. The row "light, 6x" was measured twice; it shows the second, undisturbed pair.
+- Single runs move by about a second. Both versions ran in turn, one browser at a time.
 
 ## In the town
 
@@ -36,42 +36,42 @@ Frame time is typical / worst 5 %. Times in ms, triangles in thousands, pixels i
 
 | Version, processor, place | Frame | Script | Draws | Triangles | Pixels | Textures | Buffers | Script memory |
 |---|---|---|---|---|---|---|---|---|
-| low, 4x, plaza | 16.7/16.8 → 16.7/16.8 | 6.6 → 6.3 | 171 → 155 | 902 → 688 | 1.07 → 1.07 | 125 → 127 | 103 → 82 | 411 → 315 |
-| low, 4x, driving | 16.7/16.7 → 16.7/16.8 | 11.3 → 8.1 | 172 → 155 | 880 → 664 | 1.07 → 1.07 | 125 → 127 | 114 → 93 | 418 → 323 |
-| low, 4x, market | 16.7/16.8 → 16.7/16.7 | 7.4 → 9.3 | 183 → 159 | 945 → 726 | 1.07 → 1.07 | 125 → 127 | 119 → 94 | 397 → 312 |
-| low, 4x, flying to the map | 16.7/16.8 → 16.7/16.8 | 4.3 → 5.2 | 307 → 292 | 621 → 541 | 1.07 → 1.07 | 125 → 127 | 125 → 91 | 401 → 290 |
-| low, 4x, map | 16.7/16.7 → 16.7/16.8 | 4.4 → 4.1 | 231 → 231 | 300 → 300 | 1.07 → 1.07 | 125 → 127 | 124 → 91 | 400 → 289 |
-| low, 6x, plaza | 16.7/16.7 → 16.7/16.7 | 11.8 → 11.7 | 169 → 154 | 897 → 684 | 1.07 → 1.07 | 125 → 127 | 100 → 80 | 398 → 302 |
-| low, 6x, driving | 16.7/33.4 → 16.7/33.3 | 16.2 → 16 | 170 → 153 | 874 → 675 | 1.07 → 1.07 | 125 → 127 | 112 → 91 | 407 → 311 |
-| low, 6x, market | 16.7/33.3 → 16.7/16.8 | 15.1 → 9.5 | 183 → 159 | 942 → 727 | 0.72 → 1.07 | 125 → 127 | 117 → 93 | 397 → 312 |
-| low, 6x, flying to the map | 16.7/33.3 → 16.7/33.3 | 6.8 → 5.4 | 308 → 297 | 621 → 561 | 0.72 → 1.07 | 125 → 127 | 124 → 90 | 399 → 288 |
-| low, 6x, map | 16.7/16.7 → 16.7/16.7 | 6.9 → 5.2 | 232 → 231 | 301 → 300 | 0.72 → 1.07 | 125 → 127 | 124 → 90 | 398 → 287 |
-| light, 4x, plaza | 16.7/16.8 → 16.7/16.8 | 7.7 → 7.6 | 162 → 141 | 899 → 676 | 0.75 → 0.75 | 80 → 84 | 103 → 81 | 398 → 310 |
-| light, 4x, driving | 16.7/33.3 → 16.7/16.8 | 11.5 → 10.4 | 163 → 142 | 876 → 647 | 0.75 → 0.75 | 80 → 84 | 114 → 92 | 406 → 319 |
-| light, 4x, market | 16.7/16.7 → 16.7/16.7 | 6.2 → 6.9 | 170 → 147 | 917 → 704 | 0.75 → 0.75 | 80 → 84 | 117 → 92 | 395 → 309 |
-| light, 4x, flying to the map | 16.7/16.8 → 16.7/16.8 | 4.2 → 3.2 | 327 → 237 | 571 → 493 | 0.75 → 0.75 | 80 → 84 | 124 → 90 | 396 → 286 |
-| light, 4x, map | 16.7/16.7 → 16.7/16.8 | 3.5 → 3.5 | 232 → 231 | 301 → 300 | 0.75 → 0.75 | 80 → 84 | 124 → 89 | 396 → 284 |
-| light, 6x, plaza | 16.7/16.8 → 16.7/16.7 | 9 → 7.7 | 160 → 141 | 893 → 676 | 0.75 → 0.75 | 80 → 84 | 102 → 80 | 395 → 298 |
-| light, 6x, driving | 16.7/33.4 → 16.7/33.3 | 16.3 → 14.3 | 164 → 141 | 869 → 660 | 0.75 → 0.75 | 80 → 84 | 114 → 91 | 403 → 308 |
-| light, 6x, market | 16.7/16.8 → 16.7/16.8 | 8.1 → 13.5 | 174 → 148 | 930 → 701 | 0.75 → 0.75 | 80 → 84 | 118 → 92 | 394 → 310 |
-| light, 6x, flying to the map | 16.7/33.3 → 16.7/33.3 | 5.2 → 7.1 | 376 → 281 | 663 → 552 | 0.75 → 0.75 | 80 → 84 | 124 → 89 | 395 → 284 |
-| light, 6x, map | 16.7/16.7 → 16.7/16.7 | 5.1 → 7.8 | 231 → 231 | 300 → 300 | 0.75 → 0.75 | 80 → 84 | 123 → 88 | 394 → 282 |
-| med, 4x, plaza | 16.7/16.8 → 16.7/16.8 | 15.5 → 13.7 | - | - | 1.07 → 1.07 | 420 → 420 | 143 → 128 | 544 → 519 |
-| med, 4x, driving | 16.7/33.4 → 16.7/33.3 | 17.4 → 15.7 | - | - | 1.07 → 1.07 | 420 → 420 | 165 → 150 | 549 → 525 |
-| med, 4x, market | 16.7/33.4 → 16.7/16.7 | 20.2 → 10.7 | - | - | 1.07 → 1.07 | 420 → 420 | 166 → 152 | 528 → 504 |
-| med, 4x, flying to the map | 16.7/33.2 → 16.7/33.3 | 4.5 → 5.4 | - | - | 0.72 → 1.07 | 398 → 420 | 156 → 143 | 474 → 451 |
-| med, 4x, map | 16.7/16.7 → 16.7/16.8 | 4.6 → 4.5 | - | - | 0.72 → 1.07 | 398 → 420 | 156 → 143 | 474 → 450 |
-| med, 6x, plaza | 16.8/33.4 → 16.7/33.4 | 23.1 → 22.6 | - | - | 0.72 → 1.07 | 398 → 420 | 134 → 121 | 543 → 519 |
-| med, 6x, driving | 33.4/66.7 → 33.4/66.7 | 36.2 → 35.3 | - | - | 1.07 → 1.07 | 420 → 420 | 157 → 142 | 547 → 524 |
-| med, 6x, market | 16.7/33.4 → 16.7/33.4 | 19.3 → 19.4 | - | - | 1.07 → 0.72 | 420 → 398 | 162 → 148 | 525 → 501 |
-| med, 6x, flying to the map | 16.7/33.3 → 16.7/33.3 | 7.1 → 7.1 | - | - | 1.07 → 0.72 | 420 → 398 | 155 → 141 | 472 → 448 |
-| med, 6x, map | 16.7/16.7 → 16.7/16.8 | 7.3 → 7.1 | - | - | 1.07 → 0.72 | 420 → 398 | 155 → 141 | 472 → 448 |
+| low, 4x, plaza | 16.7/16.8 → 16.7/16.8 | 5.3 → 4.6 | 171 → 155 | 902 → 688 | 1.07 → 1.07 | 125 → 127 | 103 → 81 | 411 → 313 |
+| low, 4x, driving | 16.7/16.7 → 16.7/16.7 | 6 → 5.3 | 170 → 155 | 878 → 664 | 1.07 → 1.07 | 125 → 127 | 113 → 92 | 419 → 321 |
+| low, 4x, market | 16.7/16.7 → 16.7/16.8 | 6.8 → 4.4 | 183 → 160 | 947 → 724 | 1.07 → 1.07 | 125 → 127 | 119 → 94 | 397 → 311 |
+| low, 4x, flying to the map | 16.7/16.7 → 16.7/16.7 | 2.3 → 2.4 | 253 → 276 | 524 → 493 | 1.07 → 1.07 | 125 → 127 | 126 → 91 | 403 → 290 |
+| low, 4x, map | 16.7/16.7 → 16.7/16.8 | 2.3 → 2 | 231 → 232 | 300 → 301 | 1.07 → 1.07 | 125 → 127 | 126 → 91 | 402 → 290 |
+| low, 6x, plaza | 16.7/16.7 → 16.7/16.8 | 9.2 → 9 | 169 → 155 | 898 → 687 | 1.07 → 1.07 | 125 → 127 | 101 → 80 | 398 → 300 |
+| low, 6x, driving | 16.7/16.8 → 16.7/16.8 | 8.4 → 11.3 | 171 → 153 | 867 → 673 | 1.07 → 1.07 | 125 → 127 | 111 → 90 | 406 → 309 |
+| low, 6x, market | 16.7/16.7 → 16.7/16.8 | 8 → 8.8 | 182 → 159 | 944 → 724 | 1.07 → 1.07 | 125 → 127 | 118 → 93 | 397 → 311 |
+| low, 6x, flying to the map | 16.7/33.3 → 16.7/33.3 | 5.2 → 3.7 | 309 → 292 | 621 → 541 | 1.07 → 1.07 | 125 → 127 | 124 → 90 | 400 → 289 |
+| low, 6x, map | 16.7/16.7 → 16.7/16.7 | 5.4 → 4 | 231 → 231 | 300 → 300 | 1.07 → 1.07 | 125 → 127 | 124 → 90 | 398 → 288 |
+| light, 4x, plaza | 16.7/16.7 → 16.7/16.7 | 6.5 → 5.8 | 162 → 141 | 897 → 675 | 0.75 → 0.75 | 80 → 84 | 102 → 80 | 407 → 300 |
+| light, 4x, driving | 16.7/16.7 → 16.7/16.8 | 7.4 → 6.2 | 164 → 141 | 875 → 659 | 0.75 → 0.75 | 80 → 84 | 112 → 91 | 414 → 309 |
+| light, 4x, market | 16.7/16.7 → 16.7/16.8 | 8.4 → 5.5 | 170 → 147 | 913 → 707 | 0.75 → 0.75 | 80 → 84 | 117 → 92 | 396 → 308 |
+| light, 4x, flying to the map | 16.7/16.8 → 16.7/16.8 | 5.6 → 3.1 | 256 → 288 | 526 → 575 | 0.75 → 0.75 | 80 → 84 | 124 → 90 | 397 → 286 |
+| light, 4x, map | 16.7/16.7 → 16.7/16.8 | 6.1 → 3.3 | 232 → 232 | 301 → 301 | 0.75 → 0.75 | 80 → 84 | 123 → 89 | 396 → 285 |
+| light, 6x, plaza | 16.7/16.8 → 16.7/16.7 | 9.6 → 6.8 | 160 → 141 | 893 → 676 | 0.75 → 0.75 | 80 → 84 | 101 → 79 | 395 → 297 |
+| light, 6x, driving | 16.7/16.8 → 16.7/16.8 | 11.5 → 8.4 | 164 → 141 | 870 → 652 | 0.75 → 0.75 | 80 → 84 | 112 → 90 | 402 → 305 |
+| light, 6x, market | 16.7/16.7 → 16.7/16.7 | 7.8 → 6.7 | 174 → 148 | 922 → 708 | 0.75 → 0.75 | 80 → 84 | 116 → 91 | 394 → 308 |
+| light, 6x, flying to the map | 16.7/16.8 → 16.7/16.8 | 3.8 → 2.8 | 290 → 232 | 599 → 449 | 0.75 → 0.75 | 80 → 84 | 124 → 89 | 396 → 284 |
+| light, 6x, map | 16.7/16.8 → 16.7/16.7 | 4 → 3.3 | 231 → 232 | 300 → 301 | 0.75 → 0.75 | 80 → 84 | 123 → 88 | 394 → 283 |
+| med, 4x, plaza | 16.7/16.7 → 16.7/16.7 | 10.1 → 10.6 | - | - | 1.07 → 1.07 | 420 → 420 | 135 → 124 | 545 → 520 |
+| med, 4x, driving | 16.7/16.8 → 16.7/16.8 | 11.7 → 12.4 | - | - | 1.07 → 1.07 | 420 → 420 | 156 → 145 | 550 → 524 |
+| med, 4x, market | 16.7/16.7 → 16.7/16.8 | 8.8 → 9.2 | - | - | 1.07 → 1.07 | 420 → 420 | 163 → 152 | 529 → 504 |
+| med, 4x, flying to the map | 16.7/16.8 → 16.7/16.8 | 3.1 → 3.6 | - | - | 1.07 → 1.07 | 420 → 420 | 157 → 142 | 474 → 451 |
+| med, 4x, map | 16.7/16.7 → 16.7/16.8 | 3.1 → 3.7 | - | - | 1.07 → 1.07 | 420 → 420 | 157 → 142 | 474 → 450 |
+| med, 6x, plaza | 16.7/33.3 → 16.7/33.3 | 16.6 → 15.9 | - | - | 1.07 → 0.72 | 420 → 398 | 135 → 120 | 543 → 521 |
+| med, 6x, driving | 16.7/33.4 → 16.7/33.4 | 22.3 → 21.3 | - | - | 1.07 → 0.72 | 420 → 398 | 156 → 142 | 547 → 526 |
+| med, 6x, market | 16.7/16.8 → 16.7/16.8 | 13.6 → 14.2 | - | - | 0.72 → 0.72 | 398 → 398 | 162 → 148 | 524 → 503 |
+| med, 6x, flying to the map | 16.7/33.3 → 16.7/33.3 | 4.3 → 4.4 | - | - | 0.72 → 0.72 | 398 → 398 | 155 → 140 | 472 → 449 |
+| med, 6x, map | 16.7/16.7 → 16.7/16.8 | 4.9 → 4.4 | - | - | 0.72 → 0.72 | 398 → 398 | 155 → 140 | 472 → 448 |
 
-- The script time of a frame is about the same as before; single runs differ by some ms both ways. The gain in the town is memory and triangles. "med, 6x" was measured again with both versions side by side, so both show more load.
+- The script time of a frame is about the same as before; single runs differ by some ms both ways. The gain in the town is memory and triangles.
 - `med` draws through extra passes, where the counter sees only the last one. So its draws and triangles are left out.
 - Where pixels differ between before and after, the page had changed the sharpness by itself during the run.
 - Each pixel is painted about 1.5 times in the street (`low`) and once on the map.
-- `high` at 1366 x 768 on the Mac: same frame times and same picture, longest freeze while loading 1.1 → 0.2 s.
+- `high` at 1366 x 768 on the Mac, connection not slowed, one run each: same frame times and same picture; longest freeze while loading 1.0 → 0.2 s, but the first picture came at 2.2 s instead of 1.8 s, because the building pauses in between.
 
 ## What changed
 
@@ -94,5 +94,4 @@ Frame time is typical / worst 5 %. Times in ms, triangles in thousands, pixels i
 
 - iOS 16.3 and older, and Chrome before 89, cannot load the modules. They get a text that says so. This includes the iPhone 7 and older.
 - Safari hides which iPhone it is. An old one starts at `low` and is only recognised by slow frames or by a closed page.
-- With text twice as large on a 360 px screen, the direction words beside the small map run up to 44 px past the right edge. The arrow stays whole.
 - About 1 MB of landmark code and 1.6 MB of data load before the first picture.
