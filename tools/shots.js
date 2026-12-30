@@ -219,7 +219,7 @@ Object.assign(VIEWS, {
 export async function ready() { for (let i = 0; i < 400; i++) { const m = main.inside(); if (m.renderer && m.controls && !document.getElementById('loader')) { m.enter(); return true; } await wait(150); } throw new Error('the map did not finish loading'); }
 export async function go(name, opt = {}) {
   await ready(); const v = typeof name === 'string' ? VIEWS[name] : name, m = main.inside();
-  if (m.hold) m.hold(null); drive.choose(opt.ride || 'tricycle'); const near = drive.car.ride === 'jeepney' ? 1 : .6; if (m.day) { m.day(opt.day || v.day || 'afternoon'); if (v.sun && !opt.day) m.day({ el: v.sun[0], az: v.sun[1] }); }
+  if (m.hold) m.hold(null); drive.choose(opt.ride || 'tricycle'); const near = drive.car.ride === 'jeepney' ? 1 : .6; if (m.day) { m.day(opt.day || v.day || 'afternoon'); if (v.sun && !opt.day) m.day({ el: v.sun[0], az: v.sun[1], gain: 1, fill: 1 }); }
   if (v.drive) { const [x, z, h] = v.drive; if (document.getElementById('map-ui').hidden) drive.place(x, z, h); else m.startDrive(x, z, null, h); drive.view.mode = opt.cam || 0; drive.view.fresh = true; }
   else { if (!document.getElementById('drive-ui').hidden) m.leaveDrive(); m.setPose(v.map); m.controls.update(); }
   let calm = 0; const t0 = performance.now(); while (calm < 40 && performance.now() - t0 < 25000) { await frame(); m.controls.dispatchEvent({ type: 'change' }); calm = performance.now() - t0 < 1500 || (m.busy && m.busy()) ? 0 : calm + 1; }
