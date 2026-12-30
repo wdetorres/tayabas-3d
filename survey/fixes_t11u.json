@@ -1,0 +1,297 @@
+{
+ "-562.7,381.2": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside it"
+ },
+ "footprints": [
+  {
+   "where": "added in fixes_t11u",
+   "what": "wall",
+   "poly": [
+    [
+     -430.24,
+     471.21
+    ],
+    [
+     -435.35,
+     477.66
+    ],
+    [
+     -435.58,
+     477.47
+    ],
+    [
+     -430.48,
+     471.02
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "block",
+     "color": "#a09d92"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      1.9
+     ],
+     "m": [
+      "block #a09d92"
+     ],
+     "t": "#8f8b83",
+     "roof": "none",
+     "age": 0.55,
+     "k": "wall",
+     "w": {
+      "f": [
+       ""
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 8.222530024268716,
+    "roof": {
+     "form": "none",
+     "color": "#888888",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "where": "added in fixes_t11u",
+   "what": "wall",
+   "poly": [
+    [
+     -668.21,
+     553.68
+    ],
+    [
+     -674.39,
+     553.75
+    ],
+    [
+     -674.39,
+     553.45
+    ],
+    [
+     -668.21,
+     553.38
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "block",
+     "color": "#a5a29a"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      2.2
+     ],
+     "m": [
+      "block #a5a29a"
+     ],
+     "t": "#8f8b83",
+     "roof": "none",
+     "age": 0.55,
+     "k": "wall",
+     "w": {
+      "f": [
+       ""
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 6.181423784210115,
+    "roof": {
+     "form": "none",
+     "color": "#888888",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "where": "added in fixes_t11u",
+   "what": "house",
+   "poly": [
+    [
+     -612.8,
+     895.84
+    ],
+    [
+     -610.37,
+     889.81
+    ],
+    [
+     -608.14,
+     890.71
+    ],
+    [
+     -610.58,
+     896.73
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "boards",
+     "color": "#7a6a5a"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      2.3
+     ],
+     "m": [
+      "boards #7a6a5a"
+     ],
+     "t": "#8f8b83",
+     "roof": "shed #2f5fc0 8 .6",
+     "age": 0.55,
+     "k": "shop",
+     "w": {
+      "f": [
+       "open 4 96 .9 2.1 d150"
+      ]
+     },
+     "x": [
+      "skirt f 1.9 1.2 .3 #c8402c"
+     ],
+     "y": []
+    },
+    "wide": 6.499999999999942,
+    "roof": {
+     "form": "shed",
+     "color": "#2f5fc0",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "where": "added in fixes_t11u",
+   "what": "house",
+   "poly": [
+    [
+     -478.71,
+     424.91
+    ],
+    [
+     -482.88,
+     421.8
+    ],
+    [
+     -481.08,
+     419.4
+    ],
+    [
+     -476.91,
+     422.51
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#eceadf"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #eceadf"
+     ],
+     "t": "#8f8b83",
+     "roof": "deck #dedbd2",
+     "age": 0.55,
+     "k": "closed",
+     "w": {
+      "f": [
+       ""
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 5.2,
+    "roof": {
+     "form": "deck",
+     "color": "#dedbd2",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "where": "added in fixes_t11u",
+   "what": "house",
+   "poly": [
+    [
+     -553.09,
+     388.51
+    ],
+    [
+     -557.51,
+     387.25
+    ],
+    [
+     -555.59,
+     380.52
+    ],
+    [
+     -551.16,
+     381.78
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e9e7df"
+    },
+    "part": {
+     "at": "f1",
+     "h": [
+      3.7
+     ],
+     "m": [
+      "plaster #e9e7df"
+     ],
+     "t": "#8f8b83",
+     "roof": "parapet #dedbd2",
+     "age": 0.55,
+     "k": "closed",
+     "w": {
+      "f": [
+       "grid 18 88 .9 3 #d8d2c0"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 4.6,
+    "roof": {
+     "form": "parapet",
+     "color": "#dedbd2",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}
