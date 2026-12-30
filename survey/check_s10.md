@@ -119,7 +119,7 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 | no name (2520) | -84,-132 to -111,-157 | 37 | 0 | May 2024 | nothing big | matches; looked at again |
 | no name (2553) | -42,18 to -11,-25 | 133 | 0 | from P. Silang Street, May 2024 | nothing | matches; paths in the plaza have no Street View; looked at again |
 | no name (2556) | 436,362 to 510,272 | 116 | 0 | none | - | no Street View on this street |
-| no name (2622) | 353,-183 to 344,-166 | 19 | 0 | May 2024 | 20524 blue-green sheet wall, really white boards over grey; 20411 plain front, really a stone balcony; walls at 20518 and 20520 missing | fixed (t10d); second look: 4 houses corrected (t10u); looked at again |
+| no name (2622) | 353,-183 to 344,-166 | 19 | 0 | May 2024 | 20524 blue-green sheet wall, really white boards over grey; 20411 plain front, really a stone balcony; walls at 20518 and 20520 missing | fixed (t10d); second look: 4 houses corrected (t10u); third look: 20428 corrected (t10v); looked at again |
 | no name (2653) | 477,129 to 468,132 | 10 | 0 | May 2024 | nothing big | matches; looked at again |
 | Trece de Agosto Street (2687) | -72,-356 to -8,-339 | 67 | 0 | - | - | no Street View |
 | no name (2750) | -43,-345 to -56,-318 | 31 | 0 | satellite | roof colours | satellite only, corrected |
@@ -146,7 +146,7 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 | no name (1098) | -466,667 to -394,764 | 121 | 0 | Jun 2016 to 2024 | generic houses, missing walls and thickets | fixed (t10g); second look: 2 houses corrected (t10t); looked at again |
 | no name (1101) | -414,737 to -396,699 | 42 | 0 | Jun 2016 to 2024 | generic houses, missing walls and thickets | fixed (t10g); looked at again |
 | no name (1104) | -307,458 to -405,530 | 136 | 0 | 2016 to 2024 | nothing obvious | ok; second look: 1 house corrected (t10t); looked at again |
-| no name (1112) | -266,467 to -249,545 | 112 | 0 | 2016 to 2024 | nothing obvious | ok; second look: 2 houses corrected (t10u); looked at again |
+| no name (1112) | -266,467 to -249,545 | 112 | 0 | 2016 to 2024 | nothing obvious | ok; second look: 2 houses corrected (t10u); third look: 18257 corrected (t10v); looked at again |
 | no name (1173) | -715,760 to -700,842 | 114 | 0 | satellite | seven houses on the lawn of the memorial park that do not exist | satellite only, fixed (t10i) |
 | no name (1174) | -819,754 to -819,754 | 197 | 0 | satellite | seven houses on the lawn of the memorial park that do not exist | satellite only, fixed (t10i) |
 | Tayabas Bypass Road (1299) | -695,662 to -902,531 | 246 | 0 | May 2024 | concrete block of three storeys, white chapel and food stalls drawn as plain houses | fixed (t10h); second look: 1 house corrected (t10t); looked at again |
@@ -206,7 +206,7 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 | no name (266) | 1525,606 to 1597,603 | 102 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | no name (270) | 1396,621 to 1428,572 | 58 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | Blue Mist Street (276) | 1560,510 to 1473,738 | 244 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
-| no name (836) | 714,231 to 626,343 | 142 | 0 | 2024-05 | as surveyed; back houses filled | ok; looked at again |
+| no name (836) | 714,231 to 626,343 | 142 | 0 | 2024-05 | as surveyed; back houses filled | ok; third look: 23171 corrected (t10v); looked at again |
 | Apitong Street (837) | 493,-171 to 632,-61 | 177 | 0 | 2024-05 | as surveyed; single undescribed back houses filled | ok; second look: 4 houses corrected (t10t); looked at again |
 | no name (839) | 605,-27 to 477,129 | 203 | 0 | 2024-05 | as surveyed; back houses filled | ok; second look: 1 house corrected (t10t); looked at again |
 | no name (840) | 649,360 to 672,203 | 201 | 0 | May 2024 | corner house 23247 orange, really white with grilles; fence and hedge on the corner missing | fixed (t10s); looked at again |
