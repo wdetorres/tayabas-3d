@@ -1,0 +1,740 @@
+{
+ "20983": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c8a848"
+  },
+  "front": [
+   {
+    "face": "street",
+    "floor": 1,
+    "items": []
+   }
+  ],
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     3
+    ],
+    "m": [
+     "plaster #c8a848"
+    ],
+    "t": "#8f8b83",
+    "roof": "shed #8a4a3c 8 .8",
+    "age": 0.55,
+    "k": "open",
+    "w": {
+     "f": [
+      "open 3 97 0 2.4 d350; stall 8 30 0 1 d60; stall 60 88 0 .8 d120"
+     ]
+    },
+    "x": [
+     "skirt f 2.5 2 .3 #2a5ac0"
+    ],
+    "y": []
+   }
+  ]
+ },
+ "18112": {
+  "floors": 2,
+  "lower": {
+   "mat": "boards",
+   "color": "#6a5c50"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3,
+     2.8
+    ],
+    "m": [
+     "boards #6a5c50",
+     "boards #6f6154"
+    ],
+    "t": "#4a4038",
+    "roof": "hip #7f7b75 22 1",
+    "age": 0.9,
+    "state": "",
+    "w": {
+     "f": [
+      "leaf 5 21 0 2.1 l2 #4a3529; pane 30 54 .9 2.15 l3 r2 #554433 + iron #333333; pane 64 92 .9 2.15 l3 r2 #554433 + iron #333333",
+      "shell 4 30 .85 2.15 l4 #5a4c40; shell 36 64 .5 2.15 l4 #5a4c40; shell 70 96 .85 2.15 l4 #5a4c40"
+     ],
+     "r": [
+      "pane 20 44 .9 2.15 l3 #554433 + iron #333333",
+      "shell 10 40 .85 2.15 l4 #5a4c40; shell 55 85 .85 2.15 l4 #5a4c40"
+     ]
+    },
+    "x": [
+     "skirt f 3 1.2 .4 #8a4a3a"
+    ],
+    "n": "",
+    "base": "",
+    "so": "",
+    "par": 0,
+    "out": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "in": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "y": [
+     "f 1.1 | iron 0 44 0 1.5 #8a8c8a mesh",
+     "f .5 | plant 2 96 0 n7"
+    ]
+   }
+  ]
+ },
+ "22051": {
+  "floors": 1,
+  "lower": {
+   "mat": "sheet",
+   "color": "#dcb92e"
+  },
+  "front": [
+   {
+    "face": "street",
+    "floor": 1,
+    "items": []
+   }
+  ],
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     3
+    ],
+    "m": [
+     "sheet #dcb92e"
+    ],
+    "t": "#8f8b83",
+    "roof": "shed #26365a 8 .8",
+    "age": 0.55,
+    "k": "shop",
+    "w": {
+     "f": [
+      "fold 2 28 0 2.3 #c9a420; band 0 100 2.35 3 #26365a; sign 36 54 .9 2.1 #e8e8e4"
+     ]
+    },
+    "x": [],
+    "y": []
+   }
+  ]
+ },
+ "22030": {
+  "floors": 3,
+  "lower": {
+   "mat": "tiles",
+   "color": "#8a5a48"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f0",
+    "in": [
+     1.4
+    ],
+    "h": [
+     3.3,
+     2.8,
+     2.8
+    ],
+    "m": [
+     "tiles #8a5a48",
+     "plaster #e6e4dc"
+    ],
+    "t": "#6fae8c",
+    "roof": "shed #b9a49c 8 .6",
+    "age": 0.1,
+    "k": "shop",
+    "n": "pawn",
+    "w": {
+     "f": [
+      "show 1 26 .05 2.6 l4; show 27 52 .05 2.6 l4; open 53 75 0 2.9 d400; roll 76 86 0 2.6 #664433; pane 87 98 0 2.1 l2 r1; band 0 100 3.1 3.3 #ddddbb p4; sign 3 35 2.95 4.15 #eeeeee o6; sign 39 70 2.95 4.15 #cc9933 o6; sign 74 97 2.95 3.65 #bbbbbb o6",
+      "band 6 18 0 2.8 #8fd0a4 glass; band 30 44 0 2.8 #8fd0a4 glass; band 56 70 0 2.8 #8fd0a4 glass; band 82 96 0 2.8 #8fd0a4 glass",
+      "band 6 18 0 2.8 #8fd0a4 glass; band 30 44 0 2.8 #8fd0a4 glass; band 56 70 0 2.8 #8fd0a4 glass; band 82 96 0 2.8 #8fd0a4 glass"
+     ]
+    },
+    "x": [
+     "paved"
+    ]
+   }
+  ]
+ },
+ "22099": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d8d2c4"
+  },
+  "front": [
+   {
+    "face": "street",
+    "floor": 1,
+    "items": []
+   }
+  ],
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     3.3
+    ],
+    "m": [
+     "plaster #d8d2c4"
+    ],
+    "t": "#8f8b83",
+    "roof": "shed #5a7a5c 8 .6",
+    "age": 0.55,
+    "k": "open",
+    "w": {
+     "f": [
+      "open 6 94 0 2.4 d350; stall 8 40 0 1 d80; stall 60 92 0 1 d80; sign 12 88 2.6 3.3 #e6eaf0"
+     ]
+    },
+    "x": [
+     "skirt f 2.5 1.6 .3 #8a6a5c"
+    ],
+    "y": []
+   }
+  ]
+ },
+ "trees": [
+  [
+   227,
+   194,
+   8,
+   0
+  ],
+  [
+   231,
+   197,
+   8,
+   0
+  ],
+  [
+   232,
+   195.1,
+   17,
+   0.5
+  ]
+ ],
+ "22309": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e3bb35"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     4.2
+    ],
+    "m": [
+     "plaster #e3bb35"
+    ],
+    "t": "#3f7a5a",
+    "roof": "shed #4f8063 10 .8",
+    "age": 0.5,
+    "k": "shop",
+    "n": "food",
+    "w": {
+     "f": [
+      "pane 10 24 .9 2 l2 + iron #333333; leaf 34 40 0 2.1 #6a3a2a; open 50 98 0 2.5 d300; stall 52 73 0 .9 d60; stall 75 96 0 .9 d60; band 0 50 3 4.2 #c9ab7c p1; band 50 100 2.6 4.2 #2f6ac0 p2"
+     ],
+     "l": [
+      "open 1 31 0 2.6 d250; iron 1 31 0 2.1 #e6c33c; pane 35 55 1.25 2 l1 #333355; band 33 58 .85 .98 #2f4f9a p2; roll 61 86 .95 2.55 #b0282a; leaf 89 97 0 2.2 r1 #4a2a20; awn 0 100 2.65 3 #4f8063 d80; band 0 100 3 4.2 #c9ab7c boards p1"
+     ],
+     "r": [
+      "band 0 100 0 4.2 #c9ab7c p1"
+     ]
+    },
+    "x": [
+     "paved"
+    ],
+    "y": []
+   }
+  ]
+ },
+ "22516": {
+  "floors": 1,
+  "lower": {
+   "mat": "sheet",
+   "color": "#a9adb0"
+  },
+  "front": [
+   {
+    "face": "street",
+    "floor": 1,
+    "items": []
+   }
+  ],
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     2.2
+    ],
+    "m": [
+     "sheet #a9adb0"
+    ],
+    "t": "#8f8b83",
+    "roof": "none",
+    "age": 0.55,
+    "k": "wall",
+    "w": {
+     "f": [
+      "gate 8 92 0 2.1 #9a9ea2 solid"
+     ]
+    },
+    "s": [
+     0,
+     55
+    ],
+    "x": [],
+    "y": []
+   },
+   {
+    "h": [
+     2.7
+    ],
+    "m": [
+     "plaster #c9b98a"
+    ],
+    "t": "#8f8b83",
+    "roof": "shed #6f8a72 8 .8",
+    "age": 0.55,
+    "k": "shop",
+    "w": {
+     "f": [
+      "roll 8 60 0 2.2 #d8a83a; open 64 96 0 2.2 d150"
+     ]
+    },
+    "x": [
+     "skirt f 2.4 1.6 .3 #7a8a78"
+    ],
+    "s": [
+     55,
+     100
+    ],
+    "y": []
+   }
+  ],
+  "parts": [
+   {
+    "share": 0.55,
+    "floors": 1
+   },
+   {
+    "share": 0.45,
+    "floors": 1
+   }
+  ]
+ },
+ "22528": {
+  "floors": 3,
+  "lower": {
+   "mat": "plaster",
+   "color": "#8a8a84"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f2",
+    "h": [
+     3.3,
+     2.8,
+     2.8
+    ],
+    "m": [
+     "plaster #8a8a84",
+     "plaster #cfcfc9"
+    ],
+    "t": "#6a6f6a",
+    "roof": "shed #a5a9b5 8 .6",
+    "age": 0.5,
+    "k": "shop",
+    "n": "fruit",
+    "w": {
+     "f": [
+      "shop 7 36 0 2.6; shop 64 93 0 2.6; grid 43 57 0 2.2 #664433 mesh; vine 0 40 0 3.3; sign 8 92 2.65 3.85 #ddeedd o6",
+      "band 0 100 0 2.8 #eedddd p2; sign 8 92 .2 2.6 #c0332e #eeeeee o6; blade 1 15 .4 2.8 #667766",
+      "open 22 78 0 2.45 d150; pots 25 75 0 n6 d18"
+     ],
+     "b": [
+      "band 0 100 0 3.3 #446699 sheet p1",
+      "band 0 100 0 2.8 #446699 sheet p1",
+      "band 0 100 0 2.8 #446699 sheet p1"
+     ],
+     "r": [
+      "band 0 100 0 3.3 #2f4c9e sheet p1",
+      "band 0 100 0 2.8 #2f4c9e sheet p1",
+      "band 0 100 0 2.8 #2f4c9e sheet p1"
+     ]
+    },
+    "y": [
+     "f .4 | plant 0 100 0 n8"
+    ],
+    "x": [
+     "roofsign 5 1.6 #554444",
+     "paved"
+    ]
+   }
+  ]
+ },
+ "22487": {
+  "floors": 1,
+  "lower": {
+   "mat": "boards",
+   "color": "#5a5450"
+  },
+  "front": [
+   {
+    "face": "street",
+    "floor": 1,
+    "items": []
+   }
+  ],
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f2",
+    "h": [
+     2.8
+    ],
+    "m": [
+     "boards #5a5450"
+    ],
+    "t": "#8f8b83",
+    "roof": "gable side #3f6fbf 14 .8",
+    "age": 0.55,
+    "k": "open",
+    "w": {
+     "f": [
+      "open 4 60 0 2.3 d250; iron 4 60 0 2.3 #55585a mesh; roll 64 96 0 2.2 #8f9294"
+     ]
+    },
+    "x": [
+     "roofsign 3.4 1.8 #dddddd"
+    ],
+    "s": [
+     0,
+     55
+    ],
+    "y": []
+   },
+   {
+    "h": [
+     2
+    ],
+    "m": [
+     "boards #4f4640"
+    ],
+    "t": "#8f8b83",
+    "roof": "none",
+    "age": 0.55,
+    "k": "wall",
+    "w": {
+     "f": [
+      "gate 20 60 0 1.9 #3f3a38 solid"
+     ]
+    },
+    "s": [
+     55,
+     100
+    ],
+    "x": [],
+    "y": []
+   }
+  ],
+  "parts": [
+   {
+    "share": 0.55,
+    "floors": 1
+   },
+   {
+    "share": 0.45,
+    "floors": 1
+   }
+  ]
+ },
+ "425.3,345.6": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Stood almost on the road; drawn again further back."
+ },
+ "429.5,349.1": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Stood almost on the road; drawn again further back."
+ },
+ "22523": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d8d2c0"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     3,
+     2.8
+    ],
+    "m": [
+     "plaster #d8d2c0",
+     "boards #e8e8e2"
+    ],
+    "t": "#6f7278",
+    "roof": "shed #7d8794 8 .6",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "pane 5 20 .9 2.15 l2; leaf 25 34 0 2.1 r3; shop 38 74 0 2.6 + iron mesh; leaf 80 90 0 2.1 r3",
+      "pane 20 44 .85 2.15 l2; pane 58 82 .85 2.15 l2"
+     ]
+    },
+    "x": [
+     "skirt f 2.9 2.5 .5 #7a4a3a"
+    ],
+    "out": [
+     -4,
+     0,
+     0,
+     0
+    ],
+    "y": []
+   }
+  ]
+ },
+ "footprints": [
+  {
+   "where": "added in fixes_t11e",
+   "what": "house",
+   "poly": [
+    [
+     427.5,
+     343.71
+    ],
+    [
+     425.29,
+     341.84
+    ],
+    [
+     427.87,
+     338.79
+    ],
+    [
+     430.09,
+     340.67
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e8e6de"
+    },
+    "part": {
+     "at": "f3",
+     "h": [
+      2.7
+     ],
+     "m": [
+      "plaster #e8e6de"
+     ],
+     "t": "#8f8b83",
+     "roof": "shed #9a6a4c 14 .5",
+     "age": 0.55,
+     "k": "shop",
+     "w": {
+      "f": [
+       "open 6 60 0 2 d200; stall 10 50 0 .9 d30; iron 6 60 .9 2 #c8c4b8 mesh; leaf 66 92 0 2 #b8b4a8"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 2.9,
+    "roof": {
+     "form": "shed",
+     "color": "#9a6a4c",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "where": "added in fixes_t11e",
+   "what": "house",
+   "poly": [
+    [
+     429.67,
+     345.55
+    ],
+    [
+     427.54,
+     343.72
+    ],
+    [
+     430.15,
+     340.69
+    ],
+    [
+     432.27,
+     342.51
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 2,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e8e6de"
+    },
+    "part": {
+     "at": "f1",
+     "h": [
+      2.5,
+      2.1
+     ],
+     "m": [
+      "plaster #e8e6de",
+      "sheet #3f7a6a"
+     ],
+     "t": "#8f8b83",
+     "roof": "shed #3f7fa0 10 .4",
+     "age": 0.55,
+     "k": "shop",
+     "w": {
+      "f": [
+       "pane 18 82 .9 2 l2 + iron #8a3a34; sign 5 90 2.3 3.2 #b02a24 o30",
+       "band 0 1 0 .1 #3f7a6a"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 2.8,
+    "roof": {
+     "form": "shed",
+     "color": "#3f7fa0",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "where": "added in fixes_t11e",
+   "what": "house",
+   "poly": [
+    [
+     432.73,
+     348.9
+    ],
+    [
+     429.69,
+     346.3
+    ],
+    [
+     432.29,
+     343.26
+    ],
+    [
+     435.33,
+     345.87
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 2,
+    "lower": {
+     "mat": "sheet",
+     "color": "#3f78b0"
+    },
+    "part": {
+     "at": "f0",
+     "h": [
+      2.3,
+      2
+     ],
+     "m": [
+      "sheet #3f78b0",
+      "boards #8f8a80"
+     ],
+     "t": "#8f8b83",
+     "roof": "shed #8a6f58 8 .6",
+     "age": 0.55,
+     "k": "shop",
+     "w": {
+      "f": [
+       "open 8 34 0 1.9 d200; pane 44 92 .7 1.4 l2 + iron #c0a040; sign 6 84 1.6 2.2 #d8b83a",
+       "open 4 96 0 1.8 d150; cloth 8 60 .9 1.7; plant 2 98 0 n8"
+      ]
+     },
+     "x": [
+      "skirt f 2.2 1.2 .3 #8a5a44"
+     ],
+     "y": []
+    },
+    "wide": 4,
+    "roof": {
+     "form": "shed",
+     "color": "#8a6f58",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}

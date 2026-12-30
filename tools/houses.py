@@ -1182,7 +1182,7 @@ def missing(notes, G, M, recs, fixes):
 # ---------- trees that the walk noted ("large mango tree R m 52-68") as [x, z, model of js/plants.js, size]
 TREE = [(r'coconut|palm', (2,), .85), (r'banana|papaya', (16,), 1), (r'very (large|big)|huge', (6,), 1.1), (r'acacia', (10,), .9), (r'small tree|cacao|moringa|young', (8,), .7), (r'mango|big|large|dense|tall', (5,), .92), (r'\btrees?\b|jackfruit|overgrown', (8, 5), .9), (r'shrub|bush|hedge|thicket|bougainvillea|vines', (17,), .8)]      # few models of js/plants.js each: every other one costs draw calls
 def trees(folder, M, B, G, more):
-    S_ = load(folder, 'houses.json')['streets'] if os.path.exists(os.path.join(folder, 'houses.json')) else {}; out = [list(t) for t in more]
+    S_ = load(folder, 'houses.json')['streets'] if os.path.exists(os.path.join(folder, 'houses.json')) else {}; out = [list(t) for t in more if t[3] and not any(not o[3] and math.dist(o[:2], t[:2]) < 1 for o in more)]      # size 0: no tree stands here, whatever an earlier file says
     rings = [(B[i].x, B[i].z, B[i].ring) for i in range(len(B)) if i not in G.gone] + [(r[0], r[1], rect_ring(r)) for _, r in G.new] + [(sum(p[0] for p in q) / len(q), sum(p[1] for p in q) / len(q), q) for q in G.marks.values()]
     def free(x, z, room): return not on_road(M, [x, z, room, room, 0]) and not any(math.hypot(a - x, b - z) < 60 and (inside(q, x, z) or on_line(q + q[:1], x, z)[0] < room) for a, b, q in rings) and all(math.hypot(t[0] - x, t[1] - z) > 4 + room for t in out)
     for way, st in S_.items():
