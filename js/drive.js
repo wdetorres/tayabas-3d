@@ -20,9 +20,10 @@ export function buildCar() {
 }
 // the drawn model of the chosen vehicle; built the first time it is chosen. ponytail: that first time the picture stands still for a moment; build it in idle time if that annoys
 function dress() {
-  const m = models[car.ride] ||= V.make(); m.rest ??= m.hull.position.y; if (J) car.body.remove(J.group); J = m; J.shirt?.(car.shirt); J.man?.(!car.foot); car.body.add(J.group); const [w, l, off, h, dark] = V.shade; SHADE.uBody.value.set(w, l, dark, h);
+  const m = models[car.ride] ||= V.make(); m.rest ??= m.hull.position.y; if (J) car.body.remove(J.group); J = m; J.shirt?.(car.shirt); J.coat?.(car.coat); J.man?.(!car.foot); car.body.add(J.group); const [w, l, off, h, dark] = V.shade; SHADE.uBody.value.set(w, l, dark, h);
   SHADE.uTyre.value.forEach((q, i) => { const w = V.wheels[i]; w ? q.set(w.x, w.f + off) : q.set(99, 99); });
 }
+export const coat = hex => { car.coat = hex; J?.coat?.(hex); };       // the paint of his tricycle, null for bare steel
 export const wear = hex => { car.shirt = hex; J?.shirt?.(hex); };       // the colour of the rider's shirt, null for his own
 // off it and on again (js/walk.js): what was ridden stays where it stands, as car.left
 const ME = { front: .25, back: .25, half: .25, mass: 75, twist: 0, behind: .5, line: [0, 0], ring: [0, 0] };
