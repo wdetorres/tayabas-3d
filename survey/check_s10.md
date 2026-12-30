@@ -11,11 +11,11 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 
 | Area | Streets | Kilometres | Compared | Satellite only | Open | Looked at twice |
 |---|---|---|---|---|---|---|
-| Poblacion | 102 | 12.2 | 80 | 10 | 12 | 1 |
+| Poblacion | 102 | 12.2 | 90 | 12 | 0 | 11 |
 | Muntimbayan up to the city hall | 55 | 6.7 | 34 | 21 | 0 | 0 |
-| Mateuna | 118 | 17.1 | 52 | 48 | 18 | 19 |
+| Mateuna | 118 | 17.1 | 70 | 48 | 0 | 37 |
 | TCHI area | 29 | 4.9 | 14 | 15 | 0 | 12 |
-| Other Pasada route stretches | 22 | 2.1 | 17 | 1 | 4 | 1 |
+| Other Pasada route stretches | 22 | 2.1 | 21 | 1 | 0 | 5 |
 
 ## Poblacion
 
@@ -80,7 +80,7 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 | Luis Palad Street (1348) | 278,227 to 237,296 | 81 | 2 | Jun 2024 / May 2024 / Aug 2015 | nothing | matches as far as Street View goes |
 | Gomez Street (1439) | 24,-252 to -54,-140 | 136 | 2 | May, Jun 2024 | nothing | matches |
 | no name (1442) | -269,-40 to -284,-18 | 26 | 2 | none | - | no Street View on this street |
-| no name (1446) | -212,65 to -209,62 | 4 | 2 | seen only from the next street | nothing big from there | not checked on its own (short) |
+| no name (1446) | -212,65 to -209,62 | 4 | 2 | May 2024 | nothing big | matches; looked at again |
 | no name (1604) | 425,111 to 468,132 | 48 | 2 | Jun 2024 / May 2024 / Aug 2015 | nothing | matches as far as Street View goes |
 | no name (1606) | 405,145 to 425,111 | 41 | 2 | Aug 2015 | nothing | matches the old picture |
 | no name (2552) | 24,-252 to 45,-279 | 34 | 2 | May, Jun 2024 | nothing | matches |
@@ -94,35 +94,35 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 | Gen. Malvar St. (306) | -287,83 to -352,162 | 102 | 1 | May 2024 | 17778 lilac, really one cream house; 17803 green, really grey concrete | fixed (t10d) |
 | Legaspi Street (809) | -46,-217 to 146,-69 | 243 | 1 | May 2024 | 16993 red, really turquoise; 21197 side wall brick, really beige; 21004 maroon side, really orange; a wall in front of the open lot at 83,-117 | fixed (t10d, js/verge.js) |
 | no name (1048) | 584,351 to 509,434 | 112 | 1 | none | - | no Street View on this street |
-| Apolinario dela Cruz Street (1162) | -209,-83 to -197,-72 | 16 | 1 | seen only from the next street | nothing big from there | not checked on its own (short) |
+| Apolinario dela Cruz Street (1162) | -209,-83 to -197,-72 | 16 | 1 | May 2024 | nothing big | matches; looked at again |
 | Legaspi Street (1298) | 146,-69 to 226,-7 | 101 | 1 | May 2024 | 20851 blank grey front, really a pink house with a caged balcony and plants | fixed (t10d) |
 | no name (1444) | -216,-19 to -276,-70 | 79 | 1 | none | - | no Street View on this street |
-| no name (1445) | -269,-40 to -259,-56 | 18 | 1 | seen only from the next street | nothing big from there | not checked on its own (short) |
-| no name (1449) | 367,-109 to 389,-140 | 38 | 1 | seen only from the next street | nothing big from there | not checked on its own (short) |
+| no name (1445) | -269,-40 to -259,-56 | 18 | 1 | satellite | roof colours | satellite only, corrected |
+| no name (1449) | 367,-109 to 389,-140 | 38 | 1 | May 2024 | 20395 blank side wall, really a front with balcony, doors and flower grilles | fixed (t10s); looked at again |
 | no name (1450) | 457,125 to 419,163 | 55 | 1 | Jun 2024 / May 2024 / Aug 2015 | nothing | matches as far as Street View goes |
 | no name (1481) | -234,259 to -195,208 | 65 | 1 | May, Jun 2024 | nothing big | matches |
 | no name (1482) | -212,65 to -250,21 | 58 | 1 | May 2024, from the corner only | 17975 a wooden hut, really a carport with a garden | fixed (t10d) |
-| no name (1605) | 419,163 to 405,145 | 23 | 1 | seen only from the next street | nothing big from there | not checked on its own (short) |
-| no name (2603) | -195,208 to -171,180 | 37 | 1 | seen only from the next street | nothing big from there | not checked on its own (short) |
+| no name (1605) | 419,163 to 405,145 | 23 | 1 | Aug 2015 | nothing big | matches; looked at again |
+| no name (2603) | -195,208 to -171,180 | 37 | 1 | May 2024 | nothing big | matches; looked at again |
 | no name (2690) | -171,180 to -126,215 | 56 | 1 | May 2024 | 18058 red gate, really green | fixed (t10d) |
-| Obien Compound (122) | 205,-246 to 213,-264 | 19 | 0 | seen only from the next street | nothing big from there | not checked on its own (short) |
+| Obien Compound (122) | 205,-246 to 213,-264 | 19 | 0 | May 2024 | nothing big | matches; looked at again |
 | Lopez Jaena Street (132) | 400,-88 to 229,-163 | 212 | 0 | May 2024 | 20398 has a mint fence, ours not | matches, fence left |
 | no name (817) | 226,-7 to 309,52 | 102 | 0 | May, Jun 2024 | nothing big | matches |
-| no name (840) | 602,320 to 591,306 | 18 | 0 | seen only from the next street | nothing big from there | not checked on its own (short) |
-| no name (1441) | -284,-18 to -313,-41 | 37 | 0 | seen only from the next street | nothing big from there | not checked on its own (short) |
+| no name (840) | 602,320 to 591,306 | 18 | 0 | May 2024 | corner house 23247 orange, really white with grilles; fence and hedge on the corner missing | fixed (t10s); looked at again |
+| no name (1441) | -284,-18 to -313,-41 | 37 | 0 | Nov 2021 visitor picture, satellite | nothing big | matches; looked at again |
 | no name (1443) | -291,-61 to -244,-19 | 63 | 0 | none | - | no Street View on this street |
 | Shortcut (1451) | 471,320 to 369,237 | 132 | 0 | none | - | no Street View on this street |
 | no name (1601) | 305,187 to 369,237 | 81 | 0 | May, Jun 2024 | nothing big | matches |
 | no name (1602) | 369,237 to 391,205 | 41 | 0 | none | - | no Street View on this street |
 | no name (2514) | 313,301 to 330,270 | 35 | 0 | May, Jun 2024 | nothing big | matches |
 | no name (2515) | 360,297 to 376,310 | 74 | 0 | May, Jun 2024 | nothing big | matches |
-| no name (2520) | -84,-132 to -111,-157 | 37 | 0 | seen only from the next street | nothing big from there | not checked on its own (short) |
+| no name (2520) | -84,-132 to -111,-157 | 37 | 0 | May 2024 | nothing big | matches; looked at again |
 | no name (2553) | -42,18 to -11,-25 | 133 | 0 | from P. Silang Street, May 2024 | nothing | matches; paths in the plaza have no Street View |
 | no name (2556) | 436,362 to 510,272 | 116 | 0 | none | - | no Street View on this street |
 | no name (2622) | 353,-183 to 344,-166 | 19 | 0 | May 2024 | 20524 blue-green sheet wall, really white boards over grey; 20411 plain front, really a stone balcony; walls at 20518 and 20520 missing | fixed (t10d) |
-| no name (2653) | 477,129 to 468,132 | 10 | 0 | seen only from the next street | nothing big from there | not checked on its own (short) |
+| no name (2653) | 477,129 to 468,132 | 10 | 0 | May 2024 | nothing big | matches; looked at again |
 | Trece de Agosto Street (2687) | -72,-356 to -8,-339 | 67 | 0 | - | - | no Street View |
-| no name (2750) | -43,-345 to -56,-318 | 31 | 0 | seen only from the next street | nothing big from there | not checked on its own (short) |
+| no name (2750) | -43,-345 to -56,-318 | 31 | 0 | satellite | roof colours | satellite only, corrected |
 
 ## Muntimbayan up to the city hall
 
@@ -198,7 +198,7 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 | no name (1001) | 687,214 to 602,320 | 136 | 44 | May 2024 | tall trees on the left missing | fixed (t10e) |
 | Tayabas-Pagbilao Road (1488) | 1158,296 to 487,-82 | 778 | 44 | May 2024 | Orange house, green and cream house, brown forecourt house, green-roofed corner store, barangay hall, blue and white office, pink shop, school and grey corner house had the wrong floors or colours; four houses stood in the road side or on a pylon; one house and a long yard wall were missing | corrected, second look good; looked at again |
 | Tayabas-Pagbilao Road (94) | 2528,1094 to 1560,510 | 1141 | 0 | May 2024 | Hall with the green roof, red workshop front and barred shed near the bend were wrong or missing; the rest is rice fields | corrected, second look good; looked at again |
-| Saint John's Lane (133) | 513,-186 to 503,-199 | 17 | 0 |  |  | not compared yet |
+| Saint John's Lane (133) | 513,-186 to 503,-199 | 17 | 0 | May 2024 | 21701 closed house, really a patched sheet shed; bananas in front missing | fixed (t10s); looked at again |
 | no name (137) | 435,-127 to 682,-319 | 293 | 0 | 2024-05 | as surveyed; single undescribed back houses filled | ok |
 | Rosella Street (256) | 1549,771 to 1479,723 | 86 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | no name (260) | 1522,744 to 1539,724 | 26 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
@@ -209,14 +209,14 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 | no name (836) | 714,231 to 626,343 | 142 | 0 | 2024-05 | as surveyed; back houses filled | ok |
 | Apitong Street (837) | 493,-171 to 632,-61 | 177 | 0 | 2024-05 | as surveyed; single undescribed back houses filled | ok |
 | no name (839) | 605,-27 to 477,129 | 203 | 0 | 2024-05 | as surveyed; back houses filled | ok |
-| no name (840) | 649,360 to 672,203 | 201 | 0 | seen only from the next street | nothing big from there | not checked on its own (short) |
+| no name (840) | 649,360 to 672,203 | 201 | 0 | May 2024 | corner house 23247 orange, really white with grilles; fence and hedge on the corner missing | fixed (t10s); looked at again |
 | no name (841) | 779,258 to 720,330 | 94 | 0 | 2024-05 | as surveyed; back houses filled | ok |
 | no name (842) | 779,258 to 870,342 | 128 | 0 | 2024-05 | house drawn on the basketball court; tan 3-storey, lime and cream houses missing | corrected; looked at again |
 | no name (844) | 776,54 to 988,-183 | 318 | 0 | 2024-05 | Romarosa and Fresh Village had about 60 undescribed houses in guessed colours; two-storey blue, lime, yellow and light-blue houses, trees, walls set | corrected; looked at again |
 | Tanguile Street (845) | 649,-97 to 524,-193 | 157 | 0 | 2024-05 | as surveyed; single undescribed back houses filled | ok |
 | no name (846) | 827,77 to 938,-44 | 164 | 0 | - | undescribed houses | satellite only, roofs corrected |
 | no name (847) | 786,-100 to 863,-145 | 109 | 0 | - | undescribed houses | satellite only, roofs corrected |
-| no name (848) | 986,-129 to 958,-150 | 35 | 0 |  |  | not compared yet |
+| no name (848) | 986,-129 to 958,-150 | 35 | 0 | May 2024 | 21701 closed house, really a patched sheet shed; bananas in front missing | fixed (t10s); looked at again |
 | no name (849) | 645,119 to 855,219 | 233 | 0 | 2024-05 | east half was undescribed: warehouse, yellow-purple house, long block wall, white modern houses, grove | corrected; looked at again |
 | no name (852) | 745,39 to 968,-207 | 332 | 0 | 2024-05 | Romarosa and Fresh Village had about 60 undescribed houses in guessed colours; two-storey blue, lime, yellow and light-blue houses, trees, walls set | corrected; looked at again |
 | no name (853) | 641,80 to 877,189 | 259 | 0 | 2024-05 | east half was undescribed: warehouse, yellow-purple house, long block wall, white modern houses, grove | corrected; looked at again |
@@ -245,14 +245,14 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 | no name (1024) | 689,-92 to 831,-147 | 185 | 0 | - | undescribed houses | satellite only, roofs corrected |
 | no name (1025) | 687,-271 to 616,-212 | 100 | 0 | - | undescribed houses | satellite only, roofs corrected |
 | no name (1031) | 928,116 to 825,253 | 172 | 0 | 2024-05 | east half was undescribed: warehouse, yellow-purple house, long block wall, white modern houses, grove | corrected; looked at again |
-| no name (1034) | 1270,-4 to 1540,-133 | 318 | 0 |  |  | not compared yet |
+| no name (1034) | 1270,-4 to 1540,-133 | 318 | 0 | May 2024 | a house on a field (25024); a row of houses missing; 25170 and 25169 pale houses, really brown sheet sheds; trees and stone kerb missing | fixed (t10r, t10s); looked at again |
 | no name (1044) | 1241,620 to 1322,645 | 85 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | no name (1055) | 1322,619 to 1311,675 | 61 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | no name (1059) | 1226,658 to 1251,599 | 67 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | no name (1060) | 1074,166 to 1180,252 | 137 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | no name (1062) | 1080,229 to 1011,350 | 139 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | no name (1063) | 1393,657 to 1388,694 | 37 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
-| no name (1064) | 693,463 to 683,458 | 11 | 0 |  |  | not compared yet |
+| no name (1064) | 693,463 to 683,458 | 11 | 0 | May 2024 | short ends of streets already looked at; nothing big | matches; looked at again |
 | no name (1065) | 1180,252 to 1158,296 | 54 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | no name (1068) | 1284,670 to 1276,688 | 20 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | no name (1072) | 1479,723 to 1226,658 | 261 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
@@ -261,24 +261,24 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 | no name (1220) | 1444,560 to 1476,483 | 83 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | no name (1221) | 1496,490 to 1455,582 | 100 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | no name (1319) | 1442,724 to 1447,711 | 14 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
-| no name (1323) | 825,253 to 814,262 | 13 | 0 |  |  | not compared yet |
+| no name (1323) | 825,253 to 814,262 | 13 | 0 | May 2024 | short ends of streets already looked at; nothing big | matches; looked at again |
 | no name (1324) | 814,262 to 746,349 | 111 | 0 | 2024-05 | as surveyed; back houses filled | ok |
-| Tayabas Bypass Road (1343) | 2248,1606 to 2523,1542 | 276 | 0 |  |  | not compared yet |
-| no name (1404) | 977,-548 to 1029,-577 | 65 | 0 |  |  | not compared yet |
+| Tayabas Bypass Road (1343) | 2248,1606 to 2523,1542 | 276 | 0 | May 2024 | restaurant 28625 and 28626 drawn as closed houses | fixed (t10r); looked at again |
+| no name (1404) | 977,-548 to 1029,-577 | 65 | 0 | Aug 2016 | 21606 not there; 21554 bare, really a bamboo yard | fixed (t10r); looked at again |
 | no name (1452) | 591,120 to 645,119 | 54 | 0 | 2024-05 | as surveyed; back houses filled | ok |
 | no name (1453) | 641,80 to 575,145 | 96 | 0 | 2024-05 | as surveyed; back houses filled | ok |
 | no name (1454) | 725,30 to 676,133 | 115 | 0 | 2024-05 | as surveyed; back houses filled | ok |
-| no name (1486) | 2528,1094 to 2574,1154 | 97 | 0 |  |  | not compared yet |
+| no name (1486) | 2528,1094 to 2574,1154 | 97 | 0 | May 2024 | rice mill drawn as houses; red and white house 28741 plain; thatched hut and mango trees missing | fixed (t10r); looked at again |
 | Tayabas-Pagbilao Road (1487) | 1560,510 to 1158,296 | 460 | 0 | May 2024 | Orange house, green and cream house, brown forecourt house, green-roofed corner store, barangay hall, blue and white office, pink shop, school and grey corner house had the wrong floors or colours; four houses stood in the road side or on a pylon; one house and a long yard wall were missing | corrected, second look good; looked at again |
 | no name (1489) | 1460,520 to 1431,507 | 32 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | no name (1490) | 1453,538 to 1423,526 | 32 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | no name (1491) | 1462,566 to 1415,548 | 50 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
-| Tayabas-Pagbilao Road (1501) | 2634,1160 to 2528,1094 | 129 | 0 |  |  | not compared yet |
-| no name (1610) | 689,-325 to 977,-548 | 399 | 0 |  |  | not compared yet |
+| Tayabas-Pagbilao Road (1501) | 2634,1160 to 2528,1094 | 129 | 0 | May 2024 | rice mill drawn as houses; red and white house 28741 plain; thatched hut and mango trees missing | fixed (t10r); looked at again |
+| no name (1610) | 689,-325 to 977,-548 | 399 | 0 | Aug 2016 | 21606 not there; 21554 bare, really a bamboo yard | fixed (t10r); looked at again |
 | no name (1696) | 958,242 to 1006,275 | 59 | 0 | 2024-05 | east half was undescribed: warehouse, yellow-purple house, long block wall, white modern houses, grove | corrected; looked at again |
 | no name (1697) | 561,95 to 591,120 | 39 | 0 | 2024-05 | as surveyed; back houses filled | ok |
-| no name (1699) | 979,-259 to 936,-301 | 61 | 0 |  |  | not compared yet |
-| no name (1700) | 992,-271 to 1133,-211 | 168 | 0 |  |  | not compared yet |
+| no name (1699) | 979,-259 to 936,-301 | 61 | 0 | May 2024 | trees missing | fixed (t10r); looked at again |
+| no name (1700) | 992,-271 to 1133,-211 | 168 | 0 | May 2024 | trees missing | fixed (t10r); looked at again |
 | no name (1702) | 1423,401 to 1345,380 | 89 | 0 | satellite | Houses stood inside the open yard of the power company | satellite only, corrected |
 | no name (1703) | 1408,458 to 1453,378 | 100 | 0 | satellite | Houses stood inside the open yard of the power company | satellite only, corrected |
 | no name (1704) | 1522,415 to 1631,218 | 658 | 0 | satellite | Houses stood inside the open yard of the power company | satellite only, corrected |
@@ -291,8 +291,8 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 | no name (1779) | 1510,439 to 1651,484 | 156 | 0 | satellite | Houses stood inside the open yard of the power company | satellite only, corrected |
 | no name (2184) | 1514,568 to 1415,593 | 148 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | no name (2185) | 1597,603 to 1514,568 | 90 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
-| Tayabas Bypass Road (2381) | 2218,1626 to 2230,1618 | 14 | 0 |  |  | not compared yet |
-| no name (2507) | 2524,1106 to 2434,1190 | 135 | 0 |  |  | not compared yet |
+| Tayabas Bypass Road (2381) | 2218,1626 to 2230,1618 | 14 | 0 | May 2024 | restaurant 28625 and 28626 drawn as closed houses | fixed (t10r); looked at again |
+| no name (2507) | 2524,1106 to 2434,1190 | 135 | 0 | May 2024 | rice mill drawn as houses; red and white house 28741 plain; thatched hut and mango trees missing | fixed (t10r); looked at again |
 | no name (2516) | 805,68 to 976,-116 | 252 | 0 | 2024-05 | Romarosa and Fresh Village had about 60 undescribed houses in guessed colours; two-storey blue, lime, yellow and light-blue houses, trees, walls set | corrected; looked at again |
 | no name (2517) | 1257,465 to 1307,404 | 82 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | no name (2518) | 1251,599 to 1322,619 | 76 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
@@ -300,12 +300,12 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 | no name (2624) | 682,-319 to 689,-325 | 10 | 0 | - | undescribed houses | satellite only, roofs corrected |
 | no name (2625) | 974,-214 to 992,-271 | 68 | 0 | - | undescribed houses | satellite only, roofs corrected |
 | no name (2626) | 968,-207 to 974,-214 | 9 | 0 | - | undescribed houses | satellite only, roofs corrected |
-| no name (2627) | 1260,5 to 1270,-4 | 13 | 0 |  |  | not compared yet |
-| no name (2628) | 1252,10 to 1260,5 | 9 | 0 |  |  | not compared yet |
+| no name (2627) | 1260,5 to 1270,-4 | 13 | 0 | May 2024 | a house on a field (25024); a row of houses missing; 25170 and 25169 pale houses, really brown sheet sheds; trees and stone kerb missing | fixed (t10r, t10s); looked at again |
+| no name (2628) | 1252,10 to 1260,5 | 9 | 0 | May 2024 | a house on a field (25024); a row of houses missing; 25170 and 25169 pale houses, really brown sheet sheds; trees and stone kerb missing | fixed (t10r, t10s); looked at again |
 | no name (2652) | 656,44 to 641,80 | 39 | 0 | 2024-05 | as surveyed; back houses filled | ok |
 | no name (2666) | 1098,136 to 992,35 | 149 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
 | no name (2667) | 1088,116 to 1167,45 | 107 | 0 | satellite | Roof colours were guessed; 30 missing houses added | satellite only, corrected |
-| New Zealand Street (2737) | 774,-217 to 783,-236 | 21 | 0 |  |  | not compared yet |
+| New Zealand Street (2737) | 774,-217 to 783,-236 | 21 | 0 | May 2024 | nothing big, bushes only | matches; looked at again |
 
 ## TCHI area
 
@@ -358,15 +358,15 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 | no name (1325) | 471,38 to 425,111 | 86 | 5 | May 2024 | nothing big | matches |
 | no name (810) | 84,-379 to 45,-314 | 76 | 4 | May 2024 | nothing big | matches |
 | no name (811) | 116,-400 to 84,-379 | 40 | 3 | May 2024 | nothing big | matches |
-| no name (2616) | -518,-7 to -497,-31 | 32 | 2 |  |  | not compared yet |
-| no name (2617) | -524,0 to -518,-7 | 9 | 2 |  |  | not compared yet |
-| no name (2618) | -497,-31 to -471,-26 | 28 | 2 |  |  | not compared yet |
+| no name (2616) | -518,-7 to -497,-31 | 32 | 2 | June 2016 at the west end, satellite for the rest | school roofs had the wrong colour, 15880 not there | fixed (t10r); looked at again |
+| no name (2617) | -524,0 to -518,-7 | 9 | 2 | June 2016 at the west end, satellite for the rest | school roofs had the wrong colour, 15880 not there | fixed (t10r); looked at again |
+| no name (2618) | -497,-31 to -471,-26 | 28 | 2 | June 2016 at the west end, satellite for the rest | school roofs had the wrong colour, 15880 not there | fixed (t10r); looked at again |
 | no name (112) | 344,-166 to 423,-117 | 92 | 1 | May and Jun 2024 | nothing big | matches |
 | no name (856) | 784,58 to 710,229 | 186 | 0 | May 2024 | 23408 red and green, really grey and boards; long concrete walls missing; a painted basketball court lies on the crossing near (755, 125), not drawn | houses and walls fixed (t10e); court left |
 | no name (862) | 687,214 to 710,229 | 27 | 0 | 2024-05 | as surveyed; back houses filled | ok |
 | no name (1001) | 687,214 to 602,320 | 136 | 0 | May 2024 | tall trees on the left missing | fixed (t10e) |
 | Tayabas-Pagbilao Road (1488) | 784,58 to 487,-82 | 329 | 0 | May 2024 | Orange house, green and cream house, brown forecourt house, green-roofed corner store, barangay hall, blue and white office, pink shop, school and grey corner house had the wrong floors or colours; four houses stood in the road side or on a pylon; one house and a long yard wall were missing | corrected, second look good; looked at again |
-| no name (2441) | -379,191 to -419,239 | 62 | 0 | none |  | not checked: Street View only 30 m away on Gregorio del Pilar Street, which matches |
+| no name (2441) | -379,191 to -419,239 | 62 | 0 | May 2024 | nothing big | matches; looked at again |
 
 ## Landmarks and other drawn things that look wrong (not changed)
 
