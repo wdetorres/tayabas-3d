@@ -2,7 +2,18 @@
 //   node tools/shot.mjs out views=town time=0 q=low limit=100 "eval=return (await import('/tools/check_pasada.js')).run(12)"
 import { inside } from '../js/main.js';
 import { car, input, drive } from '../js/drive.js';
+import { shops } from '../js/shops.js';
 import { targets, fare, tipFor, ZONE } from '../js/pasada.js';
+// every door can be bought at: the price goes down, never below nothing, a shirt is worn and all of it is kept
+export function buys() {
+  const m = inside(), P = m.pasada, B = P.book, bad = [], was = JSON.stringify(B), list = shops(), kept = () => JSON.parse(localStorage.getItem('pasada'));
+  for (const s of list) {
+    B.money = 1000; let o = m.shops.offer(s); if (!o) { B.shirt = 0; o = m.shops.offer(s); } if (o.price) { if (!(o.price > 0) || !o.run() || B.money !== 1000 - o.price || kept().money !== B.money) bad.push(['price', s.id]); } else o.run(); if (s.shirt && (B.shirt !== s.shirt || kept().shirt !== s.shirt || m.shops.offer(s))) bad.push(['shirt', s.id]);
+    if (o.price) { B.money = o.price - 1; if (!s.shirt) { m.shops.offer(s).run(); if (B.money !== o.price - 1) bad.push(['too poor', s.id]); } }
+    if (!m.shops.near(s.x, s.z, 9)) bad.push(['not found', s.id]);
+  }
+  if (new Set(B.shirts).size !== B.shirts.length) bad.push('a shirt twice'); Object.assign(B, JSON.parse(was)); P.keep(); return { shops: list.length, bad };
+}
 export async function run(trips = 12) {
   const m = inside(), P = m.pasada, out = { places: targets().length, done: [], bad: [] }, was = localStorage.getItem('pasada'); if (fare(0) !== 15 || fare(1000) !== 25 || tipFor(1) !== 20 || tipFor(.5) !== 10 || !ZONE.test('Angustias Zone II')) out.bad.push('fare');
   m.enter(); m.hold(null); P.start(); let clock = performance.now();

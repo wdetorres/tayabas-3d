@@ -1,0 +1,49 @@
+// Where the pasada money goes: something to eat, or a shirt. The shops are the ones that were seen from the street, at their real doors (trade n in data/houses.json), and a few landmarks. Prices are play money.
+import { W, wall, nearestRoad, street, hash } from './world.js';
+import { surveyPlans, kerb } from './houses.js';
+import { P } from './oldhouses.js';
+
+export const SHIRTS = [['Orange shirt', '#d8601a'], ['Red shirt', '#b3202a'], ['Blue shirt', '#2458a6'], ['Green shirt', '#2f7a4c'], ['White shirt', '#e9e7df'], ['Black shirt', '#23262d'], ['Yellow shirt', '#e0ab2b'], ['Pink shirt', '#d98a94'], ['Purple shirt', '#65468a']];       // the first is the one everybody starts with
+const DISHES = { food: [['Lugaw', 35], ['Pansit habhab', 30], ['Tapsilog', 85], ['Halo-halo', 60], ['Mami', 50], ['Barbecue', 25], ['Goto', 45]], bakery: [['Pandesal', 10], ['Budin', 45], ['Ensaymada', 20]] };
+const KNOWN = { 21321: ['Lugaw', 35], 20836: ['Burger', 45], 22109: ['Pansit Lucban', 95] }, SELLERS = { food: ['duster', 'polo', 'bob', 'big'], bakery: ['duster', 'capri'], clothes: ['skirt', 'long'] };
+// landmarks that sell: x, z of the counter, trade, dish and price
+const SPOTS = [[90.7, 26, 'bakery', 'Pandesal', 10], [-157.6, -260.6, 'food', 'Kape', 70], [305.7, -27.7, 'bakery', 'Budin', 45], [338, 185.5, 'food', 'Buko', 40], [296, 141, 'clothes'], [226, -66, 'food', 'Ice cream', 25]];
+const FAR = 760, OPENINGS = ['shop', 'open', 'fold', 'grid', 'leaf', 'roll'];
+
+// one can walk there: nothing stands between the street and the door
+const open = (x, z) => { const r = nearestRoad(x, z, 22, 7, street); if (!r) return false; const d = Math.hypot(r.x - x, r.z - z), n = Math.ceil(d / .4); for (let i = 0; i < n; i++) if (wall(x + (r.x - x) * i / n, z + (r.z - z) * i / n).d < .22) return false; return true; };
+const sells = (id, trade, dish, price) => { const pick = l => l[Math.floor(hash(id, 41) * l.length)]; if (trade === 'clothes') { const shirt = 1 + Math.floor(hash(id, 43) * (SHIRTS.length - 1)); return { trade, shirt, dish: SHIRTS[shirt][0], price: 120 + 20 * (shirt % 4), look: pick(SELLERS.clothes) }; } const [a, b] = dish ? [dish, price] : KNOWN[id] || pick(DISHES[trade]); return { trade, dish: a, price: b, look: pick(SELLERS[trade]) }; };
+let all; export const listed = () => all || [];                // without looking them up
+export function shops() {
+  if (all) return all; all = [];
+  const add = (id, x, z, h, what) => { if (Math.hypot(x, z) < FAR && open(x, z) && !all.some(s => Math.hypot(s.x - x, s.z - z) < 3)) all.push({ id, x, z, h, ...what }); };
+  SPOTS.forEach(([x, z, ...what], i) => { const r = nearestRoad(x, z, 40, 7, street); if (!r) return; const d = Math.hypot(x - r.x, z - r.z) || 1, dx = (x - r.x) / d, dz = (z - r.z) / d; let k = 0; while (k < d && wall(r.x + dx * k, r.z + dz * k).d > .55) k += .2; k = Math.max(0, k - .2); add('s' + i, r.x + dx * k, r.z + dz * k, Math.atan2(-dx, dz), sells(900 + i, ...what)); });
+  for (const id in W.houses) {
+    const b = W.bld[id]; if (!b || b.gone || !W.houses[id].some(S => S.n in SELLERS)) continue;
+    surveyPlans(b, +id).forEach((U, part) => {
+      if (!(U.sv.n in SELLERS) || U.sv.state) return; let best = null;
+      for (const F of U.lows) if (F.front) for (const q of F.sheet?.[0]?.all || []) if (OPENINGS.includes(q.kind) && q.y0 < U.base + 1.2) { const w = q.b - q.a - OPENINGS.indexOf(q.kind) * .3; if (!best || w > best.w) best = { F, w, u: (q.a + q.b) / 2 }; }
+      const { F, u } = best || { F: U.front, u: U.front.L / 2 }; for (const n of [.6, .9, 1.4, 2]) { const [x, , z] = P(F, u, 0, n); if (wall(x, z).d < .32) continue; if (kerb(x, z) > -.1) add(+id + part / 10, x, z, Math.atan2(F.nx, -F.nz), sells(+id + part, U.sv.n)); break; }
+    });
+  }
+  return all;
+}
+
+// g: $, the pasada (its book, purse and the one line of speech) and wear(colour)
+export function setupShops({ pasada, wear }) {
+  const { book } = pasada; let sellers = new Map(), wait = 0; const dress = () => wear(book.shirt ? SHIRTS[book.shirt][1] : null), any = a => a[Math.floor(Math.random() * a.length)]; if (!SHIRTS[book.shirt]) book.shirt = 0; dress();
+  // the nearest door within reach, and what the button there says and does
+  const near = (x, z, reach) => { let best = null, least = reach; for (const s of listed()) { const d = Math.hypot(s.x - x, s.z - z); if (d < least) { least = d; best = s; } } return best; };
+  function offer(s) {
+    if (s.shirt && book.shirts.includes(s.shirt)) return book.shirt === s.shirt ? null : { text: 'Wear', dot: SHIRTS[s.shirt][1], run: () => { book.shirt = s.shirt; pasada.keep(); dress(); } };
+    return { text: s.shirt ? 'Shirt' : s.dish, price: s.price, dot: s.shirt && SHIRTS[s.shirt][1], run: () => {
+      if (!pasada.spend(s.price)) return pasada.say('Kulang pa ang pera mo.', 3); if (s.shirt) { book.shirts.push(s.shirt); book.shirt = s.shirt; pasada.keep(); dress(); } pasada.say(any(s.shirt ? ['Bagay sa iyo!', 'Salamat po!'] : ['Kain na!', 'Mainit pa iyan.', 'Salamat po!']), 3); return s; } };
+  }
+  // somebody stands at the three nearest doors
+  function step(dt, x, z, placePeople) {
+    if ((wait -= dt) > 0) return; wait = .5; const on = shops().map(s => [Math.hypot(s.x - x, s.z - z), s]).filter(q => q[0] < 70).sort((a, b) => a[0] - b[0]).slice(0, 3).map(q => q[1]);
+    for (const [s, away] of sellers) if (!on.includes(s)) { away(); sellers.delete(s); } for (const s of on) if (!sellers.has(s)) sellers.set(s, placePeople([{ x: s.x, z: s.z, h: s.h, look: s.look, pose: any(['stand', 'hips', 'behind']) }]));
+  }
+  const close = () => { for (const away of sellers.values()) away(); sellers.clear(); wait = 0; };
+  return { near, offer, step, close };
+}

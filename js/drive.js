@@ -20,9 +20,10 @@ export function buildCar() {
 }
 // the drawn model of the chosen vehicle; built the first time it is chosen. ponytail: that first time the picture stands still for a moment; build it in idle time if that annoys
 function dress() {
-  const m = models[car.ride] ||= V.make(); m.rest ??= m.hull.position.y; if (J) car.body.remove(J.group); J = m; car.body.add(J.group); const [w, l, off, h, dark] = V.shade; SHADE.uBody.value.set(w, l, dark, h);
+  const m = models[car.ride] ||= V.make(); m.rest ??= m.hull.position.y; if (J) car.body.remove(J.group); J = m; J.shirt?.(shirt); car.body.add(J.group); const [w, l, off, h, dark] = V.shade; SHADE.uBody.value.set(w, l, dark, h);
   SHADE.uTyre.value.forEach((q, i) => { const w = V.wheels[i]; w ? q.set(w.x, w.f + off) : q.set(99, 99); });
 }
+let shirt = null; export const wear = hex => { shirt = hex; J?.shirt?.(hex); };       // the colour of the rider's shirt, null for his own
 export function choose(name) {
   V = GARAGE[name]; Object.assign(car, { ride: name, size: V.size, gear: 1, shift: 0, rpm: V.idle, turn: 0, steer: 0, wr: 0, wp: 0, roll: 0, skid: [0, 0, 0] }); ground.fill(0); squash.fill(0); fresh = true; if (!pool) return;
   dress(); trail.length = out = wedged = tried = pent = foot = swerve = solidly = 0; for (let i = 0; i < 40; i++) rails(); const q = room(); if (!q) { place(car.x, car.z, car.h); return; }

@@ -15,7 +15,7 @@ const CALLS = { market: 'palengke', cityhall: 'bagong munisipyo', oldhall: 'luma
 const ask = p => { const c = CALLS[p.id] || p.short; return any([`Sa ${c} po.`, `Pahatid po sa ${c}.`, `Hanggang sa ${c} lang po.`, ...OPEN.has(p.id) ? [] : [`Sa tapat po ng ${c}.`]]); };
 export const fare = L => 15 + 5 * Math.floor(L / 400), tipFor = smooth => Math.round(20 * smooth);       // play money
 
-let book; try { book = JSON.parse(localStorage.getItem('pasada')); } catch {} book = { stamps: {}, rides: 0, money: 0, ...book };
+let book; try { book = JSON.parse(localStorage.getItem('pasada')); } catch {} book = { stamps: {}, rides: 0, money: 0, shirts: [0], shirt: 0, ...book };       // shirts: which of SHIRTS in js/shops.js are bought, shirt: the one that is worn
 const keep = () => { try { localStorage.setItem('pasada', JSON.stringify(book)); } catch {} };
 
 // a spot at the edge of a street of the poblacion where somebody can stand, not too far to fetch
@@ -49,8 +49,9 @@ export function setupPasada(g) {
     const s = Math.sin(car.h), c = -Math.cos(car.h); for (const e of [1.9, -1.9]) { const x = car.x - c * e, z = car.z + s * e; if (wall(x, z).d < .4) continue; const [a, b] = at(...p.at); off(); away = placePeople([{ x, z, h: Math.atan2(a - x, z - b), look: now.local ? 'polo' : 'long' }]); break; }      // gets out and looks at the place
     now = { is: 'paid', x: car.x, z: car.z }; purse(); g.face(...at(...p.at)); say(p.short, 6, `+₱${f + t}`); el.classList.add('paid');
   }
+  const spend = n => { if (book.money < n) { purse(); return false; } book.money -= n; keep(); purse(); return true; };
   function step(dt) {                                        // once per frame while driving
-    if (!now) return; const v = Math.abs(car.speed); if (left > 0 && (left -= dt) <= 0) { hush(); if (now.is === 'paid') return fetch(); }
+    const v = Math.abs(car.speed); if (left > 0 && (left -= dt) <= 0) { hush(); if (now?.is === 'paid') return fetch(); } if (!now) return;
     if (now.is === 'fetch') {
       if (!now.c) { if ((now.wait -= dt) < 0) fetch(); return; } const d = far(now.c.X, now.c.Z); if (d < 9 && v < .7) return board(); if (d > 40 && !g.goal()) g.lead({ x: now.c.X, z: now.c.Z, name: 'Passenger', quiet: true, up: 2.1 });
     } else if (now.is === 'ride') {
@@ -71,5 +72,5 @@ export function setupPasada(g) {
     g.closeAll(); const [have, all] = tally(); $('book-sum').textContent = `${have} of ${all} visited`; pictures($('book-list'));
     $('book-go').textContent = now ? 'End Pasada' : 'Start Pasada'; $('book-go').className = now ? '' : 'go'; $('book-go').onclick = () => { g.closeAll(); now ? end() : start(); }; g.show('book');
   }
-  return { start, end, open, step, tally, get now() { return now; }, book };
+  return { start, end, open, step, tally, say, spend, keep, get now() { return now; }, book };
 }

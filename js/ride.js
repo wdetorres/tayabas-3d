@@ -108,14 +108,15 @@ function bike(k, o) {
 
 // ---------- the rider, the same person on both; the legs' bones let the left foot come down
 const LEG = { hip: [.085, .865, .2], knee: [.165, .81, -.2], ankle: [.165, .385, -.06] };
-function rider(k, x, o) {
+function rider(k, x, o) {                                // k.cloth: which corners are his shirt, for shirt() below
+  const from = k.p.length / 3; k.cloth = [];
   const T = spline([[.176, .812, .146], [.174, .88, .14], [.155, 1.02, .108], [.162, 1.16, .108], [.186, 1.29, .112], [.19, 1.355, .098], [.15, 1.415, .078], [.075, 1.45, .062], [.058, 1.468, .055]], 28), zc = y => .205 - .1 * smooth((y - .84) / .5) - .012 * smooth((y - 1.36) / .1);
   k.at(x, 0, 0, 0, 0, 0, () => {
-    k.chest(() => { k.use('jersey', HULL); k.grid(k.seg(24), k.seg(20), (u, v) => { const p = along(T, v), a = u * 2 * PI, f = .007 * Math.sin(p[1] * 41 + a * 2) * Math.sin(a * 3 + p[1] * 9); return [Math.cos(a) * (p[0] + f), p[1], zc(p[1]) + Math.sin(a) * (p[2] + f)]; }, { flip: true, art: ART.jersey, uv: (u, v) => [1 - u, 1 - v] }); });
+    k.chest(() => { k.use('jersey', HULL); k.grid(k.seg(24), k.seg(20), (u, v) => { const p = along(T, v), a = u * 2 * PI, f = .007 * Math.sin(p[1] * 41 + a * 2) * Math.sin(a * 3 + p[1] * 9); return [Math.cos(a) * (p[0] + f), p[1], zc(p[1]) + Math.sin(a) * (p[2] + f)]; }, { flip: true, art: ART.jersey, uv: (u, v) => [1 - u, 1 - v] }); }); k.cloth.push([from, k.p.length / 3]);
     k.use('shorts'); k.ball(0, .855, .215, .158, .088, .118, 16);
     k.both(e => {
       const arm = spline([[.11, 1.365, .098], [.186, 1.342, .1], [.236, 1.262, .1], [.292, 1.17, .07], [.322, 1.09, -.03], [.324, 1.062, -.12], [.3205, 1.066, -.178]], 27), at = p => clamp((.1 - p.z) / .27, 0, 1) ** 1.2;            // the hand goes with the bar, the shoulder stays
-      k.tie = [STEER, at]; k.chest(() => { k.use('sleeve', HULL); k.tube(arm.slice(0, 14), .06, 13, { thin: t => mix(.92, 1.04, smooth(t * 2)) }); k.use('cuff'); k.tube(arm.slice(12, 14), .0665, 13); }); k.use('skin'); k.tube(arm.slice(12), .045, 13, { thin: t => mix(1, .62, smooth(t * 1.05)) * (1 + .1 * Math.sin(clamp(t * 2, 0, 1) * PI)) }); k.tie = null;
+      k.tie = [STEER, at]; k.chest(() => { const a = k.p.length / 3; k.use('sleeve', HULL); k.tube(arm.slice(0, 14), .06, 13, { thin: t => mix(.92, 1.04, smooth(t * 2)) }); k.cloth.push([a, k.p.length / 3]); k.use('cuff'); k.tube(arm.slice(12, 14), .0665, 13); }); k.use('skin'); k.tube(arm.slice(12), .045, 13, { thin: t => mix(1, .62, smooth(t * 1.05)) * (1 + .1 * Math.sin(clamp(t * 2, 0, 1) * PI)) }); k.tie = null;
       k.use('skin', STEER); k.at(.3185, 1.0385, -.202, 0, -.595, 0, () => k.at(0, -.001, 0, .25, 0, PI / 2, () => hand(k)));
       const [th, sh, ft] = e < 0 ? [THIGH, SHIN, FOOT] : [HULL, HULL, HULL], { hip, knee, ankle } = LEG;
       k.tie = [sh, p => 1 - (p.z - knee[2] + .02) / .09]; k.use('shorts', th); k.tube(spline([[hip[0] - .012, hip[1] - .012, hip[2] + .02], [hip[0] + .012, hip[1] + .012, hip[2] - .1], mix3(hip, knee, .62), [knee[0], knee[1] + .004, knee[2] + .03], [knee[0], knee[1] - .035, knee[2] - .004], [knee[0], knee[1] - .1, knee[2] + .008]], 20), .092, 14, { thin: t => mix(.8, 1, smooth(t * 3.5)) * mix(1, .8, t) }); k.tie = null; k.ball(hip[0] - .012, hip[1] - .015, hip[2] + .02, .074, .072, .08, 12);
@@ -190,7 +191,10 @@ const make = o => () => {
   // the left leg between the peg (0) and the road (1): the knee follows from the two lengths
   const a = knee.distanceTo(hip), b = ankle.distanceTo(knee), t0 = knee.clone().sub(hip).normalize(), s0 = ankle.clone().sub(knee).normalize(), P = new V(), D = new V(), N = new V(), q = new THREE.Quaternion();
   const step = v => { v = smooth(v); P.lerpVectors(ankle, D.set(x0 - .3, .105, .03), v); P.x -= Math.sin(v * PI) * .05; D.copy(P).sub(hip); const d = Math.min(D.length(), a + b - 1e-3), c = (a * a + d * d - b * b) / (2 * a * d); D.normalize(); N.copy(knee).sub(hip); N.x -= .12 * v; N.addScaledVector(D, -N.dot(D)).normalize(); D.multiplyScalar(c).addScaledVector(N, Math.sqrt(1 - c * c)); thigh.quaternion.setFromUnitVectors(t0, D); N.copy(hip).addScaledVector(D, a); D.copy(P).sub(N).normalize(); q.setFromUnitVectors(s0, D); shin.quaternion.copy(thigh.quaternion).invert().multiply(q); foot.quaternion.copy(q).invert(); };
-  return { group, mesh, hull, wheels, steer, tilt, head, chest: mesh.chest, dials: [needle, new THREE.Object3D()], ...(o.car ? {} : { foot: step }), ...(o.car ? pane(hull, REST) : {}), lamp: LAMP.value, street: STREET.value, spot: SPOT.value, triangles: (k.big.length + k.inner.length + k.small.length + k.body.length) / 3 };
+  // a shirt from a shop is plain; without a colour he wears his own again, with the letters on it
+  const T = mesh.geometry.attributes.tint, U = mesh.geometry.attributes.uv, own = [T.array.slice(), U.array.slice()], blank = [(ART.white[0] + 30) / 2048, 1 - (ART.white[1] + 30) / 2048];
+  const shirt = hex => { T.array.set(own[0]); U.array.set(own[1]); if (hex) for (const [a, b] of k.cloth) for (let i = a; i < b; i++) { for (let j = 0; j < 3; j++) T.array[i * 4 + j] = parseInt(hex.slice(1 + j * 2, 3 + j * 2), 16); U.array.set(blank, i * 2); } T.needsUpdate = U.needsUpdate = true; };
+  return { group, mesh, shirt, hull, wheels, steer, tilt, head, chest: mesh.chest, dials: [needle, new THREE.Object3D()], ...(o.car ? {} : { foot: step }), ...(o.car ? pane(hull, REST) : {}), lamp: LAMP.value, street: STREET.value, spot: SPOT.value, triangles: (k.big.length + k.inner.length + k.small.length + k.body.length) / 3 };
 };
 const pane = (hull, rest) => { const glass = windscreen(X1 - X0 - .1, .72); glass.position.set(XM, 1.137 - rest, -.595); glass.rotation.x = .38; hull.add(glass); return { glass }; };
 const look = { bulb: `vec3(${XM.toFixed(3)},1.42,.1)`, hub: '.52', low: '.62,.05' };

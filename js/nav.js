@@ -1,4 +1,5 @@
 // Finding the way on the real street network, and the small map drawn from it while driving. Nothing here knows the page.
+import { listed } from './shops.js';
 import { W, nearestRoad, clamp, street } from './world.js';
 import { PLACES } from './places.js';
 import { at } from './city.js';
@@ -48,6 +49,9 @@ export function keepUp(r, x, z) {                           // how far along the
 // ---------- the small map: the street ahead is up
 let stamp, stampN = 0; const line = (g, r, from = 0) => { g.beginPath(); const [x, z] = point(r, from); g.moveTo(x, z); for (let i = 0; i < r.s.length; i++) if (r.s[i] > from) g.lineTo(r.x[i], r.z[i]); }, pin = (g, r) => { g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = '#f6cb55'; g.fill(); g.strokeStyle = '#0c111c'; g.lineWidth = r * .38; g.stroke(); };
 const rest = (g, r, goal, w) => { g.setLineDash([w, w * 2]); g.beginPath(); g.moveTo(r.x.at(-1), r.z.at(-1)); g.lineTo(goal.x, goal.z); g.lineWidth = w; g.stroke(); g.setLineDash([]); };      // from the street to the place itself
+// a bowl or a shirt where one can buy it, upright on the turning map, only close by
+const BOWL = new Path2D('M-13 -2H13A13 13 0 0 1 -13 -2ZM-5 -7V-13M5 -7V-13'), SHIRT = new Path2D('M-6 -12L-15 -6L-11 1L-8 -1V12H8V-1L11 1L15 -6L6 -12A6 5 0 0 1 -6 -12Z');
+const sign = (g, s, h, px) => { g.save(); g.translate(s.x, s.z); g.rotate(h); g.scale(px, px); g.fillStyle = '#fff'; g.strokeStyle = '#0c111c'; g.lineWidth = 7; const p = s.trade === 'clothes' ? SHIRT : BOWL; g.stroke(p); g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke(p); g.fill(p); g.restore(); };
 export function drawMini(g, n, tall, me, route, goal, R = 300) {  // n, tall: its pixels across and down; R: metres to each side
   const u = n / 380, k = n / 2 / R, mid = tall * .64, S = W.seg, B = W.segB, Q = R * 1.65, put = new Map(), water = new Path2D(); stamp ||= new Uint32Array(S.n); stampN++;
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, n, tall); g.fillStyle = 'rgba(12,17,28,.72)'; g.fillRect(0, 0, n, tall); g.translate(n / 2, mid); g.rotate(-me.h); g.scale(k, k); g.translate(-me.x, -me.z); g.lineCap = g.lineJoin = 'round';
@@ -57,6 +61,7 @@ export function drawMini(g, n, tall, me, route, goal, R = 300) {  // n, tall: it
   }
   const px = u / k; g.strokeStyle = 'rgba(96,150,178,.75)'; g.lineWidth = 9; g.stroke(water); for (const q of [...put.keys()].sort((a, b) => b - a)) { g.lineWidth = (q < 3 ? 19 : q < 5 ? 14 : q < 7 ? 11 : 5) * px; g.strokeStyle = q < 3 ? '#fff' : q < 7 ? 'rgba(214,214,206,.72)' : 'rgba(180,178,166,.4)'; g.stroke(put.get(q)); }
   g.fillStyle = '#fff'; for (const p of PLACES) { const [x, z] = at(...p.at); if (Math.hypot(x - me.x, z - me.z) < Q) { g.beginPath(); g.arc(x, z, (p.top ? 9 : 6) * px, 0, 7); g.fill(); } }      // landmarks
+  for (const s of listed()) if (Math.hypot(s.x - me.x, s.z - me.z) < 40) sign(g, s, me.h, px);
   if (route) { line(g, route, route.at); g.strokeStyle = '#0c111c'; g.lineWidth = 26 * px; g.stroke(); g.strokeStyle = '#f6cb55'; g.lineWidth = 17 * px; g.stroke(); rest(g, route, goal, 9 * px); }
   const edge = (x, y, m) => { const f = Math.min(1, (n / 2 - m) / Math.max(Math.abs(x), 1e-9), (y < 0 ? mid - m : tall - mid - m) / Math.max(Math.abs(y), 1e-9)); return [n / 2 + x * f, mid + y * f]; }, sn = Math.sin(me.h), cs = Math.cos(me.h);      // on the map, or at its edge in that direction
   if (goal) { const X = (goal.x - me.x) * k, Z = (goal.z - me.z) * k; g.setTransform(u, 0, 0, u, ...edge(X * cs + Z * sn, Z * cs - X * sn, 24 * u)); pin(g, 17); }
