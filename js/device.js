@@ -1,0 +1,13 @@
+// Which picture quality fits this device, guessed before anything is drawn: 0 full, 1 without the soft corner shade, 2 low, 3 light. js/main.js still lowers it while running when frames come slowly. least: what was learned on this device before
+const NONE = /swiftshader|llvmpipe|softpipe|basic render|software/i;                                          // no graphics chip at work at all
+const OLD = /Mali-(4|T\d|G31|G5[0-7]\b)|Adreno \(TM\) ([2-5]\d\d|6[01]\d)\b|PowerVR|VideoCore|Vivante/i;            // cheap and old phones
+const SMALL = /Intel.*(HD|UHD|GMA|Iris(?!.*Xe))|Intel\(R\) Graphics|Radeon(\(TM\))? (HD|R[2-7]|Vega \d+|Graphics)|AMD Radeon\(TM\) Graphics|GeForce (MX|GT |GT\d|[2-9]\d\dM|9[1-4]0)|Mali|Adreno|Microsoft/i;      // chips that share the memory of a plain laptop
+const MIDDLE = /Iris.*Xe|Arc\(TM\) Graphics|Radeon(\(TM\))? \d\d\dM\b|GeForce (GTX )?(9[5-9]\d|10[2-5]\d)/i;
+export function tier({ want, gpu = '', touch, cores = 8, memory = 8, least = 0 }) {
+  const asked = { full: 0, high: 0, med: 1, low: 2, light: 3 }[want]; if (asked !== undefined) return least > 2 && asked === 2 ? 3 : asked;
+  const guess = NONE.test(gpu) || touch && (memory <= 2 || OLD.test(gpu)) ? 3 : touch || cores < 6 || memory <= 2 || SMALL.test(gpu) ? 2 : MIDDLE.test(gpu) ? 1 : 0;
+  return Math.max(guess, least);
+}
+export function chip() {                                     // the name of the graphics chip; some browsers keep it to themselves
+  try { const gl = document.createElement('canvas').getContext('webgl2'), x = gl.getExtension('WEBGL_debug_renderer_info'), name = String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); gl.getExtension('WEBGL_lose_context')?.loseContext(); return name; } catch { return ''; }
+}
