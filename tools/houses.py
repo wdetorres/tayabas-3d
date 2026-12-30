@@ -1168,6 +1168,9 @@ def missing(notes, G, M, recs, fixes):
                 if not G.clash(q, n.get('replaces') or ()): rect, why = q, None; break
             if why: q, w2 = G.fit(rect[0], rect[1], clamp(float(r.get('wide') or 2 * max(rect[2:4])), 2.5, 42), clamp(2 * min(rect[2:4]), 3, 16), names); rect, why = (q, None) if q else (rect, w2)
         if why: lost.append((f, where, why)); continue
+        own = next((v['rect'] for at, v in fixes.items() if ',' in at and v.get('rect') and math.dist(map(float, at.split(',')), rect[:2]) < 2.5), None)      # an added house that lies wrong
+        if own: why = G.clash(own, n.get('replaces') or ()); rect = rect if why else own
+        if why: lost.append((f, where, f'its own rect stands on {why}'))
         rect = [round(v, 2) for v in rect[:4]] + [rect[4]]; k_ = f'a{len(out) + 1}'; G.new.append((k_, rect)); G.of[k_] = f; under = [i for i in G.gone if hits(shrink(rect, .3), G.B[i].ring)]
         e = dict(id=k_, rect=rect[:4] + [round(math.degrees(rect[4]) % 360, 1)]); P = Place(rect=rect); more = {'replaces': under} if under else {}
         for at, v in fixes.items(): r.update(v if ',' in at and math.dist(map(float, at.split(',')), rect[:2]) < 2.5 else {})
