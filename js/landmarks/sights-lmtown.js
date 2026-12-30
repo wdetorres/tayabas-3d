@@ -19,7 +19,7 @@ export const IRON = hex('#1d1c1b'), WHITE = hex('#e8e5dc'), NIGHT = [DARK, hex('
 const GHOST = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, shadowSide: THREE.DoubleSide });
 const jobs = [];
 function work() {
-  const t = performance.now(); while (jobs.length && performance.now() - t < 4) { const j = jobs[0]; j.run ??= j.f(); if (j.run.next().done) jobs.shift(); } if (jobs.length) requestAnimationFrame(work);
+  if (!Q.built) return requestAnimationFrame(work); const t = performance.now(); while (jobs.length && performance.now() - t < 4) { const j = jobs[0]; j.run ??= j.f(); if (j.run.next().done) jobs.shift(); } if (jobs.length) requestAnimationFrame(work);
 }
 export function sight(name, at, parts, small = []) {
   const lod = new THREE.LOD(), C = [at[0], at[1] + 4, at[2]], put = m => { const o = m.mesh(); o.position.set(-C[0], -C[1], -C[2]); o.updateMatrix(); return o; }, far = new Mason(true).at(...at); lod.position.set(...C); lod.name = name;

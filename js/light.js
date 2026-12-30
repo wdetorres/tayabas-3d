@@ -6,7 +6,7 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 const deg = Math.PI / 180, v3 = (r = 0, g = 0, b = 0) => ({ value: new THREE.Vector3(r, g, b) });
-export const Q = { low: false, smooth: true, ao: true, shadow: 2048, reach: 300, sky: [4096, 1024], pixels: 2.8e6 };         // picture quality, set once at the start
+export const Q = { built: false, low: false, smooth: true, ao: true, shadow: 2048, reach: 300, sky: [4096, 1024], pixels: 2.8e6 };         // picture quality, set once at the start. built: everything stands, so the near versions of the landmarks may be made; before that the plants would take them for solid ground
 export const AIR = { uSun: v3(0, 1, 0), uSunCol: v3(), uZen: v3(), uHz: v3(), uHzSun: v3(), uAir: { value: new THREE.Vector4(2.6e-4, 700, 198, 0) }, uTime: { value: 0 }, uWet: { value: 0 }, uNight: { value: 0 }, uClear: { value: 0 }, uRich: { value: 0 },                          // uClear: haze this thin is not seen at all; only the map uses it, like uRich, its contrast
   uLamp: { value: Array.from({ length: 14 }, () => new THREE.Vector4()) }, uBeam: { value: new THREE.Vector4() }, uBeamDir: v3(0, 0, -1), uPair: { value: 1 } };      // street lamps near the player: place and strength; the headlights: place and strength, direction, and whether there are two side by side
 export const NOW = { el: 24, az: 238, cover: .52, haze: 2.6e-4, hazeH: 700, gloom: 0, wet: 0, falling: 0 };      // the weather and hour being shown

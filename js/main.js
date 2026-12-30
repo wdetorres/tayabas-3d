@@ -43,14 +43,19 @@ if (LITE) Object.assign(Q, { low: true, shadow: 1536, reach: 90, sky: [1536, 384
 if (LIGHT) Object.assign(Q, { smooth: false, shadow: 1024, reach: 70, sky: [1024, 256], pixels: 7.5e5 });
 
 // ---------- loading
-const FILES = ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses'], TOTAL = 6.7;
-let got = 0, failed = false; let raising = false; const progress = n => { if (failed) return; got += n; const mb = got / 1e6; if (!raising) $('load-text').textContent = `Loading, ${mb.toFixed(1)} of ${TOTAL} MB`; $('bar').firstElementChild.style.transform = `scaleX(${Math.min(1, mb / TOTAL)})`; };
-async function bytes(path) {
-  const r = await fetch(path); if (!r.ok) throw new Error(`${path} answered ${r.status}`); const parts = [], rd = r.body.getReader();
-  for (;;) { const { done, value } = await rd.read(); if (done) return new Blob(parts); parts.push(value); progress(value.length); }
+const FILES = ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses'], TOTAL = 5.8;
+let got = 0, failed = false; let raising = false; const progress = n => { got += n; if (!failed && !raising) { came = -1; loading(.4 + .6 * Math.min(1, got / 1e6 / TOTAL)); } };      // came, loading, loadFailed: in index.html
+async function bytes(path, tries = 2) {                     // a connection that breaks off gets two more chances
+  let n = 0; try {
+    const r = await fetch(path); if (!r.ok) throw new Error(`${path} answered ${r.status}`); const parts = [], rd = r.body.getReader();
+    for (;;) { const { done, value } = await rd.read(); if (done) return new Blob(parts); parts.push(value); n += value.length; progress(value.length); }
+  } catch (e) { if (!tries) throw e; got -= n; await new Promise(r => setTimeout(r, 4500 / tries - 1000)); return bytes(path, tries - 1); }
 }
-const pause = () => new Promise(r => setTimeout(r));
-function fail(text) { failed = true; $('say').textContent = text; $('load-text').textContent = text; $('bar').hidden = true; $('retry').hidden = false; $('retry').onclick = () => location.reload(); }
+const ground2 = big => bytes(`data/satellite${big ? '' : '-small'}.jpg`).then(b => createImageBitmap(b));      // the small picture of the ground is a fifth of the download and looks the same behind the first words
+async function finer() { if (LIGHT || navigator.connection?.saveData) return; try { satellite(await ground2(true), LITE); wake(); } catch {} sharper = 0; }
+let sharper = LIGHT || navigator.connection?.saveData ? 0 : 1;
+const pause = () => new Promise(r => setTimeout(r)); let rested = 0; const rest = async () => { if (performance.now() - rested < 30) return; await pause(); rested = performance.now(); };      // between two pieces of work, so that the page never stands still for long
+function fail(text) { failed = true; loadFailed(text); }
 
 let renderer, scene, camera, controls, mode = 'map', frame = 0, awake = 90, last = 0;
 async function start() {
@@ -59,24 +64,25 @@ async function start() {
   const D = {}; let picture;
   try {
     const jobs = FILES.map(async f => { D[f] = JSON.parse(await (await bytes(`data/${f}.json`)).text()); });
-    picture = bytes('data/satellite.jpg').then(b => createImageBitmap(b, LIGHT ? { resizeWidth: 1550, resizeQuality: 'high' } : {})); picture.catch(() => {});      // the city is built while this one is still on its way
-    await Promise.all(jobs);
+    // what needs no data is made while that is on its way
+    scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(45, 1, 10, 60000); await pause(); initLight(scene, camera); day('afternoon'); bakeSky(); await pause(); drawMasonry(renderer);
+    await Promise.all(jobs); picture = ground2(); picture.catch(() => {});      // and this one comes while the city is built
   } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
-  raising = true; $('load-text').textContent = 'Building the city'; await pause();
-  build(D); for (const f of FILES) delete D[f]; scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(45, 1, 10, 60000);
-  initLight(scene, camera); day('afternoon'); bakeSky(); await pause();
+  raising = true; clearTimeout(stalled); $('load-text').textContent = 'Building the city'; await pause();
+  build(D); for (const f of FILES) delete D[f]; await pause();
   groundTextures(); await pause(); initPaint(renderer, LIGHT ? 512 : LITE ? 1024 : 2048); await pause(); initTerrain(); scene.add(terrain.group); await pause();
-  drawMasonry(renderer); initCity(); buildLandmarks(); scene.add(city.group); initNature(LIGHT ? 1000 : LITE ? 1800 : 5000, renderer); if (LITE) { nature.reach = 420; terrain.detail = 1.2; } scene.add(nature.group); initPeople(); scene.add(folk.group);
-  initRain(scene, LITE); scene.add(buildCar(city.mat)); car.body.visible = false; initTraffic(); scene.add(initVehicles(), initStreet(), route, ...initLine());
+  await initCity(rest); await buildLandmarks(rest); scene.add(city.group); await pause(); initNature(LIGHT ? 1000 : LITE ? 1800 : 5000, renderer); if (LITE) { nature.reach = 420; terrain.detail = 1.2; } scene.add(nature.group); Q.built = true; await pause(); initPeople(); scene.add(folk.group);
+  await pause(); initRain(scene, LITE); scene.add(buildCar(city.mat)); car.body.visible = false; await pause(); initTraffic(); await pause(); scene.add(initVehicles(), initStreet(), route, ...initLine());
   for (const o of [scene, terrain.group, city.group, nature.group]) o.matrixAutoUpdate = false;       // they stay where they are (the people's group does not); otherwise every picture works out the place of everything in them again
   controls = new MapControls(camera, canvas); Object.assign(controls, { enableDamping: true, dampingFactor: .14, zoomToCursor: true, minDistance: 45, maxDistance: 36000, maxPolarAngle: 1.5, rotateSpeed: .6 });
   controls.addEventListener('change', wake); controls.addEventListener('start', still);
   canvas.addEventListener('wheel', e => { if (mode === 'drive' || e === fed || e.ctrlKey) return; e.preventDefault(); e.stopImmediatePropagation(); roll = clamp(roll + e.deltaY * (e.deltaMode ? 30 : 1) * 2.6, -1500, 1500); rollAt = { clientX: e.clientX, clientY: e.clientY }; wake(); }, { capture: true, passive: false });       // a notch goes a good step nearer, spread over a few pictures
   for (const b of W.barangays) for (const r of b.rings) for (let i = 0; i < r.length; i += 2) { EDGE[0] = Math.min(EDGE[0], r[i]); EDGE[1] = Math.min(EDGE[1], r[i + 1]); EDGE[2] = Math.max(EDGE[2], r[i]); EDGE[3] = Math.max(EDGE[3], r[i + 1]); }
   const h = OPEN(); setPose({ ...h, d: h.d * 2.4, el: h.el + 12 * deg, from: h.from + .35 }); resize(); addEventListener('resize', resize); updatePaint(0, 0, true);
-  canvas.addEventListener('webglcontextrestored', () => { $('lost').close(); lostContext(); drawMasonry(renderer); redrawNature(); redrawPeople(); const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); });   // phones drop the context in the background, and the street pictures with it
-  try { satellite(await picture); } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
-  ui(); requestAnimationFrame(t => { last = t; tick(t); warm(); $('loader').remove(); $('doors').hidden = false; $('welcome').classList.remove('loading'); if (back) again(); else flyTo(OPEN(), 7000, { turn: .004 }); });
+  canvas.addEventListener('webglcontextrestored', () => { $('lost').close(); lostContext(); drawMasonry(renderer); redrawNature(); redrawPeople(); if (LITE) { U.uSat.value = null; ground2(!LIGHT).then(b => satellite(b, true), () => {}); } const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); });   // phones drop the context in the background, and the street pictures with it
+  try { satellite(await picture, LITE); } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
+  ui(); await Promise.race([shaders(), new Promise(r => setTimeout(r, 8000))]);
+  requestAnimationFrame(t => { last = t; tick(t); warm(); setTimeout(finer, 1500); $('loader').remove(); $('doors').hidden = false; $('welcome').classList.remove('loading'); if (back) again(); else flyTo(OPEN(), 7000, { turn: .004 }); });
 }
 // some devices take the picture away when graphics memory runs short, and not all give it back: open again at the same place in a lighter version. When that is not possible, say so instead of leaving a blank screen with only the names
 function gone() {
@@ -88,7 +94,8 @@ function gone() {
 function again() { enter(); if (back.street) startDrive(back.x, back.z, null, back.h); else setPose(back); }
 
 // what only a drive shows is hidden on the map: have its shaders made in the background now, not all at once on the first metre
-function warm() { car.body.visible = folk.group.visible = true; renderer.render(scene, camera); car.body.visible = folk.group.visible = false; setTimeout(tune, 400); const t = LITE ? null : new THREE.WebGLRenderTarget(1, 1); renderer.setRenderTarget(t); renderer.compileAsync(scene, camera).catch(() => {}); renderer.setRenderTarget(null); t?.dispose(); }
+function warm() { car.body.visible = folk.group.visible = true; renderer.render(scene, camera); car.body.visible = folk.group.visible = false; setTimeout(tune, 400); shaders(); }
+function shaders() { const t = LITE ? null : new THREE.WebGLRenderTarget(1, 1); renderer.setRenderTarget(t); const made = renderer.compileAsync(scene, camera).catch(() => {}); renderer.setRenderTarget(null); t?.dispose(); return made; }
 
 // ---------- map camera: a point on the ground, a distance, a height angle and the compass side the camera stands on
 const deg = Math.PI / 180, wake = () => { awake = 45; };
@@ -158,7 +165,7 @@ function tick(now) {
   camera.updateMatrixWorld(); updateVehicles(camera, driving && !halt ? dt : 0); const c = camera.position, low = c.y - ground(clamp(c.x, W.x0, W.x1), clamp(c.z, W.z0, W.z1));
   updatePaint(fx, fz, false, d); lod = updateTerrain(c, frame, driving ? 4 : 7);
   const more = updateCity(c, driving ? (LIGHT ? 900 : LITE ? 1500 : 2600) : (LIGHT ? 2200 : LITE ? 3200 : 6500), driving ? 3 : 7), trees = updateNature(driving ? fx + Math.sin(car.h) * 180 : fx, driving ? fz - Math.cos(car.h) * 180 : fz, driving || d < 2600, driving ? 3 : 7, camera);
-  const walls = updateStreet(fx, fz, driving ? 0 : d, driving ? 2 : 5); lampLight([...lamps, ...church, ...square, ...chapels, ...outside, ...gardens], driving ? fx + Math.sin(car.h) * 16 : fx, driving ? fz - Math.cos(car.h) * 16 : fz); nature.near = folk.group.visible = driving || !!flight?.low; pending = lod + more + trees + walls + building() + (blend || flight ? 1 : 0) + skyBusy(); if (pending) awake = Math.max(awake, 12); updateLight(driving && !blend, d, low, calm.matches ? 0 : now / 1000);
+  const walls = updateStreet(fx, fz, driving ? 0 : d, driving ? 2 : 5); lampLight([...lamps, ...church, ...square, ...chapels, ...outside, ...gardens], driving ? fx + Math.sin(car.h) * 16 : fx, driving ? fz - Math.cos(car.h) * 16 : fz); nature.near = folk.group.visible = driving || !!flight?.low; pending = lod + more + trees + walls + building() + (blend || flight ? 1 : 0) + skyBusy() + sharper; if (pending) awake = Math.max(awake, 12); updateLight(driving && !blend, d, low, calm.matches ? 0 : now / 1000);
   updateRain(camera, driving ? car.vx : 0, driving ? car.vz : 0); if (!calm.matches) nature.time.value = now / 1000;
   if (ms < 90 && !document.hidden && !lod && !more && !trees && !walls) adapt(ms, now);   // loading work is not slowness; resizing clears the canvas, so do it before drawing
   renderer.render(scene, camera); if (driving) hud(now); labels(driving, d);

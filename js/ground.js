@@ -17,8 +17,8 @@ export const U = {                                     // shared shader inputs
 };
 const data = (a, w, h, fmt, filter, type) => { const t = new THREE.DataTexture(a, w, h, fmt, type); t.minFilter = t.magFilter = filter; t.unpackAlignment = 1; t.needsUpdate = true; return t; };
 
-export function satellite(image) {
-  const sat = U.uSat.value = new THREE.Texture(image); sat.wrapS = sat.wrapT = THREE.MirroredRepeatWrapping; sat.flipY = false; sat.colorSpace = THREE.NoColorSpace; sat.generateMipmaps = true; sat.minFilter = THREE.LinearMipmapLinearFilter; sat.anisotropy = 8; sat.needsUpdate = true;
+export function satellite(image, once) {                   // once: a light version lets go of the picture when the graphics chip has it
+  U.uSat.value?.dispose(); const sat = U.uSat.value = new THREE.Texture(image); if (once) sat.onUpdate = () => image.close(); sat.wrapS = sat.wrapT = THREE.MirroredRepeatWrapping; sat.flipY = false; sat.colorSpace = THREE.NoColorSpace; sat.generateMipmaps = true; sat.minFilter = THREE.LinearMipmapLinearFilter; sat.anisotropy = 8; sat.needsUpdate = true;
 }
 export function groundTextures() {
   const { ids, cover, dem, dw, dh, px, pz } = W;

@@ -125,7 +125,6 @@
 <link rel="preload" as="fetch" crossorigin href="data/grid-barangay.json">
 <link rel="preload" as="fetch" crossorigin href="data/grid-cover.json">
 <link rel="preload" as="fetch" crossorigin href="data/houses.json">
-<link rel="preload" as="fetch" crossorigin fetchpriority="low" href="data/satellite.jpg">
 <!-- /preload -->
 </head>
 <body data-layer="map">
@@ -308,7 +307,14 @@
 </main>
 <noscript>This 3D map needs JavaScript.</noscript>
 <script>
-  function loadFailed() { for (const id of ['load-text', 'say']) document.getElementById(id).textContent = 'The 3D map did not load. Check your connection.'; document.getElementById('bar').hidden = true; const b = document.getElementById('retry'); b.hidden = false; b.onclick = () => location.reload(); }
+  // the bar while loading, first by the files that have arrived and then, from js/main.js, by their bytes. When nothing arrives for 20 seconds it says so
+  const loader = id => document.getElementById(id), files = document.querySelectorAll('link[rel=modulepreload]').length; let stalled = 0, came = 0; loader('retry').onclick = () => location.reload();
+  function loading(share) {
+    clearTimeout(stalled); if (!loader('bar')) return; loader('retry').hidden = true; loader('load-text').textContent = 'Loading ' + Math.round(share * 100) + '%'; loader('bar').firstElementChild.style.transform = 'scaleX(' + share + ')';
+    stalled = setTimeout(() => { loader('load-text').textContent = 'The connection is slow. Wait a little, or try again.'; loader('retry').hidden = false; }, 20000);
+  }
+  function loadFailed(text = 'The 3D map did not load. Check your connection.') { clearTimeout(stalled); came = -1; for (const id of ['load-text', 'say']) loader(id).textContent = text; loader('bar').hidden = true; loader('retry').hidden = false; }
+  loading(0); if (window.PerformanceObserver) new PerformanceObserver((l, o) => { if (came < 0) return o.disconnect(); const n = l.getEntries().filter(e => /\.js$/.test(e.name)).length; came += n; if (n) loading(.4 * Math.min(1, came / files)); }).observe({ type: 'resource', buffered: true });
 </script>
 <script type="module" src="js/main.js" onerror="loadFailed()"></script>
 <script>

@@ -274,7 +274,7 @@ export function surveyFine(k, U) {                             // what is only w
   if (U.sv.state === 'ruin') for (let i = 0; i < 12; i++) { const F = U.ups[i % U.ups.length], u = F.L * hash(U.seed, i), p = P(F, u, 0, i & 1 ? -.6 : -.1); bush(k, p[0], i & 1 ? height(p[0], p[2]) : F.sheet[U.floors - 1].top - .1, p[2], i & 1 ? 1.3 : .6, hash(U.seed, i + 30)); }
   let sx = 0, sz = 0, safe = 0; if (U.lows.some(F => F.road < 1.5)) for (let i = from * 3; i < k.n * 3; i += 3) { const x = k.P[i], z = k.P[i + 2]; if (Math.hypot(x - sx, z - sz) < safe) continue; const d = safe = kerb(sx = x, sz = z); if (d < 0) { k.P[i] -= (kerb(x + .05, z) - d) * 20 * d; k.P[i + 2] -= (kerb(x, z + .05) - d) * 20 * d; } }   // leaves and pots bend back from the traffic
 }
-export function initHouses() {
-  if (TABLE.value) TABLE.value.dispose(); rows = []; seen = new Map(); made.clear(); if (W.houses) { const ids = Object.keys(W.houses).filter(id => !isOld(+id) && !TAKEN.has(+id) && W.bld[id] && !W.bld[id].gone); for (const id of ids) settle(W.bld[id], W.houses[id], +id); for (const id of ids) surveyPlans(W.bld[id], +id); }
+export async function initHouses(rest) {
+  if (TABLE.value) TABLE.value.dispose(); rows = []; seen = new Map(); made.clear(); if (W.houses) { const ids = Object.keys(W.houses).filter(id => !isOld(+id) && !TAKEN.has(+id) && W.bld[id] && !W.bld[id].gone); for (const id of ids) settle(W.bld[id], W.houses[id], +id); for (const id of ids) { surveyPlans(W.bld[id], +id); if (rest) await rest(); } }
   const h = Math.max(1, Math.ceil(rows.length / 8192)), a = new Uint32Array(8192 * h); a.set(rows); TABLE.items = rows.length / 8; const t = TABLE.value = new THREE.DataTexture(a, 2048, h, THREE.RGBAIntegerFormat, THREE.UnsignedIntType); t.internalFormat = 'RGBA32UI'; t.needsUpdate = true; rows = []; seen = new Map();
 }
