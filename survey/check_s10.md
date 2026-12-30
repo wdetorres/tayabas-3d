@@ -1,8 +1,8 @@
 # Houses compared with Google Street View, street by street (round 10)
 
-Looked at by eye, both sides, one view about every 38 m and a straight look where something seemed wrong. No picture was saved, traced or used as a texture. "Use" = how often the sampled Pasada rides pass. Ends are world metres (x, z).
+Looked at by eye, both sides, one view every 40 to 60 m and a straight look where something seemed wrong. No picture was saved, traced or used as a texture. "Use" = how often the sampled Pasada rides pass. Ends are world metres (x, z).
 
-Compared: 58 of 188 stretches (58 of 159 in the poblacion).
+Compared: 86 of 188 stretches (86 of 159 in the poblacion).
 
 ## Poblacion
 
@@ -50,51 +50,51 @@ Compared: 58 of 188 stretches (58 of 159 in the poblacion).
 | J. P. Rizal Street (834) | -144,-186 to -111,-157 | 10 | May 2024 | nothing big | matches |
 | no name (283) | 9,-56 to -5,-34 | 9 | May, Jun 2024 | nothing | matches |
 | J. P. Rizal Street (807) | 165,76 to 80,2 | 9 | May 2024 | nothing big | matches |
-| Pedro Paterno Street (135) | 159,-14 to 108,48 | 8 |  |  | not compared yet |
+| Pedro Paterno Street (135) | 159,-14 to 108,48 | 8 | 2024-05 | nothing obvious | matches |
 | Pedro Orias Street (141) | -332,305 to -408,247 | 8 |  |  | not compared yet |
 | Calumpang-Tayabas Road (284) | -332,305 to -285,242 | 8 | May, Jun 2024 | only small colours (17963, 18270) | matches, left as it is |
-| Juan Luna St. (288) | -222,270 to -174,311 | 8 |  |  | not compared yet |
+| Juan Luna St. (288) | -222,270 to -174,311 | 8 | 2024-05 | nothing obvious | matches |
 | no name (808) | -47,25 to -5,-34 | 8 | May, Jun 2024 | nothing | matches |
-| A. Bonifacio Street (889) | 18,-69 to -40,-127 | 8 |  |  | not compared yet |
+| A. Bonifacio Street (889) | 18,-69 to -40,-127 | 8 | 2024-05 | corner building with M J Sumilang Street was a blank grey block | fixed (16927): yellow-green shop front, white upper floor with balcony |
 | Quezon Avenue (2047) | -83,-274 to -160,-362 | 7 | May 2024 | nothing | matches |
-| A. Mabini Street (2649) | 71,190 to 55,204 | 7 |  |  | not compared yet |
+| A. Mabini Street (2649) | 71,190 to 55,204 | 7 | 2024-06 | nothing obvious | matches |
 | General Luna Street (89) | 371,-42 to 326,27 | 6 | May, Jun 2024 | nothing | matches |
-| A. Mabini Street (93) | 137,113 to 71,190 | 6 |  |  | not compared yet |
-| Trece de Agosto Street (125) | -8,-339 to 76,-303 | 6 |  |  | not compared yet |
-| Pedro Paterno Street (135) | 108,48 to 56,112 | 6 |  |  | not compared yet |
+| A. Mabini Street (93) | 137,113 to 71,190 | 6 | 2024-05, 2024-06 | two blank walls on the street; balconies of the grey corner house on the wrong side; old wooden house drawn as a white block | fixed (20827, 20731, 20703, 20707) |
+| Trece de Agosto Street (125) | -8,-339 to 76,-303 | 6 | 2024-05 | open shelter with a fruit stall instead of an old two-storey house on the corner; lot with the mast was open | fixed (21115), wall added (its blue gate is left out) |
+| Pedro Paterno Street (135) | 108,48 to 56,112 | 6 | 2024-05 | nothing obvious | matches |
 | Apolinario dela Cruz Street (258) | 14,75 to 104,152 | 6 | May, Jun 2024 | 18119 one storey too many and beige, really grey | fixed (t10b) |
 | J. P. Rizal Street (272) | 251,141 to 305,187 | 6 | May 2024 | nothing big | matches |
 | Procopio Nadera Street (275) | 182,28 to 112,-31 | 6 | May, Jun 2024 | 22107 a red house behind a wall, really a low green shop on the street; 22043 side on this street green and white, really cream behind a fence | fixed (t10b) |
-| Juan Luna St. (288) | -288,214 to -222,270 | 6 |  |  | not compared yet |
-| Calle Budin (831) | 324,-50 to 255,37 | 6 |  |  | not compared yet |
-| A. Bonifacio Street (889) | -40,-127 to -89,-176 | 6 |  |  | not compared yet |
-| Trece de Agosto Street (2749) | 2,-334 to -50,-348 | 6 |  |  | not compared yet |
+| Juan Luna St. (288) | -288,214 to -222,270 | 6 | 2024-05 | nothing obvious | matches |
+| Calle Budin (831) | 324,-50 to 255,37 | 6 | 2024-05 | green awning of the corner shop missing on the side street | fixed (22045) |
+| A. Bonifacio Street (889) | -40,-127 to -89,-176 | 6 | 2024-05 | corner building with M J Sumilang Street was a blank grey block | fixed (16927): yellow-green shop front, white upper floor with balcony |
+| Trece de Agosto Street (2749) | 2,-334 to -50,-348 | 6 | - | - | no Street View |
 | General Luna Street (89) | 423,-117 to 371,-42 | 5 | May, Jun 2024 | nothing | matches |
-| Pedro Paterno Street (135) | 223,-96 to 159,-14 | 5 |  |  | not compared yet |
-| Silang Street (262) | 112,-113 to 48,-26 | 5 |  |  | not compared yet |
+| Pedro Paterno Street (135) | 223,-96 to 159,-14 | 5 | 2024-05 | nothing obvious | matches |
+| Silang Street (262) | 112,-113 to 48,-26 | 5 | 2024-05, last 30 m 2015-08 | tall side wall yellow, really red | fixed (21022) |
 | J. P. Rizal Street (263) | 165,76 to 251,141 | 5 | May 2024 | nothing big | matches |
 | Procopio Nadera Street (275) | 278,101 to 182,28 | 5 | May, Jun 2024 | 22107 a red house behind a wall, really a low green shop on the street; 22043 side on this street green and white, really cream behind a fence | fixed (t10b) |
-| M J Sumilang Street (890) | -13,-100 to 44,-180 | 5 |  |  | not compared yet |
-| S. Reyes Street (891) | 9,-56 to 58,-128 | 5 |  |  | not compared yet |
+| M J Sumilang Street (890) | -13,-100 to 44,-180 | 5 | 2024-05 | nothing obvious | matches |
+| S. Reyes Street (891) | 9,-56 to 58,-128 | 5 | 2024-05 | nothing obvious | matches |
 | Luis Palad Street (905) | 383,70 to 440,-13 | 5 |  |  | not compared yet |
 | no name (1603) | 391,205 to 327,154 | 5 |  |  | not compared yet |
-| A. Mabini Street (93) | 261,-56 to 194,38 | 4 |  |  | not compared yet |
-| A. Mabini Street (93) | 194,38 to 137,113 | 4 |  |  | not compared yet |
+| A. Mabini Street (93) | 261,-56 to 194,38 | 4 | 2024-05, 2024-06 | two blank walls on the street; balconies of the grey corner house on the wrong side; old wooden house drawn as a white block | fixed (20827, 20731, 20703, 20707) |
+| A. Mabini Street (93) | 194,38 to 137,113 | 4 | 2024-05, 2024-06 | two blank walls on the street; balconies of the grey corner house on the wrong side; old wooden house drawn as a white block | fixed (20827, 20731, 20703, 20707) |
 | Apolinario dela Cruz Street (258) | 104,152 to 179,213 | 4 | May, Jun 2024 | 18119 one storey too many and beige, really grey | fixed (t10b) |
 | no name (279) | -250,110 to -323,54 | 4 |  |  | not compared yet |
 | no name (279) | -171,180 to -250,110 | 3 |  |  | not compared yet |
 | Pelanderia St. (295) | -178,88 to -209,62 | 3 |  |  | not compared yet |
-| S. Reyes Street (891) | 58,-128 to 104,-198 | 3 |  |  | not compared yet |
+| S. Reyes Street (891) | 58,-128 to 104,-198 | 3 | 2024-05 | nothing obvious | matches |
 | no name (1440) | -320,57 to -284,-18 | 3 |  |  | not compared yet |
-| A. Mabini Street (2681) | 266,-62 to 261,-56 | 3 |  |  | not compared yet |
+| A. Mabini Street (2681) | 266,-62 to 261,-56 | 3 | 2024-06 | nothing obvious | matches |
 | I. Alandy Street (21) | -135,-199 to -172,-144 | 2 | May 2024 | nothing | matches |
 | M. Ponce Street (118) | 229,-163 to 167,-91 | 2 |  |  | not compared yet |
 | no name (123) | 367,-109 to 324,-50 | 2 |  |  | not compared yet |
 | Apolinario dela Cruz Street (258) | 179,213 to 249,266 | 2 | May, Jun 2024 | 18119 one storey too many and beige, really grey | fixed (t10b) |
 | EJV Orias St. (297) | -274,139 to -221,186 | 2 |  |  | not compared yet |
 | Gregorio del Pilar St. (309) | -384,265 to -318,190 | 2 |  |  | not compared yet |
-| Calle Budin (831) | 255,37 to 202,103 | 2 |  |  | not compared yet |
-| S. Reyes Street (891) | 104,-198 to 151,-270 | 2 |  |  | not compared yet |
+| Calle Budin (831) | 255,37 to 202,103 | 2 | 2024-05 | green awning of the corner shop missing on the side street | fixed (22045) |
+| S. Reyes Street (891) | 104,-198 to 151,-270 | 2 | 2024-05 | nothing obvious | matches |
 | General Luna Street (907) | 193,225 to 222,185 | 2 | May, Jun 2024 | nothing | matches |
 | Luis Palad Street (1348) | 278,227 to 237,296 | 2 |  |  | not compared yet |
 | Gomez Street (1439) | 24,-252 to -15,-192 | 2 |  |  | not compared yet |
@@ -105,23 +105,23 @@ Compared: 58 of 188 stretches (58 of 159 in the poblacion).
 | no name (2552) | 24,-252 to 45,-279 | 2 |  |  | not compared yet |
 | E. Jacinto Street (2651) | 166,141 to 136,178 | 2 |  |  | not compared yet |
 | no name (2677) | 63,-345 to 124,-308 | 2 |  |  | not compared yet |
-| A. Mabini Street (2680) | 344,-166 to 266,-62 | 2 |  |  | not compared yet |
+| A. Mabini Street (2680) | 344,-166 to 266,-62 | 2 | 2024-05, 2024-06 | two blank walls on the street; balconies of the grey corner house on the wrong side; old wooden house drawn as a white block | fixed (20827, 20731, 20703, 20707) |
 | I. Alandy Street (21) | -172,-144 to -209,-83 | 1 | May 2024 | nothing | matches |
 | no name (112) | 151,-270 to 244,-227 | 1 |  |  | not compared yet |
 | no name (112) | 244,-227 to 344,-166 | 1 |  |  | not compared yet |
-| Trece de Agosto Street (125) | 76,-303 to 151,-270 | 1 |  |  | not compared yet |
+| Trece de Agosto Street (125) | 76,-303 to 151,-270 | 1 | 2024-05 | open shelter with a fruit stall instead of an old two-storey house on the corner; lot with the mast was open | fixed (21115), wall added (its blue gate is left out) |
 | F. Baltazar Street (134) | 172,-201 to 96,-250 | 1 |  |  | not compared yet |
 | F. Baltazar Street (134) | 96,-250 to 27,-288 | 1 |  |  | not compared yet |
-| Pedro Paterno Street (135) | 278,-169 to 223,-96 | 1 |  |  | not compared yet |
+| Pedro Paterno Street (135) | 278,-169 to 223,-96 | 1 | 2024-05 | nothing obvious | matches |
 | Regidor Street (259) | 420,16 to 342,-38 | 1 |  |  | not compared yet |
 | Regidor Street (259) | 342,-38 to 280,-80 | 1 |  |  | not compared yet |
-| Silang Street (262) | 172,-201 to 112,-113 | 1 |  |  | not compared yet |
-| Juan Luna St. (288) | -352,162 to -288,214 | 1 |  |  | not compared yet |
+| Silang Street (262) | 172,-201 to 112,-113 | 1 | 2024-05, last 30 m 2015-08 | tall side wall yellow, really red | fixed (21022) |
+| Juan Luna St. (288) | -352,162 to -288,214 | 1 | 2024-05 | nothing obvious | matches |
 | EJV Orias St. (297) | -358,71 to -274,139 | 1 |  |  | not compared yet |
 | Jaboneros St. (301) | -379,191 to -296,257 | 1 |  |  | not compared yet |
 | Gen. Malvar St. (306) | -287,83 to -352,162 | 1 |  |  | not compared yet |
 | Legaspi Street (809) | 90,-112 to 146,-69 | 1 |  |  | not compared yet |
-| M J Sumilang Street (890) | 44,-180 to 96,-250 | 1 |  |  | not compared yet |
+| M J Sumilang Street (890) | 44,-180 to 96,-250 | 1 | 2024-05 | nothing obvious | matches |
 | no name (1048) | 584,351 to 509,434 | 1 |  |  | not compared yet |
 | Apolinario dela Cruz Street (1162) | -209,-83 to -197,-72 | 1 |  |  | not compared yet |
 | Legaspi Street (1298) | 146,-69 to 226,-7 | 1 |  |  | not compared yet |
@@ -165,7 +165,7 @@ Compared: 58 of 188 stretches (58 of 159 in the poblacion).
 | no name (2556) | 436,362 to 510,272 | 0 |  |  | not compared yet |
 | no name (2622) | 353,-183 to 344,-166 | 0 |  |  | not compared yet |
 | no name (2653) | 477,129 to 468,132 | 0 |  |  | not compared yet |
-| Trece de Agosto Street (2687) | -72,-356 to -8,-339 | 0 |  |  | not compared yet |
+| Trece de Agosto Street (2687) | -72,-356 to -8,-339 | 0 | - | - | no Street View |
 | no name (2750) | -43,-345 to -56,-318 | 0 |  |  | not compared yet |
 
 ## Outside the poblacion
@@ -206,3 +206,4 @@ Compared: 58 of 188 stretches (58 of 159 in the poblacion).
 
 - Roundabout monument at (-94, 7): the foot is bright green with a yellow rim in 2024, ours is white and grey (the brown statue is right).
 - Puente de Alitao: the rails are yellow and green in 2024, ours are white.
+- Red corner building on P. Nadera Street (22002): plain red with cream-yellow fluted corner panels in 2024, ours has green and white bands and dark glass.
