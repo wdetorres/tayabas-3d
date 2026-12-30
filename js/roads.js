@@ -46,6 +46,7 @@ export function pieces(W) {
   }
   return P;
 }
+// a corner is rounded by the square of the narrower street: tight between the houses of the old town, wide on the highway
 // the same sum the graphics card does, for one point: {d: metres outside the edge, o: across, s: along, lines: 0..1, way, edge: what lies on this side}
 export function roadAt(W, x, z, skip) {
   const P = pieces(W), B = W.segB, len = (a, b) => Math.sqrt(a * a + b * b), c = B.cell(x, z), near = []; if (c < 0) return null; let own = null, m = 99;
@@ -55,7 +56,7 @@ export function roadAt(W, x, z, skip) {
     near.push(e); if (d < m) m = d; if (!own || e.key < own.key) own = e;
   }
   if (!own) return null; let r = m, lines = 1;
-  for (let i = 0; i < near.length; i++) for (let j = i + 1; j < near.length; j++) { const a = near[i], b = near[j], k = Math.min(7, 1.5 + 1.3 * Math.min(a.hw, b.hw)) * Math.abs(a.ux * b.uz - a.uz * b.ux) * (1 - ease(a.past / 2.4)) * (1 - ease(b.past / 2.4)), h = k - Math.abs(a.d - b.d); if (k > .3 && h > 0) r = Math.min(r, Math.min(a.d, b.d) - h * h / (4 * k)); }
+  for (let i = 0; i < near.length; i++) for (let j = i + 1; j < near.length; j++) { const a = near[i], b = near[j], k = Math.min(7, .2 * Math.min(a.hw, b.hw) ** 2) * Math.abs(a.ux * b.uz - a.uz * b.ux) * (1 - ease(a.past / 2.4)) * (1 - ease(b.past / 2.4)), h = k - Math.abs(a.d - b.d); if (k > .3 && h > 0) r = Math.min(r, Math.min(a.d, b.d) - h * h / (4 * k)); }
   for (const b of near) if (b.way !== own.way && Math.abs(own.ux * b.uz - own.uz * b.ux) > .35) lines = Math.min(lines, ease((Math.max(b.d, b.c > own.c + 1 && own.c < 4 ? -own.d - 1 : -9) - .2) / .8));
   return { d: r, o: own.o, s: own.s, lines, way: W.ways[own.way], ux: own.ux, uz: own.uz, edge: own.code >> (own.o < 0 ? 10 : 16) & 63 };
 }
@@ -80,6 +81,6 @@ export const FIELD = `precision highp float; precision highp int; in vec2 vUv; u
     // metres to where asphalt meets concrete: how far the best placed piece of the own kind still wins against every piece of the other
     tar=(kind>>4)&3; for(int i=0;i<N;i++) mix_=mix_||T[i]!=tar; if(mix_){ gap=0.; for(int i=0;i<N;i++) if(T[i]==tar){ float own=99., still=K[i].x>0.||K[i].y>0.?0.:1.; for(int j=0;j<N;j++) if(T[j]!=tar){ float D=R[j]-R[i]; if(D<=0.){ own=0.; break; }
       own=min(own,min(D*.01-min(K[i].x,0.),D*.05-min(K[i].y,0.))); if(still<.5||D<100.*max(K[j].x,0.)+20.*max(K[j].y,0.)) own=min(own,D/max(length(G[j]-G[i]),1.)); } gap=max(gap,own); } }
-    float r=m, vis=1.; for(int i=0;i<N;i++){ for(int j=i+1;j<N;j++){ float s=abs(U[i].x*U[j].y-U[i].y*U[j].x), k=min(7.,1.5+1.3*min(K[i].z,K[j].z))*s*(1.-smoothstep(0.,2.4,K[i].y))*(1.-smoothstep(0.,2.4,K[j].y)), h=k-abs(K[i].x-K[j].x); if(k>.3&&h>0.) r=min(r,min(K[i].x,K[j].x)-h*h/(4.*k)); }
+    float r=m, vis=1.; for(int i=0;i<N;i++){ for(int j=i+1;j<N;j++){ float s=abs(U[i].x*U[j].y-U[i].y*U[j].x), k=min(7.,.2*min(K[i].z,K[j].z)*min(K[i].z,K[j].z))*s*(1.-smoothstep(0.,2.4,K[i].y))*(1.-smoothstep(0.,2.4,K[j].y)), h=k-abs(K[i].x-K[j].x); if(k>.3&&h>0.) r=min(r,min(K[i].x,K[j].x)-h*h/(4.*k)); }
       if(K[i].w!=way&&abs(u.x*U[i].y-u.y*U[i].x)>.35) vis=min(vis,smoothstep(.2,1.,max(K[i].x,C[i]>cls+1.&&cls<4.?-deep-1.:-9.))); }
     float w=along/${LOOP}.*6.2831853; o0=vec4(min(r,${REACH}.),across,vec2(cos(w),sin(w))*(.25+.75*vis)); o1=vec4((float(tar)*64.+floor(min(gap/(2.*dFdx(p.x)),1.)*63.+.5))/255.,float(((kind>>6)&1)*64+((kind>>(across<0.?10:16))&63))/255.,vec4(0.,.5,1.,.3)[(kind>>7)&3],float((kind>>9)&1)); }`;

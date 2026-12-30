@@ -51,14 +51,14 @@ const FRONTS = [
     post(m, .2, y - .2, 6.8, 2.6, .07, STEEL); m.in(.2, 0, 2.6, PI / 2); board(m, .1, 1.7, 4.6, 6.7, -.06, T, .12); board(m, .1, 1.7, 3.1, 4.55, -.06, B, .12); for (const s of [0, 1]) { m.in(.9, 0, 0, s * PI); say(m, 'UCPB', 0, 5.4, .065, .4, WHITE, { d: .01 }); say(m, 'SAVINGS', 0, 4.95, .065, .22, WHITE, { d: .01 }); say(m, 'TAYABAS', 0, 4.1, .065, .2, WHITE, { d: .01 }); say(m, 'ATM', 0, 3.4, .065, .34, WHITE, { d: .01 }); m.out(); } m.out(); }],
   [21273, 0, 'f', (m, l) => { board(m, l * .3, l * .64, 2.55, 3.35, .5, hex('#f1f0ec')); say(m, 'THE LEGACY HOTEL', l * .47, 2.8, .56, .3, hex('#2b2b2d'), { d: .02 });      // brick gate piers, steps
     for (const x of [l * .3, l * .62]) { const y = soil(m, x, 1.6); m.box(x - .22, x + .22, y - .3, y + 2.3, 1.4, 1.84, hex('#96583f'), BLOCK, .3, 'fblrt'); m.box(x - .3, x + .3, y + 2.3, y + 2.42, 1.32, 1.92, CREAM, PAINT, .2, 'fblrtu'); } }],
-  [22026, 0, 'f', (m, l) => { board(m, l * .06, l * .92, 2.15, 3.3, .1, hex('#f1f1ee'), .08); say(m, 'TELEPHONE OFFICE', l * .47, 2.45, .18, .56, RED, { d: .03 }); }],
+  [[308.5, 74.5], 0, 'f', (m, l) => { board(m, l * .03, l * .97, 2.45, 3.4, .24, hex('#f1f1ee'), .08); say(m, 'TELEPHONE OFFICE', l * .5, 2.65, .33, .56, RED, { d: .03 }); }],
   [20972, 0, 'r', (m, l) => { board(m, l * .53, l, 2.55, 3.3, .14, hex('#e8d060')); say(m, 'OPTICAL CLINIC', l * .765, 2.8, .2, .28, hex('#2a3a6a'), { d: .015 }); }],
   [20408, 0, 'r', (m, l) => { board(m, l * .1, l * .42, 3.35, 3.95, .1, hex('#5a2f2c')); say(m, "THE POTTER'S HOUSE", l * .26, 3.52, .16, min(.27, l * .3 / 14.5), CREAM, { d: .02 }); }],
   [21266, 0, 'f', (m, l) => { board(m, l * .34, l * .64, 3.55, 4.05, .1, hex('#f2f2ee')); letters(m, l * .49, 3.73, .16, .15, IRON, 'JESUS THE ANOINTED ONE CHURCH'); }],
   [20248, 0, 'f', (m, l) => { board(m, 0, l, 2.55, 3.35, .5, hex('#b5262c')); say(m, 'MOTOR PARTS', l * .5, 2.76, .56, .38, WHITE, { d: .02 }); }],
   [20150, 0, 'f', (m, l) => { board(m, 0, l, 2.55, 3.35, .5, hex('#2450a8')); say(m, 'LUBRICANTS', l * .5, 2.76, .56, .36, WHITE, { d: .02 }); }],
 ];
-export const eastFronts = () => { const g = new THREE.Group(); for (const [id, part, wall, draw] of FRONTS) { const U = !W.bld[id].gone && W.houses?.[id] && surveyPlans(W.bld[id], id)[part], f = U && (wall === 'f' ? U.front : U.low[wall]); if (f) g.add(sight('name ' + id, [f.x, U.base, f.z, Math.atan2(f.tx, -f.tz)], [function* (m) { draw(m, f.L); }])); } return g; };
+export const eastFronts = () => { const g = new THREE.Group(); for (const [key, part, wall, draw] of FRONTS) { const id = key.length ? W.bld.findIndex((b, i) => i >= W.mapped && Math.hypot(b.x - key[0], b.z - key[1]) < 1) : key; if (id < 0) continue; const U = !W.bld[id].gone && W.houses?.[id] && surveyPlans(W.bld[id], id)[part], f = U && (wall === 'f' ? U.front : U.low[wall]); if (f) g.add(sight('name ' + id, [f.x, U.base, f.z, Math.atan2(f.tx, -f.tz)], [function* (m) { draw(m, f.L); }])); } return g; };
 
 // ==================== things that belong to no house: each at its own place, x to the right and z towards the viewer
 const wheel = (m, x, r, z, w) => { m.slab(disc(x, r, r, m.lo ? 8 : 16), z - w / 2, z + w / 2, TYRE, PAINT, .3, true); if (!m.lo) m.slab(disc(x, r, r * .55, 12), z + w / 2, z + w / 2 + .01, hex('#b9bcbf'), PAINT, .2); };

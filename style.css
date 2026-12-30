@@ -144,7 +144,7 @@ dialog h2 { font: 300 40px/1.1 var(--text); } dialog h3 { font-size: 18px; font-
   #signs { font-size: 21px; } #fare.paid strong { font-size: 40px; }
 }
 @media (max-width: 860px) and (max-height: 700px) { #menu::backdrop { background: rgba(var(--n),.86); } .list button { min-height: 54px; line-height: 54px; font-size: 34px; } }
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 860px) {        /* thumbs, also in a narrow window on a computer */
   :root { --low: 122px; }
   #pads { display: contents; }
   #pads > * { position: fixed; bottom: calc(24px + var(--sb)); touch-action: none; user-select: none; -webkit-user-select: none; padding: 0; } #pads button, #steer i { width: 64px; height: 64px; border: 1.5px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(var(--n),.42); display: grid; place-items: center; } #pads svg { width: 32px; height: 32px; stroke-width: 2; }
@@ -153,7 +153,7 @@ dialog h2 { font: 300 40px/1.1 var(--text); } dialog h3 { font-size: 18px; font-
   #pads.new [data-k=up] { animation: here 1.6s infinite; } @keyframes here { 50% { box-shadow: 0 0 0 10px rgba(255,255,255,.28); } }      /* until one has set off: this one goes */
 }
 @media (pointer: coarse) and (min-width: 861px) { #corner { bottom: auto; top: calc(var(--gap) + var(--st)); } }      /* thumbs at the bottom: the map goes up */
-@media (pointer: coarse) and (max-width: 350px) { #pads button, #steer i { width: 56px; height: 56px; } #pads #steer { gap: 8px; } #pads [data-k=up] { width: 70px; height: 70px; } #pads [data-k=down] { right: calc(var(--gap) + 80px + var(--sr)); } }
+@media (max-width: 350px) { #pads button, #steer i { width: 56px; height: 56px; } #pads #steer { gap: 8px; } #pads [data-k=up] { width: 70px; height: 70px; } #pads [data-k=down] { right: calc(var(--gap) + 80px + var(--sr)); } }
 @media (forced-colors: active) { .track button { border-color: Canvas; } .track button[aria-pressed="true"] { border-color: Highlight; color: Highlight; } .rows i::after { background: ButtonText; } #sound[aria-checked="true"] i { background: Highlight; } #sound[aria-checked="true"] i::after { background: Canvas; } }
 @media (max-height: 520px) and (min-width: 600px) {        /* a phone held sideways: the words stand on the left, above the thumb, clear of the vehicle */
   :root { --low: 14px; } #top { padding-top: calc(4px + var(--st)); }

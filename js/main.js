@@ -29,7 +29,7 @@ import { setupReport } from './report.js';
 import { setupPasada } from './pasada.js';
 import { startSound, stopSound, updateSound, mute, tune } from './sound.js';
 
-const $ = id => document.getElementById(id), canvas = $('view'), touch = matchMedia('(pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)');
+const $ = id => document.getElementById(id), canvas = $('view'), touch = matchMedia('(pointer: coarse)').matches, thumbs = matchMedia('(pointer: coarse), (max-width: 860px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
 const kept = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch { return null; } };      // for this tab only; not every browser allows it
 const want = new URLSearchParams(location.search).get('q'), LITE = want ? want === 'low' || want === 'light' : touch || (navigator.hardwareConcurrency || 8) < 6 || !!kept('light');
 // after the picture was lost (gone): where it was, and lighter from then on in this tab. A phone that says it has little memory starts lighter
@@ -393,7 +393,8 @@ function driveUi() {
 const shown = {}, text = (id, v) => { if (shown[id] !== v) { shown[id] = v; $(id).textContent = v; } }; let miniAt = 0, placeTill = 0, miniN = 0, miniR = 300, lostAt = 0, backAt = 0, foundAt = 0, there = 0; const note = html => { if (shown.help !== html) { shown.help = html; $('help').innerHTML = html; } };       // miniN: the pixels of the small map, 0 when they have to be looked up; there: until when it says that one has arrived
 function hud(now) {
   if (car.aid) { tip(car.aid === 1 ? 'Stuck. Backing out.' : 'Back on the road.', 3); car.aid = 0; } if (now - miniAt < 80 || halt) return; miniAt = now;
-  if (now > tipTill) { if (!taught) note(HELP[by]); taught ||= car.travelled > 20; $('help').classList.toggle('off', taught || !HELP[by]); $('pads').classList.toggle('new', !taught); }
+  if (now > tipTill) { const help = by === 'keys' && thumbs.matches ? '' : HELP[by]; if (!taught) note(help); taught ||= car.travelled > 20; $('help').classList.toggle('off', taught || !help);      // the thumb buttons speak for themselves
+    $('pads').classList.toggle('new', !taught); }
   const r = car.road, id = barangayAt(car.x, car.z); const area = id ? `Barangay ${W.barangays[id - 1].name}` : car.x < W.x0 + 45 || car.x > W.x1 - 45 || car.z < W.z0 + 45 || car.z > W.z1 - 45 ? 'Edge of the map' : 'Outside Tayabas City', road = r && r.d < r.way.hw + 5 && r.way.name; greet(now); const sight = now < metTill && met.short, title = sight || road || area; if (shown.street !== title || shown.where !== area) { text('street', title); text('where', area); $('where').hidden = !!sight || title === area; placeTill = now + 4500; } $('now').classList.toggle('on', now < placeTill); guide(now);
   const cv = $('mini'); if (!cv.clientWidth) return; if (!miniN) { miniR = 60 + .8 * (cv.clientWidth || 150); miniN = Math.round((cv.clientWidth || 150) * Math.min(devicePixelRatio || 1, 2.5)); cv.width = miniN; cv.height = Math.round(miniN * cv.clientHeight / cv.clientWidth); } drawMini(cv.getContext('2d'), miniN, cv.height, car, way, goal, miniR);
 }
