@@ -18,7 +18,7 @@ def cut(f, n):                                      # the n - 1 longest quiet st
         if on[i] and a is not None: gaps.append((i - a, a, i)); a = None
     gaps.sort(reverse=True); between = sorted((a, b) for _, a, b in gaps[:n - 1]); rest = gaps[n - 1][0] if len(gaps) >= n else 0
     if len(between) < n - 1: sys.exit(f'{f}: {len(between) + 1} lines found, {n} expected; nothing written')
-    if min(b - a for a, b in between) < rest * 1.15: sys.exit(f'{f}: a pause inside a line is as long as one between lines; nothing written')
+    if between and min(b - a for a, b in between) < rest * 1.15: sys.exit(f'{f}: a pause inside a line is as long as one between lines; nothing written')
     ends = [first] + [x for g in between for x in g] + [last]
     return [w[max(0, ends[i] - 4) * step:(ends[i + 1] + 8) * step] for i in range(0, len(ends), 2)]
 
