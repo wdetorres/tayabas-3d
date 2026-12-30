@@ -26,7 +26,7 @@ function corner(reach) {
   }
 }
 
-// g: what the game needs of main.js: $, lead(goal), stop(x, z, look), tip(text, seconds), show(dialog), closeAll(), goal(), face(x, z), turn() to face the way and begin() to go down to the street
+// g: what the game needs of main.js: $, lead(goal), stop(x, z, look), tip(text, seconds), show(dialog), closeAll(), goal(), face(x, z), place(p) for its card on the map, turn() to face the way and begin() to go down to the street
 export function setupPasada(g) {
   const { $ } = g, el = $('fare'); let now = null, recent = [], away = null;      // now: { is: 'fetch' | 'ride' | 'paid', ... }
   let left = 0; const hush = () => { el.hidden = true; el.classList.remove('paid'); }, say = (words, s, note = '') => { hush(); $('fare-say').textContent = words; $('fare-note').textContent = note; el.hidden = false; left = s; };      // one line, and for how many seconds
@@ -39,7 +39,7 @@ export function setupPasada(g) {
     g.lead({ x: c.X, z: c.Z, name: 'Passenger', quiet: true, up: 2.1 });
   }
   function board() {
-    const { p, L, local } = now; off(); rider(local ? 'polo' : 'long'); recent = [p.id, ...recent].slice(0, 5); Object.assign(now, { is: 'ride', hits: 0, rough: 0 }); guide(); say(ask(p, local), 6);
+    const { p, L, local } = now; off(); rider(local ? 'polo' : 'long'); recent = [p.id, ...recent].slice(0, 5); Object.assign(now, { is: 'ride', hits: 0, rough: 0 }); guide(); g.turn(); say(ask(p, local), 6);
   }
   function guide() { const [x, z] = at(...now.p.at); g.lead({ x, z, look: now.p, name: now.p.short, quiet: true }); }
   function pay() {
@@ -57,13 +57,13 @@ export function setupPasada(g) {
       if (!g.goal() && d > 45) guide();
     } else if (far(now.x, now.z) > 12) fetch();
   }
-  function start() { if (now) end(); g.begin(); g.tip('Pick up the <b>passenger</b>.', 5); fetch(); purse(); g.turn(); }
-  function end() { if (!now) return; now = null; off(); rider(null); hush(); g.lead(null); $('money').classList.remove('on'); }
+  function start() { if (now) end(); g.begin(); g.tip('Stop beside the <b>passenger</b>.', 5); fetch(); if (book.money) purse(); g.turn(); }
+  function end() { if (!now) return; now = null; off(); rider(null); hush(); g.tip('', 0); g.lead(null); $('money').classList.remove('on'); }
   // the places as small pictures, the visited ones first; data/visited.jpg holds them in the order of targets(), see tools/placepics.js
   const tally = () => { const all = targets(); return [all.filter(p => book.stamps[p.id]).length, all.length]; };
   function pictures(to) {
     const all = targets().map((p, i) => ({ p, i, got: !!book.stamps[p.id] })); all.sort((a, b) => b.got - a.got || a.i - b.i);
-    to.replaceChildren(...all.map(({ p, i, got }) => { const e = document.createElement('li'), b = document.createElement('i'); b.className = got ? 'got' : ''; if (got) b.style.backgroundPosition = `${i % 6 * 20}% ${Math.floor(i / 6) * 100 / (Math.ceil(all.length / 6) - 1)}%`; e.append(b, p.short, Object.assign(document.createElement('span'), { className: 'heard', textContent: got ? ', visited' : ', not yet' })); return e; }));
+    to.replaceChildren(...all.map(({ p, i, got }) => { const e = document.createElement('li'), t = Object.assign(document.createElement('button'), { type: 'button', onclick: () => { g.closeAll(); g.place(p); } }), b = document.createElement('i'); b.className = got ? 'got' : ''; if (got) b.style.backgroundPosition = `${i % 6 * 20}% ${Math.floor(i / 6) * 100 / (Math.ceil(all.length / 6) - 1)}%`; t.append(b, p.short, Object.assign(document.createElement('span'), { className: 'heard', textContent: got ? ', visited' : ', not yet' })); e.append(t); return e; }));
   }
   function open() {
     g.closeAll(); const [have, all] = tally(); $('book-sum').textContent = `${have} of ${all} visited`; pictures($('book-list'));
