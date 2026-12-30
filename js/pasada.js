@@ -17,12 +17,12 @@ let book; try { book = JSON.parse(localStorage.getItem('pasada')); } catch {} bo
 const keep = () => { try { localStorage.setItem('pasada', JSON.stringify(book)); } catch {} };
 
 // a spot at the edge of a street of the poblacion where somebody can stand, not too far to fetch
-function corner() {
+function corner(reach) {
   const all = W.ways.filter(o => o.c >= 3 && o.c < 6 && o.hw > 1.8 && !o.bridge && o.len > 30 && street(o));
   for (let n = 0; n < 900; n++) {
-    const o = any(all), i = Math.floor(Math.random() * (o.p.length / 3 - 1)) * 3, x = (o.p[i] + o.p[i + 3]) / 2, z = (o.p[i + 1] + o.p[i + 4]) / 2, d = far(x, z); if (d < 50 || d > 320 || !inTown(x, z)) continue;
+    const o = any(all), i = Math.floor(Math.random() * (o.p.length / 3 - 1)) * 3, x = (o.p[i] + o.p[i + 3]) / 2, z = (o.p[i + 1] + o.p[i + 4]) / 2, d = far(x, z); if (d < 50 || d > reach || !inTown(x, z)) continue;
     const l = Math.hypot(o.p[i + 3] - o.p[i], o.p[i + 4] - o.p[i + 1]) || 1, e = Math.random() < .5 ? 1 : -1, nx = -(o.p[i + 4] - o.p[i + 1]) / l * e, nz = (o.p[i + 3] - o.p[i]) / l * e, X = x + nx * (o.hw + .3), Z = z + nz * (o.hw + .3); if (wall(X, Z).d < .45 || Math.abs(surface(X, Z) - surface(x, z)) > .5 || nearestRoad(X, Z, 9, 7, street)?.way !== o) continue;
-    const w = findWay(car.x, car.z, x, z, car.h); if (w && w.L < 600) return { x, z, X, Z, h: Math.atan2(-nx, nz) };
+    const w = findWay(car.x, car.z, x, z, car.h); if (w && w.L < reach * 2) return { x, z, X, Z, h: Math.atan2(-nx, nz) };
   }
 }
 
@@ -32,7 +32,7 @@ export function setupPasada(g) {
   const say = (quote, note, buttons = [], more = '') => { $('fare-say').textContent = quote; $('fare-note').textContent = note; $('fare-more').textContent = more; $('fare-more').hidden = !more; $('fare-go').replaceChildren(...buttons.map(([name, f, first]) => Object.assign(document.createElement('button'), { type: 'button', textContent: name, className: first ? 'go' : '', onclick: () => { f(); $('view').focus({ preventScroll: true }); } }))); el.hidden = false; };
   const hush = () => { el.hidden = true; el.classList.remove('paid'); }, off = () => { away?.(); away = null; };
   function fetch() {
-    hush(); const c = corner(); if (!c) { g.tip('Drive into the town: passengers wait there.', 5); now = { is: 'fetch', c: null, wait: 4 }; return g.lead(null); }
+    hush(); const c = corner(320) || corner(1100); if (!c) { g.tip('Drive into the town: passengers wait there.', 5); now = { is: 'fetch', c: null, wait: 4 }; return g.lead(null); }
     const all = targets().map(p => { const [x, z] = at(...p.at), s = g.stop(x, z, p), w = s && Math.hypot(s.x - c.x, s.z - c.z) > 150 && !recent.includes(p.id) && findWay(c.x, c.z, s.x, s.z); return w && w.L < 1900 && { p, s, L: w.L }; }).filter(Boolean), fresh = all.filter(q => !book.stamps[q.p.id]), q = any(fresh.length && Math.random() < .8 ? fresh : all);
     const local = q.p.group[0] === 'Daily life' || Math.random() < .5; off(); away = placePeople([{ x: c.X, z: c.Z, h: c.h, look: any(local ? ['tee', 'polo', 'duster', 'skirt', 'girl', 'cap'] : ['jeans', 'long', 'capri', 'bob']), pose: 'phone' }]); now = { is: 'fetch', c, ...q, local };
     g.lead({ x: c.X, z: c.Z, name: 'Passenger', quiet: true, up: 2.1 });
