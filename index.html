@@ -81,6 +81,7 @@
 <link rel="modulepreload" href="js/landmarks/sights-ta.js">
 <link rel="modulepreload" href="js/landmarks/sights-tchi.js">
 <link rel="modulepreload" href="js/light.js">
+<link rel="modulepreload" href="js/line.js">
 <link rel="modulepreload" href="js/lines.js">
 <link rel="modulepreload" href="js/main.js">
 <link rel="modulepreload" href="js/marks.js">
@@ -171,7 +172,7 @@
   <!-- the small map stays; everything else comes when it matters and goes again -->
   <div id="corner">
     <button id="mini-open" type="button" aria-label="Go up to the map"><canvas id="mini"></canvas></button>
-    <p id="guide" hidden><svg id="guide-arrow" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><strong id="guide-far"></strong><span id="guide-text"></span></p>
+    <p id="guide" hidden><svg id="guide-arrow" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span id="guide-text"></span><strong id="guide-far"></strong></p>
     <p id="now"><strong id="street"></strong><span id="where"></span></p>
   </div>
   <p id="money"></p>
@@ -302,7 +303,7 @@
   <div>
     <h1>Tayabas</h1>
     <div id="loader"><div id="bar"><i></i></div><p id="load-text">Loading</p><button id="retry" class="go" type="button" hidden>Try again</button></div>
-    <div id="doors" hidden><button id="door-street" class="go" type="button">Start</button><div><button id="door-map" type="button">Map</button><button id="door-tour" type="button">Guided walk</button><button id="door-pasada" type="button">Pasada</button></div></div>
+    <div id="doors" hidden><p>Our town in 3D. Drive a tricycle, give people a ride, or just look around.</p><button id="door-street" class="go" type="button">Start</button><div><button id="door-map" type="button">Map</button><button id="door-tour" type="button">Guided walk</button></div></div>
   </div>
 </main>
 <noscript>This 3D map needs JavaScript.</noscript>
