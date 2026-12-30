@@ -72,10 +72,12 @@ async function start() {
   try { satellite(await picture); } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
   ui(); requestAnimationFrame(t => { last = t; tick(t); warm(); $('loader').remove(); $('doors').hidden = false; $('welcome').classList.remove('loading'); if (back) again(); else flyTo(HOME(), 7000, { turn: .012 }); });
 }
-// some devices take the picture away when graphics memory runs short, and not all give it back: say so instead of leaving a blank screen with only the names
+// some devices take the picture away when graphics memory runs short, and not all give it back: open again at the same place in a lighter version. When that is not possible, say so instead of leaving a blank screen with only the names
 function gone() {
-  if (!renderer.getContext().isContextLost() || $('lost').open) return; if (document.hidden) return setTimeout(gone, 3000);
-  show('lost'); $('lost-again').onclick = () => { kept('light', LITE ? 2 : 1); kept('back', JSON.stringify(mode === 'drive' ? { street: true, x: car.x, z: car.z, h: car.h } : controls ? pose() : null)); location.reload(); };
+  if (!renderer.getContext().isContextLost() || $('lost').open) return; if (document.hidden || $('wrong').open) return setTimeout(gone, 3000);
+  const next = LITE ? 2 : 1, reopen = () => { kept('back', JSON.stringify(mode === 'drive' ? { street: true, x: car.x, z: car.z, h: car.h } : controls ? pose() : null)); location.reload(); };
+  if (!LIGHT && +kept('light') < next) { kept('light', next); if (+kept('light') === next) return reopen(); }       // once for each version, so it can never go round in circles
+  show('lost'); $('lost-again').onclick = reopen; $('lost').onclose = () => setTimeout(gone, 3000);
 }
 function again() { enter(); if (back.street) startDrive(back.x, back.z, null, back.h); else setPose(back); }
 

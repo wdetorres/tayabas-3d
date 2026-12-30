@@ -13,6 +13,7 @@ These modules draw real places by hand. `../city.js` keeps the list and builds t
 | Town centre streets, shops and public buildings | `sights-k1.js`, `sights-k2.js`, `sights-k3.js`, `sights-regidor.js` |
 | Public market and Primark | `sights-mk.js`, `sights-primark.js` |
 | Poblacion west and east | `sights-p1.js`, `sights-p2.js` |
+| Places visitors reported: substation, chapel at Calumpang, San Roque at Ilasan | `sights-ng.js` |
 | Luis Palad High School | `sights-school.js` |
 | Polito, Taaw and community hospital | `sights-po.js`, `sights-ta.js`, `sights-tchi.js` |
 

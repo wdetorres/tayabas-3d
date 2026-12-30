@@ -1,0 +1,87 @@
+{
+ "10075": {
+  "floors": 1,
+  "src": "satellite",
+  "date": "2026-01",
+  "record": "House beside Maharlika Highway at Isabang. A visitor reported that it stood on the highway: the map outline was half again as long and too near the road. Moved and made smaller after the satellite picture; its walls were not seen.",
+  "rect": [
+   -2924.5,
+   6581,
+   7.2,
+   5.2,
+   2.31
+  ],
+  "part": {
+   "h": [
+    3.6
+   ],
+   "m": [
+    "plaster #d5d0c2"
+   ],
+   "age": 0.4,
+   "w": {
+    "f": [
+     "pane 12 30 .9 2.1 l2; leaf 44 54 0 2.1; pane 66 86 .9 2.1 l2"
+    ]
+   },
+   "roof": "gable #7f9a86 20 .6",
+   "t": "#e8e5dc",
+   "x": [],
+   "y": []
+  }
+ },
+ "22071": {
+  "floors": 2,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Kuya Thom Tapsilogan on C. M. Recto Street. A visitor reported the vacant lot beside it: the house is 6.7 m wide, not 11.7, and the lot of about 7 m to the right of it, up to the clothes shop, is empty ground with rubble and weeds.",
+  "rect": [
+   247.0,
+   225.0,
+   9.3,
+   3.35,
+   2.25
+  ],
+  "part": {
+   "h": [
+    3.3,
+    2.8
+   ],
+   "m": [
+    "plaster #c9c4b4",
+    "plaster #c9c68e"
+   ],
+   "age": 0.7,
+   "w": {
+    "f": [
+     "gate 2 17 0 2.5 #9ccb3a; leaf 5 14 0 2.1 #7fae35; band 18 30 0 2.7 #dcdad2 p2; shop 32 98 0 2.6; stall 36 66 0 .85 d50; awn 30 100 2.4 3.05 #1f5a38 d100",
+     "pane 6 26 .9 2.1 l2 #99bb44; balc 2 46 0 .95 #99bb44 d70 bars; leaf 30 42 0 2.1 #99bb44; cloth 50 99 .3 2.7 #7d756c net"
+    ],
+    "r": [
+     "",
+     ""
+    ],
+    "l": [
+     "",
+     ""
+    ]
+   },
+   "at": "f3",
+   "t": "#a8c44c",
+   "k": "shop",
+   "n": "food",
+   "roof": "shed #7a5a4c 8 .6",
+   "x": [],
+   "y": []
+  }
+ },
+ "21564": {
+  "gone": true
+ },
+ "2170": {
+  "gone": true
+ },
+ "31820": {
+  "gone": true
+ }
+}
