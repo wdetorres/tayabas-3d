@@ -2,7 +2,7 @@
 
 Looked at by eye, both sides, one view every 40 to 60 m and a straight look where something seemed wrong. No picture was saved, traced or used as a texture. "Use" = how often the sampled Pasada rides pass. Ends are world metres (x, z).
 
-Compared: 86 of 188 stretches (86 of 159 in the poblacion).
+Compared: 143 of 188 stretches (143 of 159 in the poblacion).
 
 ## Poblacion
 
@@ -77,93 +77,93 @@ Compared: 86 of 188 stretches (86 of 159 in the poblacion).
 | M J Sumilang Street (890) | -13,-100 to 44,-180 | 5 | 2024-05 | nothing obvious | matches |
 | S. Reyes Street (891) | 9,-56 to 58,-128 | 5 | 2024-05 | nothing obvious | matches |
 | Luis Palad Street (905) | 383,70 to 440,-13 | 5 |  |  | not compared yet |
-| no name (1603) | 391,205 to 327,154 | 5 |  |  | not compared yet |
+| no name (1603) | 391,205 to 327,154 | 5 | Jun 2024 / May 2024 / Aug 2015 | nothing | matches as far as Street View goes |
 | A. Mabini Street (93) | 261,-56 to 194,38 | 4 | 2024-05, 2024-06 | two blank walls on the street; balconies of the grey corner house on the wrong side; old wooden house drawn as a white block | fixed (20827, 20731, 20703, 20707) |
 | A. Mabini Street (93) | 194,38 to 137,113 | 4 | 2024-05, 2024-06 | two blank walls on the street; balconies of the grey corner house on the wrong side; old wooden house drawn as a white block | fixed (20827, 20731, 20703, 20707) |
 | Apolinario dela Cruz Street (258) | 104,152 to 179,213 | 4 | May, Jun 2024 | 18119 one storey too many and beige, really grey | fixed (t10b) |
-| no name (279) | -250,110 to -323,54 | 4 |  |  | not compared yet |
-| no name (279) | -171,180 to -250,110 | 3 |  |  | not compared yet |
-| Pelanderia St. (295) | -178,88 to -209,62 | 3 |  |  | not compared yet |
+| no name (279) | -250,110 to -323,54 | 4 | May 2024, last part Jun 2016 | nothing | matches |
+| no name (279) | -171,180 to -250,110 | 3 | May 2024, last part Jun 2016 | nothing | matches |
+| Pelanderia St. (295) | -178,88 to -209,62 | 3 | Jun 2024 / May 2024 / Aug 2015 | nothing | matches as far as Street View goes |
 | S. Reyes Street (891) | 58,-128 to 104,-198 | 3 | 2024-05 | nothing obvious | matches |
-| no name (1440) | -320,57 to -284,-18 | 3 |  |  | not compared yet |
+| no name (1440) | -320,57 to -284,-18 | 3 | only 2016 at the ends | - | no Street View along it |
 | A. Mabini Street (2681) | 266,-62 to 261,-56 | 3 | 2024-06 | nothing obvious | matches |
 | I. Alandy Street (21) | -135,-199 to -172,-144 | 2 | May 2024 | nothing | matches |
-| M. Ponce Street (118) | 229,-163 to 167,-91 | 2 |  |  | not compared yet |
-| no name (123) | 367,-109 to 324,-50 | 2 |  |  | not compared yet |
+| M. Ponce Street (118) | 229,-163 to 167,-91 | 2 | May 2024 | 20804 brown shed, really blue-grey sheet | fixed (t10d) |
+| no name (123) | 367,-109 to 324,-50 | 2 | May 2024 | 20547 brown wall, really light green | fixed (t10d) |
 | Apolinario dela Cruz Street (258) | 179,213 to 249,266 | 2 | May, Jun 2024 | 18119 one storey too many and beige, really grey | fixed (t10b) |
-| EJV Orias St. (297) | -274,139 to -221,186 | 2 |  |  | not compared yet |
-| Gregorio del Pilar St. (309) | -384,265 to -318,190 | 2 |  |  | not compared yet |
+| EJV Orias St. (297) | -274,139 to -221,186 | 2 | May, Jun 2024 | nothing | matches |
+| Gregorio del Pilar St. (309) | -384,265 to -318,190 | 2 | May 2024 | 17895 dark boards, really pale grey with a stone wall | fixed (t10d) |
 | Calle Budin (831) | 255,37 to 202,103 | 2 | 2024-05 | green awning of the corner shop missing on the side street | fixed (22045) |
 | S. Reyes Street (891) | 104,-198 to 151,-270 | 2 | 2024-05 | nothing obvious | matches |
 | General Luna Street (907) | 193,225 to 222,185 | 2 | May, Jun 2024 | nothing | matches |
-| Luis Palad Street (1348) | 278,227 to 237,296 | 2 |  |  | not compared yet |
-| Gomez Street (1439) | 24,-252 to -15,-192 | 2 |  |  | not compared yet |
-| no name (1442) | -269,-40 to -284,-18 | 2 |  |  | not compared yet |
+| Luis Palad Street (1348) | 278,227 to 237,296 | 2 | Jun 2024 / May 2024 / Aug 2015 | nothing | matches as far as Street View goes |
+| Gomez Street (1439) | 24,-252 to -15,-192 | 2 | May, Jun 2024 | nothing | matches |
+| no name (1442) | -269,-40 to -284,-18 | 2 | none | - | no Street View on this street |
 | no name (1446) | -212,65 to -209,62 | 2 |  |  | not compared yet |
-| no name (1604) | 425,111 to 468,132 | 2 |  |  | not compared yet |
-| no name (1606) | 405,145 to 425,111 | 2 |  |  | not compared yet |
-| no name (2552) | 24,-252 to 45,-279 | 2 |  |  | not compared yet |
-| E. Jacinto Street (2651) | 166,141 to 136,178 | 2 |  |  | not compared yet |
-| no name (2677) | 63,-345 to 124,-308 | 2 |  |  | not compared yet |
+| no name (1604) | 425,111 to 468,132 | 2 | Jun 2024 / May 2024 / Aug 2015 | nothing | matches as far as Street View goes |
+| no name (1606) | 405,145 to 425,111 | 2 | Aug 2015 | nothing | matches the old picture |
+| no name (2552) | 24,-252 to 45,-279 | 2 | May, Jun 2024 | nothing | matches |
+| E. Jacinto Street (2651) | 166,141 to 136,178 | 2 | May, Jun 2024 | nothing | matches |
+| no name (2677) | 63,-345 to 124,-308 | 2 | May 2024 | nothing | matches; second half has no Street View |
 | A. Mabini Street (2680) | 344,-166 to 266,-62 | 2 | 2024-05, 2024-06 | two blank walls on the street; balconies of the grey corner house on the wrong side; old wooden house drawn as a white block | fixed (20827, 20731, 20703, 20707) |
 | I. Alandy Street (21) | -172,-144 to -209,-83 | 1 | May 2024 | nothing | matches |
 | no name (112) | 151,-270 to 244,-227 | 1 |  |  | not compared yet |
 | no name (112) | 244,-227 to 344,-166 | 1 |  |  | not compared yet |
 | Trece de Agosto Street (125) | 76,-303 to 151,-270 | 1 | 2024-05 | open shelter with a fruit stall instead of an old two-storey house on the corner; lot with the mast was open | fixed (21115), wall added (its blue gate is left out) |
-| F. Baltazar Street (134) | 172,-201 to 96,-250 | 1 |  |  | not compared yet |
-| F. Baltazar Street (134) | 96,-250 to 27,-288 | 1 |  |  | not compared yet |
+| F. Baltazar Street (134) | 172,-201 to 96,-250 | 1 | May 2024, one of May 2023 | 20968 wrong colours, side wall really maroon; 20568 violet, really grey | fixed (t10d) |
+| F. Baltazar Street (134) | 96,-250 to 27,-288 | 1 | May 2024, one of May 2023 | 20968 wrong colours, side wall really maroon; 20568 violet, really grey | fixed (t10d) |
 | Pedro Paterno Street (135) | 278,-169 to 223,-96 | 1 | 2024-05 | nothing obvious | matches |
-| Regidor Street (259) | 420,16 to 342,-38 | 1 |  |  | not compared yet |
-| Regidor Street (259) | 342,-38 to 280,-80 | 1 |  |  | not compared yet |
+| Regidor Street (259) | 420,16 to 342,-38 | 1 | May, Jun 2024 | 21108 one storey, really two with a stone balcony and a small eatery beside it; 20970 and 20824 houses at the street, really behind walls and trees; 21020, 21256, 21264 wrong colours | fixed (t10d) |
+| Regidor Street (259) | 342,-38 to 280,-80 | 1 | May, Jun 2024 | 21108 one storey, really two with a stone balcony and a small eatery beside it; 20970 and 20824 houses at the street, really behind walls and trees; 21020, 21256, 21264 wrong colours | fixed (t10d) |
 | Silang Street (262) | 172,-201 to 112,-113 | 1 | 2024-05, last 30 m 2015-08 | tall side wall yellow, really red | fixed (21022) |
 | Juan Luna St. (288) | -352,162 to -288,214 | 1 | 2024-05 | nothing obvious | matches |
-| EJV Orias St. (297) | -358,71 to -274,139 | 1 |  |  | not compared yet |
-| Jaboneros St. (301) | -379,191 to -296,257 | 1 |  |  | not compared yet |
-| Gen. Malvar St. (306) | -287,83 to -352,162 | 1 |  |  | not compared yet |
-| Legaspi Street (809) | 90,-112 to 146,-69 | 1 |  |  | not compared yet |
+| EJV Orias St. (297) | -358,71 to -274,139 | 1 | May, Jun 2024 | nothing | matches |
+| Jaboneros St. (301) | -379,191 to -296,257 | 1 | Jun 2016 at the south end | nothing | matches the old picture; rest has no Street View |
+| Gen. Malvar St. (306) | -287,83 to -352,162 | 1 | May 2024 | 17778 lilac, really one cream house; 17803 green, really grey concrete | fixed (t10d) |
+| Legaspi Street (809) | 90,-112 to 146,-69 | 1 | May 2024 | 16993 red, really turquoise; 21197 side wall brick, really beige; 21004 maroon side, really orange; a wall in front of the open lot at 83,-117 | fixed (t10d, js/verge.js) |
 | M J Sumilang Street (890) | 44,-180 to 96,-250 | 1 | 2024-05 | nothing obvious | matches |
-| no name (1048) | 584,351 to 509,434 | 1 |  |  | not compared yet |
+| no name (1048) | 584,351 to 509,434 | 1 | none | - | no Street View on this street |
 | Apolinario dela Cruz Street (1162) | -209,-83 to -197,-72 | 1 |  |  | not compared yet |
-| Legaspi Street (1298) | 146,-69 to 226,-7 | 1 |  |  | not compared yet |
-| Gomez Street (1439) | -15,-192 to -54,-140 | 1 |  |  | not compared yet |
-| no name (1444) | -216,-19 to -276,-70 | 1 |  |  | not compared yet |
+| Legaspi Street (1298) | 146,-69 to 226,-7 | 1 | May 2024 | 20851 blank grey front, really a pink house with a caged balcony and plants | fixed (t10d) |
+| Gomez Street (1439) | -15,-192 to -54,-140 | 1 | May, Jun 2024 | nothing | matches |
+| no name (1444) | -216,-19 to -276,-70 | 1 | none | - | no Street View on this street |
 | no name (1445) | -269,-40 to -259,-56 | 1 |  |  | not compared yet |
 | no name (1449) | 367,-109 to 389,-140 | 1 |  |  | not compared yet |
-| no name (1450) | 457,125 to 419,163 | 1 |  |  | not compared yet |
-| no name (1481) | -234,259 to -195,208 | 1 |  |  | not compared yet |
-| no name (1482) | -212,65 to -250,21 | 1 |  |  | not compared yet |
+| no name (1450) | 457,125 to 419,163 | 1 | Jun 2024 / May 2024 / Aug 2015 | nothing | matches as far as Street View goes |
+| no name (1481) | -234,259 to -195,208 | 1 | May, Jun 2024 | nothing big | matches |
+| no name (1482) | -212,65 to -250,21 | 1 | May 2024, from the corner only | 17975 a wooden hut, really a carport with a garden | fixed (t10d) |
 | no name (1605) | 419,163 to 405,145 | 1 |  |  | not compared yet |
 | no name (2603) | -195,208 to -171,180 | 1 |  |  | not compared yet |
-| no name (2690) | -171,180 to -126,215 | 1 |  |  | not compared yet |
+| no name (2690) | -171,180 to -126,215 | 1 | May 2024 | 18058 red gate, really green | fixed (t10d) |
 | Obien Compound (122) | 205,-246 to 213,-264 | 0 |  |  | not compared yet |
-| Lopez Jaena Street (132) | 400,-88 to 309,-148 | 0 |  |  | not compared yet |
-| Lopez Jaena Street (132) | 309,-148 to 229,-163 | 0 |  |  | not compared yet |
-| F. Baltazar Street (134) | 382,-58 to 306,-110 | 0 |  |  | not compared yet |
-| F. Baltazar Street (134) | 306,-110 to 238,-157 | 0 |  |  | not compared yet |
-| F. Baltazar Street (134) | 238,-157 to 172,-201 | 0 |  |  | not compared yet |
-| Regidor Street (259) | 280,-80 to 203,-132 | 0 |  |  | not compared yet |
-| Regidor Street (259) | 203,-132 to 135,-177 | 0 |  |  | not compared yet |
-| Regidor Street (259) | 135,-177 to 74,-219 | 0 |  |  | not compared yet |
-| Regidor Street (259) | 74,-219 to 4,-264 | 0 |  |  | not compared yet |
+| Lopez Jaena Street (132) | 400,-88 to 309,-148 | 0 | May 2024 | 20398 has a mint fence, ours not | matches, fence left |
+| Lopez Jaena Street (132) | 309,-148 to 229,-163 | 0 | May 2024 | 20398 has a mint fence, ours not | matches, fence left |
+| F. Baltazar Street (134) | 382,-58 to 306,-110 | 0 | May 2024, one of May 2023 | 20968 wrong colours, side wall really maroon; 20568 violet, really grey | fixed (t10d) |
+| F. Baltazar Street (134) | 306,-110 to 238,-157 | 0 | May 2024, one of May 2023 | 20968 wrong colours, side wall really maroon; 20568 violet, really grey | fixed (t10d) |
+| F. Baltazar Street (134) | 238,-157 to 172,-201 | 0 | May 2024, one of May 2023 | 20968 wrong colours, side wall really maroon; 20568 violet, really grey | fixed (t10d) |
+| Regidor Street (259) | 280,-80 to 203,-132 | 0 | May, Jun 2024 | 21108 one storey, really two with a stone balcony and a small eatery beside it; 20970 and 20824 houses at the street, really behind walls and trees; 21020, 21256, 21264 wrong colours | fixed (t10d) |
+| Regidor Street (259) | 203,-132 to 135,-177 | 0 | May, Jun 2024 | 21108 one storey, really two with a stone balcony and a small eatery beside it; 20970 and 20824 houses at the street, really behind walls and trees; 21020, 21256, 21264 wrong colours | fixed (t10d) |
+| Regidor Street (259) | 135,-177 to 74,-219 | 0 | May, Jun 2024 | 21108 one storey, really two with a stone balcony and a small eatery beside it; 20970 and 20824 houses at the street, really behind walls and trees; 21020, 21256, 21264 wrong colours | fixed (t10d) |
+| Regidor Street (259) | 74,-219 to 4,-264 | 0 | May, Jun 2024 | 21108 one storey, really two with a stone balcony and a small eatery beside it; 20970 and 20824 houses at the street, really behind walls and trees; 21020, 21256, 21264 wrong colours | fixed (t10d) |
 | Calumpang-Tayabas Road (284) | -376,382 to -332,305 | 0 | May, Jun 2024 | only small colours (17963, 18270) | matches, left as it is |
-| EJV Orias St. (297) | -221,186 to -160,238 | 0 |  |  | not compared yet |
-| Gregorio del Pilar St. (309) | -318,190 to -262,125 | 0 |  |  | not compared yet |
-| Gregorio del Pilar St. (309) | -262,125 to -212,65 | 0 |  |  | not compared yet |
-| Legaspi Street (809) | -46,-217 to 29,-158 | 0 |  |  | not compared yet |
-| Legaspi Street (809) | 29,-158 to 90,-112 | 0 |  |  | not compared yet |
-| no name (817) | 226,-7 to 309,52 | 0 |  |  | not compared yet |
+| EJV Orias St. (297) | -221,186 to -160,238 | 0 | May, Jun 2024 | nothing | matches |
+| Gregorio del Pilar St. (309) | -318,190 to -262,125 | 0 | May 2024 | 17895 dark boards, really pale grey with a stone wall | fixed (t10d) |
+| Gregorio del Pilar St. (309) | -262,125 to -212,65 | 0 | May 2024 | 17895 dark boards, really pale grey with a stone wall | fixed (t10d) |
+| Legaspi Street (809) | -46,-217 to 29,-158 | 0 | May 2024 | 16993 red, really turquoise; 21197 side wall brick, really beige; 21004 maroon side, really orange; a wall in front of the open lot at 83,-117 | fixed (t10d, js/verge.js) |
+| Legaspi Street (809) | 29,-158 to 90,-112 | 0 | May 2024 | 16993 red, really turquoise; 21197 side wall brick, really beige; 21004 maroon side, really orange; a wall in front of the open lot at 83,-117 | fixed (t10d, js/verge.js) |
+| no name (817) | 226,-7 to 309,52 | 0 | May, Jun 2024 | nothing big | matches |
 | no name (840) | 602,320 to 591,306 | 0 |  |  | not compared yet |
 | no name (1441) | -284,-18 to -313,-41 | 0 |  |  | not compared yet |
-| no name (1443) | -291,-61 to -244,-19 | 0 |  |  | not compared yet |
-| Shortcut (1451) | 471,320 to 369,237 | 0 |  |  | not compared yet |
-| no name (1601) | 305,187 to 369,237 | 0 |  |  | not compared yet |
-| no name (1602) | 369,237 to 391,205 | 0 |  |  | not compared yet |
-| no name (2514) | 313,301 to 330,270 | 0 |  |  | not compared yet |
-| no name (2515) | 360,297 to 376,310 | 0 |  |  | not compared yet |
+| no name (1443) | -291,-61 to -244,-19 | 0 | none | - | no Street View on this street |
+| Shortcut (1451) | 471,320 to 369,237 | 0 | none | - | no Street View on this street |
+| no name (1601) | 305,187 to 369,237 | 0 | May, Jun 2024 | nothing big | matches |
+| no name (1602) | 369,237 to 391,205 | 0 | none | - | no Street View on this street |
+| no name (2514) | 313,301 to 330,270 | 0 | May, Jun 2024 | nothing big | matches |
+| no name (2515) | 360,297 to 376,310 | 0 | May, Jun 2024 | nothing big | matches |
 | no name (2520) | -84,-132 to -111,-157 | 0 |  |  | not compared yet |
-| no name (2553) | -42,18 to -11,-25 | 0 |  |  | not compared yet |
-| no name (2556) | 436,362 to 510,272 | 0 |  |  | not compared yet |
-| no name (2622) | 353,-183 to 344,-166 | 0 |  |  | not compared yet |
+| no name (2553) | -42,18 to -11,-25 | 0 | from P. Silang Street, May 2024 | nothing | matches; paths in the plaza have no Street View |
+| no name (2556) | 436,362 to 510,272 | 0 | none | - | no Street View on this street |
+| no name (2622) | 353,-183 to 344,-166 | 0 | May 2024 | 20524 blue-green sheet wall, really white boards over grey; 20411 plain front, really a stone balcony; walls at 20518 and 20520 missing | fixed (t10d) |
 | no name (2653) | 477,129 to 468,132 | 0 |  |  | not compared yet |
 | Trece de Agosto Street (2687) | -72,-356 to -8,-339 | 0 | - | - | no Street View |
 | no name (2750) | -43,-345 to -56,-318 | 0 |  |  | not compared yet |
