@@ -6,7 +6,7 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 const deg = Math.PI / 180, v3 = (r = 0, g = 0, b = 0) => ({ value: new THREE.Vector3(r, g, b) });
-export const Q = { low: false, smooth: true, ao: true, shadow: 2048, reach: 300, sky: [4096, 1024], pixels: 2.8e6 };         // picture quality, set once at the start
+export const Q = { built: false, low: false, smooth: true, ao: true, shadow: 2048, reach: 300, sky: [4096, 1024], pixels: 2.8e6 };         // picture quality, set once at the start. built: everything stands, so the near versions of the landmarks may be made; before that the plants would take them for solid ground
 export const AIR = { uSun: v3(0, 1, 0), uSunCol: v3(), uZen: v3(), uHz: v3(), uHzSun: v3(), uAir: { value: new THREE.Vector4(2.6e-4, 700, 198, 0) }, uTime: { value: 0 }, uWet: { value: 0 }, uNight: { value: 0 }, uClear: { value: 0 }, uRich: { value: 0 },                          // uClear: haze this thin is not seen at all; only the map uses it, like uRich, its contrast
   uLamp: { value: Array.from({ length: 14 }, () => new THREE.Vector4()) }, uBeam: { value: new THREE.Vector4() }, uBeamDir: v3(0, 0, -1), uPair: { value: 1 } };      // street lamps near the player: place and strength; the headlights: place and strength, direction, and whether there are two side by side
 export const NOW = { el: 24, az: 238, cover: .52, haze: 2.6e-4, hazeH: 700, gloom: 0, wet: 0, falling: 0 };      // the weather and hour being shown
@@ -75,8 +75,14 @@ export function makeRenderer(canvas) {
   R = new THREE.WebGLRenderer({ canvas, context, antialias: Q.smooth, alpha: false, outputBufferType: Q.low ? THREE.UnsignedByteType : THREE.HalfFloatType });
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.CustomToneMapping; return R;
 }
+// a light version draws what throws shade once and not twice: one picture of it instead of a near and a far one
+function oneShadow(s) {
+  const a = '#define SUN_LIGHT_CASCADES 2'; if (!C.shadowmap_pars_fragment.includes(a) || !s._cascadeData || !s._frameExtents) throw new Error('three.js changed: sun shadow');
+  C.shadowmap_pars_fragment = C.shadowmap_pars_fragment.replace(a, a.replace('2', '1')); s._viewportCount = 1; s._frameExtents.set(1, 1); const make = s.updateMatrices;
+  s.updateMatrices = function (light, view) { const far = this.camera.far, n = view.near; this.camera.far = (2 * Math.sqrt(far) - Math.sqrt(n)) ** 2; make.call(this, light, view); this.camera.far = far; };      // three.js ends the first of its two pictures there: solved so that it is at `far`
+}
 export function initLight(scene, camera) {
-  S = scene; scene.fog = new THREE.FogExp2(0xffffff, 1); sun = new SunLight(0xffffff, 1); sun.castShadow = true; sun.shadow.mapSize.setScalar(Q.shadow); Object.assign(sun.shadow, { bias: -.00025, normalBias: .16, radius: 1.6 }); scene.add(sun);
+  S = scene; scene.fog = new THREE.FogExp2(0xffffff, 1); sun = new SunLight(0xffffff, 1); sun.castShadow = true; sun.shadow.mapSize.setScalar(Q.shadow); Object.assign(sun.shadow, { bias: -.00025, normalBias: .16, radius: 1.6 }); if (Q.low) { sun.shadow.bias = -.0001; oneShadow(sun.shadow); } scene.add(sun);
   if (Q.low) { hemi = new THREE.HemisphereLight(); scene.add(hemi); } else pm = new THREE.PMREMGenerator(R);
   clouds = new THREE.WebGLRenderTarget(Q.sky[0], Q.sky[1], { type: THREE.HalfFloatType, depthBuffer: false, wrapS: THREE.RepeatWrapping, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
   skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { ...AIR, uSky: { value: clouds.texture }, uEnv: { value: 0 }, uDown: v3(), uNight: AIR.uNight }, vertexShader: 'varying vec3 d; void main(){ d=position; vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position=vec4(p.xy,p.w*.999999,p.w); }',

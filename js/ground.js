@@ -17,8 +17,8 @@ export const U = {                                     // shared shader inputs
 };
 const data = (a, w, h, fmt, filter, type) => { const t = new THREE.DataTexture(a, w, h, fmt, type); t.minFilter = t.magFilter = filter; t.unpackAlignment = 1; t.needsUpdate = true; return t; };
 
-export function satellite(image) {
-  const sat = U.uSat.value = new THREE.Texture(image); sat.wrapS = sat.wrapT = THREE.MirroredRepeatWrapping; sat.flipY = false; sat.colorSpace = THREE.NoColorSpace; sat.generateMipmaps = true; sat.minFilter = THREE.LinearMipmapLinearFilter; sat.anisotropy = 8; sat.needsUpdate = true;
+export function satellite(image, once) {                   // once: a light version lets go of the picture when the graphics chip has it
+  U.uSat.value?.dispose(); const sat = U.uSat.value = new THREE.Texture(image); if (once) sat.onUpdate = () => image.close(); sat.wrapS = sat.wrapT = THREE.MirroredRepeatWrapping; sat.flipY = false; sat.colorSpace = THREE.NoColorSpace; sat.generateMipmaps = true; sat.minFilter = THREE.LinearMipmapLinearFilter; sat.anisotropy = 8; sat.needsUpdate = true;
 }
 export function groundTextures() {
   const { ids, cover, dem, dw, dh, px, pz } = W;
@@ -45,12 +45,12 @@ export function initPaint(renderer, res) {
     paint.levels.push({ rt, x: 1e9, z: 1e9, ext: paint.ext[i], res }); U.uP.value.push(rt.texture);
   }
   const pos = [], off = [], dat = [], idx = [];
-  const v = (x, z, ox, oz, side, hw, c, s, pv) => { pos.push(x, 0, z); off.push(ox, oz, side); dat.push(hw, c, s, pv); return pos.length / 3 - 1; };
-  const disc = (x, z, hw, c, pv) => { const m = v(x, z, 0, 0, 0, hw, c, 0, pv); for (let i = 0; i < 10; i++) { const t = i / 10 * 6.2832; v(x, z, Math.cos(t), Math.sin(t), 0, hw, c, 0, pv); idx.push(m, m + 1 + i, m + 1 + (i + 1) % 10); } };
+  const v = (x, z, ox, oz, side, hw, c, s, pv) => { pos.push(x, s, z); off.push(ox * 32767, oz * 32767, side * 32767, pv ? 32767 : 0); dat.push(hw * 64, c); return pos.length / 3 - 1; }, ROUND = Q.low ? 5 : 10, STRAIGHT = Q.low ? .998 : .9996;      // small numbers: there are a million points
+  const disc = (x, z, hw, c, pv) => { const m = v(x, z, 0, 0, 0, hw, c, 0, pv); for (let i = 0; i < ROUND; i++) { const t = i / ROUND * 6.2832; v(x, z, Math.cos(t), Math.sin(t), 0, hw, c, 0, pv); idx.push(m, m + 1 + i, m + 1 + (i + 1) % ROUND); } };
   const strip = (p, st, hw, c, pv) => {
     let s = 0; const n = p.length / st;
     for (let i = 0; i < n; i++) {                            // round joints at the ends and wherever the line turns
-      if (i && i < n - 1) { const a = p[i * st] - p[i * st - st], b = p[i * st + 1] - p[i * st - st + 1], e = p[i * st + st] - p[i * st], f = p[i * st + st + 1] - p[i * st + 1]; if (a * e + b * f > .9996 * Math.hypot(a, b) * Math.hypot(e, f)) continue; }
+      if (i && i < n - 1) { const a = p[i * st] - p[i * st - st], b = p[i * st + 1] - p[i * st - st + 1], e = p[i * st + st] - p[i * st], f = p[i * st + st + 1] - p[i * st + 1]; if (a * e + b * f > STRAIGHT * Math.hypot(a, b) * Math.hypot(e, f)) continue; }
       disc(p[i * st], p[i * st + 1], hw, c, pv);
     }
     for (let i = 0; i + 1 < n; i++) {
@@ -66,13 +66,13 @@ export function initPaint(renderer, res) {
   for (const b of W.barangays) for (const r of b.rings) for (let i = 0; i + 3 < r.length; i += 2) {              // the city's own border is the stronger line: nothing of the city lies on its other side
     const [x, z, X, Z] = r.slice(i, i + 4), L = Math.hypot(X - x, Z - z) || 1, a = (Z - z) / L * 45, e = (x - X) / L * 45, mx = (x + X) / 2, mz = (z + Z) / 2; strip([x, z, X, Z], 2, 0, barangayAt(mx + a, mz + e) && barangayAt(mx - a, mz - e) ? 50 : 51, 1);
   }
-  const g = new THREE.BufferGeometry(), F = (n, a, k) => g.setAttribute(n, new THREE.BufferAttribute(new Float32Array(a), k)); F('position', pos, 3); F('off', off, 3); F('dat', dat, 4); g.setIndex(idx);
+  const g = new THREE.BufferGeometry(), F = (n, a, k, whole) => g.setAttribute(n, new THREE.BufferAttribute(a, k, whole)); F('position', new Float32Array(pos), 3); F('off', new Int16Array(off), 4, true); F('dat', new Uint16Array(dat), 2); g.setIndex(idx);
   paint.mat = new THREE.ShaderMaterial({
     uniforms: { c: { value: new THREE.Vector3() }, texel: { value: 1 }, uMap: U.uMap, lvl: { value: 0 }, mask: { value: 0 } }, depthTest: false, depthWrite: false, transparent: true, premultipliedAlpha: true, side: THREE.DoubleSide,
-    vertexShader: `attribute vec3 off; attribute vec4 dat; uniform vec3 c; uniform float texel,uMap,lvl; varying vec4 d; varying float s;
-      void main(){ s=dat.z/texel; float k=dat.y, w=dat.x, m=0.; if(k<4.) m=1.15; else if(k<7.) m=mix(.62,.5,uMap); else if(k<9.) m=mix(.45,.3,uMap); else if(k>19.&&k<21.) m=mix(.9,.7,uMap); else if(k>20.&&k<30.) m=.5; if(k>=40.&&k<50.) m=k<44.?1.4:.62;
+    vertexShader: `attribute vec4 off; attribute vec2 dat; uniform vec3 c; uniform float texel,uMap,lvl; varying vec4 d; varying float s;
+      void main(){ s=position.y/texel; float k=dat.y, w=dat.x/64., m=0.; if(k<4.) m=1.15; else if(k<7.) m=mix(.62,.5,uMap); else if(k<9.) m=mix(.45,.3,uMap); else if(k>19.&&k<21.) m=mix(.9,.7,uMap); else if(k>20.&&k<30.) m=.5; if(k>=40.&&k<50.) m=k<44.?1.4:.62;
         if(k>49.) w=uMap*texel*(k>50.5?1.7:1.1); if(lvl>.5 && (k==30.|| (k>4.5&&k<9.))) w=k==30.?0.:w*.8; else w=max(w,m*texel);
-        vec2 p=position.xz+off.xy*w; d=dat; d.z=off.z==0.?length(off.xy):off.z; gl_Position=vec4((p-c.xy)/c.z*2.,0.,1.); }`,
+        vec2 p=position.xz+off.xy*w; d=vec4(w,k,off.z==0.?length(off.xy):off.z,off.w); gl_Position=vec4((p-c.xy)/c.z*2.,0.,1.); }`,
     fragmentShader: `precision highp float; varying vec4 d; varying float s; uniform float uMap,mask;
       void main(){ float k=floor(d.y+.5), a=1.; if(k==50.&&fract(s/11.)>.55) discard; vec3 c; if(mask>.5){ if(k==30.) discard; gl_FragColor=k>49.?vec4((1.-abs(d.z))*(k>50.5?1.:.4),0.,0.,0.):k>19.&&k<30.?vec4(0.,1.,0.,0.):vec4(0.,0.,0.,1.); return; }
         if(k>49.){ if(uMap<.5) discard; c=vec3(1.); a=(k>50.5?1.:.30)*(1.-abs(d.z)); }          // d.z runs from one side of the line to the other

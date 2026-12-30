@@ -321,6 +321,6 @@ export function basilica() {
   const lod = new THREE.LOD(), C = [AT[0] - 14, AT[1] + 8, AT[2] - 8], put = (o, c) => { c.position.set(-C[0], -C[1], -C[2]); c.updateMatrix(); o.add(c); return c; }, near = new THREE.Group(), far = new Mason(true).at(...AT); lod.position.set(...C); lod.name = 'basilica';
   for (const p of PARTS) for (const _ of start(p, far)); lod.addLevel(put(lod, far.mesh()), 0); if (typeof requestAnimationFrame === 'undefined') return lod;
   const todo = [...PARTS]; let job = null; const step = () => {
-    const t = performance.now(); while (performance.now() - t < 2.5) { if (!job) { if (!todo.length) { lod.levels[0].distance = Q.low ? 120 : 250; lod.levels[0].hysteresis = .06; lod.addLevel(near, 0); return; } job = run(todo.shift()); } if (job[1].next().done) { put(near, job[0].mesh()); job = null; break; } }
+    if (!Q.built) return requestAnimationFrame(step); const t = performance.now(); while (performance.now() - t < 2.5) { if (!job) { if (!todo.length) { lod.levels[0].distance = Q.low ? 120 : 250; lod.levels[0].hysteresis = .06; lod.addLevel(near, 0); return; } job = run(todo.shift()); } if (job[1].next().done) { put(near, job[0].mesh()); job = null; break; } }
     requestAnimationFrame(step); }; requestAnimationFrame(step); return lod;
 }

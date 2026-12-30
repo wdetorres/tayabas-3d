@@ -19,18 +19,25 @@ export const IRON = hex('#1d1c1b'), WHITE = hex('#e8e5dc'), NIGHT = [DARK, hex('
 const GHOST = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, shadowSide: THREE.DoubleSide });
 const jobs = [];
 function work() {
-  const t = performance.now(); while (jobs.length && performance.now() - t < 4) { const j = jobs[0]; j.run ??= j.f(); if (j.run.next().done) jobs.shift(); } if (jobs.length) requestAnimationFrame(work);
+  if (!Q.built) return requestAnimationFrame(work); const t = performance.now(); while (jobs.length && performance.now() - t < 4) { const j = jobs[0]; j.run ??= j.f(); if (j.run.next().done) jobs.shift(); } if (jobs.length) requestAnimationFrame(work);
 }
 export function sight(name, at, parts, small = []) {
   const lod = new THREE.LOD(), C = [at[0], at[1] + 4, at[2]], put = m => { const o = m.mesh(); o.position.set(-C[0], -C[1], -C[2]); o.updateMatrix(); return o; }, far = new Mason(true).at(...at); lod.position.set(...C); lod.name = name;
   for (const f of [...parts, ...small]) for (const _ of f(far)); lod.addLevel(put(far), 0); if (typeof requestAnimationFrame === 'undefined') return lod;
-  jobs.push({ f: function* () {
+  const build = function* () {
     const m = new Mason(), run = [[], [], [], []], n = Q.low ? 0 : small.length; for (const f of n ? [...parts, ...small] : parts) {
       const a = m.ni, late = small.includes(f); m.at(...at); m.age = 0; m.ground = -1e9; yield* f(m); yield; const { F, I } = m, bit = (i, j) => { const p = I[i] * 7, q = I[j] * 7; return hypot(F[p] - F[q], F[p + 1] - F[q + 1], F[p + 2] - F[q + 2]) < .25; };
       for (let i = a; i < m.ni; i += 3) { run[!f.whole && bit(i, i + 1) && bit(i + 1, i + 2) && bit(i + 2, i) ? late ? 0 : 1 : late ? 3 : 2].push(I[i], I[i + 1], I[i + 2]); if (i % 60000 === 59997) yield; } }
     m.I.set(run.flat()); yield; const all = put(m); all.geometry.computeBoundingSphere(); const ball = all.geometry.boundingSphere, [a, b, c, d] = run.map(r => r.length), flat = lod.levels[0], part = (from, count, cast) => { const o = all.clone(); const g = o.geometry = new THREE.BufferGeometry(); Object.assign(g.attributes, all.geometry.attributes); g.index = all.geometry.index; g.boundingSphere = ball; g.setDrawRange(from, count); o.castShadow = cast; return o; };
-    flat.distance = Q.low ? 60 : 250; flat.hysteresis = .06; lod.addLevel(new THREE.Group().add(part(0, a + b, false), part(a + b, c + d, true)), 0); if (Q.low) return; const far = flat.object.clone(); far.material = GHOST; lod.addLevel(new THREE.Group().add(part(a, b + c, false), far), 62, .06);
-  } }); if (jobs.length === 1) requestAnimationFrame(work);
+    if (gone) { all.geometry.dispose(); gone = queued = false; return; } flat.distance = Q.low ? 60 : 250; flat.hysteresis = .06; lod.addLevel(new THREE.Group().add(part(0, a + b, false), part(a + b, c + d, true)), 0); if (Q.low) return; const far = flat.object.clone(); far.material = GHOST; lod.addLevel(new THREE.Group().add(part(a, b + c, false), far), 62, .06);
+  }, start = () => { queued = true; jobs.push({ f: build }); if (jobs.length === 1) requestAnimationFrame(work); }; let queued = false, gone = false;
+  if (!Q.low) { start(); return lod; }
+  // a light version makes the near one only where the viewer is, and lets go of it well behind: all of them together are 100 MB
+  lod.update = cam => {
+    const e = cam.matrixWorld.elements, d = hypot(e[12] - C[0], e[13] - C[1], e[14] - C[2]); if (d < 190) { gone = false; if (!queued) start(); }
+    else if (queued && d > 420) { if (lod.levels.length > 1) { const o = lod.levels[0].object; lod.levels.shift(); lod.levels[0].distance = 0; lod.levels[0].object.visible = true; lod.remove(o); o.traverse(q => q.geometry?.dispose()); queued = false; } else gone = true; }
+    THREE.LOD.prototype.update.call(lod, cam);
+  };
   return lod;
 }
 export const local = (m, x, z) => { const [ox, , oz] = m.o, dx = x - ox, dz = z - oz; return [dx * m.s - dz * m.c, dx * m.c + dz * m.s]; };          // map point to the mason's own axes

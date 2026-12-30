@@ -43,6 +43,7 @@ export function findWay(x, z, X, Z, h) {
 }
 export function point(r, s) { let i = 1; while (i < r.s.length - 1 && r.s[i] < s) i++; if (r.s.length < 2) return [r.x[0], r.z[0], 0, 0]; const L = r.s[i] - r.s[i - 1] || 1, u = clamp((s - r.s[i - 1]) / L, 0, 1), X = r.x[i] - r.x[i - 1], Z = r.z[i] - r.z[i - 1]; return [r.x[i - 1] + X * u, r.z[i - 1] + Z * u, X / L, Z / L]; }
 export function keepUp(r, x, z) {                           // how far along the way one is now (r.at), and how far beside it (r.off)
+  if (r.s.length < 2) { r.off = Math.hypot(x - r.x[0], z - r.z[0]); return r; }      // one stands on the goal already
   let best = 1e9; const i0 = Math.max(0, r.i - 3); for (let i = i0; i < r.s.length - 1 && (i < r.i + 12 || r.s[i] < r.at + 150); i++) { const X = r.x[i + 1] - r.x[i], Z = r.z[i + 1] - r.z[i], t = clamp(((x - r.x[i]) * X + (z - r.z[i]) * Z) / (X * X + Z * Z || 1), 0, 1), d = Math.hypot(x - r.x[i] - X * t, z - r.z[i] - Z * t); if (d < best - .01) { best = d; r.i = i; r.at = r.s[i] + Math.hypot(X, Z) * t; } } r.off = best; return r;
 }
 

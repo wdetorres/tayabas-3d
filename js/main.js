@@ -31,56 +31,65 @@ import { setupPasada } from './pasada.js';
 import { setupShops } from './shops.js';
 import { LOOKS } from './figure.js';
 import { chat, voiceOf, warm as fetchVoice } from './talk.js';
+import { tier, chip } from './device.js';
 import { getOff, stroll, trail } from './walk.js';
 import { startSound, stopSound, updateSound, mute, tune } from './sound.js';
 
 const $ = id => document.getElementById(id), canvas = $('view'), touch = matchMedia('(pointer: coarse)').matches, thumbs = matchMedia('(pointer: coarse), (max-width: 860px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
 const kept = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch { return null; } };      // for this tab only; not every browser allows it
-const want = new URLSearchParams(location.search).get('q'), LITE = want ? want === 'low' || want === 'light' : touch || (navigator.hardwareConcurrency || 8) < 6 || !!kept('light');
-// after the picture was lost (gone): where it was, and lighter from then on in this tab. A phone that says it has little memory starts lighter
-const back = JSON.parse(kept('back') || 'null'), LIGHT = LITE && (+kept('light') > 1 || want === 'light' || touch && navigator.deviceMemory <= 2); kept('back', null);
-if (LITE) Object.assign(Q, { low: true, shadow: 1024, reach: 120, sky: [1536, 384], pixels: 1.3e6 }); else if (want === 'med') Object.assign(Q, { ao: false, reach: 220, pixels: 2.1e6 });
-if (LIGHT) Object.assign(Q, { smooth: false, shadow: 512, sky: [1024, 256], pixels: 7.5e5 });
+// a page that ends without a word while it is being looked at was closed by the phone, short of memory: the light version from then on in this tab
+const alive = () => kept('alive', document.hidden ? null : '1'); if (touch && kept('alive')) kept('light', 2); alive(); addEventListener('pagehide', () => kept('alive', null)); addEventListener('pageshow', alive); document.addEventListener('visibilitychange', alive);
+const want = new URLSearchParams(location.search).get('q'), slow = v => { try { if (v) localStorage.setItem('slow', JSON.stringify([v, Date.now()])); const [n, at] = JSON.parse(localStorage.getItem('slow') || '[0,0]'); return Date.now() - at < 14 * 864e5 ? n : 0; } catch { return 0; } };      // slow: what this device could not keep up with the last time (adapt); tried again after two weeks
+// after the picture was lost (gone): where it was, and lighter from then on in this tab
+const back = JSON.parse(kept('back') || 'null'), TIER = tier({ want, touch, gpu: want ? '' : chip(), cores: navigator.hardwareConcurrency, memory: navigator.deviceMemory, least: Math.max(kept('light') ? +kept('light') + 1 : 0, want ? 0 : slow()) }), LITE = TIER > 1, LIGHT = TIER > 2; kept('back', null);
+if (LITE) Object.assign(Q, { low: true, shadow: 1536, reach: 90, sky: [1536, 384], pixels: 1.3e6 }); else if (TIER) Object.assign(Q, { ao: false, reach: 220, pixels: 2.1e6 });
+if (LIGHT) Object.assign(Q, { smooth: false, shadow: 1024, reach: 70, sky: [1024, 256], pixels: 7.5e5 });
 
 // ---------- loading
-const FILES = ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses'], TOTAL = 6.7;
-let got = 0, failed = false; let raising = false; const progress = n => { if (failed) return; got += n; const mb = got / 1e6; if (!raising) $('load-text').textContent = `Loading, ${mb.toFixed(1)} of ${TOTAL} MB`; $('bar').firstElementChild.style.transform = `scaleX(${Math.min(1, mb / TOTAL)})`; };
-async function bytes(path) {
-  const r = await fetch(path); if (!r.ok) throw new Error(`${path} answered ${r.status}`); const parts = [], rd = r.body.getReader();
-  for (;;) { const { done, value } = await rd.read(); if (done) return new Blob(parts); parts.push(value); progress(value.length); }
+const FILES = ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses'], TOTAL = 5.8;
+let got = 0, failed = false; let raising = false; const progress = n => { got += n; if (!failed && !raising) { came = -1; loading(.4 + .6 * Math.min(1, got / 1e6 / TOTAL)); } };      // came, loading, loadFailed: in index.html
+async function bytes(path, tries = 2) {                     // a connection that breaks off gets two more chances
+  let n = 0; try {
+    const r = await fetch(path); if (!r.ok) throw new Error(`${path} answered ${r.status}`); const parts = [], rd = r.body.getReader();
+    for (;;) { const { done, value } = await rd.read(); if (done) return new Blob(parts); parts.push(value); n += value.length; progress(value.length); }
+  } catch (e) { if (!tries) throw e; got -= n; await new Promise(r => setTimeout(r, 4500 / tries - 1000)); return bytes(path, tries - 1); }
 }
-const pause = () => new Promise(r => setTimeout(r));
-function fail(text) { failed = true; $('say').textContent = text; $('load-text').textContent = text; $('bar').hidden = true; $('retry').hidden = false; $('retry').onclick = () => location.reload(); }
+let small; const ground2 = async big => createImageBitmap(big ? await bytes('data/satellite.jpg') : small ??= await bytes('data/satellite-small.jpg'));      // the small picture of the ground is a fifth of the download and looks the same behind the first words
+async function finer() { if (LIGHT || navigator.connection?.saveData) return; try { satellite(await ground2(true), LITE); wake(); } catch {} sharper = 0; }
+let ready = false, sharper = LIGHT || navigator.connection?.saveData ? 0 : 1;
+const pause = () => new Promise(r => setTimeout(r)); let rested = 0; const rest = async () => { if (performance.now() - rested < 30) return; await pause(); rested = performance.now(); };      // between two pieces of work, so that the page never stands still for long
+function fail(text) { failed = true; loadFailed(text); }
 
 let renderer, scene, camera, controls, mode = 'map', frame = 0, awake = 90, last = 0;
 async function start() {
-  try { renderer = makeRenderer(canvas); } catch { return fail('This map needs WebGL, and this browser has it turned off or does not support it.'); }
-  canvas.addEventListener('webglcontextlost', () => setTimeout(gone, 3000));
+  try { renderer = makeRenderer(canvas); } catch { $('welcome').classList.add('still'); return fail('This browser cannot show the 3D map. Update it, or open this page in Chrome or Safari.'); }
+  canvas.addEventListener('webglcontextlost', () => setTimeout(gone, 3000)); let missed = false; canvas.addEventListener('webglcontextrestored', () => { missed ||= !ready; });
   const D = {}; let picture;
   try {
     const jobs = FILES.map(async f => { D[f] = JSON.parse(await (await bytes(`data/${f}.json`)).text()); });
-    picture = bytes('data/satellite.jpg').then(b => createImageBitmap(b, LIGHT ? { resizeWidth: 1550, resizeQuality: 'high' } : {})); picture.catch(() => {});      // the city is built while this one is still on its way
-    await Promise.all(jobs);
+    // what needs no data is made while that is on its way
+    scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(45, 1, 10, 60000); await pause(); initLight(scene, camera); day('afternoon'); bakeSky(); await pause(); drawMasonry(renderer);
+    await Promise.all(jobs); picture = ground2(); picture.catch(() => {});      // and this one comes while the city is built
   } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
-  raising = true; $('load-text').textContent = 'Building the city'; await pause();
-  build(D); scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(45, 1, 10, 60000);
-  initLight(scene, camera); day('afternoon'); bakeSky(); await pause();
+  raising = true; clearTimeout(stalled); $('load-text').textContent = 'Building the city'; await pause();
+  build(D); for (const f of FILES) delete D[f]; await pause();
   groundTextures(); await pause(); initPaint(renderer, LIGHT ? 512 : LITE ? 1024 : 2048); await pause(); initTerrain(); scene.add(terrain.group); await pause();
-  drawMasonry(renderer); initCity(); buildLandmarks(); scene.add(city.group); initNature(LIGHT ? 1000 : LITE ? 1800 : 5000, renderer); if (LITE) { nature.reach = 420; terrain.detail = 1.2; } scene.add(nature.group); initPeople(); scene.add(folk.group);
-  initRain(scene, LITE); scene.add(buildCar(city.mat)); car.body.visible = false; initTraffic(); scene.add(initVehicles(), initStreet(), route, ...initLine());
+  await initCity(rest); await buildLandmarks(rest); scene.add(city.group); await pause(); initNature(LIGHT ? 1000 : LITE ? 1800 : 5000, renderer); if (LITE) { nature.reach = 420; terrain.detail = 1.2; } scene.add(nature.group); Q.built = true; await pause(); initPeople(); scene.add(folk.group);
+  await pause(); initRain(scene, LITE); scene.add(buildCar(city.mat)); car.body.visible = false; await pause(); initTraffic(); await pause(); scene.add(initVehicles(), initStreet(), route, ...initLine());
   for (const o of [scene, terrain.group, city.group, nature.group]) o.matrixAutoUpdate = false;       // they stay where they are (the people's group does not); otherwise every picture works out the place of everything in them again
   controls = new MapControls(camera, canvas); Object.assign(controls, { enableDamping: true, dampingFactor: .14, zoomToCursor: true, minDistance: 45, maxDistance: 36000, maxPolarAngle: 1.5, rotateSpeed: .6 });
   controls.addEventListener('change', wake); controls.addEventListener('start', still);
   canvas.addEventListener('wheel', e => { if (mode === 'drive' || e === fed || e.ctrlKey) return; e.preventDefault(); e.stopImmediatePropagation(); roll = clamp(roll + e.deltaY * (e.deltaMode ? 30 : 1) * 2.6, -1500, 1500); rollAt = { clientX: e.clientX, clientY: e.clientY }; wake(); }, { capture: true, passive: false });       // a notch goes a good step nearer, spread over a few pictures
   for (const b of W.barangays) for (const r of b.rings) for (let i = 0; i < r.length; i += 2) { EDGE[0] = Math.min(EDGE[0], r[i]); EDGE[1] = Math.min(EDGE[1], r[i + 1]); EDGE[2] = Math.max(EDGE[2], r[i]); EDGE[3] = Math.max(EDGE[3], r[i + 1]); }
   const h = OPEN(); setPose({ ...h, d: h.d * 2.4, el: h.el + 12 * deg, from: h.from + .35 }); resize(); addEventListener('resize', resize); updatePaint(0, 0, true);
-  canvas.addEventListener('webglcontextrestored', () => { $('lost').close(); lostContext(); drawMasonry(renderer); redrawNature(); redrawPeople(); const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); });   // phones drop the context in the background, and the street pictures with it
-  try { satellite(await picture); } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
-  ui(); requestAnimationFrame(t => { last = t; tick(t); warm(); $('loader').remove(); $('doors').hidden = false; $('welcome').classList.remove('loading'); if (back) again(); else flyTo(OPEN(), 7000, { turn: .004 }); });
+  const redraw = () => { $('lost').close(); lostContext(); drawMasonry(renderer); redrawNature(); redrawPeople(); if (LITE && U.uSat.value) { U.uSat.value = null; ground2(!LIGHT && !navigator.connection?.saveData).catch(() => ground2()).then(b => { satellite(b, true); wake(); }); } const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); }; canvas.addEventListener('webglcontextrestored', redraw); ready = true; if (missed) redraw();   // phones drop the context in the background, and the street pictures with it
+  try { raising = false; loading(1); const image = await picture; raising = true; clearTimeout(stalled); $('load-text').textContent = 'Building the city'; satellite(image, LITE); } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
+  ui(); await Promise.race([shaders(), new Promise(r => setTimeout(r, 8000))]);
+  requestAnimationFrame(t => { try { last = t; tick(t); warm(); } catch (e) { console.error(e); return fail('Something went wrong while building the map.'); } setTimeout(finer, 1500); $('loader').remove(); $('doors').hidden = false; $('welcome').classList.remove('loading'); if (back) again(); else flyTo(OPEN(), 7000, { turn: .004 }); });
 }
 // some devices take the picture away when graphics memory runs short, and not all give it back: open again at the same place in a lighter version. When that is not possible, say so instead of leaving a blank screen with only the names
 function gone() {
-  if (!renderer.getContext().isContextLost() || $('lost').open) return; if (document.hidden || $('wrong').open) return setTimeout(gone, 3000);
+  if (!renderer.getContext().isContextLost() || $('lost').open) return; if (!ready || document.hidden || $('wrong').open) return setTimeout(gone, 3000);
   const next = LITE ? 2 : 1, reopen = () => { kept('back', JSON.stringify(mode === 'drive' ? { street: true, x: car.x, z: car.z, h: car.h } : controls ? pose() : null)); location.reload(); };
   if (!LIGHT && +kept('light') < next) { kept('light', next); if (+kept('light') === next) return reopen(); }       // once for each version, so it can never go round in circles
   show('lost'); $('lost-again').onclick = reopen; $('lost').onclose = () => setTimeout(gone, 3000);
@@ -88,7 +97,8 @@ function gone() {
 function again() { enter(); if (back.street) startDrive(back.x, back.z, null, back.h); else setPose(back); }
 
 // what only a drive shows is hidden on the map: have its shaders made in the background now, not all at once on the first metre
-function warm() { car.body.visible = folk.group.visible = true; renderer.render(scene, camera); car.body.visible = folk.group.visible = false; setTimeout(tune, 400); const t = LITE ? null : new THREE.WebGLRenderTarget(1, 1); renderer.setRenderTarget(t); renderer.compileAsync(scene, camera).catch(() => {}); renderer.setRenderTarget(null); t?.dispose(); }
+function warm() { car.body.visible = folk.group.visible = true; renderer.render(scene, camera); car.body.visible = folk.group.visible = false; setTimeout(tune, 400); shaders(); }
+function shaders() { const t = LITE ? null : new THREE.WebGLRenderTarget(1, 1); renderer.setRenderTarget(t); const made = renderer.compileAsync(scene, camera).catch(() => {}); renderer.setRenderTarget(null); t?.dispose(); return made; }
 
 // ---------- map camera: a point on the ground, a distance, a height angle and the compass side the camera stands on
 const deg = Math.PI / 180, wake = () => { awake = 45; };
@@ -131,36 +141,42 @@ function mapStep(dt) {
 }
 
 // ---------- every frame
-let lod = 0, blend = null; const perf = { n: 0, ms: 0, at: 0, step: 0, ratio: 1, max: 1, cap: 0, trial: null, calm: 0, wait: 2 };
+let lod = 0, blend = null; const perf = { list: [], busy: 0, at: 0, step: 0, ratio: 1, max: 1, cap: 0, trial: null, calm: 0, wait: 2, work: 0, bad: 0, full: 0, eased: false }, SHARP = [1, .82, .66, ...(LIGHT ? [] : [.58])], WORK = [1, .75, .55];
 const beside = () => innerWidth > 860 || innerHeight <= 520 && innerWidth >= 600;              // the panel stands at the side; otherwise it is a sheet at the bottom (style.css)
 const room = [0, 0], slid = [0, 0], offset = k => { if (k && (slid[0] || slid[1])) camera.setViewOffset(innerWidth, innerHeight, slid[0] * k, slid[1] * k, innerWidth, innerHeight); else { camera.clearViewOffset(); camera.updateProjectionMatrix(); } };
 function frameView() {                                     // keep the subject in the part of the screen the panels leave free
   const side = beside(), up = !$('panel').hidden; room[0] = side && up ? -$('panel').offsetWidth / 2 : 0; room[1] = !side && up ? innerHeight * .22 : 0; wake();
 }
-function resize() { perf.max = Math.min(devicePixelRatio || 1, 2, Math.sqrt(Q.pixels / (innerWidth * innerHeight))); perf.ratio = perf.max * [1, .82, .66][perf.step]; miniN = 0; renderer.setPixelRatio(perf.ratio); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; frameView(); if (mode === 'drive') { camera.clearViewOffset(); camera.updateProjectionMatrix(); } else { slid[0] = room[0]; slid[1] = room[1]; } }
+function resize() { fitGuide(); perf.max = Math.min(devicePixelRatio || 1, 2, Math.sqrt(Q.pixels / (innerWidth * innerHeight))); perf.ratio = perf.max * SHARP[perf.step]; miniN = 0; renderer.setPixelRatio(perf.ratio); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; frameView(); if (mode === 'drive') { camera.clearViewOffset(); camera.updateProjectionMatrix(); } else { slid[0] = room[0]; slid[1] = room[1]; } }
 const setRatio = r => { perf.ratio = r; renderer.setPixelRatio(r); renderer.setSize(innerWidth, innerHeight, false); };
-function adapt(ms, now) {                                  // fewer pixels only when that really makes frames faster; some screens are simply capped at 30 a second
-  perf.ms += ms; perf.n++; if (now - perf.at < 5000 || perf.n < 50) return; const avg = perf.ms / perf.n, was = perf.trial, set = k => { perf.step = k; setAO(Q.ao && k < 2); setRatio(perf.max * [1, .82, .66][k]); }; perf.n = perf.ms = 0; perf.at = now; perf.avg = avg;
-  if (was) { perf.trial = null; if (avg > was * .92) { perf.cap = was; set(perf.step - 1); } }
-  else if (avg > Math.max(20, perf.cap * 1.25) && perf.step < 2) { perf.trial = avg; perf.calm = 0; perf.wait *= 2; set(perf.step + 1); }
-  else if (avg < 17.5 && perf.step && ++perf.calm > perf.wait) { perf.calm = 0; set(perf.step - 1); }
+// fewer pixels, or things closer by, only when that really makes frames faster; some screens are simply capped at 30 a second. When nothing helps enough, the next visit starts a version lighter: never a reload
+const ease = k => { perf.work = k; if (LITE) nature.reach = 420 * WORK[k]; Q.reach = perf.shade * WORK[k]; };
+function adapt(ms, now, loading) {
+  if (perf.mode !== mode) { perf.mode = mode; perf.list = []; perf.busy = 0; perf.at = now + 5000; } if (now < perf.at) return;      // the first seconds of the map and of a ride are all loading
+  perf.list.push(ms); if (loading) perf.busy++; const n = perf.list.length; if (now - perf.at < 5000 || n < 20) return; const avg = perf.list.sort((a, b) => a - b)[Math.floor(n * .7)], skip = perf.busy > n / 2 && avg < 45; perf.list = []; perf.busy = 0; perf.at = now; if (skip) return;      // seven of ten frames are at least this fast, so single hitches do not count; loading work is not slowness, though it never takes 45 ms by itself
+  const was = perf.trial, set = k => { perf.step = k; setAO(Q.ao && k < 2); setRatio(perf.max * SHARP[k]); }; perf.shade ??= Q.reach; perf.avg = avg;
+  if (was) { perf.trial = null; if (avg > was * .92) { if (perf.eased) { ease(perf.work - 1); perf.full = was; } else { perf.cap = was; set(perf.step - 1); } } }
+  else if (avg > Math.max(20, perf.cap * 1.25) && perf.step < SHARP.length - 1) { perf.trial = avg; perf.eased = false; perf.calm = 0; perf.wait *= 2; set(perf.step + 1); }
+  else if (avg > Math.max(24, perf.full * 1.25) && perf.work < 2) { perf.trial = avg; perf.eased = true; perf.calm = 0; perf.wait *= 2; ease(perf.work + 1); }
+  else if (avg < 17.5 && (perf.step || perf.work) && ++perf.calm > perf.wait) { perf.calm = 0; if (perf.work) ease(perf.work - 1); else set(perf.step - 1); }
+  perf.bad = avg > 40 && !perf.trial ? perf.bad + 1 : 0; if (perf.bad === 4 && !want && !LIGHT) slow(TIER + 1);
 }
 function tick(now) {
   requestAnimationFrame(tick); const ms = now - last, dt = Math.min(ms / 1000, .1); last = now;
   const driving = mode === 'drive'; padKeys(); if (!driving && !flight && awake <= 0) { controls.update(); if (awake <= 0) return; } awake--; frame++;
   let d, fx, fz;
   if (driving && halt) { fx = car.x; fz = car.z; d = 60; } else if (driving) {        // a menu or the large map is open: everything waits
-    car.horn = car.foot ? 0 : horn || pad.horn || input.horn || 0; car.bump = Math.max(car.bump, updateTraffic(dt, car, wanted(car, LITE, busy()))); if (car.foot) stroll(dt); else { chauffeur(); drive(dt); } pasada.step(dt); shops.step(dt, car.x, car.z, placePeople); updatePeople(dt, car, AIR.uNight.value, LITE ? 18 : 60); car.foot ? trail(camera, dt) : follow(camera, dt); hear(dt); fx = car.x; fz = car.z; d = 60;
+    car.horn = car.foot ? 0 : horn || pad.horn || input.horn || 0; car.bump = Math.max(car.bump, updateTraffic(dt, car, wanted(car, LITE, busy()))); if (car.foot) stroll(dt); else { chauffeur(); drive(dt); } pasada.step(dt); shops.step(dt, car.x, car.z, placePeople); updatePeople(dt, car, AIR.uNight.value, Math.round((LITE ? 18 : 60) * WORK[perf.work])); car.foot ? trail(camera, dt) : follow(camera, dt); hear(dt); fx = car.x; fz = car.z; d = 60;
     if (blend) { blend.t = Math.min(1, blend.t + dt / 1.8); const e = 1 - (1 - blend.t) ** 4 * (1 + 4 * blend.t), p = camera.position.clone(); camera.position.lerpVectors(blend.p, p, e).y = Math.max(blend.p.y + (p.y - blend.p.y) * e ** 3, p.y); camera.lookAt(V.lerpVectors(blend.look, view.look, e)); { const to = camera.fov; camera.fov = blend.fov + (to - blend.fov) * e; offset(1 - e); camera.fov = to; } if (blend.t > .55 && U.uMap.value) { U.uMap.value = 0; updatePaint(car.x, car.z, true); } if (blend.t === 1) { blend = null; slid.fill(0); } }      // over the roofs first, then down to the street
   } else { d = mapStep(dt); fx = controls.target.x; fz = controls.target.z; if (!U.uMap.value && !(flight?.low && flight.t < .3)) { U.uMap.value = 1; updatePaint(fx, fz, true); } }
   if (!driving || !halt) showLine(driving && !held && !document.body.classList.contains('clean') ? way : null, dt, pasada.now?.is !== 'ride', !!goal?.dark);      // a passenger says where to stop
   if (held) { camera.clearViewOffset(); camera.position.set(...held.p); camera.fov = held.fov; camera.near = 1; camera.far = 32000; camera.lookAt(...held.look); camera.updateProjectionMatrix(); }
   camera.updateMatrixWorld(); updateVehicles(camera, driving && !halt ? dt : 0); const c = camera.position, low = c.y - ground(clamp(c.x, W.x0, W.x1), clamp(c.z, W.z0, W.z1));
   updatePaint(fx, fz, false, d); lod = updateTerrain(c, frame, driving ? 4 : 7);
-  const more = updateCity(c, driving ? (LIGHT ? 900 : LITE ? 1500 : 2600) : (LIGHT ? 2200 : LITE ? 3200 : 6500), driving ? 3 : 7), trees = updateNature(driving ? fx + Math.sin(car.h) * 180 : fx, driving ? fz - Math.cos(car.h) * 180 : fz, driving || d < 2600, driving ? 3 : 7, camera);
-  const walls = updateStreet(fx, fz, driving ? 0 : d, driving ? 2 : 5); lampLight([...lamps, ...church, ...square, ...chapels, ...outside, ...gardens], driving ? fx + Math.sin(car.h) * 16 : fx, driving ? fz - Math.cos(car.h) * 16 : fz); nature.near = folk.group.visible = driving || !!flight?.low; pending = lod + more + trees + walls + building() + (blend || flight ? 1 : 0) + skyBusy(); if (pending) awake = Math.max(awake, 12); updateLight(driving && !blend, d, low, calm.matches ? 0 : now / 1000);
+  const more = updateCity(c, driving ? (LIGHT ? 900 : LITE ? 1500 : 2600) * WORK[perf.work] : (LIGHT ? 2200 : LITE ? 3200 : 6500), driving ? 3 : 7), trees = updateNature(driving ? fx + Math.sin(car.h) * 180 : fx, driving ? fz - Math.cos(car.h) * 180 : fz, driving || d < 2600, driving ? 3 : 7, camera);
+  const walls = updateStreet(fx, fz, driving ? 0 : d, driving ? 2 : 5); lampLight([...lamps, ...church, ...square, ...chapels, ...outside, ...gardens], driving ? fx + Math.sin(car.h) * 16 : fx, driving ? fz - Math.cos(car.h) * 16 : fz); nature.near = folk.group.visible = driving || !!flight?.low; pending = lod + more + trees + walls + building() + (blend || flight ? 1 : 0) + skyBusy() + sharper; if (pending > sharper) awake = Math.max(awake, 12); updateLight(driving && !blend, d, low, calm.matches ? 0 : now / 1000);
   updateRain(camera, driving ? car.vx : 0, driving ? car.vz : 0); if (!calm.matches) nature.time.value = now / 1000;
-  if (ms < 90 && !document.hidden && !lod && !more && !trees && !walls) adapt(ms, now);   // loading work is not slowness; resizing clears the canvas, so do it before drawing
+  if (ms < 400 && !document.hidden) adapt(ms, now, lod || more || trees || walls);   // resizing clears the canvas, so do it before drawing
   renderer.render(scene, camera); if (driving) hud(now); labels(driving, d);
 }
 
@@ -425,8 +441,10 @@ function lead(to) {                                         // to: { x, z, look,
 }
 const seek = (now = performance.now()) => { const t = performance.now(); foundAt = now; lostAt = 0; way = findWay(car.x, car.z, goal.s.x, goal.s.z, car.h); perf.way = performance.now() - t; return way; };
 const face = (x, z) => { const a = Math.atan2(x - car.x, car.z - z); if ([3, 6].some(k => wall(car.x - Math.sin(a) * k, car.z + Math.cos(a) * k).d < .4)) return; view.yaw = wrap(a - (car.foot ? 0 : car.h)); view.idle = 0; };      // the player's eyes turn to a place, unless a wall stands where the camera would go
+// words that would run off the screen (large text on a small phone) go below the arrow instead of beside it
+const fitGuide = () => { const g = $('guide'); g.classList.remove('big'); g.classList.toggle('big', $('guide-text').getBoundingClientRect().right > innerWidth - 4); };
 function guide(now) {
-  if (there) { if (now > there) { there = 0; $('guide').hidden = true; $('guide').classList.remove('done'); } return; } if (!way) return; keepUp(way, car.x, car.z); const left = way.L - way.at, sign = (d, flip, far, say) => { if (shown.arrow !== d + flip) { shown.arrow = d + flip; $('guide-arrow').firstElementChild.setAttribute('d', ARROW[d]); $('guide-arrow').style.transform = flip ? 'scaleX(-1)' : ''; } text('guide-far', far); text('guide-text', say); $('guide').hidden = !!goal?.dark; };
+  if (there) { if (now > there) { there = 0; $('guide').hidden = true; $('guide').classList.remove('done'); } return; } if (!way) return; keepUp(way, car.x, car.z); const left = way.L - way.at, sign = (d, flip, far, say) => { if (shown.arrow !== d + flip) { shown.arrow = d + flip; $('guide-arrow').firstElementChild.setAttribute('d', ARROW[d]); $('guide-arrow').style.transform = flip ? 'scaleX(-1)' : ''; } text('guide-far', far); const news = shown['guide-text'] !== say; text('guide-text', say); $('guide').hidden = !!goal?.dark; if (news) fitGuide(); };
   if (goal.quiet) { if (left < 4 && way.off > 10 && now - foundAt > 1500) seek(now); } else if (left < 15 && way.off < 22) { const { name, p } = goal, was = ferry; lead(null); $('guide').classList.add('done'); meet(p || { short: name }, now); sign('ok', false, 'Arrived', name); there = now + 6000; tipTill = 0; if (was) { ferry = false; parking = true; } if (p) face(...at(...p.at)); $('say').textContent = `You have arrived: ${name}`; return; }
   if (way.off < 30) lostAt = 0; else { lostAt ||= now; if (now - foundAt > 2000 && (now - lostAt > 1200 || way.off > 70)) seek(now); }        // the player took another street: a new way from there
   if (way.off > 30) return sign('on', false, span(way.off), 'Back to the street'); const [, , dx, dz] = point(way, way.at + 5), t = way.turns.find(t => (t.e ?? t.s) > way.at - 3), wrong = dx * Math.sin(car.h) - dz * Math.cos(car.h) < -.5; if (!wrong) backAt = 0; else { backAt ||= now; if (car.speed > 2 && now - backAt > 2500 && now - foundAt > 2500) seek(now); }        // who drives on gets a way that goes on

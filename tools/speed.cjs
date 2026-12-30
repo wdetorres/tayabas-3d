@@ -1,0 +1,50 @@
+// Speed on a small screen: what is loaded until the first picture and until one can drive, and what a frame costs in four places.
+//   PLAYWRIGHT=path/to/playwright-core node tools/speed.cjs [url=http://localhost:8137/] [q=low] [cpu=4] [net=slow] [size=360x740] [shots=folder] [views=load,plaza,ride,market,map] [over=1]
+// The slower processor is Chrome's own setting; the graphics chip is not slowed, so count its work instead: pixels, draws, triangles, over (how often a pixel is worked out) and gpu (memory given to it).
+const { chromium } = require(process.env.PLAYWRIGHT || 'playwright-core'), o = Object.fromEntries(process.argv.slice(2).map(a => [a.slice(0, a.indexOf('=')), a.slice(a.indexOf('=') + 1)]));
+const url = o.url || 'http://localhost:8137/', [width, height] = (o.size || '360x740').split('x').map(Number), touch = o.touch !== '0', views = (o.views || 'load,plaza,ride,market,map').split(','), wait = ms => new Promise(r => setTimeout(r, ms));
+// before the page runs: counts the memory given to the graphics chip, and the time spent in each frame
+const spy = over => {
+  const G = WebGL2RenderingContext.prototype, S = window.SPY = { tex: 0, buf: 0, frames: [], long: [], programs: 0 }, size = new WeakMap(), held = {}, BY = { 0x8058: 4, 0x8C43: 4, 0x881A: 8, 0x8814: 16, 0x8229: 1, 0x822B: 2, 0x81A5: 2, 0x81A6: 4, 0x8CAC: 4, 0x88F0: 4, 0x8C3A: 4, 0x822D: 2, 0x822F: 4, 0x8D7C: 4 }, add = (k, t, v) => { if (!t) return; S[k] += v - (size.get(t) || 0); size.set(t, v); };
+  const wrap = (n, f) => { const was = G[n]; G[n] = function (...a) { const r = was.apply(this, a); f.call(this, a, r); return r; }; };
+  wrap('bindTexture', function ([t, x]) { held[t] = x; }); wrap('bindBuffer', function ([t, x]) { held[t] = x; }); wrap('bindRenderbuffer', function ([t, x]) { held[t] = x; });
+  const mips = (w, h, n) => { let s = 0; for (let i = 0; i < n; i++) s += Math.max(1, w >> i) * Math.max(1, h >> i); return s; };
+  wrap('texStorage2D', ([t, n, f, w, h]) => add('tex', held[t], mips(w, h, n) * (BY[f] || 4) * (t === 0x8513 ? 6 : 1))); wrap('texStorage3D', ([t, n, f, w, h, d]) => add('tex', held[t], mips(w, h, n) * d * (BY[f] || 4)));
+  wrap('texImage2D', a => { if (a[1]) return; const [w, h] = a.length > 6 ? [a[3], a[4]] : [a[5]?.width, a[5]?.height]; if (w) add('tex', held[a[0]], w * h * (BY[a[2]] || 4)); });
+  wrap('renderbufferStorage', ([t, f, w, h]) => add('tex', held[t], w * h * (BY[f] || 4))); wrap('renderbufferStorageMultisample', ([t, n, f, w, h]) => add('tex', held[t], w * h * (BY[f] || 4) * n));
+  wrap('bufferData', ([t, d]) => add('buf', held[t], typeof d === 'number' ? d : d?.byteLength || 0)); wrap('linkProgram', () => S.programs++);
+  for (const [n, k] of [['deleteTexture', 'tex'], ['deleteRenderbuffer', 'tex'], ['deleteBuffer', 'buf']]) { const was = G[n]; G[n] = function (x) { if (x && size.has(x)) { S[k] -= size.get(x); size.delete(x); } return was.call(this, x); }; }
+  const raf = window.requestAnimationFrame; let last = 0; window.requestAnimationFrame = f => raf.call(window, t => { const a = performance.now(); f(t); if (f.name === 'tick') { S.frames.push([t - last, performance.now() - a]); last = t; } });
+  new PerformanceObserver(l => { for (const e of l.getEntries()) S.long.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: 'longtask', buffered: true });
+  if (over) { const src = G.shaderSource; G.shaderSource = function (s, t) { if (this.getShaderParameter(s, 0x8B4F) === 0x8B30 && this.canvas?.id === 'view' && /pc_fragColor/.test(t)) t = t.replace(/void\s+main\s*\(\s*(void)?\s*\)/, 'void main0()') + '\nuniform float uOver; void main(){ main0(); if(uOver>.5) pc_fragColor=vec4(1./255.); }'; return src.call(this, s, t); }; const use = G.useProgram; G.useProgram = function (p) { use.call(this, p); if (p) { const u = this.getUniformLocation(p, 'uOver'); if (u) this.uniform1f(u, S.over ? 1 : 0); } }; }
+};
+(async () => {
+  const b = await chromium.launch({ channel: 'chrome', args: ['--enable-gpu', '--use-angle=' + (o.angle || 'metal'), '--ignore-gpu-blocklist', '--enable-precise-memory-info', '--js-flags=--expose-gc'] });
+  try {
+    const c = await b.newContext({ viewport: { width, height }, deviceScaleFactor: +(o.dpr || 2), hasTouch: touch, isMobile: touch }), p = await c.newPage(), cdp = await c.newCDPSession(p), errors = []; p.on('pageerror', e => errors.push(e.message)); p.on('console', m => m.type() === 'error' && errors.push(m.text().slice(0, 300)));
+    await p.addInitScript(spy, !!o.over); await cdp.send('Network.enable'); if (o.cpu) await cdp.send('Emulation.setCPUThrottlingRate', { rate: +o.cpu });
+    if (o.net === 'slow') await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 7.5e5 / 8 });      // the "slow 4G" of Lighthouse
+    let n = 0, kb = 0; const at = [], names = new Map(); cdp.on('Network.requestWillBeSent', e => { n++; names.set(e.requestId, e.request.url); }); cdp.on('Network.loadingFinished', e => { kb += e.encodedDataLength / 1024; at.push([names.get(e.requestId), Math.round(e.encodedDataLength / 1024)]); });
+    const t0 = Date.now(), out = { q: o.q || '-', cpu: +(o.cpu || 1), net: o.net || 'free' }; await p.goto(url + (o.q ? (url.includes('?') ? '&q=' : '?q=') + o.q : ''), { waitUntil: 'commit' });
+    await p.locator('#door-street').waitFor({ state: 'visible', timeout: 240000 }); Object.assign(out, { picture_s: +((Date.now() - t0) / 1000).toFixed(1), requests: n, kB: Math.round(kb) }); if (o.list) console.log(at.sort((a, b) => b[1] - a[1]).slice(0, 40).map(a => a.join(' ')).join('\n'));
+    out.words_s = await p.evaluate(() => +((performance.getEntriesByName('first-contentful-paint')[0]?.startTime || 0) / 1000).toFixed(1)); const shot = async name => { if (o.shots) { require('fs').mkdirSync(o.shots, { recursive: true }); await p.screenshot({ path: `${o.shots}/${name}.png` }); } };
+    out.long_load = await p.evaluate(() => { const l = SPY.long.map(q => q[1]); return { sum: l.reduce((a, b) => a + b, 0), worst: Math.max(0, ...l) }; }); await shot('open');
+    const t1 = Date.now(); if (touch) await p.locator('#door-street').tap(); else await p.locator('#door-street').click(); await p.waitForFunction(() => document.body.dataset.layer === 'street', null, { timeout: 60000 }); await p.evaluate(() => { SPY.t = SPY.frames.length; }); await p.waitForFunction(() => SPY.frames.length > SPY.t + 5, null, { timeout: 60000 }); out.start_s = +((Date.now() - t1) / 1000).toFixed(1); out.drive_s = +((Date.now() - t0) / 1000 - 0).toFixed(1);
+    console.log(JSON.stringify(out)); const quiet = () => p.waitForFunction(() => { SPY.calm = SPY.m.busy() ? 0 : (SPY.calm || 0) + 1; return SPY.calm > 8; }, null, { timeout: 120000, polling: 100 }).catch(() => errors.push('never quiet'));
+    await p.evaluate(async () => { SPY.m = (await import(new URL('js/main.js', document.baseURI).href)).inside(); SPY.car = (await import(new URL('js/drive.js', document.baseURI).href)).car; });
+    const measure = async (name, ms, moving) => {
+      await p.evaluate(() => { SPY.frames.length = 0; SPY.long.length = 0; SPY.info = []; const r = SPY.m.renderer; SPY.poll = setInterval(() => SPY.info.push([r.info.render.calls, r.info.render.triangles]), 200); }); await wait(ms);
+      const r = await p.evaluate(over => {
+        clearInterval(SPY.poll); const { renderer, scene, camera, perf } = SPY.m, f = SPY.frames.slice(3), q = (i, k) => { const s = f.map(x => x[i]).sort((a, b) => a - b); return +(s[Math.floor(s.length * k)] || 0).toFixed(1); }, max = i => Math.max(...SPY.info.map(x => x[i])), info = renderer.info, gl = renderer.getContext(); gc?.();
+        const out = { frame: q(0, .5), worst: q(0, .95), max: q(0, .999), js: q(1, .5), js95: q(1, .95), long: SPY.long.length, draws: max(0), ktri: Math.round(max(1) / 1000), Mpx: +(gl.drawingBufferWidth * gl.drawingBufferHeight / 1e6).toFixed(2), ratio: +renderer.getPixelRatio().toFixed(2), step: perf.step, textures: info.memory.textures, geoms: info.memory.geometries, programs: info.programs.length, texMB: Math.round(SPY.tex / 1e6), bufMB: Math.round(SPY.buf / 1e6), heapMB: Math.round(performance.memory.usedJSHeapSize / 1e6) };
+        if (over) { SPY.over = 1; const d = gl.disable; gl.blendFuncSeparate = () => gl.blendFunc(1, 1); gl.disable = x => { if (x !== gl.BLEND) d.call(gl, x); }; renderer.state.reset(); gl.enable(gl.BLEND); gl.blendFunc(1, 1); renderer.render(scene, camera); const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, px = new Uint8Array(w * h * 4); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, null); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px); let s = 0; for (let i = 0; i < px.length; i += 4) s += px[i]; SPY.over = 0; delete gl.blendFuncSeparate; delete gl.disable; renderer.state.reset(); out.over = +(s / (w * h)).toFixed(2); }
+        return out; }, !!o.over && !moving);
+      console.log(name.padEnd(7), JSON.stringify(r)); await shot(name);
+    };
+    if (views.includes('plaza')) { await quiet(); await measure('plaza', 4000); }
+    if (views.includes('ride')) { await p.evaluate(() => { const m = SPY.m; m.pasada.end?.(); m.startDrive(-60, -160, null, 4.29); m.lead({ x: 330, z: 190, name: 'the market', look: null }); m.ride(true); }); await wait(1500); await measure('ride', 14000, true); }
+    if (views.includes('market')) { await p.evaluate(() => { const m = SPY.m; m.ride(false); m.lead(null); m.startDrive(330, 200, null, 2); }); await wait(2000); await quiet(); await measure('market', 4000); }
+    if (views.includes('map')) { await p.evaluate(() => { const m = SPY.m; m.leaveDrive(); }); await wait(3500); await p.evaluate(() => { const m = SPY.m; m.flyTo({ x: 2300, z: 800, d: 24500, el: 40 * Math.PI / 180 }, 3000); }); await measure('mapfly', 4500, true); await quiet(); await p.evaluate(() => { SPY.m.flyTo({ ...SPY.m.pose() }, 100, { turn: .03 }); }); await measure('map', 3500); }
+    if (errors.length) console.log('ERRORS', [...new Set(errors)].slice(0, 8).join('\n'));
+  } finally { await b.close(); }
+})().catch(e => { console.error(e.message); process.exit(1); });
