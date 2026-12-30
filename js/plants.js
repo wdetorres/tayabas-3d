@@ -308,13 +308,13 @@ const LEAFLIGHT = `#include <lights_lambert_pars_fragment>
 // Haze, cloud shade and (far) sun shade are worked out once per corner of a leaf card instead of for every pixel: with leaves
 // lying five deep that is half the cost. The text comes from the shared chunks, so the plants keep the same air as the ground
 const C = THREE.ShaderChunk, HAZE = C.opaque_fragment.match(/#ifdef USE_FOG\n\{([\s\S]*)gl_FragColor\.rgb=mix\((.*),max\(gl_FragColor\.rgb,0\.\),(.*?)\);\s*\}\n#endif/), CLOUD = C.lights_fragment_begin.match(/if\(uAir\.w>0\.\)\{[^}]*\}/)?.[0], SUNSHADE = /getSunShadow\([^;]*\) : 1\.0/;
-const TAP = C.shadowmap_pars_fragment.replace(/float phi = [^;]*;/g, '').replace(/shadow = \(\s*texture\( shadowMap, vec3\( shadowCoord\.xy \+ vogelDiskSample\( 0[\s\S]*?\* 0\.2;/, 'shadow = texture( shadowMap, shadowCoord.xyz );');
+const tap = () => C.shadowmap_pars_fragment.replace(/float phi = [^;]*;/g, '').replace(/shadow = \(\s*texture\( shadowMap, vec3\( shadowCoord\.xy \+ vogelDiskSample\( 0[\s\S]*?\* 0\.2;/, 'shadow = texture( shadowMap, shadowCoord.xyz );');
 export function corners(s, shade, clouds) {
   if (!HAZE || !CLOUD || !SUNSHADE.test(C.lights_fragment_begin)) { s.vertexShader = put(s.vertexShader, '#include <common>', '#include <common>\nuniform vec3 uSun;'); return; }   // the shared text changed: stay with the slower way
   let f = C.lights_fragment_begin.replace(CLOUD, clouds ? 'directLight.color*=vShade;' : ''), v = `vHaze=vec4(0.); { ${HAZE[1]} vHaze=vec4(${HAZE[2]},${HAZE[3]}); } vShade=1.;`, head = `varying vec4 vHaze; varying float vShade;\n${C.fog_pars_fragment.replace('uniform vec3 fogColor;', '').replace('varying vec3 vAir;', '')}`;
   if (clouds) v += CLOUD.replaceAll('directLight.color', 'vShade').replaceAll('geometryPosition', 'mvPosition.xyz');
-  if (shade) { f = f.replace(SUNSHADE, 'vShade : 1.0'); v += '\n#if NUM_SUN_LIGHT_SHADOWS > 0\nvShade*=getSunShadow(sunShadowMap[0],sunLightShadows[0],0);\n#endif'; s.vertexShader = put(s.vertexShader, '#include <shadowmap_pars_vertex>', TAP.replaceAll('uniform sampler2DShadow', 'uniform highp sampler2DShadow')); }
-  else s.fragmentShader = put(s.fragmentShader, '#include <shadowmap_pars_fragment>', TAP);                    // one look at the shadow map instead of five: a leaf is too small to show the softer edge
+  if (shade) { f = f.replace(SUNSHADE, 'vShade : 1.0'); v += '\n#if NUM_SUN_LIGHT_SHADOWS > 0\nvShade*=getSunShadow(sunShadowMap[0],sunLightShadows[0],0);\n#endif'; s.vertexShader = put(s.vertexShader, '#include <shadowmap_pars_vertex>', tap().replaceAll('uniform sampler2DShadow', 'uniform highp sampler2DShadow')); }
+  else s.fragmentShader = put(s.fragmentShader, '#include <shadowmap_pars_fragment>', tap());                    // one look at the shadow map instead of five: a leaf is too small to show the softer edge
   s.vertexShader = put(s.vertexShader, '#include <common>', '#include <common>\n' + head, '#include <fog_vertex>', '#include <fog_vertex>\n' + v);
   s.fragmentShader = put(s.fragmentShader, '#include <common>', '#include <common>\nvarying vec4 vHaze; varying float vShade;', '#include <lights_fragment_begin>', f, '#include <opaque_fragment>', 'gl_FragColor=vec4(mix(vHaze.rgb,max(rich(outgoingLight),0.),vHaze.a),diffuseColor.a);');
 }

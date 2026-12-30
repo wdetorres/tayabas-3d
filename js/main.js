@@ -39,8 +39,8 @@ const kept = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k
 const want = new URLSearchParams(location.search).get('q'), LITE = want ? want === 'low' || want === 'light' : touch || (navigator.hardwareConcurrency || 8) < 6 || !!kept('light');
 // after the picture was lost (gone): where it was, and lighter from then on in this tab. A phone that says it has little memory starts lighter
 const back = JSON.parse(kept('back') || 'null'), LIGHT = LITE && (+kept('light') > 1 || want === 'light' || touch && navigator.deviceMemory <= 2); kept('back', null);
-if (LITE) Object.assign(Q, { low: true, shadow: 1024, reach: 120, sky: [1536, 384], pixels: 1.3e6 }); else if (want === 'med') Object.assign(Q, { ao: false, reach: 220, pixels: 2.1e6 });
-if (LIGHT) Object.assign(Q, { smooth: false, shadow: 512, sky: [1024, 256], pixels: 7.5e5 });
+if (LITE) Object.assign(Q, { low: true, shadow: 1536, reach: 90, sky: [1536, 384], pixels: 1.3e6 }); else if (want === 'med') Object.assign(Q, { ao: false, reach: 220, pixels: 2.1e6 });
+if (LIGHT) Object.assign(Q, { smooth: false, shadow: 1024, reach: 70, sky: [1024, 256], pixels: 7.5e5 });
 
 // ---------- loading
 const FILES = ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses'], TOTAL = 6.7;
@@ -63,7 +63,7 @@ async function start() {
     await Promise.all(jobs);
   } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
   raising = true; $('load-text').textContent = 'Building the city'; await pause();
-  build(D); scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(45, 1, 10, 60000);
+  build(D); for (const f of FILES) delete D[f]; scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(45, 1, 10, 60000);
   initLight(scene, camera); day('afternoon'); bakeSky(); await pause();
   groundTextures(); await pause(); initPaint(renderer, LIGHT ? 512 : LITE ? 1024 : 2048); await pause(); initTerrain(); scene.add(terrain.group); await pause();
   drawMasonry(renderer); initCity(); buildLandmarks(); scene.add(city.group); initNature(LIGHT ? 1000 : LITE ? 1800 : 5000, renderer); if (LITE) { nature.reach = 420; terrain.detail = 1.2; } scene.add(nature.group); initPeople(); scene.add(folk.group);

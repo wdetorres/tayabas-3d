@@ -75,8 +75,14 @@ export function makeRenderer(canvas) {
   R = new THREE.WebGLRenderer({ canvas, context, antialias: Q.smooth, alpha: false, outputBufferType: Q.low ? THREE.UnsignedByteType : THREE.HalfFloatType });
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.CustomToneMapping; return R;
 }
+// a light version draws what throws shade once and not twice: one picture of it instead of a near and a far one
+function oneShadow(s) {
+  const a = '#define SUN_LIGHT_CASCADES 2'; if (!C.shadowmap_pars_fragment.includes(a) || !s._cascadeData || !s._frameExtents) throw new Error('three.js changed: sun shadow');
+  C.shadowmap_pars_fragment = C.shadowmap_pars_fragment.replace(a, a.replace('2', '1')); s._viewportCount = 1; s._frameExtents.set(1, 1); const make = s.updateMatrices;
+  s.updateMatrices = function (light, view) { const far = this.camera.far, n = view.near; this.camera.far = (2 * Math.sqrt(far) - Math.sqrt(n)) ** 2; make.call(this, light, view); this.camera.far = far; };      // three.js ends the first of its two pictures there: solved so that it is at `far`
+}
 export function initLight(scene, camera) {
-  S = scene; scene.fog = new THREE.FogExp2(0xffffff, 1); sun = new SunLight(0xffffff, 1); sun.castShadow = true; sun.shadow.mapSize.setScalar(Q.shadow); Object.assign(sun.shadow, { bias: -.00025, normalBias: .16, radius: 1.6 }); scene.add(sun);
+  S = scene; scene.fog = new THREE.FogExp2(0xffffff, 1); sun = new SunLight(0xffffff, 1); sun.castShadow = true; sun.shadow.mapSize.setScalar(Q.shadow); Object.assign(sun.shadow, { bias: -.00025, normalBias: .16, radius: 1.6 }); if (Q.low) { sun.shadow.bias = -.0001; oneShadow(sun.shadow); } scene.add(sun);
   if (Q.low) { hemi = new THREE.HemisphereLight(); scene.add(hemi); } else pm = new THREE.PMREMGenerator(R);
   clouds = new THREE.WebGLRenderTarget(Q.sky[0], Q.sky[1], { type: THREE.HalfFloatType, depthBuffer: false, wrapS: THREE.RepeatWrapping, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
   skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { ...AIR, uSky: { value: clouds.texture }, uEnv: { value: 0 }, uDown: v3(), uNight: AIR.uNight }, vertexShader: 'varying vec3 d; void main(){ d=position; vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position=vec4(p.xy,p.w*.999999,p.w); }',
