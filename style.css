@@ -120,7 +120,7 @@ dialog h2 { font: 300 40px/1.1 var(--text); } dialog h3 { font-size: 18px; font-
 
 /* ---------- the opening: a title in the sky, and one way in */
 #welcome { position: fixed; z-index: 9; inset: 0; padding: calc(4vh + var(--st)) 24px calc(6vh + var(--sb)); text-align: center; text-shadow: var(--shade); background: linear-gradient(rgba(var(--blue),.72), rgba(var(--blue),.5) 18%, rgba(var(--blue),0) 36%, rgba(var(--n),0) 58%, rgba(var(--n),.8) 86%, rgba(var(--n),.9)); transition: opacity .6s; }
-#welcome::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--night); opacity: 0; transition: opacity 1.6s; } #welcome.loading::before { opacity: 1; } #welcome.off { opacity: 0; pointer-events: none; }
+#welcome::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--night); opacity: 0; transition: opacity 1.6s; } #welcome.loading::before { opacity: 1; } #welcome.off { opacity: 0; pointer-events: none; } #welcome.still::before { background: linear-gradient(rgba(var(--n),.45), rgba(var(--n),.8)), url(share.jpg) 100% / cover; }
 #welcome > div { height: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
 #welcome h1 { font-size: clamp(88px, min(27vw, 21vh), 190px); font-weight: 250; line-height: 1.08; letter-spacing: -.015em; }
 #loader { width: min(420px, 100%); min-height: 120px; } #bar { height: 1.5px; background: rgba(255,255,255,.28); } #bar i { display: block; height: 100%; background: var(--sun); transform: scaleX(0); transform-origin: left; } #load-text { margin-top: 14px; } #retry { margin-top: 14px; }
