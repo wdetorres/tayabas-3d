@@ -191,7 +191,7 @@ export const beside = (x, z, reach) => { let best = null; for (const p of people
 export function greet(p, s) { if (!p.still) rest(p, 'talk', s); else { if (!p.post) p.wait = Math.max(p.wait, s); if (!p.stool && !(p.told > 0)) { if (!p.post) p.was = [p.kind, p.h]; turn(p); p.kind = 'talk'; kit(p); } } p.told = s; }
 // people who belong to a spot, for vendors and waiting passengers: [{x, z, h, pose, look, stool, y}]; look is an index or id in LOOKS. Returns a function that takes them away again
 export function placePeople(list) {
-  const all = list.map(q => ({ pose: 'stand', ...q, look: typeof q.look === 'string' ? LOOKS.findIndex(l => l.id === q.look) : q.look ?? Math.floor(hash(q.x * 10, q.z * 10) * LOOKS.length), p: null })); posts.push(...all); return () => { for (const q of all) if (q.p) leave(q.p); posts = posts.filter(q => !all.includes(q)); };
+  const all = list.map(q => ({ pose: 'stand', ...q, look: typeof q.look === 'string' ? LOOKS.findIndex(l => l.id === q.look) : q.look ?? Math.floor(hash(q.x * 10, q.z * 10) * LOOKS.length), p: null })); posts.push(...all); return soft => { for (const q of all) if (q.p) { if (soft) q.p.gone = true; else leave(q.p); } posts = posts.filter(q => !all.includes(q)); };
 }
 function guard(car, count) {                                 // only the closest of them are on stage
   const near = posts.map(q => [Math.hypot(q.x - car.x, q.z - car.z), q]).filter(q => q[0] < REACH).sort((a, b) => a[0] - b[0]).slice(0, Math.ceil(count * .6)).map(q => q[1]); for (const q of posts) if (q.p && !near.includes(q)) leave(q.p);
@@ -224,7 +224,7 @@ let self = null; function walker(car) {
   p.d.top = lin(car.shirt || '#d8601a'); p.d.pattern = 0; p.umb = p.bag = false; p.has = -1; p.shirt = car.shirt; p.shade = 1; p.style.stoop = 0; p.style.carry = 0; p.size = 1; p.girth = 1; dress(p.w, { ...p.d, has: 0 }); p.show = 1; self = p;
 }
 function onFoot(dt, car) {
-  const p = self; p.x = car.x; p.z = car.z; p.h = car.h; p.gy = car.y; p.went = 0; p.v = p.pacing = car.speed; p.run = car.speed > 2.6; p.still = car.eating > 0; p.kind = 'eat'; if (car.eating > 0) car.eating -= dt; p.show = clamp(p.show + (car.ghost ? -6 : 6) * dt, 0, 1); pose(p, dt, car, 50); order[0].includes(p.w) || order[0].push(p.w);
+  const p = self; p.x = car.x; p.z = car.z; p.h = car.h; p.gy = car.y; p.went = 0; p.v = p.pacing = car.speed; p.run = car.speed > 2.6; p.still = car.eating > 0; const leaf = p.still && car.eats === 'Pansit habhab'; p.bag = !!car.bag && !leaf; p.kind = leaf ? 'habhab' : 'eat'; kit(p, leaf ? HAS.leaf : 0); if (car.eating > 0) car.eating -= dt; p.show = clamp(p.show + (car.ghost ? -6 : 6) * dt, 0, 1); pose(p, dt, car, 50); order[0].includes(p.w) || order[0].push(p.w);
 }
 const car0 = { x: 0, z: 0 }; function sidecar(car) {
   if (car.ride !== 'tricycle') return; const p = aboard, s = Math.sin(car.h), c = Math.cos(car.h), g = people.group.position; idle(p.q, 'sit', clock, p.style);

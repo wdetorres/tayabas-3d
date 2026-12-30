@@ -3,16 +3,31 @@
 import { inside } from '../js/main.js';
 import { car, input, drive } from '../js/drive.js';
 import { shops } from '../js/shops.js';
-import { targets, stops, fare, tipFor, ZONE } from '../js/pasada.js';
+import { targets, stops, fare, tipFor, ZONE, PAINTS } from '../js/pasada.js';
+import { point } from '../js/nav.js';
 import { at } from '../js/city.js';
+import { LOOKS } from '../js/figure.js';
 // every door can be bought at: the price goes down, never below nothing, a shirt is worn and all of it is kept
 export function buys() {
   const m = inside(), P = m.pasada, B = P.book, bad = [], was = JSON.stringify(B), list = shops(), kept = () => JSON.parse(localStorage.getItem('pasada'));
   for (const s of list) {
-    if (!m.shops.near(s.x, s.z, 9)) bad.push(['not found', s.id]); B.money = 1000; const o = m.shops.offer(s); if (o.price) { if (!(o.price > 0) || !o.run() || B.money !== 1000 - o.price || kept().money !== B.money) bad.push(['price', s.id]); } else o.run(); if (s.shirt && (B.shirt !== s.shirt || kept().shirt !== s.shirt)) bad.push(['shirt', s.id]);
+    B.bag = car.bag = ''; if (!m.shops.near(s.x, s.z, 9)) bad.push(['not found', s.id]); B.money = 1000; const o = m.shops.offer(s); if (o.price) { if (!(o.price > 0) || !o.run() || B.money !== 1000 - o.price || kept().money !== B.money) bad.push(['price', s.id]); } else o.run(); if (s.shirt && (B.shirt !== s.shirt || kept().shirt !== s.shirt)) bad.push(['shirt', s.id]);
     if (s.shirt) { m.shops.offer(s).run(); if (B.shirt) bad.push(['own shirt', s.id]); } else { B.money = o.price - 1; m.shops.offer(s).run(); if (B.money !== o.price - 1) bad.push(['too poor', s.id]); }
   }
-  if (new Set(B.shirts).size !== B.shirts.length) bad.push('a shirt twice'); Object.assign(B, JSON.parse(was)); P.keep(); return { shops: list.length, bad };
+  if (new Set(B.shirts).size !== B.shirts.length) bad.push('a shirt twice'); Object.assign(B, JSON.parse(was)); car.bag = !!B.bag; car.eating = 0; P.keep(); return { shops: list.length, bad };
+}
+// things to take along: what is bought at the known stalls, one bag at a time, who can be given it and who cannot
+export function gives() {
+  const m = inside(), P = m.pasada, B = P.book, S = m.shops, bad = [], was = JSON.stringify(B), kept = () => JSON.parse(localStorage.getItem('pasada')), of = id => shops().find(s => `${s.id}` === `${id}`);
+  for (const [id, dish, price] of [['s2', 'Budin', 45], [20700, 'Budin', 45], [20697, 'Suman', 20], [22105, 'Yema cake', 100], [37484, 'Pansit habhab', 30]]) {
+    const s = of(id); if (!s || s.dish !== dish || s.price !== price) { bad.push(['door', id, s?.dish, s?.price]); continue; } B.bag = car.bag = ''; car.eating = 0; B.money = price; const take = dish !== 'Pansit habhab'; if (take !== !!S.stall(s.x, s.z)) bad.push(['from the seat', id]); S.offer(s).run();
+    if (B.money || (take ? kept().bag !== dish || !car.bag || car.eating : B.bag || !car.eating)) bad.push(['bought', id]); if (take && (S.near(s.x, s.z, .5) === s || S.stall(s.x, s.z))) bad.push(['a second bag', id]); B.bag = car.bag = ''; B.money = price - 1; if (S.stall(s.x, s.z)) bad.push(['cannot pay', id]); S.offer(s).run(); if (B.bag || B.money !== price - 1) bad.push(['too poor', id]);
+  }
+  const one = (look, more) => ({ look: LOOKS.findIndex(l => l.id === look), kind: 'stand', still: true, told: 9, wait: 0, ...more }), no = (why, p) => { B.bag = 'Budin'; if (S.give(p)) bad.push(['gives to', why]); };
+  no('a boy', one('boy')); no('a girl', one('girl')); no('one without a thank-you', one('tee')); no('one who sits', one('polo', { stool: [0, 0] })); no('a seller', one('duster', { post: { seller: true } })); no('one with a bag', one('duster', { bag: true })); no('nobody', null);
+  { const s = of('s2'), e = document.getElementById('act'), x = car.x, z = car.z, had = car.foot; car.eating = 0; B.bag = car.bag = ''; B.money = 45; car.foot ||= true; car.left ||= { x: 1e6, z: 0, h: 0, size: { back: 1, front: 1, half: 1 } }; car.x = s.x; car.z = s.z; m.offer(); e.click(); if (B.bag !== 'Budin') bad.push(['the button does not buy', e.textContent]); car.x = x; car.z = z; if (!had) { car.foot = false; car.left = null; } B.bag = 'Budin'; }
+  const p = one('duster'), g = S.give(p); if (g?.text !== 'Give budin') bad.push(['offer', g?.text]); g?.run(); if (!p.bag || B.bag || car.bag || kept().bag || S.give(p)) bad.push('given');
+  Object.assign(B, JSON.parse(was)); car.bag = !!B.bag; car.eating = 0; P.keep(); return { bad };
 }
 export async function run(trips = 12, only) {       // only: the id of the one place every passenger shall ask for
   const m = inside(), P = m.pasada, out = { places: targets().length, fetched: [], done: [], bad: [] }, was = localStorage.getItem('pasada'); if (fare(0) !== 15 || fare(1000) !== 25 || tipFor(1) !== 20 || tipFor(.5) !== 10 || !ZONE.test('Angustias Zone II')) out.bad.push('fare');
@@ -38,6 +53,21 @@ export function first() {
   car.speed = 0; [car.x, car.z] = was; P.start(true); const s = P.now.c; car.bump = 0; car.x = s.x; car.z = s.z; step(40); if (P.now.is !== 'ride') bad.push('nobody gets in'); step(7 * 60); if (!/Going to/.test(help())) bad.push(help()); if (P.now.L > 700) bad.push(['long first ride', P.now.L]);
   const e = P.now.s; car.x = e.x; car.z = e.z; step(40); if (P.now.is !== 'paid') bad.push('nobody pays'); step(7 * 60); if (!/pasada/.test(help()) || P.now?.is !== 'fetch' || P.on || P.learning || m.goal) bad.push(['the end', help()]);
   const n = P.now.c; car.x = n.X; car.z = n.Z; step(60); if (P.now.is !== 'fetch' || !P.hail) bad.push('gets in without being asked'); m.offer(); if (m.deal?.text !== 'Give a ride') bad.push(['no button', m.deal?.text]); m.act(); if (P.now.is !== 'ride') bad.push('the button does nothing'); P.end(); localStorage.removeItem('pasada'); return { bad };
+}
+// by heart: the way goes out after some metres, comes back for who stands still or goes wrong, and only who needed no help knows the place
+export function heart() {
+  const m = inside(), P = m.pasada, B = P.book, bad = [], was = localStorage.getItem('pasada'), old = JSON.stringify(B); m.enter(); m.hold(null); let clock = performance.now();
+  const step = n => { for (let i = 0; i < n; i++) { P.step(1 / 60); clock += 1000 / 60; if (i % 5 === 0) m.guide(clock); } }, go = s => { const w = m.way, [x, z] = point(w, Math.min(w.L, s)); car.x = x; car.z = z; car.speed = 5; car.bump = 0; step(5); };
+  const ride = () => { P.end(); P.start(); const c = P.now.c; car.x = c.x; car.z = c.z; car.speed = 0; car.bump = 0; step(40); if (P.now?.is !== 'ride') bad.push('nobody gets in'); return P.now; }, end = () => { const e = P.now.s; car.x = e.x; car.z = e.z; car.speed = 0; step(40); if (P.now.is !== 'paid') bad.push(['nobody pays', P.now.is]); };
+  if (!B.rides) { ride(); end(); P.end(); }       // the lesson keeps its line
+  Object.assign(B, { rides: 5, known: {}, stamps: {}, lost: 0, money: 0, told: 1, paints: [0], paint: 0 });
+  let n = ride(), id = n.p.id; if (m.goal.dark) bad.push('dark at once'); go(m.way.L * .5); if (!m.goal.dark || !document.getElementById('guide').hidden) bad.push('still lit'); go(m.way.L * .7); if (n.helped) bad.push('help without need'); const L = n.L; end(); if (!B.known[id] || B.money !== fare(L) + 40) bad.push(['not known', B.money]);
+  n = ride(); id = n.p.id; go(m.way.L * .5); car.speed = 0; if (Math.hypot(car.x - n.s.x, car.z - n.s.z) > 40) { step(7 * 60); if (!n.helped || m.goal.dark) bad.push('no help for who stands'); end(); if (B.known[id] || !B.stamps[id]) bad.push('known with help'); }
+  n = ride(); const who = n.look; go(m.way.L * .5); go(m.way.at); { const back = at(...stops().map(p => [Math.hypot(at(...p.at)[0] - n.s.x, at(...p.at)[1] - n.s.z), p]).sort((a, b) => b[0] - a[0])[0][1].at); m.startDrive(...back); car.speed = 5; step(400); if (!n.helped) bad.push('no help for who is wrong'); if (n.look !== who) bad.push(['somebody else gets out', n.look]); } P.end(); step(5); if (P.now?.is !== 'fetch') bad.push('nobody waits after an end');
+  B.lost = 2; n = ride(); if (!B.stamps[n.p.id]) { go(m.way.L * .6); if (m.goal.dark) bad.push('dark for who needs the line'); } P.end();
+  P.start(); { const p = P.now.p, c = P.now.c; stops().forEach(q => { B.known[q.id] = 1; }); delete B.known[p.id]; B.lost = 0; B.stamps[p.id] = 1; car.x = c.x; car.z = c.z; car.speed = 0; step(40); go(m.way.L * .5); const last = P.now; end(); if (!B.paints.includes(PAINTS.length - 1) || !/Gold/.test(document.getElementById('fare-heart').textContent)) bad.push(['no gold', last && [last.p.id, last.dark, last.helped, last.L | 0, last.all | 0]]); } P.end();
+  B.money = 200; P.mine(); const b = document.querySelectorAll('#mine-list button'); b[1].click(); if (B.money !== 50 || B.paint !== 1 || car.coat !== PAINTS[1][1]) bad.push(['paint', B.money, B.paint]); P.mine(); if (!document.querySelectorAll('#mine-list button')[2].disabled) bad.push('too poor'); m.closeAll();
+  for (const k in B) delete B[k]; Object.assign(B, JSON.parse(old)); P.keep(); P.end(); if (was) localStorage.setItem('pasada', was); else localStorage.removeItem('pasada'); return { bad };
 }
 // from every place one brings somebody to, the next passenger waits close by, and looking for one is not felt
 export function near() {

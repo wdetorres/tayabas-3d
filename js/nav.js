@@ -52,7 +52,7 @@ const rest = (g, r, goal, w) => { g.setLineDash([w, w * 2]); g.beginPath(); g.mo
 // a bowl or a shirt where one can buy it, upright on the turning map, only close by
 const BOWL = new Path2D('M-13 -2H13A13 13 0 0 1 -13 -2ZM-5 -7V-13M5 -7V-13'), SHIRT = new Path2D('M-6 -12L-15 -6L-11 1L-8 -1V12H8V-1L11 1L15 -6L6 -12A6 5 0 0 1 -6 -12Z');
 const sign = (g, s, h, px) => { g.save(); g.translate(s.x, s.z); g.rotate(h); g.scale(px, px); g.fillStyle = '#fff'; g.strokeStyle = '#0c111c'; g.lineWidth = 7; const p = s.trade === 'clothes' ? SHIRT : BOWL; g.stroke(p); g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke(p); g.fill(p); g.restore(); };
-export function drawMini(g, n, tall, me, route, goal, R = 300) {  // n, tall: its pixels across and down; R: metres to each side
+export function drawMini(g, n, tall, me, route, goal, R = 300, waits = null) {  // n, tall: its pixels across and down; R: metres to each side
   const u = n / 380, k = n / 2 / R, mid = tall * .64, S = W.seg, B = W.segB, Q = R * 1.65, put = new Map(), water = new Path2D(); stamp ||= new Uint32Array(S.n); stampN++;
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, n, tall); g.fillStyle = 'rgba(12,17,28,.72)'; g.fillRect(0, 0, n, tall); g.translate(n / 2, mid); g.rotate(-me.h); g.scale(k, k); g.translate(-me.x, -me.z); g.lineCap = g.lineJoin = 'round';
   for (let z = me.z - Q; z <= me.z + Q; z += 64) for (let x = me.x - Q; x <= me.x + Q; x += 64) {
@@ -65,6 +65,7 @@ export function drawMini(g, n, tall, me, route, goal, R = 300) {  // n, tall: it
   if (route) { line(g, route, route.at); g.strokeStyle = '#0c111c'; g.lineWidth = 26 * px; g.stroke(); g.strokeStyle = '#f6cb55'; g.lineWidth = 17 * px; g.stroke(); rest(g, route, goal, 9 * px); }
   const edge = (x, y, m) => { const f = Math.min(1, (n / 2 - m) / Math.max(Math.abs(x), 1e-9), (y < 0 ? mid - m : tall - mid - m) / Math.max(Math.abs(y), 1e-9)); return [n / 2 + x * f, mid + y * f]; }, sn = Math.sin(me.h), cs = Math.cos(me.h);      // on the map, or at its edge in that direction
   if (me.left) { const X = (me.left.x - me.x) * k, Z = (me.left.z - me.z) * k; g.setTransform(u, 0, 0, u, ...edge(X * cs + Z * sn, Z * cs - X * sn, 22 * u)); g.fillStyle = '#0c111c'; g.strokeStyle = '#fff'; g.lineWidth = 5; g.beginPath(); g.arc(0, 0, 12, 0, 7); g.fill(); g.stroke(); }      // where the tricycle waits
+  if (waits) { const X = (waits.X - me.x) * k, Z = (waits.Z - me.z) * k; g.setTransform(u, 0, 0, u, ...edge(X * cs + Z * sn, Z * cs - X * sn, 26 * u)); g.fillStyle = '#fff'; g.strokeStyle = '#0c111c'; g.lineWidth = 7; g.beginPath(); g.arc(0, 15, 14, Math.PI, 0); g.closePath(); g.moveTo(9, -9); g.arc(0, -9, 9, 0, 7); g.stroke(); g.fill(); }      // somebody who waits for a ride
   if (goal) { const X = (goal.x - me.x) * k, Z = (goal.z - me.z) * k; g.setTransform(u, 0, 0, u, ...edge(X * cs + Z * sn, Z * cs - X * sn, 24 * u)); pin(g, 17); }
   g.setTransform(u, 0, 0, u, n / 2, mid); g.fillStyle = '#fff'; g.strokeStyle = '#0c111c'; g.lineWidth = 6; g.beginPath(); g.moveTo(0, -24); g.lineTo(17, 19); g.lineTo(0, 9); g.lineTo(-17, 19); g.closePath(); g.stroke(); g.fill();
   g.setTransform(u, 0, 0, u, ...edge(-sn * 1e5, -cs * 1e5, 24 * u)); g.fillStyle = '#fff'; g.font = '700 34px Ysabeau, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', 0, 2);

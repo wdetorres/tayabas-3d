@@ -179,7 +179,7 @@
   <button id="act" type="button" hidden><kbd>F</kbd><i></i><span></span><b></b></button>
   <div id="signs">
     <p id="help" class="off"></p>
-    <p id="fare" aria-live="polite" hidden><strong id="fare-say"></strong><span id="fare-note"></span></p>
+    <p id="fare" aria-live="polite" hidden><strong id="fare-say"></strong><span id="fare-note"></span><small id="fare-heart"></small></p>
   </div>
   <div id="pads" aria-hidden="true">
     <div id="steer"><i><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></i></div>
@@ -198,9 +198,16 @@
     <button id="menu-other" type="button"></button>
     <button id="pasada-open" type="button"><span></span><small id="pasada-now"></small></button>
     <button id="book-open" type="button">Places</button>
+    <button id="mine-open" type="button">My tricycle</button>
     <button id="settings-open" type="button">Settings</button>
   </div>
   <div class="foot"><button id="menu-wrong" type="button" hidden>Something wrong?</button><button id="keys-open" type="button">Help</button><button id="about-open" type="button">About</button></div>
+</dialog>
+
+<dialog id="mine" class="sheet" aria-labelledby="mine-title">
+  <h2 id="mine-title" tabindex="-1" autofocus>My tricycle</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p id="mine-money"></p>
+  <ul id="mine-list"></ul>
 </dialog>
 
 <dialog id="settings" class="sheet" aria-labelledby="settings-title">

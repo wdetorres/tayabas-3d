@@ -8,7 +8,7 @@ const AL = .4, DX = Math.sin(AL), DY = -Math.cos(AL), HIP = .865, KNEE = .465, A
 export const BONES = 18, COLS = 64, MAX = 64;                 // one row of the body picture per person: 18 bones of 3 texels, then colours, then how solid they are and where they stand
 const mix = (a, b, t) => a + (b - a) * t, hypot = Math.hypot, keyed = (k, x) => { let i = 0; while (i < k.length - 2 && x > k[i + 1][0]) i++; const [a, u] = k[i], [b, v] = k[i + 1]; return mix(u, v, smooth(clamp((x - a) / (b - a), 0, 1))); };
 const SKIN = 0, FACE = 1, TOP = 2, SLEEVE = 3, LOW = 4, HAIR = 5, SOLE = 6, HAND = 7, FOOT = 8, SHOE = 9, CAP = 10, PROP = 16; // PROP + k is drawn only when bit k of the person's set is on
-export const HAS = { umbrella: 1, bag: 2, phone: 4, stool: 8 };
+export const HAS = { umbrella: 1, bag: 2, phone: 4, stool: 8, leaf: 16 };
 
 // f woman, fat, loose shirt, hem heights of shirt and trousers, sleeve length, skirt hem, hair style, shoes, old
 export const LOOKS = [
@@ -84,7 +84,7 @@ function patch(M, nu, rows, reg, at, wt, tex, o = {}) {
   if (o.two) { const k = M.data.length / 12; put(-1); if (M.index) for (const [a, b, c] of quads) turn > 0 ? M.index.push(k + a, k + c, k + b) : M.index.push(k + a, k + b, k + c); }
 }
 const LEVEL = [   // points around and rows for each part: near, middle, far
-  { torso: [14, 11], sleeve: [9, 7], arm: [8, 6], hand: [8, 6], thumb: [5, 3], low: [14, 7], cloth: [10, 7], leg: [8, 6], foot: [8, 6], sole: [8, 3], neck: [10, 4], head: [18, 15], ear: [5, 3], hair: [14, 9], extra: [8, 6], dome: [8, 4], stick: [4, 2], bag: [6, 5], phone: [4, 4], stool: [8, 3] },
+  { torso: [14, 11], sleeve: [9, 7], arm: [8, 6], hand: [8, 6], thumb: [5, 3], low: [14, 7], cloth: [10, 7], leg: [8, 6], foot: [8, 6], sole: [8, 3], neck: [10, 4], head: [18, 15], ear: [5, 3], hair: [14, 9], extra: [8, 6], dome: [8, 4], stick: [4, 2], bag: [6, 5], phone: [4, 4], stool: [8, 3], leaf: [8, 5] },
   { torso: [7, 4], sleeve: [4, 3], arm: [4, 3], hand: [4, 2], low: [6, 3], cloth: [5, 3], leg: [4, 2], foot: [4, 3], neck: [4, 2], head: [7, 5], hair: [7, 4], extra: [4, 3], dome: [8, 2], stick: [3, 2], bag: [4, 3], stool: [4, 2] },
   { torso: [4, 3], arm: [3, 2], low: [4, 2], cloth: [3, 2], leg: [3, 2], head: [4, 3], hair: [4, 2], dome: [6, 2], bag: [3, 2] },
 ];
@@ -136,7 +136,8 @@ function body(M, v, lv) {
     const [su, sr] = part('stick', [-.06, .85]); patch(M, su, sr, PROP, (u, y) => { const a = u * TAU, r = y < 0 ? .009 : .005; return [[Math.cos(a) * r, y, Math.sin(a) * r], null, .9]; }, one(16), () => [0, 9, 0]);
     const [bu, br] = part('bag', [[0, .012, .012], [.10, .075, .030], [.17, .105, .055], [.30, .095, .060], [.325, .02, .02]]); patch(M, bu, br, PROP + 1, (u, [y, w, d]) => { const a = u * TAU, c = Math.cos(a), b = Math.sin(a), s = p => Math.sign(p) * Math.abs(p) ** .7; return [[s(b) * d + .005 * Math.sin(a * 3 + y * 30), -y, s(c) * w], null, .9]; }, one(17), (p, u, [y]) => [u, y, 0]);
     const e = UP + FORE + .085, c = A(e), [pu, pr] = part('phone', [[-.074, .02], [-.072, 1], [.072, 1], [.074, .02]]); patch(M, pu, pr, PROP + 2, (u, [s, r]) => { const a = (u + .125) * TAU, x = .030 + Math.cos(a) * .006 * r, z = Math.sin(a) * .05 * r; return [[c[0] + DX * s - Math.cos(AL) * x, c[1] + DY * s - Math.sin(AL) * x, c[2] + z], null, 1]; }, one(6), (p, u, [s]) => [u, s, 0]);
-    const [tu, tr] = part('stool', [[0, 1.32], [.425, 1], [.43, .05]]); patch(M, tu, tr, PROP + 3, (u, [y, r]) => { const a = u * TAU, k = .15 * r * (Math.abs(Math.cos(a)) > .5 && Math.abs(Math.sin(a)) > .5 ? 1.12 : 1); return [[Math.cos(a) * k, y, Math.sin(a) * k], null, y ? .95 : .5]; }, one(16), (p, u, [y, r]) => [u, r < .5 ? 9 : y, 0]); }
+    const [tu, tr] = part('stool', [[0, 1.32], [.425, 1], [.43, .05]]); patch(M, tu, tr, PROP + 3, (u, [y, r]) => { const a = u * TAU, k = .15 * r * (Math.abs(Math.cos(a)) > .5 && Math.abs(Math.sin(a)) > .5 ? 1.12 : 1); return [[Math.cos(a) * k, y, Math.sin(a) * k], null, y ? .95 : .5]; }, one(16), (p, u, [y, r]) => [u, r < .5 ? 9 : y, 0]);
+    const [lu, lr] = part('leaf', [0, .25, .5, .75, 1]); patch(M, lu, lr, PROP + 4, (u, s) => { const a = Math.abs(u - .5) * 2, m = (s - .5) * 2, noodles = (1 - m * m) * (1 - a ** 4) * .035; return [[(u - .5) * .27, 1.44 + .03 * m * m + noodles - .02 * a - .095 * s, -.105 - .12 * s * (1 - .45 * a ** 3)], null, 1]; }, one(3), (p, u, s) => [u, s, 0], { open: true }); }      // pansit habhab on a piece of banana leaf, held to the mouth
 }
 
 // ---------- pictures: faces and shirt prints drawn in a canvas; folds, weave and hair strands as numbers
@@ -208,7 +209,7 @@ function material(size, shp) {
         else if(rg<10.5){ rgh=.8; k=vC.rgb; fuv=q; bump=.004; }
         else if(rg<16.5){ if(q.y>8.) k=vec3(.08); else { k=mix(vC.rgb,vC.rgb*.75,step(.5,fract(q.x*.5))); k*=.92+.16*abs(fract(q.x)-.5)*2.; if(!gl_FrontFacing) k*=.55; } rgh=.5; }
         else if(rg<17.5){ k=mix(vec3(.62,.60,.55),vC.rgb,step(.5,vE.x)); k*=.75+.4*texture2D(uFold,vec2(q.x,q.y*2.)).r; rgh=.4; fuv=vec2(q.x,q.y*2.); bump=.02; }
-        else if(rg<18.5){ k=vec3(.02); rgh=.2; if(q.y<.066&&q.y>-.066&&abs(q.x-.5)<.12) k=vec3(.10,.13,.17); } else { k=mix(vec3(.75,.12,.08),mix(vec3(.05,.20,.55),vec3(.70,.70,.66),step(.7,vE.x)),step(.35,vE.x)); rgh=.45; if(q.y<8.){ float s=abs(fract(q.x*4.+.5)-.5)*2.; if(q.y<.33&&s<.62) discard; } }
+        else if(rg<18.5){ k=vec3(.02); rgh=.2; if(q.y<.066&&q.y>-.066&&abs(q.x-.5)<.12) k=vec3(.10,.13,.17); } else if(rg>19.5){ vec2 c=(q-.5)*2.; float n=texture2D(uFold,q*vec2(3.,1.4)).b, on=1.-smoothstep(.62,.78,length(c*vec2(.95,1.1))+(n-.5)*.35); k=mix(vec3(.10,.27,.06)*(.8+.4*step(.5,fract(q.x*14.))),mix(vec3(.30,.14,.03),vec3(.66,.38,.10),n),on); rgh=.5; } else { k=mix(vec3(.75,.12,.08),mix(vec3(.05,.20,.55),vec3(.70,.70,.66),step(.7,vE.x)),step(.35,vE.x)); rgh=.45; if(q.y<8.){ float s=abs(fract(q.x*4.+.5)-.5)*2.; if(q.y<.33&&s<.62) discard; } }
         float cav=1.; if(bump>0.){ vec4 t=texture2D(uFold,fuv); cav=mix(1.,.72+.42*t.r,min(1.,bump*50.)); k*=cav*(.95+.10*t.a)*mix(1.,.86+.28*t.g,1.-smoothstep(.0008,.003,px)); }
         float cloth=step(1.5,rg)*(1.-step(6.5,rg)*step(rg,8.5)); k*=mix(1.,.55,uWet*cloth); rgh=mix(rgh,mix(.32,.45,cloth),uWet*.85); diffuseColor.rgb=k;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=rgh;')
@@ -285,6 +286,7 @@ export function idle(q, kind, t, s) {                       // t: seconds, alrea
   else if (kind === 'lean') { q[PZ] = -.10; q[PY] = -.035; q[PT] = -.10; q[ST] = -.06; q[CT] = .06; q[HT] = .10 + .05 * b; feet(q, .09, -.16, .2, .10, .13, .05); q[LF + 1] = .33; q[LF + 3] = -.35; arms(q, [.43, .27, -1.33, 1.84, 0], [.34, .04, -1.33, 1.66, -.2]); q[PX] = .02; q[PROL] = .03; }
   else if (kind === 'sit') { q[PX] = 0; q[PY] = -.375; q[PZ] = .02; q[PT] = -.10; q[PYAW] = q[PROL] = 0; q[ST] = .20 + .01 * br; q[SR] = 0; q[CT] = .14 + .01 * br; q[CR] = 0; q[HT] = -.12 + .06 * b; feet(q, .10, -.42, .12, .115, -.36, .2); arms(q, [.54, .48, -.80, 1.30, 0], [.48, .48, -.80, 1.30, .1]); q[KR] = q[KR + 1] = .12; }
   else if (kind === 'eat') { const g = smooth(Math.sin(t * 2.4) * 1.6 + .3); arms(q, [.45 + .35 * g, .16, -.75, 1.45 + .75 * g, 0], [.42, .16, -.7, 1.5, 0]); q[HT] = .22 - .08 * g; q[HY] = 0; }
+  else if (kind === 'habhab') { const g = smooth(Math.sin(t * 2.1) * 1.6); arms(q, [.86 + .05 * g, .20, -.36, 2.08 + .05 * g, 0], [.86 + .05 * g, .20, -.36, 2.08 + .05 * g, 0]); q[HT] = .10 + .13 * g; q[HY] = 0; return; }      // straight from the leaf, no fork
   over(q, s.carry & (kind === 'sit' || kind === 'phone' ? 0 : 3), 0);
 }
 // ---------- bones: every joint turns about its own point, legs reach for where the feet stand
