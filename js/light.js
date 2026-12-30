@@ -11,9 +11,10 @@ export const AIR = { uSun: v3(0, 1, 0), uSunCol: v3(), uZen: v3(), uHz: v3(), uH
   uLamp: { value: Array.from({ length: 14 }, () => new THREE.Vector4()) }, uBeam: { value: new THREE.Vector4() }, uBeamDir: v3(0, 0, -1), uPair: { value: 1 } };      // street lamps near the player: place and strength; the headlights: place and strength, direction, and whether there are two side by side
 export const NOW = { el: 24, az: 238, cover: .52, haze: 2.6e-4, hazeH: 700, gloom: 0, wet: 0, falling: 0 };      // the weather and hour being shown
 export const DAYS = {
-  dawn: { el: 21, az: 82, cover: .46, haze: 2.4e-4, hazeH: 700, gloom: 0, wet: 0 },                                // early morning, the hour the page opens with: the front of the church faces the sun
+  dawn: { el: 21, az: 82, cover: .46, haze: 2.4e-4, hazeH: 700, gloom: 0, wet: 0 },                                // early morning: the front of the church faces the sun
   morning: { el: 38, az: 118, cover: .46, haze: 2.2e-4, hazeH: 700, gloom: 0, wet: 0 }, noon: { el: 66, az: 172, cover: .50, haze: 1.8e-4, hazeH: 800, gloom: 0, wet: 0 },
-  afternoon: { el: 24, az: 238, cover: .52, haze: 2.6e-4, hazeH: 700, gloom: 0, wet: 0 }, golden: { el: 7, az: 246, cover: .50, haze: 3.0e-4, hazeH: 650, gloom: 0, wet: 0 },
+  // late afternoon is the hour the page opens with. gain opens the lens, fill lifts the shade: the fronts that look away from a low sun, as that of the church, must stay readable
+  afternoon: { el: 11, az: 246, cover: .42, haze: 3.2e-4, hazeH: 650, gloom: 0, wet: 0, gain: 1.55, fill: 1.4 }, golden: { el: 5, az: 250, cover: .50, haze: 3.4e-4, hazeH: 650, gloom: 0, wet: 0, gain: 1.55, fill: 1.4 },
   overcast: { el: 34, az: 200, cover: .95, haze: 4.5e-4, hazeH: 450, gloom: .85, wet: 0 }, rain: { el: 30, az: 210, cover: 1, haze: 9e-4, hazeH: 500, gloom: 1, wet: 1, falling: 1 }, after: { el: 13, az: 242, cover: .60, haze: 4.2e-4, hazeH: 420, gloom: .12, wet: .85 }, night: { el: -12, az: 250, cover: .42, haze: 2.4e-4, hazeH: 500, gloom: 0, wet: 0 },
 };
 // what a clear sky looks like at each sun height: sun colour, sun strength, sky overhead, sky at the horizon, horizon on the sun's side, exposure
@@ -129,13 +130,13 @@ function bakeEnv() {
 }
 // set the hour and the weather: a name from DAYS, or any of its values
 export function day(p) {
-  Object.assign(NOW, typeof p === 'string' ? { falling: 0, ...DAYS[p] } : p); const g = NOW.gloom, [, col, power, zen, hz, hzs, ex] = hour(NOW.el), night = Math.min(1, Math.max(0, -NOW.el / 8)), el = Math.max(NOW.el < -4 ? 42 : NOW.el, 2.5) * deg, az = (NOW.el < -4 ? NOW.az - 150 : NOW.az) * deg;   // after dusk the moon takes over
+  Object.assign(NOW, typeof p === 'string' ? { falling: 0, gain: 1, fill: 1, ...DAYS[p] } : p); const g = NOW.gloom, [, col, power, zen, hz, hzs, ex] = hour(NOW.el), night = Math.min(1, Math.max(0, -NOW.el / 8)), el = Math.max(NOW.el < -4 ? 42 : NOW.el, 2.5) * deg, az = (NOW.el < -4 ? NOW.az - 150 : NOW.az) * deg;   // after dusk the moon takes over
   AIR.uSun.value.set(Math.cos(el) * Math.sin(az), Math.sin(el), -Math.cos(el) * Math.cos(az)); const lum = power * (1 - .9 * g), grey = a => { const y = (a[0] * .2 + a[1] * .7 + a[2] * .1) * (1 - .12 * g); return mix(a, [y * .95, y, y * 1.05], g); };
   AIR.uSunCol.value.set(...col).multiplyScalar(power); AIR.uZen.value.set(...mix(grey(zen), grey(hz).map(v => v * .72), g)); { const low = grey(hz).map(v => v * (1 - .42 * g)); AIR.uHz.value.set(...low); AIR.uHzSun.value.set(...mix(hzs, low, g)); }       // under a closed cover the air far away is as grey as the cloud behind it
   AIR.uNight.value = night; AIR.uWet.value = NOW.wet;
-  sun.color.setRGB(...mix(col, [.92, .96, 1], g)); sun.intensity = lum; sun.position.copy(AIR.uSun.value); R.toneMappingExposure = ex * (1 + .15 * g);
+  sun.color.setRGB(...mix(col, [.92, .96, 1], g)); sun.intensity = lum; sun.position.copy(AIR.uSun.value); R.toneMappingExposure = ex * (1 + .15 * g) * (NOW.gain || 1);
   const bounce = [.145, .132, .085], sky = AIR.uHz.value, down = bounce.map((b, i) => b * (sun.color.toArray()[i] * lum * Math.sin(el) / Math.PI + sky.getComponent(i) * .8)); skyMat.uniforms.uDown.value.set(...down);
-  if (hemi) { const s = AIR.uZen.value.clone().lerp(sky, .4).multiplyScalar(Math.PI); hemi.color.setRGB(s.x, s.y, s.z); hemi.groundColor.setRGB(...down.map(v => v * Math.PI)); hemi.intensity = .9; }
+  if (hemi) { const s = AIR.uZen.value.clone().lerp(sky, .4).multiplyScalar(Math.PI); hemi.color.setRGB(s.x, s.y, s.z); hemi.groundColor.setRGB(...down.map(v => v * Math.PI)); hemi.intensity = .9 * (NOW.fill || 1); } S.environmentIntensity = 1 + ((NOW.fill || 1) - 1) * .3;
   const u = cloudMat.uniforms; u.uCover.value = NOW.cover; u.uGloom.value = g; u.uSteps.value = Q.low ? 30 : 60; job = 0;
 }
 export const bakeSky = () => { while (job >= 0) skyStep(4); }, skyBusy = () => job >= 0 ? 1 : 0;

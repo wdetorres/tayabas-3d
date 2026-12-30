@@ -29,7 +29,8 @@ function corner(reach) {
 // g: what the game needs of main.js: $, lead(goal), stop(x, z, look), tip(text, seconds), show(dialog), closeAll(), goal(), face(x, z), turn() to face the way and begin() to go down to the street
 export function setupPasada(g) {
   const { $ } = g, el = $('fare'); let now = null, recent = [], away = null;      // now: { is: 'fetch' | 'ask' | 'ride' | 'paid', ... }
-  const say = (quote, note, buttons = [], more = '') => { $('fare-say').textContent = quote; $('fare-note').textContent = note; $('fare-more').textContent = more; $('fare-more').hidden = !more; $('fare-go').replaceChildren(...buttons.map(([name, f, first]) => Object.assign(document.createElement('button'), { type: 'button', textContent: name, className: first ? 'go' : '', onclick: () => { f(); $('view').focus({ preventScroll: true }); } }))); el.hidden = false; };
+  const say = (quote, note, buttons = [], more = '') => { $('fare-who').hidden = true; $('fare-say').textContent = quote; $('fare-note').textContent = note; $('fare-more').textContent = more; $('fare-more').hidden = !more; $('fare-go').replaceChildren(...buttons.map(([name, f, first]) => Object.assign(document.createElement('button'), { type: 'button', textContent: name, className: first ? 'go' : '', onclick: () => { f(); $('view').focus({ preventScroll: true }); } }))); el.hidden = false; };
+  const talk = (...a) => { say(...a); $('fare-who').hidden = false; }, purse = () => { const on = now?.p && now.is !== 'fetch' && now.is !== 'paid'; $('money-fare').hidden = !on; if (on) $('money-fare').lastElementChild.textContent = `₱${fare(now.L)}`; $('money-all').lastElementChild.textContent = `₱${book.money}`; };
   const hush = () => { el.hidden = true; el.classList.remove('paid'); }, off = () => { away?.(); away = null; };
   function fetch() {
     hush(); const c = corner(320) || corner(1100); if (!c) { g.tip('Drive into the town: passengers wait there.', 5); now = { is: 'fetch', c: null, wait: 4 }; return g.lead(null); }
@@ -39,33 +40,38 @@ export function setupPasada(g) {
   }
   function board() {
     const { p, L, local } = now; off(); g.lead(null); rider(local ? 'polo' : 'long'); recent = [p.id, ...recent].slice(0, 5); Object.assign(now, { is: 'ask', x: car.x, z: car.z, hits: 0, rough: 0, helped: false, told: false, quote: ask(p, local) });
-    say(now.quote, `${local ? 'A local' : 'A visitor'}. Fare ₱${fare(L)}, tip up to ₱${tipFor(1)}, or ₱${tipFor(1, true)} with the arrow.`, [['I know the way', () => go(false), true], ['Show the way', () => go(true)]]);
+    talk(now.quote, '', [['I know the way', () => go(false), true], ['Show me', () => go(true)]]); purse();
   }
   function go(help) { now.is = 'ride'; if (help) guide(); else quiet(); }
   function guide() { now.helped = true; const [x, z] = at(...now.p.at); g.lead({ x, z, look: now.p, name: now.p.short, quiet: true }); quiet(); }
-  const quiet = () => now.helped ? hush() : say(now.p.short, now.p.group[1], [['Show the way', guide]]);
+  const quiet = () => now.helped ? hush() : say('', '', [['Show the way', guide]]);
   function pay() {
     const { p, L, hits, rough, helped } = now, smooth = clamp(1 - hits * .25 - rough * .2, 0, 1), f = fare(L), t = tipFor(smooth, helped), fresh = !book.stamps[p.id]; rider(null); g.lead(null); book.stamps[p.id] = (book.stamps[p.id] || 0) + 1; book.rides++; book.money += f + t; keep();
     const s = Math.sin(car.h), c = -Math.cos(car.h); for (const e of [1.9, -1.9]) { const x = car.x - c * e, z = car.z + s * e; if (wall(x, z).d < .4) continue; const [a, b] = at(...p.at); off(); away = placePeople([{ x, z, h: Math.atan2(a - x, z - b), look: now.local ? 'polo' : 'long' }]); break; }      // gets out and looks at the place
-    const have = targets().filter(q => book.stamps[q.id]).length; now = { is: 'paid', x: car.x, z: car.z }; el.classList.add('paid'); g.face(...at(...p.at));
-    say(p.short, `Fare ₱${f}, tip ₱${t}. ${smooth > .95 ? 'A smooth ride.' : hits ? 'Mind the bumps next time.' : 'A little rough.'}${fresh ? ` New stamp: ${have} of ${targets().length}.` : ''}`, [['Next passenger', fetch, true], ['Stamps', open]], p.fact);
+    const have = targets().filter(q => book.stamps[q.id]).length; now = { is: 'paid', x: car.x, z: car.z }; purse(); el.classList.add('paid'); g.face(...at(...p.at));
+    say(p.short, `Fare ₱${f}, tip ₱${t}. ${smooth > .95 ? 'A smooth ride.' : hits ? 'Mind the bumps next time.' : 'A little rough.'}${fresh ? ` Places: ${have} of ${targets().length}.` : ''}`, [['Next passenger', fetch, true], ['Places', open]], p.fact);
   }
   function step(dt) {                                        // once per frame while driving
     if (!now) return; const v = Math.abs(car.speed);
     if (now.is === 'fetch') {
       if (!now.c) { if ((now.wait -= dt) < 0) fetch(); return; } const d = far(now.c.X, now.c.Z); if (d < 9 && v < .7) return board(); if (d > 40 && !g.goal()) g.lead({ x: now.c.X, z: now.c.Z, name: 'Passenger', quiet: true, up: 2.1 });
     } else if (now.is === 'ask') { if (far(now.x, now.z) > 14) go(false); } else if (now.is === 'ride') {
-      if (car.bump > .25 && !now.hit) { now.hits++; now.pause = 3; say(any(['Dahan-dahan po!', 'Aray! Ingat po.']), 'Careful, please.'); } now.hit = car.bump > .12; if (car.scrape > .05) now.rough += dt; if (now.pause > 0 && (now.pause -= dt) <= 0) quiet();
-      const [x, z] = at(...now.p.at), d = Math.min(far(now.s.x, now.s.z), far(x, z) - clamp(now.p.d * .15, 6, 22)), near = d < 16; if (near && !now.near) say('Para po!', `This is ${now.p.short}. Stop here.`); if (!near && now.near && d > 24) quiet(); now.near = near || now.near && d < 24; if (near && v < .7) return pay();
-      if (now.helped && !g.goal() && d > 45) guide(); if (!now.told && !now.near && !(now.pause > 0) && v > 2 && d < now.L * .5) { now.told = true; now.pause = 9; say(`“${now.p.fact.split(/(?<=[a-z\d]\.) /)[0]}”`, 'Your passenger tells you about it.'); }
+      if (car.bump > .25 && !now.hit) { now.hits++; now.pause = 3; talk(any(['Dahan-dahan po!', 'Aray! Ingat po.']), 'Careful, please.'); } now.hit = car.bump > .12; if (car.scrape > .05) now.rough += dt; if (now.pause > 0 && (now.pause -= dt) <= 0) quiet();
+      const [x, z] = at(...now.p.at), d = Math.min(far(now.s.x, now.s.z), far(x, z) - clamp(now.p.d * .15, 6, 22)), near = d < 16; if (near && !now.near) talk('Para po!', `This is ${now.p.short}. Stop here.`); if (!near && now.near && d > 24) quiet(); now.near = near || now.near && d < 24; if (near && v < .7) return pay();
+      if (now.helped && !g.goal() && d > 45) guide(); if (!now.told && !now.near && !(now.pause > 0) && v > 2 && d < now.L * .5) { now.told = true; now.pause = 9; talk(now.p.fact.split(/(?<=[a-z\d]\.) /)[0], ''); }
     } else if (far(now.x, now.z) > 12) fetch();
   }
-  function start() { if (now) end(); document.body.classList.add('pasada'); g.begin(); g.tip('Follow the arrow and stop beside your passenger. The money is play money.', 7); fetch(); g.turn(); }
+  function start() { if (now) end(); document.body.classList.add('pasada'); g.begin(); g.tip('Follow the arrow and stop beside your passenger. The money is play money.', 7); fetch(); purse(); g.turn(); }
   function end() { if (!now) return; now = null; off(); rider(null); hush(); g.lead(null); document.body.classList.remove('pasada'); }
-  function open() {
-    g.closeAll(); const all = targets(), have = all.filter(p => book.stamps[p.id]); $('book-sum').textContent = `${have.length} of ${all.length} places. ${book.rides} passenger${book.rides === 1 ? '' : 's'}, ₱${book.money} of play money.`;
-    $('book-list').replaceChildren(...[...have, ...all.filter(p => !book.stamps[p.id])].map(p => { const li = document.createElement('li'), i = document.createElement('i'), got = !!book.stamps[p.id]; i.textContent = p.short[0]; i.setAttribute('aria-hidden', 'true'); li.className = got ? 'got' : ''; li.append(i, p.short, Object.assign(document.createElement('span'), { className: 'heard', textContent: got ? ', stamped' : ', not yet' })); return li; }));
-    $('book-go').textContent = now ? 'End Pasada' : 'Start driving'; $('book-go').className = now ? '' : 'go'; $('book-go').onclick = () => { g.closeAll(); now ? end() : start(); }; g.show('book');
+  // the places as small pictures, the visited ones first; data/visited.jpg holds them in the order of targets(), see tools/placepics.js
+  const tally = () => { const all = targets(); return [all.filter(p => book.stamps[p.id]).length, all.length]; };
+  function pictures(to, tag, most = 99) {
+    const all = targets().map((p, i) => ({ p, i, got: !!book.stamps[p.id] })); all.sort((a, b) => b.got - a.got || a.i - b.i);
+    to.replaceChildren(...all.slice(0, most).map(({ p, i, got }) => { const e = document.createElement(tag), b = document.createElement('i'); b.className = got ? 'got' : ''; if (got) b.style.backgroundPosition = `${i % 6 * 20}% ${Math.floor(i / 6) * 100 / (Math.ceil(all.length / 6) - 1)}%`; e.append(b); if (tag === 'li') e.append(p.short, Object.assign(document.createElement('span'), { className: 'heard', textContent: got ? ', visited' : ', not yet' })); return e; }));
   }
-  return { start, end, open, step, get now() { return now; }, book };
+  function open() {
+    g.closeAll(); const [have, all] = tally(); $('book-sum').textContent = `${have} of ${all}. ${book.rides} passenger${book.rides === 1 ? '' : 's'}, ₱${book.money} of play money.`; pictures($('book-list'), 'li');
+    $('book-go').textContent = now ? 'End Pasada' : 'Start Pasada'; $('book-go').onclick = () => { g.closeAll(); now ? end() : start(); }; g.show('book');
+  }
+  return { start, end, open, step, tally, pictures, get now() { return now; }, get to() { return now?.is === 'ride' || now?.is === 'ask' ? now.p.short : ''; }, book };
 }
