@@ -25,8 +25,8 @@ body:has(#welcome:not(.off)) #view { filter: contrast(1.1) saturate(1.18) sepia(
 #labels::before { content: ""; position: absolute; inset: 0 0 auto; height: 190px; background: linear-gradient(rgba(var(--n),.72), rgba(var(--n),.5) 45%, rgba(var(--n),0)); }
 #labels::after { content: ""; position: absolute; inset: auto 0 0; height: 170px; background: linear-gradient(rgba(var(--n),0), rgba(var(--n),.66)); }
 #top button { pointer-events: auto; display: flex; align-items: center; gap: 10px; }
-#menu-open { justify-self: start; } #brand { font-size: 32px; font-weight: 300; padding: 0 8px; } [data-layer="street"] #brand { visibility: hidden; }
-#right { justify-self: end; display: flex; gap: 8px; } [data-layer="map"] #to-map, [data-layer="street"] #to-street { display: none; }
+#to-street { grid-column: 1; justify-self: start; } #brand { grid-column: 2; } #right { grid-column: 3; } #brand { font-size: 32px; font-weight: 300; padding: 0 8px; } [data-layer="street"] :is(#brand, #to-street, #top #wrong) { display: none; }
+#right { justify-self: end; display: flex; gap: 8px; }
 
 /* ---------- the map */
 #dock { position: fixed; left: calc(var(--gap) - 12px + var(--sl)); bottom: calc(12px + var(--sb)); display: flex; text-shadow: var(--shade); }
@@ -65,26 +65,21 @@ body:has(#welcome:not(.off)) #view { filter: contrast(1.1) saturate(1.18) sepia(
 #labels .l-place.goal, #labels .l-place.me { color: var(--sun); }
 #labels .l-town, #labels .l-area.pick { font-size: 30px; font-weight: 400; } #labels .l-area { opacity: 0; } #labels .l-area.on { opacity: 1; }
 #labels .l-road { font-size: 15px; }
+#labels .l-place.bare { padding: 0; width: 26px; height: 16px; } #labels .l-place.bare::after { left: 0; top: 0; margin: 0; width: 26px; height: 16px; background: var(--sun); clip-path: polygon(0 0, 50% 45%, 100% 0, 50% 100%); box-shadow: none; }      /* over the passenger, or the place one is going to */
 #labels .l-pin { width: 20px; height: 20px; border-radius: 50%; background: var(--sun); border: 4px solid #fff; box-shadow: 0 0 8px rgba(var(--n),.8); }
 
 /* ---------- the street */
 #drive-ui { animation: arrive .7s 1s backwards; } @keyframes arrive { from { opacity: 0; } }
-#drive-ui::before { content: ""; position: fixed; inset: auto 0 0; height: 44%; background: linear-gradient(rgba(var(--n),0), rgba(var(--n),.62) 45%, rgba(var(--n),.8)); pointer-events: none; opacity: 0; transition: opacity .5s; } body:not(.clean) #drive-ui:has(#fare:not([hidden]), #help:not(.off), #here.on)::before { opacity: 1; }
-#head, #signs, #money, #speed { text-shadow: var(--shade); }
+[data-layer="street"] #labels::before { height: 130px; opacity: .55; } [data-layer="street"] #labels::after { display: none; }
+#drive-ui::before { content: ""; position: fixed; inset: auto 0 0; height: 40%; background: linear-gradient(rgba(var(--n),0), rgba(var(--n),.7)); pointer-events: none; opacity: 0; transition: opacity .4s; } body:not(.clean) #drive-ui:has(#fare:not([hidden]), #help:not(.off))::before { opacity: 1; }
 body.clean #labels, body.clean #top:not(:focus-within), body.clean #drive-ui > :not(#pads):not(:focus-within), body.clean #drive-ui::before { opacity: 0; }
-#mini-open { position: fixed; left: calc(var(--gap) + var(--sl)); bottom: calc(var(--gap) + var(--sb)); width: 140px; height: 140px; padding: 0; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.8); overflow: hidden; }
-#mini { display: block; width: 100%; height: 100%; }
-#head { position: fixed; top: calc(16px + var(--st)); left: calc(76px + var(--sl)); right: calc(76px + var(--sr)); min-height: 48px; text-align: center; pointer-events: none; }
-#now strong { display: block; font-size: 32px; font-weight: 400; line-height: 1.1; padding-top: 6px; text-wrap: balance; } #now span { display: block; font-size: 18px; line-height: 1.3; margin-top: 2px; } #head:has(#guide:not([hidden])) #now span { display: none; }
-#guide { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 4px; font-size: 20px; line-height: 1.25; } #guide svg, #guide strong { color: var(--sun); } #guide strong { font-weight: 600; margin-right: 4px; }
-#signs { position: fixed; bottom: calc(var(--low) + var(--sb)); left: 50%; transform: translateX(-50%); width: min(560px, 100% - 32px); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; pointer-events: none; } .pasada #signs { bottom: calc(var(--low) + 40px + var(--sb)); }
-#help { font-size: 20px; text-wrap: balance; transition: opacity .4s; } #help.off { display: none; }
-#way-go { display: flex; pointer-events: auto; } body:has(#guide[hidden]) #way-go, body:has(#guide.done) #way-go, .pasada #way-go { display: none; } #way-end { color: var(--soft); }
-#fare p { line-height: 1.3; } #fare em { display: block; font-weight: 600; font-size: 19px; margin-bottom: 4px; } #fare strong { display: block; font-size: 25px; font-weight: 500; line-height: 1.22; text-wrap: balance; } #fare strong:empty, #fare span:empty { display: none; } #fare span { display: block; margin-top: 6px; color: #e7ebf2; text-wrap: balance; }
-#fare-go { display: flex; justify-content: center; flex-wrap: wrap; column-gap: 12px; pointer-events: auto; } #fare-go button { font-size: 21px; padding: 0 10px; } #signs:has(#fare:not([hidden]) #fare-say:not(:empty)) :is(#help, #here) { display: none; }
-#here { opacity: 0; height: 0; overflow: hidden; transition: opacity .8s; } #here.on { opacity: 1; height: auto; } #here strong { display: block; font-size: 44px; font-weight: 300; line-height: 1.08; text-wrap: balance; } #here span { display: block; margin-top: 4px; font-size: 19px; }
-#money { display: none; position: fixed; bottom: calc(var(--low) + var(--sb)); left: calc(var(--gap) + var(--sl)); right: calc(var(--gap) + var(--sr)); justify-content: center; gap: 40px; line-height: 1.2; pointer-events: none; } .pasada #money { display: flex; } #money b { font-size: 24px; font-weight: 600; margin-left: 6px; }
-#speed { position: fixed; right: calc(var(--gap) + var(--sr)); bottom: calc(var(--gap) + var(--sb)); pointer-events: none; } #speed strong { font-size: 30px; font-weight: 400; margin-right: 5px; font-variant-numeric: tabular-nums; }
+#corner { position: fixed; left: calc(var(--gap) + var(--sl)); bottom: calc(var(--gap) + var(--sb)); display: grid; grid-template-columns: auto auto; justify-content: start; align-items: end; column-gap: 12px; text-shadow: var(--shade); pointer-events: none; }
+#mini-open { width: 220px; height: 144px; min-height: 0; padding: 0; border-radius: 10px; overflow: hidden; pointer-events: auto; box-shadow: 0 0 0 1.5px rgba(var(--n),.55); } #mini { display: block; width: 100%; height: 100%; }
+#guide { grid-column: 2; display: flex; align-items: center; gap: 6px; font-size: 22px; line-height: 1; } #guide svg { width: 30px; height: 30px; stroke-width: 2.2; color: var(--sun); } #guide strong { font-weight: 600; font-variant-numeric: tabular-nums; } #guide-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#now { grid-column: 2; grid-row: 1; opacity: 0; transition: opacity .6s; line-height: 1.2; } #now.on { opacity: 1; transition-duration: .2s; } #guide:not([hidden]) ~ #now { padding-bottom: 42px; } #guide { grid-row: 1; } #now strong { display: block; font-size: 22px; font-weight: 600; } #now span { font-size: 17px; }
+#money { position: fixed; top: calc(68px + var(--st)); right: calc(var(--gap) + var(--sr)); font-size: 28px; font-weight: 600; line-height: 1.1; text-shadow: var(--shade); pointer-events: none; opacity: 0; transition: opacity .5s; } #money.on { opacity: 1; }
+#signs { position: fixed; bottom: calc(var(--low) + var(--sb)); left: 50%; transform: translateX(-50%); width: min(620px, 100% - 48px); text-align: center; text-shadow: var(--shade); pointer-events: none; font-size: 23px; line-height: 1.25; text-wrap: balance; } #signs b { color: var(--sun); font-weight: 600; } #help.off { display: none; } #signs:has(#fare:not([hidden])) #help { display: none; }
+#fare strong { font-weight: 500; } #fare span { display: none; } #fare.paid :is(strong, span) { display: block; } #fare.paid { animation: rise .5s var(--ease); } #fare.paid strong { font-size: 46px; font-weight: 300; line-height: 1.05; } #fare.paid span { margin-top: 6px; font-size: 28px; font-weight: 600; color: #9be3a0; }
 kbd { font: 600 16px/1 var(--text); display: inline-block; min-width: 27px; padding: 5px 7px; margin: 0 4px 0 0; text-align: center; border: 1px solid rgba(255,255,255,.5); border-radius: 3px; white-space: nowrap; }
 #pads { display: none; }
 
@@ -94,12 +89,11 @@ dialog { border: 0; color: var(--ink); background: rgba(var(--n),.95); overflow:
 dialog h2 { font: 300 40px/1.1 var(--text); } dialog h3 { font-size: 18px; font-weight: 600; margin: 22px 0 8px; } dialog ul { padding-left: 20px; } dialog li { margin: 6px 0; } dialog ul + p { margin: 14px 0; }
 .sheet { width: min(480px, 100%); padding: calc(24px + var(--st)) 32px calc(24px + var(--sb)) calc(32px + var(--sl)); } .sheet[open] { display: flex; flex-direction: column; animation: slip .4s var(--ease); } @keyframes slip { from { transform: translateX(-24px); opacity: 0; } } .sheet > * { flex: none; } .sheet h2 { order: -1; margin: 0 48px 14px 0; }
 .shut { order: -2; position: sticky; top: 0; z-index: 1; align-self: flex-end; margin: -4px -14px -44px 0; padding: 0; display: grid; place-items: center; }
-/* the menu itself has no ground of its own, only shade over the picture */
+/* the pause screen has no ground of its own, only shade over the picture */
 #menu { background: none; width: min(560px, 100%); text-shadow: var(--shade); } #menu::backdrop { background: linear-gradient(90deg, rgba(var(--n),.94), rgba(var(--n),.8) 30%, rgba(var(--n),0) 68%); } #menu .list { margin-top: auto; }
-.list button { display: flex; width: calc(100% + 24px); margin: 0 -12px; min-height: 64px; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 40px; font-weight: 300; line-height: 64px; text-align: left; } .list small { font-size: 20px; font-weight: 600; flex: none; }
+.list button { display: flex; width: calc(100% + 24px); margin: 0 -12px; min-height: 64px; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 40px; font-weight: 300; line-height: 64px; text-align: left; } .list small { font-size: 20px; line-height: 1; font-weight: 600; flex: none; }
 .pics { list-style: none; padding: 0; margin: 0; display: grid; } .pics i { display: block; aspect-ratio: 1; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); } .pics i.got { background: url(data/visited.jpg) 0 0/600% auto; box-shadow: none; }
-#strip { grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 4px 0 10px; }
-#menu .shut { order: 0; position: static; align-self: flex-start; display: flex; align-items: center; gap: 14px; margin: 18px -12px 0; padding: 0 12px; font-size: 22px; } #menu .shut svg { color: var(--sun); }
+#menu .shut { order: 0; position: static; margin: 0 -12px; padding: 0 12px; }
 .foot { display: flex; flex-wrap: wrap; margin: 4px -12px 0; } .foot button { color: var(--soft); } .foot button:hover { color: var(--sun); }
 .sets { display: grid; gap: 14px; } .sets section { display: grid; grid-template-columns: 1fr auto; align-items: baseline; } [data-layer="map"] .sets .in-drive { display: none; } .sets h3 { margin: 0 0 4px; } .sets output { color: var(--soft); }
 .track { grid-column: 1 / -1; display: flex; margin: 0 -8px; } .track button { flex: 1 1 0; min-height: 52px; padding: 0; display: grid; place-items: center; color: #aeb7c7; border-bottom: 2px solid transparent; } .track button:hover { color: #fff; } .track button[aria-pressed="true"] { color: var(--sun); border-color: var(--sun); } .track svg { width: 28px; height: 28px; } #ride svg { width: 50px; height: 30px; }
@@ -129,48 +123,41 @@ dialog h2 { font: 300 40px/1.1 var(--text); } dialog h3 { font-size: 18px; font-
 #doors { animation: rise .8s var(--ease); } #doors > div { display: flex; justify-content: center; gap: 8px; margin-top: 24px; } #doors > div button { font-size: 20px; }
 #door-street { position: relative; min-height: 64px; font-size: 38px; font-weight: 400; } #door-street::after { position: absolute; left: calc(100% + 2px); }
 
-@media (min-width: 861px) { #head { left: 280px; right: 280px; } }
-@media (min-width: 861px) and (pointer: fine) { #signs, .pasada #signs { bottom: 8px; gap: 2px; width: min(760px, 100% - 440px); } #fare em { display: inline; margin-right: 8px; } #fare strong { display: inline; font-size: 23px; line-height: 1.1; } #fare p { line-height: 1.1; } #fare-go button { min-height: 44px; } #signs, .pasada #signs { bottom: 2px; } .pasada #money { left: auto; bottom: calc(68px + var(--sb)); flex-direction: column; align-items: flex-end; gap: 4px; } }      /* room below the vehicle for the words */
-
 /* a phone held upright */
 @media (max-width: 860px) {
   :root { --gap: 16px; }
-  #top { padding-left: calc(4px + var(--sl)); padding-right: calc(4px + var(--sr)); } #top #wrong { display: none; } #top button { gap: 0; } #top button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #top svg { width: 28px; height: 28px; }
+  #top { padding-left: calc(4px + var(--sl)); padding-right: calc(4px + var(--sr)); } #top #wrong { display: none; } #top button { gap: 0; } #top button:has(svg) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #top svg { width: 28px; height: 28px; }
   #dock { left: 0; right: 0; padding: 0 calc(4px + var(--sr)) 0 calc(4px + var(--sl)); bottom: calc(30px + var(--sb)); overflow-x: auto; scrollbar-width: none; }
   body.open #dock, body.open #zoom, body.open #credit, body.open:has(#search:not([hidden])) #top * { visibility: hidden; }
   #panel { left: 0; right: 0; bottom: 0; width: auto; max-height: min(58%, 540px); padding-bottom: var(--sb); } #panel:has(#search:not([hidden])) { top: 0; bottom: auto; max-height: 100%; padding-top: var(--st); z-index: 3; }      /* the search stands at the top, clear of the keyboard */
   #grab { display: block; flex: none; height: 20px; touch-action: none; cursor: grab; } #grab::after { content: ""; display: block; width: 44px; height: 3px; margin: 9px auto 0; border-radius: 2px; background: rgba(255,255,255,.5); } #panel:has(#search:not([hidden])) #grab { display: none; }
-  #card { padding-top: 0; display: flex; flex-direction: column; } #card > * { flex: none; } #card-body, #card-more { order: 1; } #card-walk { order: 2; }      /* what one can do stands above the text, never below the edge */
+  #card { padding-top: 0; display: flex; flex-direction: column; } #card > * { flex: none; } #card-body, #card-more { order: 1; } #card-wrong { order: 2; } #card-walk { order: 3; }      /* what one can do stands above the text, never below the edge */
   #labels::after { height: 260px; } #zoom svg { stroke-width: 2; }
-  #guide { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #guide svg { display: inline-block; vertical-align: -5px; margin-right: 6px; } #guide p { display: inline; }
-  body:has(#fare.paid:not([hidden])) #labels .l-place { visibility: hidden; } #places h2 { padding-top: 8px; }
+  #places h2 { padding-top: 8px; }
   #zoom { bottom: calc(84px + var(--sb)); } #credit { left: 0; right: 0; text-align: center; bottom: calc(10px + var(--sb)); }
   #menu::backdrop { background: linear-gradient(rgba(var(--n),.3), rgba(var(--n),.1) 18%, rgba(var(--n),.78) 44%, rgba(var(--n),.95) 70%); }
-  #speed { display: none; } #mini-open { left: auto; right: calc(16px + var(--sr)); bottom: auto; top: calc(114px + var(--st)); width: 96px; height: 96px; }
-  #head { left: calc(56px + var(--sl)); right: calc(56px + var(--sr)); } #now strong { font-size: 28px; }
-  #here strong { font-size: 38px; }
+  #corner { top: calc(16px + var(--st)); bottom: auto; align-items: start; column-gap: 10px; } #mini-open { width: 132px; height: 96px; }
+  #guide { padding-top: 4px; } #now { grid-column: 1 / -1; grid-row: 2; margin-top: 6px; } #guide:not([hidden]) ~ #now { padding: 0; } #now strong { font-size: 20px; } #now span { font-size: 16px; }
+  #signs { font-size: 21px; } #fare.paid strong { font-size: 40px; }
 }
 @media (max-width: 860px) and (max-height: 700px) { #menu::backdrop { background: rgba(var(--n),.86); } .list button { min-height: 54px; line-height: 54px; font-size: 34px; } }
-@media (max-width: 860px) and (max-height: 720px) { #fare strong { font-size: 22px; } }
 @media (pointer: coarse) {
-  :root { --low: 116px; }
+  :root { --low: 122px; }
   #pads { display: contents; }
-  #pads > * { position: fixed; bottom: calc(24px + var(--sb)); touch-action: none; user-select: none; -webkit-user-select: none; padding: 0; border-radius: 50%; } #pads button, #steer i { width: 64px; height: 64px; background: rgba(var(--n),.45); border: 1.5px solid rgba(255,255,255,.8); border-radius: 50%; display: grid; place-items: center; font-size: 18px; font-weight: 600; } #pads svg { width: 32px; height: 32px; stroke-width: 1.3; }
-  #pads #steer { left: calc(var(--gap) + var(--sl)); display: flex; gap: 12px; border-radius: 0; } #steer i:first-child { box-shadow: inset 0 0 0 32px rgba(255,255,255,calc(max(0, 0 - var(--x, 0)) * .45)); } #steer i:last-child { box-shadow: inset 0 0 0 32px rgba(255,255,255,calc(max(0, var(--x, 0)) * .45)); }
-  #pads [data-k=down] { right: calc(var(--gap) + 92px + var(--sr)); } #pads [data-k=down].held { background: rgba(255,255,255,.4); } #pads [data-k=up] { right: calc(var(--gap) + var(--sr)); bottom: calc(16px + var(--sb)); width: 80px; height: 80px; background: var(--sun); border: 0; color: var(--night); font-size: 24px; } #pads [data-k=up].held { background: #fff; }
-  .pasada #money { justify-content: space-between; } #money-all { margin-left: auto; }
+  #pads > * { position: fixed; bottom: calc(24px + var(--sb)); touch-action: none; user-select: none; -webkit-user-select: none; padding: 0; } #pads button, #steer i { width: 64px; height: 64px; border: 0; border-radius: 50%; background: rgba(var(--n),.42); display: grid; place-items: center; } #pads svg { width: 32px; height: 32px; stroke-width: 2; }
+  #pads #steer { left: calc(var(--gap) + var(--sl)); display: flex; gap: 12px; } #steer i:first-child { box-shadow: inset 0 0 0 32px rgba(255,255,255,calc(max(0, 0 - var(--x, 0)) * .45)); } #steer i:last-child { box-shadow: inset 0 0 0 32px rgba(255,255,255,calc(max(0, var(--x, 0)) * .45)); }
+  #pads [data-k=down] { right: calc(var(--gap) + 90px + var(--sr)); } #pads [data-k=up] { right: calc(var(--gap) + var(--sr)); width: 78px; height: 78px; } #pads button.held { background: rgba(255,255,255,.45); }
+  #pads.new [data-k=up] { animation: here 1.6s infinite; } @keyframes here { 50% { box-shadow: 0 0 0 10px rgba(255,255,255,.28); } }      /* until one has set off: this one goes */
 }
-@media (pointer: coarse) and (min-width: 861px) { #mini-open { bottom: auto; top: calc(80px + var(--st)); } #speed { bottom: auto; top: calc(80px + var(--st)); } }      /* thumbs at the bottom: the map and the speed go up */
-@media (max-width: 860px) and (max-height: 600px) { #fare em { display: none; } #fare strong { font-size: 20px; } .pasada #signs { bottom: calc(var(--low) + 34px + var(--sb)); } }
-@media (pointer: coarse) and (max-width: 350px) { #pads button, #steer i { width: 56px; height: 56px; } #pads #steer { gap: 8px; } #pads [data-k=down] { right: calc(var(--gap) + 86px + var(--sr)); } }
+@media (pointer: coarse) and (min-width: 861px) { #corner { bottom: auto; top: calc(var(--gap) + var(--st)); } }      /* thumbs at the bottom: the map goes up */
+@media (pointer: coarse) and (max-width: 350px) { #pads button, #steer i { width: 56px; height: 56px; } #pads #steer { gap: 8px; } #pads [data-k=up] { width: 70px; height: 70px; } #pads [data-k=down] { right: calc(var(--gap) + 80px + var(--sr)); } }
 @media (forced-colors: active) { .track button { border-color: Canvas; } .track button[aria-pressed="true"] { border-color: Highlight; color: Highlight; } .rows i::after { background: ButtonText; } #sound[aria-checked="true"] i { background: Highlight; } #sound[aria-checked="true"] i::after { background: Canvas; } }
 @media (max-height: 520px) and (min-width: 600px) {        /* a phone held sideways: the words stand on the left, above the thumb, clear of the vehicle */
-  :root { --low: 12px; } #top, #head { padding-top: calc(4px + var(--st)); } #head { top: 0; left: calc(120px + var(--sl)); right: calc(120px + var(--sr)); } #now strong { font-size: 24px; }
-  #panel, #panel:has(#search:not([hidden])) { left: 0; right: auto; top: 0; bottom: 0; width: min(360px, 50vw - 110px); max-height: none; padding: var(--st) 0 0 var(--sl); z-index: 3; } #panel #grab { display: none; } #card { padding-top: 12px; display: flex; flex-direction: column; } #card > * { flex: none; } #card-body, #card-more { order: 1; } #card-walk { order: 2; } #card h2 { font-size: 30px; }
-  body.open #dock, body.open #menu-open { visibility: hidden; } #dock { bottom: calc(26px + var(--sb)); } #credit { left: auto; right: calc(var(--gap) + var(--sr)); bottom: calc(6px + var(--sb)); } #places h2 { padding-top: 14px; } #zoom { bottom: calc(64px + var(--sb)); }
-  #drive-ui::before { inset: 0; height: auto; background: linear-gradient(90deg, rgba(var(--n),.78), rgba(var(--n),.5) 26%, rgba(var(--n),0) 46%); }
-  #menu { width: min(460px, 100%); padding-top: 10px; padding-bottom: 6px; } #menu::backdrop { background: linear-gradient(90deg, rgba(var(--n),.94) 45%, rgba(var(--n),.3)); } #menu .list { margin-top: 0; } .list button { min-height: 48px; line-height: 48px; font-size: 30px; } #strip { display: none; } #menu .shut { margin-top: 4px; } .foot { margin-top: 0; }
-  #mini-open { width: 88px; height: 88px; top: calc(56px + var(--st)); bottom: auto; } #speed { bottom: auto; top: calc(58px + var(--st)); } #signs, .pasada #signs { left: calc(var(--gap) + var(--sl)); transform: none; bottom: calc(100px + var(--sb)); width: min(280px, 31vw); align-items: flex-start; text-align: left; } #help { font-size: 17px; } #fare-go { justify-content: flex-start; margin-left: -10px; } #way-go { margin-left: -12px; } #fare strong { font-size: 21px; } #here strong { font-size: 32px; } #money { left: 190px; right: 210px; }
+  :root { --low: 14px; } #top { padding-top: calc(4px + var(--st)); }
+  #panel, #panel:has(#search:not([hidden])) { left: 0; right: auto; top: 0; bottom: 0; width: min(360px, 50vw - 110px); max-height: none; padding: var(--st) 0 0 var(--sl); z-index: 3; } #panel #grab { display: none; } #card { padding-top: 12px; display: flex; flex-direction: column; } #card > * { flex: none; } #card-body, #card-more { order: 1; } #card-wrong { order: 2; } #card-walk { order: 3; } #card h2 { font-size: 30px; }
+  body.open #dock, body.open #to-street { visibility: hidden; } #dock { bottom: calc(26px + var(--sb)); } #credit { left: auto; right: calc(var(--gap) + var(--sr)); bottom: calc(6px + var(--sb)); } #places h2 { padding-top: 14px; } #zoom { bottom: calc(64px + var(--sb)); }
+  #menu { width: min(460px, 100%); padding-top: 10px; padding-bottom: 6px; } #menu::backdrop { background: linear-gradient(90deg, rgba(var(--n),.94) 45%, rgba(var(--n),.3)); } #menu .list { margin-top: 0; } .list button { min-height: 48px; line-height: 48px; font-size: 30px; } .foot { margin-top: 0; }
+  #corner { top: calc(12px + var(--st)); bottom: auto; } #mini-open { width: 132px; height: 88px; } #money { top: calc(56px + var(--st)); } #signs { top: calc(16px + var(--st)); bottom: auto; width: min(420px, 100% - 500px); font-size: 20px; } #drive-ui::before { inset: 0 0 auto; transform: scaleY(-1); } #fare.paid strong { font-size: 30px; }
   #welcome { padding-top: 8px; padding-bottom: 12px; } #welcome h1 { font-size: 96px; } #door-street { min-height: 52px; font-size: 32px; } #doors > div { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
