@@ -35,13 +35,13 @@ export async function run(trips = 12, only) {       // only: the id of the one p
   for (let n = 0; n < trips; n++) {
     for (let t = 0; only && P.now?.p?.id !== only && t < 400; t++) P.start();
     let c = null;
-    let k = 0; const id = () => P.now?.p?.id, rides = P.book.rides; for (; k < 60 * 400 && P.book.rides === rides; k++) {
+    let k = 0; const trail = [], id = () => P.now?.p?.id, rides = P.book.rides; for (; k < 60 * 400 && P.book.rides === rides; k++) {
       if (P.now?.c && P.now.is === 'fetch' && P.now.c !== c) { c = P.now.c; out.fetched.push(Math.round(c.L)); if (c.L > 220) out.bad.push(['far to fetch', c.L | 0, car.x | 0, car.z | 0]); }      // nobody rides across town for a passenger
       if (P.now?.is === 'fetch' && !P.now.led) { if (m.goal) out.bad.push('led without asking'); P.start(); }      // nobody leads to the next one: ask for it, as in the menu
-      if (m.goal && !m.ferry) m.ride(true); if (m.ferry) m.chauffeur(); else { for (const q in input) input[q] = 0; if (car.speed > .3) input.down = 1; } drive(1 / 60); P.step(1 / 60); clock += 1000 / 60; if (k % 5 === 0) m.guide(clock);
+      if (m.goal && !m.ferry) m.ride(true); if (m.ferry) m.chauffeur(); else { for (const q in input) input[q] = 0; if (car.speed > .3) input.down = 1; } drive(1 / 60); P.step(1 / 60); clock += 1000 / 60; if (k % 5 === 0) m.guide(clock); if (k % 1200 === 0) trail.push([P.now?.is, car.x | 0, car.z | 0, +car.speed.toFixed(1), !!m.goal, !!m.ferry]);
       if (!m.goal && Math.abs(car.speed) < .3 && k % 600 === 599) out.bad.push(['waits', P.now.is, id(), car.x | 0, car.z | 0]);
     }
-    if (P.book.rides === rides) { out.bad.push(['not done', P.now.is, id(), car.x | 0, car.z | 0]); break; } out.done.push([document.getElementById('fare-say').textContent, Math.round(k / 60), document.getElementById('fare-note').textContent]);        // the next one comes by itself
+    if (P.book.rides === rides) { out.bad.push(['not done', P.now.is, id(), car.x | 0, car.z | 0, trail]); break; } out.done.push([document.getElementById('fare-say').textContent, Math.round(k / 60), document.getElementById('fare-note').textContent]);        // the next one comes by itself
   }
   if ((JSON.parse(localStorage.getItem('pasada'))?.rides || 0) !== P.book.rides) out.bad.push('not kept'); P.end(); if (P.now || m.goal) out.bad.push('did not end'); if (was) localStorage.setItem('pasada', was); else localStorage.removeItem('pasada'); return out;
 }
