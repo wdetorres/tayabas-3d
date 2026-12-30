@@ -191,7 +191,7 @@ export const beside = (x, z, reach) => { let best = null; for (const p of people
 export function greet(p, s) { if (!p.still) rest(p, 'talk', s); else { if (!p.post) p.wait = Math.max(p.wait, s); if (!p.stool && !(p.told > 0)) { if (!p.post) p.was = [p.kind, p.h]; turn(p); p.kind = 'talk'; kit(p); } } p.told = s; }
 // people who belong to a spot, for vendors and waiting passengers: [{x, z, h, pose, look, stool, y}]; look is an index or id in LOOKS. Returns a function that takes them away again
 export function placePeople(list) {
-  const all = list.map(q => ({ pose: 'stand', ...q, look: typeof q.look === 'string' ? LOOKS.findIndex(l => l.id === q.look) : q.look ?? Math.floor(hash(q.x * 10, q.z * 10) * LOOKS.length), p: null })); posts.push(...all); return () => { for (const q of all) if (q.p) leave(q.p); posts = posts.filter(q => !all.includes(q)); };
+  const all = list.map(q => ({ pose: 'stand', ...q, look: typeof q.look === 'string' ? LOOKS.findIndex(l => l.id === q.look) : q.look ?? Math.floor(hash(q.x * 10, q.z * 10) * LOOKS.length), p: null })); posts.push(...all); return soft => { for (const q of all) if (q.p) { if (soft) q.p.gone = true; else leave(q.p); } posts = posts.filter(q => !all.includes(q)); };
 }
 function guard(car, count) {                                 // only the closest of them are on stage
   const near = posts.map(q => [Math.hypot(q.x - car.x, q.z - car.z), q]).filter(q => q[0] < REACH).sort((a, b) => a[0] - b[0]).slice(0, Math.ceil(count * .6)).map(q => q[1]); for (const q of posts) if (q.p && !near.includes(q)) leave(q.p);

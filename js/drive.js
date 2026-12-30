@@ -28,7 +28,7 @@ export const wear = hex => { car.shirt = hex; J?.shirt?.(hex); };       // the c
 // off it and on again (js/walk.js): what was ridden stays where it stands, as car.left
 const ME = { front: .25, back: .25, half: .25, mass: 75, twist: 0, behind: .5, line: [0, 0], ring: [0, 0] };
 export function dismount(x, z, h) { car.left = { x: car.x, z: car.z, y: car.y, h: car.h, speed: 0, vx: 0, vz: 0, size: car.size, ride: car.ride }; sync(0); Object.assign(car, { x, z, h, foot: true, size: ME, vx: 0, vz: 0, w: 0, speed: 0, steer: 0, turn: 0 }); J.man?.(false); }
-const seated = () => { Object.assign(car, { foot: false, left: null, ghost: false, size: V.size }); view.yaw = view.tilt = 0; J.man?.(true); };
+const seated = () => { Object.assign(car, { foot: false, left: null, ghost: false, eating: 0, size: V.size }); view.yaw = view.tilt = 0; J.man?.(true); };
 export const lights = () => { if (!car.left) return; const night = AIR.uNight.value, dim = Math.max(night, AIR.uWet.value * .35); J.lamp.set([0, dim * 1.3, dim * .9, dim * 8, dim * 1.2, 0, dim * 4, .04 + dim]); AIR.uBeam.value.w = car.body.visible ? night : 0; };      // of the vehicle that waits, after the hour or the weather has changed
 export function mount() { const l = car.left; if (!l) return; seated(); Object.assign(car, { x: l.x, z: l.z, y: l.y, h: l.h, vx: 0, vz: 0, vy: 0, w: 0, speed: 0, wp: 0, wr: 0, air: 0, bump: 0 }); settle(); for (const k in input) input[k] = 0; view.yaw = view.tilt = 0; }
 const settle = () => { fresh = true; trail.length = 0; out = wedged = tried = pent = foot = swerve = solidly = 0; stand(); view.fresh = true; sync(0); };

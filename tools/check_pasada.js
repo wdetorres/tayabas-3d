@@ -25,6 +25,7 @@ export function gives() {
   }
   const one = (look, more) => ({ look: LOOKS.findIndex(l => l.id === look), kind: 'stand', still: true, told: 9, wait: 0, ...more }), no = (why, p) => { B.bag = 'Budin'; if (S.give(p)) bad.push(['gives to', why]); };
   no('a boy', one('boy')); no('a girl', one('girl')); no('one without a thank-you', one('tee')); no('one who sits', one('polo', { stool: [0, 0] })); no('a seller', one('duster', { post: { seller: true } })); no('one with a bag', one('duster', { bag: true })); no('nobody', null);
+  { const s = of('s2'), e = document.getElementById('act'), x = car.x, z = car.z, had = car.foot; car.eating = 0; B.bag = car.bag = ''; B.money = 45; car.foot ||= true; car.left ||= { x: 1e6, z: 0, h: 0, size: { back: 1, front: 1, half: 1 } }; car.x = s.x; car.z = s.z; m.offer(); e.click(); if (B.bag !== 'Budin') bad.push(['the button does not buy', e.textContent]); car.x = x; car.z = z; if (!had) { car.foot = false; car.left = null; } B.bag = 'Budin'; }
   const p = one('duster'), g = S.give(p); if (g?.text !== 'Give budin') bad.push(['offer', g?.text]); g?.run(); if (!p.bag || B.bag || car.bag || kept().bag || S.give(p)) bad.push('given');
   Object.assign(B, JSON.parse(was)); car.bag = !!B.bag; car.eating = 0; P.keep(); return { bad };
 }
@@ -62,11 +63,11 @@ export function heart() {
   Object.assign(B, { rides: 5, known: {}, stamps: {}, lost: 0, money: 0, told: 1, paints: [0], paint: 0 });
   let n = ride(), id = n.p.id; if (m.goal.dark) bad.push('dark at once'); go(m.way.L * .5); if (!m.goal.dark || !document.getElementById('guide').hidden) bad.push('still lit'); go(m.way.L * .7); if (n.helped) bad.push('help without need'); const L = n.L; end(); if (!B.known[id] || B.money !== fare(L) + 40) bad.push(['not known', B.money]);
   n = ride(); id = n.p.id; go(m.way.L * .5); car.speed = 0; if (Math.hypot(car.x - n.s.x, car.z - n.s.z) > 40) { step(7 * 60); if (!n.helped || m.goal.dark) bad.push('no help for who stands'); end(); if (B.known[id] || !B.stamps[id]) bad.push('known with help'); }
-  n = ride(); go(m.way.L * .5); go(m.way.at); { const back = at(...stops().map(p => [Math.hypot(at(...p.at)[0] - n.s.x, at(...p.at)[1] - n.s.z), p]).sort((a, b) => b[0] - a[0])[0][1].at); m.startDrive(...back); car.speed = 5; step(400); if (!n.helped) bad.push('no help for who is wrong'); } P.end();
+  n = ride(); const who = n.look; go(m.way.L * .5); go(m.way.at); { const back = at(...stops().map(p => [Math.hypot(at(...p.at)[0] - n.s.x, at(...p.at)[1] - n.s.z), p]).sort((a, b) => b[0] - a[0])[0][1].at); m.startDrive(...back); car.speed = 5; step(400); if (!n.helped) bad.push('no help for who is wrong'); if (n.look !== who) bad.push(['somebody else gets out', n.look]); } P.end(); step(5); if (P.now?.is !== 'fetch') bad.push('nobody waits after an end');
   B.lost = 2; n = ride(); if (!B.stamps[n.p.id]) { go(m.way.L * .6); if (m.goal.dark) bad.push('dark for who needs the line'); } P.end();
   P.start(); { const p = P.now.p, c = P.now.c; stops().forEach(q => { B.known[q.id] = 1; }); delete B.known[p.id]; B.lost = 0; B.stamps[p.id] = 1; car.x = c.x; car.z = c.z; car.speed = 0; step(40); go(m.way.L * .5); const last = P.now; end(); if (!B.paints.includes(PAINTS.length - 1) || !/Gold/.test(document.getElementById('fare-heart').textContent)) bad.push(['no gold', last && [last.p.id, last.dark, last.helped, last.L | 0, last.all | 0]]); } P.end();
   B.money = 200; P.mine(); const b = document.querySelectorAll('#mine-list button'); b[1].click(); if (B.money !== 50 || B.paint !== 1 || car.coat !== PAINTS[1][1]) bad.push(['paint', B.money, B.paint]); P.mine(); if (!document.querySelectorAll('#mine-list button')[2].disabled) bad.push('too poor'); m.closeAll();
-  for (const k in B) delete B[k]; Object.assign(B, JSON.parse(old)); P.keep(); if (was) localStorage.setItem('pasada', was); else localStorage.removeItem('pasada'); return { bad };
+  for (const k in B) delete B[k]; Object.assign(B, JSON.parse(old)); P.keep(); P.end(); if (was) localStorage.setItem('pasada', was); else localStorage.removeItem('pasada'); return { bad };
 }
 // from every place one brings somebody to, the next passenger waits close by, and looking for one is not felt
 export function near() {

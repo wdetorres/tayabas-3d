@@ -16,7 +16,7 @@ export const PAINTS = [['Bare steel', null, 0], ['Red', '#a5161b', 150], ['Blue'
 export const fare = L => 15 + 5 * Math.floor(L / 400), tipFor = smooth => Math.round(20 * smooth);       // play money
 
 let book; try { book = JSON.parse(localStorage.getItem('pasada')); } catch {} book = { stamps: {}, rides: 0, money: 0, shirts: [0], shirt: 0, known: {}, lost: 0, paints: [0], paint: 0, bag: '', ...book };       // shirts: which of SHIRTS in js/shops.js are bought, shirt: the one that is worn, bag: what is carried along from a stall
-book.money = Math.max(0, Math.floor(Number(book.money)) || 0); if (!Array.isArray(book.shirts)) book.shirts = [0]; if (!Array.isArray(book.paints)) book.paints = [0]; if (typeof book.known !== 'object' || !book.known) book.known = {}; if (!PAINTS[book.paint]) book.paint = 0; coat(PAINTS[book.paint][1]);       // whatever was kept
+book.money = Math.max(0, Math.floor(Number(book.money)) || 0); if (!Array.isArray(book.shirts)) book.shirts = [0]; if (!Array.isArray(book.paints)) book.paints = [0]; for (const k of ['known', 'stamps']) if (typeof book[k] !== 'object' || !book[k]) book[k] = {}; if (!PAINTS[book.paint]) book.paint = 0; coat(PAINTS[book.paint][1]);       // whatever was kept
 let lesson = !book.rides;       // the first ride explains itself
 const keep = () => { try { localStorage.setItem('pasada', JSON.stringify(book)); } catch {} };
 
@@ -36,12 +36,12 @@ export function setupPasada(g) {
   const { $ } = g, el = $('fare'); let now = null, recent = [], away = null;      // now: { is: 'fetch' | 'ride' | 'paid', ... }
   let left = 0; const hush = () => { el.hidden = true; el.classList.remove('paid'); }, say = (words, s, note = '') => { hush(); $('fare-say').textContent = words; $('fare-note').textContent = note; $('fare-heart').textContent = ''; el.hidden = false; left = s; };      // one line, and for how many seconds
   let gone = 0; const purse = () => { $('money').textContent = `₱${book.money}`; $('money').classList.add('on'); clearTimeout(gone); gone = setTimeout(() => $('money').classList.remove('on'), 5000); };
-  const off = () => { away?.(); away = null; };
+  const off = soft => { away?.(soft); away = null; };      // soft: they fade, as others do who leave
   let told = ''; const coach = (k, text, key = '') => { if (!lesson || told === k && !g.idle()) return; told = k; g.tip(text, 60); g.press(key); };
   function fetch(led) {                                       // led: the way to the passenger is shown; otherwise somebody waits near and that is all
     hush(); told = ''; const c = lesson && (corner(26, 60, true, 0) || corner(26, 60, true, 0) || corner(26, 75, true, 0)) || corner(35, 120, true, 1) || corner(30, 150, true) || corner(30, 150) || corner(30, 220) || corner(30, 450) || corner(30, 2200); if (!c) { if (led) g.tip('Drive into the town: passengers wait there.', 5); now = { is: 'fetch', led, c: null, wait: led ? 4 : 10 }; return g.lead(null); }
     const all = stops().map(p => { const [x, z] = at(...p.at), s = g.stop(x, z, p), w = s && Math.hypot(s.x - c.x, s.z - c.z) > 150 && !recent.includes(p.id) && findWay(c.x, c.z, s.x, s.z); return w && w.L < 1900 && { p, s, L: w.L }; }).filter(Boolean), short = all.filter(q => q.L < 700), fresh = book.rides < 2 && short.length ? short : all.filter(q => !book.known[q.p.id]), q = any(fresh.length && Math.random() < .8 ? fresh : all);
-    const look = any(['tee', 'polo', 'duster', 'cap', 'jeans', 'long', 'capri', 'bob']), who = fareVoice(look); warm(who); off(); away = placePeople([{ x: c.X, z: c.Z, h: c.h, look, voice: who, pose: 'phone' }]); now = { is: 'fetch', led, c, ...q, look, who };
+    const look = any(['tee', 'polo', 'duster', 'cap', 'jeans', 'long', 'capri', 'bob']), who = fareVoice(look); warm(who); off(true); away = placePeople([{ x: c.X, z: c.Z, h: c.h, look, voice: who, pose: 'phone' }]); now = { is: 'fetch', led, c, ...q, look, who };
     if (led) g.lead({ x: c.X, z: c.Z, name: 'Passenger', quiet: true, up: 2.1 }); else { g.lead(null); g.flag(c); }
   }
   function board() {
@@ -56,7 +56,7 @@ export function setupPasada(g) {
     if (now.idle > 6 || left > now.best + 100 && astray(dt)) { hint(); say(tell(now.who, 'to:' + now.p.id) || `Sa ${now.p.short} po.`, 5); }
   }
   const spoken = () => left <= 0;                         // the line of speech is gone
-  const astray = dt => { if ((now.look = (now.look || 0) - dt) > 0) return false; now.look = 1; const w = findWay(car.x, car.z, now.s.x, now.s.z); return !w || w.L > now.best + 100; };       // not when one only has to turn round
+  const astray = dt => { if ((now.check = (now.check || 0) - dt) > 0) return false; now.check = 1; const w = findWay(car.x, car.z, now.s.x, now.s.z); return !w || w.L > now.best + 100; };       // not when one only has to turn round
   const hint = () => { if (now?.is !== 'ride') return; now.helped = true; now.dark = false; g.dark(false); };
   function pay() {
     const { p, L, hits, rough } = now, heart = !!now.dark && !now.helped, first = heart && !book.known[p.id], smooth = clamp(1 - hits * .25 - rough * .2, 0, 1), f = fare(L), t = tipFor(smooth) + (heart ? 20 : 0); rider(null); if (heart) book.known[p.id] = 1; if (!lesson) book.lost = heart ? 0 : book.lost + 1; g.lead(null); book.stamps[p.id] = (book.stamps[p.id] || 0) + 1; book.rides++; book.money += f + t; keep();
@@ -65,7 +65,7 @@ export function setupPasada(g) {
   }
   const spend = n => { if (book.money < n) { purse(); return false; } book.money -= n; keep(); purse(); return true; };
   function step(dt) {                                        // once per frame while driving
-    const v = Math.abs(car.speed); if (left > 0 && (left -= dt) <= 0) { hush(); if (now?.is === 'paid') return next(); } if (!now) return;
+    const v = Math.abs(car.speed); if (left > 0 && (left -= dt) <= 0) { hush(); if (now?.is === 'paid') return next(); } if (!now) { if (g.street() && !g.goal()) fetch(false); return; }      // whatever ended it: people wait again
     if (car.foot && now.is !== 'paid') { if (now.led && now.c && now.is === 'fetch' && far(now.c.X, now.c.Z) > now.c.L + 60) leave(); return; }
     if (now.is === 'fetch') {
       if (!now.c) { if ((now.wait -= dt) < 0) fetch(now.led); return; } const d = far(now.c.X, now.c.Z), [go, stop] = g.keys(); now.still = d < 15 && v < 1.2 && car.bump < .12 ? (now.still || 0) + dt : 0; if (now.led && now.still > .4) return board();      // stopped, not run into something
