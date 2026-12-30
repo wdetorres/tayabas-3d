@@ -224,7 +224,7 @@ let self = null; function walker(car) {
   p.d.top = lin(car.shirt || '#d8601a'); p.d.pattern = 0; p.umb = p.bag = false; p.has = -1; p.shirt = car.shirt; p.shade = 1; p.style.stoop = 0; p.style.carry = 0; p.size = 1; p.girth = 1; dress(p.w, { ...p.d, has: 0 }); p.show = 1; self = p;
 }
 function onFoot(dt, car) {
-  const p = self; p.x = car.x; p.z = car.z; p.h = car.h; p.gy = car.y; p.went = 0; p.v = p.pacing = car.speed; p.run = car.speed > 2.6; p.still = car.eating > 0; p.kind = 'eat'; if (car.eating > 0) car.eating -= dt; p.show = clamp(p.show + (car.ghost ? -6 : 6) * dt, 0, 1); pose(p, dt, car, 50); order[0].includes(p.w) || order[0].push(p.w);
+  const p = self; p.x = car.x; p.z = car.z; p.h = car.h; p.gy = car.y; p.went = 0; p.v = p.pacing = car.speed; p.run = car.speed > 2.6; p.still = car.eating > 0; const leaf = p.still && car.eats === 'Pansit habhab'; p.bag = !!car.bag && !leaf; p.kind = leaf ? 'habhab' : 'eat'; kit(p, leaf ? HAS.leaf : 0); if (car.eating > 0) car.eating -= dt; p.show = clamp(p.show + (car.ghost ? -6 : 6) * dt, 0, 1); pose(p, dt, car, 50); order[0].includes(p.w) || order[0].push(p.w);
 }
 const car0 = { x: 0, z: 0 }; function sidecar(car) {
   if (car.ride !== 'tricycle') return; const p = aboard, s = Math.sin(car.h), c = Math.cos(car.h), g = people.group.position; idle(p.q, 'sit', clock, p.style);

@@ -6,14 +6,27 @@ import { shops } from '../js/shops.js';
 import { targets, stops, fare, tipFor, ZONE, PAINTS } from '../js/pasada.js';
 import { point } from '../js/nav.js';
 import { at } from '../js/city.js';
+import { LOOKS } from '../js/figure.js';
 // every door can be bought at: the price goes down, never below nothing, a shirt is worn and all of it is kept
 export function buys() {
   const m = inside(), P = m.pasada, B = P.book, bad = [], was = JSON.stringify(B), list = shops(), kept = () => JSON.parse(localStorage.getItem('pasada'));
   for (const s of list) {
-    if (!m.shops.near(s.x, s.z, 9)) bad.push(['not found', s.id]); B.money = 1000; const o = m.shops.offer(s); if (o.price) { if (!(o.price > 0) || !o.run() || B.money !== 1000 - o.price || kept().money !== B.money) bad.push(['price', s.id]); } else o.run(); if (s.shirt && (B.shirt !== s.shirt || kept().shirt !== s.shirt)) bad.push(['shirt', s.id]);
+    B.bag = car.bag = ''; if (!m.shops.near(s.x, s.z, 9)) bad.push(['not found', s.id]); B.money = 1000; const o = m.shops.offer(s); if (o.price) { if (!(o.price > 0) || !o.run() || B.money !== 1000 - o.price || kept().money !== B.money) bad.push(['price', s.id]); } else o.run(); if (s.shirt && (B.shirt !== s.shirt || kept().shirt !== s.shirt)) bad.push(['shirt', s.id]);
     if (s.shirt) { m.shops.offer(s).run(); if (B.shirt) bad.push(['own shirt', s.id]); } else { B.money = o.price - 1; m.shops.offer(s).run(); if (B.money !== o.price - 1) bad.push(['too poor', s.id]); }
   }
-  if (new Set(B.shirts).size !== B.shirts.length) bad.push('a shirt twice'); Object.assign(B, JSON.parse(was)); P.keep(); return { shops: list.length, bad };
+  if (new Set(B.shirts).size !== B.shirts.length) bad.push('a shirt twice'); Object.assign(B, JSON.parse(was)); car.bag = !!B.bag; car.eating = 0; P.keep(); return { shops: list.length, bad };
+}
+// things to take along: what is bought at the known stalls, one bag at a time, who can be given it and who cannot
+export function gives() {
+  const m = inside(), P = m.pasada, B = P.book, S = m.shops, bad = [], was = JSON.stringify(B), kept = () => JSON.parse(localStorage.getItem('pasada')), of = id => shops().find(s => `${s.id}` === `${id}`);
+  for (const [id, dish, price] of [['s2', 'Budin', 45], [20700, 'Budin', 45], [20697, 'Suman', 20], [22105, 'Yema cake', 100], [37484, 'Pansit habhab', 30]]) {
+    const s = of(id); if (!s || s.dish !== dish || s.price !== price) { bad.push(['door', id, s?.dish, s?.price]); continue; } B.bag = car.bag = ''; car.eating = 0; B.money = price; const take = dish !== 'Pansit habhab'; if (take !== !!S.stall(s.x, s.z)) bad.push(['from the seat', id]); S.offer(s).run();
+    if (B.money || (take ? kept().bag !== dish || !car.bag || car.eating : B.bag || !car.eating)) bad.push(['bought', id]); if (take && (S.near(s.x, s.z, .5) === s || S.stall(s.x, s.z))) bad.push(['a second bag', id]); B.bag = car.bag = ''; B.money = price - 1; if (S.stall(s.x, s.z)) bad.push(['cannot pay', id]); S.offer(s).run(); if (B.bag || B.money !== price - 1) bad.push(['too poor', id]);
+  }
+  const one = (look, more) => ({ look: LOOKS.findIndex(l => l.id === look), kind: 'stand', still: true, told: 9, wait: 0, ...more }), no = (why, p) => { B.bag = 'Budin'; if (S.give(p)) bad.push(['gives to', why]); };
+  no('a boy', one('boy')); no('a girl', one('girl')); no('one without a thank-you', one('tee')); no('one who sits', one('polo', { stool: [0, 0] })); no('a seller', one('duster', { post: { seller: true } })); no('one with a bag', one('duster', { bag: true })); no('nobody', null);
+  const p = one('duster'), g = S.give(p); if (g?.text !== 'Give budin') bad.push(['offer', g?.text]); g?.run(); if (!p.bag || B.bag || car.bag || kept().bag || S.give(p)) bad.push('given');
+  Object.assign(B, JSON.parse(was)); car.bag = !!B.bag; car.eating = 0; P.keep(); return { bad };
 }
 export async function run(trips = 12, only) {       // only: the id of the one place every passenger shall ask for
   const m = inside(), P = m.pasada, out = { places: targets().length, fetched: [], done: [], bad: [] }, was = localStorage.getItem('pasada'); if (fare(0) !== 15 || fare(1000) !== 25 || tipFor(1) !== 20 || tipFor(.5) !== 10 || !ZONE.test('Angustias Zone II')) out.bad.push('fare');

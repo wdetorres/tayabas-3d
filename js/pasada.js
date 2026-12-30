@@ -15,7 +15,7 @@ export const stops = () => targets().filter(p => !SIGHTS.has(p.id));       // no
 export const PAINTS = [['Bare steel', null, 0], ['Red', '#a5161b', 150], ['Blue', '#174f9e', 150], ['Green', '#1d6e3c', 150], ['White', '#e6e4dc', 150], ['Orange', '#cf5a14', 200], ['Teal', '#127a7c', 200], ['Purple', '#5b3a86', 200], ['Black', '#17191d', 200], ['Gold', '#c08a1e', 0]];       // the last one is not for sale: it is for who knows every place by heart
 export const fare = L => 15 + 5 * Math.floor(L / 400), tipFor = smooth => Math.round(20 * smooth);       // play money
 
-let book; try { book = JSON.parse(localStorage.getItem('pasada')); } catch {} book = { stamps: {}, rides: 0, money: 0, shirts: [0], shirt: 0, known: {}, lost: 0, paints: [0], paint: 0, ...book };       // shirts: which of SHIRTS in js/shops.js are bought, shirt: the one that is worn
+let book; try { book = JSON.parse(localStorage.getItem('pasada')); } catch {} book = { stamps: {}, rides: 0, money: 0, shirts: [0], shirt: 0, known: {}, lost: 0, paints: [0], paint: 0, bag: '', ...book };       // shirts: which of SHIRTS in js/shops.js are bought, shirt: the one that is worn, bag: what is carried along from a stall
 book.money = Math.max(0, Math.floor(Number(book.money)) || 0); if (!Array.isArray(book.shirts)) book.shirts = [0]; if (!Array.isArray(book.paints)) book.paints = [0]; if (typeof book.known !== 'object' || !book.known) book.known = {}; if (!PAINTS[book.paint]) book.paint = 0; coat(PAINTS[book.paint][1]);       // whatever was kept
 let lesson = !book.rides;       // the first ride explains itself
 const keep = () => { try { localStorage.setItem('pasada', JSON.stringify(book)); } catch {} };
