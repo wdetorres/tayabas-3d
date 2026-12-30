@@ -5,6 +5,7 @@ const SMALL = /Intel.*(HD|UHD|GMA|Iris(?!.*Xe))|Intel\(R\) Graphics|Radeon(\(TM\
 const MIDDLE = /Iris.*Xe|Arc\(TM\) Graphics|Radeon(\(TM\))? \d\d\dM\b|GeForce (GTX )?(9[5-9]\d|10[2-5]\d)/i;
 export function tier({ want, gpu = '', touch, cores = 8, memory = 8, least = 0 }) {
   const asked = { full: 0, high: 0, med: 1, low: 2, light: 3 }[want]; if (asked !== undefined) return least > 2 && asked === 2 ? 3 : asked;
+  if (/GTX 980.*or similar/.test(gpu)) gpu = '';                // what Firefox calls every newer GeForce
   const guess = NONE.test(gpu) || touch && (memory <= 2 || OLD.test(gpu)) ? 3 : touch || cores < 6 || memory <= 2 || SMALL.test(gpu) ? 2 : MIDDLE.test(gpu) ? 1 : 0;
   return Math.max(guess, least);
 }

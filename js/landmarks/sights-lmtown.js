@@ -35,7 +35,7 @@ export function sight(name, at, parts, small = []) {
   // a light version makes the near one only where the viewer is, and lets go of it well behind: all of them together are 100 MB
   lod.update = cam => {
     const e = cam.matrixWorld.elements, d = hypot(e[12] - C[0], e[13] - C[1], e[14] - C[2]); if (d < 190) { gone = false; if (!queued) start(); }
-    else if (queued && d > 420) { if (lod.levels.length > 1) { const o = lod.levels[0].object; lod.levels.shift(); lod.levels[0].distance = 0; lod.remove(o); o.traverse(q => q.geometry?.dispose()); queued = false; } else gone = true; }
+    else if (queued && d > 420) { if (lod.levels.length > 1) { const o = lod.levels[0].object; lod.levels.shift(); lod.levels[0].distance = 0; lod.levels[0].object.visible = true; lod.remove(o); o.traverse(q => q.geometry?.dispose()); queued = false; } else gone = true; }
     THREE.LOD.prototype.update.call(lod, cam);
   };
   return lod;

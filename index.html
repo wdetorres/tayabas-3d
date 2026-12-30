@@ -314,9 +314,11 @@
     clearTimeout(stalled); if (!loader('bar')) return; loader('retry').hidden = true; loader('load-text').textContent = 'Loading ' + Math.round(share * 100) + '%'; loader('bar').firstElementChild.style.transform = 'scaleX(' + share + ')';
     stalled = setTimeout(() => { for (const id of ['load-text', 'say']) loader(id).textContent = 'The connection is slow. Wait a little, or try again.'; loader('retry').hidden = false; }, 20000);
   }
-  const OLD = 'This browser is too old for the 3D map. Update it, or open this page in Chrome or Safari on a newer phone or computer.';
-  function loadFailed(text = window.HTMLScriptElement?.supports?.('importmap') ? 'The 3D map did not load. Check your connection.' : OLD) { clearTimeout(stalled); came = -1; for (const id of ['load-text', 'say']) loader(id).textContent = text; loader('bar').hidden = true; loader('retry').hidden = false; }
-  loading(0); if (window.PerformanceObserver) new PerformanceObserver((l, o) => { if (came < 0) return o.disconnect(); const n = l.getEntries().filter(e => /\.js$/.test(e.name)).length; came += n; if (n) loading(.4 * Math.min(1, came / files)); }).observe({ type: 'resource', buffered: true });
+  const MAPS = HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'), OLD = 'This browser is too old for the 3D map. Update it, or open this page in Chrome or Safari on a newer phone or computer.';
+  function loadFailed(text = MAPS ? 'The 3D map did not load. Check your connection.' : OLD) { clearTimeout(stalled); came = -1; for (const id of ['load-text', 'say']) loader(id).textContent = text; loader('bar').hidden = true; loader('retry').hidden = false; }
+  // an old browser finds no three.js and says so only here; so does a file that breaks off half way. No newer grammar in this script, or the oldest cannot read it
+  addEventListener('error', e => { if (came >= 0 && (!e.filename || e.filename.indexOf(location.origin) === 0)) loadFailed(); });
+  loading(0); if (!MAPS) loadFailed(); else if (window.PerformanceObserver) new PerformanceObserver((l, o) => { if (came < 0) return o.disconnect(); const n = l.getEntries().filter(e => /\.js$/.test(e.name)).length; came += n; if (n) loading(.4 * Math.min(1, came / files)); }).observe({ type: 'resource', buffered: true });
 </script>
 <script type="module" src="js/main.js" onerror="loadFailed()"></script>
 <script>
