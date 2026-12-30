@@ -12,7 +12,7 @@ import { car, input, pad, buildCar, place, choose, rides, wear, mount, drive, vi
 import { PLACES } from './places.js';
 import { Q, AIR, makeRenderer, initLight, updateLight, day, bakeSky, skyBusy, lostContext, setAO, NOW, lampLight } from './light.js';
 import { initRain, updateRain } from './rain.js';
-import { people as folk, initPeople, updatePeople, placePeople, redrawPeople } from './people.js';
+import { people as folk, initPeople, updatePeople, placePeople, redrawPeople, beside as company, greet as turnTo } from './people.js';
 import { initTraffic, fillTraffic, clearTraffic, updateTraffic, wanted, nearest, agents } from './traffic.js';
 import { initVehicles, updateVehicles } from './vehicles.js';
 import { drawMasonry } from './masonry.js';
@@ -28,6 +28,8 @@ import { searcher } from './search.js';
 import { setupReport } from './report.js';
 import { setupPasada } from './pasada.js';
 import { setupShops } from './shops.js';
+import { LOOKS } from './figure.js';
+import { chat, voiceOf, warm as fetchVoice } from './talk.js';
 import { getOff, stroll, trail } from './walk.js';
 import { startSound, stopSound, updateSound, mute, tune } from './sound.js';
 
@@ -430,10 +432,10 @@ const pasada = setupPasada({ $, lead, stop, tip, show, closeAll, goal: () => goa
 const shops = setupShops({ pasada, wear });
 // the one button of the street: what one can do right here, or nothing
 let deal = null; const act = () => { if (!deal || $('act').hidden) return; deal.run(); offer(); }; $('act').onclick = () => { act(); canvas.focus({ preventScroll: true }); };
-const REACH = { shop: 2.6, ride: 2.4 }; let stood = 0;
+const REACH = { shop: 2.6, ride: 2.4, talk: 2.1 }, ALITAO = at(...PLACES.find(p => p.id === 'alitao').at); let stood = 0;
 function offer() {                                          // riding: get off, when it has stood for a moment. On foot: whatever is nearest, the shop or what was ridden here
   let to = null, least = 1; const put = (d, r, f) => { if (d / r < least) { least = d / r; to = f; } };
-  if (document.body.classList.contains('clean')) stood = 0; else if (car.foot) { const l = car.left, s = shops.near(car.x, car.z, REACH.shop); put(Math.max(0, Math.hypot(l.x - car.x, l.z - car.z) - l.size.half), REACH.ride, () => ({ text: 'Ride', run: () => { mount(); canvas.focus({ preventScroll: true }); } })); if (s) put(Math.hypot(s.x - car.x, s.z - car.z), REACH.shop, () => shops.offer(s)); }
+  if (document.body.classList.contains('clean')) stood = 0; else if (car.foot) { const l = car.left, s = shops.near(car.x, car.z, REACH.shop); put(Math.max(0, Math.hypot(l.x - car.x, l.z - car.z) - l.size.half), REACH.ride, () => ({ text: 'Ride', run: () => { mount(); canvas.focus({ preventScroll: true }); } })); if (s) put(Math.hypot(s.x - car.x, s.z - car.z), REACH.shop, () => shops.offer(s)); if (!to) { const p = company(car.x, car.z, REACH.talk); if (p) { const voice = voiceOf(LOOKS[p.look].id); fetchVoice(voice); to = () => ({ text: 'Talk', run: () => { turnTo(p, 5); pasada.say(chat(voice, Math.hypot(car.x - ALITAO[0], car.z - ALITAO[1]) < 90), 4); } }); } } }
   else if (Math.abs(car.speed) > .3 || ferry || parking || pasada.now?.is === 'ride') stood = 0; else if (++stood > 8) to = () => ({ text: 'Walk', run: () => { ride(false); if (!getOff()) return tip('No room to get off here.', 2.5); if (by === 'keys' && !thumbs.matches) tip('<kbd>Shift</kbd> to run.', 3); else tipTill = 0; } });
   if (document.body.classList.contains('foot') !== car.foot) { document.body.classList.toggle('foot', car.foot); for (const k in input) input[k] = 0; }
   deal = to && to(); const e = $('act'); if (e.hidden !== !deal) e.hidden = !deal; if (!deal) return;

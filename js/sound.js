@@ -83,7 +83,15 @@ export function updateSound(car, at, horn, dt) {
   if (at.bell < 700 && now > bellAt) { bellAt = now + 240; bell(at.bell); }
   S.voices.forEach((o, i) => { const c = at.others[i]; if (!c) return glide(o.g.gain, 0, .2); glide(o.g.gain, .34 / (1 + (c.d / 7) ** 1.6), .1); glide(o.pan.pan, clamp(c.side, -.9, .9), .1); glide(o.a.gain, c.small ? 1 : 0, .1); glide(o.b.gain, c.small ? 0 : 1, .1); glide(o.sa.playbackRate, .55 + c.v / 13, .15); glide(o.sb.playbackRate, .55 + c.v / 16, .15); });
 }
+// people speaking, one at a time: the file of a voice is fetched once somebody with that voice is near. Words that arrive too late are left out, they are on the screen
+const SAID = {}; let mouth = null, turn = 0;
+export const warm = voice => SAID[voice] ||= fetch(`data/voices/${voice}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new OfflineAudioContext(1, 1, RATE).decodeAudioData(b)).catch(() => { delete SAID[voice]; });
+const hush = () => { turn++; try { mouth?.stop(); } catch {} mouth = null; };
+export async function speak(voice, from, long) {
+  hush(); const mine = turn, t = performance.now(), b = await warm(voice); if (!b || !A || mine !== turn || performance.now() - t > 1200) return;
+  const s = mouth = A.createBufferSource(), g = gain(.95); s.buffer = b; s.connect(g); s.onended = () => g.disconnect(); s.start(0, from, long);
+}
 // browsers allow sound only after a click, so this is called from one
 export function startSound() { try { if (!A) buildSound(new AudioContext()); A.resume().catch(() => {}); } catch { A = null; } }
-export const stopSound = () => A?.suspend().catch(() => {});
+export const stopSound = () => { hush(); A?.suspend().catch(() => {}); };
 export const mute = (on = !muted) => { muted = on; if (A) glide(out.gain, on ? 0 : .7, .03); return muted; };

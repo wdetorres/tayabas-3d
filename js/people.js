@@ -116,6 +116,7 @@ function plan(p, car) {                                     // a few times a sec
 }
 const face = (p, h, dt) => { p.h += clamp(wrap(h - p.h) * 5, -3, 3) * dt; };
 function step(p, dt, car) {
+  if (p.told > 0) { p.v = Math.max(0, p.v - 5 * dt); if (!p.stool) face(p, Math.atan2(car.x - p.x, p.z - car.z), dt); if (p.v > .02) move(p, dt); if ((p.told -= dt) <= 0 && p.post && !p.stool) p.still = false; return; }      // spoken to; whoever belongs to a spot then turns back to it
   if (p.still) { p.v = Math.max(0, p.v - 3.5 * dt); if (p.mate && !p.moving) face(p, Math.atan2(p.mate.x - p.x, p.z - p.mate.z), dt); if (!p.stool && (p.v || p.sx || p.sz || p.ux || p.uz)) move(p, dt); return; }
   let gx, gz, want = V0 * p.pace;
   if (p.post) { const [hx, hz, hh] = p.home, d = Math.hypot(hx - p.x, hz - p.z); if (d < .12) { face(p, hh, dt); p.v = 0; if (Math.abs(wrap(hh - p.h)) < .1) { p.x = hx; p.z = hz; rest(p, p.post.pose, 1e9); if (p.post.stool) { p.stool = [hx, p.y, hz, hh]; kit(p); } } return; } gx = hx; gz = hz; want = Math.min(want, d * 2 + .15); }
@@ -185,6 +186,9 @@ function pose(p, dt, car, near) {
   const y = p.gy + p.tilt * p.went; p.y += (y - p.y) * (1 - Math.exp(-14 * dt)); bend(p.w, p.look, p.q, p.x - people.group.position.x, p.y + (p.air || 0) - people.group.position.y, p.z - people.group.position.z, p.h, size, p.girth, p.tilt * size, p.stool ? [p.stool[0] - people.group.position.x, p.stool[1] - people.group.position.y, p.stool[2] - people.group.position.z, p.stool[3]] : null, p.show, p.y - people.group.position.y);
 }
 
+// somebody within reach to talk to, and what they do then: they stop and turn to the player for so many seconds
+export const beside = (x, z, reach) => { let best = null; for (const p of people.list) { const d = Math.hypot(p.x - x, p.z - z); if (d < reach && p.show > .5 && !p.gone && !(p.alarm > 0) && !p.post?.seller) { reach = d; best = p; } } return best; };
+export function greet(p, s) { if (!p.still || !p.post && p.wait < s) rest(p, 'talk', s); else if (!p.stool) { turn(p); p.kind = 'talk'; kit(p); } p.told = s; }
 // people who belong to a spot, for vendors and waiting passengers: [{x, z, h, pose, look, stool, y}]; look is an index or id in LOOKS. Returns a function that takes them away again
 export function placePeople(list) {
   const all = list.map(q => ({ pose: 'stand', ...q, look: typeof q.look === 'string' ? LOOKS.findIndex(l => l.id === q.look) : q.look ?? Math.floor(hash(q.x * 10, q.z * 10) * LOOKS.length), p: null })); posts.push(...all); return () => { for (const q of all) if (q.p) leave(q.p); posts = posts.filter(q => !all.includes(q)); };

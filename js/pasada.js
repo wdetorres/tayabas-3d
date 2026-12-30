@@ -5,14 +5,12 @@ import { PLACES } from './places.js';
 import { findWay } from './nav.js';
 import { placePeople, rider } from './people.js';
 import { at } from './city.js';
+import { tell, fareVoice, warm } from './talk.js';
 
 export const ZONE = /^(Angeles|Angustias|San Diego|San Isidro|San Roque) Zone/;       // the poblacion: passengers wait only here
 const inTown = (x, z) => ZONE.test(W.barangays[barangayAt(x, z) - 1]?.name || ''), any = a => a[Math.floor(Math.random() * a.length)], far = (x, z) => Math.hypot(x - car.x, z - car.z);
 export const targets = () => PLACES.filter(p => { const [x, z] = at(...p.at); return Math.hypot(x, z) < 760; });       // the poblacion and the barangays right beside it, where the map is surveyed
 const SIGHTS = new Set(['sumilang', 'sunyat', 'sanagustin', 'court', 'baawin', 'ubli', 'mortuario', 'mallari']), stops = () => targets().filter(p => !SIGHTS.has(p.id));       // nobody in town asks for a ruin or a hidden bridge: these are only on the map
-// what people of the town call a place
-const CALLS = { market: 'palengke', cityhall: 'bagong munisipyo', oldhall: 'lumang munisipyo', basilica: 'simbahan', casa: 'Casa', ermita: 'Ermita', santuario: 'Santuario', alitao: 'Alitao', esplanade: 'esplanade', taaw: 'Taaw', dizon: 'Dizon', tagpo: 'Tagpo', primark: 'Primark', luispalad: 'Luis Palad', eastcentral: 'East Central', westcentral1: 'West Central', colegio: 'Colegio', bdo: 'BDO', pttcorner: '7-Eleven', firestation: 'fire station', glorietta: 'glorietta' }, OPEN = new Set(['callebudin', 'esplanade', 'rizal', 'glorietta', 'market', 'taaw', 'alitao']);
-const ask = p => { const c = CALLS[p.id] || p.short; return any([`Sa ${c} po.`, `Pahatid po sa ${c}.`, `Hanggang sa ${c} lang po.`, ...OPEN.has(p.id) ? [] : [`Sa tapat po ng ${c}.`]]); };
 export const fare = L => 15 + 5 * Math.floor(L / 400), tipFor = smooth => Math.round(20 * smooth);       // play money
 
 let book; try { book = JSON.parse(localStorage.getItem('pasada')); } catch {} book = { stamps: {}, rides: 0, money: 0, shirts: [0], shirt: 0, ...book };       // shirts: which of SHIRTS in js/shops.js are bought, shirt: the one that is worn
@@ -38,17 +36,17 @@ export function setupPasada(g) {
   function fetch() {
     hush(); const c = corner(320) || corner(1100); if (!c) { g.tip('Drive into the town: passengers wait there.', 5); now = { is: 'fetch', c: null, wait: 4 }; return g.lead(null); }
     const all = stops().map(p => { const [x, z] = at(...p.at), s = g.stop(x, z, p), w = s && Math.hypot(s.x - c.x, s.z - c.z) > 150 && !recent.includes(p.id) && findWay(c.x, c.z, s.x, s.z); return w && w.L < 1900 && { p, s, L: w.L }; }).filter(Boolean), fresh = all.filter(q => !book.stamps[q.p.id]), q = any(fresh.length && Math.random() < .8 ? fresh : all);
-    const local = q.p.group[0] === 'Daily life' || Math.random() < .5; off(); away = placePeople([{ x: c.X, z: c.Z, h: c.h, look: any(local ? ['tee', 'polo', 'duster', 'skirt', 'girl', 'cap'] : ['jeans', 'long', 'capri', 'bob']), pose: 'phone' }]); now = { is: 'fetch', c, ...q, local };
+    const look = any(['tee', 'polo', 'duster', 'cap', 'jeans', 'long', 'capri', 'bob']), who = fareVoice(look); warm(who); off(); away = placePeople([{ x: c.X, z: c.Z, h: c.h, look, pose: 'phone' }]); now = { is: 'fetch', c, ...q, look, who };
     g.lead({ x: c.X, z: c.Z, name: 'Passenger', quiet: true, up: 2.1 });
   }
   function board() {
-    const { p, L, local } = now; off(); rider(local ? 'polo' : 'long'); recent = [p.id, ...recent].slice(0, 5); Object.assign(now, { is: 'ride', hits: 0, rough: 0 }); guide(); g.turn(); say(ask(p), 6);
+    const { p, look, who } = now; off(); rider(look); recent = [p.id, ...recent].slice(0, 5); Object.assign(now, { is: 'ride', hits: 0, rough: 0 }); guide(); g.turn(); say(tell(who, 'to:' + p.id) || `Sa ${p.short} po.`, 6);
   }
   function guide() { const [x, z] = at(...now.p.at); g.lead({ x, z, look: now.p, name: now.p.short, quiet: true }); }
   function pay() {
     const { p, L, hits, rough } = now, smooth = clamp(1 - hits * .25 - rough * .2, 0, 1), f = fare(L), t = tipFor(smooth); rider(null); g.lead(null); book.stamps[p.id] = (book.stamps[p.id] || 0) + 1; book.rides++; book.money += f + t; keep();
-    const s = Math.sin(car.h), c = -Math.cos(car.h); for (const e of [1.9, -1.9]) { const x = car.x - c * e, z = car.z + s * e; if (wall(x, z).d < .4) continue; const [a, b] = at(...p.at); off(); away = placePeople([{ x, z, h: Math.atan2(a - x, z - b), look: now.local ? 'polo' : 'long' }]); break; }      // gets out and looks at the place
-    now = { is: 'paid', x: car.x, z: car.z }; purse(); g.face(...at(...p.at)); say(p.short, 6, `+₱${f + t}`); el.classList.add('paid');
+    const s = Math.sin(car.h), c = -Math.cos(car.h); for (const e of [1.9, -1.9]) { const x = car.x - c * e, z = car.z + s * e; if (wall(x, z).d < .4) continue; const [a, b] = at(...p.at); off(); away = placePeople([{ x, z, h: Math.atan2(a - x, z - b), look: now.look }]); break; }      // gets out and looks at the place
+    const bye = tell(now.who, 'bye'); now = { is: 'paid', x: car.x, z: car.z }; purse(); g.face(...at(...p.at)); say(bye, 6, `+₱${f + t}`); el.classList.add('paid');
   }
   const spend = n => { if (book.money < n) { purse(); return false; } book.money -= n; keep(); purse(); return true; };
   function step(dt) {                                        // once per frame while driving
@@ -56,8 +54,8 @@ export function setupPasada(g) {
     if (now.is === 'fetch') {
       if (!now.c) { if ((now.wait -= dt) < 0) fetch(); return; } const d = far(now.c.X, now.c.Z); if (d < 9 && v < .7) return board(); if (d > 40 && !g.goal()) g.lead({ x: now.c.X, z: now.c.Z, name: 'Passenger', quiet: true, up: 2.1 });
     } else if (now.is === 'ride') {
-      if (car.bump > .25 && !now.hit) { now.hits++; say(any(['Dahan-dahan po!', 'Aray! Ingat po.']), 3); } now.hit = car.bump > .12; if (car.scrape > .05) now.rough += dt;
-      const [x, z] = at(...now.p.at), d = Math.min(far(now.s.x, now.s.z), far(x, z) - clamp(now.p.d * .15, 6, 22)), near = d < 16; if (near && !now.near) say('Para po!', 5); now.near = near || now.near && d < 24; if (near && v < .7) return pay();
+      if (car.bump > .25 && !now.hit) { now.hits++; say(tell(now.who, 'bump'), 3); } now.hit = car.bump > .12; if (car.scrape > .05) now.rough += dt;
+      const [x, z] = at(...now.p.at), d = Math.min(far(now.s.x, now.s.z), far(x, z) - clamp(now.p.d * .15, 6, 22)), near = d < 16; if (near && !now.near) say(tell(now.who, 'para'), 5); now.near = near || now.near && d < 24; if (near && v < .7) return pay();
       if (!g.goal() && d > 45) guide();
     } else if (far(now.x, now.z) > 12) fetch();
   }
