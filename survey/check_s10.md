@@ -11,10 +11,10 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 
 | Area | Streets | Kilometres | Compared | Satellite only | Open | Looked at twice |
 |---|---|---|---|---|---|---|
-| Poblacion | 102 | 12.2 | 80 | 10 | 12 | 0 |
-| Muntimbayan up to the city hall | 55 | 6.7 | 31 | 21 | 3 | 0 |
+| Poblacion | 102 | 12.2 | 80 | 10 | 12 | 1 |
+| Muntimbayan up to the city hall | 55 | 6.7 | 34 | 21 | 0 | 0 |
 | Mateuna | 118 | 17.1 | 9 | 0 | 109 | 0 |
-| TCHI area | 29 | 4.9 | 1 | 0 | 28 | 0 |
+| TCHI area | 29 | 4.9 | 14 | 15 | 0 | 12 |
 | Other Pasada route stretches | 22 | 2.1 | 17 | 1 | 4 | 0 |
 
 ## Poblacion
@@ -31,7 +31,7 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 | Luis Palad Street (62) | 278,227 to 383,70 | 190 | 22 | May, Jun 2024 | nothing | matches |
 | no name (54) | -95,8 to -95,8 | 38 | 21 | May, Jun 2024 | nothing on the houses | matches; see landmarks |
 | C. M. Recto Street (1349) | 222,185 to 278,227 | 70 | 21 | May 2024 | nothing big; 22458 has a slat fence and a board gate, ours an open lot with an iron fence | matches, fence left |
-| C. M. Recto Street (1500) | 535,463 to 278,227 | 351 | 21 | May 2024 | nothing big; 22458 has a slat fence and a board gate, ours an open lot with an iron fence | matches, fence left |
+| C. M. Recto Street (1500) | 535,463 to 278,227 | 351 | 21 | May 2024 | filling-station canopy, brick restaurant, white shop house and yellow apartments missing; long building at the south end too colourful; two sheds where there are trees; three-storey building drawn too low | fixed (t10m, t10n); looked at again |
 | C. M. Recto Street (61) | 43,42 to 222,185 | 228 | 20 | May 2024 | nothing big; 22458 has a slat fence and a board gate, ours an open lot with an iron fence | matches, fence left |
 | Apolinario dela Cruz Street (1607) | -11,54 to 14,75 | 32 | 18 | May, Jun 2024 | 18119 one storey too many and beige, really grey | fixed (t10b) |
 | M. Ponce Street (111) | 14,75 to 43,42 | 44 | 16 | May 2024 | 22312 fence black, really yellow with brown panels | fixed (t10b) |
@@ -156,15 +156,15 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 | no name (1485) | -587,821 to -642,778 | 70 | 0 | Jun 2024 | only the mouth can be seen, right | ok |
 | Tayabas Bypass Road (1497) | -306,957 to -552,770 | 308 | 0 | May 2024 | row of shops and the open eatery missing | fixed (t10j) |
 | no name (1499) | -392,993 to -360,919 | 81 | 0 | May 2024 | row of shops and the open eatery missing | fixed (t10j) |
-| no name (2138) | -567,762 to -552,770 | 25 | 0 |  |  | not compared yet |
-| no name (2139) | -552,770 to -561,756 | 22 | 0 |  |  | not compared yet |
+| no name (2138) | -567,762 to -552,770 | 25 | 0 | May and Jun 2024 | filling station and corner sheds missing | fixed (t10f, t10h) |
+| no name (2139) | -552,770 to -561,756 | 22 | 0 | May and Jun 2024 | filling station and corner sheds missing | fixed (t10f, t10h) |
 | no name (2211) | -901,627 to -816,576 | 109 | 0 | May 2024 | generic houses, yellow store and green roofed house missing | fixed (t10i) |
 | no name (2422) | -816,576 to -515,666 | 360 | 0 | May 2024 | generic houses, yellow store and green roofed house missing | fixed (t10i) |
 | no name (2533) | -865,712 to -840,684 | 127 | 0 | satellite | seven houses on the lawn of the memorial park that do not exist | satellite only, fixed (t10i) |
 | no name (2534) | -819,754 to -620,895 | 245 | 0 | satellite | seven houses on the lawn of the memorial park that do not exist | satellite only, fixed (t10i) |
 | Tayabas Bypass Road (2554) | -561,756 to -695,662 | 163 | 0 | May 2024 | filling station at the roundabout missing, a small house on its open lot | fixed (t10h, t10i) |
 | Tayabas Bypass Road (2555) | -695,662 to -567,762 | 163 | 0 | May 2024 | filling station at the roundabout missing, a small house on its open lot | fixed (t10h, t10i) |
-| no name (2558) | -561,756 to -567,762 | 9 | 0 |  |  | not compared yet |
+| no name (2558) | -561,756 to -567,762 | 9 | 0 | May and Jun 2024 | filling station and corner sheds missing | fixed (t10f, t10h) |
 | Calumpang-Tayabas Road (2589) | -392,410 to -380,390 | 23 | 0 | Jun 2024 | shops and houses beside the road missing or generic; walls and trees missing | fixed (t10f) |
 | Puentecito de Ubli (2590) | -380,390 to -376,382 | 9 | 0 | Jun 2024 | shops and houses beside the road missing or generic; walls and trees missing | fixed (t10f) |
 | Calumpang-Tayabas Road (2591) | -775,1310 to -694,1080 | 244 | 0 | Jun 2024 | green house of two storeys, red fence and huts drawn as plain houses | fixed (t10h) |
@@ -311,35 +311,35 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 
 | Street (way) | Ends | Metres | Use | Street View | Wrong | Status |
 |---|---|---|---|---|---|---|
-| no name (998) | 843,999 to 891,958 | 66 | 0 |  |  | not compared yet |
-| no name (1002) | 891,1020 to 922,989 | 44 | 0 |  |  | not compared yet |
-| no name (1003) | 865,1009 to 906,972 | 56 | 0 |  |  | not compared yet |
-| Jasmin Street (1008) | 512,705 to 613,809 | 145 | 0 |  |  | not compared yet |
-| no name (1013) | 526,666 to 499,744 | 82 | 0 |  |  | not compared yet |
-| no name (1016) | 450,467 to 428,499 | 42 | 0 |  |  | not compared yet |
-| no name (1019) | 586,836 to 788,981 | 249 | 0 |  |  | not compared yet |
-| no name (1020) | 891,958 to 947,1021 | 85 | 0 |  |  | not compared yet |
-| no name (1021) | 828,992 to 994,987 | 198 | 0 |  |  | not compared yet |
-| Ilang-ilang Street (1022) | 617,545 to 514,651 | 150 | 0 |  |  | not compared yet |
-| no name (1023) | 788,981 to 927,890 | 167 | 0 |  |  | not compared yet |
-| Gumamela Street (1026) | 826,788 to 688,917 | 189 | 0 |  |  | not compared yet |
-| Sampaga Nangka Street (1027) | 814,968 to 514,651 | 436 | 0 |  |  | not compared yet |
-| Rosal Street (1028) | 428,499 to 846,946 | 612 | 0 |  |  | not compared yet |
-| Sampaguita Street (1029) | 450,467 to 878,924 | 628 | 0 |  |  | not compared yet |
-| Waling-waling Street (1030) | 743,685 to 586,836 | 217 | 0 |  |  | not compared yet |
-| no name (1032) | 499,744 to 586,836 | 153 | 0 |  |  | not compared yet |
-| no name (1175) | 1192,1172 to 1165,1193 | 34 | 0 |  |  | not compared yet |
-| no name (1176) | 1065,1186 to 1193,1221 | 176 | 0 |  |  | not compared yet |
-| no name (1177) | 1116,1238 to 1193,1221 | 85 | 0 |  |  | not compared yet |
-| no name (1178) | 982,996 to 1004,1111 | 167 | 0 |  |  | not compared yet |
-| no name (1211) | 1004,1111 to 1116,1238 | 169 | 0 |  |  | not compared yet |
-| C. M. Recto Street (1500) | 1215,1201 to 572,502 | 496 | 0 | May 2024 | nothing big; 22458 has a slat fence and a board gate, ours an open lot with an iron fence | matches, fence left |
-| no name (1669) | 1053,1069 to 1096,1109 | 59 | 0 |  |  | not compared yet |
-| no name (1676) | 430,542 to 407,554 | 25 | 0 |  |  | not compared yet |
-| no name (2201) | 448,527 to 430,542 | 23 | 0 |  |  | not compared yet |
-| no name (2439) | 958,947 to 978,947 | 30 | 0 |  |  | not compared yet |
-| no name (2557) | 752,697 to 772,725 | 68 | 0 |  |  | not compared yet |
-| no name (2731) | 1012,1027 to 985,1055 | 39 | 0 |  |  | not compared yet |
+| no name (998) | 843,999 to 891,958 | 66 | 0 | - | houses not described, roof colours from above | satellite only, fixed (t10l, t10n) |
+| no name (1002) | 891,1020 to 922,989 | 44 | 0 | - | houses not described, roof colours from above | satellite only, fixed (t10l, t10n) |
+| no name (1003) | 865,1009 to 906,972 | 56 | 0 | - | houses not described, roof colours from above | satellite only, fixed (t10l, t10n) |
+| Jasmin Street (1008) | 512,705 to 613,809 | 145 | 0 | May 2024 | yellow three-storey building and low white houses not described; two houses in the court's yard | fixed (t10m, t10n); looked at again |
+| no name (1013) | 526,666 to 499,744 | 82 | 0 | - | row along the river missing | satellite only, fixed (t10n) |
+| no name (1016) | 450,467 to 428,499 | 42 | 0 | May 2024 | back rows not described | fixed (t10n) |
+| no name (1019) | 586,836 to 788,981 | 249 | 0 | May 2024 | houses along the street not described | fixed (t10l); looked at again |
+| no name (1020) | 891,958 to 947,1021 | 85 | 0 | - | houses not described, roof colours from above | satellite only, fixed (t10l, t10n) |
+| no name (1021) | 828,992 to 994,987 | 198 | 0 | - | houses not described, roof colours from above | satellite only, fixed (t10l, t10n); looked at again |
+| Ilang-ilang Street (1022) | 617,545 to 514,651 | 150 | 0 | May 2024 | back rows not described | fixed (t10n) |
+| no name (1023) | 788,981 to 927,890 | 167 | 0 | May 2024 | houses not described; orange two-storey building missing | fixed (t10l); looked at again |
+| Gumamela Street (1026) | 826,788 to 688,917 | 189 | 0 | May 2024 | many houses not described, some missing | fixed (t10k); looked at again |
+| Sampaga Nangka Street (1027) | 814,968 to 514,651 | 436 | 0 | May 2024 | many houses not described, some missing | fixed (t10k); looked at again |
+| Rosal Street (1028) | 428,499 to 846,946 | 612 | 0 | May 2024 | many houses not described, some missing | fixed (t10k); looked at again |
+| Sampaguita Street (1029) | 450,467 to 878,924 | 628 | 0 | May 2024 | many houses not described, some missing | fixed (t10k); looked at again |
+| Waling-waling Street (1030) | 743,685 to 586,836 | 217 | 0 | May 2024 | many houses not described, some missing | fixed (t10k); looked at again |
+| no name (1032) | 499,744 to 586,836 | 153 | 0 | - | row along the river missing | satellite only, fixed (t10n); looked at again |
+| no name (1175) | 1192,1172 to 1165,1193 | 34 | 0 | - | dense small houses not described; roof colours mixed as seen from above, not house by house | satellite only, plain houses (t10n) |
+| no name (1176) | 1065,1186 to 1193,1221 | 176 | 0 | - | dense small houses not described; roof colours mixed as seen from above, not house by house | satellite only, plain houses (t10n) |
+| no name (1177) | 1116,1238 to 1193,1221 | 85 | 0 | - | dense small houses not described; roof colours mixed as seen from above, not house by house | satellite only, plain houses (t10n) |
+| no name (1178) | 982,996 to 1004,1111 | 167 | 0 | - | dense small houses not described; roof colours mixed as seen from above, not house by house | satellite only, plain houses (t10n) |
+| no name (1211) | 1004,1111 to 1116,1238 | 169 | 0 | - | dense small houses not described; roof colours mixed as seen from above, not house by house | satellite only, plain houses (t10n); looked at again |
+| C. M. Recto Street (1500) | 1215,1201 to 572,502 | 496 | 0 | May 2024 | filling-station canopy, brick restaurant, white shop house and yellow apartments missing; long building at the south end too colourful; two sheds where there are trees; three-storey building drawn too low | fixed (t10m, t10n); looked at again |
+| no name (1669) | 1053,1069 to 1096,1109 | 59 | 0 | - | dense small houses not described; roof colours mixed as seen from above, not house by house | satellite only, plain houses (t10n) |
+| no name (1676) | 430,542 to 407,554 | 25 | 0 | May 2024 | pink garage and stone corner right; houses behind not described | fixed (t10n) |
+| no name (2201) | 448,527 to 430,542 | 23 | 0 | May 2024 | pink garage and stone corner right; houses behind not described | fixed (t10n) |
+| no name (2439) | 958,947 to 978,947 | 30 | 0 | - | dense small houses not described; roof colours mixed as seen from above, not house by house | satellite only, plain houses (t10n) |
+| no name (2557) | 752,697 to 772,725 | 68 | 0 | May 2024 | nothing obvious | ok |
+| no name (2731) | 1012,1027 to 985,1055 | 39 | 0 | - | dense small houses not described; roof colours mixed as seen from above, not house by house | satellite only, plain houses (t10n) |
 
 ## Other Pasada route stretches
 

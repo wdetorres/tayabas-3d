@@ -1705,23 +1705,23 @@
  "footprints": [
   {
    "where": "added in fixes_t10h",
-   "what": "canopy of the filling station",
+   "what": "canopy of a filling station",
    "poly": [
     [
-     -478.69,
-     796.27
+     -478.07,
+     795.48
     ],
     [
-     -492.08,
-     785.8
+     -491.47,
+     785.01
     ],
     [
-     -485.31,
-     777.13
+     -485.93,
+     777.92
     ],
     [
-     -471.92,
-     787.6
+     -472.53,
+     788.39
     ]
    ],
    "record": {
@@ -1729,33 +1729,31 @@
     "date": "2024-06",
     "floors": 1,
     "lower": {
-     "mat": "plaster",
-     "color": "#c8202a"
+     "mat": "concrete",
+     "color": "#b9b2a6"
     },
     "part": {
      "at": "f2",
      "h": [
-      5
+      0.15
      ],
      "m": [
-      "plaster #c8202a"
+      "concrete #b9b2a6"
      ],
      "t": "#c8202a",
-     "roof": "parapet #d8d6d0",
+     "roof": "deck #c8202a shade y4.4 #c8202a",
      "age": 0.55,
-     "k": "open",
+     "k": "wall",
      "w": {
       "f": [
-       "open 1 99 0 4.3 d1000; band 0 100 4.4 4.9 #f0c020"
+       ""
       ]
-     },
-     "par": 0.1,
-     "base": 0.1
+     }
     },
     "wide": 17,
     "roof": {
-     "form": "parapet",
-     "color": "#d8d6d0",
+     "form": "deck",
+     "color": "#c8202a",
      "mat": "sheet"
     }
    }
