@@ -1,4 +1,4 @@
-// Pasada: fetch a passenger, bring them where they ask, get the fare, a tip for a smooth ride and a stamp of the place. No clock, no accounts: what is earned stays in this browser. Nothing to press: stop beside the passenger, follow the way, stop at the place, and the next one waits.
+// Pasada: fetch a passenger, bring them where they ask, get the fare, a tip for a smooth ride and a stamp of the place. No clock, no accounts: what is earned stays in this browser. Nothing to press: the first passenger is shown the way to, and gets in when one stops. After that people just wait here and there, and one gives a ride or does not.
 import { W, wall, surface, street, nearestRoad, barangayAt, clamp } from './world.js';
 import { car } from './drive.js';
 import { PLACES } from './places.js';
@@ -30,21 +30,21 @@ function corner(least, reach, ahead, bends = 99) {
   }
 }
 
-// g: what the game needs of main.js: $, lead(goal), stop(x, z, look), tip(text, seconds), show(dialog), closeAll(), goal(), face(x, z), place(p) for its card on the map, turn() to face the way begin() to go down to the street, press(k) to light up a control, idle() when no tip is on the screen, ahead() to look forward again and keys() for the names of go and stop
+// g: what the game needs of main.js: $, lead(goal), stop(x, z, look), tip(text, seconds), show(dialog), closeAll(), goal(), face(x, z), place(p) for its card on the map, turn() to face the way begin() to go down to the street, press(k) to light up a control, idle() when no tip is on the screen, flag(c) for a mark over who waits, ahead() to look forward again and keys() for the names of go and stop
 export function setupPasada(g) {
   const { $ } = g, el = $('fare'); let now = null, recent = [], away = null;      // now: { is: 'fetch' | 'ride' | 'paid', ... }
   let left = 0; const hush = () => { el.hidden = true; el.classList.remove('paid'); }, say = (words, s, note = '') => { hush(); $('fare-say').textContent = words; $('fare-note').textContent = note; el.hidden = false; left = s; };      // one line, and for how many seconds
   let gone = 0; const purse = () => { $('money').textContent = `₱${book.money}`; $('money').classList.add('on'); clearTimeout(gone); gone = setTimeout(() => $('money').classList.remove('on'), 5000); };
   const off = () => { away?.(); away = null; };
-  let told = '', loose = false; const coach = (k, text, key = '') => { if (!lesson || told === k && !g.idle()) return; told = k; g.tip(text, 60); g.press(key); };      // loose: nobody asked for Pasada, so driving on is an answer too
-  function fetch() {
-    hush(); told = ''; const c = lesson && corner(26, 60, true, 0) || corner(35, 120, true, 1) || corner(30, 150, true) || corner(30, 150) || corner(30, 220) || corner(30, 450) || corner(30, 2200); if (!c) { g.tip('Drive into the town: passengers wait there.', 5); now = { is: 'fetch', c: null, wait: 4 }; return g.lead(null); }
+  let told = ''; const coach = (k, text, key = '') => { if (!lesson || told === k && !g.idle()) return; told = k; g.tip(text, 60); g.press(key); };
+  function fetch(led) {                                       // led: the way to the passenger is shown; otherwise somebody waits near and that is all
+    hush(); told = ''; const c = lesson && corner(26, 60, true, 0) || corner(35, 120, true, 1) || corner(30, 150, true) || corner(30, 150) || corner(30, 220) || corner(30, 450) || corner(30, 2200); if (!c) { if (led) g.tip('Drive into the town: passengers wait there.', 5); now = { is: 'fetch', led, c: null, wait: led ? 4 : 10 }; return g.lead(null); }
     const all = stops().map(p => { const [x, z] = at(...p.at), s = g.stop(x, z, p), w = s && Math.hypot(s.x - c.x, s.z - c.z) > 150 && !recent.includes(p.id) && findWay(c.x, c.z, s.x, s.z); return w && w.L < 1900 && { p, s, L: w.L }; }).filter(Boolean), short = all.filter(q => q.L < 700), fresh = lesson && short.length ? short : all.filter(q => !book.stamps[q.p.id]), q = any(fresh.length && Math.random() < .8 ? fresh : all);
-    const look = any(['tee', 'polo', 'duster', 'cap', 'jeans', 'long', 'capri', 'bob']), who = fareVoice(look); warm(who); off(); away = placePeople([{ x: c.X, z: c.Z, h: c.h, look, voice: who, pose: 'phone' }]); now = { is: 'fetch', c, ...q, look, who };
-    g.lead({ x: c.X, z: c.Z, name: 'Passenger', quiet: true, up: 2.1 });
+    const look = any(['tee', 'polo', 'duster', 'cap', 'jeans', 'long', 'capri', 'bob']), who = fareVoice(look); warm(who); off(); away = placePeople([{ x: c.X, z: c.Z, h: c.h, look, voice: who, pose: 'phone' }]); now = { is: 'fetch', led, c, ...q, look, who };
+    if (led) g.lead({ x: c.X, z: c.Z, name: 'Passenger', quiet: true, up: 2.1 }); else { g.lead(null); g.flag(c); }
   }
   function board() {
-    const { p, look, who } = now; off(); rider(look); recent = [p.id, ...recent].slice(0, 5); g.press(''); g.tip('', 0); Object.assign(now, { is: 'ride', near: false, hit: true, hits: 0, rough: 0 }); guide(); g.turn(); say(tell(who, 'to:' + p.id) || `Sa ${p.short} po.`, 6);
+    const { p, look, who } = now; off(); g.flag(null); rider(look); recent = [p.id, ...recent].slice(0, 5); g.press(''); g.tip('', 0); Object.assign(now, { is: 'ride', near: false, still: 0, hit: true, hits: 0, rough: 0 }); guide(); g.turn(); say(tell(who, 'to:' + p.id) || `Sa ${p.short} po.`, 6);
   }
   function guide() { const [x, z] = at(...now.p.at); g.lead({ x, z, look: now.p, name: now.p.short, quiet: true }); }
   function pay() {
@@ -55,21 +55,22 @@ export function setupPasada(g) {
   const spend = n => { if (book.money < n) { purse(); return false; } book.money -= n; keep(); purse(); return true; };
   function step(dt) {                                        // once per frame while driving
     const v = Math.abs(car.speed); if (left > 0 && (left -= dt) <= 0) { hush(); if (now?.is === 'paid') return next(); } if (!now) return;
-    if (car.foot && now.is !== 'paid') { if (loose && now.c && now.is === 'fetch' && far(now.c.X, now.c.Z) > now.c.L + 60) leave(); return; }
+    if (car.foot && now.is !== 'paid') { if (now.led && now.c && now.is === 'fetch' && far(now.c.X, now.c.Z) > now.c.L + 60) leave(); return; }
     if (now.is === 'fetch') {
-      if (!now.c) { if ((now.wait -= dt) < 0) fetch(); return; } const d = far(now.c.X, now.c.Z), [go, stop] = g.keys(); now.near = d < 14; now.still = d < 15 && v < 1.2 && car.bump < .12 ? (now.still || 0) + dt : 0; if (now.still > .4) return board();      // stopped, not run into something
-      if (d > now.c.L + 60) { return loose ? leave() : fetch(); }
+      if (!now.c) { if ((now.wait -= dt) < 0) fetch(now.led); return; } const d = far(now.c.X, now.c.Z), [go, stop] = g.keys(); now.still = d < (now.led ? 15 : 9) && v < 1.2 && car.bump < .12 ? (now.still || 0) + dt : 0; if (now.led && now.still > .4) return board();      // stopped, not run into something
+      if (d > now.c.L + 60) return now.led && lesson ? leave() : fetch(now.led); if (!now.led) return;
       if (d < 14) coach('stop', `Somebody needs a ride. ${stop} to stop.`, 'down'); else if (v > 2 || told && told !== 'go') coach('way', 'Follow the line to the <b>passenger</b>.'); else coach('go', `Hold ${go} to go.`, 'up'); if (d > 40 && !g.goal()) g.lead({ x: now.c.X, z: now.c.Z, name: 'Passenger', quiet: true, up: 2.1 });
     } else if (now.is === 'ride') {
       if (car.bump > .25 && !now.hit) { now.hits++; say(tell(now.who, 'bump'), 3); } now.hit = car.bump > .12; if (car.scrape > .05) now.rough += dt;
-      const [x, z] = at(...now.p.at), d = Math.min(far(now.s.x, now.s.z), far(x, z) - clamp(now.p.d * .15, 6, 22)), near = d < 16; if (near && !now.near) say(tell(now.who, 'para'), 5); now.near = near || now.near && d < 24; if (near && v < 1.2) return pay(); if (near) coach('there', `Stop here. ${g.keys()[1]} to stop.`, 'down'); else if (left <= 0) coach('take', `Going to <b>${now.p.short}</b>. Follow the line.`);
+      const [x, z] = at(...now.p.at), d = Math.min(far(now.s.x, now.s.z), far(x, z) - clamp(now.p.d * .15, 6, 22)), near = d < 22; if (near && !now.near) { say(tell(now.who, 'para'), 5); if (lesson) g.press('down'); } now.near = near || now.near && d < 30; now.still = near && v < 1.2 && car.bump < .12 ? now.still + dt : 0; if (now.still > .4) return pay(); if (!now.near && left <= 0) coach('take', `Going to <b>${now.p.short}</b>. Follow the line.`);
       if (!g.goal() && d > 45) guide();
     } else if (far(now.x, now.z) > 12) next();
   }
-  const leave = () => { end(); g.tip('Just look around. <b>Pasada</b> is in the menu.', 6); };
-  function next() { const first = now.first; fetch(); g.ahead(); if (first) g.tip('That is <b>pasada</b>: rides for a fare. Take the next one, or just look around.', 9); }
-  function start(free) { if (now) end(); loose = free === true; g.begin(); g.tip('Stop beside the <b>passenger</b>.', 5); fetch(); if (book.money) purse(); g.turn(); }
-  function end() { if (!now) return; now = null; off(); rider(null); hush(); g.tip('', 0); g.press(''); g.lead(null); $('money').classList.remove('on'); }
+  const leave = () => { g.press(''); fetch(false); g.tip('Just look around. Passengers wait here and there.', 6); };
+  function next() { const first = now.first; fetch(false); g.ahead(); if (first) g.tip('That is <b>pasada</b>: rides for a fare. Give another any time, or just look around.', 9); }
+  function start(free) { const led = lesson || free !== true; if (now) end(); g.begin(); if (led) g.tip('Stop beside the <b>passenger</b>.', 5); fetch(led); if (book.money) purse(); g.turn(); }
+  function end() { if (!now) return; now = null; off(); g.flag(null); rider(null); hush(); g.tip('', 0); g.press(''); g.lead(null); $('money').classList.remove('on'); }
+  const busy = () => !!now && (now.is !== 'fetch' || now.led);       // somebody rides or is being fetched; not when people only wait around
   // the places as small pictures, the visited ones first; data/visited.jpg holds them in the order of targets(), see tools/placepics.js
   const tally = () => { const all = stops(); return [all.filter(p => book.stamps[p.id]).length, all.length]; };
   function pictures(to) {
@@ -78,7 +79,7 @@ export function setupPasada(g) {
   }
   function open() {
     g.closeAll(); const [have, all] = tally(); $('book-sum').textContent = `${have} of ${all} visited`; pictures($('book-list'));
-    $('book-go').textContent = now ? 'End Pasada' : 'Start Pasada'; $('book-go').className = now ? '' : 'go'; $('book-go').onclick = () => { g.closeAll(); now ? end() : start(); }; g.show('book');
+    const on = busy(); $('book-go').textContent = on ? 'End Pasada' : 'Start Pasada'; $('book-go').className = on ? '' : 'go'; $('book-go').onclick = () => { g.closeAll(); on ? end() : start(); }; g.show('book');
   }
-  return { get learning() { return lesson && !!now; }, start, end, open, step, tally, say, spend, keep, get now() { return now; }, get busy() { return left > 0; }, book };
+  return { get learning() { return lesson && busy(); }, get on() { return busy(); }, get hail() { return now?.is === 'fetch' && !now.led && now.still > .4; }, take: board, start, end, open, step, tally, say, spend, keep, get now() { return now; }, get busy() { return left > 0; }, book };
 }

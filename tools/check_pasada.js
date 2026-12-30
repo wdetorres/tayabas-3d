@@ -22,6 +22,7 @@ export async function run(trips = 12, only) {       // only: the id of the one p
     let c = null;
     let k = 0; const id = () => P.now?.p?.id, rides = P.book.rides; for (; k < 60 * 400 && P.book.rides === rides; k++) {
       if (P.now?.c && P.now.is === 'fetch' && P.now.c !== c) { c = P.now.c; out.fetched.push(Math.round(c.L)); if (c.L > 220) out.bad.push(['far to fetch', c.L | 0, car.x | 0, car.z | 0]); }      // nobody rides across town for a passenger
+      if (P.now?.is === 'fetch' && !P.now.led) { if (m.goal) out.bad.push('led without asking'); P.start(); }      // nobody leads to the next one: ask for it, as in the menu
       if (m.goal && !m.ferry) m.ride(true); if (m.ferry) m.chauffeur(); else { for (const q in input) input[q] = 0; if (car.speed > .3) input.down = 1; } drive(1 / 60); P.step(1 / 60); clock += 1000 / 60; if (k % 5 === 0) m.guide(clock);
       if (!m.goal && Math.abs(car.speed) < .3 && k % 600 === 599) out.bad.push(['waits', P.now.is, id(), car.x | 0, car.z | 0]);
     }
@@ -33,9 +34,10 @@ export async function run(trips = 12, only) {       // only: the id of the one p
 export function first() {
   const m = inside(), P = m.pasada, bad = [], help = () => document.getElementById('help').textContent, step = (n = 1) => { for (let i = 0; i < n; i++) P.step(1 / 60); }; if (!P.start || P.book.rides) return { bad: ['run it in a fresh browser'] };
   m.enter(); m.hold(null); P.start(true); const c = P.now.c, was = [car.x, car.z]; if (c.L > 60 || m.way.turns.length) bad.push(['not straight ahead', c.L]); step(); if (!/to go/.test(help())) bad.push(help()); if (!P.learning) bad.push('no lesson');
-  car.speed = 5; step(); if (!/passenger/.test(help())) bad.push(help()); car.x += c.L + 90; step(); if (P.now || m.goal || !/look around/.test(help())) bad.push(['still led', help()]);       // driven on
+  car.speed = 5; step(); if (!/passenger/.test(help())) bad.push(help()); car.x += c.L + 90; step(); if (P.on || m.goal || !/look around/.test(help())) bad.push(['still led', help()]);       // driven on
   car.speed = 0; [car.x, car.z] = was; P.start(true); const s = P.now.c; car.bump = 0; car.x = s.x; car.z = s.z; step(40); if (P.now.is !== 'ride') bad.push('nobody gets in'); step(7 * 60); if (!/Going to/.test(help())) bad.push(help()); if (P.now.L > 700) bad.push(['long first ride', P.now.L]);
-  const e = P.now.s; car.x = e.x; car.z = e.z; step(2); if (P.now.is !== 'paid') bad.push('nobody pays'); step(7 * 60); if (!/pasada/.test(help()) || P.now?.is !== 'fetch' || P.learning) bad.push(['the end', help()]); P.end(); localStorage.removeItem('pasada'); return { bad };
+  const e = P.now.s; car.x = e.x; car.z = e.z; step(40); if (P.now.is !== 'paid') bad.push('nobody pays'); step(7 * 60); if (!/pasada/.test(help()) || P.now?.is !== 'fetch' || P.on || P.learning || m.goal) bad.push(['the end', help()]);
+  const n = P.now.c; car.x = n.X; car.z = n.Z; step(60); if (P.now.is !== 'fetch' || !P.hail) bad.push('gets in without being asked'); m.offer(); if (m.deal?.text !== 'Give a ride') bad.push(['no button', m.deal?.text]); m.act(); if (P.now.is !== 'ride') bad.push('the button does nothing'); P.end(); localStorage.removeItem('pasada'); return { bad };
 }
 // from every place one brings somebody to, the next passenger waits close by, and looking for one is not felt
 export function near() {

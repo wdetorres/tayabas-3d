@@ -65,7 +65,7 @@ body:has(#welcome:not(.off)) #view { filter: contrast(1.1) saturate(1.18) sepia(
 #labels .l-place.goal, #labels .l-place.me { color: var(--sun); }
 #labels .l-town, #labels .l-area.pick { font-size: 30px; font-weight: 400; } #labels .l-area { opacity: 0; } #labels .l-area.on { opacity: 1; }
 #labels .l-road { font-size: 15px; }
-#labels .l-place.bare { padding: 0; width: 26px; height: 16px; } #labels .l-place.bare::after { left: 0; top: 0; margin: 0; width: 26px; height: 16px; background: var(--sun); clip-path: polygon(0 0, 50% 45%, 100% 0, 50% 100%); box-shadow: none; }      /* over the passenger, or the place one is going to */
+#labels .l-place.bare { padding: 0; width: 26px; height: 16px; } #labels .l-place.bare::after { left: 0; top: 0; margin: 0; width: 26px; height: 16px; background: var(--sun); clip-path: polygon(0 0, 50% 45%, 100% 0, 50% 100%); box-shadow: none; }      /* over the passenger, or the place one is going to */ #labels .l-place.hail::after { background: #fff; opacity: .85; }      /* somebody who waits: an offer, not the way on */
 #labels .l-pin { width: 20px; height: 20px; border-radius: 50%; background: var(--sun); border: 4px solid #fff; box-shadow: 0 0 8px rgba(var(--n),.8); }
 
 /* ---------- the street */
