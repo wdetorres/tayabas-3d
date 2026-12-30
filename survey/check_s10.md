@@ -1,0 +1,208 @@
+# Houses compared with Google Street View, street by street (round 10)
+
+Looked at by eye, both sides, one view about every 38 m and a straight look where something seemed wrong. No picture was saved, traced or used as a texture. "Use" = how often the sampled Pasada rides pass. Ends are world metres (x, z).
+
+Compared: 58 of 188 stretches (58 of 159 in the poblacion).
+
+## Poblacion
+
+| Street (way) | Ends | Use | Street View | Wrong | Status |
+|---|---|---|---|---|---|
+| Quezon Avenue (110) | 245,-34 to 167,-91 | 35 | May 2023, May and Jun 2024 | 16935 corner with M. H. del Pilar: parts swapped; 21121 brick, really grey boards; 20701 a lot with a narrow tower drawn as one block; 20579 one storey too many; 22045 pink wall foot, really cream; 37495 corner porch drawn as a yellow shop | fixed (t10a, t10b) |
+| Quezon Avenue (64) | 91,-145 to 167,-91 | 31 | May 2023, May and Jun 2024 | 16935 corner with M. H. del Pilar: parts swapped; 21121 brick, really grey boards; 20701 a lot with a narrow tower drawn as one block; 20579 one storey too many; 22045 pink wall foot, really cream; 37495 corner porch drawn as a yellow shop | fixed (t10a, t10b) |
+| Calumpang-Tayabas Road (57) | -115,24 to -103,9 | 30 | May, Jun 2024 | nothing on the houses | matches; see landmarks |
+| Puente de Alitao (56) | -142,51 to -115,24 | 28 | May, Jun 2024 | nothing on the houses | matches; see landmarks |
+| Quezon Avenue (64) | 0,-211 to 91,-145 | 28 | May 2023, May and Jun 2024 | 16935 corner with M. H. del Pilar: parts swapped; 21121 brick, really grey boards; 20701 a lot with a narrow tower drawn as one block; 20579 one storey too many; 22045 pink wall foot, really cream; 37495 corner porch drawn as a yellow shop | fixed (t10a, t10b) |
+| Apolinario dela Cruz Street (55) | -94,6 to -11,54 | 26 | May, Jun 2024 | nothing on the houses | matches; see landmarks |
+| Quezon Avenue (110) | 326,27 to 245,-34 | 26 | May 2023, May and Jun 2024 | 16935 corner with M. H. del Pilar: parts swapped; 21121 brick, really grey boards; 20701 a lot with a narrow tower drawn as one block; 20579 one storey too many; 22045 pink wall foot, really cream; 37495 corner porch drawn as a yellow shop | fixed (t10a, t10b) |
+| Calumpang-Tayabas Road (284) | -190,102 to -142,51 | 25 | May, Jun 2024 | only small colours (17963, 18270) | matches, left as it is |
+| M. Ponce Street (6) | 167,-91 to 96,-14 | 22 | May 2024 | 22312 fence black, really yellow with brown panels | fixed (t10b) |
+| M. Ponce Street (6) | 96,-14 to 43,42 | 22 | May 2024 | 22312 fence black, really yellow with brown panels | fixed (t10b) |
+| Luis Palad Street (62) | 278,227 to 335,142 | 22 | May, Jun 2024 | nothing | matches |
+| Calumpang-Tayabas Road (284) | -234,175 to -190,102 | 22 | May, Jun 2024 | only small colours (17963, 18270) | matches, left as it is |
+| no name (54) | -95,8 to -95,8 | 21 | May, Jun 2024 | nothing on the houses | matches; see landmarks |
+| C. M. Recto Street (1349) | 222,185 to 278,227 | 21 | May 2024 | nothing big; 22458 has a slat fence and a board gate, ours an open lot with an iron fence | matches, fence left |
+| C. M. Recto Street (1500) | 466,389 to 406,336 | 21 | May 2024 | nothing big; 22458 has a slat fence and a board gate, ours an open lot with an iron fence | matches, fence left |
+| C. M. Recto Street (1500) | 406,336 to 339,278 | 21 | May 2024 | nothing big; 22458 has a slat fence and a board gate, ours an open lot with an iron fence | matches, fence left |
+| C. M. Recto Street (1500) | 339,278 to 278,227 | 21 | May 2024 | nothing big; 22458 has a slat fence and a board gate, ours an open lot with an iron fence | matches, fence left |
+| C. M. Recto Street (61) | 43,42 to 102,90 | 20 | May 2024 | nothing big; 22458 has a slat fence and a board gate, ours an open lot with an iron fence | matches, fence left |
+| Quezon Avenue (64) | -83,-274 to 0,-211 | 18 | May 2023, May and Jun 2024 | 16935 corner with M. H. del Pilar: parts swapped; 21121 brick, really grey boards; 20701 a lot with a narrow tower drawn as one block; 20579 one storey too many; 22045 pink wall foot, really cream; 37495 corner porch drawn as a yellow shop | fixed (t10a, t10b) |
+| Apolinario dela Cruz Street (1607) | -11,54 to 14,75 | 18 | May, Jun 2024 | 18119 one storey too many and beige, really grey | fixed (t10b) |
+| Luis Palad Street (62) | 335,142 to 383,70 | 17 | May, Jun 2024 | nothing | matches |
+| C. M. Recto Street (61) | 102,90 to 166,141 | 16 | May 2024 | nothing big; 22458 has a slat fence and a board gate, ours an open lot with an iron fence | matches, fence left |
+| C. M. Recto Street (61) | 166,141 to 222,185 | 16 | May 2024 | nothing big; 22458 has a slat fence and a board gate, ours an open lot with an iron fence | matches, fence left |
+| M. Ponce Street (111) | 14,75 to 43,42 | 16 | May 2024 | 22312 fence black, really yellow with brown panels | fixed (t10b) |
+| Apolinario dela Cruz Street (1233) | -197,-72 to -102,-1 | 16 | May, Jun 2024 | 18119 one storey too many and beige, really grey | fixed (t10b) |
+| M. H. del Pilar Street (304) | -142,-127 to -197,-72 | 15 | May 2024 | 16775 store only half as wide as it is, with a grass gap beside it; 16993 green, really dark red; 16987 yellow foot; 16856 turquoise wall missing | fixed (t10b) |
+| J. P. Rizal Street (807) | 80,2 to 9,-56 | 15 | May 2024 | nothing big | matches |
+| C. M. Recto Street (253) | 43,42 to 11,23 | 14 | May 2024 | nothing big; 22458 has a slat fence and a board gate, ours an open lot with an iron fence | matches, fence left |
+| Calumpang-Tayabas Road (284) | -285,242 to -234,175 | 14 | May, Jun 2024 | only small colours (17963, 18270) | matches, left as it is |
+| M. H. del Pilar Street (304) | -87,-178 to -142,-127 | 14 | May 2024 | 16775 store only half as wide as it is, with a grass gap beside it; 16993 green, really dark red; 16987 yellow foot; 16856 turquoise wall missing | fixed (t10b) |
+| no name (1608) | 11,23 to -11,54 | 14 | May, Jun 2024 | 18119 one storey too many and beige, really grey | fixed (t10b) |
+| M. H. del Pilar Street (1226) | -29,-234 to 45,-314 | 13 | May 2024 | 16775 store only half as wide as it is, with a grass gap beside it; 16993 green, really dark red; 16987 yellow foot; 16856 turquoise wall missing | fixed (t10b) |
+| C. M. Recto Street (1500) | 535,463 to 466,389 | 13 | May 2024 | nothing big; 22458 has a slat fence and a board gate, ours an open lot with an iron fence | matches, fence left |
+| Quezon Avenue (63) | 383,70 to 326,27 | 12 | May 2023, May and Jun 2024 | 16935 corner with M. H. del Pilar: parts swapped; 21121 brick, really grey boards; 20701 a lot with a narrow tower drawn as one block; 20579 one storey too many; 22045 pink wall foot, really cream; 37495 corner porch drawn as a yellow shop | fixed (t10a, t10b) |
+| General Luna Street (109) | 326,27 to 269,114 | 11 | May, Jun 2024 | nothing | matches |
+| General Luna Street (109) | 269,114 to 222,185 | 11 | May, Jun 2024 | nothing | matches |
+| Procopio Nadera Street (1600) | 335,142 to 278,101 | 11 | May, Jun 2024 | 22107 a red house behind a wall, really a low green shop on the street; 22043 side on this street green and white, really cream behind a fence | fixed (t10b) |
+| I. Alandy Street (21) | -83,-274 to -135,-199 | 10 | May 2024 | nothing | matches |
+| M. H. del Pilar Street (304) | -29,-234 to -87,-178 | 10 | May 2024 | 16775 store only half as wide as it is, with a grass gap beside it; 16993 green, really dark red; 16987 yellow foot; 16856 turquoise wall missing | fixed (t10b) |
+| J. P. Rizal Street (834) | -144,-186 to -111,-157 | 10 | May 2024 | nothing big | matches |
+| no name (283) | 9,-56 to -5,-34 | 9 | May, Jun 2024 | nothing | matches |
+| J. P. Rizal Street (807) | 165,76 to 80,2 | 9 | May 2024 | nothing big | matches |
+| Pedro Paterno Street (135) | 159,-14 to 108,48 | 8 |  |  | not compared yet |
+| Pedro Orias Street (141) | -332,305 to -408,247 | 8 |  |  | not compared yet |
+| Calumpang-Tayabas Road (284) | -332,305 to -285,242 | 8 | May, Jun 2024 | only small colours (17963, 18270) | matches, left as it is |
+| Juan Luna St. (288) | -222,270 to -174,311 | 8 |  |  | not compared yet |
+| no name (808) | -47,25 to -5,-34 | 8 | May, Jun 2024 | nothing | matches |
+| A. Bonifacio Street (889) | 18,-69 to -40,-127 | 8 |  |  | not compared yet |
+| Quezon Avenue (2047) | -83,-274 to -160,-362 | 7 | May 2024 | nothing | matches |
+| A. Mabini Street (2649) | 71,190 to 55,204 | 7 |  |  | not compared yet |
+| General Luna Street (89) | 371,-42 to 326,27 | 6 | May, Jun 2024 | nothing | matches |
+| A. Mabini Street (93) | 137,113 to 71,190 | 6 |  |  | not compared yet |
+| Trece de Agosto Street (125) | -8,-339 to 76,-303 | 6 |  |  | not compared yet |
+| Pedro Paterno Street (135) | 108,48 to 56,112 | 6 |  |  | not compared yet |
+| Apolinario dela Cruz Street (258) | 14,75 to 104,152 | 6 | May, Jun 2024 | 18119 one storey too many and beige, really grey | fixed (t10b) |
+| J. P. Rizal Street (272) | 251,141 to 305,187 | 6 | May 2024 | nothing big | matches |
+| Procopio Nadera Street (275) | 182,28 to 112,-31 | 6 | May, Jun 2024 | 22107 a red house behind a wall, really a low green shop on the street; 22043 side on this street green and white, really cream behind a fence | fixed (t10b) |
+| Juan Luna St. (288) | -288,214 to -222,270 | 6 |  |  | not compared yet |
+| Calle Budin (831) | 324,-50 to 255,37 | 6 |  |  | not compared yet |
+| A. Bonifacio Street (889) | -40,-127 to -89,-176 | 6 |  |  | not compared yet |
+| Trece de Agosto Street (2749) | 2,-334 to -50,-348 | 6 |  |  | not compared yet |
+| General Luna Street (89) | 423,-117 to 371,-42 | 5 | May, Jun 2024 | nothing | matches |
+| Pedro Paterno Street (135) | 223,-96 to 159,-14 | 5 |  |  | not compared yet |
+| Silang Street (262) | 112,-113 to 48,-26 | 5 |  |  | not compared yet |
+| J. P. Rizal Street (263) | 165,76 to 251,141 | 5 | May 2024 | nothing big | matches |
+| Procopio Nadera Street (275) | 278,101 to 182,28 | 5 | May, Jun 2024 | 22107 a red house behind a wall, really a low green shop on the street; 22043 side on this street green and white, really cream behind a fence | fixed (t10b) |
+| M J Sumilang Street (890) | -13,-100 to 44,-180 | 5 |  |  | not compared yet |
+| S. Reyes Street (891) | 9,-56 to 58,-128 | 5 |  |  | not compared yet |
+| Luis Palad Street (905) | 383,70 to 440,-13 | 5 |  |  | not compared yet |
+| no name (1603) | 391,205 to 327,154 | 5 |  |  | not compared yet |
+| A. Mabini Street (93) | 261,-56 to 194,38 | 4 |  |  | not compared yet |
+| A. Mabini Street (93) | 194,38 to 137,113 | 4 |  |  | not compared yet |
+| Apolinario dela Cruz Street (258) | 104,152 to 179,213 | 4 | May, Jun 2024 | 18119 one storey too many and beige, really grey | fixed (t10b) |
+| no name (279) | -250,110 to -323,54 | 4 |  |  | not compared yet |
+| no name (279) | -171,180 to -250,110 | 3 |  |  | not compared yet |
+| Pelanderia St. (295) | -178,88 to -209,62 | 3 |  |  | not compared yet |
+| S. Reyes Street (891) | 58,-128 to 104,-198 | 3 |  |  | not compared yet |
+| no name (1440) | -320,57 to -284,-18 | 3 |  |  | not compared yet |
+| A. Mabini Street (2681) | 266,-62 to 261,-56 | 3 |  |  | not compared yet |
+| I. Alandy Street (21) | -135,-199 to -172,-144 | 2 | May 2024 | nothing | matches |
+| M. Ponce Street (118) | 229,-163 to 167,-91 | 2 |  |  | not compared yet |
+| no name (123) | 367,-109 to 324,-50 | 2 |  |  | not compared yet |
+| Apolinario dela Cruz Street (258) | 179,213 to 249,266 | 2 | May, Jun 2024 | 18119 one storey too many and beige, really grey | fixed (t10b) |
+| EJV Orias St. (297) | -274,139 to -221,186 | 2 |  |  | not compared yet |
+| Gregorio del Pilar St. (309) | -384,265 to -318,190 | 2 |  |  | not compared yet |
+| Calle Budin (831) | 255,37 to 202,103 | 2 |  |  | not compared yet |
+| S. Reyes Street (891) | 104,-198 to 151,-270 | 2 |  |  | not compared yet |
+| General Luna Street (907) | 193,225 to 222,185 | 2 | May, Jun 2024 | nothing | matches |
+| Luis Palad Street (1348) | 278,227 to 237,296 | 2 |  |  | not compared yet |
+| Gomez Street (1439) | 24,-252 to -15,-192 | 2 |  |  | not compared yet |
+| no name (1442) | -269,-40 to -284,-18 | 2 |  |  | not compared yet |
+| no name (1446) | -212,65 to -209,62 | 2 |  |  | not compared yet |
+| no name (1604) | 425,111 to 468,132 | 2 |  |  | not compared yet |
+| no name (1606) | 405,145 to 425,111 | 2 |  |  | not compared yet |
+| no name (2552) | 24,-252 to 45,-279 | 2 |  |  | not compared yet |
+| E. Jacinto Street (2651) | 166,141 to 136,178 | 2 |  |  | not compared yet |
+| no name (2677) | 63,-345 to 124,-308 | 2 |  |  | not compared yet |
+| A. Mabini Street (2680) | 344,-166 to 266,-62 | 2 |  |  | not compared yet |
+| I. Alandy Street (21) | -172,-144 to -209,-83 | 1 | May 2024 | nothing | matches |
+| no name (112) | 151,-270 to 244,-227 | 1 |  |  | not compared yet |
+| no name (112) | 244,-227 to 344,-166 | 1 |  |  | not compared yet |
+| Trece de Agosto Street (125) | 76,-303 to 151,-270 | 1 |  |  | not compared yet |
+| F. Baltazar Street (134) | 172,-201 to 96,-250 | 1 |  |  | not compared yet |
+| F. Baltazar Street (134) | 96,-250 to 27,-288 | 1 |  |  | not compared yet |
+| Pedro Paterno Street (135) | 278,-169 to 223,-96 | 1 |  |  | not compared yet |
+| Regidor Street (259) | 420,16 to 342,-38 | 1 |  |  | not compared yet |
+| Regidor Street (259) | 342,-38 to 280,-80 | 1 |  |  | not compared yet |
+| Silang Street (262) | 172,-201 to 112,-113 | 1 |  |  | not compared yet |
+| Juan Luna St. (288) | -352,162 to -288,214 | 1 |  |  | not compared yet |
+| EJV Orias St. (297) | -358,71 to -274,139 | 1 |  |  | not compared yet |
+| Jaboneros St. (301) | -379,191 to -296,257 | 1 |  |  | not compared yet |
+| Gen. Malvar St. (306) | -287,83 to -352,162 | 1 |  |  | not compared yet |
+| Legaspi Street (809) | 90,-112 to 146,-69 | 1 |  |  | not compared yet |
+| M J Sumilang Street (890) | 44,-180 to 96,-250 | 1 |  |  | not compared yet |
+| no name (1048) | 584,351 to 509,434 | 1 |  |  | not compared yet |
+| Apolinario dela Cruz Street (1162) | -209,-83 to -197,-72 | 1 |  |  | not compared yet |
+| Legaspi Street (1298) | 146,-69 to 226,-7 | 1 |  |  | not compared yet |
+| Gomez Street (1439) | -15,-192 to -54,-140 | 1 |  |  | not compared yet |
+| no name (1444) | -216,-19 to -276,-70 | 1 |  |  | not compared yet |
+| no name (1445) | -269,-40 to -259,-56 | 1 |  |  | not compared yet |
+| no name (1449) | 367,-109 to 389,-140 | 1 |  |  | not compared yet |
+| no name (1450) | 457,125 to 419,163 | 1 |  |  | not compared yet |
+| no name (1481) | -234,259 to -195,208 | 1 |  |  | not compared yet |
+| no name (1482) | -212,65 to -250,21 | 1 |  |  | not compared yet |
+| no name (1605) | 419,163 to 405,145 | 1 |  |  | not compared yet |
+| no name (2603) | -195,208 to -171,180 | 1 |  |  | not compared yet |
+| no name (2690) | -171,180 to -126,215 | 1 |  |  | not compared yet |
+| Obien Compound (122) | 205,-246 to 213,-264 | 0 |  |  | not compared yet |
+| Lopez Jaena Street (132) | 400,-88 to 309,-148 | 0 |  |  | not compared yet |
+| Lopez Jaena Street (132) | 309,-148 to 229,-163 | 0 |  |  | not compared yet |
+| F. Baltazar Street (134) | 382,-58 to 306,-110 | 0 |  |  | not compared yet |
+| F. Baltazar Street (134) | 306,-110 to 238,-157 | 0 |  |  | not compared yet |
+| F. Baltazar Street (134) | 238,-157 to 172,-201 | 0 |  |  | not compared yet |
+| Regidor Street (259) | 280,-80 to 203,-132 | 0 |  |  | not compared yet |
+| Regidor Street (259) | 203,-132 to 135,-177 | 0 |  |  | not compared yet |
+| Regidor Street (259) | 135,-177 to 74,-219 | 0 |  |  | not compared yet |
+| Regidor Street (259) | 74,-219 to 4,-264 | 0 |  |  | not compared yet |
+| Calumpang-Tayabas Road (284) | -376,382 to -332,305 | 0 | May, Jun 2024 | only small colours (17963, 18270) | matches, left as it is |
+| EJV Orias St. (297) | -221,186 to -160,238 | 0 |  |  | not compared yet |
+| Gregorio del Pilar St. (309) | -318,190 to -262,125 | 0 |  |  | not compared yet |
+| Gregorio del Pilar St. (309) | -262,125 to -212,65 | 0 |  |  | not compared yet |
+| Legaspi Street (809) | -46,-217 to 29,-158 | 0 |  |  | not compared yet |
+| Legaspi Street (809) | 29,-158 to 90,-112 | 0 |  |  | not compared yet |
+| no name (817) | 226,-7 to 309,52 | 0 |  |  | not compared yet |
+| no name (840) | 602,320 to 591,306 | 0 |  |  | not compared yet |
+| no name (1441) | -284,-18 to -313,-41 | 0 |  |  | not compared yet |
+| no name (1443) | -291,-61 to -244,-19 | 0 |  |  | not compared yet |
+| Shortcut (1451) | 471,320 to 369,237 | 0 |  |  | not compared yet |
+| no name (1601) | 305,187 to 369,237 | 0 |  |  | not compared yet |
+| no name (1602) | 369,237 to 391,205 | 0 |  |  | not compared yet |
+| no name (2514) | 313,301 to 330,270 | 0 |  |  | not compared yet |
+| no name (2515) | 360,297 to 376,310 | 0 |  |  | not compared yet |
+| no name (2520) | -84,-132 to -111,-157 | 0 |  |  | not compared yet |
+| no name (2553) | -42,18 to -11,-25 | 0 |  |  | not compared yet |
+| no name (2556) | 436,362 to 510,272 | 0 |  |  | not compared yet |
+| no name (2622) | 353,-183 to 344,-166 | 0 |  |  | not compared yet |
+| no name (2653) | 477,129 to 468,132 | 0 |  |  | not compared yet |
+| Trece de Agosto Street (2687) | -72,-356 to -8,-339 | 0 |  |  | not compared yet |
+| no name (2750) | -43,-345 to -56,-318 | 0 |  |  | not compared yet |
+
+## Outside the poblacion
+
+| Street (way) | Ends | Use | Street View | Wrong | Status |
+|---|---|---|---|---|---|
+| Pedro Orias Street (141) | -408,247 to -476,199 | 10 |  |  | not compared yet |
+| Pedro Orias Street (141) | -476,199 to -556,166 | 10 |  |  | not compared yet |
+| Pedro Orias Street (141) | -556,166 to -610,106 | 10 |  |  | not compared yet |
+| no name (2527) | -610,106 to -602,95 | 10 |  |  | not compared yet |
+| no name (1262) | -162,-274 to -171,-223 | 9 |  |  | not compared yet |
+| no name (1264) | -171,-223 to -127,-212 | 9 |  |  | not compared yet |
+| no name (292) | -160,-362 to -86,-416 | 7 |  |  | not compared yet |
+| no name (292) | -86,-416 to -20,-465 | 7 |  |  | not compared yet |
+| A. Mabini Street (2648) | 55,204 to 38,221 | 7 |  |  | not compared yet |
+| Tayabas-Pagbilao Road (127) | 487,-82 to 423,-117 | 6 |  |  | not compared yet |
+| Luis Palad Street (905) | 440,-13 to 487,-82 | 6 |  |  | not compared yet |
+| no name (292) | -20,-465 to 65,-440 | 5 |  |  | not compared yet |
+| Nadera Street (855) | 465,-51 to 500,-32 | 5 |  |  | not compared yet |
+| no name (1009) | 471,38 to 500,-32 | 5 |  |  | not compared yet |
+| no name (1325) | 471,38 to 425,111 | 5 |  |  | not compared yet |
+| no name (810) | 84,-379 to 45,-314 | 4 |  |  | not compared yet |
+| no name (292) | 65,-440 to 116,-400 | 3 |  |  | not compared yet |
+| no name (811) | 116,-400 to 84,-379 | 3 |  |  | not compared yet |
+| no name (112) | 344,-166 to 423,-117 | 1 |  |  | not compared yet |
+| no name (856) | 784,58 to 744,149 | 0 |  |  | not compared yet |
+| no name (856) | 744,149 to 710,229 | 0 |  |  | not compared yet |
+| no name (862) | 687,214 to 710,229 | 0 |  |  | not compared yet |
+| no name (1001) | 687,214 to 644,267 | 0 |  |  | not compared yet |
+| no name (1001) | 644,267 to 602,320 | 0 |  |  | not compared yet |
+| Tayabas-Pagbilao Road (1488) | 784,58 to 708,22 | 0 |  |  | not compared yet |
+| Tayabas-Pagbilao Road (1488) | 708,22 to 629,-17 | 0 |  |  | not compared yet |
+| Tayabas-Pagbilao Road (1488) | 629,-17 to 543,-56 | 0 |  |  | not compared yet |
+| Tayabas-Pagbilao Road (1488) | 543,-56 to 487,-82 | 0 |  |  | not compared yet |
+| no name (2441) | -379,191 to -419,239 | 0 |  |  | not compared yet |
+
+## Landmarks and other drawn things that look wrong (not changed)
+
+- Roundabout monument at (-94, 7): the foot is bright green with a yellow rim in 2024, ours is white and grey (the brown statue is right).
+- Puente de Alitao: the rails are yellow and green in 2024, ours are white.
