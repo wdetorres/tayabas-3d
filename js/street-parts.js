@@ -216,3 +216,11 @@ export function stoneArch(k, F, y, half) {
   for (const e of [-1, 1]) slab(k, F, ...[e * (half - T), e * half].sort((p, q) => p - q), y - .4, y + y0, -D, D, base);
   k.look(1, .4); const w = half - T; for (let u = -w + .08; u < w; u += .17) { const t = 2.7 + .55 * Math.sqrt(1 - (Math.abs(u) / w - .5) ** 2 * 3.2 > 0 ? 1 - (Math.abs(u) / w - .5) ** 2 * 3.2 : 0) ; tube(k, [at(F, u, 0, y + .1), at(F, u, 0, y + t)], .016, hex('#1f2022'), 4); } for (const v of [.25, 1.3, 2.6]) tube(k, [at(F, -w, 0, y + v), at(F, w, 0, y + v)], .025, hex('#1f2022'), 4);
 }
+// the red steel heart on the roof of the garden hut beside the bypass, and the peaked frame for a net next to it (Street View 2024)
+export function heart(k, F, y) { const o = []; for (let i = 0; i <= 28; i++) { const a = i / 28 * 6.28319; o.push(at(F, 2.1 * Math.sin(a) ** 3, 0, y + 4.55 + .13 * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)))); } k.look(1, .5); tube(k, o, .11, hex('#8a2f38'), 6); }
+export function netFrame(k, F, y) {                          // 18 m along the frame, 10 m deep: posts, and pipes that rise to a point over every post
+  const c = hex('#4a3a34'), h = (u, n) => 4.1 + 1.7 * Math.abs(Math.cos(u * .5236)) ** 3 + .06 * (n + 5), p = (u, n) => at(F, u, n, y + h(u, n)); k.look(1, .7);
+  for (let u = -9; u <= 9; u += 6) for (const n of [-5, 0, 5]) tube(k, [at(F, u, n, y - .3), p(u, n)], .06, c, 5);
+  for (let n = -5; n <= 5; n += 1.25) tube(k, Array.from({ length: 19 }, (_, i) => p(i - 9, n)), .03, c, 4);
+  for (let u = -9; u <= 9; u += 1.5) tube(k, [p(u, -5), p(u, 5)], .03, c, 4);
+}
