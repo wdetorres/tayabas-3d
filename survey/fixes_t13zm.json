@@ -1,0 +1,280 @@
+{
+ "22649": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e3d8c0"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     3
+    ],
+    "m": [
+     "plaster #e3d8c0"
+    ],
+    "t": "#7a302c",
+    "roof": "gable front #8f3a34 26 .8",
+    "age": 0.3,
+    "w": {
+     "f": [
+      "open 8 52 0 2.5 d180 #b9ad98 round; pane 14 44 .9 2.1 l3 #6a5a3a; open 62 98 0 2.4 d300 #8a8478"
+     ]
+    },
+    "k": "home",
+    "x": [
+     "pots 6"
+    ],
+    "y": [
+     "f 5.8 | wall 0 100 0 .9 #e8dfc8; rail 0 100 .9 1.6 #f2f0ea"
+    ]
+   }
+  ]
+ },
+ "22672": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e6dcc0"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     2.9
+    ],
+    "m": [
+     "plaster #e6dcc0"
+    ],
+    "t": "#a2473e",
+    "roof": "deck #8a4a42 .8",
+    "age": 0.45,
+    "w": {
+     "f": [
+      "pane 8 34 .9 2.1 l3 #a2473e; leaf 44 56 0 2.1 #a2473e r3; pane 66 92 .9 2.1 l3 #a2473e"
+     ]
+    },
+    "k": "home",
+    "y": [
+     "f 3 | wall 0 100 0 1.1 #4a4844; plant 4 96 0 n6"
+    ]
+   }
+  ]
+ },
+ "552.9,701.5": {
+  "floors": 1,
+  "lower": {
+   "mat": "sheet",
+   "color": "#7d6a5c"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f2",
+    "h": [
+     2.9
+    ],
+    "m": [
+     "sheet #7d6a5c"
+    ],
+    "t": "#e6e2d6",
+    "roof": "parapet #c9cdd2",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "band 0 100 0 .3 #5a4a40; band 30 48 0 2.3 #4f6a58"
+     ]
+    },
+    "sure": 0.24,
+    "src": "photo 2026",
+    "k": "home",
+    "y": []
+   }
+  ]
+ },
+ "footprints": [
+  {
+   "where": "added in fixes_t13zm",
+   "what": "house",
+   "poly": [
+    [
+     531.47,
+     603.16
+    ],
+    [
+     527.64,
+     599.2
+    ],
+    [
+     530.66,
+     596.28
+    ],
+    [
+     534.48,
+     600.24
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e6dcc8"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #e6dcc8"
+     ],
+     "t": "#8f8b83",
+     "roof": "shed #8a4038 7 .5",
+     "age": 0.55,
+     "k": "home",
+     "w": {
+      "f": [
+       "gate 4 96 0 1.8 #d9d8d2 solid; open 4 96 1.8 2.5 d400 #8a8478"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 5.50000000000003,
+    "roof": {
+     "form": "shed",
+     "color": "#8a4038",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "where": "added in fixes_t13zm",
+   "what": "house",
+   "poly": [
+    [
+     594.73,
+     667.65
+    ],
+    [
+     589.78,
+     662.38
+    ],
+    [
+     590.0,
+     662.18
+    ],
+    [
+     594.94,
+     667.45
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e8e8e2"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      1.85
+     ],
+     "m": [
+      "plaster #e8e8e2"
+     ],
+     "t": "#8f8b83",
+     "roof": "none",
+     "age": 0.55,
+     "k": "wall",
+     "w": {
+      "f": [
+       "gate 4 50 0 1.8 #2f5a40 solid; gate 55 97 0 1.8 #2f5a40 solid"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 7.227182060000892,
+    "roof": {
+     "form": "none",
+     "color": "#888888",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "where": "added in fixes_t13zm",
+   "what": "house",
+   "poly": [
+    [
+     587.91,
+     681.15
+    ],
+    [
+     590.78,
+     684.22
+    ],
+    [
+     588.15,
+     686.68
+    ],
+    [
+     585.28,
+     683.61
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "sheet",
+     "color": "#8a6250"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      2.9
+     ],
+     "m": [
+      "sheet #8a6250"
+     ],
+     "t": "#8f8b83",
+     "roof": "shed #7a4a3a 8 .8",
+     "age": 0.55,
+     "k": "home",
+     "w": {
+      "f": [
+       "open 6 94 0 2.2 d250 #4a3a30"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 4.200000000000015,
+    "roof": {
+     "form": "shed",
+     "color": "#7a4a3a",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}
