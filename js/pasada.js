@@ -1,11 +1,12 @@
 // Pasada: fetch a passenger, bring them where they ask, get the fare, a tip for a smooth ride and a stamp of the place. No clock, no accounts: what is earned stays in this browser. Nothing to press: the first passenger is shown the way to, and gets in when one stops. After that people just wait here and there, and one gives a ride or does not.
 import { W, wall, surface, street, nearestRoad, barangayAt, clamp } from './world.js';
-import { car, input, pad, coat } from './drive.js';
+import { car, input, pad, coat, fit } from './drive.js';
 import { PLACES } from './places.js';
 import { findWay, point } from './nav.js';
 import { placePeople, rider } from './people.js';
 import { at } from './city.js';
 import { tell, voiceOf, fareVoice, warm } from './talk.js';
+import { coin } from './sound.js';
 
 export const ZONE = /^(Angeles|Angustias|San Diego|San Isidro|San Roque) Zone/;       // the poblacion: passengers wait only here
 const inTown = (x, z) => ZONE.test(W.barangays[barangayAt(x, z) - 1]?.name || ''), any = a => a[Math.floor(Math.random() * a.length)], far = (x, z) => Math.hypot(x - car.x, z - car.z);
@@ -13,10 +14,13 @@ export const targets = () => PLACES.filter(p => { const [x, z] = at(...p.at); re
 const SIGHTS = new Set(['sumilang', 'sunyat', 'sanagustin', 'court', 'baawin', 'ubli', 'mortuario', 'mallari']);
 export const stops = () => targets().filter(p => !SIGHTS.has(p.id));       // nobody in town asks for a ruin or a hidden bridge: these are only on the map
 export const PAINTS = [['Bare steel', null, 0], ['Red', '#a5161b', 150], ['Blue', '#174f9e', 150], ['Green', '#1d6e3c', 150], ['White', '#e6e4dc', 150], ['Orange', '#cf5a14', 200], ['Teal', '#127a7c', 200], ['Purple', '#5b3a86', 200], ['Black', '#17191d', 200], ['Gold', '#c08a1e', 0]];       // the last one is not for sale: it is for who knows every place by heart
+// what the money is for, one thing after the other: the food of the town and the tricycle in turn. Every part makes each ride bring more
+export const PARTS = [['lights', 'Colour lights', 250], ['rails', 'Chrome rails', 350]], TASTES = [['Pansit habhab', 30], ['Budin', 45], ['Suman', 20], ['Yema cake', 100]], MORE = 5;
+const LADDER = ['Pansit habhab', 'Budin', 'paint', 'Suman', 'lights', 'Yema cake', 'rails'];
 export const fare = L => 15 + 5 * Math.floor(L / 400), tipFor = smooth => Math.round(20 * smooth);       // play money
 
-let book; try { book = JSON.parse(localStorage.getItem('pasada')); } catch {} book = { stamps: {}, rides: 0, money: 0, shirts: [0], shirt: 0, known: {}, lost: 0, paints: [0], paint: 0, bag: '', ...book };       // shirts: which of SHIRTS in js/shops.js are bought, shirt: the one that is worn, bag: what is carried along from a stall
-book.money = Math.max(0, Math.floor(Number(book.money)) || 0); if (!Array.isArray(book.shirts)) book.shirts = [0]; if (!Array.isArray(book.paints)) book.paints = [0]; for (const k of ['known', 'stamps']) if (typeof book[k] !== 'object' || !book[k]) book[k] = {}; if (!PAINTS[book.paint]) book.paint = 0; coat(PAINTS[book.paint][1]);       // whatever was kept
+let book; try { book = JSON.parse(localStorage.getItem('pasada')); } catch {} book = { stamps: {}, rides: 0, money: 0, shirts: [0], shirt: 0, known: {}, lost: 0, paints: [0], paint: 0, bag: '', parts: [], tried: {}, want: '', ...book };       // shirts: which of SHIRTS in js/shops.js are bought, shirt: the one that is worn, bag: what is carried along from a stall, parts: what is fitted to the tricycle, tried: the dishes eaten or bought, want: what one saves for if it is not the next of LADDER
+book.money = Math.max(0, Math.floor(Number(book.money)) || 0); if (!Array.isArray(book.shirts)) book.shirts = [0]; if (!Array.isArray(book.paints)) book.paints = [0]; if (!Array.isArray(book.parts)) book.parts = []; for (const k of ['known', 'stamps', 'tried']) if (typeof book[k] !== 'object' || !book[k]) book[k] = {}; if (!PAINTS[book.paint]) book.paint = 0; coat(PAINTS[book.paint][1]); fit(book.parts);       // whatever was kept
 let lesson = !book.rides;       // the first ride explains itself
 const keep = () => { try { localStorage.setItem('pasada', JSON.stringify(book)); } catch {} };
 
@@ -36,7 +40,16 @@ const HURT = .42;                                         // a hit at about 14 k
 export function setupPasada(g) {
   const { $ } = g, el = $('fare'); let now = null, recent = [], away = null;      // now: { is: 'fetch' | 'ride' | 'paid', ... }
   let left = 0; const hush = () => { el.hidden = true; el.classList.remove('paid'); }, say = (words, s, note = '') => { hush(); $('fare-say').textContent = words; $('fare-note').textContent = note; $('fare-heart').textContent = ''; el.hidden = false; left = s; };      // one line, and for how many seconds
-  let gone = 0; const purse = () => { $('money').textContent = `₱${book.money}`; $('money').classList.add('on'); clearTimeout(gone); gone = setTimeout(() => $('money').classList.remove('on'), 5000); };
+  // the money stays on the screen with the one thing it is saved for, and a bar that fills
+  const has = id => id === 'paint' ? book.paints.some(i => i && i < PAINTS.length - 1) : PARTS.some(p => p[0] === id) ? book.parts.includes(id) : !!book.tried[id];
+  function wish() { const id = book.want && !has(book.want) ? book.want : LADDER.find(id => !has(id)); if (!id) return null; const part = PARTS.find(p => p[0] === id), taste = TASTES.find(t => t[0] === id), [name, price] = part ? part.slice(1) : taste || ['New paint', PAINTS[1][2]]; return { id, name, price, taste: !!taste, part: !!part, ready: book.money >= price }; }
+  let seen = book.money, shown = ''; function purse(dt = 0) {
+    seen = !dt || Math.abs(book.money - seen) < 1 ? dt ? book.money : seen : seen + (book.money - seen) * Math.min(1, dt * 5); const w = wish(), n = Math.round(seen), on = !!(book.rides || book.money || now?.is === 'ride'), key = [n, w?.id, book.money, on].join(); if (key === shown) return; shown = key;
+    const e = $('money'), [sum, goal, bar] = e.children; e.hidden = !on; e.classList.toggle('ready', !!w?.ready && n === book.money); sum.textContent = `₱${n}`; goal.textContent = w ? `${w.name} ₱${w.price}` : ''; bar.hidden = !w; if (w) bar.firstElementChild.style.width = `${Math.min(100, 100 * seen / w.price)}%`; e.ariaLabel = `My money: ${book.money} pesos${w ? `. Saving for ${w.name}, ${w.price} pesos` : ''}`;
+  }
+  // the thing one saved for is within reach: right after the fare the one button of the street offers it, until one drives on
+  let treat = null; const go = w => { treat = null; if (w.taste) { end(); g.food(w.id); } else if (w.part) buyPart(w.id); else mine(); };
+  const buyPart = id => { const [, name, price] = PARTS.find(p => p[0] === id); if (book.parts.includes(id) || !spend(price)) return; book.parts.push(id); keep(); fit(book.parts); g.tricycle(); g.tip(`${name} fitted. ₱${MORE} more for every ride.`, 6); };
   const off = soft => { away?.(soft); away = null; };      // soft: they fade, as others do who leave
   let told = ''; const coach = (k, text, key = '') => { if (!lesson || told === k && !g.idle()) return; told = k; g.tip(text, 60); g.press(key); };
   function fetch(led) {                                       // led: the way to the passenger is shown; otherwise somebody waits near and that is all
@@ -60,13 +73,13 @@ export function setupPasada(g) {
   const astray = dt => { if ((now.check = (now.check || 0) - dt) > 0) return false; now.check = 1; const w = findWay(car.x, car.z, now.s.x, now.s.z); return !w || w.L > now.best + 100; };       // not when one only has to turn round
   const hint = () => { if (now?.is !== 'ride') return; now.helped = true; now.dark = false; g.dark(false); };
   function pay() {
-    const { p, L, hits, rough } = now, heart = !!now.dark && !now.helped, first = heart && !book.known[p.id], smooth = clamp(1 - hits * .25 - rough * .2, 0, 1), f = fare(L), t = tipFor(smooth) + (heart ? 20 : 0); rider(null); if (heart) book.known[p.id] = 1; if (!lesson) book.lost = heart ? 0 : book.lost + 1; g.lead(null); book.stamps[p.id] = (book.stamps[p.id] || 0) + 1; book.rides++; book.money += f + t; keep();
+    const { p, L, hits, rough } = now, heart = !!now.dark && !now.helped, first = heart && !book.known[p.id], smooth = clamp(1 - hits * .25 - rough * .2, 0, 1), f = fare(L), t = tipFor(smooth) + (heart ? 20 : 0) + MORE * book.parts.length; rider(null); if (heart) book.known[p.id] = 1; if (!lesson) book.lost = heart ? 0 : book.lost + 1; g.lead(null); book.stamps[p.id] = (book.stamps[p.id] || 0) + 1; book.rides++; book.money += f + t; keep();
     const s = Math.sin(car.h), c = -Math.cos(car.h); for (const e of [1.9, -1.9]) { const x = car.x - c * e, z = car.z + s * e; if (wall(x, z).d < .4) continue; const [a, b] = at(...p.at); off(); away = placePeople([{ x, z, h: Math.atan2(a - x, z - b), look: now.look, voice: voiceOf(now.look) }]); break; }      // gets out and looks at the place
-    const bye = tell(now.who, 'bye', smooth === 1 && 'bye:good'); now = { is: 'paid', x: car.x, z: car.z, first: lesson }; lesson = false; g.press(''); g.tip('', 0); purse(); g.face(...at(...p.at)); const [have, all] = tally(), done = first && have === all; if (done && !book.paints.includes(PAINTS.length - 1)) { book.paints.push(PAINTS.length - 1); keep(); } say(bye, done ? 10 : 6, `+₱${f + t}`); $('fare-heart').textContent = done ? `You know all ${all} by heart. Gold paint is yours.` : first ? `${p.short} by heart, ${have} of ${all}` : ''; el.classList.add('paid');
+    const bye = tell(now.who, 'bye', smooth === 1 && 'bye:good'); now = { is: 'paid', x: car.x, z: car.z, first: lesson }; lesson = false; g.press(''); g.tip('', 0); coin(); treat = wish()?.ready ? { x: car.x, z: car.z, t: 15 } : null; g.face(...at(...p.at)); const [have, all] = tally(), done = first && have === all; if (done && !book.paints.includes(PAINTS.length - 1)) { book.paints.push(PAINTS.length - 1); keep(); } say(bye, done ? 10 : 6, t ? `₱${f} + ₱${t} tip` : `₱${f}`); $('fare-heart').textContent = done ? `You know all ${all} by heart. Gold paint is yours.` : first ? `${p.short} by heart, ${have} of ${all}` : ''; el.classList.add('paid');
   }
-  const spend = n => { if (book.money < n) { purse(); return false; } book.money -= n; keep(); purse(); return true; };
+  const spend = n => { if (book.money < n) return false; book.money -= n; keep(); return true; };
   function step(dt) {                                        // once per frame while driving
-    const v = Math.abs(car.speed); if (left > 0 && (left -= dt) <= 0) { hush(); if (now?.is === 'paid') return next(); } if (!now) { if (g.street() && !g.goal()) fetch(false); return; }      // whatever ended it: people wait again
+    purse(dt); if (treat && ((treat.t -= dt) < 0 || car.foot || now?.is === 'ride' || far(treat.x, treat.z) > 12)) treat = null; const v = Math.abs(car.speed); if (left > 0 && (left -= dt) <= 0) { hush(); if (now?.is === 'paid') return next(); } if (!now) { if (g.street() && !g.goal()) fetch(false); return; }      // whatever ended it: people wait again
     if (car.foot && now.is !== 'paid') { if (now.led && now.c && now.is === 'fetch' && far(now.c.X, now.c.Z) > now.c.L + 60) leave(); return; }
     if (now.is === 'fetch') {
       if (!now.c) { if ((now.wait -= dt) < 0) fetch(now.led); return; } const d = far(now.c.X, now.c.Z), [go, stop] = g.keys(); now.still = d < 15 && v < 1.2 && car.bump < .12 ? (now.still || 0) + dt : 0; if (now.led && now.still > .4) return board();      // stopped, not run into something
@@ -81,9 +94,9 @@ export function setupPasada(g) {
     } else if (far(now.x, now.z) > 12) next();
   }
   const leave = () => { g.press(''); fetch(false); g.tip('Just look around. Passengers wait here and there.', 6); };
-  function next() { const first = now.first, rich = !book.offered && book.money >= PAINTS[1][2]; fetch(false); if (rich) { book.offered = 1; keep(); g.tip('Enough for new paint: Menu, <b>My tricycle</b>.', 8); } g.ahead(); if (first) g.tip('That is <b>pasada</b>: rides for a fare. Give another any time, or just look around.', 9); }
-  function start(free) { const led = lesson || free !== true; if (now) end(); g.begin(); if (led) g.tip('Stop beside the <b>passenger</b>.', 5); fetch(led); if (book.money) purse(); g.turn(); }
-  function end() { if (!now) return; now = null; off(); g.flag(null); rider(null); hush(); g.tip('', 0); g.press(''); g.lead(null); $('money').classList.remove('on'); }
+  function next() { const first = now.first; fetch(false); g.ahead(); if (first) g.tip('That is <b>pasada</b>: rides for a fare. Give another any time, or just look around.', 9); }
+  function start(free) { const led = lesson || free !== true; if (now) end(); g.begin(); if (led) g.tip('Stop beside the <b>passenger</b>.', 5); fetch(led); g.turn(); }
+  function end() { if (!now) return; now = null; off(); g.flag(null); rider(null); hush(); g.tip('', 0); g.press(''); g.lead(null); treat = null; }
   const quit = () => { end(); if (g.street()) fetch(false); };      // from the menu: people wait again, as after a fare
   const busy = () => !!now && (now.is !== 'fetch' || now.led);       // somebody rides or is being fetched; not when people only wait around
   // the places as small pictures, the visited ones first; data/visited.jpg holds them in the order of targets(), see tools/placepics.js
@@ -96,10 +109,11 @@ export function setupPasada(g) {
     g.closeAll(); const [have, all] = tally(); $('book-sum').textContent = have === all ? `All ${all} by heart` : `${have} of ${all} by heart. Bring a passenger without the yellow line and the picture gets its colour.`; pictures($('book-list'));
     const on = busy(); $('book-go').textContent = now?.is === 'ride' ? 'End this ride' : on ? 'End Pasada' : 'Start Pasada'; $('book-go').className = on ? '' : 'go'; $('book-go').onclick = () => { g.closeAll(); on ? quit() : start(); }; g.show('book');
   }
-  // his tricycle: a colour is bought once and can be changed any time
+  // everything money is for: food to go to, and his tricycle. What is still too dear becomes the thing one saves for; a colour is bought once and can be changed any time
   function mine() {
-    book.offered = 1; keep(); g.closeAll(); $('mine-money').textContent = `₱${book.money}`;
-    $('mine-list').replaceChildren(...PAINTS.map(([name, hex, price], i) => { const has = book.paints.includes(i), on = book.paint === i, gold = !has && !price, e = document.createElement('li'), b = Object.assign(document.createElement('button'), { type: 'button', disabled: gold || !has && book.money < price, onclick: () => { if (!has) { if (!spend(price)) return; book.paints.push(i); } book.paint = i; keep(); coat(hex); g.closeAll(); if (now?.is !== 'ride') g.tricycle(); } }), d = document.createElement('i'); d.style.background = hex || 'linear-gradient(135deg,#8f9496,#e4e7e8 45%,#9aa0a2)'; b.setAttribute('aria-pressed', on); b.append(d, name, Object.assign(document.createElement('small'), { textContent: on ? 'On' : has ? '' : gold ? 'All by heart' : `₱${price}` })); e.append(b); return e; })); g.show('mine');
+    g.closeAll(); $('mine-money').textContent = `₱${book.money}`; const w = wish(), row = (id, name, price, run) => { const got = has(id), e = document.createElement('li'), b = Object.assign(document.createElement('button'), { type: 'button', disabled: got && !run, onclick: () => { if (run && (got || book.money >= price)) { g.closeAll(); run(); } else { book.want = id; keep(); mine(); } } }); b.append(Object.assign(document.createElement('span'), { textContent: name }), Object.assign(document.createElement('small'), { textContent: got ? run ? 'Tasted' : 'Fitted' : w?.id === id ? book.money >= price ? 'Ready' : 'Saving for this' : '' }), Object.assign(document.createElement('b'), { textContent: got && !run ? '' : `₱${price}` })); if (w?.id === id) b.setAttribute('aria-current', 'true'); e.append(b); return e; };
+    $('mine-food').replaceChildren(...TASTES.map(([name, price]) => row(name, name, price, () => go({ id: name, taste: true })))); $('mine-parts').replaceChildren(...PARTS.map(([id, name, price]) => row(id, name, price, book.parts.includes(id) ? null : () => buyPart(id))));
+    $('mine-list').replaceChildren(...PAINTS.map(([name, hex, price], i) => { const own = book.paints.includes(i), on = book.paint === i, gold = !own && !price, e = document.createElement('li'), b = Object.assign(document.createElement('button'), { type: 'button', disabled: gold || !own && book.money < price, onclick: () => { if (!own) { if (!spend(price)) return; book.paints.push(i); } book.paint = i; keep(); coat(hex); g.closeAll(); if (now?.is !== 'ride') g.tricycle(); } }), d = document.createElement('i'); d.style.background = hex || 'linear-gradient(135deg,#8f9496,#e4e7e8 45%,#9aa0a2)'; b.setAttribute('aria-pressed', on); b.append(d, name, Object.assign(document.createElement('small'), { textContent: on ? 'On' : own ? '' : gold ? 'All by heart' : `₱${price}` })); e.append(b); return e; })); g.show('mine');
   }
-  return { mine, hint, quit, get hails() { return now?.is === 'fetch' && !now.led ? now.c : null; }, get learning() { return lesson && busy(); }, get on() { return busy(); }, get hail() { return now?.is === 'fetch' && !now.led && now.still > .4; }, take: board, start, end, open, step, tally, say, spend, keep, get now() { return now; }, get busy() { return left > 0; }, book };
+  return { mine, hint, quit, wish, go, get treat() { const w = treat && wish(); return w?.ready ? { text: w.taste ? `Go for ${w.name.toLowerCase()}` : w.part ? w.name : 'Paint my tricycle', price: w.part ? w.price : 0, run: () => go(w) } : null; }, get hails() { return now?.is === 'fetch' && !now.led ? now.c : null; }, get learning() { return lesson && busy(); }, get on() { return busy(); }, get hail() { return now?.is === 'fetch' && !now.led && now.still > .4; }, take: board, start, end, open, step, tally, say, spend, keep, get now() { return now; }, get busy() { return left > 0; }, book };
 }

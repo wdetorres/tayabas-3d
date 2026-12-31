@@ -1,7 +1,7 @@
 // The player's tricycle and motorcycle, modelled with the jeepney's tools (js/jeepney.js): one skinned mesh each, built when first chosen.
 // Metres; x to the right, y up from the road, z to the back; the origin is on the road below the balance point.
 import * as THREE from 'three';
-import { Q } from './light.js';
+import { Q, AIR } from './light.js';
 import { Sheet, MAT, LAMP, COAT, STREET, SPOT, GRAIN, grain, easel, shade, assemble, windscreen, hand, face, hat, spline, along, span, rounded, mix, clamp, smooth, rnd } from './jeepney.js';
 const V = THREE.Vector3, PI = Math.PI, RW = .29, AF = .7, AR = .58, RAKE = .454, S = Math.sin(RAKE), C = Math.cos(RAKE), rake = (y, off = 0) => [y, -AF + (y - RW) * S / C - off];      // point of the steering axis at height y; it runs through the front hub
 const X = -.38, X0 = -.03, X1 = .58, XM = (X0 + X1) / 2;                                                                                                                        // tricycle: middle of the bike, sides of the sidecar
@@ -175,6 +175,19 @@ function sidecar(k) {
   k.at(X, 1.70, -.6, 0, PI, 0, () => { k.use('print'); k.box(0, 0, 0, .15, .08, .004, .001, ART.tag); }); k.detail(() => { k.use('rope'); for (const s of [-1, 1]) rod(k, [X + s * .06, 1.735, -.6], [X + s * .06, 1.755, -.6], .002, 4); });
 }
 
+// ---------- what can be bought for it: small coloured lamps round both roofs, and rails, a bumper and mirrors of chrome
+const bars = (list, m) => { const o = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 9), m, list.length), M = new THREE.Matrix4(), q = new THREE.Quaternion(), a = new V(), d = new V(); list.forEach(([p, e, r], i) => { a.fromArray(p); d.fromArray(e).sub(a); const l = d.length(); M.compose(a.addScaledVector(d, .5), q.setFromUnitVectors(new V(0, 1, 0), d.divideScalar(l)), new V(r, l, r)); o.setMatrixAt(i, M); }); return o; };
+function extras(hull, rest) {
+  const EDGE = [[XM, .78, -.72, 1, 1.535, .4], [X, .66, -.68, .8, 1.785, .36]], lamps = [], out = {};
+  for (const [xc, w, z0, z1, y, bulge] of EDGE) { const side = z => w / 2 * Math.sqrt(1 - Math.max(0, 1 - Math.max(z - z0, .02) / bulge) ** 2.3) + .012; for (let z = z0 + .06; z < z1; z += .15) for (const e of [-1, 1]) lamps.push([xc + e * side(z), y - .03, z]); for (let i = 0; i < 6; i++) lamps.push([xc + w * (i / 5 - .5) * .94, y - .03, z1 + .014]); }
+  const glow = new THREE.MeshBasicMaterial(), bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(.021, 8, 6), glow, lamps.length), M = new THREE.Matrix4(), hue = ['#ff4a32', '#ffc02e', '#45d95a', '#3f9dff', '#ff62b8'].map(h => new THREE.Color(h)); lamps.forEach(([x, y, z], i) => { bulbs.setMatrixAt(i, M.makeTranslation(x, y - rest, z)); bulbs.setColorAt(i, hue[i % 5]); }); bulbs.onBeforeRender = () => glow.color.setScalar(.8 + .3 * AIR.uNight.value);
+  const chrome = Q.low ? new THREE.MeshLambertMaterial({ color: '#dfe5e8' }) : new THREE.MeshStandardMaterial({ color: '#eef2f4', metalness: 1, roughness: .16 }), L = [], bar = (a, b, r = .013) => L.push([[a[0], a[1] - rest, a[2]], [b[0], b[1] - rest, b[2]], r]), l = XM - .33, r = XM + .33, top = 1.66;
+  for (const x of [l, r]) { bar([x, top, -.4], [x, top, .94]); for (const z of [-.4, .05, .5, .94]) bar([x, 1.54, z], [x, top, z], .01); } for (const z of [-.4, .94]) bar([l, top, z], [r, top, z]); for (const z of [.05, .5]) bar([l, 1.585, z], [r, 1.585, z], .01);
+  for (const y of [.42, .52]) bar([X0 - .02, y, 1.13], [X1 + .02, y, 1.13], .017); for (const x of [X0 + .08, X1 - .08]) { bar([x, .42, .94], [x, .42, 1.13]); bar([x, .4, 1.13], [x, .54, 1.13]); }
+  bar([X1 - .02, 1.2, -.5], [X1 + .16, 1.27, -.56], .008); bar([X1 + .16, 1.27, -.575], [X1 + .16, 1.27, -.55], .062); const rails = bars(L, chrome); rails.castShadow = true;
+  for (const [k, m] of [['lights', bulbs], ['rails', rails]]) { m.visible = false; m.frustumCulled = false; hull.add(m); out[k] = m; } return { fit: list => { for (const k in out) out[k].visible = !!list?.includes(k); } };
+}
+
 // ---------- put together
 let art = null;
 const make = o => () => {
@@ -196,7 +209,7 @@ const make = o => () => {
   const shirt = hex => { U.array.set(own[1]); for (const [a, b] of k.cloth) for (let i = a; i < b; i++) { if (!hex) { for (let j = 0; j < 4; j++) T.array[i * 4 + j] = own[0][i * 4 + j]; continue; } for (let j = 0; j < 3; j++) T.array[i * 4 + j] = parseInt(hex.slice(1 + j * 2, 3 + j * 2), 16); U.array.set(blank, i * 2); } T.needsUpdate = U.needsUpdate = true; };
   // paint from the wallet: over the bare sheet, the boards at the back and the roofs; without a colour it is the bare steel again
   const M = mesh.geometry.attributes.surf, raw = M.array.slice(), coat = hex => { const c = hex ? [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)) : [0, 0, 0]; COAT.value.set(...c.map(v => (v / 255) ** 2.2), hex ? 1 : 0); for (const [a, b] of k.skin) for (let i = a * 4; i < b * 4; i += 4) for (let j = 0; j < 3; j++) { T.array[i + j] = hex ? c[j] : own[0][i + j]; M.array[i + j] = hex ? [0, 120, 90][j] : raw[i + j]; } T.needsUpdate = M.needsUpdate = true; };
-  return { group, mesh, shirt, ...(o.car ? { coat } : {}), man: mesh.without(k.man), hull, wheels, steer, tilt, head, chest: mesh.chest, dials: [needle, new THREE.Object3D()], ...(o.car ? {} : { foot: step }), ...(o.car ? pane(hull, REST) : {}), lamp: LAMP.value, street: STREET.value, spot: SPOT.value, triangles: (k.big.length + k.inner.length + k.small.length + k.body.length) / 3 };
+  return { group, mesh, shirt, ...(o.car ? { coat } : {}), man: mesh.without(k.man), hull, wheels, steer, tilt, head, chest: mesh.chest, dials: [needle, new THREE.Object3D()], ...(o.car ? {} : { foot: step }), ...(o.car ? { ...pane(hull, REST), ...extras(hull, REST) } : {}), lamp: LAMP.value, street: STREET.value, spot: SPOT.value, triangles: (k.big.length + k.inner.length + k.small.length + k.body.length) / 3 };
 };
 const pane = (hull, rest) => { const glass = windscreen(X1 - X0 - .1, .72); glass.position.set(XM, 1.137 - rest, -.595); glass.rotation.x = .38; hull.add(glass); return { glass }; };
 const look = { bulb: `vec3(${XM.toFixed(3)},1.42,.1)`, hub: '.52', low: '.62,.05' };

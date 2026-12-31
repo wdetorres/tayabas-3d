@@ -175,7 +175,7 @@
     <p id="guide" hidden><svg id="guide-arrow" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span id="guide-text"></span><strong id="guide-far"></strong></p>
     <p id="now"><strong id="street"></strong><span id="where"></span></p>
   </div>
-  <p id="money"></p>
+  <button id="money" type="button" aria-haspopup="dialog" hidden><strong></strong><span></span><i><u></u></i></button>
   <button id="act" type="button" hidden><kbd>F</kbd><i></i><span></span><b></b></button>
   <div id="signs">
     <p id="help" class="off"></p>
@@ -198,15 +198,20 @@
     <button id="menu-other" type="button"></button>
     <button id="pasada-open" type="button"><span></span><small id="pasada-now"></small></button>
     <button id="book-open" type="button">Places</button>
-    <button id="mine-open" type="button">My tricycle</button>
+    <button id="mine-open" type="button">My money</button>
     <button id="settings-open" type="button">Settings</button>
   </div>
   <div class="foot"><button id="menu-wrong" type="button" hidden>Something wrong?</button><button id="keys-open" type="button">Help</button><button id="about-open" type="button">About</button></div>
 </dialog>
 
 <dialog id="mine" class="sheet" aria-labelledby="mine-title">
-  <h2 id="mine-title" tabindex="-1" autofocus>My tricycle</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="mine-title" tabindex="-1" autofocus>My money</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <p id="mine-money"></p>
+  <h3>Food of Tayabas</h3>
+  <ul id="mine-food" class="goods"></ul>
+  <h3>My tricycle</h3>
+  <p class="soft">Lights and rails bring ₱5 more for every ride.</p>
+  <ul id="mine-parts" class="goods"></ul>
   <ul id="mine-list"></ul>
 </dialog>
 

@@ -43,10 +43,11 @@ export function setupShops({ pasada, wear, turnTo }) {
   function offer(s) {
     if (s.shirt && book.shirts.includes(s.shirt)) { const n = book.shirt === s.shirt ? 0 : s.shirt; return { text: `Wear ${SHIRTS[n][0].toLowerCase()}`, dot: SHIRTS[n][1], run: () => { book.shirt = n; pasada.keep(); dress(); } }; }      // the one that is worn is changed for his own
     return { text: s.dish, price: s.price, dot: s.shirt && SHIRTS[s.shirt][1], run: () => {
-      if (!pasada.spend(s.price)) return pasada.say(tell(voiceOf(s.look), 'poor'), 3); if (TAKE.has(s.dish)) { carry(s.dish); pasada.say(tell(voiceOf(s.look), 'thanks'), 3); return s; } if (s.shirt) { book.shirts.push(s.shirt); book.shirt = s.shirt; pasada.keep(); dress(); } else { car.eating = 5; car.eats = s.dish; } pasada.say(tell(voiceOf(s.look), s.shirt ? 'shirt' : 'food', !s.shirt && !COLD.has(s.dish) && 'hot', 'thanks'), 3); return s; } };
+      if (!pasada.spend(s.price)) return pasada.say(tell(voiceOf(s.look), 'poor'), 3); if (TAKE.has(s.dish) && !book.bag) { book.tried[s.dish] = 1; carry(s.dish); pasada.say(tell(voiceOf(s.look), 'thanks'), 3); return s; } if (s.shirt) { book.shirts.push(s.shirt); book.shirt = s.shirt; pasada.keep(); dress(); } else { car.eating = 5; car.eats = s.dish; book.tried[s.dish] = 1; pasada.keep(); } pasada.say(tell(voiceOf(s.look), s.shirt ? 'shirt' : 'food', !s.shirt && !COLD.has(s.dish) && 'hot', 'thanks'), 3); return s; } };
   }
   // from the seat: a stall of things to take along, when one has stopped beside it and can pay
   const stall = (x, z) => { const s = near(x, z, 5.5, s => TAKE.has(s.dish) && s.price <= book.money); return s && offer(s); };
+  const door = dish => { shops(); let best = null, least = 1e9; for (const s of listed()) { const d = Math.hypot(s.x - car.x, s.z - car.z); if (s.dish === dish && d < least) { least = d; best = s; } } return best; };       // the nearest that sells it
   // what is in the bag is given to a grown-up who stands or walks there. No reward: it is a kindness, and only for those who can say thank you
   function give(p) {
     if (!book.bag || !p || p.bag || p.stool || p.post && !p.post.voice) return null; const { id } = LOOKS[p.look], voice = p.post?.voice || voiceOf(id); if (id === 'boy' || id === 'girl') return null;
@@ -59,5 +60,5 @@ export function setupShops({ pasada, wear, turnTo }) {
     if (!car.foot && (pasada.on || Math.abs(car.speed) > 5)) return; const s = near(x, z, 14, car.foot ? undefined : s => TAKE.has(s.dish) || s.dish === 'Pansit habhab'); if (s) warm(voiceOf(s.look));
   }
   const close = () => { for (const away of sellers.values()) away(); sellers.clear(); wait = 0; };
-  return { near, offer, stall, give, step, close };
+  return { near, offer, stall, door, takes: s => TAKE.has(s.dish) && !book.bag,       /* with a full hand he eats it there */ give, step, close };
 }

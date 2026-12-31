@@ -83,6 +83,8 @@ export function updateSound(car, at, horn, dt) {
   if (at.bell < 700 && now > bellAt) { bellAt = now + 240; bell(at.bell); }
   S.voices.forEach((o, i) => { const c = at.others[i]; if (!c) return glide(o.g.gain, 0, .2); glide(o.g.gain, .34 / (1 + (c.d / 7) ** 1.6), .1); glide(o.pan.pan, clamp(c.side, -.9, .9), .1); glide(o.a.gain, c.small ? 1 : 0, .1); glide(o.b.gain, c.small ? 0 : 1, .1); glide(o.sa.playbackRate, .55 + c.v / 13, .15); glide(o.sb.playbackRate, .55 + c.v / 16, .15); });
 }
+// two bright notes when money comes in
+export function coin() { if (!A || muted) return; const t = A.currentTime; for (const [f, at] of [[1319, 0], [1760, .09]]) { const o = A.createOscillator(), g = gain(0), s = t + at; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(.09, s + .005); g.gain.exponentialRampToValueAtTime(1e-4, s + .4); o.connect(g); o.start(s); o.stop(s + .42); o.onended = () => g.disconnect(); } }
 // people speaking, one at a time: the file of a voice is fetched once somebody with that voice is near. Words that arrive too late are left out, they are on the screen
 const SAID = {}; let mouth = null, turn = 0;
 export const warm = voice => muted ? null : SAID[voice] ||= fetch(`data/voices/${voice}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new OfflineAudioContext(1, 1, RATE).decodeAudioData(b)).catch(() => { setTimeout(() => delete SAID[voice], 30000); });

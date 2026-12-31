@@ -8,7 +8,7 @@ import { posts } from './posts.js';
 import { makeMarks, mark, showMarks } from './marks.js';
 import { makeProps, updateProps } from './props.js';
 import { agents, parked } from './traffic.js';
-export const car = { x: 0, z: 0, y: 0, h: 0, vx: 0, vz: 0, vy: 0, w: 0, turn: 0, steer: 0, pitch: 0, roll: 0, wp: 0, wr: 0, speed: 0, road: null, bump: 0, body: null, travelled: 0, rpm: 700, gear: 1, load: 0, slip: 0, shift: 0, air: 0, brake: false, under: 'asphalt', skid: [0, 0, 0], ax: 0, ay: 0, scrape: 0, rub: [0, 0, 0, 0], splash: 0, aid: 0, clatter: 0, sort: 0, ride: '', size: null, foot: false, left: null, shirt: null, ghost: false };       // turn: where the handlebar is, -1 to 1 of what this speed allows. aid: 1 when it starts to back out by itself, 2 when it was put back on the street. rub: where it scrapes [x, z, metres ahead], and whether that strikes sparks
+export const car = { x: 0, z: 0, y: 0, h: 0, vx: 0, vz: 0, vy: 0, w: 0, turn: 0, steer: 0, pitch: 0, roll: 0, wp: 0, wr: 0, speed: 0, road: null, bump: 0, body: null, travelled: 0, rpm: 700, gear: 1, load: 0, slip: 0, shift: 0, air: 0, brake: false, under: 'asphalt', skid: [0, 0, 0], ax: 0, ay: 0, scrape: 0, rub: [0, 0, 0, 0], splash: 0, aid: 0, clatter: 0, sort: 0, ride: '', size: null, foot: false, left: null, shirt: null, parts: [], ghost: false };       // turn: where the handlebar is, -1 to 1 of what this speed allows. aid: 1 when it starts to back out by itself, 2 when it was put back on the street. rub: where it scrapes [x, z, metres ahead], and whether that strikes sparks
 export const input = { up: 0, down: 0, left: 0, right: 0, hand: 0, back: 0, run: 0, stick: 0 };       // 0 to 1; back: look behind; run and stick (a thumb steers) are for walking
 export const rides = Object.keys(GARAGE);
 let V, J, pool; const models = {}, SHADE = { uBody: { value: new THREE.Vector4() }, uTyre: { value: [0, 0, 0, 0].map(() => new THREE.Vector2()) }, uFall: { value: new THREE.Vector4() } };       // uFall: where the shadow of a point .16 m up falls [right, ahead], the tyre's radius, how dark
@@ -20,10 +20,11 @@ export function buildCar() {
 }
 // the drawn model of the chosen vehicle; built the first time it is chosen. ponytail: that first time the picture stands still for a moment; build it in idle time if that annoys
 function dress() {
-  const m = models[car.ride] ||= V.make(); m.rest ??= m.hull.position.y; if (J) car.body.remove(J.group); J = m; J.shirt?.(car.shirt); J.coat?.(car.coat); J.man?.(!car.foot); car.body.add(J.group); const [w, l, off, h, dark] = V.shade; SHADE.uBody.value.set(w, l, dark, h);
+  const m = models[car.ride] ||= V.make(); m.rest ??= m.hull.position.y; if (J) car.body.remove(J.group); J = m; J.shirt?.(car.shirt); J.coat?.(car.coat); J.fit?.(car.parts); J.man?.(!car.foot); car.body.add(J.group); const [w, l, off, h, dark] = V.shade; SHADE.uBody.value.set(w, l, dark, h);
   SHADE.uTyre.value.forEach((q, i) => { const w = V.wheels[i]; w ? q.set(w.x, w.f + off) : q.set(99, 99); });
 }
 export const coat = hex => { car.coat = hex; J?.coat?.(hex); };       // the paint of his tricycle, null for bare steel
+export const fit = list => { car.parts = list; J?.fit?.(list); };       // the lights and rails that were bought for it
 export const wear = hex => { car.shirt = hex; J?.shirt?.(hex); };       // the colour of the rider's shirt, null for his own
 // off it and on again (js/walk.js): what was ridden stays where it stands, as car.left
 const ME = { front: .25, back: .25, half: .25, mass: 75, twist: 0, behind: .5, line: [0, 0], ring: [0, 0] };
