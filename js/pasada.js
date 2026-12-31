@@ -49,12 +49,12 @@ export function setupPasada(g) {
     const { p, look, who } = now; off(); g.flag(null); rider(look); recent = [p.id, ...recent].slice(0, 5); g.press(''); g.tip('', 0); Object.assign(now, { is: 'ride', open: lesson || book.lost > 1 && !book.stamps[p.id], dark: false, helped: false, best: 1e9, idle: 0, near: false, still: 0, hit: true, hits: 0, rough: 0, hurt: 0, pace: 0 }); guide(); g.turn(); say(tell(who, 'to:' + p.id) || `Sa ${p.short} po.`, 6);
   }
   function guide() { const [x, z] = at(...now.p.at); g.lead({ x, z, look: now.p, name: now.p.short, quiet: true, dark: now.dark }); }
-  // the way is shown for the first metres only, and the rest one knows. Who stands still, goes wrong or looks at the map gets it back, and the passenger says the place again: nobody can be lost or fail
+  // the way is shown for the first metres only, and the rest one knows. Who stands still, goes wrong or looks at the map gets it back, and the name of the place once more, in writing: nobody can be lost or fail
   function memory(dt) {
     const left = g.left(); if (left === null || now.open || now.helped) return; if (g.led()) return hint(); now.all ??= left;
     if (!now.dark) { if (left < now.all - Math.min(60, now.all * .35)) { now.dark = true; now.best = left; g.dark(true); if (!book.told) now.tell = true; } return; }
     now.best = Math.min(now.best, left); now.idle = Math.abs(car.speed) < .6 && !now.near && !input.up && !(pad.gas > .1) ? now.idle + (g.blocked() ? 0 : dt) : 0; if (now.tell && spoken()) { now.tell = false; book.told = 1; keep(); g.tip('Now from memory, for a bigger tip. Lost? Just stop.', 8); }
-    if (now.idle > 6 || left > now.best + 100 && astray(dt)) hint();
+    if (now.idle > 6 || left > now.best + 100 && astray(dt)) { hint(); g.tip(`Going to <b>${now.p.short}</b>.`, 5); }
   }
   const spoken = () => left <= 0;                         // the line of speech is gone
   const astray = dt => { if ((now.check = (now.check || 0) - dt) > 0) return false; now.check = 1; const w = findWay(car.x, car.z, now.s.x, now.s.z); return !w || w.L > now.best + 100; };       // not when one only has to turn round
