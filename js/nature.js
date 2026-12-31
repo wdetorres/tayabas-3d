@@ -9,7 +9,7 @@ import { kept, open, leafy, paved as decked, bedded, gap } from './resort-ground
 import { lit, Q } from './light.js';
 import { U } from './ground.js';
 import { planted } from './landmarks/sights-chapels.js';
-import { growth } from './verge.js';
+import { growth, RIPE } from './verge.js';
 import { MODELS, LIVE, WIND, corners, buildModels, drawPlants, leafMaterial, leafShadow, farMaterial, farShadow, bladePatch, tuftPatch, weedPatch } from './plants.js';
 export const nature = { group: new THREE.Group(), reach: 1500, time: LIVE.uT, near: false };
 const C = 64, BLOCK = 12, cells = new Map(), blocks = new Map(), focus = { value: new THREE.Vector4() }, id = (i, j) => (i + 4096) * 8192 + j + 4096;
@@ -34,7 +34,7 @@ function rows(i, j, step, salt, jit, f) {
 }
 // crop land is cut into rice fields with low grass banks between them: 7 to 10 = rice from young to ripe, 2 = bank or resting field
 const FA = .5, fc = Math.cos(FA), fs = Math.sin(FA);
-function crop(x, z) { const n = vn(x / 70, z / 70 + 5) * 9, u = (x * fc + z * fs + n) / 44, v = (z * fc - x * fs - n) / 29, i = Math.floor(u), j = Math.floor(v), q = hash(i * 7 + 3, j), du = Math.min(u - i, 1 - u + i) * 44, dv = Math.min(v - j, 1 - v + j) * 29; return q < .16 || du < .75 || dv < .75 ? 2 : 7 + Math.floor(hash(i, j * 5 + 1) ** 1.3 * 3.99); }
+function crop(x, z) { const n = vn(x / 70, z / 70 + 5) * 9, u = (x * fc + z * fs + n) / 44, v = (z * fc - x * fs - n) / 29, i = Math.floor(u), j = Math.floor(v), q = hash(i * 7 + 3, j), du = Math.min(u - i, 1 - u + i) * 44, dv = Math.min(v - j, 1 - v + j) * 29; return q < .16 || du < .75 || dv < .75 ? 2 : RIPE.some(r => gap(r, x, z) < 0) ? 10 : 7 + Math.floor(hash(i, j * 5 + 1) ** 1.3 * 3.99); }
 // what the land is for the plants: satellite cover, but fields split into paddies, and the town centre paved (5) or mown (11)
 const patio = (x, z) => Math.hypot(x + 12, z + 14) < 33;                                                 // in front of the basilica: a mown lawn, without trees or utility poles
 export function land(x, z) { const g = patio(x, z) ? 2 : coverAt(x, z); return g === 3 ? crop(x, z) : (g === 4 || g === 2) && (x * x + z * z < 5e5 || kept(x, z)) ? (g === 4 ? 5 : 11) : g; }
