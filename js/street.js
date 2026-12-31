@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { W, surface, height, hash, clamp, wall, coverAt, nearestRoad } from './world.js';
 import { roadAt, walkOf, kerbed } from './roads.js';
-import { along, wallAt, wallOf, NOSHED } from './verge.js';
+import { along, wallAt, wallOf, NOSHED, SHOULDER } from './verge.js';
 import { Kit } from './kit.js';
 import { plans, under, fenced, atDoor } from './city.js';
 import { K2 } from './landmarks/sights-k2.js';
@@ -158,11 +158,11 @@ function lot(b, o, x, z) {                                   // how this house i
   lots.set(key, l); return l;
 }
 const seen = (o, q) => { const key = `${o.id} ${q}`; let l = lots.get(key); if (!l) { const [, a, b, type, h, c, off = 1] = wallOf(o.id, q), col = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); lots.set(key, l = { f: { type, h: +h, col, seed: Math.floor(hash(o.id, a) * 16000), bare: true, iron: [40, 42, 44], trim: col, mesh: type === 'wire' }, off: +off, gate: -9, room: .25, lv: 2 }); } return l; };   // a wall of js/verge.js
-const good = (x, z, o, off, room) => { if (wall(x, z, false).d < room) return false; const [a, b] = edges(x, z, o); return a > off - .45 && b > 1.9 && roadGap(x, z) > .85 && riverGap(x, z) > 1 && coverAt(x, z) !== 6 && !onMark(x, z, .6) && !trunk(x, z, .3); };
+const good = (x, z, o, off, room, seen) => { if (wall(x, z, false).d < room) return false; const [a, b] = edges(x, z, o); return a > off - .45 && b > 1.9 && roadGap(x, z) > .85 && riverGap(x, z) > 1 && coverAt(x, z) !== 6 && (seen && SHOULDER[o.id] || !onMark(x, z, .6)) && !trunk(x, z, .3); };   // the concrete shoulder is a mark too, and a wall of js/verge.js may stand at its edge
 const panels = new Map(), own = f => [f.x, f.z];
 function panelAt(o, k, e) {
   const key = (o.id * 8192 + k) * 2 + (e > 0); let p = panels.get(key); if (p !== undefined) return p; p = null; const s = k * EDGE;
-  if (k > 0 && s + EDGE < o.len - 1) { const m = spot(o, s + 1, e, 3.6), n = wall(m.x, m.z, false), q = wallAt(o.id, s + 1, e), l = q < 0 ? !cleared(m.x, m.z) && Math.hypot(m.x - 65.6, m.z + 125.9) > 7 /* the pansit habhab stand is open to the street */ && n.i >= 0 && n.i < W.bld.length && n.d < 13 && lot(n.i, o, m.x, m.z) : seen(o, q); if (l && !marksOf(o).some(q => q.what === 'shed' && q.e === e && Math.abs(q.s - s - 1) < 4.2) && bayAt(o, Math.floor((s + 1) / BAY), e)?.kind !== 'tent' && !fenced(...own(spot(o, s + 1, e, l.off)), q < 0 ? 4 : 1.8)) { const A = spot(o, s, e, l.off), B = spot(o, s + EDGE, e, l.off), L = Math.hypot(A.x - B.x, A.z - B.z); if (L > 1.2 && L < 3.2 && good(A.x, A.z, o, l.off, l.room) && good(B.x, B.z, o, l.off, l.room) && wall((A.x + B.x) / 2, (A.z + B.z) / 2, false).d > .3) p = { A, B, l, own: q < 0 ? n.i : -1 - q, s, k, e, o }; } }
+  if (k > 0 && s + EDGE < o.len - 1) { const m = spot(o, s + 1, e, 3.6), n = wall(m.x, m.z, false), q = wallAt(o.id, s + 1, e), l = q < 0 ? !cleared(m.x, m.z) && Math.hypot(m.x - 65.6, m.z + 125.9) > 7 /* the pansit habhab stand is open to the street */ && n.i >= 0 && n.i < W.bld.length && n.d < 13 && lot(n.i, o, m.x, m.z) : seen(o, q); if (l && !marksOf(o).some(q => q.what === 'shed' && q.e === e && Math.abs(q.s - s - 1) < 4.2) && bayAt(o, Math.floor((s + 1) / BAY), e)?.kind !== 'tent' && !fenced(...own(spot(o, s + 1, e, l.off)), q < 0 ? 4 : 1.8)) { const A = spot(o, s, e, l.off), B = spot(o, s + EDGE, e, l.off), L = Math.hypot(A.x - B.x, A.z - B.z); if (L > 1.2 && L < 3.2 && good(A.x, A.z, o, l.off, l.room, q >= 0) && good(B.x, B.z, o, l.off, l.room, q >= 0) && wall((A.x + B.x) / 2, (A.z + B.z) / 2, false).d > .3) p = { A, B, l, own: q < 0 ? n.i : -1 - q, s, k, e, o }; } }
   panels.set(key, p); return p;
 }
 const up = f => [f.x, height(f.x, f.z), f.z], leafy = (f, r) => f.seed % 3 ? [20, f.h * (.85 + .3 * r)] : [15, f.h * (.5 + .16 * r)];   // a hedge of croton or of a green shrub: model, size
