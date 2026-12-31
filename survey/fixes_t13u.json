@@ -93,41 +93,6 @@
    }
   ]
  },
- "507.8,651.8": {
-  "floors": 1,
-  "lower": {
-   "mat": "plaster",
-   "color": "#9a9c9e"
-  },
-  "state": "kept",
-  "place": 0.8,
-  "src": "SV",
-  "date": "2024-05",
-  "part": [
-   {
-    "at": "f1",
-    "h": [
-     2.9
-    ],
-    "m": [
-     "plaster #9a9c9e"
-    ],
-    "roof": "shed #8f8b86 6 .7",
-    "age": 0.55,
-    "w": {
-     "f": [
-      "open 6 56 0 2.2 d120; iron 6 56 0 1 #7a4a3a; wash 8 52; pane 68 92 .9 2 l2"
-     ]
-    },
-    "sure": 0.42,
-    "src": "SV 2024-05",
-    "t": "#8f8b83",
-    "k": "home",
-    "x": [],
-    "y": []
-   }
-  ]
- },
  "footprints": [
   {
    "where": "added in fixes_t13u",
