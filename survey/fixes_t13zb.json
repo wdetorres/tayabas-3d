@@ -1,0 +1,115 @@
+{
+ "22556": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#eceae6"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     2.3
+    ],
+    "m": [
+     "plaster #eceae6"
+    ],
+    "t": "#e6e2d6",
+    "roof": "deck #d8d6d0",
+    "age": 0.75,
+    "w": {
+     "f": [
+      "band 0 100 0 .3 #8f8c86"
+     ]
+    },
+    "k": "home",
+    "y": [],
+    "x": []
+   }
+  ]
+ },
+ "459.9,530.5": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#eceef0"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f0",
+    "in": [
+     2.7
+    ],
+    "h": [
+     3.0
+    ],
+    "m": [
+     "plaster #eceef0"
+    ],
+    "t": "#7fa3cf",
+    "roof": "gable front #8f9294 18 .6",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "band 0 100 0 1 #7fa6d0; leaf 70 84 0 2.1 #4a6a9a; pane 16 56 1.1 2.2 l3; awn 12 60 2.3 2.7 #4a7ab8"
+     ]
+    },
+    "y": [],
+    "sure": 0.45,
+    "src": "SV 2024-05",
+    "x": []
+   }
+  ]
+ },
+ "633.3,795.6": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside it"
+ },
+ "637.8,798.0": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#9a9ea0"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     2.9
+    ],
+    "m": [
+     "plaster #9a9ea0"
+    ],
+    "roof": "gable front #d0a22e 18 .8",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "pane 8 32 .8 2 l3; leaf 44 56 0 2.1 #5a4a3a; pane 68 92 .8 2 l3"
+     ]
+    },
+    "sure": 0.42,
+    "src": "SV 2024-05",
+    "t": "#8f8b83",
+    "k": "home",
+    "y": [
+     "f 2 | wall 0 44 0 1.3 #e8e6e0; gate 45 56 0 1.6 #7a5236 bars; wall 57 100 0 1.3 #e8e6e0"
+    ],
+    "x": []
+   }
+  ]
+ }
+}
