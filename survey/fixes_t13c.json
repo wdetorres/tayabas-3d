@@ -512,43 +512,6 @@
    }
   ]
  },
- "627.0,782.0": {
-  "floors": 2,
-  "lower": {
-   "mat": "plaster",
-   "color": "#8f959a"
-  },
-  "state": "kept",
-  "place": 0.8,
-  "src": "SV",
-  "date": "2024-05",
-  "part": [
-   {
-    "at": "f2",
-    "h": [
-     2.9,
-     2.9
-    ],
-    "m": [
-     "plaster #8f959a",
-     "stone #a89c88"
-    ],
-    "roof": "hip #4a7ab8 20 .6",
-    "age": 0.55,
-    "k": "home",
-    "n": "store",
-    "w": {
-     "f": [
-      "iron 4 60 0 2.4 #d8d8d4; leaf 74 86 0 2.2 #d8d8d4",
-      "pane 8 40 .9 2 l3; pane 60 90 .9 2 l3"
-     ]
-    },
-    "sure": 0.42,
-    "src": "SV 2024-05",
-    "t": "#3f6ab8"
-   }
-  ]
- },
  "573.5,846.0": {
   "gone": true,
   "src": "SV",

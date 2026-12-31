@@ -3160,64 +3160,6 @@
  "footprints": [
   {
    "where": "added in fixes_t10k",
-   "what": "grey house of two storeys with a blue roof",
-   "poly": [
-    [
-     626.83,
-     775.28
-    ],
-    [
-     633.71,
-     782.54
-    ],
-    [
-     627.17,
-     788.72
-    ],
-    [
-     620.29,
-     781.46
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 2,
-    "lower": {
-     "mat": "plaster",
-     "color": "#8f959a"
-    },
-    "part": {
-     "at": "f2",
-     "h": [
-      2.9,
-      2.9
-     ],
-     "m": [
-      "plaster #8f959a",
-      "block #9a9c9e"
-     ],
-     "t": "#3f6ab8",
-     "roof": "hip #4a7ab8 20 .6",
-     "age": 0.55,
-     "k": "home",
-     "w": {
-      "f": [
-       "iron 4 60 0 2.4 #d8d8d4; leaf 74 86 0 2.2 #d8d8d4",
-       "pane 8 40 .9 2 l3; pane 60 90 .9 2 l3"
-      ]
-     }
-    },
-    "wide": 10,
-    "roof": {
-     "form": "hip",
-     "color": "#4a7ab8",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t10k",
    "what": "two storeys, bare blocks over a green ground floor",
    "poly": [
     [

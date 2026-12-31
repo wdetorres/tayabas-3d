@@ -1,41 +1,4 @@
 {
- "729.9,682.8": {
-  "floors": 1,
-  "lower": {
-   "mat": "sheet",
-   "color": "#6a2a26"
-  },
-  "state": "kept",
-  "place": 0.8,
-  "src": "SV",
-  "date": "2024-05",
-  "part": [
-   {
-    "at": "f1",
-    "h": [
-     2.5
-    ],
-    "m": [
-     "sheet #6a2a26"
-    ],
-    "t": "#7a3f34",
-    "roof": "shed #6a3a34 5 .2",
-    "age": 0.5,
-    "k": "home",
-    "w": {
-     "f": [
-      "band 0 3 0 2.8 #d07a3a; band 32 35 0 2.8 #3a5a9a; band 65 68 0 2.8 #d07a3a; roll 72 90 0 2.3 #5a2420"
-     ]
-    },
-    "sure": 0.72,
-    "src": "SV 2024-05",
-    "n": "food",
-    "x": [
-     "skirt f 2.4 1.6 .3 #d9d8d2 #d9d8d2"
-    ]
-   }
-  ]
- },
  "23094": {
   "gone": true,
   "src": "SV",
