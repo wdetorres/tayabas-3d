@@ -124,9 +124,9 @@ function aprons() {
   for (const [x, z, u, w] of [[-1, 0, 46, 10], [39, -52, 5.6, 52], [15, 17.5, 66, 32], [-8, 17, 23, 26]]) {                // the forecourts of the mall and the yard of the terminal: corner, length and depth along the front of the mall (js/landmarks/sights-primark.js)
     const at = (a, b) => [296.6 + (x + a) * .5885 + (z + b) * .8085, 173.1 - (x + a) * .8085 + (z + b) * .5885], v = pos.length / 3; for (const [a, b] of [[0, 0], [u, 0], [0, w], [u, w]]) { const p = at(a, b); pos.push(p[0], 1, p[1]); } idx.push(v, v + 1, v + 2, v + 2, v + 1, v + 3); for (let a = 0; a <= u; a += 1.5) for (let b = .5; b <= w; b += 1.5) (W.bare ??= []).push(at(a, b));
   }
-  for (const id in SHOULDER) for (const t of SHOULDER[id].split('|')) {      // the concrete shoulders of the highway
-    const o = W.ways[id], [side, a, b, far] = t.split(' '), e = side === 'R' ? 1 : -1; let last = -1;
-    for (let s = +a; s <= Math.min(+b, o.len - .1); s += 1.5) { const [x, z, dx, dz] = along(o, s), nx = -dz * e, nz = dx * e, v = pos.length / 3; for (const m of [-.3, +far]) pos.push(x + nx * (o.hw + m), 1, z + nz * (o.hw + m)); if (last >= 0) idx.push(last, last + 1, v, v, last + 1, v + 1); last = v; for (let m = .4; m < far; m += 1) (W.bare ??= []).push([x + nx * (o.hw + m), z + nz * (o.hw + m)]); }
+  for (const id in SHOULDER) for (const t of SHOULDER[id].split('|')) {      // the concrete shoulders of the highway; a fifth word: bare earth, a dirt track
+    const o = W.ways[id], [side, a, b, far, soil] = t.split(' '), e = side === 'R' ? 1 : -1, y = soil ? 1.4 : 1; let last = -1;
+    for (let s = +a; s <= Math.min(+b, o.len - .1); s += 1.5) { const [x, z, dx, dz] = along(o, s), nx = -dz * e, nz = dx * e, v = pos.length / 3; for (const m of [-.3, +far]) pos.push(x + nx * (o.hw + m), y, z + nz * (o.hw + m)); if (last >= 0) idx.push(last, last + 1, v, v, last + 1, v + 1); last = v; for (let m = .4; m < far; m += 1) (W.bare ??= []).push([x + nx * (o.hw + m), z + nz * (o.hw + m)]); }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); return g;
 }
@@ -228,7 +228,7 @@ const MAIN = `
     if(paved>.5&&kind<.5&&deck<.5){ float sp=body*smoothstep(-1.1,.05,d+(q4-.5)*1.4-.35*track)*.62; w[2]+=sp; }                  // dirt washed onto the edge
     if(paved<.5){ float mid2=exp(-o*o/(.05+.35*q4))*smoothstep(.42,.62,q2*.6+q4*.4)*step(hw,3.2); for(int i=2;i<9;i++) w[i]*=1.-body; w[5]+=body*(.75+.4*(q3-.5)); w[2]+=body*(.45+.5*track+(q4-.5)); w[3]+=body*mid2*1.1; }
     float by=0.; if(deck<.5&&f1.a>.02&&f1.a<.75){ vec2 px1=1./vec2(textureSize(uF[1],0)); by=max(max(textureLod(uF[1],fu+vec2(px1.x,0.),0.).a,textureLod(uF[1],fu-vec2(px1.x,0.),0.).a),max(textureLod(uF[1],fu+vec2(0.,px1.y),0.).a,textureLod(uF[1],fu-vec2(0.,px1.y),0.).a)); }          // next to a bridge the values between 0 and its 1 are no forecourt
-    if(deck<.5&&f1.a<.75&&by<.75){ ap=smoothstep(.17,.25,f1.a+(q4-.5)*.14+(q3-.5)*.10)*(1.-body)*step(3.,up); for(int i=2;i<9;i++) w[i]*=1.-ap; w[1]=max(w[1],ap); w[5]+=ap*.75*smoothstep(.56,.80,q4*.6+q2*.4); }
+    if(deck<.5&&f1.a<.75&&by<.75){ ap=smoothstep(.17,.25,f1.a+(q4-.5)*.14+(q3-.5)*.10)*(1.-body)*step(3.,up); for(int i=2;i<9;i++) w[i]*=1.-ap; float dirt=ap*smoothstep(.58,.66,f1.a); w[1]=max(w[1],ap-dirt); w[5]+=max(dirt,ap*.75*smoothstep(.56,.80,q4*.6+q2*.4)); w[3]+=dirt*smoothstep(.45,.7,q2*.6+q4*.4); }
     int A=0,B=1; float wA=-1.,wB=-1.; for(int i=0;i<9;i++){ if(w[i]>wA){ B=A; wB=wA; A=i; wA=w[i]; } else if(w[i]>wB){ B=i; wB=w[i]; } }
     vec2 gA,gB=vec2(0.); float lA=float(A), t=0.; vec3 mean=textureLod(uCol,vec3(.5,.5,lA),12.).rgb; vec4 a=vec4(mean,.5); gA=vec2(0.); float crisp=1.-smoothstep(110.,150.,dc); if(crisp>0.) a=mix(a,tap(lA,dx,dy,q1,gA),crisp); a.rgb*=a.rgb; mean*=mean; vec4 c=a; vec2 g=gA;
     if(wB>.02){ vec4 b=tap(float(B),dx,dy,q1,gB); b.rgb*=b.rgb; float far=smoothstep(.004,.05,px)*(1.-road), k=mix(.15,.9,far), x=(wB-wA)/(wA+wB)+(b.a-a.a)*.75; t=smoothstep(-k,k,x); if(wB<.25) t*=wB*4.; c=mix(a,b,t); g=mix(gA,gB,t); }
