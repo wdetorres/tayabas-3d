@@ -5231,7 +5231,7 @@
 {"id":"a706","rect":[-201.35,124.25,0.9,0.15,309.8],"parts":["@2 h1.9 mtiles#6a4f42 t#8f8b83 kwall a.55/^none/fV6-48,52-94 .5 1.5 l1 #eeeeea"]},
 {"id":"a707","rect":[-178.94,96.32,1.25,0.15,310.1],"parts":["@2 h2 msheet#8fc4a4 t#8f8b83 kwall a.55/^none/f"]},
 {"id":"a708","rect":[-180.33,97.97,0.9,0.15,310.0],"parts":["@2 h2.1 m#a5d0b0 t#8f8b83 kwall a.55/^none/f"]},
-{"id":"a709","rect":[-173.94,99.08,5.21,0.15,222.7],"parts":["@2 h1.9 msheet#8a8f8c t#8f8b83 kwall a.55/^none/f"]},
+{"id":"a709","rect":[-173.94,99.08,5.21,0.15,222.7],"parts":["@2 h1.9 m#3f5a3a t#8f8b83 kwall a.55/^none/fI* .1 1.85 #7f9a86 mesh"]},
 {"id":"a710","rect":[-178.65,98.46,1.5,0.8,130.0],"parts":["@0 h2.2 msheet#8a5a40 t#8f8b83 kopen a.55/^shed #8a4a34 8 .3/fO3-97 0 2 d120"]},
 {"id":"a711","rect":[251.06,-86.04,8.3,2.1,123.0],"replaces":[20730],"parts":["@3 h3 m#dfe6e0 t#a5303a kgarage i1.8,0,0,1.1/^shed #a5303a slope f/fP5-23 l2 #888+I #888;L27-42 #888;G46-98 #c9ccca mesh;vent 30-60 2.5 2.8/xgutter #a5303a/xdish"]},
 {"id":"a712","rect":[-334.2,149.7,3.2,2.35,310.3],"replaces":[17779],"parts":["@2 h2.9,2.9,2.8 m#9fd07a t#c9c7bc khome p.9 i0/^deck #8a9a7a/fP12-42 l2+I #332;L62-76 r1 #322;T4-40 0 n4 big|C* #eeeae0 d100 turned;I* .95 2.6 o100 #444;Q3-97 .95 n9;L22-36 r2 #322;P52-78 l2|B* 0 .9 #8a5a48 stone p4;P4-32,36-64,68-96 1 1.9 l2 #ddd;Q4-96 2.3 n7/rB* 0 2.9 #2f6a4c p1|B* 0 2.9 #2f6a4c p1|B* 0 2.8 #2f6a4c p1/kf 3 1 .28 #853"]},

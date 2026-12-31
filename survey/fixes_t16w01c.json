@@ -1,0 +1,37 @@
+{
+ "-173.9,99.1": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#3f5a3a"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f2",
+    "h": [
+     1.9
+    ],
+    "m": [
+     "plaster #3f5a3a"
+    ],
+    "roof": "none",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "iron 0 100 .1 1.85 #7f9a86 mesh"
+     ]
+    },
+    "y": [],
+    "sure": 0.42,
+    "src": "SV 2024-06",
+    "t": "#8f8b83",
+    "k": "wall",
+    "x": []
+   }
+  ]
+ }
+}
