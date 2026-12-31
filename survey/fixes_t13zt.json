@@ -120,63 +120,6 @@
    "what": "house",
    "poly": [
     [
-     720.01,
-     713.83
-    ],
-    [
-     725.03,
-     708.95
-    ],
-    [
-     728.1,
-     712.11
-    ],
-    [
-     723.07,
-     716.98
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 1,
-    "lower": {
-     "mat": "boards",
-     "color": "#cfae62"
-    },
-    "part": {
-     "at": "f0",
-     "h": [
-      2.5
-     ],
-     "m": [
-      "boards #cfae62"
-     ],
-     "t": "#8f8b83",
-     "roof": "shed #b89c5c 6 .5",
-     "age": 0.55,
-     "k": "open",
-     "w": {
-      "f": [
-       "open 4 56 0 2.2 d350 #4a4030; pane 66 92 .9 1.9 l2"
-      ]
-     },
-     "x": [],
-     "y": []
-    },
-    "wide": 7.000000000000004,
-    "roof": {
-     "form": "shed",
-     "color": "#b89c5c",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t13zt",
-   "what": "house",
-   "poly": [
-    [
      713.76,
      725.33
     ],
