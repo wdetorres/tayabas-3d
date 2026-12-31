@@ -37,7 +37,8 @@ const FA = .5, fc = Math.cos(FA), fs = Math.sin(FA);
 function crop(x, z) { const n = vn(x / 70, z / 70 + 5) * 9, u = (x * fc + z * fs + n) / 44, v = (z * fc - x * fs - n) / 29, i = Math.floor(u), j = Math.floor(v), q = hash(i * 7 + 3, j), du = Math.min(u - i, 1 - u + i) * 44, dv = Math.min(v - j, 1 - v + j) * 29; return q < .16 || du < .75 || dv < .75 ? 2 : 7 + Math.floor(hash(i, j * 5 + 1) ** 1.3 * 3.99); }
 // what the land is for the plants: satellite cover, but fields split into paddies, and the town centre paved (5) or mown (11)
 const patio = (x, z) => Math.hypot(x + 12, z + 14) < 33;                                                 // in front of the basilica: a mown lawn, without trees or utility poles
-export function land(x, z) { const g = patio(x, z) ? 2 : coverAt(x, z); return g === 3 ? crop(x, z) : (g === 4 || g === 2) && (x * x + z * z < 5e5 || kept(x, z)) ? (g === 4 ? 5 : 11) : g; }
+const rice = (x, z) => W.rice?.some(r => gap(r, x, z) < 0);                                              // W.rice: rice fields seen from the street that the satellite picture takes for woods
+export function land(x, z) { const g = patio(x, z) ? 2 : rice(x, z) ? 3 : coverAt(x, z); return g === 3 ? crop(x, z) : (g === 4 || g === 2) && (x * x + z * z < 5e5 || kept(x, z)) ? (g === 4 ? 5 : 11) : g; }
 const pick = (r, ...w) => { for (const [i, p] of w) if ((r -= p) < 0) return i; return w[0][0]; };
 const GAP = [2.4, 1.7, 1.5, 1.5, 2.6, 2.4, 2.8, 2, 2.2, 1.8, 2.4, 2.2, 2.4, 2.2], ROOM = [3.4, 1.5, 1.2, 1.2, 4.2, 3.6, 5, 2.9, 3.2, 3, 5, 4, 2.4, 2];   // free ground a trunk needs beside a road, and beside a wall
 const marks = new Set(), paved = new Set(), spot = (x, z) => (x >> 1) * 65536 + (z >> 1);                            // where the landmarks stand: some of them, like the kiosks of the plaza, are not in wall()
@@ -45,7 +46,7 @@ export const onMark = (x, z, r) => { if (patio(x, z)) return true; for (let j = 
 function bed(out, i, j, tree) { for (const [k, [m, s, x, z]] of bedded(i, j).entries()) if (m < 14 === tree) out.push(x, height(x, z) - .1, z, s, hash(k, x | 0) * 6.2832, hash(k, z | 0), .95, m); }   // gardens of the resorts
 const sown = (out, i, j, trees) => { for (const [x, z, m, s, tone] of planted) if (m < 14 === trees && Math.floor(x / C) === i && Math.floor(z / C) === j) { const h = x * 37 + z * 11 | 0; out.push(x, height(x, z) - .06, z, s, hash(h, 7) * 6.2832, tone ?? hash(h, 8), .95, m); } };   // the gardens of the landmarks
 // W.bed: ground [x, z, ...] without wild grass and herbs either, a river bed. W.clear: ground [x, z, ...] whose trees and bushes are known: only what the landmarks and the survey put there stands on it
-export const cleared = (x, z) => W.clear?.some(r => gap(r, x, z) < 0);
+export const cleared = (x, z) => W.clear?.some(r => gap(r, x, z) < 0) || rice(x, z);
 const grove = (x, z) => smooth(vn(x / 230 + 31, z / 230) * 2.2 - .55);
 function tall(i, j) {
   const out = [], f = (x, z, h) => {
