@@ -782,67 +782,6 @@
    "what": "house",
    "poly": [
     [
-     561.98,
-     693.95
-    ],
-    [
-     555.58,
-     687.31
-    ],
-    [
-     559.9,
-     683.14
-    ],
-    [
-     566.3,
-     689.78
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 1,
-    "lower": {
-     "mat": "plaster",
-     "color": "#6e2a30"
-    },
-    "part": {
-     "at": "f2",
-     "h": [
-      2.9
-     ],
-     "m": [
-      "plaster #6e2a30"
-     ],
-     "t": "#8f8b83",
-     "roof": "shed #b9bdc4 8 .6",
-     "age": 0.55,
-     "k": "home",
-     "w": {
-      "f": [
-       "open 4 50 0 2.4 d200; pane 62 92 .8 2 l3"
-      ]
-     },
-     "x": [
-      "skirt f 2.4 1 .3 #8f9a90"
-     ],
-     "y": [
-      "f 2 | gate 3 97 0 1.5 #5a3a34 bars"
-     ]
-    },
-    "wide": 9.220044432287136,
-    "roof": {
-     "form": "shed",
-     "color": "#b9bdc4",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t13c",
-   "what": "house",
-   "poly": [
-    [
      685.57,
      783.44
     ],
