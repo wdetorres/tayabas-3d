@@ -1,0 +1,262 @@
+{
+ "737.6,816.7": {
+  "floors": 1,
+  "lower": {
+   "mat": "concrete",
+   "color": "#8f8d86"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     2.9
+    ],
+    "m": [
+     "concrete #8f8d86"
+    ],
+    "roof": "shed #a9b0b4 9 .6",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "pane 12 30 .9 2.2 l2 #3f6a4e; leaf 44 54 0 2.1 #4a4a46; pane 70 88 .9 2.2 l2 #3f6a4e"
+     ]
+    },
+    "sure": 0.42,
+    "src": "SV 2024-05",
+    "t": "#8f8b83",
+    "k": "home",
+    "x": [],
+    "y": []
+   }
+  ]
+ },
+ "741.2,826.1": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside it"
+ },
+ "23074": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside the road as Street View shows it"
+ },
+ "738.4,849.3": {
+  "floors": 1,
+  "lower": {
+   "mat": "concrete",
+   "color": "#96948e"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     2.9
+    ],
+    "m": [
+     "concrete #96948e"
+    ],
+    "roof": "gable front #6a4a40 20 1",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "pane 20 48 .9 2.1 l4 #ecece8 + iron #ecece8; leaf 62 72 0 2.1 #5a4a3a"
+     ]
+    },
+    "sure": 0.42,
+    "src": "SV 2024-05",
+    "t": "#8f8b83",
+    "k": "home",
+    "x": [],
+    "y": []
+   }
+  ]
+ },
+ "footprints": [
+  {
+   "where": "added in fixes_t13zp",
+   "what": "house",
+   "poly": [
+    [
+     746.11,
+     828.24
+    ],
+    [
+     740.85,
+     822.62
+    ],
+    [
+     747.05,
+     816.81
+    ],
+    [
+     752.31,
+     822.43
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 2,
+    "lower": {
+     "mat": "plaster",
+     "color": "#b9dcd0"
+    },
+    "part": {
+     "at": "f3",
+     "h": [
+      2.9,
+      2.9
+     ],
+     "m": [
+      "plaster #b9dcd0",
+      "plaster #b9dcd0"
+     ],
+     "t": "#8f8b83",
+     "roof": "gable front #8f9294 17 .7",
+     "age": 0.55,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 44 0 2.3 l4 + iron #3f7a5c; leaf 54 66 0 2.1 #e8e8e4; pane 74 94 .9 2.1 l3",
+       "pane 10 34 .8 2.1 l3; pane 44 58 .8 2.1 l2; pane 68 92 .8 2.1 l3"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 7.699999999999976,
+    "roof": {
+     "form": "gable",
+     "color": "#8f9294",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "where": "added in fixes_t13zp",
+   "what": "house",
+   "poly": [
+    [
+     758.3,
+     841.17
+    ],
+    [
+     751.44,
+     833.9
+    ],
+    [
+     755.07,
+     830.47
+    ],
+    [
+     761.93,
+     837.74
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#a5a59f"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #a5a59f"
+     ],
+     "t": "#8f8b83",
+     "roof": "shed #8f9496 5 .6",
+     "age": 0.55,
+     "k": "home",
+     "w": {
+      "f": [
+       "open 3 97 0 2.6 d480 #5f5f5a"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 10.000000000000002,
+    "roof": {
+     "form": "shed",
+     "color": "#8f9496",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "where": "added in fixes_t13zp",
+   "what": "house",
+   "poly": [
+    [
+     772.0,
+     848.05
+    ],
+    [
+     765.17,
+     840.88
+    ],
+    [
+     770.96,
+     835.36
+    ],
+    [
+     777.79,
+     842.54
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e4d8b4"
+    },
+    "part": {
+     "at": "f0",
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #e4d8b4"
+     ],
+     "t": "#8f8b83",
+     "roof": "hip #7a4a3a 20 1",
+     "age": 0.55,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 26 .9 2.1 l3; leaf 34 44 0 2.1 #5a3a2a; pane 52 70 .9 2.1 l3"
+      ]
+     },
+     "y": [
+      "f 2 | wall 0 60 0 1 #e4d8b4; gate 62 98 0 1.8 #4a3028 solid"
+     ],
+     "x": []
+    },
+    "wide": 9.907734811996404,
+    "roof": {
+     "form": "hip",
+     "color": "#7a4a3a",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}
