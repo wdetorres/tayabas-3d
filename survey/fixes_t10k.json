@@ -3279,64 +3279,6 @@
   },
   {
    "where": "added in fixes_t10k",
-   "what": "low green house with a green roof",
-   "poly": [
-    [
-     756.5,
-     856.79
-    ],
-    [
-     766.17,
-     866.92
-    ],
-    [
-     757.5,
-     875.21
-    ],
-    [
-     747.83,
-     865.08
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 1,
-    "lower": {
-     "mat": "plaster",
-     "color": "#8fb89a"
-    },
-    "part": {
-     "at": "f2",
-     "h": [
-      2.9
-     ],
-     "m": [
-      "plaster #8fb89a"
-     ],
-     "t": "#d8c890",
-     "roof": "hip #3f6a60 20 .6",
-     "age": 0.55,
-     "k": "home",
-     "w": {
-      "f": [
-       "pane 12 38 0.9 2.1 l3 + iron #e8e8e4; leaf 46 54 0 2.1 #6a4a3a; pane 58 71 0.9 2.1 l3 + iron #e8e8e4; pane 79 92 0.9 2.1 l3 + iron #e8e8e4"
-      ]
-     },
-     "y": [
-      "f 1.6 | iron 0 100 0 1.6 #e4e6e4 swirl"
-     ]
-    },
-    "wide": 14,
-    "roof": {
-     "form": "hip",
-     "color": "#3f6a60",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t10k",
    "what": "two storeys with a wooden garage door",
    "poly": [
     [
