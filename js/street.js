@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { W, surface, height, hash, clamp, wall, coverAt, nearestRoad } from './world.js';
 import { roadAt, walkOf, kerbed } from './roads.js';
-import { along, wallAt, wallOf, NOSHED, SHOULDER } from './verge.js';
+import { along, wallAt, wallOf, NOSHED, SHOULDER, FENCES } from './verge.js';
 import { Kit } from './kit.js';
 import { plans, under, fenced, atDoor } from './city.js';
 import { K2 } from './landmarks/sights-k2.js';
@@ -210,6 +210,10 @@ export function* plan(i, j) {
   for (const p of polesIn(i, j).poles) { c.big.push(k => p.kind === 3 ? P.globe(k, p) : p.kind === 5 ? P.lampArm(k, p, 0, p.y + p.lampY) : P.pole(k, p)); if (p.kind < 5) c.solids.push([p.x, p.z, p.x, p.z, p.kind > 2 ? .1 : .18]); c.no.push([p.x, p.z, .4]); } yield;
   for (const s of segs) { const o = W.ways[W.seg.way[s]]; if (!signs.has(o.id)) yield* marking(o); }
   for (const q of STANDS) stand(c, q);
+  FENCES.forEach(([x0, z0, x1, z1, type, h, c0], id) => {    // fences of js/verge.js that do not follow a street, in pieces of about 2 m
+    const n = Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / 2)), col = [1, 3, 5].map(i => parseInt(c0.slice(i, i + 2), 16)), f = { type, h, col, seed: Math.floor(hash(id, 77) * 16000), bare: true, iron: [40, 42, 44], trim: col }, on = t => { const x = x0 + (x1 - x0) * t / n, z = z0 + (z1 - z0) * t / n; return [x, height(x, z), z]; };
+    for (let q = 0; q < n; q++) { const [x, , z] = on(q + .5); if (Math.floor(x / C) !== i || Math.floor(z / C) !== j) continue; const A = on(q), B = on(q + 1); c.big.push(k => P.fence(k, A, B, f, q * 2, (q ? 0 : 1) | (q < n - 1 ? 0 : 2))); c.solids.push([A[0], A[2], B[0], B[2], .1]); c.no.push([x, z, .5]); }
+  });
   for (const [kind, x, z, dx, dz, half] of LANDMARKS) if (Math.floor(x / C) === i && Math.floor(z / C) === j) { const f = frame(x, z, dx, dz), y = surface(x, z); c.big.push(k => P[kind](k, f, y, half)); if (half) for (const u of [-half, half]) { const a = at(f, u, 0, 0); c.solids.push([a[0], a[2], a[0], a[2], .3]); } else c.solids.push([x - .8, z, x + .8, z, 1.1]); }
   for (const o of new Set(segs.map(s => W.ways[W.seg.way[s]]))) for (const [e, ...l] of BUYERS[o.id] || []) for (const q of l) { const [s, off = -.12 - .3 * hash(s * 10 | 0, 5)] = [q].flat(), f = spot(o, s, e, off); if (Math.floor(f.x / C) === i && Math.floor(f.z / C) === j) c.folk.push({ x: f.x, z: f.z, y: foot(f.x, f.z, f), h: Math.atan2(-f.nx, f.nz) + .7 * (hash(s * 10 | 0, 6) - .5), pose: 'stand' }); }
   stations(i, j, segs, BAY, BAY / 2, (o, n) => jobs.push([o, n])); for (const [o, n] of jobs) { for (const e of [1, -1]) { const v = bayAt(o, n, e); if (v) furnish(c, v); } yield; }
