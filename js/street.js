@@ -41,7 +41,7 @@ const LAMPS = new Set([1343]);                              // steel lamps on bo
 // ---------- poles: one every 42 m on one side; js/people.js walks round the same places
 const PLACES = [[1, 1.3, .8, .42], [-1, 1.1, .42]].flatMap(([e, ...l]) => [0, 3, -3, 6, -6, 9, -9].flatMap(by => l.map(off => [e, off, by])));   // which side, how far from the edge, how far along: the first spot with nothing above it
 const poles = new Map(), pick = (a, r) => Math.floor(a + r);
-const FIXED = { [62 * 1024 + 2]: [-1, .42, 19], [272 * 1024 + 1]: [1, .3, -6.3], [1600 * 1024 + 1]: [-1, .42, -14.1], [55 * 1024 + 1]: [1, .4, 16] };                      // poles round the mall that stand elsewhere in street view (2024): which side, how far from the edge, metres along (less than half a step)
+const FIXED = { [996 * 1024 + 1]: [-1, 1.3, -3.95], [62 * 1024 + 2]: [-1, .42, 19], [272 * 1024 + 1]: [1, .3, -6.3], [1600 * 1024 + 1]: [-1, .42, -14.1], [55 * 1024 + 1]: [1, .4, 16] };                      // poles round the mall that stand elsewhere in street view (2024): which side, how far from the edge, metres along (less than half a step)
 export function poleAt(o, k) {
   const key = o.id * 1024 + k; let p = poles.get(key); if (p !== undefined) return p; p = null; const s = k * STEP, r = i => hash(key, i), side = o.id & 1 ? 1 : -1;
   if (LAMPS.has(o.id)) { if (k > 0 && s < o.len - 3) { const f = spot(o, s, side, 1.2); if (riverGap(f.x, f.z) > .6) p = { ...f, y: foot(f.x, f.z, f), o, k, e: side, s, seed: key % 60000, kind: 4, h: 7.6, lampY: 7.7, dead: r(11) < .06 }; }
@@ -101,7 +101,7 @@ const STANDS = [['motorbike', 33.5, 17.2, 2, .1], ['motorbike', 34.4, 17.3, 2, .
   ['car', -18.6, 7.4, 1, .62], ['tricycle', -23.4, 7.6, 1, .3], ['tricycle', -27, 7.2, 1, .9], ['motorbike', -30.6, 6.4, 0, .2], ['motorbike', -31.5, 6.4, 0, .6], ['motorbike', -32.4, 6.5, 0, .85],
   ['tricycle', -2.4, 67.2, 3, .33], ['tricycle', .8, 67.2, 3, .36], ['tricycle', 4, 67.1, 3, .3], ['motorbike', 7, 66.7, 2, .5], ['motorbike', 7.9, 66.7, 2, .15]];
 // streets whose things are all written down (W.parked, the houses): no bay puts anything there
-const KNOWN = new Set([891, 889, 55]);
+const KNOWN = new Set([996, 891, 889, 55]);
 const BARE = [[208, 240, 7], [243, 262, 9], [-24, -342, 19], [-158, -264, 12], [-188.5, 298.5, 5], [65.6, -125.9, 6]];                                                            // no stalls there in the street views of 2024
 const reserved = (x, z) => { if (BARE.some(([a, b, r]) => Math.hypot(x - a, z - b) < r)) return true; const a = (x + 36.4) * .5878 - (z + 28.3) * .809, b = (x + 36.4) * .809 + (z + 28.3) * .5878; return a > 25.5 && a < 64 && b > 8 && b < 34 || a > -46 && a < 14 && b > 64 && b < 71 || Math.hypot(x + 463, z - 582) < 11 || churchyard(x, z) || mallside(x, z) || schooldrive(x, z); };
 const schooldrive = (x, z) => { const a = (x - 445.2) * .6019 - (z - 354.1) * .7986, b = (x - 445.2) * .7986 + (z - 354.1) * .6019; return a > 0 && a < 106 && Math.abs(b) < 9; };        // inside East Central School nothing of a street stands about
