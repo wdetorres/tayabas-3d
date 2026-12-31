@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { W, surface, height, hash, clamp, wall, coverAt, nearestRoad } from './world.js';
 import { roadAt, walkOf, kerbed } from './roads.js';
-import { along, wallAt, wallOf } from './verge.js';
+import { along, wallAt, wallOf, NOSHED } from './verge.js';
 import { Kit } from './kit.js';
 import { plans, under, fenced, atDoor } from './city.js';
 import { K2 } from './landmarks/sights-k2.js';
@@ -79,7 +79,7 @@ function marksOf(o) { let m = signs.get(o.id); if (!m) { const run = marking(o);
 function* marking(o) {                                        // in steps: a highway is kilometres long
   const m = [], add = (s, e, what) => { if (s > 6 && s < o.len - 2 && !m.some(q => q.e === e && Math.abs(q.s - s) < (q.what === 'shed' || what === 'shed' ? 9 : 5)) && !near(o, s, e, .5)) for (const off of [.75, .45]) if (fits(o, s, e, off, 0, .22)) { m.push({ s, e, what, off }); break; } };
   if (!schools) { schools = new Map(); for (const b of W.bld) if (b.kind === 3) { const h = nearestRoad(b.x, b.z, 60, 6); if (h) { const l = schools.get(h.way.id) || [], s = W.seg.s[h.seg] + Math.hypot(h.x - W.seg.ax[h.seg], h.z - W.seg.az[h.seg]); if (!l.some(q => Math.abs(q - s) < 90)) l.push(s); schools.set(h.way.id, l); } } }
-  yield; if (o.c < 4) for (let q = 0; 300 + 640 * q < o.len; q++, yield) for (const d of [0, 45, -45, 90, -90]) { const s = 300 + 640 * q + 160 * (hash(o.id, 200 + q) - .5) + d, e = hash(o.id, 230 + q) < .5 ? 1 : -1; if (s < 20 || s > o.len - 20) continue; const [x, z] = along(o, s); if (level(x, z) > 2 || paved(x, z) < 20 || near(o, s, e, 2.6) || !fits(o, s, e, 2.55, 2.1, 1.3)) continue; m.push({ s, e, what: 'shed', off: 2.55 }); break; }
+  yield; if (o.c < 4 && !NOSHED.has(o.id)) for (let q = 0; 300 + 640 * q < o.len; q++, yield) for (const d of [0, 45, -45, 90, -90]) { const s = 300 + 640 * q + 160 * (hash(o.id, 200 + q) - .5) + d, e = hash(o.id, 230 + q) < .5 ? 1 : -1; if (s < 20 || s > o.len - 20) continue; const [x, z] = along(o, s); if (level(x, z) > 2 || paved(x, z) < 20 || near(o, s, e, 2.6) || !fits(o, s, e, 2.55, 2.1, 1.3)) continue; m.push({ s, e, what: 'shed', off: 2.55 }); break; }
   yield; for (const s of schools.get(o.id) || []) if (o.c < 6) { add(s - 48, 1, 'school'); add(s + 48, -1, 'school'); }
   if (o.c < 4) for (let s = 20, last = -99; s < o.len - 20; s += 6) { const a = along(o, s - 14), b = along(o, s + 14), t = a[2] * b[3] - a[3] * b[2]; if (Math.abs(t) > .55 && s - last > 70) { last = s; add(s - 42, 1, t > 0 ? 'right' : 'left'); add(s + 42, -1, t > 0 ? 'left' : 'right'); yield; } }
   if (o.c < 3 && o.len > 150) for (const [s, e] of [[26, 1], [o.len - 26, -1]]) { const [x, z] = along(o, s), l = level(x, z); if (e > 0 || !o.one) add(s, e, l > 2 ? 20 : l || o.c > 1 ? 40 : 60); }
