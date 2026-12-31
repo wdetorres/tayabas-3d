@@ -71,47 +71,6 @@
    }
   ]
  },
- "639.2,758.4": {
-  "floors": 1,
-  "lower": {
-   "mat": "block",
-   "color": "#a5a39c"
-  },
-  "state": "kept",
-  "place": 0.8,
-  "src": "SV",
-  "date": "2024-05",
-  "part": [
-   {
-    "at": "f0",
-    "h": [
-     3.3
-    ],
-    "m": [
-     "block #a5a39c"
-    ],
-    "roof": "shed #9a4a3a 8 1.2",
-    "age": 0.55,
-    "w": {
-     "f": [
-      "open 2 98 0 2.8 d400; band 0 3 0 2.9 #5a6a7a; band 48 51 0 2.9 #5a6a7a; band 97 100 0 2.9 #5a6a7a; cloth 40 74 1.7 2.8"
-     ],
-     "l": [
-      "open 2 98 0 2.8 d400; band 0 3 0 2.9 #5a6a7a; band 48 51 0 2.9 #5a6a7a; band 97 100 0 2.9 #5a6a7a; cloth 40 74 1.7 2.8"
-     ],
-     "r": [
-      "open 2 98 0 2.8 d400; band 0 3 0 2.9 #5a6a7a; band 48 51 0 2.9 #5a6a7a; band 97 100 0 2.9 #5a6a7a; cloth 40 74 1.7 2.8"
-     ]
-    },
-    "sure": 0.42,
-    "src": "SV 2024-05",
-    "t": "#8f8b83",
-    "k": "garage",
-    "x": [],
-    "y": []
-   }
-  ]
- },
  "630.4,803.2": {
   "floors": 2,
   "lower": {
