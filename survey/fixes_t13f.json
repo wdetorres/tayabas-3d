@@ -45,12 +45,6 @@
    }
   ]
  },
- "720.9,721.2": {
-  "gone": true,
-  "src": "SV",
-  "date": "2024-05",
-  "record": "Drawn again beside it"
- },
  "26023": {
   "gone": true,
   "src": "SV",
@@ -302,63 +296,6 @@
     "roof": {
      "form": "shed",
      "color": "#7a3f30",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t13f",
-   "what": "house",
-   "poly": [
-    [
-     1194.27,
-     1186.46
-    ],
-    [
-     1205.14,
-     1200.22
-    ],
-    [
-     1197.29,
-     1206.42
-    ],
-    [
-     1186.42,
-     1192.66
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 1,
-    "lower": {
-     "mat": "plaster",
-     "color": "#8a5a40"
-    },
-    "part": {
-     "at": "f2",
-     "h": [
-      2.9
-     ],
-     "m": [
-      "plaster #8a5a40"
-     ],
-     "t": "#8f8b83",
-     "roof": "shed #a8483c 7 .7",
-     "age": 0.55,
-     "k": "shop",
-     "w": {
-      "f": [
-       "roll 3 30 0 2.4 #7f93a4; roll 35 64 0 2.4 #7f93a4; roll 69 97 0 2.4 #7f93a4"
-      ]
-     },
-     "x": [],
-     "y": []
-    },
-    "wide": 17.528933972116413,
-    "roof": {
-     "form": "shed",
-     "color": "#a8483c",
      "mat": "sheet"
     }
    }

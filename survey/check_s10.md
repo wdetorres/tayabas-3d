@@ -406,11 +406,12 @@ Street View pictures are 106 degrees wide. Up to Sariaya road sample 7 ours were
 | Sariaya road to the city hall | 13 | 7 of 12 | right |  |
 | Sariaya road to the city hall | 14 | 12 of 13 | right | passed, after walking the points between the places too |
 | TCHI area | 1 | 1 of 12 | right | after a walk that looked along the streets only |
-| TCHI area | 2 | 2 of 11 | right | **not passed**; the nine places are corrected, no third sample taken yet |
+| TCHI area | 2 | 2 of 11 | right | **not passed**; the nine places are corrected |
+| TCHI area | 3 | 3 of 12 | right | **not passed**; the nine places are corrected, then every gap of more than 14 m between compared places is walked |
 
 The rest of the poblacion has no sample here: nearly all its streets are route streets. Mateuna was not sampled in this branch.
 
-TCHI places not opened in the second pass: 14.017253,121.599424; 14.018851,121.597578; 14.020057,121.596334; 14.016872,121.600523; 14.019271,121.598282; 14.020136,121.597624. Many facts there come from blurred previews.
+TCHI, cause of many failed places: a house that a later batch took away still held its ground in the build, so the house drawn in its place was pushed 4 to 5 m aside, left out, or taken away with it. The replaced entries are now out of the `fixes_t13*` files. The same trap waits in any area where a batch takes away an added house and draws another within 2.5 m.
 
 ### Still wrong or in doubt
 
