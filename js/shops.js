@@ -49,8 +49,8 @@ export function setupShops({ pasada, wear, turnTo }) {
   const stall = (x, z) => { const s = near(x, z, 5.5, s => TAKE.has(s.dish) && s.price <= book.money); return s && offer(s); };
   // what is in the bag is given to a grown-up who stands or walks there. No reward: it is a kindness, and only for those who can say thank you
   function give(p) {
-    if (!book.bag || !p || p.bag || p.stool || p.post && !p.post.voice) return null; const { id } = LOOKS[p.look], voice = p.post?.voice || voiceOf(id); if (id === 'boy' || id === 'girl' || voice === 'poch') return null;
-    return { text: `Give ${book.bag.toLowerCase()}`, run: () => { p.bag = true; carry(''); turnTo(p, 5); pasada.say(tell(voice, 'thanks'), 4); } };
+    if (!book.bag || !p || p.bag || p.stool || p.post && !p.post.voice) return null; const { id } = LOOKS[p.look], voice = p.post?.voice || voiceOf(id); if (id === 'boy' || id === 'girl') return null;
+    return { text: `Give ${book.bag.toLowerCase()}`, run: () => { p.bag = true; carry(''); turnTo(p, 5); pasada.say(tell(voice, 'gift'), 4); } };
   }
   // somebody stands at the three nearest doors
   function step(dt, x, z, placePeople) {
