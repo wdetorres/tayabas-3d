@@ -380,3 +380,54 @@ Looked at by eye, both sides, one view every 40 to 60 m and a straight look wher
 - Doubt: 37985 near (756, -205) is seen on the satellite picture only; Street View (May 2024) shows young trees in front of that lot.
 - Doubt: 18196 near (-250, 508) and the lanes round it have Street View from June 2016 only, they may look different today.
 - Doubt: the painted basketball court near (755, 125) and the red corner gate near (-592, 808) are not drawn.
+
+## Paired round: samples taken from the exact Street View position
+
+Each place was opened in Street View, its real position read, two views turned about 45 degrees to each side noted down, and ours drawn at the same point. A place fails when a building is missing, one too many, or has the wrong floors, main colour or kind. The pass mark is 11 of 12. Failed places were corrected after each sample, so a score describes the area before that correction.
+
+Street View pictures are 106 degrees wide. Up to Sariaya road sample 7 ours were drawn 90 degrees wide, so those scores, and both route samples, are not reliable.
+
+| Area | Sample | Passed | Lens | Result |
+|---|---|---|---|---|
+| Pasada route streets | 1 | 8 of 12 | wrong |  |
+| Pasada route streets | 2 | 11 of 12 | wrong | passed, but not repeated with the right lens |
+| Sariaya road to the city hall | 1 | 8 of 12 | wrong |  |
+| Sariaya road to the city hall | 2 | 8 of 12 | wrong |  |
+| Sariaya road to the city hall | 3 | 9 of 11 | wrong |  |
+| Sariaya road to the city hall | 4 | 3 of 10 | wrong |  |
+| Sariaya road to the city hall | 5 | 5 of 12 | wrong |  |
+| Sariaya road to the city hall | 6 | 6 of 12 | wrong |  |
+| Sariaya road to the city hall | 7 | 4 of 12 | wrong |  |
+| Sariaya road to the city hall | 8 | 10 of 12 | right |  |
+| Sariaya road to the city hall | 9 | 6 of 12 | right |  |
+| Sariaya road to the city hall | 10 | 5 of 12 | right |  |
+| Sariaya road to the city hall | 11 | 8 of 12 | right |  |
+| Sariaya road to the city hall | 12 | 7 of 12 | right |  |
+| Sariaya road to the city hall | 13 | 7 of 12 | right |  |
+| Sariaya road to the city hall | 14 | 12 of 13 | right | passed, after walking the points between the places too |
+| TCHI area | 1 | 1 of 12 | right | after a walk that looked along the streets only |
+| TCHI area | 2 | 2 of 11 | right | **not passed**; the nine places are corrected, no third sample taken yet |
+
+The rest of the poblacion has no sample here: nearly all its streets are route streets. Mateuna was not sampled in this branch.
+
+TCHI places not opened in the second pass: 14.017253,121.599424; 14.018851,121.597578; 14.020057,121.596334; 14.016872,121.600523; 14.019271,121.598282; 14.020136,121.597624. Many facts there come from blurred previews.
+
+### Still wrong or in doubt
+
+- Bamboo clump beside the Pagbilao road near (641,-25) hides house 21327; planted by a landmark file.
+- Basketball hoop and painted court near 14.02431,121.59818 (way 856) not drawn.
+- Rotunda monument near 14.02552,121.59036: the pedestal is green (June 2024), ours is grey stone.
+- Calumpang road, js/landmarks/sights-river.js: in June 2024 there is no sheet fence in front of the old wooden house near (-340,340) and no fruit trees at (-343,366), (-352,372), (-335,352): a white wire fence and an open lot, with the unfinished grey 2-storey house 37382 in full view.
+- C.M. Recto, red petrol station (js/landmarks/sights-k1.js): in May 2024 no palms and round trees stand in front of it near (340,297); the canopy is in full view from the road.
+- Bridge on the Sariaya road beside the old church (near 14.02522,121.59007): in June 2024 the low side walls are green with yellow posts and yellow caps on the east side; ours are white.
+- 22315/22318 planter on the Mabini corner (14.02487,121.59281): in Street View there is a white wall with iron pickets and two cream gate posts, not an open planter.
+- lane south-east of the Sariaya road at 14.0182,121.5879: open rice field on the north side in 2016, ours has palms and bananas
+- Building 17516 (landmark file sights-k2.js), bypass road at 14.0197,121.5849: the May 2024 picture shows an unfinished grey block building with scaffolding; ours is off-white and finished.
+- Cemetery (landmark, buildings 17419-17421): from the lane at 14.02214,121.58593 the 2019 picture shows small dark tomb houses with arches along the lane, not one long high grey wall.
+- Bypass road, left at 14.01758,121.58758 looking north-west: our open waiting shed is not on the 2024 picture (grass and bananas there). It is not in the house data.
+- 14.01963,121.58489: landmark 17516 (white with blue roof) is a bare grey block building under construction with scaffolding on the 2024 picture. 14.02217,121.58583: a cream chapel tomb house with a round window stands right beside the lane where the landmark wall 17420 is.
+- Cemetery lane at 14.0202662,121.5856202 looking south-east: the 2024 picture has two low board sheds on the left (11 to 14 m ahead); buildings 17425/17426 (sights-k2.js) are a block tomb row there. 17380 at 14.01989,121.58670: the real house is grey-beige, ours orange.
+- Way 1030 beyond 14.017711,121.596389 and 14.017526,121.597348 opened black: no Street View picture seen.
+- 14.014898 to 14.019724 on the main road (six places): compared once and corrected; small signs and the scalloped wall tops are simplified.
+- Roads stand 2 to 6 m beside the real ones at several places, so houses near them sit a little off.
+- Many back lanes have pictures from 2016 or 2019 only and may look different today.
