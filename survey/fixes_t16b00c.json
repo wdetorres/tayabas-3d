@@ -1,0 +1,352 @@
+{
+ "footprints": [
+  {
+   "own": 1,
+   "where": "added in fixes_t16b00c",
+   "what": "house",
+   "poly": [
+    [
+     -291.33,
+     857.05
+    ],
+    [
+     -293.13,
+     855.96
+    ],
+    [
+     -292.92,
+     855.62
+    ],
+    [
+     -291.12,
+     856.7
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2016-06",
+    "floors": 1,
+    "lower": {
+     "mat": "concrete",
+     "color": "#a3a099"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      0.45
+     ],
+     "m": [
+      "concrete #a3a099"
+     ],
+     "t": "#8f8b83",
+     "roof": "deck #a3a099 shade y.05 #a3a099",
+     "age": 0.55,
+     "k": "wall",
+     "w": {
+      "f": [
+       ""
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 2.1000000000000396,
+    "roof": {
+     "form": "deck",
+     "color": "#a3a099",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "own": 1,
+   "where": "added in fixes_t16b00c",
+   "what": "house",
+   "poly": [
+    [
+     -289.18,
+     858.33
+    ],
+    [
+     -290.98,
+     857.25
+    ],
+    [
+     -290.78,
+     856.91
+    ],
+    [
+     -288.98,
+     857.99
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2016-06",
+    "floors": 1,
+    "lower": {
+     "mat": "concrete",
+     "color": "#a3a099"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      0.45
+     ],
+     "m": [
+      "concrete #a3a099"
+     ],
+     "t": "#8f8b83",
+     "roof": "deck #a3a099 shade y.05 #a3a099",
+     "age": 0.55,
+     "k": "wall",
+     "w": {
+      "f": [
+       ""
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 2.10000000000003,
+    "roof": {
+     "form": "deck",
+     "color": "#a3a099",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "own": 1,
+   "where": "added in fixes_t16b00c",
+   "what": "house",
+   "poly": [
+    [
+     -287.04,
+     859.62
+    ],
+    [
+     -288.84,
+     858.54
+    ],
+    [
+     -288.63,
+     858.2
+    ],
+    [
+     -286.83,
+     859.28
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2016-06",
+    "floors": 1,
+    "lower": {
+     "mat": "concrete",
+     "color": "#a3a099"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      0.45
+     ],
+     "m": [
+      "concrete #a3a099"
+     ],
+     "t": "#8f8b83",
+     "roof": "deck #a3a099 shade y.05 #a3a099",
+     "age": 0.55,
+     "k": "wall",
+     "w": {
+      "f": [
+       ""
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 2.0999999999999814,
+    "roof": {
+     "form": "deck",
+     "color": "#a3a099",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "own": 1,
+   "where": "added in fixes_t16b00c",
+   "what": "house",
+   "poly": [
+    [
+     -284.9,
+     860.91
+    ],
+    [
+     -286.7,
+     859.83
+    ],
+    [
+     -286.49,
+     859.48
+    ],
+    [
+     -284.69,
+     860.57
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2016-06",
+    "floors": 1,
+    "lower": {
+     "mat": "concrete",
+     "color": "#a3a099"
+    },
+    "part": {
+     "at": "f0",
+     "h": [
+      0.45
+     ],
+     "m": [
+      "concrete #a3a099"
+     ],
+     "t": "#8f8b83",
+     "roof": "deck #a3a099 shade y.05 #a3a099",
+     "age": 0.55,
+     "k": "wall",
+     "w": {
+      "f": [
+       ""
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 2.0999999999999814,
+    "roof": {
+     "form": "deck",
+     "color": "#a3a099",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "own": 1,
+   "where": "added in fixes_t16b00c",
+   "what": "house",
+   "poly": [
+    [
+     -282.75,
+     862.2
+    ],
+    [
+     -284.55,
+     861.11
+    ],
+    [
+     -284.35,
+     860.77
+    ],
+    [
+     -282.55,
+     861.85
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2016-06",
+    "floors": 1,
+    "lower": {
+     "mat": "concrete",
+     "color": "#a3a099"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      0.45
+     ],
+     "m": [
+      "concrete #a3a099"
+     ],
+     "t": "#8f8b83",
+     "roof": "deck #a3a099 shade y.05 #a3a099",
+     "age": 0.55,
+     "k": "wall",
+     "w": {
+      "f": [
+       ""
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 2.0999999999999814,
+    "roof": {
+     "form": "deck",
+     "color": "#a3a099",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "own": 1,
+   "where": "added in fixes_t16b00c",
+   "what": "house",
+   "poly": [
+    [
+     -280.61,
+     863.48
+    ],
+    [
+     -282.41,
+     862.4
+    ],
+    [
+     -282.21,
+     862.06
+    ],
+    [
+     -280.41,
+     863.14
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2016-06",
+    "floors": 1,
+    "lower": {
+     "mat": "concrete",
+     "color": "#a3a099"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      0.45
+     ],
+     "m": [
+      "concrete #a3a099"
+     ],
+     "t": "#8f8b83",
+     "roof": "deck #a3a099 shade y.05 #a3a099",
+     "age": 0.55,
+     "k": "wall",
+     "w": {
+      "f": [
+       ""
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 2.1000000000000396,
+    "roof": {
+     "form": "deck",
+     "color": "#a3a099",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}
