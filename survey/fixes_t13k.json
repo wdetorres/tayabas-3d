@@ -60,48 +60,6 @@
   "date": "2024-05",
   "record": "Drawn again beside the road as Street View shows it"
  },
- "521.0,581.0": {
-  "floors": 2,
-  "lower": {
-   "mat": "concrete",
-   "color": "#96928a"
-  },
-  "state": "kept",
-  "place": 0.8,
-  "src": "SV",
-  "date": "2024-05",
-  "part": [
-   {
-    "at": "f3",
-    "h": [
-     2.9,
-     2.8
-    ],
-    "m": [
-     "concrete #96928a",
-     "concrete #96928a"
-    ],
-    "t": "#7d7a73",
-    "roof": "shed #8a8680 6 .5",
-    "age": 0.6,
-    "w": {
-     "f": [
-      "pane 4 94 0 2.4 l8 + iron #a8443a; band 4 94 .2 1.1 #a8443a",
-      "leaf 14 30 0 2.1 #8a8680; pane 50 80 .8 2.1 l3; balc 2 98 0 .95 #6a6660 d80 bars"
-     ]
-    },
-    "sure": 0.64,
-    "src": "SV 2024-05",
-    "k": "home",
-    "x": [
-     "skirt f 2.7 1.1 .28 #a8443a"
-    ],
-    "y": [
-     "f .5 | gate 4 60 0 1.1 #a8443a solid; gate 62 94 0 1.1 #a8443a solid"
-    ]
-   }
-  ]
- },
  "23123": {
   "gone": true,
   "src": "SV",

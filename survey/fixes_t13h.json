@@ -11,12 +11,6 @@
   "date": "2024-05",
   "record": "Drawn again beside the road as Street View shows it"
  },
- "554.6,656.0": {
-  "gone": true,
-  "src": "SV",
-  "date": "2024-05",
-  "record": "Drawn again beside it"
- },
  "26105": {
   "gone": true,
   "src": "SV",
@@ -180,63 +174,6 @@
     "roof": {
      "form": "deck",
      "color": "#9a9da0",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t13h",
-   "what": "house",
-   "poly": [
-    [
-     556.52,
-     648.65
-    ],
-    [
-     561.11,
-     653.53
-    ],
-    [
-     554.56,
-     659.7
-    ],
-    [
-     549.96,
-     654.82
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 1,
-    "lower": {
-     "mat": "plaster",
-     "color": "#d8d0b0"
-    },
-    "part": {
-     "at": "f1",
-     "h": [
-      2.9
-     ],
-     "m": [
-      "plaster #d8d0b0"
-     ],
-     "t": "#8f8b83",
-     "roof": "shed #dadcdc 5 1.4",
-     "age": 0.55,
-     "k": "shop",
-     "w": {
-      "f": [
-       "open 4 62 0 2.4 d400; pane 70 94 .9 2 l3"
-      ]
-     },
-     "x": [],
-     "y": []
-    },
-    "wide": 6.7000000000000135,
-    "roof": {
-     "form": "shed",
-     "color": "#dadcdc",
      "mat": "sheet"
     }
    }

@@ -106,63 +106,6 @@
    "what": "house",
    "poly": [
     [
-     558.49,
-     653.66
-    ],
-    [
-     564.32,
-     659.85
-    ],
-    [
-     558.49,
-     665.34
-    ],
-    [
-     552.66,
-     659.15
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 1,
-    "lower": {
-     "mat": "plaster",
-     "color": "#b5a48c"
-    },
-    "part": {
-     "at": "f2",
-     "h": [
-      2.9
-     ],
-     "m": [
-      "plaster #b5a48c"
-     ],
-     "t": "#8f8b83",
-     "roof": "gable side #8a4a38 18 .7",
-     "age": 0.55,
-     "k": "home",
-     "w": {
-      "f": [
-       "pane 10 36 .9 2.1 l3; leaf 44 56 0 2.1 #6a4a3a; pane 64 90 .9 2.1 l3"
-      ]
-     },
-     "x": [],
-     "y": []
-    },
-    "wide": 8.499999999999918,
-    "roof": {
-     "form": "gable",
-     "color": "#8a4a38",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t13p",
-   "what": "house",
-   "poly": [
-    [
      567.53,
      658.89
     ],
