@@ -4853,61 +4853,6 @@
   },
   {
    "where": "added in fixes_t10l",
-   "what": "low house with a red roof",
-   "poly": [
-    [
-     682.98,
-     917.98
-    ],
-    [
-     688.8,
-     921.87
-    ],
-    [
-     686.02,
-     926.02
-    ],
-    [
-     680.2,
-     922.13
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 1,
-    "lower": {
-     "mat": "plaster",
-     "color": "#c9c6bd"
-    },
-    "part": {
-     "at": "f2",
-     "h": [
-      2.9
-     ],
-     "m": [
-      "plaster #c9c6bd"
-     ],
-     "t": "#8f8b83",
-     "roof": "gable side #b5382f 17 .6",
-     "age": 0.55,
-     "k": "home",
-     "w": {
-      "f": [
-       "pane 12 38 0.9 2.1 l3 + iron #e8e8e4; leaf 43 57 0 2.1 #6a4a3a; pane 62 88 0.9 2.1 l3 + iron #e8e8e4"
-      ]
-     }
-    },
-    "wide": 7,
-    "roof": {
-     "form": "gable",
-     "color": "#b5382f",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t10l",
    "what": "house with a brown roof",
    "poly": [
     [
