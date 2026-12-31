@@ -1,42 +1,4 @@
 {
- "743.8,907.0": {
-  "floors": 2,
-  "lower": {
-   "mat": "plaster",
-   "color": "#ecebe6"
-  },
-  "state": "kept",
-  "place": 0.8,
-  "src": "SV",
-  "date": "2024-05",
-  "part": [
-   {
-    "at": "f1",
-    "h": [
-     2.9,
-     2.9
-    ],
-    "m": [
-     "plaster #ecebe6",
-     "plaster #ecebe6"
-    ],
-    "roof": "deck #8f8c84",
-    "age": 0.55,
-    "w": {
-     "f": [
-      "pane 56 92 0 2.4 l4 #2f7a5c + iron #2a2a2a; band 8 40 1.4 1.7 #8a8a88",
-      "pane 10 40 .8 2.1 l3; pane 60 90 .8 2.1 l3; balc 2 98 0 .95 #6a4030 d80 bars"
-     ]
-    },
-    "sure": 0.42,
-    "src": "SV 2024-05",
-    "t": "#8f8b83",
-    "k": "home",
-    "x": [],
-    "y": []
-   }
-  ]
- },
  "23066": {
   "gone": true,
   "src": "SV",
