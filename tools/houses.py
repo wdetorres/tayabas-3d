@@ -1031,7 +1031,7 @@ def survey(folder):
     fixes = {}
     for f in sorted(glob.glob(os.path.join(folder, 'fixes*.json'))):      # corrections after another look
         d = load(f); at = {n['where'] for n in d.get('footprints', [])}; notes[:] = [n for n in notes if n[1].get('where') not in at] + [(f, n) for n in d.pop('footprints', [])]
-        for k, v in d.items(): fixes[k] = {**fixes.get(k, {}), **v} if isinstance(v, dict) else fixes.get(k, []) + v      # a later file corrects field by field
+        for k, v in d.items(): fixes[k] = {**fixes.get(k, {}), **v, **({'_file': f} if ',' in k else {})} if isinstance(v, dict) else fixes.get(k, []) + v      # a later file corrects field by field
     for k, v in fixes.items():
         if k.isdigit(): recs[int(k)] = [dict(max(recs[int(k)], key=score, default={'id': int(k)}), **v, confirmed=True)] + ([] if 'front' in v or 'parts' in v else recs[int(k)])
     return recs, notes, (coloured, called), fixes
@@ -1096,7 +1096,7 @@ class Ground:                                       # what a new building must n
         for i in (i for a in (-1, 0, 1) for b in (-1, 0, 1) for i in s.cells.get((r[0] // 60 + a, r[1] // 60 + b), ())):
             p = s.B[i]
             if abs(p.x - r[0]) < 60 and abs(p.z - r[1]) < 60 and i not in s.gone and i not in skip and hits(q, p.ring): return f'building {i}'
-        return next((f'new building {k}' for k, o in s.new if hits(q, shrink(o, .3))), None)
+        return next((f'new building {k}' for k, o in s.new if k not in skip and hits(q, shrink(o, .3))), None)
     def fit(s, x, z, wide, deep, names, exact=False, yard=.4):            # a rectangle along the street near this place that touches nothing
         if exact or not s.M.near(x, z, 45):             # the note gives the centre itself
             n = s.M.near(x, z, 110)
@@ -1140,7 +1140,7 @@ def newer(recs, notes, B):                          # a building site of 2024 th
                 street = r['front'][0]['face']; n['record'] = dict({k: v for k, v in late.items() if k not in ('id', 'extra_source')}, best=r.get('best'), front=[dict(k, face=street) for k in late['front']]); out[i] = 'hut before the site'
     return out
 def missing(notes, G, M, recs, fixes):
-    out, lost = [], []; k = 0; jobs = []
+    out, lost = [], []; k = 0; jobs = []; void = []
     for f, n in notes:
         what, r = str(n.get('what')), n.get('record'); poly = n.get('poly') or n.get('polygon')
         if isinstance(r, dict) and (r.get('front') or r.get('parts') or r.get('lower')) or poly: jobs.append((f, n, dict(r or told(what))))
@@ -1151,7 +1151,8 @@ def missing(notes, G, M, recs, fixes):
         where, what = str(n.get('where')), str(n.get('what')); names = where + ' ' + ' '.join(str(x.get('face')) for x in r.get('front') or []); poly = n.get('poly') or n.get('polygon'); rid = r.get('id')
         if isinstance(rid, int) and rid < len(G.B): continue
         r.setdefault('floors', max([int(x.get('floor') or 1) for x in r.get('front') or []] or [1])); r.setdefault('src', 'SV'); k += 1
-        if poly: rect = box_of([tuple(p) for p in poly]); why = G.clash(rect, n.get('replaces') or ())
+        free = [*(n.get('replaces') or ()), *(void if n.get('own') else ())]      # own: the plot of a house taken away is open ground
+        if poly: rect = box_of([tuple(p) for p in poly]); why = G.clash(rect, free)
         else:
             s = spot(what[what.index('centre about x'):]) if 'centre about x' in what else spot(where); size = SIZE.search(re.sub(r'\d+(\.\d+)? ?x ?\d+(\.\d+)? (high|sign)', '', what)); cam = r.get('best'); wide = float(r.get('wide') or (float(size[1]) if size else 6)); deep = float(r.get('deep') or (float(size[2]) if size else 8))
             if size and r.get('wide') and abs(float(size[2]) - wide) < abs(float(size[1]) - wide): deep = float(size[1])
@@ -1164,17 +1165,18 @@ def missing(notes, G, M, recs, fixes):
             mark = next((m for m, q in G.marks.items() if inside(q, *s)), None); rect, why = (None, 'landmark ' + mark) if mark else G.fit(s[0], s[1], clamp(wide, 2.5, 42), clamp(deep, 3, 16 if 'centre' not in what else 40), names, 'centre' in what + where, float((re.findall(r'^\D{0,12}(\d+\.?\d*)', str(r.get('yard') or '')) or ['.4'])[0]))
         if why and poly and 'landmark' not in why:   # an outline that touches a neighbour gives way a little
             for by in (.4, .8, 1.3, 2):
-                q = [rect[0], rect[1], max(1, rect[2] - by), max(1, rect[3] - by), rect[4]]
-                if not G.clash(q, n.get('replaces') or ()): rect, why = q, None; break
-            if why: q, w2 = G.fit(rect[0], rect[1], clamp(float(r.get('wide') or 2 * max(rect[2:4])), 2.5, 42), clamp(2 * min(rect[2:4]), 3, 16), names); rect, why = (q, None) if q else (rect, w2)
+                q = [rect[0], rect[1], *(max(min(1, v) if n.get('own') else 1, v - by) for v in rect[2:4]), rect[4]]
+                if not G.clash(q, free): rect, why = q, None; break
+            if why and not n.get('own'): q, w2 = G.fit(rect[0], rect[1], clamp(float(r.get('wide') or 2 * max(rect[2:4])), 2.5, 42), clamp(2 * min(rect[2:4]), 3, 16), names); rect, why = (q, None) if q else (rect, w2)
         if why: lost.append((f, where, why)); continue
-        own = next((v['rect'] for at, v in fixes.items() if ',' in at and v.get('rect') and math.dist(map(float, at.split(',')), rect[:2]) < 2.5), None)      # an added house that lies wrong
-        if own: why = G.clash(own, n.get('replaces') or ()); rect = rect if why else own
+        late = [(at, v) for at, v in fixes.items() if ',' in at and (not n.get('own') or v['_file'] > f)]      # own: a correction older than this note was meant for another house
+        own = next((v['rect'] for at, v in late if v.get('rect') and math.dist(map(float, at.split(',')), rect[:2]) < 2.5), None)      # an added house that lies wrong
+        if own: why = G.clash(own, free); rect = rect if why else own
         if why: lost.append((f, where, f'its own rect stands on {why}'))
         rect = [round(v, 2) for v in rect[:4]] + [rect[4]]; k_ = f'a{len(out) + 1}'; G.new.append((k_, rect)); G.of[k_] = f; under = [i for i in G.gone if hits(shrink(rect, .3), G.B[i].ring)]
         e = dict(id=k_, rect=rect[:4] + [round(math.degrees(rect[4]) % 360, 1)]); P = Place(rect=rect); more = {'replaces': under} if under else {}
-        for at, v in fixes.items(): r.update(v if ',' in at and math.dist(map(float, at.split(',')), rect[:2]) < 2.5 else {})
-        if r.get('gone'): out.append(None); continue
+        for at, v in late: r.update(v if math.dist(map(float, at.split(',')), rect[:2]) < 2.5 else {})
+        if r.get('gone'): out.append(None); void.append(k_); continue
         if not r.get('front') and not r.get('parts'): r = dict(told(what), **{a: b for a, b in r.items() if b})
         out.append(dict(e, **more, parts=convert(k_, [r], P, M)))
     return [a for a in out if a], lost
