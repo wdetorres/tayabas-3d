@@ -1,42 +1,4 @@
 {
- "746.6,875.2": {
-  "floors": 2,
-  "lower": {
-   "mat": "plaster",
-   "color": "#b0586a"
-  },
-  "state": "kept",
-  "place": 0.8,
-  "src": "SV",
-  "date": "2024-05",
-  "part": [
-   {
-    "at": "f0",
-    "h": [
-     2.9,
-     2.9
-    ],
-    "m": [
-     "plaster #b0586a",
-     "plaster #b0586a"
-    ],
-    "roof": "gable front #8a3c30 20 .9",
-    "age": 0.55,
-    "w": {
-     "f": [
-      "open 6 60 0 2.6 d300; pane 68 92 .9 2.1 l3",
-      "band 4 62 0 2.8 #a8764e; pane 14 50 .9 2.1 l3; pane 72 90 .9 2.1 l2"
-     ]
-    },
-    "sure": 0.42,
-    "src": "SV 2024-05",
-    "t": "#8f8b83",
-    "k": "home",
-    "x": [],
-    "y": []
-   }
-  ]
- },
  "footprints": [
   {
    "where": "added in fixes_t13za",
