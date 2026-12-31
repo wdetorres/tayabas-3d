@@ -1,0 +1,189 @@
+{
+ "691.6,270.6": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside it"
+ },
+ "23351": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c9b8a4"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     2.9
+    ],
+    "m": [
+     "plaster #c9b8a4"
+    ],
+    "roof": "hip #a8403a 18 .8",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "pane 6 24 .9 2 l3; gate 34 60 0 2.2 #8a9098 bars; pane 70 92 .9 2 l3"
+     ]
+    },
+    "y": [
+     "f 2 | gate 4 34 0 1.9 #8a9098 bars; wall 38 100 0 1.2 #9f9c94 block; iron 38 100 1.2 1.6 #f0f0ec"
+    ],
+    "k": "home"
+   }
+  ]
+ },
+ "701.0,257.2": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#3a4046"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3,
+     3
+    ],
+    "m": [
+     "plaster #3a4046",
+     "plaster #42484e"
+    ],
+    "roof": "deck #2f3438",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "gate 6 44 0 2.4 #5a3a30 bars; pane 56 92 .8 2.2 l3 #26282a",
+      "pane 6 40 .5 2.3 l4 #26282a; band 48 98 .3 2.8 #26282a planks p8"
+     ],
+     "l": [
+      "band 0 30 0 3 #5a5f64; pane 44 88 .7 2.3 l4 #26282a",
+      "band 0 60 .3 2.8 #26282a planks p8; pane 68 92 .6 2.2 l2 #26282a"
+     ],
+     "r": [
+      "band 0 30 0 3 #5a5f64; pane 44 88 .7 2.3 l4 #26282a",
+      "band 0 60 .3 2.8 #26282a planks p8; pane 68 92 .6 2.2 l2 #26282a"
+     ]
+    },
+    "sure": 0.42,
+    "src": "SV 2024-05",
+    "t": "#8f8b83",
+    "k": "home",
+    "y": [
+     "f 1.4 | wall 0 20 0 1.7 #ecebe6; gate 22 98 0 1.8 #4a3a34 bars; plant 0 100 0 n6 big"
+    ],
+    "x": []
+   }
+  ]
+ },
+ "23299": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e2e0da"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     2.9,
+     2.7
+    ],
+    "m": [
+     "plaster #e2e0da",
+     "plaster #e8e6e0"
+    ],
+    "t": "#ecebe6",
+    "roof": "deck #b5b2aa",
+    "age": 0.45,
+    "w": {
+     "f": [
+      "open 8 92 0 2.4 d150; iron 8 92 0 2.4 #7a7e82",
+      "pane 18 82 .7 2 l4 #6a6e72"
+     ]
+    },
+    "y": [
+     "f .8 | plant 0 90 0 n4"
+    ],
+    "k": "home",
+    "x": [
+     "skirt f0 2.7 1.6 .5 #2f5fc0"
+    ],
+    "par": 0.4
+   }
+  ]
+ },
+ "footprints": [
+  {
+   "where": "added in fixes_t14a9c",
+   "what": "house",
+   "poly": [
+    [
+     631.97,
+     247.0
+    ],
+    [
+     634.6,
+     241.6
+    ],
+    [
+     640.0,
+     244.23
+    ],
+    [
+     637.37,
+     249.63
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#dcd6cc"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      2.6
+     ],
+     "m": [
+      "plaster #dcd6cc"
+     ],
+     "t": "#8f8b83",
+     "roof": "shed #a8403a 8 .6",
+     "age": 0.55,
+     "k": "garage",
+     "w": {
+      "f": [
+       "open 3 97 0 2.4 d300; fold 3 97 0 1.7 #a5897a"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 5.99999999999999,
+    "roof": {
+     "form": "shed",
+     "color": "#a8403a",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}
