@@ -176,42 +176,6 @@
    }
   ]
  },
- "595.6,777.4": {
-  "floors": 1,
-  "lower": {
-   "mat": "plaster",
-   "color": "#c99a8a"
-  },
-  "state": "kept",
-  "place": 0.8,
-  "src": "SV",
-  "date": "2024-05",
-  "part": [
-   {
-    "at": "f0",
-    "h": [
-     2.9
-    ],
-    "m": [
-     "plaster #c99a8a"
-    ],
-    "roof": "gable front #4a3c3a 20 .8",
-    "age": 0.55,
-    "w": {
-     "f": [
-      "pane 8 30 .8 2.1 l3 + iron #3a3a3a; leaf 40 50 0 2.1 #5a3a30; pane 58 92 .8 2.1 l4 + iron #3a3a3a"
-     ]
-    },
-    "sure": 0.42,
-    "src": "SV 2024-05",
-    "t": "#8f8b83",
-    "k": "home",
-    "y": [
-     "f 2.5 | wall 0 100 0 .6 #b5674c; iron 0 100 .6 2.2 #3a3a3a; plant 5 90 0 n8"
-    ]
-   }
-  ]
- },
  "23230": {
   "floors": 1,
   "lower": {

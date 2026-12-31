@@ -3246,61 +3246,6 @@
  "footprints": [
   {
    "where": "added in fixes_t10m",
-   "what": "porch with a green roof and iron gates",
-   "poly": [
-    [
-     597.64,
-     783.09
-    ],
-    [
-     589.97,
-     775.2
-    ],
-    [
-     593.56,
-     771.71
-    ],
-    [
-     601.23,
-     779.6
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 1,
-    "lower": {
-     "mat": "plaster",
-     "color": "#d8d6d0"
-    },
-    "part": {
-     "at": "f0",
-     "h": [
-      2.9
-     ],
-     "m": [
-      "plaster #d8d6d0"
-     ],
-     "t": "#8f8b83",
-     "roof": "shed #3f6a58 7 .5",
-     "age": 0.55,
-     "k": "open",
-     "w": {
-      "f": [
-       "open 2 98 0 2.4 d300; iron 2 98 0 1.8 #3a3c3e"
-      ]
-     }
-    },
-    "wide": 11,
-    "roof": {
-     "form": "shed",
-     "color": "#3f6a58",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t10m",
    "what": "canopy of a filling station",
    "poly": [
     [
