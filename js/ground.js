@@ -8,6 +8,7 @@ import { makeSurfaces, redrawSurfaces, SURF, TILE } from './surfaces.js';
 import { FIELD, LOOP, fieldCells, paving } from './roads.js';
 import { updateExtras } from './extras.js';
 import { gap } from './resort-ground.js';
+import { SHOULDER, along } from './verge.js';
 import { photos, loadPhotos } from './photos.js';
 
 const v3s = n => Array.from({ length: n }, () => new THREE.Vector3(1e9, 1e9, 1));
@@ -122,6 +123,10 @@ function aprons() {
   }
   for (const [x, z, u, w] of [[-1, 0, 46, 10], [39, -52, 5.6, 52], [15, 17.5, 66, 32], [-8, 17, 23, 26]]) {                // the forecourts of the mall and the yard of the terminal: corner, length and depth along the front of the mall (js/landmarks/sights-primark.js)
     const at = (a, b) => [296.6 + (x + a) * .5885 + (z + b) * .8085, 173.1 - (x + a) * .8085 + (z + b) * .5885], v = pos.length / 3; for (const [a, b] of [[0, 0], [u, 0], [0, w], [u, w]]) { const p = at(a, b); pos.push(p[0], 1, p[1]); } idx.push(v, v + 1, v + 2, v + 2, v + 1, v + 3); for (let a = 0; a <= u; a += 1.5) for (let b = .5; b <= w; b += 1.5) (W.bare ??= []).push(at(a, b));
+  }
+  for (const id in SHOULDER) for (const t of SHOULDER[id].split('|')) {      // the concrete shoulders of the highway
+    const o = W.ways[id], [side, a, b, far] = t.split(' '), e = side === 'R' ? 1 : -1; let last = -1;
+    for (let s = +a; s <= Math.min(+b, o.len - .1); s += 1.5) { const [x, z, dx, dz] = along(o, s), nx = -dz * e, nz = dx * e, v = pos.length / 3; for (const m of [-.3, +far]) pos.push(x + nx * (o.hw + m), 1, z + nz * (o.hw + m)); if (last >= 0) idx.push(last, last + 1, v, v, last + 1, v + 1); last = v; for (let m = .4; m < far; m += 1) (W.bare ??= []).push([x + nx * (o.hw + m), z + nz * (o.hw + m)]); }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); return g;
 }
