@@ -1,0 +1,61 @@
+{
+ "footprints": [
+  {
+   "where": "added in fixes_t16e05b",
+   "what": "wall",
+   "poly": [
+    [
+     139.07,
+     -2.09
+    ],
+    [
+     138.76,
+     0.36
+    ],
+    [
+     138.47,
+     0.32
+    ],
+    [
+     138.78,
+     -2.13
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "concrete",
+     "color": "#a5a299"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      1.85
+     ],
+     "m": [
+      "concrete #a5a299"
+     ],
+     "t": "#8f8b83",
+     "roof": "none",
+     "age": 0.55,
+     "k": "wall",
+     "w": {
+      "f": [
+       "vent 6 34 .5 1.45 #8a5a50; vent 36 64 .5 1.45 #8a5a50; vent 66 94 .5 1.45 #8a5a50"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 2.4698178070456915,
+    "roof": {
+     "form": "none",
+     "color": "#888888",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}
