@@ -163,66 +163,6 @@
    "what": "house",
    "poly": [
     [
-     801.54,
-     885.62
-    ],
-    [
-     797.24,
-     881.15
-    ],
-    [
-     802.29,
-     876.3
-    ],
-    [
-     806.58,
-     880.77
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 2,
-    "lower": {
-     "mat": "plaster",
-     "color": "#eeeeea"
-    },
-    "part": {
-     "at": "f3",
-     "h": [
-      2.9,
-      2.9
-     ],
-     "m": [
-      "plaster #eeeeea",
-      "plaster #eeeeea"
-     ],
-     "t": "#8f8b83",
-     "roof": "parapet #5a5a5c",
-     "age": 0.55,
-     "k": "home",
-     "w": {
-      "f": [
-       "leaf 6 94 0 2.5 #26221f",
-       "leaf 30 60 0 2.1 #4a3a30; balc 2 98 0 1 #26262a .9 bars"
-      ]
-     },
-     "x": [],
-     "y": []
-    },
-    "wide": 6.200000000000152,
-    "roof": {
-     "form": "parapet",
-     "color": "#5a5a5c",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t13p",
-   "what": "house",
-   "poly": [
-    [
      779.7,
      903.02
     ],
@@ -271,63 +211,6 @@
     "roof": {
      "form": "parapet",
      "color": "#e8e8e6",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t13p",
-   "what": "house",
-   "poly": [
-    [
-     833.35,
-     920.47
-    ],
-    [
-     829.53,
-     916.52
-    ],
-    [
-     834.56,
-     911.65
-    ],
-    [
-     838.38,
-     915.6
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 1,
-    "lower": {
-     "mat": "plaster",
-     "color": "#d6c23c"
-    },
-    "part": {
-     "at": "f3",
-     "h": [
-      2.9
-     ],
-     "m": [
-      "plaster #d6c23c"
-     ],
-     "t": "#8f8b83",
-     "roof": "shed #7f958a 8 .9",
-     "age": 0.55,
-     "k": "home",
-     "w": {
-      "f": [
-       "pane 8 40 .8 2.2 l4 + iron #2f5a48; leaf 48 60 0 2.1 #6a4a3a; pane 68 92 .9 2.1 l3 + iron #2a2a2a"
-      ]
-     },
-     "x": [],
-     "y": []
-    },
-    "wide": 5.500000000000076,
-    "roof": {
-     "form": "shed",
-     "color": "#7f958a",
      "mat": "sheet"
     }
    }
