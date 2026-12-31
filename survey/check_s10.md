@@ -414,6 +414,7 @@ Street View pictures are 106 degrees wide. Up to Sariaya road sample 7 ours were
 | TCHI area | 7 | 3 of 8 | right | **not passed**, stopped early; the five places are corrected |
 | TCHI area | 8 | 3 of 6 | right | **not passed**, stopped early; the three places are corrected |
 | TCHI area | 9 | 2 of 8 | right | **not passed**, stopped early; the six places are corrected |
+| TCHI area | 10 | 7 of 12 | right | **not passed** (11 of 12 needed), a full draw; the five places are corrected |
 
 The rest of the poblacion has no sample here: nearly all its streets are route streets. Mateuna was not sampled in this branch.
 
