@@ -233,44 +233,6 @@
   "date": "2024-05",
   "record": "Drawn again beside the road as Street View shows it"
  },
- "782.9,918.9": {
-  "floors": 2,
-  "lower": {
-   "mat": "plaster",
-   "color": "#e2d8b8"
-  },
-  "state": "kept",
-  "place": 0.8,
-  "src": "SV",
-  "date": "2024-05",
-  "part": [
-   {
-    "at": "f2",
-    "h": [
-     2.9,
-     2.9
-    ],
-    "m": [
-     "plaster #e2d8b8",
-     "plaster #e2d8b8"
-    ],
-    "roof": "gable side #3f6a58 18 .8",
-    "age": 0.55,
-    "w": {
-     "f": [
-      "open 6 44 0 2.5 d400; pane 56 90 .9 2.1 l3 + iron #2a2a2a",
-      "pane 10 40 .9 2.1 l3; pane 60 90 .9 2.1 l3"
-     ]
-    },
-    "sure": 0.42,
-    "src": "SV 2024-05",
-    "t": "#8f8b83",
-    "k": "home",
-    "x": [],
-    "y": []
-   }
-  ]
- },
  "558.1,579.5": {
   "floors": 1,
   "lower": {
