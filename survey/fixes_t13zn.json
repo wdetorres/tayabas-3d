@@ -1,0 +1,61 @@
+{
+ "footprints": [
+  {
+   "where": "added in fixes_t13zn",
+   "what": "house",
+   "poly": [
+    [
+     648.1,
+     717.68
+    ],
+    [
+     644.95,
+     714.32
+    ],
+    [
+     649.33,
+     710.22
+    ],
+    [
+     652.47,
+     713.58
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#ecebe6"
+    },
+    "part": {
+     "at": "f3",
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #ecebe6"
+     ],
+     "t": "#8f8b83",
+     "roof": "deck #e2dccf",
+     "age": 0.55,
+     "k": "home",
+     "w": {
+      "f": [
+       "open 4 96 0 2.6 d450 #6a6862"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 4.600000000000009,
+    "roof": {
+     "form": "deck",
+     "color": "#e2dccf",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}

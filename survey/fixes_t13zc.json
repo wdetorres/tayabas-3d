@@ -226,63 +226,6 @@
   },
   {
    "where": "added in fixes_t13zc",
-   "what": "wall",
-   "poly": [
-    [
-     666.11,
-     739.23
-    ],
-    [
-     663.24,
-     732.53
-    ],
-    [
-     663.51,
-     732.41
-    ],
-    [
-     666.38,
-     739.11
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 1,
-    "lower": {
-     "mat": "plaster",
-     "color": "#e0d2a8"
-    },
-    "part": {
-     "at": "f2",
-     "h": [
-      1.9
-     ],
-     "m": [
-      "plaster #e0d2a8"
-     ],
-     "t": "#8f8b83",
-     "roof": "none",
-     "age": 0.55,
-     "k": "wall",
-     "w": {
-      "f": [
-       "gate 52 82 0 1.8 #7a4a30 solid"
-      ]
-     },
-     "x": [],
-     "y": []
-    },
-    "wide": 7.291776189653723,
-    "roof": {
-     "form": "none",
-     "color": "#888888",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t13zc",
    "what": "house",
    "poly": [
     [
