@@ -1,0 +1,61 @@
+{
+ "footprints": [
+  {
+   "where": "added in fixes_t16n03c",
+   "what": "house",
+   "poly": [
+    [
+     9.34,
+     -126.59
+    ],
+    [
+     12.61,
+     -124.3
+    ],
+    [
+     11.47,
+     -122.66
+    ],
+    [
+     8.19,
+     -124.95
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "concrete",
+     "color": "#d6d3c8"
+    },
+    "part": {
+     "at": "f0",
+     "h": [
+      3.1
+     ],
+     "m": [
+      "concrete #d6d3c8"
+     ],
+     "t": "#b5b2a8",
+     "roof": "gable front #8a8d8c 16 .25",
+     "age": 0.55,
+     "k": "home",
+     "w": {
+      "f": [
+       "vent 40 60 2.2 2.6"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 4.000000000000002,
+    "roof": {
+     "form": "gable",
+     "color": "#8a8d8c",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}
