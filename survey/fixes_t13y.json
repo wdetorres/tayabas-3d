@@ -1,0 +1,124 @@
+{
+ "23230": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside the road as Street View shows it"
+ },
+ "footprints": [
+  {
+   "where": "added in fixes_t13y",
+   "what": "house",
+   "poly": [
+    [
+     605.24,
+     790.31
+    ],
+    [
+     597.9,
+     782.76
+    ],
+    [
+     600.77,
+     779.97
+    ],
+    [
+     608.11,
+     787.52
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#a5a7a8"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #a5a7a8"
+     ],
+     "t": "#8f8b83",
+     "roof": "shed #3f7a5c 6 .5",
+     "age": 0.55,
+     "k": "garage",
+     "w": {
+      "f": [
+       "open 1 99 0 2.7 d350; band 1 99 0 1 #a5a7a8; iron 1 99 1 1.7 #4f9a78; cloth 1 99 1.5 2.7 #34363a"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 10.52506498121849,
+    "roof": {
+     "form": "shed",
+     "color": "#3f7a5c",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "where": "added in fixes_t13y",
+   "what": "house",
+   "poly": [
+    [
+     612.08,
+     795.52
+    ],
+    [
+     607.22,
+     790.48
+    ],
+    [
+     612.25,
+     785.62
+    ],
+    [
+     617.11,
+     790.65
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#a5a098"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #a5a098"
+     ],
+     "t": "#8f8b83",
+     "roof": "gable side #a0442f 17 .8",
+     "age": 0.55,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 12 40 .9 2 l3; leaf 48 60 0 2.1 #6a4a3a; pane 68 92 .9 2 l3"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 6.999999999999854,
+    "roof": {
+     "form": "gable",
+     "color": "#a0442f",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}
