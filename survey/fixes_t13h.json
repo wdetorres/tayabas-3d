@@ -183,63 +183,6 @@
    "what": "house",
    "poly": [
     [
-     1144.7,
-     1105.98
-    ],
-    [
-     1142.67,
-     1103.77
-    ],
-    [
-     1145.25,
-     1101.4
-    ],
-    [
-     1147.28,
-     1103.61
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 1,
-    "lower": {
-     "mat": "plaster",
-     "color": "#e0c030"
-    },
-    "part": {
-     "at": "f1",
-     "h": [
-      2.9
-     ],
-     "m": [
-      "plaster #e0c030"
-     ],
-     "t": "#8f8b83",
-     "roof": "shed #d8b830 8 .5",
-     "age": 0.55,
-     "k": "shop",
-     "w": {
-      "f": [
-       "open 8 92 .8 2.2 d200"
-      ]
-     },
-     "x": [],
-     "y": []
-    },
-    "wide": 2.9999999999999982,
-    "roof": {
-     "form": "shed",
-     "color": "#d8b830",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t13h",
-   "what": "house",
-   "poly": [
-    [
      1142.0,
      1103.03
     ],
@@ -291,63 +234,6 @@
     "roof": {
      "form": "gable",
      "color": "#6a4a40",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t13h",
-   "what": "house",
-   "poly": [
-    [
-     896.37,
-     842.52
-    ],
-    [
-     885.21,
-     831.06
-    ],
-    [
-     890.94,
-     825.47
-    ],
-    [
-     902.1,
-     836.93
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 1,
-    "lower": {
-     "mat": "plaster",
-     "color": "#77726c"
-    },
-    "part": {
-     "at": "f2",
-     "h": [
-      2.9
-     ],
-     "m": [
-      "plaster #77726c"
-     ],
-     "t": "#8f8b83",
-     "roof": "gable side #7a4a3c 14 1.1",
-     "age": 0.55,
-     "k": "shop",
-     "w": {
-      "f": [
-       "leaf 3 20 0 2.5 #6a4438; roll 23 36 0 2.5 #8f9294; show 40 54 0 2.4; show 56 70 0 2.4; show 72 86 0 2.4; leaf 89 97 0 2.2 #4a4442"
-      ]
-     },
-     "x": [],
-     "y": []
-    },
-    "wide": 15.999101882589693,
-    "roof": {
-     "form": "gable",
-     "color": "#7a4a3c",
      "mat": "sheet"
     }
    }

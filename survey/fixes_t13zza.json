@@ -225,46 +225,6 @@
    }
   ]
  },
- "919.3,908.6": {
-  "floors": 2,
-  "lower": {
-   "mat": "plaster",
-   "color": "#f0eee6"
-  },
-  "state": "kept",
-  "place": 0.8,
-  "src": "SV",
-  "date": "2024-05",
-  "part": [
-   {
-    "at": "f0",
-    "h": [
-     1.9,
-     2.8
-    ],
-    "m": [
-     "plaster #f0eee6",
-     "plaster #e0d4b4"
-    ],
-    "roof": "gable front #6a4a3c 34 .7",
-    "age": 0.55,
-    "w": {
-     "f": [
-      "pane 3 14 .4 1.4 l3 + iron #4f9a6a; pane 82 93 .4 1.4 l3 + iron #4f9a6a",
-      "open 4 96 0 2.3 d250 #b5a888; balc 0 100 0 .9 #cfc8b6; leaf 20 30 0 2 #5a3a30"
-     ]
-    },
-    "sure": 0.42,
-    "src": "SV 2024-05",
-    "t": "#8f8b83",
-    "k": "home",
-    "x": [
-     "skirt f 4.4 1.6 .3 #7a5a4c"
-    ],
-    "y": []
-   }
-  ]
- },
  "footprints": [
   {
    "where": "added in fixes_t13zza",

@@ -2053,70 +2053,6 @@
    "what": "house",
    "poly": [
     [
-     911.95,
-     907.5
-    ],
-    [
-     921.05,
-     901.4
-    ],
-    [
-     926.62,
-     909.7
-    ],
-    [
-     917.52,
-     915.81
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 2,
-    "lower": {
-     "mat": "plaster",
-     "color": "#e8dcc0"
-    },
-    "part": {
-     "at": "f0",
-     "h": [
-      2.9,
-      2.9
-     ],
-     "m": [
-      "plaster #e8dcc0",
-      "plaster #e8dcc0"
-     ],
-     "t": "#8f8b83",
-     "roof": "hip #8a7468 20 .6",
-     "age": 0.55,
-     "k": "home",
-     "w": {
-      "f": [
-       "roll 5 40 0 2.4 #b9b5a8; pane 60 90 .9 2.1 l2",
-       "balc 0 60 0 1 #d8cba8 turned d100; leaf 20 34 0 2.1 #6a4a3a; pane 68 90 .9 2.1 l2 + iron #b56a3c"
-      ]
-     },
-     "x": [
-      "skirt f0-60 5.4 2 .5 #4a4448"
-     ],
-     "y": [
-      "f 1.6 | gate 55 98 0 2 #2f2f2f bars"
-     ]
-    },
-    "wide": 10.958217587505246,
-    "roof": {
-     "form": "hip",
-     "color": "#8a7468",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t13a",
-   "what": "house",
-   "poly": [
-    [
      809.55,
      807.72
     ],
@@ -2708,63 +2644,6 @@
     "roof": {
      "form": "hip",
      "color": "#8a5a48",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t13a",
-   "what": "house",
-   "poly": [
-    [
-     924.37,
-     897.21
-    ],
-    [
-     928.37,
-     901.68
-    ],
-    [
-     925.02,
-     904.68
-    ],
-    [
-     921.02,
-     900.22
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 1,
-    "lower": {
-     "mat": "plaster",
-     "color": "#b9bec4"
-    },
-    "part": {
-     "at": "f2",
-     "h": [
-      2.9
-     ],
-     "m": [
-      "plaster #b9bec4"
-     ],
-     "t": "#8f8b83",
-     "roof": "deck #a5a8ac",
-     "age": 0.55,
-     "k": "shop",
-     "w": {
-      "f": [
-       "roll 10 60 0 2.4 #3f6fb0; pane 70 94 .9 2.1 l2"
-      ]
-     },
-     "x": [],
-     "y": []
-    },
-    "wide": 6.000000000000034,
-    "roof": {
-     "form": "deck",
-     "color": "#a5a8ac",
      "mat": "sheet"
     }
    }
