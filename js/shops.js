@@ -36,7 +36,7 @@ export function shops() {
 
 // g: the pasada (its book, purse and the one line of speech), wear(colour) and turnTo(person, seconds)
 export function setupShops({ pasada, wear, turnTo }) {
-  const { book } = pasada; let sellers = new Map(), wait = 0, called = new Set(); const dress = () => wear(book.shirt ? SHIRTS[book.shirt][1] : null), any = a => a[Math.floor(Math.random() * a.length)]; if (!SHIRTS[book.shirt]) book.shirt = 0; dress();
+  const { book } = pasada; let sellers = new Map(), wait = 0; const dress = () => wear(book.shirt ? SHIRTS[book.shirt][1] : null), any = a => a[Math.floor(Math.random() * a.length)]; if (!SHIRTS[book.shirt]) book.shirt = 0; dress();
   const carry = what => { book.bag = what; car.bag = !!what; pasada.keep(); }; carry(TAKE.has(book.bag) ? book.bag : '');
   // the nearest door within reach, and what the button there says and does. One bag at a time: with a full hand the stalls of things to take along are passed over
   const near = (x, z, reach, only = () => true) => { let best = null, least = reach; for (const s of listed()) { if (book.bag && TAKE.has(s.dish) || !only(s)) continue; const d = Math.hypot(s.x - x, s.z - z); if (d < least) { least = d; best = s; } } return best; };
@@ -56,8 +56,8 @@ export function setupShops({ pasada, wear, turnTo }) {
   function step(dt, x, z, placePeople) {
     if ((wait -= dt) > 0) return; wait = .5; for (const s of shops()) if (Math.hypot(s.x - x, s.z - z) < 40) s.shut = wall(s.x, s.z).d < .2 || !open(s.x, s.z); const on = listed().map(s => [Math.hypot(s.x - x, s.z - z), s]).filter(q => q[0] < 70).sort((a, b) => a[0] - b[0]).slice(0, 3).map(q => q[1]);
     for (const [s, away] of sellers) if (!on.includes(s)) { away(); sellers.delete(s); } for (const s of on) if (!sellers.has(s)) sellers.set(s, placePeople([{ x: s.x, z: s.z, h: s.h, look: s.look, pose: any(['stand', 'hips', 'behind']), seller: true }]));
-    if (!car.foot && (pasada.on || Math.abs(car.speed) > 5)) return; const s = near(x, z, 14, car.foot ? undefined : s => TAKE.has(s.dish) || s.dish === 'Pansit habhab'); if (s) warm(voiceOf(s.look)); const d = s ? Math.hypot(s.x - x, s.z - z) : 99; if (d < (car.foot ? 4.5 : 7) && !called.has(s) && !pasada.busy) { called.add(s); if (s.shirt !== book.shirt || !s.shirt) pasada.say(tell(voiceOf(s.look), s.shirt ? 'shirt' : 'food', !s.shirt && 'call'), 3); }      // called over, once at each door
+    if (!car.foot && (pasada.on || Math.abs(car.speed) > 5)) return; const s = near(x, z, 14, car.foot ? undefined : s => TAKE.has(s.dish) || s.dish === 'Pansit habhab'); if (s) warm(voiceOf(s.look));
   }
-  const close = () => { for (const away of sellers.values()) away(); sellers.clear(); wait = 0; called.clear(); };
+  const close = () => { for (const away of sellers.values()) away(); sellers.clear(); wait = 0; };
   return { near, offer, stall, give, step, close };
 }

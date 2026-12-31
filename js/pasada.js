@@ -5,7 +5,7 @@ import { PLACES } from './places.js';
 import { findWay, point } from './nav.js';
 import { placePeople, rider } from './people.js';
 import { at } from './city.js';
-import { tell, voiceOf, fareVoice, smallTalk, warm } from './talk.js';
+import { tell, voiceOf, fareVoice, warm } from './talk.js';
 
 export const ZONE = /^(Angeles|Angustias|San Diego|San Isidro|San Roque) Zone/;       // the poblacion: passengers wait only here
 const inTown = (x, z) => ZONE.test(W.barangays[barangayAt(x, z) - 1]?.name || ''), any = a => a[Math.floor(Math.random() * a.length)], far = (x, z) => Math.hypot(x - car.x, z - car.z);
@@ -32,6 +32,7 @@ function corner(least, reach, ahead, bends = 99) {
 }
 
 // g: what the game needs of main.js: $, lead(goal), stop(x, z, look), tip(text, seconds), show(dialog), closeAll(), goal(), face(x, z), place(p) for its card on the map, turn() to face the way begin() to go down to the street, press(k) to light up a control, idle() when no tip is on the screen, flag(c) for a mark over who waits, left() for the metres to go or null, dark(on) to hide the way, blocked() when a vehicle stands right ahead, tricycle() to change to it, street() when one drives there, led() when the way is seen all the same (big map, or it drives by itself), ahead() to look forward again and keys() for the names of go and stop
+const HURT = .42;                                         // a hit at about 14 km/h; a light touch is not worth a word
 export function setupPasada(g) {
   const { $ } = g, el = $('fare'); let now = null, recent = [], away = null;      // now: { is: 'fetch' | 'ride' | 'paid', ... }
   let left = 0; const hush = () => { el.hidden = true; el.classList.remove('paid'); }, say = (words, s, note = '') => { hush(); $('fare-say').textContent = words; $('fare-note').textContent = note; $('fare-heart').textContent = ''; el.hidden = false; left = s; };      // one line, and for how many seconds
@@ -45,24 +46,18 @@ export function setupPasada(g) {
     if (led) g.lead({ x: c.X, z: c.Z, name: 'Passenger', quiet: true, up: 2.1 }); else { g.lead(null); g.flag(c); }
   }
   function board() {
-    const { p, look, who } = now; off(); g.flag(null); rider(look); recent = [p.id, ...recent].slice(0, 5); g.press(''); g.tip('', 0); Object.assign(now, { is: 'ride', open: lesson || book.lost > 1 && !book.stamps[p.id], dark: false, helped: false, best: 1e9, idle: 0, near: false, still: 0, hit: true, hits: 0, rough: 0, talks: 0, quick: 0 }); guide(); g.turn(); say(tell(who, 'to:' + p.id) || `Sa ${p.short} po.`, 6);
+    const { p, look, who } = now; off(); g.flag(null); rider(look); recent = [p.id, ...recent].slice(0, 5); g.press(''); g.tip('', 0); Object.assign(now, { is: 'ride', open: lesson || book.lost > 1 && !book.stamps[p.id], dark: false, helped: false, best: 1e9, idle: 0, near: false, still: 0, hit: true, hits: 0, rough: 0, hurt: 0, pace: 0 }); guide(); g.turn(); say(tell(who, 'to:' + p.id) || `Sa ${p.short} po.`, 6);
   }
   function guide() { const [x, z] = at(...now.p.at); g.lead({ x, z, look: now.p, name: now.p.short, quiet: true, dark: now.dark }); }
   // the way is shown for the first metres only, and the rest one knows. Who stands still, goes wrong or looks at the map gets it back, and the passenger says the place again: nobody can be lost or fail
   function memory(dt) {
     const left = g.left(); if (left === null || now.open || now.helped) return; if (g.led()) return hint(); now.all ??= left;
-    if (!now.dark) { if (left < now.all - Math.min(60, now.all * .35)) { now.dark = true; now.best = left; g.dark(true); if (!book.told) { now.tell = true; say(tell(now.who, 'to:' + now.p.id) || `Sa ${now.p.short} po.`, 5); } } return; }
+    if (!now.dark) { if (left < now.all - Math.min(60, now.all * .35)) { now.dark = true; now.best = left; g.dark(true); if (!book.told) now.tell = true; } return; }
     now.best = Math.min(now.best, left); now.idle = Math.abs(car.speed) < .6 && !now.near && !input.up && !(pad.gas > .1) ? now.idle + (g.blocked() ? 0 : dt) : 0; if (now.tell && spoken()) { now.tell = false; book.told = 1; keep(); g.tip('Now from memory, for a bigger tip. Lost? Just stop.', 8); }
-    if (now.idle > 6 || left > now.best + 100 && astray(dt)) { hint(); say(tell(now.who, now.idle > 6 ? 'idle' : 'lost'), 5, now.p.short); }
+    if (now.idle > 6 || left > now.best + 100 && astray(dt)) hint();
   }
   const spoken = () => left <= 0;                         // the line of speech is gone
   const astray = dt => { if ((now.check = (now.check || 0) - dt) > 0) return false; now.check = 1; const w = findWay(car.x, car.z, now.s.x, now.s.z); return !w || w.L > now.best + 100; };       // not when one only has to turn round
-  // small talk once or twice, and a word about the speed: never over another line, nor right before the stop
-  function gossip(dt, v) {
-    const left = g.left(); now.quick = v > 11.5 ? now.quick + dt : 0; if (left === null || now.near) return; now.far ??= left; if (!spoken()) return;
-    if (now.quick > 2.5 && !(now.fast > 0)) { now.fast = 30; return say(tell(now.who, 'fast'), 4); } now.fast = (now.fast || 0) - dt;
-    if (left > 80 && left < now.far * [.62, .3, 0][now.talks]) say(smallTalk(now.who, now.p.id, !now.talks++), 5);
-  }
   const hint = () => { if (now?.is !== 'ride') return; now.helped = true; now.dark = false; g.dark(false); };
   function pay() {
     const { p, L, hits, rough } = now, heart = !!now.dark && !now.helped, first = heart && !book.known[p.id], smooth = clamp(1 - hits * .25 - rough * .2, 0, 1), f = fare(L), t = tipFor(smooth) + (heart ? 20 : 0); rider(null); if (heart) book.known[p.id] = 1; if (!lesson) book.lost = heart ? 0 : book.lost + 1; g.lead(null); book.stamps[p.id] = (book.stamps[p.id] || 0) + 1; book.rides++; book.money += f + t; keep();
@@ -78,8 +73,9 @@ export function setupPasada(g) {
       if (d > now.c.L + 60) return now.led && lesson ? leave() : fetch(now.led); if (!now.led) return;
       if (d < 14) coach('stop', `Somebody needs a ride. ${stop} to stop.`, 'down'); else if (v > 2 || told && told !== 'go') coach('way', 'Follow the line to the <b>passenger</b>.'); else coach('go', `Hold ${go} to go.`, 'up'); if (d > 40 && !g.goal()) g.lead({ x: now.c.X, z: now.c.Z, name: 'Passenger', quiet: true, up: 2.1 });
     } else if (now.is === 'ride') {
-      memory(dt); gossip(dt, v);
-      if (car.bump > .25 && !now.hit) { now.hits++; say(tell(now.who, now.hits > 2 ? 'drunk' : 'bump'), 3); } now.hit = car.bump > .12; if (car.scrape > .05) now.rough += dt;
+      memory(dt); now.pace = Math.max(v, now.pace - 12 * dt);
+      if (car.bump > .25 && !now.hit) now.hits++; now.hit = car.bump > .12;
+      if (car.bump > HURT && !now.ouch && now.pace > 3 && ++now.hurt && spoken()) say(tell(now.who, ...now.hurt > 2 ? ['drunk'] : ['bump', now.pace > 9 && 'fast']), 3); now.ouch = car.bump > .12; if (car.scrape > .05) now.rough += dt;       // the only thing said on the way: it hurt, and it was the driver
       const [x, z] = at(...now.p.at), d = Math.min(far(now.s.x, now.s.z), far(x, z) - clamp(now.p.d * .15, 6, 22)), near = d < 22; if (near && !now.near) { say(tell(now.who, 'para'), 5); if (lesson) g.press('down'); } now.near = near || now.near && d < 30; now.still = now.near && v < 1.2 && car.bump < .12 ? now.still + dt : 0; if (now.still > .4) return pay();  if (!now.near && left <= 0) coach('take', `Going to <b>${now.p.short}</b>. Follow the line.`);
       if (!g.goal() && d > 45) guide();
     } else if (far(now.x, now.z) > 12) next();

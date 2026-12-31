@@ -13,7 +13,4 @@ export function tell(voice, ...when) {
 const hour = () => AIR.uWet.value > .4 ? 'rain' : AIR.uNight.value > .5 ? 'night' : 'day';
 // small talk that fits the hour and the weather
 export const chat = (voice, bridge, waits) => { const now = hour(); return tell(voice, 'any', now, now === 'day' && NOW.gloom < .5 && 'sun', bridge && 'bridge', waits && 'wait'); };
-// on the way: first why one goes there, later whatever comes to mind
-const WHY = { market: 'shop', primark: 'shop', polito: 'shop', pttcorner: 'shop', luispalad: 'school', eastcentral: 'school', colegio: 'school', westcentral1: 'school', westcentral3: 'school', basilica: 'church', ermita: 'church', santuario: 'church', callebudin: 'budin', esplanade: 'walk', rizal: 'walk', glorietta: 'walk', casa: 'walk', tagpo: 'cafe', bdo: 'bank', dizon: 'bread', alitao: 'river' };
-export const smallTalk = (voice, place, first) => { const now = hour(), why = WHY[place]; return first && why && !(why === 'school' && AIR.uNight.value > .5) && tell(voice, 'for:' + why) || tell(voice, 'ride', 'ride:' + now); };
 export { warm };

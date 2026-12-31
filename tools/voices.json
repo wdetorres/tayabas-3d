@@ -1,33 +1,1600 @@
 {
-  "loleng": {
-    "": [["day", "Ay, yanung banas, ano?"], ["sun", "Dine ka muna sa lilim."], ["any", "Ay, kumain ka na baga?"], ["night", "Ay, gab-i na. Ingat sa daan."], ["rain", "Ay, naulan na naman."], ["food", "Kain na!"], ["hot", "Mainit pa iyan."], ["call", "Tikman mo muna."], ["thanks", "Salamat, ha!"], ["poor", "Ay, kulang pa ang pera mo."]],
-    "2": [["any", "Aba'y san ka baga galing?"], ["any", "Nagluto ako ng pansit kanina. Ubos agad."], ["any", "Ang likot ng apo ko, hindi mapakali."], ["any", "Ay, tika la-ang, may hinahanap ako."], ["day", "Aba'y yanung daming tao sa palengke!"], ["day", "Kakawalis ko la-ang, yanung halbok na naman."], ["sun", "Magpayong ka, yanung init."], ["night", "Ay, gab-i na, hindi pa ako nakapagdayag."], ["night", "Aba, yanung daming lamok dine!"], ["rain", "Ay, ang sinampay ko!"], ["rain", "Dine ka muna, naulan pa."], ["wait", "Nahintay la-ang ako ng tricycle."], ["call", "Dine ka muna. Ano ang gusto mo?"], ["hot", "Kain na, habang mainit pa."], ["thanks", "Salamat! Balik ka, ha!"], ["gift", "Ay, sa akin baga iyan? Salamat!"], ["poor", "Balik ka na la-ang mamaya."]],
-    "ride": [["bump", "Aba'y utoy, dahan-dahan naman!"], ["bump", "Aray ko!"], ["bump", "Sandali la-ang naman!"], ["bump", "Aba'y ang mga labit ko!"], ["bump", "Ay, ang balakang ko!"], ["drunk", "Aba'y utoy, ikaw baga'y lasing?"], ["drunk", "Aba'y ako'y maglalakad na la-ang!"], ["fast", "Aba, yanung bilis mo, utoy!"], ["fast", "A-ah! Ako'y may apo pa!"], ["fast", "Aba'y san baga ang sunog?"], ["lost", "Aba'y san baga tayo papunta?"], ["lost", "Utoy, lampas na yata tayo."], ["idle", "Utoy, ikaw baga'y nakatulog na?"], ["idle", "Aba'y yanung balam naman."], ["para", "Para!"], ["para", "Dine na la-ang. Para!"], ["bye", "Dine na ako. Salamat!"], ["bye", "Salamat, utoy. Ingat ka sa daan."], ["bye:good", "Aba, yanung husay mo! Salamat!"], ["ride", "Ay, sa wakas, nakaupo rin."], ["ride", "Aba'y naisara ko baga ang pinto?"], ["ride", "Masarap ang hangin, ano?"], ["ride", "Kumain ka na baga, utoy?"], ["ride:day", "Aba'y yanung halbok ng daan!"], ["ride:night", "Ay, gab-i na pala, ano?"], ["ride:rain", "Mabuti't may tricycle. Yanung lakas ng ulan!"], ["for:shop", "May bibilhin la-ang ako."], ["for:school", "May ihahatid akong baon sa apo ko."], ["for:church", "Magdadasal la-ang ako."], ["for:budin", "Bibili ako ng budin, paborito ng apo ko."], ["for:walk", "Magpapahangin la-ang ako."]]
-  },
-  "trisha": {
-    "": [["any", "Ay, san po kayo papunta?"], ["any", "Mag-uuli po baga kayo? Sa Casa po kayo magsimula."], ["day", "Kasama ko sinda Liza mamaya sa parke."], ["day", "Yanung banas po, ano?"], ["night", "Ay, gab-i na po, ano?"], ["rain", "Ay, naulan na naman po."], ["food", "Kain na po!"], ["hot", "Mainit pa po iyan."], ["shirt", "Ay, bagay po sa inyo."], ["-", "Ire po, hasi sa inyo."], ["thanks", "Salamat po!"], ["poor", "Ay, kulang pa po ang pera ninyo."], ["bump", "Ay, tika la-ang po!"], ["bump", "Aray! Ingat po."], ["para", "Para po!"], ["bye", "Dine na po. Salamat!"]],
-    "2": [["any", "Nag-uuli po baga kayo? Yanung ganda dine, ano?"], ["any", "Taga-dine po ako. Kayo po, taga-san?"], ["any", "Pasyal po kayo sa tulay ng Alitao."], ["day", "Ako po'y pupunta pa sa palengke."], ["day", "Nasa klase pa po ang anak ko."], ["sun", "Ay, sunog na po ang balat ko."], ["night", "Ako po'y pauwi na. Kayo po baga?"], ["night", "Nagpapahangin la-ang po ako bago matulog."], ["rain", "Naiwan ko po ang payong ko."], ["rain", "Aba'y yanung lakas ng ulan!"], ["wait", "Yanung balam po ng tricycle, ano?"], ["call", "Pili la-ang po kayo."], ["call", "Gutom na po baga kayo? Kain po muna."], ["hot", "Kakaluto la-ang po niyan."], ["shirt", "Aba, bagay na bagay po sa inyo!"], ["thanks", "Salamat po! Balik po kayo."], ["gift", "Ay, nag-abala pa po kayo. Salamat po!"], ["poor", "Sayang po. Sa susunod na la-ang."]],
-    "ride": [["bump", "Aba'y kuya, dahan-dahan naman!"], ["bump", "Aray ko!"], ["bump", "Sandali la-ang naman, kuya!"], ["bump", "Ay! Ang puso ko po!"], ["bump", "Aba'y kuya, may sakay ka!"], ["drunk", "Kayo po baga'y lasing?"], ["drunk", "Kuya, tatlong beses na po iyan, ha!"], ["fast", "Aba, yanung bilis mo, kuya!"], ["fast", "A-ah! Ay, parang pa-langit na ari!"], ["fast", "Aba'y kuya, hindi po ari karera!"], ["lost", "Aba'y kuya, san po baga tayo papunta?"], ["lost", "Kuya, lampas na po yata tayo."], ["idle", "Kuya, tayo po baga'y may hinihintay?"], ["idle", "Aba'y yanung balam po naman."], ["para", "Dine na la-ang po. Para po!"], ["bye", "Salamat po, ingat po kayo."], ["bye:good", "Aba, yanung husay po ninyo! Salamat!"], ["ride", "Yanung linis po ng tricycle ninyo."], ["ride", "Tubong Tayabas po baga kayo?"], ["ride", "Tika la-ang po, may natawag sa akin."], ["ride", "Dasig po nang kaunti, ang bag ko."], ["ride:day", "Yanung banas po kanina, ano?"], ["ride:night", "Buti po't may tricycle pa ng ganitong oras."], ["ride:rain", "Aba'y yanung lakas po ng ulan!"], ["for:shop", "Wala na po kaming sabon sa bahay."], ["for:school", "May kukunin po akong papel doon."], ["for:church", "Magtitirik po ako ng kandila."], ["for:budin", "Bibili po ako ng budin, pasalubong."], ["for:walk", "Mamamasyal la-ang po ako."], ["for:cafe", "Magkakape po kami ng kaibigan ko."], ["for:bank", "Dadaan la-ang po ako sa ATM."], ["for:bread", "Bibili po ako ng tinapay."], ["for:river", "Magpapa-picture po ako sa tulay."]]
-  },
-  "bea": {
-    "": [["any", "Ay, san po kayo papunta?"], ["any", "Masarap po ang pansit habhab dine."], ["day", "Yanung banas po, ano?"], ["night", "Ay, gab-i na po, ako'y pauwi na."], ["rain", "Ay, naulan na naman."], ["-", "Ire po, bagay sa inyo."], ["thanks", "Salamat po!"], ["poor", "Ay, kulang pa po ang pera ninyo."]],
-    "2": [["any", "Sandali po, nagpi-picture ako."], ["any", "Hinihintay ko po ang mga kaibigan ko."], ["any", "Paborito ko po ang yema cake."], ["day", "Wala po akong assignment ngayon!"], ["day", "Mamaya po, sa parke kami."], ["sun", "Ang sarap po sana ng halo-halo."], ["night", "Hinahanap na po ako ng nanay ko."], ["night", "Ang ganda po ng mga ilaw, ano?"], ["rain", "Ay, basa na po ako!"], ["rain", "Aba'y san po ako sisilong?"], ["wait", "Wala pa po bagang tricycle?"], ["shirt", "Ay, yanung ganda po niyan!"], ["shirt", "Bagong dating po iyan."], ["thanks", "Salamat po! Ang bait ninyo."], ["gift", "Ay, talaga po? Salamat po!"], ["poor", "Itatabi ko po muna ari."]],
-    "ride": [["bump", "Ay, kuya, dahan-dahan naman po!"], ["bump", "Aray ko!"], ["bump", "Ay! Nauntog po ako."], ["bump", "Aba'y kuya, ang buhok ko!"], ["drunk", "Kuya, kayo po baga'y inaantok?"], ["drunk", "Ako po'y baba na la-ang!"], ["fast", "Aba, yanung bilis mo, kuya!"], ["fast", "A-ah! Ay, parang pa-langit na ari!"], ["fast", "Kuya, tika la-ang po! Ako'y nahihilo na."], ["lost", "Kuya, alam po baga ninyo ang daan?"], ["lost", "Aba'y hindi po yata dine."], ["idle", "Kuya, tayo na po!"], ["idle", "Aba'y yanung balam naman po."], ["para", "Para po!"], ["para", "Sa tabi la-ang po! Para po!"], ["bye", "Ay, dine na pala. Salamat po!"], ["bye", "Salamat po, kuya!"], ["bye:good", "Yanung saya po! Salamat, kuya!"], ["ride", "Yanung hangin po! Ang buhok ko!"], ["ride", "Pwede po bagang magpatugtog?"], ["ride", "Malapit na po baga?"], ["ride", "Ay, may nag-text po. Sandali la-ang."], ["ride:day", "Yanung banas po, ano?"], ["ride:night", "Ay, gab-i na po pala. Lagot ako!"], ["ride:rain", "Ay, nababasa po ang bag ko."], ["for:shop", "Bibili po ako ng pang-regalo."], ["for:school", "May praktis po kami sa school."], ["for:church", "May exam po kami. Magdadasal muna ako."], ["for:budin", "Titikim po ako ng budin."], ["for:walk", "Nandoon na po ang mga kaibigan ko."], ["for:cafe", "Gagawa po kami ng project doon."]]
-  },
-  "lolo": {
-    "": [["any", "Nung bata ako, dine kami nalaro."], ["any", "Ay, tika la-ang, utoy. Ako nama'y walang hinahabol."], ["day", "Yanung banas, ano, utoy?"], ["night", "Ay, gab-i na, utoy. Umuwi ka na."], ["rain", "Ay, naulan na naman, utoy."], ["bridge", "Dine kami naligo noon, sa ilalim ng tulay. Yanung linaw ng tubig."], ["food", "Kain na, utoy!"], ["hot", "Mainit pa iyan."], ["thanks", "Salamat, utoy!"], ["poor", "Ay, kulang pa ang pera mo, utoy."]],
-    "2": [["any", "Dine na ako tumanda, utoy."], ["any", "Nung araw, kaunti pa ang bahay dine."], ["any", "Ang mga kababata ko, nasa Maynila na."], ["any", "Masakit na ang tuhod ko, utoy. Matanda na."], ["day", "Maaga akong nagising. Naglakad-lakad muna."], ["sun", "Aba'y yanung banas, utoy. Sumilong ka."], ["night", "Dine muna ako. Mainit pa sa loob ng bahay."], ["night", "Aba'y gab-i na, utoy, nag-uuli ka pa?"], ["rain", "Sumilong ka muna. Titila rin iyan."], ["wait", "Yanung balam ng tricycle, utoy."], ["bridge", "Matanda pa sa akin ang tulay na iyan."], ["bridge", "Yanung tibay ng tulay na iyan, ano?"], ["hot", "Dahan-dahan, utoy, mapapaso ka."], ["call", "Parine ka, utoy. Yanung sarap nito."], ["thanks", "Salamat, utoy! Pagpalain ka."], ["gift", "Aba'y paborito ko iyan! Salamat, utoy!"], ["poor", "Ay, utoy, pasada ka muna."]],
-    "ride": [["bump", "Aba'y utoy, dahan-dahan naman!"], ["bump", "Aray ko! Ang likod ko!"], ["bump", "Sandali la-ang naman, utoy!"], ["bump", "Aba'y sa daan ang tingin, utoy!"], ["drunk", "Ikaw baga'y lasing, utoy?"], ["drunk", "Aba'y ako na ang magmamaneho!"], ["fast", "Aba, yanung bilis mo, utoy!"], ["fast", "A-ah! Ako'y matanda na, utoy!"], ["fast", "Aba'y tika la-ang! Wala tayong hinahabol."], ["lost", "Aba'y san baga tayo papunta, utoy?"], ["lost", "Utoy, hindi dine ang daan."], ["idle", "Utoy, ikaw baga'y nakatulog?"], ["idle", "Aba'y mauuna pa akong maglakad."], ["para", "Para, utoy!"], ["para", "Dine na la-ang, utoy. Para!"], ["bye", "Ay, nakarating din. Salamat, utoy!"], ["bye", "Salamat, utoy. Ingat ka."], ["bye:good", "Aba, yanung husay mo, utoy!"], ["ride", "Nung bata ako, nalakad la-ang kami dine."], ["ride", "Aba'y yanung dami nang sasakyan, ano?"], ["ride", "Ako rin, namasada nung araw."], ["ride", "Kaninong anak ka baga, utoy?"], ["ride:day", "Aba'y yanung halbok ngayon, utoy."], ["ride:night", "Ay, malabo na ang mata ko pag gab-i."], ["ride:rain", "Mabuti't dumaan ka, utoy. Naulan na."], ["for:shop", "Naubusan ako ng kape, utoy."], ["for:school", "May program ang apo ko, utoy."], ["for:church", "Tahimik doon, utoy. Gusto ko doon."], ["for:walk", "Mauupo la-ang ako doon, utoy."], ["for:cafe", "May kakuwentuhan ako doon, utoy."], ["for:river", "Doon kami naligo nung bata ako."]]
-  },
-  "paolo": {
-    "": [["any", "Ay, san ka papunta?"], ["any", "Mag-uuli ka baga? Sa Casa ka magsimula."], ["day", "Yanung banas, ano?"], ["night", "Ay, gab-i na. Ingat sa daan."], ["rain", "Ay, naulan na naman."], ["food", "Kain na!"], ["call", "Tikman mo muna."], ["thanks", "Salamat, ha!"], ["poor", "Ay, kulang pa ang pera mo."], ["bump", "Ay, tika la-ang po!"], ["bump", "Aray! Ingat po."], ["para", "Para po!"], ["bye", "Dine na po. Salamat!"]],
-    "2": [["any", "Aba'y nag-uuli ka na naman?"], ["any", "Taga-dine ka baga?"], ["any", "Masarap ang budin dine. Bumili ka bago umuwi."], ["any", "Sandali la-ang ako dine, may bibilhin."], ["day", "May ipinapaayos akong motor diyan."], ["sun", "Aba'y yanung banas! Parang nasa kalan."], ["night", "Ako'y pauwi na. Gab-i na, ano?"], ["night", "Yanung tahimik na ng bayan, ano?"], ["rain", "Madulas ang daan. Ingat ka."], ["rain", "Hindi pa ako makauwi, naulan pa."], ["wait", "Wala pang nadaang tricycle."], ["call", "Kain ka muna bago ka umalis."], ["hot", "Sige, ubusin mo iyan."], ["thanks", "Salamat! Sabihin mo sa mga kaibigan mo."], ["gift", "Aba, salamat! Nakakahiya naman."], ["poor", "Dine la-ang ako pag may pera ka na."]],
-    "ride": [["bump", "Aba'y kuya, dahan-dahan naman!"], ["bump", "Aray ko!"], ["bump", "Sandali la-ang naman!"], ["bump", "Aba'y ano po iyong tinamaan natin?"], ["bump", "Kuya, may preno po baga ari?"], ["drunk", "Kayo po baga'y lasing?"], ["drunk", "Aba'y mabuti pa'y ako na ang magmaneho!"], ["fast", "Aba, yanung bilis mo, kuya!"], ["fast", "A-ah! Ay, parang pa-langit na ari!"], ["fast", "Aba'y kuya, baka tayo'y sumirko!"], ["lost", "Aba'y kuya, san po baga tayo papunta?"], ["lost", "Kuya, nag-uuli po la-ang baga tayo?"], ["idle", "Kuya, naubusan po baga ng gasolina?"], ["idle", "Aba'y yanung balam, ano?"], ["para", "Diyan na la-ang po sa tabi. Para po!"], ["bye", "Salamat po, kuya. Ingat!"], ["bye:good", "Ayos, kuya! Hindi ako nahilo. Salamat!"], ["ride", "Kumusta po baga ang pasada ngayon?"], ["ride", "Nakakain na po baga kayo?"], ["ride", "Yanung tibay po ng tricycle ninyo, ano?"], ["ride", "Aba'y ang ganda pala dine, ano?"], ["ride:day", "Aba'y yanung halbok po ngayon!"], ["ride:night", "Ako po'y maaga pa bukas."], ["ride:rain", "Napasada pa po kayo, naulan na. Salamat!"], ["for:shop", "May pinabili po sa akin."], ["for:school", "May kakausapin po akong teacher."], ["for:church", "Magpapasalamat la-ang po ako."], ["for:walk", "Maglalakad-lakad la-ang po ako."], ["for:cafe", "May kikitain po ako doon."], ["for:bank", "Magwi-withdraw la-ang po ako."], ["for:bread", "Pinabili po ako ng tinapay."], ["for:river", "Gusto ko pong makita ang tulay."]]
-  },
-  "poch": {
-    "": [["wait", "Yanung balam ng tricycle. Kanina pa ako dine."], ["any", "Ay, san ang punta mo?"], ["day", "Yanung banas, ano?"], ["night", "Ay, gab-i na, ako'y pauwi na."], ["rain", "Ay, naulan na naman."]],
-    "2": [["any", "Talo kami sa basketball kahapon. Babawi kami."], ["any", "Nag-iipon ako, pambili ng sapatos."], ["any", "Gutom na ako. Pansit habhab tayo!"], ["day", "Aba'y yanung halbok sa daan!"], ["sun", "Ang init! Sarap maligo sa ilog."], ["night", "Yanung dilim na. Hindi na makita ang bola."], ["night", "Isang laro na la-ang, tapos uwi na."], ["rain", "Ay, sarap maligo sa ulan!"], ["rain", "Walang laro ngayon, basa ang court."], ["wait", "Aba'y san na baga ang tricycle?"], ["thanks", "Salamat, kuya!"], ["gift", "Uy, akin iyan? Salamat!"]],
-    "ride": [["bump", "Aray ko!"], ["bump", "Aba'y kuya, dahan-dahan naman!"], ["bump", "Ay, ang telepono ko!"], ["bump", "Sandali la-ang naman, kuya!"], ["drunk", "Kuya, marunong po baga kayo?"], ["drunk", "Aba'y parang perya ari, kuya!"], ["fast", "Aba, yanung bilis mo, kuya!"], ["fast", "A-ah! Ay, parang pa-langit na ari!"], ["fast", "Ayos, kuya! Bilisan pa!"], ["lost", "Kuya, hindi po yata dine."], ["lost", "Aba'y nag-uuli la-ang po baga tayo?"], ["idle", "Kuya, tulog po baga kayo?"], ["idle", "Aba'y yanung balam naman, kuya."], ["para", "Para po!"], ["para", "Para po, kuya!"], ["bye", "Ayos! Salamat po."], ["bye", "Salamat po, kuya!"], ["bye:good", "Yanung galing mo, kuya! Salamat!"], ["ride", "Kuya, mahirap po bagang mag-tricycle?"], ["ride", "Buti po't hindi na ako maglalakad."], ["ride", "Ilan na po baga ang sakay ninyo ngayon?"], ["ride", "Yanung gutom ko na, kuya."], ["ride:day", "Mamaya po, may laro kami."], ["ride:night", "Aba'y gab-i na pala! Lagot ako kay Nanay."], ["ride:rain", "Ay, natalsikan po ako ng tubig!"], ["for:shop", "Inutusan po ako ni Nanay."], ["for:school", "Ay, may assignment pa po pala ako."], ["for:church", "Hinihintay po ako ni Lola doon."], ["for:walk", "Tatambay la-ang po kami."], ["for:cafe", "Ililibre po ako ng tropa ko."], ["for:river", "Magdyo-jogging po ako doon."], ["for:bread", "Pang-meryenda po namin."]]
-  },
-  "to": [["basilica", "Sa simbahan po."], ["casa", "Sa Casa Comunidad po."], ["rizal", "Sa Rizal Park po."], ["ermita", "Sa Ermita po."], ["santuario", "Sa Santuario po."], ["esplanade", "Sa esplanade po."], ["alitao", "Sa tulay ng Alitao po."], ["oldhall", "Sa lumang munisipyo po."], ["glorietta", "Sa glorietta po."], ["primark", "Sa Primark po."], ["callebudin", "Sa Calle Budin po."], ["luispalad", "Sa Luis Palad po."], ["eastcentral", "Sa East Central po."], ["market", "Sa palengke po."], ["colegio", "Sa City College po."], ["westcentral1", "Sa West Central po."], ["westcentral3", "Sa West Central Three po."], ["pttcorner", "Sa 7-Eleven po."], ["bdo", "Sa BDO po."], ["polito", "Sa Polito po."], ["dizon", "Sa Dizon po."], ["tagpo", "Sa Tagpo po."], ["firestation", "Sa fire station po."], ["taaw", "Sa Taaw po."]]
+ "loleng": {
+  "": [
+   [
+    "day",
+    "Ay, yanung banas, ano?"
+   ],
+   [
+    "sun",
+    "Dine ka muna sa lilim."
+   ],
+   [
+    "any",
+    "Ay, kumain ka na baga?"
+   ],
+   [
+    "night",
+    "Ay, gab-i na. Ingat sa daan."
+   ],
+   [
+    "rain",
+    "Ay, naulan na naman."
+   ],
+   [
+    "food",
+    "Kain na!"
+   ],
+   [
+    "hot",
+    "Mainit pa iyan."
+   ],
+   [
+    "call",
+    "Tikman mo muna."
+   ],
+   [
+    "thanks",
+    "Salamat, ha!"
+   ],
+   [
+    "poor",
+    "Ay, kulang pa ang pera mo."
+   ]
+  ],
+  "2": [
+   [
+    "any",
+    "Aba'y san ka baga galing?"
+   ],
+   [
+    "any",
+    "Nagluto ako ng pansit kanina. Ubos agad."
+   ],
+   [
+    "any",
+    "Ang likot ng apo ko, hindi mapakali."
+   ],
+   [
+    "any",
+    "Ay, tika la-ang, may hinahanap ako."
+   ],
+   [
+    "day",
+    "Aba'y yanung daming tao sa palengke!"
+   ],
+   [
+    "-",
+    "Kakawalis ko la-ang, yanung halbok na naman."
+   ],
+   [
+    "sun",
+    "Magpayong ka, yanung init."
+   ],
+   [
+    "-",
+    "Ay, gab-i na, hindi pa ako nakapagdayag."
+   ],
+   [
+    "night",
+    "Aba, yanung daming lamok dine!"
+   ],
+   [
+    "rain",
+    "Ay, ang sinampay ko!"
+   ],
+   [
+    "rain",
+    "Dine ka muna, naulan pa."
+   ],
+   [
+    "-",
+    "Nahintay la-ang ako ng tricycle."
+   ],
+   [
+    "call",
+    "Dine ka muna. Ano ang gusto mo?"
+   ],
+   [
+    "hot",
+    "Kain na, habang mainit pa."
+   ],
+   [
+    "thanks",
+    "Salamat! Balik ka, ha!"
+   ],
+   [
+    "gift",
+    "Ay, sa akin baga iyan? Salamat!"
+   ],
+   [
+    "poor",
+    "Balik ka na la-ang mamaya."
+   ]
+  ],
+  "ride": [
+   [
+    "bump",
+    "Aba'y utoy, dahan-dahan naman!"
+   ],
+   [
+    "bump",
+    "Aray ko!"
+   ],
+   [
+    "bump",
+    "Sandali la-ang naman!"
+   ],
+   [
+    "-",
+    "Aba'y ang mga labit ko!"
+   ],
+   [
+    "bump",
+    "Ay, ang balakang ko!"
+   ],
+   [
+    "drunk",
+    "Aba'y utoy, ikaw baga'y lasing?"
+   ],
+   [
+    "drunk",
+    "Aba'y ako'y maglalakad na la-ang!"
+   ],
+   [
+    "fast",
+    "Aba, yanung bilis mo, utoy!"
+   ],
+   [
+    "fast",
+    "A-ah! Ako'y may apo pa!"
+   ],
+   [
+    "fast",
+    "Aba'y san baga ang sunog?"
+   ],
+   [
+    "-",
+    "Aba'y san baga tayo papunta?"
+   ],
+   [
+    "-",
+    "Utoy, lampas na yata tayo."
+   ],
+   [
+    "-",
+    "Utoy, ikaw baga'y nakatulog na?"
+   ],
+   [
+    "-",
+    "Aba'y yanung balam naman."
+   ],
+   [
+    "para",
+    "Para!"
+   ],
+   [
+    "para",
+    "Dine na la-ang. Para!"
+   ],
+   [
+    "bye",
+    "Dine na ako. Salamat!"
+   ],
+   [
+    "bye",
+    "Salamat, utoy. Ingat ka sa daan."
+   ],
+   [
+    "bye:good",
+    "Aba, yanung husay mo! Salamat!"
+   ],
+   [
+    "-",
+    "Ay, sa wakas, nakaupo rin."
+   ],
+   [
+    "-",
+    "Aba'y naisara ko baga ang pinto?"
+   ],
+   [
+    "-",
+    "Masarap ang hangin, ano?"
+   ],
+   [
+    "-",
+    "Kumain ka na baga, utoy?"
+   ],
+   [
+    "-",
+    "Aba'y yanung halbok ng daan!"
+   ],
+   [
+    "-",
+    "Ay, gab-i na pala, ano?"
+   ],
+   [
+    "-",
+    "Mabuti't may tricycle. Yanung lakas ng ulan!"
+   ],
+   [
+    "-",
+    "May bibilhin la-ang ako."
+   ],
+   [
+    "-",
+    "May ihahatid akong baon sa apo ko."
+   ],
+   [
+    "-",
+    "Magdadasal la-ang ako."
+   ],
+   [
+    "-",
+    "Bibili ako ng budin, paborito ng apo ko."
+   ],
+   [
+    "-",
+    "Magpapahangin la-ang ako."
+   ]
+  ],
+  "3": [
+   [
+    "wait",
+    "Yanung sagal ng tricycle, ano?"
+   ]
+  ]
+ },
+ "trisha": {
+  "": [
+   [
+    "any",
+    "Ay, san po kayo papunta?"
+   ],
+   [
+    "any",
+    "Mag-uuli po baga kayo? Sa Casa po kayo magsimula."
+   ],
+   [
+    "day",
+    "Kasama ko sinda Liza mamaya sa parke."
+   ],
+   [
+    "day",
+    "Yanung banas po, ano?"
+   ],
+   [
+    "night",
+    "Ay, gab-i na po, ano?"
+   ],
+   [
+    "rain",
+    "Ay, naulan na naman po."
+   ],
+   [
+    "food",
+    "Kain na po!"
+   ],
+   [
+    "hot",
+    "Mainit pa po iyan."
+   ],
+   [
+    "shirt",
+    "Ay, bagay po sa inyo."
+   ],
+   [
+    "-",
+    "Ire po, hasi sa inyo."
+   ],
+   [
+    "thanks",
+    "Salamat po!"
+   ],
+   [
+    "poor",
+    "Ay, kulang pa po ang pera ninyo."
+   ],
+   [
+    "bump",
+    "Ay, tika la-ang po!"
+   ],
+   [
+    "bump",
+    "Aray! Ingat po."
+   ],
+   [
+    "para",
+    "Para po!"
+   ],
+   [
+    "bye",
+    "Dine na po. Salamat!"
+   ]
+  ],
+  "2": [
+   [
+    "any",
+    "Nag-uuli po baga kayo? Yanung ganda dine, ano?"
+   ],
+   [
+    "any",
+    "Taga-dine po ako. Kayo po, taga-san?"
+   ],
+   [
+    "any",
+    "Pasyal po kayo sa tulay ng Alitao."
+   ],
+   [
+    "day",
+    "Ako po'y pupunta pa sa palengke."
+   ],
+   [
+    "day",
+    "Nasa klase pa po ang anak ko."
+   ],
+   [
+    "sun",
+    "Ay, sunog na po ang balat ko."
+   ],
+   [
+    "night",
+    "Ako po'y pauwi na. Kayo po baga?"
+   ],
+   [
+    "night",
+    "Nagpapahangin la-ang po ako bago matulog."
+   ],
+   [
+    "rain",
+    "Naiwan ko po ang payong ko."
+   ],
+   [
+    "rain",
+    "Aba'y yanung lakas ng ulan!"
+   ],
+   [
+    "-",
+    "Yanung balam po ng tricycle, ano?"
+   ],
+   [
+    "call",
+    "Pili la-ang po kayo."
+   ],
+   [
+    "call",
+    "Gutom na po baga kayo? Kain po muna."
+   ],
+   [
+    "hot",
+    "Kakaluto la-ang po niyan."
+   ],
+   [
+    "shirt",
+    "Aba, bagay na bagay po sa inyo!"
+   ],
+   [
+    "thanks",
+    "Salamat po! Balik po kayo."
+   ],
+   [
+    "gift",
+    "Ay, nag-abala pa po kayo. Salamat po!"
+   ],
+   [
+    "poor",
+    "Sayang po. Sa susunod na la-ang."
+   ]
+  ],
+  "ride": [
+   [
+    "bump",
+    "Aba'y kuya, dahan-dahan naman!"
+   ],
+   [
+    "bump",
+    "Aray ko!"
+   ],
+   [
+    "bump",
+    "Sandali la-ang naman, kuya!"
+   ],
+   [
+    "bump",
+    "Ay! Ang puso ko po!"
+   ],
+   [
+    "bump",
+    "Aba'y kuya, may sakay ka!"
+   ],
+   [
+    "drunk",
+    "Kayo po baga'y lasing?"
+   ],
+   [
+    "drunk",
+    "Kuya, tatlong beses na po iyan, ha!"
+   ],
+   [
+    "fast",
+    "Aba, yanung bilis mo, kuya!"
+   ],
+   [
+    "-",
+    "A-ah! Ay, parang pa-langit na ari!"
+   ],
+   [
+    "-",
+    "Aba'y kuya, hindi po ari karera!"
+   ],
+   [
+    "-",
+    "Aba'y kuya, san po baga tayo papunta?"
+   ],
+   [
+    "-",
+    "Kuya, lampas na po yata tayo."
+   ],
+   [
+    "-",
+    "Kuya, tayo po baga'y may hinihintay?"
+   ],
+   [
+    "-",
+    "Aba'y yanung balam po naman."
+   ],
+   [
+    "para",
+    "Dine na la-ang po. Para po!"
+   ],
+   [
+    "bye",
+    "Salamat po, ingat po kayo."
+   ],
+   [
+    "bye:good",
+    "Aba, yanung husay po ninyo! Salamat!"
+   ],
+   [
+    "-",
+    "Yanung linis po ng tricycle ninyo."
+   ],
+   [
+    "-",
+    "Tubong Tayabas po baga kayo?"
+   ],
+   [
+    "-",
+    "Tika la-ang po, may natawag sa akin."
+   ],
+   [
+    "-",
+    "Dasig po nang kaunti, ang bag ko."
+   ],
+   [
+    "-",
+    "Yanung banas po kanina, ano?"
+   ],
+   [
+    "-",
+    "Buti po't may tricycle pa ng ganitong oras."
+   ],
+   [
+    "-",
+    "Aba'y yanung lakas po ng ulan!"
+   ],
+   [
+    "-",
+    "Wala na po kaming sabon sa bahay."
+   ],
+   [
+    "-",
+    "May kukunin po akong papel doon."
+   ],
+   [
+    "-",
+    "Magtitirik po ako ng kandila."
+   ],
+   [
+    "-",
+    "Bibili po ako ng budin, pasalubong."
+   ],
+   [
+    "-",
+    "Mamamasyal la-ang po ako."
+   ],
+   [
+    "-",
+    "Magkakape po kami ng kaibigan ko."
+   ],
+   [
+    "-",
+    "Dadaan la-ang po ako sa ATM."
+   ],
+   [
+    "-",
+    "Bibili po ako ng tinapay."
+   ],
+   [
+    "-",
+    "Magpapa-picture po ako sa tulay."
+   ]
+  ],
+  "3": [
+   [
+    "fast",
+    "A-ah! Ay, parang pa-langit na ari!"
+   ],
+   [
+    "fast",
+    "Aba'y kuya, hindi po ari karera!"
+   ],
+   [
+    "wait",
+    "Yanung sagal po ng tricycle, ano?"
+   ]
+  ]
+ },
+ "bea": {
+  "": [
+   [
+    "any",
+    "Ay, san po kayo papunta?"
+   ],
+   [
+    "any",
+    "Masarap po ang pansit habhab dine."
+   ],
+   [
+    "day",
+    "Yanung banas po, ano?"
+   ],
+   [
+    "night",
+    "Ay, gab-i na po, ako'y pauwi na."
+   ],
+   [
+    "rain",
+    "Ay, naulan na naman."
+   ],
+   [
+    "-",
+    "Ire po, bagay sa inyo."
+   ],
+   [
+    "thanks",
+    "Salamat po!"
+   ],
+   [
+    "poor",
+    "Ay, kulang pa po ang pera ninyo."
+   ]
+  ],
+  "2": [
+   [
+    "any",
+    "Sandali po, nagpi-picture ako."
+   ],
+   [
+    "any",
+    "Hinihintay ko po ang mga kaibigan ko."
+   ],
+   [
+    "any",
+    "Paborito ko po ang yema cake."
+   ],
+   [
+    "day",
+    "Wala po akong assignment ngayon!"
+   ],
+   [
+    "day",
+    "Mamaya po, sa parke kami."
+   ],
+   [
+    "sun",
+    "Ang sarap po sana ng halo-halo."
+   ],
+   [
+    "night",
+    "Hinahanap na po ako ng nanay ko."
+   ],
+   [
+    "night",
+    "Ang ganda po ng mga ilaw, ano?"
+   ],
+   [
+    "rain",
+    "Ay, basa na po ako!"
+   ],
+   [
+    "rain",
+    "Aba'y san po ako sisilong?"
+   ],
+   [
+    "wait",
+    "Wala pa po bagang tricycle?"
+   ],
+   [
+    "shirt",
+    "Ay, yanung ganda po niyan!"
+   ],
+   [
+    "shirt",
+    "Bagong dating po iyan."
+   ],
+   [
+    "thanks",
+    "Salamat po! Ang bait ninyo."
+   ],
+   [
+    "gift",
+    "Ay, talaga po? Salamat po!"
+   ],
+   [
+    "-",
+    "Itatabi ko po muna ari."
+   ]
+  ],
+  "ride": [
+   [
+    "bump",
+    "Ay, kuya, dahan-dahan naman po!"
+   ],
+   [
+    "bump",
+    "Aray ko!"
+   ],
+   [
+    "bump",
+    "Ay! Nauntog po ako."
+   ],
+   [
+    "bump",
+    "Aba'y kuya, ang buhok ko!"
+   ],
+   [
+    "drunk",
+    "Kuya, kayo po baga'y inaantok?"
+   ],
+   [
+    "drunk",
+    "Ako po'y baba na la-ang!"
+   ],
+   [
+    "fast",
+    "Aba, yanung bilis mo, kuya!"
+   ],
+   [
+    "-",
+    "A-ah! Ay, parang pa-langit na ari!"
+   ],
+   [
+    "fast",
+    "Kuya, tika la-ang po! Ako'y nahihilo na."
+   ],
+   [
+    "-",
+    "Kuya, alam po baga ninyo ang daan?"
+   ],
+   [
+    "-",
+    "Aba'y hindi po yata dine."
+   ],
+   [
+    "-",
+    "Kuya, tayo na po!"
+   ],
+   [
+    "-",
+    "Aba'y yanung balam naman po."
+   ],
+   [
+    "para",
+    "Para po!"
+   ],
+   [
+    "para",
+    "Sa tabi la-ang po! Para po!"
+   ],
+   [
+    "bye",
+    "Ay, dine na pala. Salamat po!"
+   ],
+   [
+    "bye",
+    "Salamat po, kuya!"
+   ],
+   [
+    "bye:good",
+    "Yanung saya po! Salamat, kuya!"
+   ],
+   [
+    "-",
+    "Yanung hangin po! Ang buhok ko!"
+   ],
+   [
+    "-",
+    "Pwede po bagang magpatugtog?"
+   ],
+   [
+    "-",
+    "Malapit na po baga?"
+   ],
+   [
+    "-",
+    "Ay, may nag-text po. Sandali la-ang."
+   ],
+   [
+    "-",
+    "Yanung banas po, ano?"
+   ],
+   [
+    "-",
+    "Ay, gab-i na po pala. Lagot ako!"
+   ],
+   [
+    "-",
+    "Ay, nababasa po ang bag ko."
+   ],
+   [
+    "-",
+    "Bibili po ako ng pang-regalo."
+   ],
+   [
+    "-",
+    "May praktis po kami sa school."
+   ],
+   [
+    "-",
+    "May exam po kami. Magdadasal muna ako."
+   ],
+   [
+    "-",
+    "Titikim po ako ng budin."
+   ],
+   [
+    "-",
+    "Nandoon na po ang mga kaibigan ko."
+   ],
+   [
+    "-",
+    "Gagawa po kami ng project doon."
+   ]
+  ],
+  "3": [
+   [
+    "poor",
+    "Itatabi ko po muna ari."
+   ],
+   [
+    "fast",
+    "A-ah! Ay, parang pa-langit na ari!"
+   ]
+  ]
+ },
+ "lolo": {
+  "": [
+   [
+    "any",
+    "Nung bata ako, dine kami nalaro."
+   ],
+   [
+    "any",
+    "Ay, tika la-ang, utoy. Ako nama'y walang hinahabol."
+   ],
+   [
+    "day",
+    "Yanung banas, ano, utoy?"
+   ],
+   [
+    "night",
+    "Ay, gab-i na, utoy. Umuwi ka na."
+   ],
+   [
+    "rain",
+    "Ay, naulan na naman, utoy."
+   ],
+   [
+    "bridge",
+    "Dine kami naligo noon, sa ilalim ng tulay. Yanung linaw ng tubig."
+   ],
+   [
+    "food",
+    "Kain na, utoy!"
+   ],
+   [
+    "hot",
+    "Mainit pa iyan."
+   ],
+   [
+    "thanks",
+    "Salamat, utoy!"
+   ],
+   [
+    "poor",
+    "Ay, kulang pa ang pera mo, utoy."
+   ]
+  ],
+  "2": [
+   [
+    "any",
+    "Dine na ako tumanda, utoy."
+   ],
+   [
+    "any",
+    "Nung araw, kaunti pa ang bahay dine."
+   ],
+   [
+    "any",
+    "Ang mga kababata ko, nasa Maynila na."
+   ],
+   [
+    "any",
+    "Masakit na ang tuhod ko, utoy. Matanda na."
+   ],
+   [
+    "day",
+    "Maaga akong nagising. Naglakad-lakad muna."
+   ],
+   [
+    "sun",
+    "Aba'y yanung banas, utoy. Sumilong ka."
+   ],
+   [
+    "night",
+    "Dine muna ako. Mainit pa sa loob ng bahay."
+   ],
+   [
+    "night",
+    "Aba'y gab-i na, utoy, nag-uuli ka pa?"
+   ],
+   [
+    "rain",
+    "Sumilong ka muna. Titila rin iyan."
+   ],
+   [
+    "-",
+    "Yanung balam ng tricycle, utoy."
+   ],
+   [
+    "bridge",
+    "Matanda pa sa akin ang tulay na iyan."
+   ],
+   [
+    "bridge",
+    "Yanung tibay ng tulay na iyan, ano?"
+   ],
+   [
+    "hot",
+    "Dahan-dahan, utoy, mapapaso ka."
+   ],
+   [
+    "-",
+    "Parine ka, utoy. Yanung sarap nito."
+   ],
+   [
+    "thanks",
+    "Salamat, utoy! Pagpalain ka."
+   ],
+   [
+    "gift",
+    "Aba'y paborito ko iyan! Salamat, utoy!"
+   ],
+   [
+    "poor",
+    "Ay, utoy, pasada ka muna."
+   ]
+  ],
+  "ride": [
+   [
+    "bump",
+    "Aba'y utoy, dahan-dahan naman!"
+   ],
+   [
+    "bump",
+    "Aray ko! Ang likod ko!"
+   ],
+   [
+    "bump",
+    "Sandali la-ang naman, utoy!"
+   ],
+   [
+    "bump",
+    "Aba'y sa daan ang tingin, utoy!"
+   ],
+   [
+    "drunk",
+    "Ikaw baga'y lasing, utoy?"
+   ],
+   [
+    "drunk",
+    "Aba'y ako na ang magmamaneho!"
+   ],
+   [
+    "fast",
+    "Aba, yanung bilis mo, utoy!"
+   ],
+   [
+    "fast",
+    "A-ah! Ako'y matanda na, utoy!"
+   ],
+   [
+    "fast",
+    "Aba'y tika la-ang! Wala tayong hinahabol."
+   ],
+   [
+    "-",
+    "Aba'y san baga tayo papunta, utoy?"
+   ],
+   [
+    "-",
+    "Utoy, hindi dine ang daan."
+   ],
+   [
+    "-",
+    "Utoy, ikaw baga'y nakatulog?"
+   ],
+   [
+    "-",
+    "Aba'y mauuna pa akong maglakad."
+   ],
+   [
+    "para",
+    "Para, utoy!"
+   ],
+   [
+    "para",
+    "Dine na la-ang, utoy. Para!"
+   ],
+   [
+    "bye",
+    "Ay, nakarating din. Salamat, utoy!"
+   ],
+   [
+    "bye",
+    "Salamat, utoy. Ingat ka."
+   ],
+   [
+    "bye:good",
+    "Aba, yanung husay mo, utoy!"
+   ],
+   [
+    "-",
+    "Nung bata ako, nalakad la-ang kami dine."
+   ],
+   [
+    "-",
+    "Aba'y yanung dami nang sasakyan, ano?"
+   ],
+   [
+    "-",
+    "Ako rin, namasada nung araw."
+   ],
+   [
+    "-",
+    "Kaninong anak ka baga, utoy?"
+   ],
+   [
+    "-",
+    "Aba'y yanung halbok ngayon, utoy."
+   ],
+   [
+    "-",
+    "Ay, malabo na ang mata ko pag gab-i."
+   ],
+   [
+    "-",
+    "Mabuti't dumaan ka, utoy. Naulan na."
+   ],
+   [
+    "-",
+    "Naubusan ako ng kape, utoy."
+   ],
+   [
+    "-",
+    "May program ang apo ko, utoy."
+   ],
+   [
+    "-",
+    "Tahimik doon, utoy. Gusto ko doon."
+   ],
+   [
+    "-",
+    "Mauupo la-ang ako doon, utoy."
+   ],
+   [
+    "-",
+    "May kakuwentuhan ako doon, utoy."
+   ],
+   [
+    "-",
+    "Doon kami naligo nung bata ako."
+   ]
+  ],
+  "3": [
+   [
+    "wait",
+    "Yanung sagal ng tricycle, utoy."
+   ]
+  ]
+ },
+ "paolo": {
+  "": [
+   [
+    "any",
+    "Ay, san ka papunta?"
+   ],
+   [
+    "any",
+    "Mag-uuli ka baga? Sa Casa ka magsimula."
+   ],
+   [
+    "day",
+    "Yanung banas, ano?"
+   ],
+   [
+    "night",
+    "Ay, gab-i na. Ingat sa daan."
+   ],
+   [
+    "rain",
+    "Ay, naulan na naman."
+   ],
+   [
+    "food",
+    "Kain na!"
+   ],
+   [
+    "call",
+    "Tikman mo muna."
+   ],
+   [
+    "thanks",
+    "Salamat, ha!"
+   ],
+   [
+    "poor",
+    "Ay, kulang pa ang pera mo."
+   ],
+   [
+    "bump",
+    "Ay, tika la-ang po!"
+   ],
+   [
+    "bump",
+    "Aray! Ingat po."
+   ],
+   [
+    "para",
+    "Para po!"
+   ],
+   [
+    "bye",
+    "Dine na po. Salamat!"
+   ]
+  ],
+  "2": [
+   [
+    "any",
+    "Aba'y nag-uuli ka na naman?"
+   ],
+   [
+    "any",
+    "Taga-dine ka baga?"
+   ],
+   [
+    "any",
+    "Masarap ang budin dine. Bumili ka bago umuwi."
+   ],
+   [
+    "any",
+    "Sandali la-ang ako dine, may bibilhin."
+   ],
+   [
+    "day",
+    "May ipinapaayos akong motor diyan."
+   ],
+   [
+    "sun",
+    "Aba'y yanung banas! Parang nasa kalan."
+   ],
+   [
+    "night",
+    "Ako'y pauwi na. Gab-i na, ano?"
+   ],
+   [
+    "night",
+    "Yanung tahimik na ng bayan, ano?"
+   ],
+   [
+    "rain",
+    "Madulas ang daan. Ingat ka."
+   ],
+   [
+    "rain",
+    "Hindi pa ako makauwi, naulan pa."
+   ],
+   [
+    "wait",
+    "Wala pang nadaang tricycle."
+   ],
+   [
+    "call",
+    "Kain ka muna bago ka umalis."
+   ],
+   [
+    "hot",
+    "Sige, ubusin mo iyan."
+   ],
+   [
+    "thanks",
+    "Salamat! Sabihin mo sa mga kaibigan mo."
+   ],
+   [
+    "gift",
+    "Aba, salamat! Nakakahiya naman."
+   ],
+   [
+    "poor",
+    "Dine la-ang ako pag may pera ka na."
+   ]
+  ],
+  "ride": [
+   [
+    "bump",
+    "Aba'y kuya, dahan-dahan naman!"
+   ],
+   [
+    "bump",
+    "Aray ko!"
+   ],
+   [
+    "bump",
+    "Sandali la-ang naman!"
+   ],
+   [
+    "bump",
+    "Aba'y ano po iyong tinamaan natin?"
+   ],
+   [
+    "-",
+    "Kuya, may preno po baga ari?"
+   ],
+   [
+    "drunk",
+    "Kayo po baga'y lasing?"
+   ],
+   [
+    "drunk",
+    "Aba'y mabuti pa'y ako na ang magmaneho!"
+   ],
+   [
+    "fast",
+    "Aba, yanung bilis mo, kuya!"
+   ],
+   [
+    "-",
+    "A-ah! Ay, parang pa-langit na ari!"
+   ],
+   [
+    "-",
+    "Aba'y kuya, baka tayo'y sumirko!"
+   ],
+   [
+    "-",
+    "Aba'y kuya, san po baga tayo papunta?"
+   ],
+   [
+    "-",
+    "Kuya, nag-uuli po la-ang baga tayo?"
+   ],
+   [
+    "-",
+    "Kuya, naubusan po baga ng gasolina?"
+   ],
+   [
+    "-",
+    "Aba'y yanung balam, ano?"
+   ],
+   [
+    "para",
+    "Diyan na la-ang po sa tabi. Para po!"
+   ],
+   [
+    "bye",
+    "Salamat po, kuya. Ingat!"
+   ],
+   [
+    "bye:good",
+    "Ayos, kuya! Hindi ako nahilo. Salamat!"
+   ],
+   [
+    "-",
+    "Kumusta po baga ang pasada ngayon?"
+   ],
+   [
+    "-",
+    "Nakakain na po baga kayo?"
+   ],
+   [
+    "-",
+    "Yanung tibay po ng tricycle ninyo, ano?"
+   ],
+   [
+    "-",
+    "Aba'y ang ganda pala dine, ano?"
+   ],
+   [
+    "-",
+    "Aba'y yanung halbok po ngayon!"
+   ],
+   [
+    "-",
+    "Ako po'y maaga pa bukas."
+   ],
+   [
+    "-",
+    "Napasada pa po kayo, naulan na. Salamat!"
+   ],
+   [
+    "-",
+    "May pinabili po sa akin."
+   ],
+   [
+    "-",
+    "May kakausapin po akong teacher."
+   ],
+   [
+    "-",
+    "Magpapasalamat la-ang po ako."
+   ],
+   [
+    "-",
+    "Maglalakad-lakad la-ang po ako."
+   ],
+   [
+    "-",
+    "May kikitain po ako doon."
+   ],
+   [
+    "-",
+    "Magwi-withdraw la-ang po ako."
+   ],
+   [
+    "-",
+    "Pinabili po ako ng tinapay."
+   ],
+   [
+    "-",
+    "Gusto ko pong makita ang tulay."
+   ]
+  ],
+  "3": [
+   [
+    "bump",
+    "Kuya, may preno po baga ari?"
+   ],
+   [
+    "fast",
+    "A-ah! Ay, parang pa-langit na ari!"
+   ]
+  ]
+ },
+ "poch": {
+  "": [
+   [
+    "-",
+    "Yanung balam ng tricycle. Kanina pa ako dine."
+   ],
+   [
+    "any",
+    "Ay, san ang punta mo?"
+   ],
+   [
+    "day",
+    "Yanung banas, ano?"
+   ],
+   [
+    "night",
+    "Ay, gab-i na, ako'y pauwi na."
+   ],
+   [
+    "rain",
+    "Ay, naulan na naman."
+   ]
+  ],
+  "2": [
+   [
+    "any",
+    "Talo kami sa basketball kahapon. Babawi kami."
+   ],
+   [
+    "any",
+    "Nag-iipon ako, pambili ng sapatos."
+   ],
+   [
+    "any",
+    "Gutom na ako. Pansit habhab tayo!"
+   ],
+   [
+    "-",
+    "Aba'y yanung halbok sa daan!"
+   ],
+   [
+    "sun",
+    "Ang init! Sarap maligo sa ilog."
+   ],
+   [
+    "night",
+    "Yanung dilim na. Hindi na makita ang bola."
+   ],
+   [
+    "night",
+    "Isang laro na la-ang, tapos uwi na."
+   ],
+   [
+    "rain",
+    "Ay, sarap maligo sa ulan!"
+   ],
+   [
+    "rain",
+    "Walang laro ngayon, basa ang court."
+   ],
+   [
+    "wait",
+    "Aba'y san na baga ang tricycle?"
+   ],
+   [
+    "thanks",
+    "Salamat, kuya!"
+   ],
+   [
+    "gift",
+    "Uy, akin iyan? Salamat!"
+   ]
+  ],
+  "ride": [
+   [
+    "bump",
+    "Aray ko!"
+   ],
+   [
+    "bump",
+    "Aba'y kuya, dahan-dahan naman!"
+   ],
+   [
+    "bump",
+    "Ay, ang telepono ko!"
+   ],
+   [
+    "bump",
+    "Sandali la-ang naman, kuya!"
+   ],
+   [
+    "drunk",
+    "Kuya, marunong po baga kayo?"
+   ],
+   [
+    "-",
+    "Aba'y parang perya ari, kuya!"
+   ],
+   [
+    "fast",
+    "Aba, yanung bilis mo, kuya!"
+   ],
+   [
+    "-",
+    "A-ah! Ay, parang pa-langit na ari!"
+   ],
+   [
+    "-",
+    "Ayos, kuya! Bilisan pa!"
+   ],
+   [
+    "-",
+    "Kuya, hindi po yata dine."
+   ],
+   [
+    "-",
+    "Aba'y nag-uuli la-ang po baga tayo?"
+   ],
+   [
+    "-",
+    "Kuya, tulog po baga kayo?"
+   ],
+   [
+    "-",
+    "Aba'y yanung balam naman, kuya."
+   ],
+   [
+    "para",
+    "Para po!"
+   ],
+   [
+    "para",
+    "Para po, kuya!"
+   ],
+   [
+    "bye",
+    "Ayos! Salamat po."
+   ],
+   [
+    "bye",
+    "Salamat po, kuya!"
+   ],
+   [
+    "bye:good",
+    "Yanung galing mo, kuya! Salamat!"
+   ],
+   [
+    "-",
+    "Kuya, mahirap po bagang mag-tricycle?"
+   ],
+   [
+    "-",
+    "Buti po't hindi na ako maglalakad."
+   ],
+   [
+    "-",
+    "Ilan na po baga ang sakay ninyo ngayon?"
+   ],
+   [
+    "-",
+    "Yanung gutom ko na, kuya."
+   ],
+   [
+    "-",
+    "Mamaya po, may laro kami."
+   ],
+   [
+    "-",
+    "Aba'y gab-i na pala! Lagot ako kay Nanay."
+   ],
+   [
+    "-",
+    "Ay, natalsikan po ako ng tubig!"
+   ],
+   [
+    "-",
+    "Inutusan po ako ni Nanay."
+   ],
+   [
+    "-",
+    "Ay, may assignment pa po pala ako."
+   ],
+   [
+    "-",
+    "Hinihintay po ako ni Lola doon."
+   ],
+   [
+    "-",
+    "Tatambay la-ang po kami."
+   ],
+   [
+    "-",
+    "Ililibre po ako ng tropa ko."
+   ],
+   [
+    "-",
+    "Magdyo-jogging po ako doon."
+   ],
+   [
+    "-",
+    "Pang-meryenda po namin."
+   ]
+  ],
+  "3": [
+   [
+    "drunk",
+    "Aba'y parang perya ari, kuya!"
+   ],
+   [
+    "fast",
+    "A-ah! Ay, parang pa-langit na ari!"
+   ],
+   [
+    "wait",
+    "Yanung bagal ng tricycle. Kanina pa ako dine."
+   ]
+  ]
+ },
+ "to": [
+  [
+   "basilica",
+   "Sa simbahan po."
+  ],
+  [
+   "casa",
+   "Sa Casa Comunidad po."
+  ],
+  [
+   "rizal",
+   "Sa Rizal Park po."
+  ],
+  [
+   "ermita",
+   "Sa Ermita po."
+  ],
+  [
+   "santuario",
+   "Sa Santuario po."
+  ],
+  [
+   "esplanade",
+   "Sa esplanade po."
+  ],
+  [
+   "alitao",
+   "Sa tulay ng Alitao po."
+  ],
+  [
+   "oldhall",
+   "Sa lumang munisipyo po."
+  ],
+  [
+   "glorietta",
+   "Sa glorietta po."
+  ],
+  [
+   "primark",
+   "Sa Primark po."
+  ],
+  [
+   "callebudin",
+   "Sa Calle Budin po."
+  ],
+  [
+   "luispalad",
+   "Sa Luis Palad po."
+  ],
+  [
+   "eastcentral",
+   "Sa East Central po."
+  ],
+  [
+   "market",
+   "Sa palengke po."
+  ],
+  [
+   "colegio",
+   "Sa City College po."
+  ],
+  [
+   "westcentral1",
+   "Sa West Central po."
+  ],
+  [
+   "westcentral3",
+   "Sa West Central Three po."
+  ],
+  [
+   "pttcorner",
+   "Sa 7-Eleven po."
+  ],
+  [
+   "bdo",
+   "Sa BDO po."
+  ],
+  [
+   "polito",
+   "Sa Polito po."
+  ],
+  [
+   "dizon",
+   "Sa Dizon po."
+  ],
+  [
+   "tagpo",
+   "Sa Tagpo po."
+  ],
+  [
+   "firestation",
+   "Sa fire station po."
+  ],
+  [
+   "taaw",
+   "Sa Taaw po."
+  ]
+ ]
 }

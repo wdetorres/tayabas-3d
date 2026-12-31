@@ -74,19 +74,17 @@ export function near() {
   const m = inside(), P = m.pasada, bad = []; m.enter(); m.hold(null); P.start(); let most = 0, ms = 0;
   for (const p of stops()) { m.startDrive(...at(...p.at), p); for (let i = 0; i < 6; i++) { P.end(); const t = performance.now(); P.start(); ms = Math.max(ms, performance.now() - t); const L = P.now.c?.L ?? 1e4; most = Math.max(most, L); if (L > 160) bad.push([p.id, Math.round(L)]); } } P.end(); return { most: Math.round(most), ms: Math.round(ms), bad };
 }
-// what a passenger says on the way: small talk twice, a word for a bump, for the third one, for speed, for standing still, and never the same line twice in a row
+// on the way a passenger is silent, unless the driver hits something hard: not for speed, a stop, a wrong turn, a light touch, or a push while one stands
 export async function says() {
   const { LINES } = await import('../js/lines.js'), m = inside(), P = m.pasada, B = P.book, bad = [], heard = [], was = localStorage.getItem('pasada'), old = JSON.stringify(B); m.enter(); m.hold(null);
-  const text = () => document.getElementById('fare-say').textContent, step = n => { for (let i = 0; i < n; i++) P.step(1 / 60); }, go = s => { const [x, z] = point(w, Math.min(w.L, s)); car.x = x; car.z = z; car.speed = 5; car.bump = 0; };
-  let clock = performance.now(), w, at0; const drivenTo = s => { for (; at0 < s; at0 += 20) { go(at0); m.guide(clock += 400); } go(s); m.guide(clock += 400); };
-  const want = (what, ...kinds) => { const t = text(), of = LINES[P.now.who].filter(l => l[1] === t).map(l => l[0].split(':')[0]); heard.push([what, t]); if (!of.some(k => kinds.includes(k))) bad.push([what, t, of, P.now.p.id, m.way?.L | 0, m.way?.at | 0, P.now.talks, P.now.near, P.now.helped]); };
-  if (!B.rides || P.learning) { P.end(); P.start(); const c = P.now.c; car.x = c.x; car.z = c.z; car.speed = 0; car.bump = 0; step(40); const e = P.now.s; car.x = e.x; car.z = e.z; step(40); } Object.assign(B, { rides: 5, lost: 0, told: 1 });       // the lesson keeps its line
+  const text = () => document.getElementById('fare-say').textContent, shown = () => P.now?.is === 'ride' && !document.getElementById('fare').hidden, step = n => { for (let i = 0; i < n; i++) P.step(1 / 60); }, hit = (b, v) => { car.speed = v; step(60); car.bump = b; step(1); car.bump = 0; const now = shown() && text(); step(230); return now; };
+  const kind = t => LINES[P.now.who].filter(l => l[1] === t).map(l => l[0]);
   for (let n = 0; n < 8; n++) {
-    P.end(); let L = 0; for (let t = 0; t < 60 && L < 400; t++) { P.end(); P.start(); const c = P.now.c; car.x = c.x; car.z = c.z; car.speed = 0; car.bump = 0; step(40); L = m.way?.L || 0; } if (P.now?.is !== 'ride' || L < 400) { bad.push(['no long ride', L]); continue; }
-    step(420); w = m.way; at0 = 20; drivenTo(L * .45); step(5); step(320); want('talk', 'ride', 'for'); step(320); drivenTo(L * .75); step(5); if (P.now.near) continue; want('talk again', 'ride', 'for'); step(320);
-    for (const k of ['bump', 'bump', 'drunk']) { car.bump = .6; step(1); want(k, k); car.bump = 0; step(200); }
-    car.speed = 13; step(170); want('fast', 'fast'); car.speed = 5; step(300); if (P.now.dark && !P.now.helped) { car.speed = 0; step(400); want('idle', 'idle'); }
+    P.end(); P.start(); const c = P.now.c; car.x = c.x; car.z = c.z; car.speed = 0; car.bump = 0; step(40); if (P.now?.is !== 'ride') { bad.push('nobody gets in'); continue; } step(420); if (shown()) bad.push(['still talking', text()]);
+    const quiet = (what, t) => { if (t || shown()) bad.push([what, t || text()]); };
+    car.speed = 14; for (let i = 0; i < 6; i++) { step(60); quiet('speed'); } car.speed = 0; for (let i = 0; i < 9; i++) { step(60); quiet('standing'); } quiet('light touch', hit(.3, 6)); quiet('pushed while standing', hit(.7, 0));
+    for (const [b, v, ...kinds] of [[.6, 5, 'bump'], [.8, 12, 'bump', 'fast'], [.6, 6, 'drunk']]) { const t = hit(b, v); heard.push(t); if (!t || !kind(t).some(k => kinds.includes(k))) bad.push([kinds[0], t]); }
   }
-  for (let i = 1; i < heard.length; i++) if (heard[i][1] === heard[i - 1][1]) bad.push(['twice', ...heard[i]]); const all = heard.map(h => h[1]);
-  P.end(); for (const k in B) delete B[k]; Object.assign(B, JSON.parse(old)); P.keep(); if (was) localStorage.setItem('pasada', was); else localStorage.removeItem('pasada'); return { said: all.length, different: new Set(all).size, heard: heard.slice(0, 9), bad };
+  for (let i = 1; i < heard.length; i++) if (heard[i] === heard[i - 1]) bad.push(['twice', heard[i]]);
+  P.end(); for (const k in B) delete B[k]; Object.assign(B, JSON.parse(old)); P.keep(); if (was) localStorage.setItem('pasada', was); else localStorage.removeItem('pasada'); return { said: heard.length, different: new Set(heard).size, heard, bad };
 }
