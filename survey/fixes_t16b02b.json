@@ -1,0 +1,62 @@
+{
+ "footprints": [
+  {
+   "own": 1,
+   "where": "added in fixes_t16b02b",
+   "what": "notice board",
+   "poly": [
+    [
+     -278.81,
+     485.74
+    ],
+    [
+     -277.51,
+     484.49
+    ],
+    [
+     -277.43,
+     484.58
+    ],
+    [
+     -278.73,
+     485.83
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2016-06",
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#dccfca"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      2
+     ],
+     "m": [
+      "plaster #dccfca"
+     ],
+     "t": "#8f8b83",
+     "roof": "deck #8f8b83 shade y.05 #8f8b83",
+     "age": 0.55,
+     "k": "wall",
+     "w": {
+      "f": [
+       "band 0 100 0 .6 #6a6258 plaster p6"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 1.7999999999999976,
+    "roof": {
+     "form": "deck",
+     "color": "#8f8b83",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}
