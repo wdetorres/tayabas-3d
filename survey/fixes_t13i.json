@@ -48,47 +48,6 @@
   "date": "2024-05",
   "record": "Drawn again beside the road as Street View shows it"
  },
- "717.8,729.5": {
-  "floors": 1,
-  "lower": {
-   "mat": "planks",
-   "color": "#9a7a58"
-  },
-  "state": "kept",
-  "place": 0.8,
-  "src": "SV",
-  "date": "2024-05",
-  "part": [
-   {
-    "at": "f2",
-    "h": [
-     2.9
-    ],
-    "m": [
-     "planks #9a7a58"
-    ],
-    "roof": "shed #b0a08a 6 .8",
-    "age": 0.55,
-    "w": {
-     "f": [
-      "open 3 97 0 2.5 d600"
-     ],
-     "r": [
-      "open 3 97 0 2.5 d600"
-     ],
-     "l": [
-      "open 3 97 0 2.5 d600"
-     ]
-    },
-    "sure": 0.42,
-    "src": "SV 2024-05",
-    "t": "#8f8b83",
-    "k": "open",
-    "x": [],
-    "y": []
-   }
-  ]
- },
  "735.2,723.4": {
   "floors": 1,
   "lower": {
@@ -460,63 +419,6 @@
     "roof": {
      "form": "hip",
      "color": "#a5443a",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t13i",
-   "what": "house",
-   "poly": [
-    [
-     690.75,
-     741.29
-    ],
-    [
-     698.86,
-     733.86
-    ],
-    [
-     704.94,
-     740.5
-    ],
-    [
-     696.82,
-     747.93
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 1,
-    "lower": {
-     "mat": "plaster",
-     "color": "#d6c2a0"
-    },
-    "part": {
-     "at": "f0",
-     "h": [
-      2.9
-     ],
-     "m": [
-      "plaster #d6c2a0"
-     ],
-     "t": "#8f8b83",
-     "roof": "gable front #b9a68a 14 .5",
-     "age": 0.55,
-     "k": "home",
-     "w": {
-      "f": [
-       "band 0 100 0 .1 #d6c2a0"
-      ]
-     },
-     "x": [],
-     "y": []
-    },
-    "wide": 10.999999999999993,
-    "roof": {
-     "form": "gable",
-     "color": "#b9a68a",
      "mat": "sheet"
     }
    }
