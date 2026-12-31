@@ -40,7 +40,7 @@ const LIT = new Set([290, 1479, 2591, 2232]), POSTS = new Set([...LIT, 52, 2646]
 // ---------- poles: one every 42 m on one side; js/people.js walks round the same places
 const PLACES = [[1, 1.3, .8, .42], [-1, 1.1, .42]].flatMap(([e, ...l]) => [0, 3, -3, 6, -6, 9, -9].flatMap(by => l.map(off => [e, off, by])));   // which side, how far from the edge, how far along: the first spot with nothing above it
 const poles = new Map(), pick = (a, r) => Math.floor(a + r);
-const FIXED = { [62 * 1024 + 2]: [-1, .42, 19], [272 * 1024 + 1]: [1, .3, -6.3], [1600 * 1024 + 1]: [-1, .42, -14.1], [55 * 1024 + 1]: [1, .4, 16] };                      // poles round the mall that stand elsewhere in street view (2024): which side, how far from the edge, metres along (less than half a step)
+const FIXED = { [140 * 1024 + 5]: [-1, 1, 1], [62 * 1024 + 2]: [-1, .42, 19], [272 * 1024 + 1]: [1, .3, -6.3], [1600 * 1024 + 1]: [-1, .42, -14.1], [55 * 1024 + 1]: [1, .4, 16] };                      // poles round the mall that stand elsewhere in street view (2024): which side, how far from the edge, metres along (less than half a step)
 export function poleAt(o, k) {
   const key = o.id * 1024 + k; let p = poles.get(key); if (p !== undefined) return p; p = null; const s = k * STEP, r = i => hash(key, i), side = o.id & 1 ? 1 : -1;
   if (k > 0 && s < o.len - 3 && o.c < 7) {
