@@ -52,7 +52,7 @@ export function build(D) {
   // roads: one row per street, split into straight pieces. Quezon Avenue is mapped with four lanes and has two
   // the others as they were seen: the lanes that are narrower than the map says, and the streets that are wider, as far as the houses beside them leave room
   const HALF = { 60: 7.2, 158: 1.75, 910: 7.2, 64: 4.6, 2047: 5.4, 2118: 4.6, 122: 1.25, 279: 2.25, 306: 2.4, 809: 2.4, 810: 2.25, 834: 2.4, 1089: 1.5, 1112: 1.5, 1117: 2.2, 1440: 1.5, 1441: 2.25, 1442: 2, 1443: 2, 1444: 2, 1445: 2, 1450: 2.25, 1705: 2, 2441: 1.75, 2520: 1.6, 2552: 2, 2651: 2.1, 2690: 2,
-    290: 5.4, 1479: 6.2, 2591: 6.2, 2232: 6.6, 1494: 6.6, 124: 5.2, 1391: 3, 55: 3.35, 110: 3.7, 118: 2.7, 125: 2.7, 134: 2.7, 258: 2.7, 259: 2.7, 262: 2.7, 297: 2.65, 907: 2.7, 1607: 3.2 };
+    290: 5.4, 1479: 6.2, 2591: 6.2, 2232: 6.6, 1484: 1.3, 1494: 6.6, 124: 5.2, 1391: 3, 55: 3.35, 110: 3.7, 118: 2.7, 125: 2.7, 134: 2.7, 258: 2.7, 259: 2.7, 262: 2.7, 297: 2.65, 907: 2.7, 1607: 3.2 };
   const names = D.roads[0]; let n = 0;
   W.ways = D.roads.slice(1).map((r, id) => {
     let x = 0, z = 0, y = 0, s = 0, p = []; const cuts = stretches(id).map(q => q.to);
