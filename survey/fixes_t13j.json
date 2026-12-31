@@ -183,42 +183,6 @@
   "date": "2024-05",
   "record": "Drawn again beside the road as Street View shows it"
  },
- "558.5,616.6": {
-  "floors": 1,
-  "lower": {
-   "mat": "plaster",
-   "color": "#a9c3cc"
-  },
-  "state": "kept",
-  "place": 0.8,
-  "src": "SV",
-  "date": "2024-05",
-  "part": [
-   {
-    "at": "f2",
-    "h": [
-     3.1
-    ],
-    "m": [
-     "plaster #a9c3cc"
-    ],
-    "t": "#eef2f2",
-    "roof": "hip #4f8580 20 .9",
-    "age": 0.35,
-    "w": {
-     "f": [
-      "pane 8 34 .8 2.1 l3 #eef2f2 + iron h #eef2f2; leaf 44 56 0 2.1 #6a4a34 r3; pane 66 92 .8 2.1 l3 #eef2f2 + iron h #eef2f2"
-     ]
-    },
-    "sure": 0.64,
-    "src": "SV 2024-05",
-    "k": "home",
-    "y": [
-     "f 3 | hedge 0 100 0 2.6 #3f6a34; plant 0 100 0 n10 big"
-    ]
-   }
-  ]
- },
  "footprints": [
   {
    "where": "added in fixes_t13j",
@@ -394,65 +358,6 @@
     "roof": {
      "form": "shed",
      "color": "#8a5048",
-     "mat": "sheet"
-    }
-   }
-  },
-  {
-   "where": "added in fixes_t13j",
-   "what": "house",
-   "poly": [
-    [
-     521.53,
-     643.59
-    ],
-    [
-     526.68,
-     638.1
-    ],
-    [
-     531.42,
-     642.54
-    ],
-    [
-     526.27,
-     648.03
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 1,
-    "lower": {
-     "mat": "plaster",
-     "color": "#dcdad4"
-    },
-    "part": {
-     "at": "f2",
-     "h": [
-      2.9
-     ],
-     "m": [
-      "plaster #dcdad4"
-     ],
-     "t": "#8f8b83",
-     "roof": "parapet #cfccc4",
-     "age": 0.55,
-     "k": "home",
-     "w": {
-      "f": [
-       "band 5 31 0 2.6 #a83a34; open 7 29 0 2.4 d200; band 37 63 0 2.6 #a83a34; open 39 61 0 2.4 d200; band 70 98 0 2.8 #d8703c; leaf 78 90 0 2.1 #5a4a42"
-      ]
-     },
-     "y": [
-      "f 3.4 | wall 0 100 0 .5 #9ab87a; iron 0 100 .5 1.7 #b9b04a; plant 0 100 0 n8"
-     ],
-     "x": []
-    },
-    "wide": 7.526278402261237,
-    "roof": {
-     "form": "parapet",
-     "color": "#cfccc4",
      "mat": "sheet"
     }
    }

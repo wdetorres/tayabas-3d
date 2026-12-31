@@ -1285,67 +1285,6 @@
   },
   "wide": 10.9
  },
- "508.0,631.6": {
-  "floors": 2,
-  "lower": {
-   "mat": "boards",
-   "color": "#8f8b84"
-  },
-  "upper": {
-   "mat": "boards",
-   "color": "#b9b8b0"
-  },
-  "trim": "#6f6a60",
-  "roof": {
-   "form": "gable",
-   "color": "#6e4a3e",
-   "mat": "sheet"
-  },
-  "ground": "home",
-  "front": [
-   {
-    "face": "street",
-    "floor": 1,
-    "items": [
-     "door 1",
-     "window 1.6 grille"
-    ]
-   }
-  ],
-  "state": "lived in",
-  "src": "SV",
-  "date": "2024-05",
-  "place": 0.85,
-  "look": 0.8,
-  "part": {
-   "h": [
-    2.7,
-    2.6
-   ],
-   "m": [
-    "boards #8f8b84",
-    "boards #b9b8b0"
-   ],
-   "t": "#6f6a60",
-   "roof": "gable side #6e4a3e 20 .7",
-   "age": 0.8,
-   "k": "home",
-   "w": {
-    "f": [
-     "leaf 6 22 0 2.1 #7a746a l2; pane 32 62 .8 2.1 l3 + iron h #6a665e; pane 72 95 .8 2.1 l2 + iron h #6a665e",
-     "pane 10 34 .7 2 l2; wash 8 36 1.9 n4; balc 48 92 0 .95 #8f8b84 d60 slat; leaf 60 74 0 2.1 r3"
-    ]
-   },
-   "at": "f3",
-   "x": [
-    "skirt f 2.6 1.1 .4 #8a5642"
-   ],
-   "y": [
-    "f 1.4 | wall 0 60 0 .8 #8a8579 stone; iron 0 60 .8 1.6 #4a4744; gate 64 90 0 1.7 #4a4744 bars"
-   ]
-  },
-  "wide": 7.2
- },
  "22514": {
   "floors": 3,
   "src": "SV",
