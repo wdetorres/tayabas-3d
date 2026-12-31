@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ysabeau:ital,wght@0,200..700;1,500..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..115,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js", "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
 <!-- preload -->
@@ -175,11 +175,11 @@
     <p id="guide" hidden><svg id="guide-arrow" viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span id="guide-text"></span><strong id="guide-far"></strong></p>
     <p id="now"><strong id="street"></strong><span id="where"></span></p>
   </div>
-  <button id="money" type="button" aria-haspopup="dialog" hidden><strong></strong><span></span><i><u></u></i></button>
+  <button id="money" type="button" aria-haspopup="dialog" hidden><strong></strong><span></span><s><u></u></s><i id="money-pic"></i></button>
   <button id="act" type="button" hidden><kbd>F</kbd><i></i><span></span><b></b></button>
   <div id="signs">
     <p id="help" class="off"></p>
-    <p id="fare" aria-live="polite" hidden><strong id="fare-say"></strong><span id="fare-note"></span><small id="fare-heart"></small></p>
+    <p id="fare" aria-live="polite" hidden><strong id="fare-say"></strong><span id="fare-note"></span><small id="fare-tip"></small><small id="fare-heart"></small></p>
   </div>
   <div id="pads" aria-hidden="true">
     <div id="steer"><i><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></i></div>
@@ -197,22 +197,26 @@
     <button id="way-end" type="button">End this ride</button>
     <button id="menu-other" type="button"></button>
     <button id="pasada-open" type="button"><span></span><small id="pasada-now"></small></button>
+    <button id="mine-open" type="button">My tricycle</button>
+    <button id="food-open" type="button">Food</button>
     <button id="book-open" type="button">Places</button>
-    <button id="mine-open" type="button">My money</button>
     <button id="settings-open" type="button">Settings</button>
   </div>
   <div class="foot"><button id="menu-wrong" type="button" hidden>Something wrong?</button><button id="keys-open" type="button">Help</button><button id="about-open" type="button">About</button></div>
 </dialog>
 
 <dialog id="mine" class="sheet" aria-labelledby="mine-title">
-  <h2 id="mine-title" tabindex="-1" autofocus>My money</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <p id="mine-money"></p>
-  <h3>Food of Tayabas</h3>
-  <ul id="mine-food" class="goods"></ul>
-  <h3>My tricycle</h3>
-  <p class="soft">Lights and rails bring ₱5 more for every ride.</p>
-  <ul id="mine-parts" class="goods"></ul>
-  <ul id="mine-list"></ul>
+  <h2 id="mine-title" class="heard" tabindex="-1" autofocus>My tricycle</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p class="sum" id="mine-money"></p>
+  <ul id="mine-list" aria-label="Paint"></ul>
+  <ul id="mine-parts" aria-label="Parts"></ul>
+  <div id="mine-deal"><p aria-live="polite"><strong id="mine-name"></strong><span id="mine-note"></span></p><button id="mine-buy" type="button"></button></div>
+</dialog>
+
+<dialog id="food" class="sheet" aria-labelledby="food-title">
+  <h2 id="food-title" class="heard" tabindex="-1" autofocus>Food</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p class="sum" id="food-money"></p>
+  <ul id="food-list"></ul>
 </dialog>
 
 <dialog id="settings" class="sheet" aria-labelledby="settings-title">
@@ -234,10 +238,10 @@
 </dialog>
 
 <dialog id="book" class="sheet" aria-labelledby="book-title">
-  <h2 id="book-title" tabindex="-1" autofocus>Places</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <p id="book-sum"></p>
+  <h2 id="book-title" class="heard" tabindex="-1" autofocus>Places</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p class="sum" id="book-sum"></p>
+  <p id="book-how" class="soft">Bring somebody there without the yellow line, and the picture gets its colour.</p>
   <ul id="book-list" class="pics"></ul>
-  
   <button id="book-go" class="go" type="button"></button>
 </dialog>
 

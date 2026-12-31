@@ -69,5 +69,5 @@ export function drawMini(g, n, tall, me, route, goal, R = 300, waits = null) {  
   if (waits) { const X = (waits.X - me.x) * k, Z = (waits.Z - me.z) * k; g.setTransform(u, 0, 0, u, ...edge(X * cs + Z * sn, Z * cs - X * sn, 26 * u)); g.fillStyle = '#fff'; g.strokeStyle = '#0c111c'; g.lineWidth = 7; g.beginPath(); g.arc(0, 15, 14, Math.PI, 0); g.closePath(); g.moveTo(9, -9); g.arc(0, -9, 9, 0, 7); g.stroke(); g.fill(); }      // somebody who waits for a ride
   if (goal) { const X = (goal.x - me.x) * k, Z = (goal.z - me.z) * k; g.setTransform(u, 0, 0, u, ...edge(X * cs + Z * sn, Z * cs - X * sn, 24 * u)); pin(g, 17); }
   g.setTransform(u, 0, 0, u, n / 2, mid); g.fillStyle = '#fff'; g.strokeStyle = '#0c111c'; g.lineWidth = 6; g.beginPath(); g.moveTo(0, -24); g.lineTo(17, 19); g.lineTo(0, 9); g.lineTo(-17, 19); g.closePath(); g.stroke(); g.fill();
-  g.setTransform(u, 0, 0, u, ...edge(-sn * 1e5, -cs * 1e5, 24 * u)); g.fillStyle = '#fff'; g.font = '700 34px Ysabeau, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', 0, 2);
+  g.setTransform(u, 0, 0, u, ...edge(-sn * 1e5, -cs * 1e5, 24 * u)); g.fillStyle = '#fff'; g.font = '800 32px Archivo, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', 0, 2);
 }

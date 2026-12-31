@@ -175,7 +175,7 @@ function sidecar(k) {
   k.at(X, 1.70, -.6, 0, PI, 0, () => { k.use('print'); k.box(0, 0, 0, .15, .08, .004, .001, ART.tag); }); k.detail(() => { k.use('rope'); for (const s of [-1, 1]) rod(k, [X + s * .06, 1.735, -.6], [X + s * .06, 1.755, -.6], .002, 4); });
 }
 
-// ---------- what can be bought for it: small coloured lamps round both roofs, and rails, a bumper and mirrors of chrome
+// ---------- what can be bought for it: small coloured lamps round both roofs, rails, a bumper and mirrors of chrome, and rubber flaps behind the wheels with the name of the town
 const bars = (list, m) => { const o = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 9), m, list.length), M = new THREE.Matrix4(), q = new THREE.Quaternion(), a = new V(), d = new V(); list.forEach(([p, e, r], i) => { a.fromArray(p); d.fromArray(e).sub(a); const l = d.length(); M.compose(a.addScaledVector(d, .5), q.setFromUnitVectors(new V(0, 1, 0), d.divideScalar(l)), new V(r, l, r)); o.setMatrixAt(i, M); }); return o; };
 function extras(hull, rest) {
   const EDGE = [[XM, .78, -.72, 1, 1.535, .4], [X, .66, -.68, .8, 1.785, .36]], lamps = [], out = {};
@@ -185,7 +185,9 @@ function extras(hull, rest) {
   for (const x of [l, r]) { bar([x, top, -.4], [x, top, .94]); for (const z of [-.4, .05, .5, .94]) bar([x, 1.54, z], [x, top, z], .01); } for (const z of [-.4, .94]) bar([l, top, z], [r, top, z]); for (const z of [.05, .5]) bar([l, 1.585, z], [r, 1.585, z], .01);
   for (const y of [.42, .52]) bar([X0 - .02, y, 1.13], [X1 + .02, y, 1.13], .017); for (const x of [X0 + .08, X1 - .08]) { bar([x, .42, .94], [x, .42, 1.13]); bar([x, .4, 1.13], [x, .54, 1.13]); }
   bar([X1 - .02, 1.2, -.5], [X1 + .16, 1.27, -.56], .008); bar([X1 + .16, 1.27, -.575], [X1 + .16, 1.27, -.55], .062); const rails = bars(L, chrome); rails.castShadow = true;
-  for (const [k, m] of [['lights', bulbs], ['rails', rails]]) { m.visible = false; m.frustumCulled = false; hull.add(m); out[k] = m; } return { fit: list => { for (const k in out) out[k].visible = !!list?.includes(k); } };
+  const c = Object.assign(document.createElement('canvas'), { width: 512, height: 256 }), g = c.getContext('2d'); g.fillStyle = '#16181b'; g.fillRect(0, 0, 512, 256); g.fillStyle = '#c4161c'; g.fillRect(0, 206, 512, 50); g.fillStyle = '#f4f2ea'; g.fillRect(0, 196, 512, 10); g.font = '900 104px "Arial Black", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('TAYABAS', 256, 106, 470);
+  const print = new THREE.CanvasTexture(c); print.colorSpace = THREE.SRGBColorSpace; print.anisotropy = 4; const flaps = new THREE.Group(), rubber = new THREE.MeshLambertMaterial({ map: print, side: THREE.DoubleSide }); for (const [x, w, y] of [[XM, X1 - X0 + .02, .2], [X, .2, .22]]) { const s = new THREE.PlaneGeometry(w, w > .3 ? .19 : .2); if (w < .3) for (let i = 0; i < 4; i++) s.attributes.uv.setX(i, s.attributes.uv.getX(i) * .02); const m = new THREE.Mesh(s, rubber); m.position.set(x, y - rest, w > .3 ? 1.062 : .93); m.rotation.x = .08; flaps.add(m); }
+  for (const [k, m] of [['lights', bulbs], ['rails', rails], ['flaps', flaps]]) { m.visible = false; m.traverse(o => { o.frustumCulled = false; }); hull.add(m); out[k] = m; } return { fit: list => { for (const k in out) out[k].visible = !!list?.includes(k); } };
 }
 
 // ---------- put together
