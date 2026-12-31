@@ -242,5 +242,111 @@
     ]
    }
   ]
+ },
+ "17892": {
+  "floors": 3,
+  "lower": {
+   "mat": "concrete",
+   "color": "#c4bdab"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "s": [
+     0,
+     100
+    ],
+    "at": "f1",
+    "in": [
+     1
+    ],
+    "h": [
+     3.3,
+     2.8,
+     2.8
+    ],
+    "m": [
+     "concrete #c4bdab",
+     "plaster #cfc8b6"
+    ],
+    "t": "#e4d9b8",
+    "roof": "gable side #8a8a86 22 .9",
+    "age": 0.5,
+    "k": "shop",
+    "w": {
+     "f": [
+      "roll 11 33 0 2.6 #664433; open 44 89 1.2 2.9 d200; band 44 89 0 1.2 #aaaa99 block p3; iron 44 89 1.2 2.9 #eedddd; awn 0 100 2.5 3 #445555 d100; steps 0 100 0 .3",
+      "pane 2 23 .85 2.15 l3 r3 + iron; pane 40 52 .85 2.15 l2 + iron; pane 69 76 .85 2.15 l2 r1 + iron; pane 77 98 .85 2.15 l3 round + iron",
+      "pane 29 36 .85 2.15 l2 r1; pane 64 71 .85 2.15 l2 r1"
+     ],
+     "l": [
+      "roll 6 88 0 2.5 #4a3328",
+      "balc 2 100 0 1 #cfc8b6 d90 solid; leaf 14 30 0 2.1 r3; pane 48 86 .85 2.15 l3",
+      "pane 14 44 .85 2.15 l2; pane 58 88 .85 2.15 l2"
+     ]
+    },
+    "x": [
+     "skirt l 2.6 1.1 .35 #a5583a",
+     "paved"
+    ],
+    "n": "clinic",
+    "y": [],
+    "d": [
+     0,
+     36
+    ]
+   },
+   {
+    "s": [
+     0,
+     100
+    ],
+    "in": [
+     1
+    ],
+    "h": [
+     3.3,
+     2.9
+    ],
+    "m": [
+     "concrete #a8a294",
+     "plaster #c9c4b4"
+    ],
+    "t": "#e4d9b8",
+    "roof": "parapet #c4beae",
+    "age": 0.5,
+    "k": "shop",
+    "w": {
+     "l": [
+      "leaf 5 15 0 2.2 #26262a; band 18 21 0 3.2 #d9c878 p8; open 21 52 0 2.5 d180; band 21 52 2.5 3 #dfe6e6 p10; band 52 55 0 3.2 #d9c878 p8; roll 66 96 0 2.6 #4a3328",
+      "pane 5 42 .55 2.3 l5 #8a8478 + iron belly d35 #5a5450; pane 60 86 .7 2.2 l3 round #8a8478 + iron belly d30 #5a5450"
+     ]
+    },
+    "at": "f1",
+    "n": "clinic",
+    "x": [
+     "skirt l 3.25 .7 .4 #b9b29a tile",
+     "paved"
+    ],
+    "y": [],
+    "d": [
+     36,
+     100
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "share": 1.0,
+    "floors": 3
+   },
+   {
+    "share": 1.0,
+    "floors": 2
+   }
+  ]
  }
 }
