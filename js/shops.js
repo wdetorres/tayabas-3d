@@ -8,7 +8,7 @@ import { LOOKS } from './figure.js';
 
 export const SHIRTS = [['Orange shirt', '#d8601a'], ['Red shirt', '#b3202a'], ['Blue shirt', '#2458a6'], ['Green shirt', '#2f7a4c'], ['White shirt', '#e9e7df'], ['Black shirt', '#23262d'], ['Yellow shirt', '#e0ab2b'], ['Pink shirt', '#d98a94'], ['Purple shirt', '#65468a']];       // the first is the one everybody starts with
 const DISHES = { food: [['Lugaw', 35], ['Pansit habhab', 30], ['Tapsilog', 85], ['Halo-halo', 60], ['Mami', 50], ['Barbecue', 25], ['Goto', 45]], bakery: [['Pandesal', 10], ['Budin', 45], ['Ensaymada', 20]] };
-const KNOWN = { 21321: ['Lugaw', 35], 20836: ['Burger', 45], 22109: ['Pansit Lucban', 95], 37484: ['Pansit habhab', 30], 20700: ['Budin', 45], 20697: ['Suman', 20], 22105: ['Yema cake', 100], 20956: ['Burger', 45] }, SELLERS = { food: ['duster', 'polo', 'bob', 'big'], bakery: ['duster', 'capri'], clothes: ['skirt', 'long'] };
+const KNOWN = { 21321: ['Lugaw', 35], 20836: ['Burger', 45], 22109: ['Pansit Lucban', 95], 20700: ['Budin', 45], 20697: ['Suman', 20], 22105: ['Yema cake', 100], 20956: ['Burger', 45] }, SELLERS = { food: ['duster', 'polo', 'bob', 'big'], bakery: ['duster', 'capri'], clothes: ['skirt', 'long'] };
 // landmarks that sell: x, z of the counter, trade, dish and price
 const SPOTS = [[90.7, 26, 'bakery', 'Pandesal', 10], [-157.6, -260.6, 'food', 'Kape', 70], [310, -24.4, 'bakery', 'Budin', 45], [338, 185.5, 'food', 'Buko', 40], [296, 141, 'clothes'], [226, -66, 'food', 'Ice cream', 25]];
 const TAKE = new Set(['Budin', 'Suman', 'Yema cake']);       // bought to take along, and to give to somebody; everything else is eaten at the door
@@ -23,6 +23,7 @@ export function shops() {
   if (all) return all; all = [];
   const add = (id, x, z, h, what) => { if (Math.hypot(x, z) < FAR && open(x, z) && !all.some(s => Math.hypot(s.x - x, s.z - z) < 3)) all.push({ id, x, z, h, ...what }); };
   SPOTS.forEach(([x, z, ...what], i) => { const r = nearestRoad(x, z, 40, 7, street); if (!r) return; const d = Math.hypot(x - r.x, z - r.z) || 1, dx = (x - r.x) / d, dz = (z - r.z) / d; let k = 0; while (k < d && wall(r.x + dx * k, r.z + dz * k).d > .55) k += .2; k = Math.max(0, k - .2); add('s' + i, r.x + dx * k, r.z + dz * k, Math.atan2(-dx, dz), sells(900 + i, ...what)); });
+  KNOWN[W.bld.findIndex((b, i) => b.rect && Math.hypot(b.rect[0] - 61.2, b.rect[1] + 125.9) < 3 && W.houses[i]?.some(S => S.n === 'food'))] = ['Pansit habhab', 30];      // the red stall: found by its place, because the numbers of added houses change
   for (const id in W.houses) {
     const b = W.bld[id]; if (!b || b.gone || !W.houses[id].some(S => S.n in SELLERS)) continue;
     surveyPlans(b, +id).forEach((U, part) => {

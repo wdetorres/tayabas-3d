@@ -18,8 +18,8 @@ export function buys() {
 }
 // things to take along: what is bought at the known stalls, one bag at a time, who can be given it and who cannot
 export function gives() {
-  const m = inside(), P = m.pasada, B = P.book, S = m.shops, bad = [], was = JSON.stringify(B), kept = () => JSON.parse(localStorage.getItem('pasada')), of = id => shops().find(s => `${s.id}` === `${id}`);
-  for (const [id, dish, price] of [['s2', 'Budin', 45], [20700, 'Budin', 45], [20697, 'Suman', 20], [22105, 'Yema cake', 100], [37484, 'Pansit habhab', 30]]) {
+  const m = inside(), P = m.pasada, B = P.book, S = m.shops, bad = [], was = JSON.stringify(B), kept = () => JSON.parse(localStorage.getItem('pasada')), of = id => shops().find(s => id === 'red stall' ? Math.hypot(s.x - 61.2, s.z + 125.9) < 6 && s.dish === 'Pansit habhab' : `${s.id}` === `${id}`);
+  for (const [id, dish, price] of [['s2', 'Budin', 45], [20700, 'Budin', 45], [20697, 'Suman', 20], [22105, 'Yema cake', 100], ['red stall', 'Pansit habhab', 30]]) {
     const s = of(id); if (!s || s.dish !== dish || s.price !== price) { bad.push(['door', id, s?.dish, s?.price]); continue; } B.bag = car.bag = ''; car.eating = 0; B.money = price; const take = dish !== 'Pansit habhab'; if (take !== !!S.stall(s.x, s.z)) bad.push(['from the seat', id]); S.offer(s).run();
     if (B.money || (take ? kept().bag !== dish || !car.bag || car.eating : B.bag || !car.eating)) bad.push(['bought', id]); if (take && (S.near(s.x, s.z, .5) === s || S.stall(s.x, s.z))) bad.push(['a second bag', id]); B.bag = car.bag = ''; B.money = price - 1; if (S.stall(s.x, s.z)) bad.push(['cannot pay', id]); S.offer(s).run(); if (B.bag || B.money !== price - 1) bad.push(['too poor', id]);
   }
