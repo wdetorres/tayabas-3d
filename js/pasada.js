@@ -6,6 +6,7 @@ import { findWay, point } from './nav.js';
 import { placePeople, rider } from './people.js';
 import { at } from './city.js';
 import { tell, voiceOf, fareVoice, warm } from './talk.js';
+import { afternoon, visit } from './journal.js';
 import { coin } from './sound.js';
 
 export const ZONE = /^(Angeles|Angustias|San Diego|San Isidro|San Roque) Zone/;       // the poblacion: passengers wait only here
@@ -132,5 +133,6 @@ export function setupPasada(g) {
     const w = wish(); if (w && (w.part || w.paint)) pick = w.id; look(); g.show('mine');
   }
   const purseOpen = () => wish()?.taste ? food() : mine();        // the money on the screen opens what it is saved for
-  return { mine, food, purseOpen, dressed, get behind() { return pick === 'flaps'; }, hint, quit, wish, go, get treat() { const w = treat && wish(); return w?.ready ? { text: w.taste ? `Go for ${w.name.toLowerCase()}` : w.part || w.paint ? `Buy ${w.name.toLowerCase()}` : 'Choose a paint', price: w.part || w.paint ? w.price : 0, run: () => go(w) } : null; }, get hails() { return now?.is === 'fetch' && !now.led ? now.c : null; }, get learning() { return lesson && busy(); }, get on() { return busy(); }, get hail() { return now?.is === 'fetch' && !now.led && now.still > .4; }, take: board, start, end, open, step, tally, say, spend, keep, get now() { return now; }, get busy() { return left > 0; }, book };
+  const record = id => { if (!visit(book, id)) return false; keep(); return true; };
+  return { afternoon: () => afternoon(book), visit: record, mine, food, purseOpen, dressed, get behind() { return pick === 'flaps'; }, hint, quit, wish, go, get treat() { const w = treat && wish(); return w?.ready ? { text: w.taste ? `Go for ${w.name.toLowerCase()}` : w.part || w.paint ? `Buy ${w.name.toLowerCase()}` : 'Choose a paint', price: w.part || w.paint ? w.price : 0, run: () => go(w) } : null; }, get hails() { return now?.is === 'fetch' && !now.led ? now.c : null; }, get learning() { return lesson && busy(); }, get on() { return busy(); }, get hail() { return now?.is === 'fetch' && !now.led && now.still > .4; }, take: board, start, end, open, step, tally, say, spend, keep, get now() { return now; }, get busy() { return left > 0; }, book };
 }
