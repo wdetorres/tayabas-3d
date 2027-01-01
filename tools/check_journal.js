@@ -185,3 +185,43 @@ export async function withoutGraphics() {
   if ($('souvenir').getAttribute('src')) bad.push('late result');
   return { bad };
 }
+
+export async function routes() {
+  const bad = [];
+  $('door-street').click(); P.quit();
+  const hail = P.hails;
+  P.open(); next().click();
+  const route = m.goal;
+  if (!route || !hail) throw Error('missing route fixture');
+  car.x = hail.X + hail.L + 70; step(1);
+  if (m.goal !== route) bad.push('background hail erased directions');
+  m.lead(null); P.end(); street('basilica');
+  P.visit('basilica'); P.book.money = 30;
+  P.open(); next().click();
+  const stall = m.shops.door(dish);
+  if (m.goal?.food) {
+    car.x = m.goal.s.x; car.z = m.goal.s.z;
+    m.guide(performance.now());
+  }
+  if (m.goal || Math.hypot(car.x - stall.x, car.z - stall.z) > 14) throw Error('failed to arrive at a stall');
+  m.offer(); P.open();
+  if (next().textContent !== 'Resume') bad.push('cannot stay to buy');
+  m.closeAll(); car.x = stall.x + 40; m.offer(); P.open();
+  if (next().textContent !== 'Show me' || P.book.money !== 30 || P.book.tried[dish]) bad.push('abandoned errand blocks help');
+  return { bad };
+}
+
+export async function stopShort() {
+  const bad = [];
+  $('door-street').click(); passenger(); drop();
+  P.book.tried[dish] = 1;
+  await pause(8200);
+  if (P.afternoon().complete || P.on) bad.push('one paid stop counted twice');
+  P.open(); next().click();
+  if (m.goal?.p?.id !== 'glorietta') throw Error('no Patyo directions');
+  const { point } = await import('../js/nav.js');
+  [car.x, car.z] = point(m.way, m.way.L - 10);
+  await pause(2250);
+  if (!P.afternoon().complete || m.goal || progress().hidden || !progress().textContent.includes('View postcard')) bad.push(['qualified visit lost', P.afternoon(), !!m.goal, progress().hidden]);
+  return { bad };
+}

@@ -142,6 +142,8 @@ export function setupPasada(g) {
         return book.money < price ? food() : go({ id, taste: true });
       }
       const p = places.find(p => p.id === next), [x, z] = at(...p.at);
+      // Retire the optional hail so its next refresh cannot clear these directions.
+      if (now?.is === 'fetch' && !now.led) end();
       g.suggest({ x, z, look: p, name: next === 'basilica' ? 'Simbahan' : 'Patyo' });
     };
   }

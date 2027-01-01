@@ -446,8 +446,8 @@ function hud(now) {
   if (car.aid) { tip(car.aid === 1 ? 'Stuck. Backing out.' : 'Back on the road.', 3); car.aid = 0; } if (now - miniAt < 80 || halt) return; miniAt = now; offer();
   if (now > tipTill) { const help = car.foot || by === 'keys' && thumbs.matches ? '' : HELP[by]; if (!taught) note(help); taught ||= car.travelled > 20; $('help').classList.toggle('off', taught || !help);      // the thumb buttons speak for themselves
     $('pads').classList.toggle('new', !taught); }
-  progressNotice(now);
   const r = car.road, id = barangayAt(car.x, car.z); const area = id ? `Barangay ${W.barangays[id - 1].name}` : car.x < W.x0 + 45 || car.x > W.x1 - 45 || car.z < W.z0 + 45 || car.z > W.z1 - 45 ? 'Edge of the map' : 'Outside Tayabas City', road = r && r.d < r.way.hw + 5 && r.way.name; greet(now); const sight = now < metTill && met.short, title = sight || road || area; if (shown.street !== title || shown.where !== area) { text('street', title); text('where', area); $('where').hidden = !!sight || title === area; placeTill = now + 4500; } $('now').classList.toggle('on', now < placeTill); guide(now);
+  progressNotice(now);
   const cv = $('mini'); if (!cv.clientWidth) return; if (!miniN) { miniR = 60 + .8 * (cv.clientWidth || 150); miniN = Math.round((cv.clientWidth || 150) * Math.min(devicePixelRatio || 1, 2.5)); cv.width = miniN; cv.height = Math.round(miniN * cv.clientHeight / cv.clientWidth); } drawMini(cv.getContext('2d'), miniN, cv.height, car, goal?.dark ? null : way, goal, miniR, pasada.hails);
 }
 // ---------- the way to a place
@@ -481,7 +481,10 @@ function noteVisit(dt) {
   if (nearby !== best) { nearby = best; lingering = 0; }
   if (!best || lingering >= 1.5) return;
   lingering += elapsed;
-  if (lingering >= 1.5) pasada.visit(best.id);
+  if (lingering >= 1.5) {
+    pasada.visit(best.id);
+    if (goal?.outing && goal.p?.id === best.id) goal.arrived = true;
+  }
 }
 function greet(now) {
   if (frame % 5 || there || car.travelled < 15) return; let best = null, least = 1; for (const p of PLACES) { const [x, z] = at(...p.at), d = Math.hypot(x - car.x, z - car.z) / clamp(p.d * .45, 26, 75); if (d < least) { least = d; best = p; } }
@@ -504,7 +507,7 @@ function guide(now) {
   if (there) { if (now > there) { there = 0; $('guide').hidden = true; $('guide').classList.remove('done'); } return; } if (!way) return; keepUp(way, car.x, car.z); const left = way.L - way.at, sign = (d, flip, far, say) => { if (shown.arrow !== d + flip) { shown.arrow = d + flip; $('guide-arrow').firstElementChild.setAttribute('d', ARROW[d]); $('guide-arrow').style.transform = flip ? 'scaleX(-1)' : ''; } text('guide-far', far); const news = shown['guide-text'] !== say; text('guide-text', say); $('guide').hidden = !!goal?.dark; if (news) fitGuide(); };
   // A normal 15 m arrival can leave the driver outside the stall or visit radius.
   const close = goal.food || goal.outing;
-  if (goal.quiet) { if (left < 4 && way.off > 10 && now - foundAt > 1500) seek(now); } else if (left < (close ? 6 : 15) && way.off < (close ? 10 : 22)) { const { name, p } = goal, was = ferry; lead(null); $('guide').classList.add('done'); meet(p || { short: name }, now); sign('ok', false, 'Arrived', name); there = now + 6000; tipTill = 0; if (was) { ferry = false; parking = true; } if (p) face(...at(...p.at)); $('say').textContent = `You have arrived: ${name}`; return; }
+  if (goal.quiet) { if (left < 4 && way.off > 10 && now - foundAt > 1500) seek(now); } else if (goal.arrived || left < (close ? 6 : 15) && way.off < (close ? 10 : 22)) { const { name, p } = goal, was = ferry; lead(null); $('guide').classList.add('done'); meet(p || { short: name }, now); sign('ok', false, 'Arrived', name); there = now + 6000; tipTill = 0; if (was) { ferry = false; parking = true; } if (p) face(...at(...p.at)); $('say').textContent = `You have arrived: ${name}`; return; }
   if (way.off < 30) lostAt = 0; else { lostAt ||= now; if (now - foundAt > 2000 && (now - lostAt > 1200 || way.off > 70)) seek(now); }        // the player took another street: a new way from there
   if (way.off > 30) return sign('on', false, span(way.off), 'Back to the street'); const [, , dx, dz] = point(way, way.at + 5), t = way.turns.find(t => (t.e ?? t.s) > way.at - 3), wrong = dx * Math.sin(car.h) - dz * Math.cos(car.h) < -.5; if (!wrong) backAt = 0; else { backAt ||= now; if (car.speed > 2 && now - backAt > 2500 && now - foundAt > 2500) seek(now); }        // who drives on gets a way that goes on
   const side = dx * Math.cos(car.h) + dz * Math.sin(car.h); if (wrong || Math.abs(side) < .8 || t && t.s - way.at < 9) sideAt = 0; else sideAt ||= now;      // it stands across the street
@@ -579,6 +582,8 @@ const REACH = { shop: 2.6, ride: 2.4, talk: 2.1 }, ALITAO = at(...PLACES.find(p 
 const gift = () => pasada.now?.is === 'paid' && !$('fare-heart').textContent ? shops.give(folk.list.find(p => p.post?.voice)) : null;       // for the passenger who just got out, unless something new was learned: that line stays
 function offer() {                                          // riding: get off, when it has stood for a moment. On foot: whatever is nearest, the shop or what was ridden here
   let to = null, least = 1; const put = (d, r, f) => { if (d / r < least) { least = d / r; to = f; } };
+  // After arriving, leave the purchase available until the visitor moves on.
+  if (errand && !goal && Math.hypot(errand.x - car.x, errand.z - car.z) > 18) errand = null;
   if (errand?.shut && !car.foot && pasada.now?.is !== 'ride') fetchFrom(errand.dish);       // seen from near, something stands before that door: the next one
   const clean = document.body.classList.contains('clean');       // with the text hidden nothing can be bought by mistake
   if (car.eating > 0) stood = 0; else if (car.foot) { const l = car.left, X = car.x - l.x, Z = car.z - l.z, sl = Math.sin(l.h), cl = Math.cos(l.h), f = X * sl - Z * cl, s = !clean && shops.near(car.x, car.z, REACH.shop); put(Math.max(0, Math.hypot(f - clamp(f, -l.size.back, l.size.front), X * cl + Z * sl) - l.size.half), REACH.ride, () => ({ text: 'Ride', run: () => { mount(); canvas.focus({ preventScroll: true }); } })); if (s) put(Math.hypot(s.x - car.x, s.z - car.z), REACH.shop, () => shops.offer(s)); if (!to && !clean) { const p = company(car.x, car.z, REACH.talk); if (p) { const voice = p.post?.voice || voiceOf(LOOKS[p.look].id); fetchVoice(voice); const gift = shops.give(p); to = () => gift || ({ text: 'Talk', run: () => { const waits = p.still && !p.stool && !p.post; turnTo(p, 6); pasada.say(chat(voice, Math.hypot(car.x - ALITAO[0], car.z - ALITAO[1]) < 90, waits), 6); } }); } } }
