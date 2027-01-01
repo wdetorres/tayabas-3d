@@ -392,7 +392,7 @@ function startDrive(x, z, look, want) {
   fillTraffic(car, wanted(car, LITE, busy())); updatePaint(car.x, car.z, true); $('map-ui').hidden = true; $('drive-ui').hidden = false; tipTill = 0; startSound(); resize(); canvas.focus({ preventScroll: true }); met = null; metTill = 0; if (look?.group) meet(look, performance.now() + 1000);
 }
 function leaveDrive() {                                     // up over the vehicle, which waits there; so does the way it was on
-  if (mode !== 'drive') return; dismissNotice(); pasada.hint(); closeAll(); driver = ferry; ride(false); unlook(); mode = 'map'; stopSound(); clearTraffic(); horn = 0; for (const k in input) input[k] = 0; frameView(); controls.enabled = true; car.body.visible = false; blend = null; $('drive-ui').hidden = true; $('map-ui').hidden = false; layer(); me = mark('l-place', 'You are here', car.x, car.z, 3, -1.5, toStreet); me.me = true; me.el.classList.add('me'); trace(); if (calm.matches) camera.fov = 45; controls.target.copy(view.look); flyTo({ x: car.x, z: car.z, d: 300, el: 38 * deg }, 2600, { low: true }); if (!flight) { U.uMap.value = 1; updatePaint(car.x, car.z, true); } canvas.focus({ preventScroll: true });
+  if (mode !== 'drive') return; invitation = null; dismissNotice(); pasada.hint(); closeAll(); driver = ferry; ride(false); unlook(); mode = 'map'; stopSound(); clearTraffic(); horn = 0; for (const k in input) input[k] = 0; frameView(); controls.enabled = true; car.body.visible = false; blend = null; $('drive-ui').hidden = true; $('map-ui').hidden = false; layer(); me = mark('l-place', 'You are here', car.x, car.z, 3, -1.5, toStreet); me.me = true; me.el.classList.add('me'); trace(); if (calm.matches) camera.fov = 45; controls.target.copy(view.look); flyTo({ x: car.x, z: car.z, d: 300, el: 38 * deg }, 2600, { low: true }); if (!flight) { U.uMap.value = 1; updatePaint(car.x, car.z, true); } canvas.focus({ preventScroll: true });
 }
 let me = null, driver = false; const MAPWORDS = canvas.ariaLabel, layer = () => { document.body.dataset.layer = mode === 'drive' ? 'street' : 'map'; canvas.ariaLabel = mode === 'drive' ? 'Street of Tayabas City. Arrow keys drive, M goes up to the map.' : MAPWORDS; };
 function toStreet(then) {                                       // back to the vehicle when it is on its way or in view, down to the place on the card, or to the street under the middle of the map
@@ -404,7 +404,7 @@ let ferry = false, parking = false, waiting = 0, stuck = 0, best = [null, 0, 0];
 function ride(on) {
   if (on && car.foot) { mount(); if (goal) seek(); }
   if (on && way && car.road && !street(car.road.way)) { const [, , dx, dz] = point(way, 3); place(car.x, car.z, Math.atan2(dx, -dz)); }      // no turning between the walls of a footpath: the driver starts on the street
-  if (ferry || parking) for (const k in input) input[k] = 0; ferry = on; parking = false; waiting = stuck = 0; $('ferry').textContent = on ? 'I will drive' : 'Drive me there'; if (on) { taught = true; tip(by === 'touch' ? 'Sit back. Touch the controls to drive.' : 'Sit back. Any arrow key to drive.', 4); } }
+  if (ferry || parking) for (const k in input) input[k] = 0; ferry = on; parking = false; waiting = stuck = 0; $('ferry').textContent = on ? 'I will drive' : 'Drive me there'; if (on) { taught = true; $('pads').classList.remove('new', 'stop'); tip(by === 'touch' ? 'Sit back. Touch the controls to drive.' : 'Sit back. Any arrow key to drive.', 4); } }
 const blocked = (wide, e = 0) => { const S = Math.sin(car.h), C = Math.cos(car.h); let gap = 1e9; for (const g of agents) { const f = (g.x - car.x) * S - (g.z - car.z) * C, r = (g.x - car.x) * C + (g.z - car.z) * S; if (f > 0 && f < 26 && Math.abs(r - Math.sin(e) * f * .6) < wide) gap = Math.min(gap, f - g.kind.L / 2 - 3.2); } return gap; };       // metres to who drives ahead
 function chauffeur() {
   if (!ferry && !parking) return; if (Math.abs(pad.gas) > .2 || Math.abs(pad.steer) > .2) return mine(); const v = car.speed; input.hand = input.up = input.down = input.left = input.right = 0;
@@ -498,6 +498,7 @@ function greet(now) {
 const route = new Line2(new LineGeometry(), new LineMaterial({ color: '#f6cb55', linewidth: 6, depthTest: false, transparent: true, toneMapped: false })); route.frustumCulled = route.visible = false; route.renderOrder = 50;
 function trace() { const w = mode === 'map' && (trial && driven ? trial : way); route.visible = !!w && w.s.length > 1; if (route.visible) { route.geometry.dispose(); route.geometry = new LineGeometry(); route.geometry.setPositions(w.x.flatMap((x, i) => [x, ground(x, w.z[i]) + 1.5, w.z[i]])); } wake(); }
 function lead(to) {                                         // to: { x, z, look, name }, or null for no way; food: it is a stall
+  if (to) invitation = null;
   if (to && !to.food) errand = null;
   const old = marks.findIndex(m => m.goal); if (old >= 0) marks.splice(old, 1)[0].el.remove(); goal = way = null; there = lostAt = backAt = 0; $('guide').hidden = true; $('guide').classList.remove('done'); trace(); if (!to) return;
   const s = stop(to.x, to.z, to.look); goal = { x: to.x, z: to.z, name: to.name, p: to.look, s, quiet: to.quiet, up: to.up, dark: !!to.dark, food: to.food, outing: to.outing }; if (!seek()) { lead(null); return tip('No street leads there.', 4); }
@@ -539,6 +540,7 @@ function capturePatyo(compose) {
 const prepareCard = setupPostcard($, capturePatyo);
 function postcard(key) {
   if (!outingProgress(pasada.book, key).complete) return;
+  if (key === 'afternoon') { invitation = null; if (there && !goal) lead(null); }
   closeAll(); show('postcard'); prepareCard(key);
 }
 const pasada = setupPasada({ $, postcard, requestPassenger,
@@ -547,6 +549,25 @@ const pasada = setupPasada({ $, postcard, requestPassenger,
   lead, stop, tip, show, closeAll, goal: () => goal || there, face, press: k => { $('pads').classList.toggle('stop', k === 'down'); $('pads').classList.toggle('new', k === 'up'); }, idle: () => performance.now() > tipTill, left: () => goal && way ? way.L - way.at : null, dark: on => { if (goal) goal.dark = on; if (on) $('guide').hidden = true; }, led: () => ferry || parking, stopDriver: () => ride(false), blocked: () => blocked(2) < 4, food: dish => { const go = () => { if (car.foot) mount(); fetchFrom(dish); }; mode === 'drive' ? go() : toStreet(go); }, tricycle: look => { const { ride } = car.left || car; if (mode !== 'drive' || ride === 'tricycle') return; if (look) before = ride; takeRide('tricycle'); }, down: then => mode !== 'drive' && (toStreet(() => requestAnimationFrame(() => requestAnimationFrame(then))), true), ring: () => { before = null; startSound(); coin(); setTimeout(() => (halt || mode !== 'drive') && stopSound(), 700); }, stall: dish => { const s = shops.door(dish); if (!s) return ''; const n = nearestRoad(s.x, s.z, 40, 3)?.way.name, d = Math.hypot(s.x - car.x, s.z - car.z), far = d < 950 ? `${Math.max(10, Math.round(d / 10) * 10)}\u00a0m` : `${(d / 1000).toFixed(1)}\u00a0km`; return mode === 'drive' ? n ? `${n}, ${far}` : far : n || ''; }, street: () => mode === 'drive' && !car.foot, flag: c => { const i = marks.findIndex(m => m.hail); if (i >= 0) marks.splice(i, 1)[0].el.remove(); if (c) { const m = mark('l-place', '', c.X, c.Z, 2.1, -1); m.hail = m.near = true; m.el.classList.add('bare', 'hail'); m.el.append($('find-passenger').querySelector('svg').cloneNode(true)); } }, ahead: () => { if (!car.foot) view.yaw = view.tilt = 0; }, keys: () => by === 'pad' ? ['<kbd>RT</kbd>', '<kbd>LT</kbd>'] : ['<kbd>↑</kbd>', '<kbd>↓</kbd>'], turn: () => { if (!way) return; const [, , dx, dz] = point(way, 3); if (dx * Math.sin(car.h) - dz * Math.cos(car.h) < -.2) place(car.x, car.z, Math.atan2(dx, -dz)); }, begin: () => { if (mode !== 'drive' || Math.hypot(car.x, car.z) > 700) startDrive(...DRIVE_FROM); ride(false); takeRide('tricycle'); canvas.focus({ preventScroll: true }); }, place: p => { leaveDrive(); showPlace(p); } });      // the game with passengers
 // Compare with this session's last observation. Purchases and visits are saved by their owners.
 let seenStops = collected(pasada.book), notice = null;
+// At the stall or the last stop, keep one next step under the same thumb until the player moves on.
+let invitation = null;
+function afternoonStep(update) {
+  if (update.key !== 'afternoon' || pasada.selected !== 'afternoon') return false;
+  if (!update.complete && update.next !== 'glorietta') return !!pasada.treat?.caption;
+  if (goal || errand || (pasada.on && pasada.now.is !== 'paid')) return false;
+  const caption = `${items[update.added].name} · ${update.done.length}/${update.total}`;
+  const visitPatyo = () => {
+    pasada.suggestPlace('glorietta');
+    // Only at the spot where the player finished eating. Moving toward the tricycle restores Ride.
+    if (goal?.outing && update.added === 'habhab' && car.foot && Math.hypot(car.x - car.left.x, car.z - car.left.z) < 14)
+      goal.stall = { x: car.x, z: car.z };
+  };
+  const action = update.complete
+    ? { text: 'See your postcard', run: () => postcard('afternoon') }
+    : { text: 'Visit the Patyo', run: visitPatyo };
+  invitation = { ...action, caption, x: car.x, z: car.z };
+  return true;
+}
 function dismissNotice() {
   notice = null;
   $('outing-note').hidden = true;
@@ -560,6 +581,7 @@ function progressNotice(now) {
   // A purchase may finish Food trip while lingering at the same stall adds Calle Budin.
   // Keep the postcard invitation while the vendor is speaking or the player is eating.
   if (update && (!notice?.complete || update.complete && update.key === pasada.selected)) {
+    if (afternoonStep(update)) return dismissNotice();
     const { key, added, done, total, complete } = update;
     const name = outings[key].short;
     notice = { key, complete, until: 0 };
@@ -585,17 +607,19 @@ const ate = () => { errand = null; if (goal?.food) lead(null); }, fetchFrom = di
 const fetchFood = () => { const s = errand; if (!s) return null; const o = shops.offer(s); return { ...o, run: () => { ride(false); if (shops.takes(s) || pasada.book.money < s.price) return o.run(); if (!getOff()) return tip('No room to get off here.', 2.5); const d = wall(s.x + Math.sin(s.h) * .9, s.z - Math.cos(s.h) * .9).d > .3 ? .9 : 0, x = s.x + Math.sin(s.h) * d, z = s.z - Math.cos(s.h) * d, l = car.left, free = a => { let m = 9; for (let k = 1; k < 4; k += .5) { const X = x - Math.sin(a) * k, Z = z + Math.cos(a) * k; m = Math.min(m, Math.hypot(X - l.x, Z - l.z) - 1.6, wall(X, Z).d * 2 - .6); } return m; };       // seen from where neither the tricycle nor a wall stands between
     Object.assign(car, { x, z, h: s.h }); view.yaw = [0, .8, -.8, 1.3, -1.3].map(a => s.h + Math.PI + a).reduce((a, b) => free(a) > 0 || free(a) >= free(b) ? a : b); view.fresh = true; o.run(); } }; };
 // the one button of the street: what one can do right here, or nothing
-let deal = null; const act = () => { if (!deal || $('act').hidden) return; deal.run(); if (errand && (car.eating > 0 && car.eats === errand.dish || pasada.book.bag === errand.dish)) ate(); stood = -12; offer(); }; $('act').onclick = () => { act(); canvas.focus({ preventScroll: true }); };      // stood: for a moment nothing new stands under the thumb
+let deal = null; const act = () => { if (!deal || $('act').hidden) return; deal.run(); if (errand && (car.eating > 0 && car.eats === errand.dish || pasada.book.bag === errand.dish)) ate(); stood = -12; offer(); }; $('act').onclick = () => { act(); if (!halt) canvas.focus({ preventScroll: true }); };      // stood: for a moment nothing new stands under the thumb
 const REACH = { shop: 2.6, ride: 2.4, talk: 2.1 }, ALITAO = at(...PLACES.find(p => p.id === 'alitao').at); let stood = 0;
 const gift = () => pasada.now?.is === 'paid' && !$('fare-heart').textContent ? shops.give(folk.list.find(p => p.post?.voice)) : null;       // for the passenger who just got out, unless something new was learned: that line stays
 // Reuse the waiting passenger. After merienda the tricycle is still at the door.
 function canFindPassenger() {
   if (mode !== 'drive' || goal || there || errand || ferry || parking || car.eating > 0 ||
       pasada.on || pasada.busy || document.body.classList.contains('clean')) return false;
-  if (car.foot) return car.left.ride === 'tricycle' && Math.hypot(car.x - car.left.x, car.z - car.left.z) < 14;
+  if (car.foot) return car.left.ride === 'tricycle' && (Math.hypot(car.x - car.left.x, car.z - car.left.z) < 14 ||
+    nearby?.id === 'glorietta' && pasada.afternoon().complete);
   return car.ride === 'tricycle' && !!pasada.hails && !pasada.hail;
 }
 function requestPassenger() {
+  invitation = null;
   if (!canFindPassenger()) return pasada.start();
   if (car.foot) mount();
   dismissNotice();
@@ -606,6 +630,7 @@ function requestPassenger() {
 $('find-passenger').onclick = () => {
   if (!halt && canFindPassenger()) requestPassenger();
 };
+const offerDriver = () => ({ text: 'Drive for me', primary: true, run: () => ride(true) });
 function offer() {                                          // riding: get off, when it has stood for a moment. On foot: whatever is nearest, the shop or what was ridden here
   let to = null, least = 1; const put = (d, r, f) => { if (d / r < least) { least = d / r; to = f; } };
   // After arriving, leave the purchase available until the visitor moves on.
@@ -614,21 +639,37 @@ function offer() {                                          // riding: get off, 
   const finder = $('find-passenger'), showFinder = canFindPassenger();
   if (finder.hidden === showFinder) finder.hidden = !showFinder;
   const clean = document.body.classList.contains('clean');       // with the text hidden nothing can be bought by mistake
-  if (car.eating > 0) stood = 0; else if (car.foot) { const l = car.left, X = car.x - l.x, Z = car.z - l.z, sl = Math.sin(l.h), cl = Math.cos(l.h), f = X * sl - Z * cl, s = !clean && shops.near(car.x, car.z, REACH.shop); put(Math.max(0, Math.hypot(f - clamp(f, -l.size.back, l.size.front), X * cl + Z * sl) - l.size.half), REACH.ride, () => ({ text: 'Ride', run: () => { mount(); canvas.focus({ preventScroll: true }); } })); if (s) put(Math.hypot(s.x - car.x, s.z - car.z), REACH.shop, () => shops.offer(s)); if (!to && !clean) { const p = company(car.x, car.z, REACH.talk); if (p) { const voice = p.post?.voice || voiceOf(LOOKS[p.look].id); fetchVoice(voice); const gift = shops.give(p); to = () => gift || ({ text: 'Talk', run: () => { const waits = p.still && !p.stool && !p.post; turnTo(p, 6); pasada.say(chat(voice, Math.hypot(car.x - ALITAO[0], car.z - ALITAO[1]) < 90, waits), 6); } }); } } }
-  else if (pasada.hail) to = () => ({ text: 'Give a ride', run: () => { takeRide('tricycle'); pasada.take(); } });
+  const stopped = Math.abs(car.speed) <= .3 && !ferry && !parking;
+  if (invitation && (pasada.selected !== 'afternoon' || goal || errand || Math.hypot(car.x - invitation.x, car.z - invitation.z) > (car.foot ? 3 : 12))) invitation = null;
+  if (goal?.stall && (!car.foot || Math.hypot(car.x - goal.stall.x, car.z - goal.stall.z) > .5)) goal.stall = null;
+  if (car.eating > 0) stood = 0;
+  else if (!clean && stopped && invitation && !pasada.on && !pasada.busy && !pasada.hail) to = () => invitation;
+  else if (!clean && stopped && goal?.stall) to = offerDriver;
+  else if (car.foot) {
+    const l = car.left, X = car.x - l.x, Z = car.z - l.z, sl = Math.sin(l.h), cl = Math.cos(l.h), f = X * sl - Z * cl, s = !clean && shops.near(car.x, car.z, REACH.shop);
+    put(Math.max(0, Math.hypot(f - clamp(f, -l.size.back, l.size.front), X * cl + Z * sl) - l.size.half), REACH.ride, () => ({ text: 'Ride', run: () => { mount(); canvas.focus({ preventScroll: true }); } }));
+    if (s) put(Math.hypot(s.x - car.x, s.z - car.z), REACH.shop, () => shops.offer(s));
+    if (!to && !clean) { const p = company(car.x, car.z, REACH.talk); if (p) { const voice = p.post?.voice || voiceOf(LOOKS[p.look].id); fetchVoice(voice); const gift = shops.give(p); to = () => gift || ({ text: 'Talk', run: () => { const waits = p.still && !p.stool && !p.post; turnTo(p, 6); pasada.say(chat(voice, Math.hypot(car.x - ALITAO[0], car.z - ALITAO[1]) < 90, waits), 6); } }); } }
+  } else if (pasada.hail) to = () => ({ text: 'Give a ride', run: () => { takeRide('tricycle'); pasada.take(); } });
   else if (!clean && gift()) to = gift;
   else if (!clean && pasada.treat) to = () => pasada.treat;
   else if (!clean && errand && !errand.shut && pasada.now?.is !== 'ride' && Math.abs(car.speed) < .6 && Math.hypot(errand.x - car.x, errand.z - car.z) < 14) to = fetchFood;
-  else if (Math.abs(car.speed) > .3 || ferry || parking || pasada.now?.is === 'ride' || pasada.learning) stood = 0;
-  else if (!clean && (goal?.outing || goal?.food)) to = () => ({ text: 'Drive for me', run: () => ride(true) });
-  else if (!clean && goal && pasada.now?.is === 'fetch' && pasada.now.led) {
-    if (!pasada.now.stopping) to = () => ({ text: 'Drive for me', run: () => ride(true) });
-  } else if (++stood > 8) to = () => !clean && !pasada.on && shops.stall(car.x, car.z) || ({ text: 'Walk', run: () => { ride(false); if (!getOff()) return tip('No room to get off here.', 2.5); if (by === 'keys' && !thumbs.matches) tip('<kbd>Shift</kbd> to run.', 3); else tipTill = 0; } });
+  else if (!stopped) stood = 0;
+  else if (!clean && goal && (goal.outing || goal.food ||
+    pasada.now?.is === 'fetch' && pasada.now.led && !pasada.now.stopping ||
+    pasada.learning && pasada.now.is === 'ride' && !pasada.now.near)) to = offerDriver;
+  else if (pasada.on && pasada.now.is !== 'paid') stood = 0;
+  else if (++stood > 8) to = () => !clean && !pasada.on && shops.stall(car.x, car.z) || ({ text: 'Walk', run: () => { ride(false); if (!getOff()) return tip('No room to get off here.', 2.5); if (by === 'keys' && !thumbs.matches) tip('<kbd>Shift</kbd> to run.', 3); else tipTill = 0; } });
   if (document.body.classList.contains('foot') !== car.foot) { document.body.classList.toggle('foot', car.foot); for (const k in input) input[k] = 0; }
   deal = to && to(); const e = $('act');
-  e.classList.toggle('pickup', !car.foot && pasada.hail);
+  const [, dot, name, price] = e.children, caption = deal?.caption || '';
+  if (name.dataset.caption !== caption) name.dataset.caption = caption;
+  e.classList.toggle('primary', !!(deal?.primary || caption || !car.foot && pasada.hail ||
+    deal?.price && errand?.dish === deal.text && pasada.book.money >= deal.price));
+  $('wallet').classList.toggle('outing', !!invitation || goal?.p?.id === 'glorietta' && !!goal.outing || car.eating > 0);
+  finder.classList.toggle('secondary', !!caption);
   if (e.hidden !== !deal) e.hidden = !deal; if (!deal) return;
-  const [, dot, name, price] = e.children, sum = deal.price ? `₱${deal.price}` : ''; if (name.textContent !== deal.text) name.textContent = deal.text; if (price.textContent !== sum) price.textContent = sum; dot.className = deal.dot ? 'dot' : ''; dot.style.background = deal.dot || ''; const said = deal.price ? `Buy ${deal.text}, ${deal.price} pesos` : deal.text; if (e.ariaLabel !== said) e.ariaLabel = said;
+  const sum = deal.price ? `₱${deal.price}` : ''; if (name.textContent !== deal.text) name.textContent = deal.text; if (price.textContent !== sum) price.textContent = sum; dot.className = deal.dot ? 'dot' : ''; dot.style.background = deal.dot || ''; const said = deal.price ? `Buy ${deal.text}, ${deal.price} pesos` : caption ? deal.text + ', ' + caption : deal.text; if (e.ariaLabel !== said) e.ariaLabel = said;
 }
 export const inside = () => ({ pasada, shops, offer, act, get deal() { return deal; }, enter, openSet, shut, toStreet, ride, chauffeur, guide, SETS, setOf, get ferry() { return ferry; }, get hour() { return hour; }, route, closeAll, lead, get way() { return way; }, get goal() { return goal; },  busy: () => pending, day, draw: () => renderer.render(scene, camera), hold: h => { held = h; car.body.visible = !h && mode === 'drive'; }, LITE, renderer, scene, camera, controls, perf, pose, setPose, flyTo, startDrive, leaveDrive, terrain, city, nature });   // for tests and the console
 start().catch(e => { console.error(e); fail('Something went wrong while building the map.'); });

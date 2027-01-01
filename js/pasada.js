@@ -55,7 +55,7 @@ export function setupPasada(g) {
   const buyPart = id => { const [, name, price] = PARTS.find(p => p[0] === id); if (book.parts.includes(id) || !spend(price)) return; book.parts.push(id); keep(); fit(book.parts); g.tricycle(); g.tip(`${name} fitted. ₱${MORE} more for every ride.`, 6); };
   const buyPaint = i => { const [name, hex, price] = PAINTS[i]; if (!book.paints.includes(i)) { if (!spend(price)) return; book.paints.push(i); } book.paint = i; keep(); coat(hex); if (now?.is !== 'ride') g.tricycle(); g.tip(`${name} it is.`, 4); };
   const off = soft => { away?.(soft); away = null; };      // soft: they fade, as others do who leave
-  let told = ''; const coach = (k, text, key = '') => { if (!lesson || told === k && !g.idle()) return; told = k; g.tip(text, 60); g.press(key); };
+  let told = ''; const coach = (k, text, key = '') => { if (!lesson || g.led() || told === k && !g.idle()) return; told = k; g.tip(text, 60); g.press(key); };
   const toPassenger = c => g.lead({ x: c.X, z: c.Z, name: 'Passenger', quiet: true, up: 2.1 });
   function findPassenger() {
     if (busy() || g.goal()) return;
@@ -92,7 +92,13 @@ export function setupPasada(g) {
     const before = afternoon(book).done.length;
     const { p, L, hits, rough } = now, heart = !!now.dark && !now.helped, first = heart && !book.known[p.id], smooth = clamp(1 - hits * .25 - rough * .2, 0, 1), f = fare(L), t = tipFor(smooth) + (heart ? 20 : 0) + MORE * book.parts.length, bonus = meriendaBonus(book.rides, f + t, TASTES[0][1]); g.stopDriver(); rider(null); if (heart) book.known[p.id] = 1; if (!lesson) book.lost = heart ? 0 : book.lost + 1; g.lead(null); book.stamps[p.id] = (book.stamps[p.id] || 0) + 1; book.rides++; book.money += f + t + bonus; keep();
     const s = Math.sin(car.h), c = -Math.cos(car.h); for (const e of [1.9, -1.9]) { const x = car.x - c * e, z = car.z + s * e; if (wall(x, z).d < .4) continue; const [a, b] = at(...p.at); off(); away = placePeople([{ x, z, h: Math.atan2(a - x, z - b), look: now.look, voice: voiceOf(now.look) }]); break; }      // gets out and looks at the place
-    const bye = tell(now.who, 'bye', smooth === 1 && 'bye:good'); now = { is: 'paid', x: car.x, z: car.z, first: lesson && afternoon(book).done.length === before }; lesson = false; g.press(''); g.tip('', 0); coin(); treat = wish()?.ready ? { x: car.x, z: car.z, t: 15 } : null; g.face(...at(...p.at)); const [have, all] = tally(), done = first && have === all; if (done && !book.paints.includes(PAINTS.length - 1)) { book.paints.push(PAINTS.length - 1); keep(); } say(bye, done ? 10 : 6, `+₱${f + t + bonus}`); $('fare-tip').textContent = hits || rough > 1 ? t ? `₱${t} of it is a tip. A smooth ride brings more` : 'No tip for a rough ride' : `₱${t} of it is a tip for the smooth ride`; if (bonus) $('fare-tip').textContent += ` · ₱${bonus} merienda bonus`; $('fare-heart').textContent = done ? `You know all ${all} by heart. Gold paint is yours.` : first ? `${p.short} by heart, ${have} of ${all}` : ''; el.classList.add('paid');
+    // No countdown for a first merienda. Driving away or choosing another ride still clears it.
+    const w = wish(), state = afternoon(book);
+    const firstMeal = lesson && selected === 'afternoon' && p.id === 'basilica' && state.done.length > before &&
+      state.next === 'habhab' && w?.id === items.habhab.dish;
+    const caption = firstMeal ? `${items[p.id].name} · ${state.done.length}/${state.total}` : '';
+    treat = w?.ready ? { x: car.x, z: car.z, t: firstMeal ? Infinity : 15, caption } : null;
+    const bye = tell(now.who, 'bye', smooth === 1 && 'bye:good'); now = { is: 'paid', x: car.x, z: car.z, first: lesson && state.done.length === before }; lesson = false; g.press(''); g.tip('', 0); coin(); g.face(...at(...p.at)); const [have, all] = tally(), done = first && have === all; if (done && !book.paints.includes(PAINTS.length - 1)) { book.paints.push(PAINTS.length - 1); keep(); } say(bye, done ? 10 : 6, `+₱${f + t + bonus}`); $('fare-tip').textContent = hits || rough > 1 ? t ? `₱${t} of it is a tip. A smooth ride brings more` : 'No tip for a rough ride' : `₱${t} of it is a tip for the smooth ride`; if (bonus) $('fare-tip').textContent += ` · ₱${bonus} merienda bonus`; $('fare-heart').textContent = done ? `You know all ${all} by heart. Gold paint is yours.` : first ? `${p.short} by heart, ${have} of ${all}` : ''; el.classList.add('paid');
   }
   const spend = n => { if (book.money < n) return false; book.money -= n; keep(); return true; };
   function step(dt) {                                        // once per frame while driving
@@ -101,19 +107,19 @@ export function setupPasada(g) {
     if (now.is === 'fetch') {
       if (!now.c) { if ((now.wait -= dt) < 0) fetch(now.led); return; } const d = far(now.c.X, now.c.Z), [go, stop] = g.keys(); now.still = d < 15 && v < 1.2 && car.bump < .12 ? (now.still || 0) + dt : 0; if (now.led && now.still > .4) return board();      // stopped, not run into something
       if (d > now.c.L + 60) return now.led && lesson ? leave() : fetch(now.led); if (!now.led) return;
-      if (!lesson && !!now.stopping !== (d < 15)) {
+      if (!!now.stopping !== (d < 15)) {
         now.stopping = d < 15;
-        if (!g.led() && now.stopping) {
+        if (!lesson && !g.led() && now.stopping) {
           g.press('down');
           g.tip('Stop here to pick up the <b>passenger</b>.', 6);
-        } else g.press('');
+        } else if (!lesson) g.press('');
       }
-      if (d < 14) coach('stop', `Somebody needs a ride. ${stop} to stop.`, 'down'); else if (v > 2 || told && told !== 'go') coach('way', 'Follow the line to the <b>passenger</b>.'); else coach('go', `Hold ${go} to go.`, 'up'); if (d > 40 && !g.goal()) toPassenger(now.c);
+      if (now.stopping) coach('stop', `Somebody needs a ride. ${stop} to stop.`, 'down'); else if (v > 2 || told && told !== 'go') coach('way', 'Follow the line to the <b>passenger</b>.'); else coach('go', `Hold ${go} to go.`, 'up'); if (d > 40 && !g.goal()) toPassenger(now.c);
     } else if (now.is === 'ride') {
       memory(dt); now.pace = Math.max(v, now.pace - 12 * dt);
       if (car.bump > .25 && !now.hit) now.hits++; now.hit = car.bump > .12;
       if (car.bump > HURT && !now.ouch && now.pace > 3 && ++now.hurt && spoken()) say(tell(now.who, ...now.hurt > 2 ? ['drunk'] : ['bump', now.pace > 9 && 'fast']), 3); now.ouch = car.bump > .12; if (car.scrape > .05) now.rough += dt;       // the only thing said on the way: it hurt, and it was the driver
-      const [x, z] = at(...now.p.at), d = Math.min(far(now.s.x, now.s.z), far(x, z) - clamp(now.p.d * .15, 6, 22)), near = d < 22; if (near && !now.near) { say(tell(now.who, 'para'), 5); if (lesson) g.press('down'); } now.near = near || now.near && d < 30; now.still = now.near && v < 1.2 && car.bump < .12 ? now.still + dt : 0; if (now.still > .4) return pay();  if (!now.near && left <= 0) coach('take', `Going to <b>${now.p.short}</b>. Follow the line.`);
+      const [x, z] = at(...now.p.at), d = Math.min(far(now.s.x, now.s.z), far(x, z) - clamp(now.p.d * .15, 6, 22)), near = d < 22; if (near && !now.near) { say(tell(now.who, 'para'), 5); if (lesson && !g.led()) g.press('down'); } now.near = near || now.near && d < 30; now.still = now.near && v < 1.2 && car.bump < .12 ? now.still + dt : 0; if (now.still > .4) return pay();  if (!now.near && left <= 0) coach('take', `Going to <b>${now.p.short}</b>. Follow the line.`);
       if (!g.goal() && d > 45) guide();
     } else if (far(now.x, now.z) > 12) next();
   }
@@ -133,6 +139,7 @@ export function setupPasada(g) {
   // Only the open page is session state. Every outing reads the same visits and purchases.
   let selected = 'afternoon';
   function outing(key) {
+    if (key !== selected && treat?.caption) treat = null;
     selected = key;
     const { done, total, next } = progress(book, key), button = $('outing-next');
     const places = targets();
@@ -195,11 +202,16 @@ export function setupPasada(g) {
         }
         return book.money < price ? food() : go({ id: item.dish, taste: true });
       }
-      const p = places.find(p => p.id === next), [x, z] = at(...p.at);
-      // Retire the optional hail so its next refresh cannot clear these directions.
-      if (now?.is === 'fetch' && !now.led) end();
-      g.suggest({ x, z, look: p, name: item.name });
+      suggestPlace(next);
     };
+  }
+  function suggestPlace(id) {
+    if (busy() || !g.canSuggest()) return;
+    const p = targets().find(p => p.id === id), [x, z] = at(...p.at);
+    // Retire the optional hail so its next refresh cannot clear these directions.
+    if (now?.is === 'fetch' && !now.led) end();
+    savingFor = null;
+    g.suggest({ x, z, look: p, name: items[id].name });
   }
   function open(key = selected) {
     outing(key);
@@ -228,5 +240,5 @@ export function setupPasada(g) {
   }
   const purseOpen = () => wish()?.taste ? food() : mine();        // the money on the screen opens what it is saved for
   const record = id => { if (!visit(book, id)) return false; keep(); return true; };
-  return { get selected() { return selected; }, afternoon: () => afternoon(book), visit: record, mine, food, purseOpen, dressed, get behind() { return pick === 'flaps'; }, hint, quit, wish, go, get treat() { const w = treat && wish(); return w?.ready ? { text: w.taste ? `Go for ${w.name.toLowerCase()}` : w.part || w.paint ? `Buy ${w.name.toLowerCase()}` : 'Choose a paint', price: w.part || w.paint ? w.price : 0, run: () => go(w) } : null; }, get hails() { return now?.is === 'fetch' && !now.led ? now.c : null; }, get learning() { return lesson && busy(); }, get on() { return busy(); }, get hail() { return now?.is === 'fetch' && !now.led && now.still > .4; }, take: board, findPassenger, start, end, open, step, tally, say, spend, keep, get now() { return now; }, get busy() { return left > 0; }, book };
+  return { get selected() { return selected; }, afternoon: () => afternoon(book), visit: record, mine, food, purseOpen, dressed, get behind() { return pick === 'flaps'; }, hint, quit, wish, go, get treat() { const w = treat && wish(); return w?.ready ? { caption: w.id === items.habhab.dish ? treat.caption : '', text: w.taste ? `Go for ${w.name.toLowerCase()}` : w.part || w.paint ? `Buy ${w.name.toLowerCase()}` : 'Choose a paint', price: w.part || w.paint ? w.price : 0, run: () => go(w) } : null; }, get hails() { return now?.is === 'fetch' && !now.led ? now.c : null; }, get learning() { return lesson && busy(); }, get on() { return busy(); }, get hail() { return now?.is === 'fetch' && !now.led && now.still > .4; }, take: board, suggestPlace, findPassenger, start, end, open, step, tally, say, spend, keep, get now() { return now; }, get busy() { return left > 0; }, book };
 }

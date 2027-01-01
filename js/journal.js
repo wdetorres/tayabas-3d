@@ -6,7 +6,7 @@ export function meriendaBonus(rides, earned, price) {
 export const stops = {
   basilica: { name: 'Simbahan', action: 'Stop by the Simbahan', detail: 'Basilica of St. Michael the Archangel' },
   habhab: { name: 'Habhab', dish: 'Pansit habhab', action: 'Have pansit habhab', detail: 'Merienda on a banana leaf' },
-  glorietta: { name: 'Patyo', action: 'Linger at the Patyo', detail: 'Glorietta, by the Simbahan' },
+  glorietta: { name: 'Patyo', action: 'Linger at the Patyo', detail: 'Glorietta, an after-school hangout' },
   suman: { name: 'Suman', dish: 'Suman', action: 'Pick up suman', detail: 'Sticky rice wrapped in palm leaves' },
   budin: { name: 'Budin', dish: 'Budin', action: 'Buy budin', detail: 'Cassava cake with a browned top' },
   callebudin: { name: 'Calle Budin', action: 'Visit Calle Budin', detail: 'Cake stalls on Emilio Jacinto Street' },

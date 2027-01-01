@@ -54,6 +54,36 @@ const progress = () => $('outing-note');
 const next = () => $('outing-next');
 const dish = 'Pansit habhab';
 
+const primary = (label, caption) => !$('act').hidden && $('act').classList.contains('primary') &&
+  m.deal?.text === label && (!caption || $('act').ariaLabel.includes(caption)) && progress().hidden;
+
+export function firstDriver() {
+  const bad = [];
+  $('door-street').click(); step(1); m.offer();
+  if (!primary('Drive for me') || m.ferry) return { bad: ['first pickup needs an optional driver'] };
+  $('act').click(); step(3);
+  if (!m.ferry || m.deal || $('pads').matches('.stop,.new') || /to go/.test($('help').textContent)) bad.push('conflicting instructions');
+  passenger(); m.offer();
+  if (!m.ferry || P.now.is !== 'ride' || !P.now.helped || m.deal) bad.push('driver dropped at pickup');
+  m.ride(false); m.offer();
+  if (!primary('Drive for me')) bad.push('cannot resume the first ride');
+  m.act(); drop(); step(60 * 25); m.offer();
+  if (m.ferry || !primary('Go for pansit habhab', '1/3') || P.tally()[0]) bad.push('timeout or assisted payout');
+  car.x += 15; step(1); m.offer();
+  if (P.treat || $('find-passenger').hidden) bad.push('could not drive on');
+  return { bad };
+}
+
+export function outOfOrder() {
+  const bad = [];
+  P.visit('glorietta');
+  $('door-street').click(); passenger(); drop(); step(400); m.offer();
+  if (!primary('Go for pansit habhab', 'Simbahan · 2/3')) bad.push('lost earlier Patyo visit');
+  P.open('food'); m.closeAll(); m.offer();
+  if (P.treat || m.deal?.caption) bad.push('previous outing still prompted');
+  return { bad };
+}
+
 export async function journey() {
   const bad = [];
   $('door-street').click(); passenger(); drop();
@@ -61,23 +91,32 @@ export async function journey() {
   await pause(300);
   if (!progress().hidden || document.querySelector('dialog[open]')) bad.push('interrupted fare');
   step(400); await pause(300);
-  if (progress().hidden || !progress().textContent.includes('Simbahan · 1/3') || m.deal?.text !== 'Go for pansit habhab') bad.push('first reward');
-  progress().click();
+  if (!primary('Go for pansit habhab', 'Simbahan · 1/3')) bad.push('first reward');
+  $('menu-open').click(); $('book-open').click();
   if (!$('book').open || next().textContent !== 'Show me' || !$('book-list').children.length || m.goal) bad.push('missing book or started automatically');
   m.closeAll(); m.offer(); m.act();
   const stall = m.shops.door(dish);
   if (P.book.money !== fare || P.book.tried[dish]) bad.push('spent on directions');
   place(stall.x + Math.sin(stall.h) * 4, stall.z - Math.cos(stall.h) * 4, stall.h + Math.PI / 2);
-  m.offer(); m.act(); await pause(350);
+  m.offer();
+  if (!primary(dish) || m.deal?.price !== 30) bad.push('unclear price');
+  m.act(); await pause(350);
   if (P.book.money !== fare - 30 || !car.foot || !car.eating || !progress().hidden || m.goal) bad.push('merienda');
-  await pause(5200);
-  if (progress().hidden || !progress().textContent.includes('Habhab · 2/3')) bad.push(['food notice', progress().textContent, car.eating]);
-  progress().click(); next().click();
+  await until(() => car.eating <= 0 && m.deal);
+  if (!primary('Visit the Patyo', 'Habhab · 2/3') || m.goal) bad.push(['food notice', m.deal?.text, car.eating]);
+  $('act').click(); m.offer();
+  if (!primary('Drive for me')) bad.push('no help from the stall');
   if (!car.foot || m.goal?.p?.id !== 'glorietta' || $('book').open) bad.push('walking directions');
+  car.x = car.left.x; car.z = car.left.z; m.offer();
+  if (m.deal?.text !== 'Ride') bad.push('manual boarding displaced');
   const curb = m.goal?.s;
   if (curb) { car.x = curb.x; car.z = curb.z; }
-  await pause(2200);
-  if (!P.afternoon().complete || $('book').open || progress().hidden || !progress().textContent.includes('Afternoon complete')) bad.push(['Patyo arrival', P.afternoon()]);
+  await until(() => P.afternoon().complete && m.deal?.text === 'See your postcard');
+  if (!P.afternoon().complete || $('book').open || !primary('See your postcard', '3/3')) bad.push(['Patyo arrival', P.afternoon()]);
+  $('act').click();
+  if (!$('postcard').open || P.book.money !== fare - 30) bad.push('postcard missing or charged twice');
+  m.closeAll(); m.offer();
+  if (m.deal?.text === 'See your postcard' || $('find-passenger').hidden) bad.push('stuck at postcard');
   return { bad };
 }
 
@@ -222,7 +261,7 @@ export async function stopShort() {
   const { point } = await import('../js/nav.js');
   [car.x, car.z] = point(m.way, m.way.L - 10);
   await pause(2250);
-  if (!P.afternoon().complete || m.goal || progress().hidden || !progress().textContent.includes('View postcard')) bad.push(['qualified visit lost', P.afternoon(), !!m.goal, progress().hidden]);
+  if (!P.afternoon().complete || m.goal || !primary('See your postcard', '3/3')) bad.push(['qualified visit lost', P.afternoon(), !!m.goal, progress().hidden]);
   return { bad };
 }
 
