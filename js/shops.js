@@ -1,5 +1,5 @@
 // Where the pasada money goes: something to eat, or a shirt. The shops are the ones that were seen from the street, at their real doors (trade n in data/houses.json), and a few landmarks. Prices are play money.
-import { W, wall, nearestRoad, street, hash } from './world.js';
+import { W, wall, nearestRoad, street, surface, hash } from './world.js';
 import { surveyPlans, kerb } from './houses.js';
 import { P } from './oldhouses.js';
 import { car } from './drive.js';
@@ -12,6 +12,7 @@ const KNOWN = { 21321: ['Lugaw', 35], 20836: ['Burger', 45], 22109: ['Pansit Luc
 // landmarks that sell: x, z of the counter, trade, dish and price
 const SPOTS = [[90.7, 26, 'bakery', 'Pandesal', 10], [-157.6, -260.6, 'food', 'Kape', 70], [310, -24.4, 'bakery', 'Budin', 45], [338, 185.5, 'food', 'Buko', 40], [296, 141, 'clothes'], [226, -66, 'food', 'Ice cream', 25]];
 export const TAKE = new Set(['Budin', 'Suman', 'Yema cake']);       // bought to take along, and to give to somebody; everything else is eaten at the door
+const INSIDE = [60.557, -125.436];      // the seller of the red pansit habhab stand, behind the counter
 const FAR = 760, OPENINGS = ['shop', 'open', 'fold', 'grid', 'leaf'];      // a front with nothing but shutters was closed when it was seen
 
 // one can walk there: nothing stands between the street and the door
@@ -85,7 +86,7 @@ export function setupShops({ pasada, wear, turnTo }) {
   // somebody stands at the three nearest doors
   function step(dt, x, z, placePeople) {
     if ((wait -= dt) > 0) return; wait = .5; for (const s of shops()) if (Math.hypot(s.x - x, s.z - z) < 40) s.shut = wall(s.x, s.z).d < .2 || !open(s.x, s.z); const on = listed().map(s => [Math.hypot(s.x - x, s.z - z), s]).filter(q => q[0] < 70).sort((a, b) => a[0] - b[0]).slice(0, 3).map(q => q[1]);
-    for (const [s, away] of sellers) if (!on.includes(s)) { away(); sellers.delete(s); } for (const s of on) if (!sellers.has(s)) sellers.set(s, placePeople([{ x: s.x, z: s.z, h: s.h, look: s.look, pose: any(['stand', 'hips', 'behind']), seller: true }]));
+    for (const [s, away] of sellers) if (!on.includes(s)) { away(); sellers.delete(s); } for (const s of on) if (!sellers.has(s)) sellers.set(s, placePeople([{ ...(s.dish === 'Pansit habhab' && Math.hypot(s.x - INSIDE[0], s.z - INSIDE[1]) < 3 ? { x: INSIDE[0], z: INSIDE[1], y: surface(s.x, s.z) + .5 } : { x: s.x, z: s.z }), h: s.h, look: s.look, pose: any(['stand', 'hips', 'behind']), seller: true }]));
     if (!car.foot && (pasada.on || Math.abs(car.speed) > 5)) return; const s = near(x, z, 14, car.foot ? undefined : s => TAKE.has(s.dish) || s.dish === 'Pansit habhab'); if (s) warm(voiceOf(s.look));
   }
   const close = () => { for (const away of sellers.values()) away(); sellers.clear(); wait = 0; };
