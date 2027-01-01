@@ -225,3 +225,61 @@ export async function stopShort() {
   if (!P.afternoon().complete || m.goal || progress().hidden || !progress().textContent.includes('View postcard')) bad.push(['qualified visit lost', P.afternoon(), !!m.goal, progress().hidden]);
   return { bad };
 }
+
+// A new fare should be discoverable on the street without learning the menu.
+export async function findPassenger() {
+  const bad = [], button = $('find-passenger');
+  const check = (ok, message) => { if (!ok) bad.push(message); };
+  $('door-street').click();
+  if (!button) return { bad: ['no passenger shortcut'] };
+  m.offer(); check(button.hidden, 'during the lesson');
+  passenger(); m.offer(); check(button.hidden, 'already aboard');
+  drop(); m.offer(); check(button.hidden, 'during payment');
+  step(400); m.offer();
+  const c = P.hails, balance = P.book.money, here = [car.x, car.z];
+  check(!button.hidden && !m.goal && m.deal?.text === 'Go for pansit habhab', 'missing invitation or displaced merienda');
+  button.click(); m.offer();
+  check(button.hidden && P.now.led && P.now.c === c && m.goal?.x === c.X && m.goal.z === c.Z && m.way, 'switched passenger or no directions');
+  check(Math.hypot(car.x - here[0], car.z - here[1]) < 2 && P.book.money === balance && !P.treat, 'moved, spent money or kept old offer');
+  Object.assign(car, { x: c.x, z: c.z, speed: 3, bump: 0 }); step(2);
+  check(P.now.is === 'fetch' && $('pads').classList.contains('stop') && /stop/i.test($('help').textContent), 'no arrival cue');
+  car.speed = 0; step(40); m.offer();
+  check(P.now.is === 'ride' && !$('pads').classList.contains('stop') && button.hidden && !P.now.helped, 'boarding or by-heart rules changed');
+  drop(); step(400); m.offer(); check(!button.hidden, 'no next fare');
+  const next = P.hails;
+  Object.assign(car, { x: next.x, z: next.z, speed: 0 }); step(40); m.offer();
+  check(button.hidden && !P.on && m.deal?.text === 'Give a ride', 'double offer at curb');
+  P.go({ id: dish, taste: true }); m.offer();
+  const way = m.goal; button.click();
+  check(button.hidden && way === m.goal && !P.on, 'interrupted errand');
+  return { bad };
+}
+
+export async function afterMerienda() {
+  const bad = [];
+  $('door-street').click(); passenger(); drop(); m.offer(); m.act();
+  const s = m.shops.door(dish);
+  place(s.x + Math.sin(s.h) * 4, s.z - Math.cos(s.h) * 4, s.h + Math.PI / 2);
+  m.offer(); m.act(); m.offer();
+  if (!car.foot || !$('find-passenger').hidden) bad.push('interrupted eating');
+  await pause(5700);
+  if ($('find-passenger').hidden || !car.foot || m.goal) bad.push('no choice after merienda');
+  $('find-passenger').click();
+  if (car.foot || !P.now?.led || !m.way || m.goal?.name !== 'Passenger') bad.push('not guided back in tricycle');
+  return { bad };
+}
+
+export function easyPickup() {
+  const bad = [];
+  $('door-street').click(); passenger(); drop(); step(400); m.offer();
+  $('find-passenger').click();
+  for (let i = 0; i < 15; i++) m.offer();
+  if (m.deal?.text !== 'Drive for me' || m.ferry) return { bad: ['no optional driver at pickup'] };
+  m.act();
+  if (!m.ferry || m.deal) bad.push('driver did not take over');
+  passenger();
+  if (!m.ferry || P.now.is !== 'ride' || !P.now.helped) bad.push('assisted boarding');
+  drop(); step(400); m.offer();
+  if (m.ferry || P.tally()[0] || $('find-passenger').hidden) bad.push('assistance or invitation after fare');
+  return { bad };
+}
