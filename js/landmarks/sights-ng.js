@@ -1,28 +1,25 @@
 // Places visitors reported in December 2026: the substation on the Pagbilao road, the Iglesia ni Cristo chapel at Calumpang and San Roque Parish Church at Ilasan.
 // After street views of April to August 2024 and satellite pictures of 2026. What no camera reaches is marked "assumed".
-import { height } from '../world.js';
+import { height, NGCP } from '../world.js';
 import { hex } from '../kit.js';
 import { Q } from '../light.js';
-import { opening, BLOCK, TRIM, WOOD, SHEET, DARK, PAINT, PAVE } from '../masonry.js';
+import { opening, BLOCK, TRIM, WOOD, SHEET, DARK, PAINT, PAVE, LAWN } from '../masonry.js';
 import { sight, local, carpet, lerp, rnd, shade, times, soil, bar, shrub, IRON, WHITE } from './sights-lmtown.js';
 import { say, bars, line, plant, clear, mapOf, mapRing, chapel } from './sights-k3.js';
 
 const { sin, cos, PI, min, max, abs, round } = Math, front = (m, p, q, fn) => m.along(local(m, ...p), local(m, ...q), fn), STEEL = hex('#8f9698');
 
 // ==================== NGCP substation: 560 m of stained hollow-block wall with pillars and barbed wire; the big yard behind it, two small ones, pylons
-const WALL = [
-  [[1201, 319.7], [1212.1, 328.7], [1230, 343.3], [1243.8, 353.9], [1257.5, 364.4], [1271.3, 373.5], [1285.3, 382.7]], [[1285.3, 382.7], [1295.9, 388.6], [1311.5, 397.4], [1327.1, 406.3], [1342.9, 415.2], [1358.5, 424.1], [1374, 432.9]],
-  [[1374, 432.9], [1385.4, 438.4], [1396.7, 444.1], [1411.6, 450.1], [1424.8, 455.5], [1442.6, 462.1], [1460.5, 468.8], [1478.2, 475.4], [1485.2, 477.5]], [[1493.6, 480.3], [1498.6, 482], [1519.7, 488.9], [1540.9, 495.7], [1562.5, 502.7], [1581, 510.3]],
-  [[1581, 510.3], [1599.6, 518], [1615.5, 526], [1631.3, 533.7], [1647.1, 541.5], [1663.8, 550.1]], [[1663.8, 550.1], [1680.4, 558.7], [1697.1, 567.4], [1713.7, 576.1], [1722.9, 581.1]], [[1729, 584.6], [1744.5, 593.6]],
-], GREEN = hex('#3f7a52');
-const wallOf = P => function* (m) {
-  for (let s = 0; s + 1 < P.length; s++) { front(m, P[s], P[s + 1], l => { const n = max(1, round(l / 3.1)), w = l / n; m.age = .6; for (let i = 0; i < n; i++) { const a = i * w, y = min(soil(m, a, 0), soil(m, a + w, 0)), c = shade(hex('#a8a79f'), .9 + .16 * rnd(i + s * 7 + P[0][0]));
-    m.box(a, a + w, y - .9, y + 2.35, -.08, .08, c, BLOCK, .8, 'fbt'); m.box(a - .15, a + .15, y - .9, y + 2.5, -.15, .15, shade(c, 1.05), TRIM, .75, 'fblrt'); if (m.lo) continue; bar(m, [a, y + 2.4, 0], [a, y + 3, .28], .05, STEEL); for (const t of [.3, .65, 1]) bar(m, [a, y + 2.4 + .6 * t, .28 * t], [a + w, y + 2.4 + .6 * t, .28 * t], .015, STEEL); } }); yield; }
+const WALL = NGCP.flatMap(P => { const g = []; for (let i = 0; i + 1 < P.length; i += 6) g.push(P.slice(i, i + 7)); return g; }), GREEN = hex('#2f5741');
+const BANK = .6, wallOf = P => function* (m) {
+  for (let s = 0; s + 1 < P.length; s++) { front(m, P[s], P[s + 1], l => { const n = max(1, round(l / 3.1)), w = l / n; m.age = .1; for (let i = 0; i < n; i++) { const a = i * w, y = min(soil(m, a, 0), soil(m, a + w, 0)) + BANK, c = shade(hex('#dddcd3'), .9 + .16 * rnd(i + s * 7 + P[0][0]));
+    m.box(a, a + w, y - .9 - BANK, y + 2.35, -.08, .08, c, BLOCK, .35, 'fbt'); m.box(a - .15, a + .15, y - .9 - BANK, y + 2.5, -.15, .15, shade(c, 1.05), TRIM, .75, 'fblrt'); if (l > 8) for (let k = 0; k < 3; k++) { const P = (x, t) => [x, soil(m, x, 3.5 * (1 - t)) + .05 + BANK * t ** .7, 3.5 * (1 - t)]; m.quad(P(a, k / 3), P(a + w, k / 3), P(a + w, (k + 1) / 3), P(a, (k + 1) / 3), hex(k ? '#8a8a55' : '#7f7350'), LAWN, .4); }     // grass bank before the long pieces
+    if (m.lo) continue; if (l > 9) { const q = soil(m, a + w / 2, 3.6); m.box(a, a + w, q - .3, q + .14, 3.5, 3.72, hex('#6b6962'), PAVE, .6, 'fblrt'); } bar(m, [a, y + 2.4, 0], [a, y + 3, .28], .05, STEEL); for (const t of [.3, .65, 1]) bar(m, [a, y + 2.4 + .6 * t, .28 * t], [a + w, y + 2.4 + .6 * t, .28 * t], .015, STEEL); } }); yield; }
 };
-// steel gate on a rail between two posts, pushed half open: the lane behind it stays a lane
+// closed steel gate between two posts
 const gateOf = (a, b) => function* (m) {
-  front(m, a, b, l => { const y = min(soil(m, 0, 0), soil(m, l, 0)); for (const x of [0, l]) m.box(x - .25, x + .25, y - .8, y + 2.9, -.25, .25, hex('#c9c8bf'), PAINT, .5, 'fblrt'); m.box(.25, l * .5, y + .1, y + 2.3, -.32, -.26, GREEN, PAINT, .4, 'fblrt'); m.box(.25, l - .25, y, y + .05, -.31, -.27, STEEL, PAINT, .4, 'fbt'); if (m.lo) return;
-    for (let x = .3; x < l * .5; x += .55) m.box(x, x + .06, y + .1, y + 2.35, -.26, -.23, shade(GREEN, .8), PAINT, .3, 'flr'); for (const [x, w] of [[.22, .9], [.33, .7]]) m.box(l * x, l * x + w, y + 1.1, y + 1.75, -.23, -.21, hex('#e6e4da'), PAINT, .3, 'flrt'); });
+  front(m, a, b, l => { const y = min(soil(m, 0, 0), soil(m, l, 0)); for (const x of [0, l]) m.box(x - .25, x + .25, y - .8, y + 2.9, -.25, .25, hex('#c9c8bf'), PAINT, .5, 'fblrt'); m.box(.25, l - .25, y + .1, y + 2.3, -.32, -.26, GREEN, PAINT, .4, 'fblrt'); m.box(.25, l - .25, y, y + .05, -.31, -.27, STEEL, PAINT, .4, 'fbt'); if (m.lo) return;
+    for (let x = .3; x < l - .3; x += .55) m.box(x, x + .06, y + .1, y + 2.35, -.26, -.23, shade(GREEN, .8), PAINT, .3, 'flr'); for (const [x, w] of [[.45, .9]]) m.box(l * x, l * x + w, y + 1.1, y + 1.75, -.23, -.21, hex('#e6e4da'), PAINT, .3, 'flrt'); });
 };
 // the big yard in its own axes: u along its south edge, v away from the road
 const U = [.887, .462], V = [.487, -.873], Y = (u, v) => [1328 + u * U[0] + v * V[0], 309 + u * U[1] + v * V[1]], YARD = [Y(0, 0), Y(290, 0), Y(290, 228), Y(0, 228)];
@@ -41,9 +38,9 @@ const pylon = (x, z, turn) => function* (m) {                                 //
   for (const [t, w] of [[.72, 5.6], [.81, 6.6], [.9, 5]]) for (const e of [-1, 1]) for (const s of [-.75, .75]) { bar(m, [e * .75, t * H, s], [e * w, t * H + .5, 0], .13, G); bar(m, [e * .75, t * H + 1.6, s], [e * w, t * H + .5, 0], .13, G); } for (const e of [-1, 1]) bar(m, [e * .75, .97 * H, 0], [0, H + 1.5, 0], .14, G); m.out(); yield;
 };
 export function ngcp() {
-  clear(YARD.flat(), ...WALL.flatMap(P => P.slice(1).map((q, i) => { const [a, b] = [P[i], q], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = (b[1] - a[1]) / l * 1.1, v = (b[0] - a[0]) / l * 1.1; return [a[0] + u, a[1] - v, b[0] + u, b[1] - v, b[0] - u, b[1] + v, a[0] - u, a[1] + v]; }))); const g = [], at = (x, z) => [x, height(x, z), z, 0];
+  clear(YARD.flat(), ...WALL.flatMap(P => P.slice(1).map((q, i) => { const [a, b] = [P[i], q], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = (b[1] - a[1]) / l * 1.1, v = (b[0] - a[0]) / l * 1.1; return [a[0] + u, a[1] - v, b[0] + u, b[1] - v, b[0] - u, b[1] + v, a[0] - u, a[1] + v]; }))); const g = [], at = (x, z) => [x, height(x, z), z, 0]; plant(...times(5, i => [1467 + i * 2.3, 468.6 + i * .5, 17, 1]), ...times(4, i => [1732 + i * 2.2, 585.4 + i * 1.2, 17, .9]));
   for (const [i, P] of WALL.entries()) { const [x, z] = P[P.length >> 1]; g.push(sight('ngcp wall ' + i, at(x, z), [wallOf(P)])); }
-  g.push(sight('ngcp gate', at(1489.4, 478.9), [gateOf([1485.4, 477.6], [1493.4, 480.2])]), sight('ngcp gate 2', at(1726, 583), [gateOf([1723.1, 581.2], [1728.8, 584.5])]));
+  g.push(sight('ngcp gate', at(1489, 471), [gateOf([1485.1, 469.6], [1492.9, 472.4])]), sight('ngcp gate 2', at(1725.2, 574), [gateOf([1722.5, 573], [1727.9, 575])]));
   g.push(sight('ngcp yard', at(...Y(145, 114)), [ground, portals([[Y(8, 14), Y(176, 14)], ...[44, 80, 104, 128, 164, 188, 212].map(v => [Y(8, v), Y(280, v)])], 14, 24)]), sight('ngcp small yards', at(1610, 480), [portals([[[1540, 466], [1584, 486]], [[1535, 475], [1579, 495]], [[1646, 455], [1690, 477]], [[1642, 464], [1686, 486]]], 6.5, 11)]));
   for (const [x, z, a] of [[1387, 141, .4], [1339.6, 179, .4], [1301, 255.5, .4], [1710, 370, .9]]) g.push(sight('ngcp pylon', at(x, z), [pylon(x, z, a)])); return g;
 }

@@ -1,5 +1,6 @@
 // Light things in front of shops and houses that tumble when the player's vehicle touches them: chairs, water jugs, crates, pots, bins, baskets, boards, cones.
 // Their places come from the map alone. All of them are one drawing: every corner knows whose it is and the shader moves it.
+import { NOSHED } from './verge.js';
 import * as THREE from 'three';
 import { W, hash, wall, surface, clamp, smooth } from './world.js';
 import { lit, Q } from './light.js';
@@ -57,7 +58,7 @@ export function makeProps() {
 function plan(i, j) {
   const out = [], S = W.seg, B = W.segB, x0 = i * C, z0 = j * C, c = B.cell(x0 + C / 2, z0 + C / 2); if (c < 0) return out; const seen = new Set();
   for (let q = B.start[c]; q < B.start[c + 1]; q++) {
-    const s = B.items[q], o = W.ways[S.way[s]]; if (seen.has(s) || o.bridge || o.c > 6) continue; seen.add(s); const L = S.len[s], dx = (S.bx[s] - S.ax[s]) / L, dz = (S.bz[s] - S.az[s]) / L;
+    const s = B.items[q], o = W.ways[S.way[s]]; if (seen.has(s) || o.bridge || o.c > 6 || NOSHED.has(o.id)) continue; seen.add(s); const L = S.len[s], dx = (S.bx[s] - S.ax[s]) / L, dz = (S.bz[s] - S.az[s]) / L;
     for (let k = Math.ceil(S.s[s] / 1.3); k * 1.3 < S.s[s] + L; k++) for (const e of [-1, 1]) {
       const h = o.id * 9176 + k * 2 + (e + 1) / 2, group = hash(o.id * 31 + e, Math.floor(k / 5)); if (hash(h, 71) > (group < .42 ? .62 : .06)) continue; const t = k * 1.3 - S.s[s], x = S.ax[s] + dx * t - dz * e * (o.hw + 1.3), z = S.az[s] + dz * t + dx * e * (o.hw + 1.3); if (x < x0 || z < z0 || x >= x0 + C || z >= z0 + C) continue;
       const w = wall(x, z); if (w.d > 4 || w.d < -.5) continue; const kin = LIST[Math.floor(hash(o.id + 7 * e, Math.floor(k / 5) + 40 + (hash(h, 72) < .35 ? k : 0)) * 40) % 23 % 8], gap = kin.r + .06 + .25 * hash(h, 73), X = x - w.nx * (w.d - gap), Z = z - w.nz * (w.d - gap), g = surface(X, Z);
