@@ -166,7 +166,7 @@ function tick(now) {
   const driving = mode === 'drive'; padKeys(); if (!driving && !flight && awake <= 0) { controls.update(); if (awake <= 0) return; } awake--; frame++;
   let d, fx, fz;
   if (driving && halt) { fx = car.x; fz = car.z; d = 60; } else if (driving) {        // a menu or the large map is open: everything waits
-    car.horn = car.foot ? 0 : horn || pad.horn || input.horn || 0; car.bump = Math.max(car.bump, updateTraffic(dt, car, wanted(car, LITE, busy()))); if (car.foot) stroll(dt); else { chauffeur(); drive(dt); } pasada.step(dt); shops.step(dt, car.x, car.z, placePeople); updatePeople(dt, car, AIR.uNight.value, Math.round((LITE ? 18 : 60) * WORK[perf.work])); car.foot ? trail(camera, dt) : follow(camera, dt); hear(dt); fx = car.x; fz = car.z; d = 60;
+    car.horn = car.foot ? 0 : horn || pad.horn || input.horn || 0; car.bump = Math.max(car.bump, updateTraffic(dt, car, wanted(car, LITE, busy()))); if (car.foot) stroll(dt); else { chauffeur(); drive(dt); } pasada.step(dt); noteVisit(dt); shops.step(dt, car.x, car.z, placePeople); updatePeople(dt, car, AIR.uNight.value, Math.round((LITE ? 18 : 60) * WORK[perf.work])); car.foot ? trail(camera, dt) : follow(camera, dt); hear(dt); fx = car.x; fz = car.z; d = 60;
     if (blend) { blend.t = Math.min(1, blend.t + dt / 1.8); const e = 1 - (1 - blend.t) ** 4 * (1 + 4 * blend.t), p = camera.position.clone(); camera.position.lerpVectors(blend.p, p, e).y = Math.max(blend.p.y + (p.y - blend.p.y) * e ** 3, p.y); camera.lookAt(V.lerpVectors(blend.look, view.look, e)); { const to = camera.fov; camera.fov = blend.fov + (to - blend.fov) * e; offset(1 - e); camera.fov = to; } if (blend.t > .55 && U.uMap.value) { U.uMap.value = 0; updatePaint(car.x, car.z, true); } if (blend.t === 1) { blend = null; slid.fill(0); } }      // over the roofs first, then down to the street
   } else { d = mapStep(dt); fx = controls.target.x; fz = controls.target.z; if (!U.uMap.value && !(flight?.low && flight.t < .3)) { U.uMap.value = 1; updatePaint(fx, fz, true); } }
   if (!driving || !halt) showLine(driving && !held && !document.body.classList.contains('clean') ? way : null, dt, pasada.now?.is !== 'ride', !!goal?.dark);      // a passenger says where to stop
@@ -438,6 +438,34 @@ function hud(now) {
 const ARROW = { on: 'M12 21V4M6 10l6-6 6 6', turn: 'M7 21v-8a4 4 0 0 1 4-4h8M14 4l5 5-5 5', back: 'M7 21V9.5a5 5 0 0 1 10 0V17M12.5 12.5L17 17l4.5-4.5', end: 'M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 10h.01', ok: 'M4 12.5l5.5 5.5L20 7' };
 // its name in place of the street's when one comes to a landmark
 let met = null, metTill = 0, errand = null; const meet = (p, now) => { met = p; metTill = now + 6000; };
+// Only a deliberate pause counts. The Simbahan's curb is just 19 m from the Patyo.
+let visitPoints, lastDrop, sampling = 0, lingering = 0, nearby = null;
+function noteVisit(dt) {
+  const trip = pasada.now;
+  if (trip?.is === 'paid') lastDrop = trip;
+  if (pasada.on || Math.abs(car.speed) >= .6 || held || blend) { sampling = lingering = 0; nearby = null; return; }
+  if ((sampling += dt) < .2) return;
+  const elapsed = sampling; sampling = 0;
+  if (lastDrop) {
+    if (Math.hypot(car.x - lastDrop.x, car.z - lastDrop.z) < 8) return;
+    lastDrop = null;
+  }
+  visitPoints ||= PLACES.filter(p => p.id === 'basilica' || p.id === 'glorietta').map(p => {
+    const [x, z] = at(...p.at);
+    return { id: p.id, x, z, curb: stop(x, z, p) };
+  });
+  let best = null, distance = car.foot ? 12 : 15;
+  for (const p of visitPoints) {
+    const dest = car.foot ? p : p.curb;
+    if (!dest) continue;
+    const d = Math.hypot(car.x - dest.x, car.z - dest.z);
+    if (d <= distance) { best = p; distance = d; }
+  }
+  if (nearby !== best) { nearby = best; lingering = 0; }
+  if (!best || lingering >= 1.5) return;
+  lingering += elapsed;
+  if (lingering >= 1.5) pasada.visit(best.id);
+}
 function greet(now) {
   if (frame % 5 || there || car.travelled < 15) return; let best = null, least = 1; for (const p of PLACES) { const [x, z] = at(...p.at), d = Math.hypot(x - car.x, z - car.z) / clamp(p.d * .45, 26, 75); if (d < least) { least = d; best = p; } }
   if (best && best !== met) meet(best, now);

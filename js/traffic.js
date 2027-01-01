@@ -64,6 +64,8 @@ function spawn(car, first) {                                // more of them in t
     let l = null, s = 0, best = 1e9; for (const m of byWay.get(h.way.id) || []) for (let i = 1; i < m.s.length; i++) { const x = m.p[i * 3 - 3], z = m.p[i * 3 - 2], u = m.p[i * 3] - x, w = m.p[i * 3 + 1] - z, t = clamp(((h.x - x) * u + (h.z - z) * w) / (u * u + w * w || 1), 0, 1), d = Math.hypot(h.x - x - u * t, h.z - z - w * t) + R() * .5; if (d < best) { best = d; l = m; s = m.s[i - 1] + (m.s[i] - m.s[i - 1]) * t; } }
     if (!l || s < 7 || l.L - s < (l.end === undefined ? 12 : 30) || PINCH[l.o.id] || agents.some(q => Math.hypot(q.x - h.x, q.z - h.z) < (q.l === l ? 14 : 9)) || Math.hypot(h.x - car.x, h.z - car.z) < 40 || car.left && Math.hypot(h.x - car.left.x, h.z - car.left.z) < 14) continue;
     let k = kind(); if (l.room < k.len * .8 || (l.o.hw < 2 || !l.next.length) && k.len > 5) k = KINDS[0]; if (l.room < k.len * .8) continue; const [X, Z, dx, dz] = on(l, s, l.off, []), y = surface(X, Z), g = { l, s, was: null, v: Math.min(l.v0 * .6, 5), nx: choose(l, k.len), kind: k, len: k.len, pace: k.pace * (.85 + .3 * R()), wait: 0, honk: 0, hold: null, t: 0, look: R(), x: X, z: Z, h: Math.atan2(dx, -dz), x0: X, z0: Z, h0: Math.atan2(dx, -dz), y, y0: y, y1: y, pitch: 0, p0: 0, p1: 0, px: 0, pz: 0, spin: 0, stun: 0, pass: 0, out: 0 };
+    // A sheet can pause play before the first simulation step.
+    g.sx = g.x; g.sz = g.z; g.sh = g.h;
     l.cars.push(g); agents.push(g); return true;
   }
   return false;
