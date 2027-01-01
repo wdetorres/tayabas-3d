@@ -41,7 +41,7 @@ function corner(least, reach, ahead, bends = 99) {
 const HURT = .42;                                         // a hit at about 14 km/h; a light touch is not worth a word
 export function setupPasada(g) {
   const { $ } = g, el = $('fare'); let now = null, recent = [], away = null;      // now: { is: 'fetch' | 'ride' | 'paid', ... }
-  let left = 0; const hush = () => { el.hidden = true; el.classList.remove('paid'); }, say = (words, s, note = '') => { hush(); $('fare-say').textContent = words; $('fare-note').textContent = note; $('fare-heart').textContent = $('fare-tip').textContent = ''; el.hidden = false; left = s; };      // one line, and for how many seconds
+  let left = 0; const hush = () => { left = 0; el.hidden = true; el.classList.remove('paid'); }, say = (words, s, note = '') => { hush(); $('fare-say').textContent = words; $('fare-note').textContent = note; $('fare-heart').textContent = $('fare-tip').textContent = ''; el.hidden = false; left = s; };      // one line, and for how many seconds
   // the money stays on the screen with the one thing it is saved for, and a bar that fills
   const has = id => id === 'paint' ? book.paints.some(i => i && i < PAINTS.length - 1) : id.startsWith('paint:') ? book.paints.includes(+id.slice(6)) : PARTS.some(p => p[0] === id) ? book.parts.includes(id) : !!book.tried[id];
   function wish() { const id = book.want && !has(book.want) ? book.want : LADDER.find(id => !has(id)); if (!id) return null; const part = PARTS.find(p => p[0] === id), taste = TASTES.find(t => t[0] === id), paint = PAINTS[id.split(':')[1]], [name, price] = part ? part.slice(1) : taste || (paint ? [`${paint[0]} paint`, paint[2]] : ['New paint', PAINTS[1][2]]); return { id, paint: paint ? +id.slice(6) : 0, name, price, taste: !!taste, part: !!part, ready: book.money >= price }; }
@@ -76,9 +76,10 @@ export function setupPasada(g) {
   const astray = dt => { if ((now.check = (now.check || 0) - dt) > 0) return false; now.check = 1; const w = findWay(car.x, car.z, now.s.x, now.s.z); return !w || w.L > now.best + 100; };       // not when one only has to turn round
   const hint = () => { if (now?.is !== 'ride') return; now.helped = true; now.dark = false; g.dark(false); };
   function pay() {
+    const before = afternoon(book).done.length;
     const { p, L, hits, rough } = now, heart = !!now.dark && !now.helped, first = heart && !book.known[p.id], smooth = clamp(1 - hits * .25 - rough * .2, 0, 1), f = fare(L), t = tipFor(smooth) + (heart ? 20 : 0) + MORE * book.parts.length, bonus = meriendaBonus(book.rides, f + t, TASTES[0][1]); g.stopDriver(); rider(null); if (heart) book.known[p.id] = 1; if (!lesson) book.lost = heart ? 0 : book.lost + 1; g.lead(null); book.stamps[p.id] = (book.stamps[p.id] || 0) + 1; book.rides++; book.money += f + t + bonus; keep();
     const s = Math.sin(car.h), c = -Math.cos(car.h); for (const e of [1.9, -1.9]) { const x = car.x - c * e, z = car.z + s * e; if (wall(x, z).d < .4) continue; const [a, b] = at(...p.at); off(); away = placePeople([{ x, z, h: Math.atan2(a - x, z - b), look: now.look, voice: voiceOf(now.look) }]); break; }      // gets out and looks at the place
-    const bye = tell(now.who, 'bye', smooth === 1 && 'bye:good'); now = { is: 'paid', x: car.x, z: car.z, first: lesson }; lesson = false; g.press(''); g.tip('', 0); coin(); treat = wish()?.ready ? { x: car.x, z: car.z, t: 15 } : null; g.face(...at(...p.at)); const [have, all] = tally(), done = first && have === all; if (done && !book.paints.includes(PAINTS.length - 1)) { book.paints.push(PAINTS.length - 1); keep(); } say(bye, done ? 10 : 6, `+₱${f + t + bonus}`); $('fare-tip').textContent = hits || rough > 1 ? t ? `₱${t} of it is a tip. A smooth ride brings more` : 'No tip for a rough ride' : `₱${t} of it is a tip for the smooth ride`; if (bonus) $('fare-tip').textContent += ` · ₱${bonus} merienda bonus`; $('fare-heart').textContent = done ? `You know all ${all} by heart. Gold paint is yours.` : first ? `${p.short} by heart, ${have} of ${all}` : ''; el.classList.add('paid');
+    const bye = tell(now.who, 'bye', smooth === 1 && 'bye:good'); now = { is: 'paid', x: car.x, z: car.z, first: lesson && afternoon(book).done.length === before }; lesson = false; g.press(''); g.tip('', 0); coin(); treat = wish()?.ready ? { x: car.x, z: car.z, t: 15 } : null; g.face(...at(...p.at)); const [have, all] = tally(), done = first && have === all; if (done && !book.paints.includes(PAINTS.length - 1)) { book.paints.push(PAINTS.length - 1); keep(); } say(bye, done ? 10 : 6, `+₱${f + t + bonus}`); $('fare-tip').textContent = hits || rough > 1 ? t ? `₱${t} of it is a tip. A smooth ride brings more` : 'No tip for a rough ride' : `₱${t} of it is a tip for the smooth ride`; if (bonus) $('fare-tip').textContent += ` · ₱${bonus} merienda bonus`; $('fare-heart').textContent = done ? `You know all ${all} by heart. Gold paint is yours.` : first ? `${p.short} by heart, ${have} of ${all}` : ''; el.classList.add('paid');
   }
   const spend = n => { if (book.money < n) return false; book.money -= n; keep(); return true; };
   function step(dt) {                                        // once per frame while driving
@@ -104,11 +105,42 @@ export function setupPasada(g) {
   const busy = () => !!now && (now.is !== 'fetch' || now.led);       // somebody rides or is being fetched; not when people only wait around
   // the places as small pictures, the visited ones first; data/visited.jpg holds them in the order of targets(), see tools/placepics.js
   const tally = () => { const all = stops(); return [all.filter(p => book.known[p.id]).length, all.length]; };       // by heart, of all
+  const tile = (i, n) => `${i % 6 * 20}% ${Math.floor(i / 6) * 100 / (Math.ceil(n / 6) - 1)}%`;
   function pictures(to) {
     const on = targets(), all = stops().map(p => ({ p, i: on.indexOf(p), got: !!book.stamps[p.id] + !!book.known[p.id] })); all.sort((a, b) => b.got - a.got || a.i - b.i);
-    to.replaceChildren(...all.map(({ p, i, got }) => { const e = document.createElement('li'), t = Object.assign(document.createElement('button'), { type: 'button', onclick: () => { g.closeAll(); g.place(p); } }), b = document.createElement('i'); b.className = got ? got > 1 ? 'got heart' : 'got' : ''; b.style.backgroundPosition = `${i % 6 * 20}% ${Math.floor(i / 6) * 100 / (Math.ceil(on.length / 6) - 1)}%`; t.append(b, p.short, Object.assign(document.createElement('span'), { className: 'heard', textContent: got > 1 ? ', by heart' : got ? ', visited' : ', not yet' })); e.append(t); return e; }));
+    to.replaceChildren(...all.map(({ p, i, got }) => { const e = document.createElement('li'), t = Object.assign(document.createElement('button'), { type: 'button', onclick: () => { g.closeAll(); g.place(p); } }), b = document.createElement('i'); b.className = got ? got > 1 ? 'got heart' : 'got' : ''; b.style.backgroundPosition = tile(i, on.length); t.append(b, p.short, Object.assign(document.createElement('span'), { className: 'heard', textContent: got > 1 ? ', by heart' : got ? ', visited' : ', not yet' })); e.append(t); return e; }));
+  }
+  function outing() {
+    const { done, total, next } = afternoon(book), button = $('outing-next');
+    $('outing-count').textContent = `${done.length}/${total}`;
+    const places = targets();
+    for (const row of $('outing').querySelectorAll('li')) {
+      const id = row.dataset.stop, tick = row.querySelector('b'), got = done.includes(id);
+      const i = places.findIndex(p => p.id === id);
+      if (i !== -1) row.querySelector('i').style.backgroundPosition = tile(i, places.length);
+      tick.textContent = got ? '✓' : '';
+      tick.setAttribute('role', 'img');
+      tick.setAttribute('aria-label', got ? 'Done' : 'Still to do');
+      row.classList.toggle('done', got);
+    }
+    const suggest = next && !busy() && g.canSuggest();
+    button.textContent = suggest ? 'Show me' : 'Resume';
+    const item = $('outing').querySelector(`[data-stop="${next}"] span`);
+    button.ariaLabel = suggest ? `Show me · ${item.firstChild.textContent}` : 'Resume';
+    button.className = suggest ? 'go' : '';
+    button.onclick = () => {
+      g.closeAll();
+      if (!suggest || busy() || !g.canSuggest()) return;
+      if (next === 'habhab') {
+        const [id, price] = TASTES[0];
+        return book.money < price ? food() : go({ id, taste: true });
+      }
+      const p = places.find(p => p.id === next), [x, z] = at(...p.at);
+      g.suggest({ x, z, look: p, name: next === 'basilica' ? 'Simbahan' : 'Patyo' });
+    };
   }
   function open() {
+    outing();
     g.closeAll(); const [have, all] = tally(); $('book-sum').textContent = have === all ? `All ${all} by heart` : `${have} of ${all} by heart`; $('book-how').hidden = have === all; pictures($('book-list'));
     const on = busy(); $('book-go').textContent = now?.is === 'ride' ? 'End this ride' : on ? 'End Pasada' : 'Start Pasada'; $('book-go').className = on ? '' : 'go'; $('book-go').onclick = () => { g.closeAll(); on ? quit() : start(); }; g.show('book');
   }

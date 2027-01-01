@@ -342,13 +342,14 @@ function stage(dt) {
   camera.fov = s.f + (clamp(2 * Math.atan(Math.max(1.12 / h, 1.4 / (w * camera.aspect)) / D) * 180 / Math.PI, 18, 78) - s.f) * e; camera.near = .25; camera.setViewOffset(innerWidth, innerHeight, wide ? -r.right / 2 * e : 0, wide ? 0 : (innerHeight - r.top) / 2 * e, innerWidth, innerHeight);
 }
 function show(id) {                                         // the browser keeps the focus inside, closes on Escape and gives the focus back
-  if ($(id).open) return; if (id === 'keys') for (const s of $('keys').querySelectorAll('section')) s.classList.toggle('first', s.dataset.for === (mode === 'map' ? 'map' : by)); if (id === 'menu') { choices(); $('menu-other').textContent = mode === 'drive' ? 'Map' : 'Street'; $('mount').hidden = mode !== 'drive' || !car.foot && pasada.now?.is === 'ride'; $('mount').textContent = car.foot ? `Back to the ${car.ride}` : 'Walk'; $('pasada-open').firstElementChild.textContent = pasada.now?.is === 'ride' ? 'End this ride' : pasada.on ? 'End Pasada' : 'Pasada'; $('pasada-now').textContent = pasada.on ? '' : pasada.book.rides ? `₱${pasada.book.money}` : 'Carry passengers'; $('ferry').hidden = mode !== 'drive' || !goal; $('way-end').hidden = $('ferry').hidden || pasada.on; }
+  if ($(id).open) return; dismissNotice(); if (id === 'keys') for (const s of $('keys').querySelectorAll('section')) s.classList.toggle('first', s.dataset.for === (mode === 'map' ? 'map' : by)); if (id === 'menu') { choices(); $('menu-other').textContent = mode === 'drive' ? 'Map' : 'Street'; $('mount').hidden = mode !== 'drive' || !car.foot && pasada.now?.is === 'ride'; $('mount').textContent = car.foot ? `Back to the ${car.ride}` : 'Walk'; $('pasada-open').firstElementChild.textContent = pasada.now?.is === 'ride' ? 'End this ride' : pasada.on ? 'End Pasada' : 'Pasada'; $('pasada-now').textContent = pasada.on ? '' : pasada.book.rides ? `₱${pasada.book.money}` : 'Carry passengers'; $('ferry').hidden = mode !== 'drive' || !goal; $('way-end').hidden = $('ferry').hidden || pasada.on; }
   if (!halt++ && mode === 'drive') { unlook(); horn = 0; for (const k in input) input[k] = 0; stopSound(); } $(id).showModal(); $(id).scrollTop = 0; wake();
 }
 const closeAll = () => { for (const d of [...document.querySelectorAll('dialog[open]')].reverse()) d.close(); };
 function windows() {
   for (const d of document.querySelectorAll('dialog')) { d.addEventListener('close', () => { if (!--halt && mode === 'drive') startSound(); wake(); }); d.addEventListener('click', e => { const r = d.getBoundingClientRect(); if (e.target.closest('.shut') || e.target === d && e.detail && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close(); }); }
   const opens = (list, f) => { for (const b of list) b.onclick = e => { if (mode === 'drive' && !halt && e.detail) canvas.focus({ preventScroll: true }); f(); }; };       // after a click the keys go back to the vehicle, not to the button
+  opens([$('outing-note')], () => pasada.open());
   opens([$('menu-open')], () => show('menu')); opens([$('pasada-open')], () => { closeAll(); pasada.on ? pasada.quit() : pasada.start(); }); opens([$('book-open')], () => pasada.open()); opens([$('mine-open')], () => pasada.mine()); opens([$('food-open')], () => pasada.food()); opens([$('money')], () => pasada.purseOpen()); for (const at of ['mine', 'food', 'book']) { const n = document.createElement('nav'); n.className = 'tabs'; n.ariaLabel = 'What money is for'; n.append(...[['mine', 'Tricycle', () => pasada.mine()], ['food', 'Food', () => pasada.food()], ['book', 'Places', () => pasada.open()]].map(([id, textContent, run]) => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent, onclick: () => id === at || run() }); if (id === at) b.setAttribute('aria-current', 'page'); return b; })); $(at).prepend(n); } $('mine').addEventListener('close', () => { if ($('mine').open) return; pasada.dressed(); unstage(); if (before) takeRide(before); before = null; }); opens([$('settings-open')], () => { closeAll(); show('settings'); }); opens([$('menu-other')], () => { closeAll(); mode === 'drive' ? leaveDrive() : toStreet(); }); opens([$('keys-open')], () => { closeAll(); show('keys'); }); opens([$('about-open')], () => { closeAll(); show('about'); }); $('about-close').onclick = () => $('about').close(); const wrong = setupReport(snapshot, show); if (wrong) { opens([$('wrong'), $('menu-wrong')], () => { closeAll(); wrong(); }); opens([$('card-wrong')], () => { closeAll(); wrong(true); }); }
   const full = $('full'); full.hidden = !document.fullscreenEnabled; full.onclick = () => { closeAll(); (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); }; document.addEventListener('fullscreenchange', () => { full.lastElementChild.textContent = document.fullscreenElement ? 'Small screen' : 'Full screen'; });
   addEventListener('pointerdown', e => { by = e.pointerType === 'touch' ? 'touch' : by === 'touch' ? 'keys' : by; }, true); addEventListener('keydown', e => { if (!/INPUT|TEXTAREA/.test(e.target.tagName)) by = 'keys'; }, true); addEventListener('gamepadconnected', () => { by = 'pad'; });
@@ -380,7 +381,7 @@ function startDrive(x, z, look, want) {
   fillTraffic(car, wanted(car, LITE, busy())); updatePaint(car.x, car.z, true); $('map-ui').hidden = true; $('drive-ui').hidden = false; tipTill = 0; startSound(); resize(); canvas.focus({ preventScroll: true }); met = null; metTill = 0; if (look?.group) meet(look, performance.now() + 1000);
 }
 function leaveDrive() {                                     // up over the vehicle, which waits there; so does the way it was on
-  if (mode !== 'drive') return; pasada.hint(); closeAll(); driver = ferry; ride(false); unlook(); mode = 'map'; stopSound(); clearTraffic(); horn = 0; for (const k in input) input[k] = 0; frameView(); controls.enabled = true; car.body.visible = false; blend = null; $('drive-ui').hidden = true; $('map-ui').hidden = false; layer(); me = mark('l-place', 'You are here', car.x, car.z, 3, -1.5, toStreet); me.me = true; me.el.classList.add('me'); trace(); if (calm.matches) camera.fov = 45; controls.target.copy(view.look); flyTo({ x: car.x, z: car.z, d: 300, el: 38 * deg }, 2600, { low: true }); if (!flight) { U.uMap.value = 1; updatePaint(car.x, car.z, true); } canvas.focus({ preventScroll: true });
+  if (mode !== 'drive') return; dismissNotice(); pasada.hint(); closeAll(); driver = ferry; ride(false); unlook(); mode = 'map'; stopSound(); clearTraffic(); horn = 0; for (const k in input) input[k] = 0; frameView(); controls.enabled = true; car.body.visible = false; blend = null; $('drive-ui').hidden = true; $('map-ui').hidden = false; layer(); me = mark('l-place', 'You are here', car.x, car.z, 3, -1.5, toStreet); me.me = true; me.el.classList.add('me'); trace(); if (calm.matches) camera.fov = 45; controls.target.copy(view.look); flyTo({ x: car.x, z: car.z, d: 300, el: 38 * deg }, 2600, { low: true }); if (!flight) { U.uMap.value = 1; updatePaint(car.x, car.z, true); } canvas.focus({ preventScroll: true });
 }
 let me = null, driver = false; const MAPWORDS = canvas.ariaLabel, layer = () => { document.body.dataset.layer = mode === 'drive' ? 'street' : 'map'; canvas.ariaLabel = mode === 'drive' ? 'Street of Tayabas City. Arrow keys drive, M goes up to the map.' : MAPWORDS; };
 function toStreet(then) {                                       // back to the vehicle when it is on its way or in view, down to the place on the card, or to the street under the middle of the map
@@ -437,6 +438,7 @@ function hud(now) {
   if (car.aid) { tip(car.aid === 1 ? 'Stuck. Backing out.' : 'Back on the road.', 3); car.aid = 0; } if (now - miniAt < 80 || halt) return; miniAt = now; offer();
   if (now > tipTill) { const help = car.foot || by === 'keys' && thumbs.matches ? '' : HELP[by]; if (!taught) note(help); taught ||= car.travelled > 20; $('help').classList.toggle('off', taught || !help);      // the thumb buttons speak for themselves
     $('pads').classList.toggle('new', !taught); }
+  progressNotice(now);
   const r = car.road, id = barangayAt(car.x, car.z); const area = id ? `Barangay ${W.barangays[id - 1].name}` : car.x < W.x0 + 45 || car.x > W.x1 - 45 || car.z < W.z0 + 45 || car.z > W.z1 - 45 ? 'Edge of the map' : 'Outside Tayabas City', road = r && r.d < r.way.hw + 5 && r.way.name; greet(now); const sight = now < metTill && met.short, title = sight || road || area; if (shown.street !== title || shown.where !== area) { text('street', title); text('where', area); $('where').hidden = !!sight || title === area; placeTill = now + 4500; } $('now').classList.toggle('on', now < placeTill); guide(now);
   const cv = $('mini'); if (!cv.clientWidth) return; if (!miniN) { miniR = 60 + .8 * (cv.clientWidth || 150); miniN = Math.round((cv.clientWidth || 150) * Math.min(devicePixelRatio || 1, 2.5)); cv.width = miniN; cv.height = Math.round(miniN * cv.clientHeight / cv.clientWidth); } drawMini(cv.getContext('2d'), miniN, cv.height, car, goal?.dark ? null : way, goal, miniR, pasada.hails);
 }
@@ -460,11 +462,12 @@ function noteVisit(dt) {
     const [x, z] = at(...p.at);
     return { id: p.id, x, z, curb: stop(x, z, p) };
   });
-  let best = null, distance = car.foot ? 12 : 15;
+  let best = null, distance = 15;
   for (const p of visitPoints) {
-    const dest = car.foot ? p : p.curb;
-    if (!dest) continue;
-    const d = Math.hypot(car.x - dest.x, car.z - dest.z);
+    // Walking directions also end at the curb, often well outside a large building.
+    const curb = p.curb ? Math.hypot(car.x - p.curb.x, car.z - p.curb.z) : Infinity;
+    const center = car.foot ? Math.hypot(car.x - p.x, car.z - p.z) : Infinity;
+    const d = Math.min(curb, center <= 12 ? center : Infinity);
     if (d <= distance) { best = p; distance = d; }
   }
   if (nearby !== best) { nearby = best; lingering = 0; }
@@ -482,7 +485,7 @@ function trace() { const w = mode === 'map' && (trial && driven ? trial : way); 
 function lead(to) {                                         // to: { x, z, look, name }, or null for no way; food: it is a stall
   if (to && !to.food) errand = null;
   const old = marks.findIndex(m => m.goal); if (old >= 0) marks.splice(old, 1)[0].el.remove(); goal = way = null; there = lostAt = backAt = 0; $('guide').hidden = true; $('guide').classList.remove('done'); trace(); if (!to) return;
-  const s = stop(to.x, to.z, to.look); goal = { x: to.x, z: to.z, name: to.name, p: to.look, s, quiet: to.quiet, up: to.up, dark: !!to.dark, food: to.food }; if (!seek()) { lead(null); return tip('No street leads there.', 4); }
+  const s = stop(to.x, to.z, to.look); goal = { x: to.x, z: to.z, name: to.name, p: to.look, s, quiet: to.quiet, up: to.up, dark: !!to.dark, food: to.food, outing: to.outing }; if (!seek()) { lead(null); return tip('No street leads there.', 4); }
   const m = mark('l-place', goal.name, goal.x, goal.z, to.up || 12, -1); m.near = !!to.up; m.el.classList.add('goal'); m.goal = true; $('say').textContent = `The way to ${goal.name}: ${span(way.L)}`;
 }
 const seek = (now = performance.now()) => { const t = performance.now(); foundAt = now; lostAt = 0; way = findWay(car.x, car.z, goal.s.x, goal.s.z, car.h); perf.way = performance.now() - t; return way; };
@@ -491,13 +494,48 @@ const face = (x, z) => { const a = Math.atan2(x - car.x, car.z - z); if ([3, 6].
 const fitGuide = () => { const g = $('guide'); g.classList.remove('big'); g.classList.toggle('big', $('guide-text').getBoundingClientRect().right > innerWidth - 4); };
 function guide(now) {
   if (there) { if (now > there) { there = 0; $('guide').hidden = true; $('guide').classList.remove('done'); } return; } if (!way) return; keepUp(way, car.x, car.z); const left = way.L - way.at, sign = (d, flip, far, say) => { if (shown.arrow !== d + flip) { shown.arrow = d + flip; $('guide-arrow').firstElementChild.setAttribute('d', ARROW[d]); $('guide-arrow').style.transform = flip ? 'scaleX(-1)' : ''; } text('guide-far', far); const news = shown['guide-text'] !== say; text('guide-text', say); $('guide').hidden = !!goal?.dark; if (news) fitGuide(); };
-  if (goal.quiet) { if (left < 4 && way.off > 10 && now - foundAt > 1500) seek(now); } else if (left < 15 && way.off < 22) { const { name, p } = goal, was = ferry; lead(null); $('guide').classList.add('done'); meet(p || { short: name }, now); sign('ok', false, 'Arrived', name); there = now + 6000; tipTill = 0; if (was) { ferry = false; parking = true; } if (p) face(...at(...p.at)); $('say').textContent = `You have arrived: ${name}`; return; }
+  // A normal 15 m arrival can leave the driver outside the stall or visit radius.
+  const close = goal.food || goal.outing;
+  if (goal.quiet) { if (left < 4 && way.off > 10 && now - foundAt > 1500) seek(now); } else if (left < (close ? 6 : 15) && way.off < (close ? 10 : 22)) { const { name, p } = goal, was = ferry; lead(null); $('guide').classList.add('done'); meet(p || { short: name }, now); sign('ok', false, 'Arrived', name); there = now + 6000; tipTill = 0; if (was) { ferry = false; parking = true; } if (p) face(...at(...p.at)); $('say').textContent = `You have arrived: ${name}`; return; }
   if (way.off < 30) lostAt = 0; else { lostAt ||= now; if (now - foundAt > 2000 && (now - lostAt > 1200 || way.off > 70)) seek(now); }        // the player took another street: a new way from there
   if (way.off > 30) return sign('on', false, span(way.off), 'Back to the street'); const [, , dx, dz] = point(way, way.at + 5), t = way.turns.find(t => (t.e ?? t.s) > way.at - 3), wrong = dx * Math.sin(car.h) - dz * Math.cos(car.h) < -.5; if (!wrong) backAt = 0; else { backAt ||= now; if (car.speed > 2 && now - backAt > 2500 && now - foundAt > 2500) seek(now); }        // who drives on gets a way that goes on
   const side = dx * Math.cos(car.h) + dz * Math.sin(car.h); if (wrong || Math.abs(side) < .8 || t && t.s - way.at < 9) sideAt = 0; else sideAt ||= now;      // it stands across the street
   if (pasada.now?.near) sign('end', false, '', goal.name); else if (wrong) sign('back', false, '', 'Turn round'); else if (sideAt && now - sideAt > 500) sign('turn', side < 0, '', side < 0 ? 'Left' : 'Right'); else if (t && t.s - way.at < 70) { const u = Math.abs(t.a) > 2.6, side = t.a < 0 ? 'left' : 'right'; if (t.ring && way.at > t.s) sign('turn', false, span(Math.max(0, t.e - way.at)), 'Leave the circle'); else sign(t.ring && Math.abs(t.a) < .6 ? 'on' : u ? 'back' : 'turn', t.a < 0, span(t.s - way.at), t.ring ? 'Round the circle' : u ? 'Turn round' : t.soft ? `Keep ${side}` : t.a < 0 ? 'Left' : 'Right'); } else if (t) sign('on', false, span(t.s - way.at), 'Straight'); else left < 14 ? sign('end', false, '', goal.name) : sign(left < 60 ? 'end' : 'on', false, span(left), 'Straight');
 }
-const pasada = setupPasada({ $, lead, stop, tip, show, closeAll, goal: () => goal || there, face, press: k => { $('pads').classList.toggle('stop', k === 'down'); $('pads').classList.toggle('new', k === 'up'); }, idle: () => performance.now() > tipTill, left: () => goal && way ? way.L - way.at : null, dark: on => { if (goal) goal.dark = on; if (on) $('guide').hidden = true; }, led: () => ferry || parking, stopDriver: () => ride(false), blocked: () => blocked(2) < 4, food: dish => { const go = () => { if (car.foot) mount(); fetchFrom(dish); }; mode === 'drive' ? go() : toStreet(go); }, tricycle: look => { const { ride } = car.left || car; if (mode !== 'drive' || ride === 'tricycle') return; if (look) before = ride; takeRide('tricycle'); }, down: then => mode !== 'drive' && (toStreet(() => requestAnimationFrame(() => requestAnimationFrame(then))), true), ring: () => { before = null; startSound(); coin(); setTimeout(() => (halt || mode !== 'drive') && stopSound(), 700); }, stall: dish => { const s = shops.door(dish); if (!s) return ''; const n = nearestRoad(s.x, s.z, 40, 3)?.way.name, d = Math.hypot(s.x - car.x, s.z - car.z), far = d < 950 ? `${Math.max(10, Math.round(d / 10) * 10)}\u00a0m` : `${(d / 1000).toFixed(1)}\u00a0km`; return mode === 'drive' ? n ? `${n}, ${far}` : far : n || ''; }, street: () => mode === 'drive' && !car.foot, flag: c => { const i = marks.findIndex(m => m.hail); if (i >= 0) marks.splice(i, 1)[0].el.remove(); if (c) { const m = mark('l-place', '', c.X, c.Z, 2.1, -1); m.hail = m.near = true; m.el.classList.add('bare', 'hail'); } }, ahead: () => { if (!car.foot) view.yaw = view.tilt = 0; }, keys: () => by === 'pad' ? ['<kbd>RT</kbd>', '<kbd>LT</kbd>'] : ['<kbd>↑</kbd>', '<kbd>↓</kbd>'], turn: () => { if (!way) return; const [, , dx, dz] = point(way, 3); if (dx * Math.sin(car.h) - dz * Math.cos(car.h) < -.2) place(car.x, car.z, Math.atan2(dx, -dz)); }, begin: () => { if (mode !== 'drive' || Math.hypot(car.x, car.z) > 700) startDrive(...DRIVE_FROM); ride(false); takeRide('tricycle'); canvas.focus({ preventScroll: true }); }, place: p => { leaveDrive(); showPlace(p); } });      // the game with passengers
+const pasada = setupPasada({ $,
+  canSuggest: () => !goal && !errand && !(car.eating > 0),
+  suggest: to => mode === 'drive' ? lead({ ...to, outing: true }) : showPlace(to.look),
+  lead, stop, tip, show, closeAll, goal: () => goal || there, face, press: k => { $('pads').classList.toggle('stop', k === 'down'); $('pads').classList.toggle('new', k === 'up'); }, idle: () => performance.now() > tipTill, left: () => goal && way ? way.L - way.at : null, dark: on => { if (goal) goal.dark = on; if (on) $('guide').hidden = true; }, led: () => ferry || parking, stopDriver: () => ride(false), blocked: () => blocked(2) < 4, food: dish => { const go = () => { if (car.foot) mount(); fetchFrom(dish); }; mode === 'drive' ? go() : toStreet(go); }, tricycle: look => { const { ride } = car.left || car; if (mode !== 'drive' || ride === 'tricycle') return; if (look) before = ride; takeRide('tricycle'); }, down: then => mode !== 'drive' && (toStreet(() => requestAnimationFrame(() => requestAnimationFrame(then))), true), ring: () => { before = null; startSound(); coin(); setTimeout(() => (halt || mode !== 'drive') && stopSound(), 700); }, stall: dish => { const s = shops.door(dish); if (!s) return ''; const n = nearestRoad(s.x, s.z, 40, 3)?.way.name, d = Math.hypot(s.x - car.x, s.z - car.z), far = d < 950 ? `${Math.max(10, Math.round(d / 10) * 10)}\u00a0m` : `${(d / 1000).toFixed(1)}\u00a0km`; return mode === 'drive' ? n ? `${n}, ${far}` : far : n || ''; }, street: () => mode === 'drive' && !car.foot, flag: c => { const i = marks.findIndex(m => m.hail); if (i >= 0) marks.splice(i, 1)[0].el.remove(); if (c) { const m = mark('l-place', '', c.X, c.Z, 2.1, -1); m.hail = m.near = true; m.el.classList.add('bare', 'hail'); } }, ahead: () => { if (!car.foot) view.yaw = view.tilt = 0; }, keys: () => by === 'pad' ? ['<kbd>RT</kbd>', '<kbd>LT</kbd>'] : ['<kbd>↑</kbd>', '<kbd>↓</kbd>'], turn: () => { if (!way) return; const [, , dx, dz] = point(way, 3); if (dx * Math.sin(car.h) - dz * Math.cos(car.h) < -.2) place(car.x, car.z, Math.atan2(dx, -dz)); }, begin: () => { if (mode !== 'drive' || Math.hypot(car.x, car.z) > 700) startDrive(...DRIVE_FROM); ride(false); takeRide('tricycle'); canvas.focus({ preventScroll: true }); }, place: p => { leaveDrive(); showPlace(p); } });      // the game with passengers
+// Compare with this session's last observation. Purchases and visits are saved by their owners.
+let seenStops = pasada.afternoon().done, notice = null;
+const stopNames = { basilica: 'Simbahan', habhab: 'Habhab', glorietta: 'Patyo' };
+function dismissNotice() {
+  notice = null;
+  $('outing-note').hidden = true;
+  seenStops = pasada.afternoon().done;
+}
+function progressNotice(now) {
+  const { done, total, complete } = pasada.afternoon();
+  const added = done.find(id => !seenStops.includes(id));
+  seenStops = done;
+  const button = $('outing-note');
+  if (added) {
+    notice = { until: 0 };
+    button.hidden = true;
+    button.textContent = complete ? 'Afternoon complete · My Tayabas' : `${stopNames[added]} · ${done.length}/${total}`;
+  }
+  if (!notice) return;
+  const waiting = pasada.busy || car.eating > 0 || now < tipTill;
+  if (goal || errand || pasada.on && pasada.now.is !== 'paid' || Math.abs(car.speed) >= .6 ||
+      document.body.classList.contains('clean') || notice.until && (waiting || now > notice.until)) {
+    dismissNotice();
+    return;
+  }
+  if (waiting || pasada.on) return;
+  notice.until ||= now + 5000;
+  button.hidden = false;
+}
+
 const shops = setupShops({ pasada, wear, turnTo });
 // at the door of what one came for the button buys it at once: he gets off, stands before it and eats
 const ate = () => { errand = null; if (goal?.food) lead(null); }, fetchFrom = dish => { errand = shops.door(dish); if (!errand) { ate(); return tip(`No open stall for ${dish.toLowerCase()} here.`, 4); } if (Math.hypot(errand.x - car.x, errand.z - car.z) > 14) lead({ x: errand.x, z: errand.z, name: dish, food: true }); };

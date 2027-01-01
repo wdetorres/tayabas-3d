@@ -179,6 +179,7 @@
   <button id="money" type="button" aria-haspopup="dialog" hidden><strong></strong><span></span><s><u></u></s><i id="money-pic"></i></button>
   <button id="act" type="button" hidden><kbd>F</kbd><i></i><span></span><b></b></button>
   <div id="signs">
+    <button id="outing-note" type="button" aria-live="polite" aria-haspopup="dialog" hidden></button>
     <p id="help" class="off"></p>
     <p id="fare" aria-live="polite" hidden><strong id="fare-say"></strong><span id="fare-note"></span><small id="fare-tip"></small><small id="fare-heart"></small></p>
   </div>
@@ -200,7 +201,7 @@
     <button id="pasada-open" type="button"><span></span><small id="pasada-now"></small></button>
     <button id="mine-open" type="button">My tricycle</button>
     <button id="food-open" type="button">Food</button>
-    <button id="book-open" type="button">Places</button>
+    <button id="book-open" type="button">My Tayabas</button>
     <button id="settings-open" type="button">Settings</button>
   </div>
   <div class="foot"><button id="menu-wrong" type="button" hidden>Something wrong?</button><button id="keys-open" type="button">Help</button><button id="about-open" type="button">About</button></div>
@@ -239,7 +240,16 @@
 </dialog>
 
 <dialog id="book" class="sheet" aria-labelledby="book-title">
-  <h2 id="book-title" class="heard" tabindex="-1" autofocus>Places</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="book-title" class="heard" tabindex="-1" autofocus>My Tayabas</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <section id="outing" aria-labelledby="outing-title">
+    <h3 id="outing-title">An afternoon in Tayabas <span id="outing-count"></span></h3>
+    <ul>
+      <li data-stop="basilica"><i></i><span>Stop by the Simbahan<small>Basilica of St. Michael the Archangel</small></span><b></b></li>
+      <li data-stop="habhab"><i class="pic"></i><span>Have pansit habhab<small>Merienda on a banana leaf</small></span><b></b></li>
+      <li data-stop="glorietta"><i></i><span>Linger at the Patyo<small>Glorietta, by the Simbahan</small></span><b></b></li>
+    </ul>
+    <button id="outing-next" type="button"></button>
+  </section>
   <p class="sum" id="book-sum"></p>
   <p id="book-how" class="soft">Bring somebody there without the yellow line, and the picture gets its colour.</p>
   <ul id="book-list" class="pics"></ul>
