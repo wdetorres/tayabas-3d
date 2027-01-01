@@ -225,7 +225,7 @@ export function updatePeople(dt, car, night, count) {
   if (aboard) sidecar(car); if (self) onFoot(dt, car); show(...order);
 }
 // somebody in the sidecar of the player: rider(look), or rider(null) to let them out
-let aboard = null; export function rider(look) { if (aboard) { free.push(aboard.w); aboard = null; } if (!look) return; if (!free.length && people.list.length) leave(people.list.find(p => !p.post) || people.list[0]); const p = person(car0.x, car0.z, 0, LOOKS.findIndex(l => l.id === look)); if (!p) return; people.list.splice(people.list.indexOf(p), 1); aboard = p; }
+let aboard = null; export function rider(look) { if (aboard) { free.push(aboard.w); aboard = null; } if (!look) return; if (!free.length && people.list.length) leave(people.list.find(p => !p.post) || people.list[0]); const p = person(car0.x, car0.z, 0, LOOKS.findIndex(l => l.id === look)); if (!p) return; people.list.splice(people.list.indexOf(p), 1); p.umb = p.bag = false; p.style.carry = 0; dress(p.w, { ...p.d, has: 0 }); aboard = p; }      // no open umbrella under the roof
 // the player on foot: in the shirt that was bought, always the same person
 let self = null; function walker(car) {
   if (self) { free.push(self.w); self = null; } if (!car.foot) return; if (!free.length && people.list.length) leave(people.list.find(p => !p.post) || people.list[0]); const s0 = seed; seed = 7; const p = person(car.x, car.z, car.h, LOOKS.findIndex(l => l.id === 'cap')); seed = s0; if (!p) return; people.list.splice(people.list.indexOf(p), 1);
@@ -235,8 +235,8 @@ function onFoot(dt, car) {
   const p = self; p.x = car.x; p.z = car.z; p.h = car.h; p.gy = car.y; p.went = 0; p.v = p.pacing = car.speed; p.run = car.speed > 2.6; p.still = car.eating > 0; const leaf = p.still && car.eats === 'Pansit habhab'; p.bag = !!car.bag && !leaf; p.kind = leaf ? 'habhab' : 'eat'; kit(p, leaf ? HAS.leaf : 0); if (car.eating > 0) car.eating -= dt; p.show = clamp(p.show + (car.ghost ? -6 : 6) * dt, 0, 1); pose(p, dt, car, 50); order[0].includes(p.w) || order[0].push(p.w);
 }
 const car0 = { x: 0, z: 0 }; function sidecar(car) {
-  if (car.ride !== 'tricycle') return; const p = aboard, s = Math.sin(car.h), c = Math.cos(car.h), g = people.group.position; idle(p.q, 'sit', clock, p.style);
+  if (car.ride !== 'tricycle') return; const p = aboard, s = Math.sin(car.h), c = Math.cos(car.h), g = people.group.position; idle(p.q, 'sit', clock, p.style, (FLOOR - SEAT[2]) / p.size);
   bend(p.w, p.look, p.q, car.x + c * SEAT[0] - s * SEAT[1] - g.x, car.y + SEAT[2] - g.y, car.z + s * SEAT[0] + c * SEAT[1] - g.z, car.h, p.size, p.girth); order[0].includes(p.w) || order[0].push(p.w);
 }
-const SEAT = [.275, .3, .1];                                   // right, back, up, from the middle of the vehicle
+const SEAT = [.275, .3, .1], FLOOR = .312;                     // right, back, up, from the middle of the vehicle; the floor of the sidecar
 export function redrawPeople() { show(...order); }           // every picture here also lives in memory, so three.js sends it again by itself
