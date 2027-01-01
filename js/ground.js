@@ -118,7 +118,7 @@ function aprons() {
     for (let u = -A; u <= A; u += 1.5) for (let w = -B; w <= B; w += 1.5) W.apron.push(at(u, w));
   }
   for (const i in W.houses) for (const S of W.houses[i]) { const far = +S.x?.find(x => /^paved \d/.test(x))?.slice(6); if (!far) continue;      // a deep forecourt: "paved 21" is concrete 21 m out from the front
-    const [x, z, a, d, t] = W.bld[i].rect, k = +S.at.slice(1), q = t - k * Math.PI / 2, C = Math.cos(q), D = Math.sin(q), A = k % 2 ? d : a, B = k % 2 ? a : d, at = (u, w) => [x + u * C - w * D, z + u * D + w * C], v = pos.length / 3; for (const [u, w] of [[-A, B], [A, B], [-A, B + far], [A, B + far]]) { const p = at(u, w); pos.push(p[0], 1, p[1]); } idx.push(v, v + 1, v + 2, v + 2, v + 1, v + 3);
+    const [x, z, a, d, t] = W.bld[i].rect, k = +(S.at || W.houses[i][0].at || 'f0').slice(1), q = t - k * Math.PI / 2, C = Math.cos(q), D = Math.sin(q), A = k % 2 ? d : a, B = k % 2 ? a : d, at = (u, w) => [x + u * C - w * D, z + u * D + w * C], v = pos.length / 3; for (const [u, w] of [[-A, B], [A, B], [-A, B + far], [A, B + far]]) { const p = at(u, w); pos.push(p[0], 1, p[1]); } idx.push(v, v + 1, v + 2, v + 2, v + 1, v + 3);
     for (let u = -A; u <= A; u += 1.5) for (let w = B + .5; w <= B + far; w += 1.5) (W.bare ??= []).push(at(u, w));
   }
   for (const [x, z, u, w] of [[-1, 0, 46, 10], [39, -52, 5.6, 52], [15, 17.5, 66, 32], [-8, 17, 23, 26], [28.5, -123.9, 18.1, 5.3]]) {                // the forecourts of the mall, the yard of the terminal and the corner of Nadera and Jacinto Street: corner, length and depth along the front of the mall (js/landmarks/sights-primark.js)
