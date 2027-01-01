@@ -1,0 +1,898 @@
+{
+ "23329": {
+  "floors": 1,
+  "lower": {
+   "mat": "block",
+   "color": "#8f8b82"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     2.6
+    ],
+    "m": [
+     "block #8f8b82"
+    ],
+    "t": "#6a6a68",
+    "roof": "shed #8a5a3e 8 .5",
+    "age": 0.6,
+    "w": {
+     "f": [
+      "pane 6 24 1 2 l2; open 46 98 0 2.6 d500 + iron #26262a"
+     ]
+    },
+    "k": "home",
+    "x": [],
+    "y": []
+   }
+  ]
+ },
+ "23375": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#cbc3ae"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     2.9,
+     2.9
+    ],
+    "m": [
+     "plaster #cbc3ae",
+     "plaster #cbc3ae"
+    ],
+    "roof": "shed #7a4a3c 8 .8",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "open 8 60 0 2.4 d150 + iron #3a3a3c; leaf 70 88 0 2.1 #3a3a3c",
+      "open 6 60 .2 2.2 d100; pane 70 92 .8 2.4 l3 + iron #4a4a4c"
+     ]
+    },
+    "t": "#8f8b83",
+    "k": "home",
+    "x": [
+     "balc 2 98 1 #b09a7e d100 stone",
+     "skirt f 2.6 1.3 .35 #8a4438"
+    ],
+    "y": []
+   }
+  ]
+ },
+ "23417": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#3f8a4a"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3.1,
+     2.9
+    ],
+    "m": [
+     "plaster #3f8a4a",
+     "planks #8d8578"
+    ],
+    "roof": "gable side #7a5a4e 20 .6",
+    "age": 0.8,
+    "k": "shop",
+    "w": {
+     "f": [
+      "roll 1 17 0 2.5 #c9a83a; pane 22 34 .9 2 l2; shop 42 66 .8 2.2; grid 74 94 0 2.3 #e8e8e4",
+      "open 4 42 .3 2.6 d120; pane 56 84 .8 2 l3; sign 46 92 0 .8 #3fa58a"
+     ]
+    },
+    "t": "#8a8078",
+    "x": [
+     "skirt f 2.8 1.5 .45 #8a4238"
+    ],
+    "y": [],
+    "n": "store"
+   }
+  ]
+ },
+ "23446": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d3c391"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     2.9,
+     2.9
+    ],
+    "m": [
+     "plaster #d3c391",
+     "plaster #d3c391"
+    ],
+    "roof": "gable side #8a7f6c 9 1",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "open 8 40 0 2.5 d100; leaf 50 62 0 2.2 #eeeee8; pane 70 90 .9 2.1 l2",
+      "balc 2 52 0 1 #2a2a2c d100 scroll; leaf 26 42 0 2.2 r2 #5a3a2c; pane 60 82 .7 2.2 l2 + iron #2a2a2c"
+     ],
+     "l": [
+      "band 0 72 0 2.9 #b5917c p2; pane 14 26 .9 2.1 l2; pane 44 56 .9 2.1 l2",
+      "band 0 72 0 2.9 #4a2c26 boards p2; pane 14 26 .9 2.1 l2; pane 44 56 .9 2.1 l2"
+     ]
+    },
+    "t": "#8f8b83",
+    "k": "home",
+    "y": [
+     "f 3 | wall 0 56 0 .9 #b08a6c; iron 0 56 .9 1.5 #2a2a2c; gate 58 88 0 1.2 #5a4234 solid; wall 90 100 0 1.4 #b08a6c; plant 2 54 0 n9 big",
+     "f 3.4 | plant 0 54 0 n8"
+    ],
+    "x": [
+     "skirt f 2.6 1 .2 #e0d6b8"
+    ],
+    "in": [
+     3.4
+    ]
+   }
+  ]
+ },
+ "23496": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#a39a86"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     2.9,
+     2.8
+    ],
+    "m": [
+     "plaster #a39a86",
+     "plaster #a39a86"
+    ],
+    "t": "#d8c85a",
+    "roof": "gable side #8a7f72 12 .7",
+    "age": 0.65,
+    "w": {
+     "f": [
+      "open 6 62 0 2.5 d200; steps 72 90 0 2.7 1.6",
+      "open 4 70 0 2.5 d150; balc 4 66 0 .95 #dcd06a block; iron 4 66 .95 2.4 #e8e8e4; pane 76 94 .8 1.9 l2 #d8c85a"
+     ]
+    },
+    "k": "home",
+    "y": [
+     "f 2.4 | plant 0 24 0 n7 big"
+    ],
+    "x": [
+     "paved"
+    ]
+   }
+  ]
+ },
+ "23498": {
+  "floors": 2,
+  "lower": {
+   "mat": "block",
+   "color": "#9d9b94"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     2.9,
+     2.8
+    ],
+    "m": [
+     "block #9d9b94",
+     "block #9d9b94"
+    ],
+    "t": "#5a4030",
+    "roof": "hip #4e3a32 20 1.1",
+    "age": 0.6,
+    "w": {
+     "f": [
+      "open 20 80 0 2.5 d150; leaf 28 38 0 2.1 #6a4630 o-148; leaf 58 68 0 2.1 #6a4630 o-148; band 48 51 0 2.6 #a8a69e round p10; pane 84 96 .9 2.1 l2",
+      "open 2 98 0 2.5 d130; pane 12 26 .7 2.1 l2 round o-128; pane 42 58 .7 2.1 l2 round o-128; pane 74 88 .7 2.1 l2 round o-128; balc 0 100 0 .95 #a8a69e block"
+     ]
+    },
+    "k": "home",
+    "y": [
+     "f 2 | wall 0 20 0 3.2 #8a867c concrete; gate 21 34 0 2 #a9aeb0 solid; gate 35 48 0 2 #a8382c solid; wall 50 66 0 2 #8a867c concrete; plant 68 98 0 n7 big"
+    ],
+    "x": []
+   }
+  ]
+ },
+ "651.5,-14.0": {
+  "floors": 1,
+  "lower": {
+   "mat": "planks",
+   "color": "#24406a"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     2.5
+    ],
+    "m": [
+     "planks #24406a"
+    ],
+    "t": "#7a4a30",
+    "roof": "shed #8a5234 8 1",
+    "age": 0.65,
+    "k": "shop",
+    "w": {
+     "f": [
+      "open 6 94 .8 2.3 d200; stall 4 96 0 .85 #24406a d30"
+     ]
+    },
+    "sure": 0.68,
+    "src": "SV 2024-06",
+    "y": [],
+    "x": [
+     "skirt f 2.45 1.7 .3 #8a5234"
+    ],
+    "n": "store"
+   }
+  ]
+ },
+ "731.6,17.2": {
+  "floors": 2,
+  "lower": {
+   "mat": "concrete",
+   "color": "#928e86"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     3.1,
+     2.9
+    ],
+    "m": [
+     "concrete #928e86",
+     "concrete #928e86"
+    ],
+    "roof": "gable side #6e7350 16 .6",
+    "age": 0.65,
+    "w": {
+     "f": [
+      "leaf 40 54 0 2.1 #6a5a4a; pane 8 32 .9 2.1 l3; pane 64 90 .9 2.1 l3",
+      "pane 8 34 .9 2.1 l3; pane 60 90 .9 2.1 l3"
+     ]
+    },
+    "sure": 0.6,
+    "src": "SV 2024-06",
+    "k": "home",
+    "t": "#8a8078",
+    "x": [
+     "paved"
+    ],
+    "y": [
+     "f 3 | plant 0 60 0 n6 big"
+    ]
+   }
+  ]
+ },
+ "23462": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#8f4438"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     3.1,
+     2.9
+    ],
+    "m": [
+     "plaster #8f4438",
+     "plaster #8f4438"
+    ],
+    "roof": "hip #7a4a3a 18 .6",
+    "age": 0.2,
+    "w": {
+     "f": [
+      "pane 8 32 .8 2.1 l3 #ffffff; leaf 42 54 0 2.2 #5a3a28; open 62 95 0 2.6 d300",
+      "pane 8 32 .8 2.1 l3 #ffffff; balc 38 94 0 .95 #ffffff d70 bars; leaf 50 64 0 2.1 #ffffff; band 0 100 0 .3 #ffffff p8"
+     ]
+    },
+    "k": "home",
+    "t": "#ffffff",
+    "x": [],
+    "y": [
+     "f 1.6 | wall 0 46 0 1.4 #a89a88; gate 50 97 0 1.9 #222222"
+    ]
+   }
+  ]
+ },
+ "23416": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#9fd8bf"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     2.9,
+     2.5
+    ],
+    "m": [
+     "plaster #9fd8bf",
+     "stone #9a744c"
+    ],
+    "roof": "gable front #efeeea 26 .5",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "open 14 84 0 2.4 d300; stall 16 60 0 .9 d40",
+      "pane 6 14 .6 2.1 l1; sign 20 92 .2 1.4 #f0c4cc; band 0 100 1.8 2.5 #f0efea"
+     ]
+    },
+    "t": "#f2f2ee",
+    "k": "shop",
+    "x": [
+     "skirt f 2.9 .5 .12 #f2f2ee"
+    ],
+    "y": []
+   }
+  ]
+ },
+ "25141": {
+  "floors": 2,
+  "lower": {
+   "mat": "concrete",
+   "color": "#8d8a84"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     2.9,
+     3.2
+    ],
+    "m": [
+     "concrete #8d8a84",
+     "concrete #a09d97"
+    ],
+    "roof": "deck #8d8a84",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "pane 8 34 .8 2.1 l3 + iron #e8e8e4; open 56 96 0 2.7 d300",
+      "band 0 10 0 3.2 #8d8a84 p30; open 14 80 0 2.7 d200; balc 12 82 0 1 #a09d96 d40 solid; band 88 100 0 3.2 #8d8a84 p30"
+     ]
+    },
+    "t": "#8f8b83",
+    "k": "home",
+    "y": [
+     "f 1.6 | wall 0 46 0 2.4 #8f8c86 concrete; gate 48 57 0 2.2 #b5582c solid; wall 58 60 0 3 #7f7c76 concrete; gate 61 98 0 2.7 #b5582c solid; plant 0 20 0 n6 big"
+    ],
+    "x": []
+   }
+  ]
+ },
+ "25144": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#7a2c34"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     2.9
+    ],
+    "m": [
+     "plaster #7a2c34"
+    ],
+    "roof": "gable side #a8433a 17 .6",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "pane 12 38 0.9 2.1 l3 + iron #e8e8e4; leaf 44 56 0 2.1 #6a4a3a; pane 62 88 0.9 2.1 l3 + iron #e8e8e4"
+     ]
+    },
+    "t": "#8f8b83",
+    "k": "home",
+    "y": [
+     "f 3 | wall 0 100 0 1.9 #a8d8c8"
+    ]
+   }
+  ]
+ },
+ "25142": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e6e4de"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3.2,
+     3
+    ],
+    "m": [
+     "plaster #e6e4de",
+     "plaster #e6e4de"
+    ],
+    "roof": "hip #4a3a30 16 1.1",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "band 0 44 0 3.2 #4a3a30 brick p3; open 4 40 0 2.5 d300; show 50 98 .1 2.7 l4 #2a2a2c",
+      "band 0 44 0 3 #4a3a30 planks p6; pane 6 38 .8 2.2 l4; show 54 94 .4 2.4 l4 #2a2a2c"
+     ]
+    },
+    "t": "#8f8b83",
+    "k": "shop",
+    "x": [
+     "paved"
+    ]
+   }
+  ]
+ },
+ "25143": {
+  "floors": 1,
+  "lower": {
+   "mat": "block",
+   "color": "#8a867e"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     2.6
+    ],
+    "m": [
+     "block #8a867e"
+    ],
+    "roof": "shed #8a8d8c 4 .2",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "band 0 100 2.5 2.6 #8a867e; gate 44 98 0 2.3 #3f2f2a solid"
+     ]
+    },
+    "t": "#8f8b83",
+    "k": "wall"
+   }
+  ]
+ },
+ "25145": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#aeada6"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     3.2
+    ],
+    "m": [
+     "plaster #aeada6"
+    ],
+    "roof": "gable side #2f55a8 10 .6",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "roll 8 30 0 2.6 #4a4a4c; band 32 36 0 2.6 #8d8b85 p4; shop 46 82 .8 2.3; leaf 86 95 0 2.1"
+     ]
+    },
+    "t": "#8f8b83",
+    "k": "garage",
+    "x": [
+     "skirt f 2.6 3 .5 #3f9a7a post",
+     "paved"
+    ],
+    "n": "food",
+    "y": [],
+    "in": [
+     4
+    ]
+   }
+  ]
+ },
+ "25146": {
+  "floors": 2,
+  "lower": {
+   "mat": "block",
+   "color": "#7d776e"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     3,
+     3
+    ],
+    "m": [
+     "block #7d776e",
+     "boards #6a645e"
+    ],
+    "roof": "gable side #5a5450 16 .8",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "roll 30 70 0 2.6 #7f8386",
+      "pane 10 30 .8 2 l3; pane 60 84 .8 2 l3"
+     ]
+    },
+    "t": "#8f8b83",
+    "k": "home",
+    "x": [],
+    "y": [],
+    "in": [
+     2
+    ]
+   }
+  ]
+ },
+ "1061.0,192.8": {
+  "floors": 1,
+  "lower": {
+   "mat": "sheet",
+   "color": "#84452f"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f2",
+    "h": [
+     3
+    ],
+    "m": [
+     "sheet #84452f"
+    ],
+    "roof": "shed #7a4a38 8 .6",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "pane 10 24 .9 2 l2; band 30 52 .2 2.6 #8a8078 p3; band 60 80 0 2.4 #a5a29a p3; leaf 84 94 0 2 #5a3a30"
+     ]
+    },
+    "sure": 0.42,
+    "src": "SV 2024-05",
+    "t": "#8f8b83",
+    "k": "home",
+    "x": [],
+    "y": []
+   }
+  ],
+  "rect": [
+   1057.815,
+   194.877,
+   4.25,
+   2.5,
+   -0.873
+  ]
+ },
+ "1150.5,266.9": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-06",
+  "record": "Drawn again beside it"
+ },
+ "footprints": [
+  {
+   "where": "added in fixes_t15e6",
+   "what": "wall",
+   "poly": [
+    [
+     776.31,
+     44.02
+    ],
+    [
+     773.22,
+     42.36
+    ],
+    [
+     773.36,
+     42.1
+    ],
+    [
+     776.45,
+     43.76
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-06",
+    "floors": 1,
+    "lower": {
+     "mat": "block",
+     "color": "#a09e98"
+    },
+    "part": {
+     "at": "f0",
+     "h": [
+      2.6
+     ],
+     "m": [
+      "block #a09e98"
+     ],
+     "t": "#8f8b83",
+     "roof": "none",
+     "age": 0.55,
+     "k": "wall",
+     "w": {
+      "f": [
+       ""
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 3.5057096285915734,
+    "roof": {
+     "form": "none",
+     "color": "#888888",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "where": "added in fixes_t15e6",
+   "what": "wall",
+   "poly": [
+    [
+     792.36,
+     51.5
+    ],
+    [
+     782.48,
+     46.9
+    ],
+    [
+     782.6,
+     46.63
+    ],
+    [
+     792.48,
+     51.23
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-06",
+    "floors": 1,
+    "lower": {
+     "mat": "block",
+     "color": "#7f7b72"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      2.5
+     ],
+     "m": [
+      "block #7f7b72"
+     ],
+     "t": "#8f8b83",
+     "roof": "none",
+     "age": 0.55,
+     "k": "wall",
+     "w": {
+      "f": [
+       ""
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 10.900000000000023,
+    "roof": {
+     "form": "none",
+     "color": "#888888",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "where": "added in fixes_t15e6",
+   "what": "house",
+   "poly": [
+    [
+     745.11,
+     46.51
+    ],
+    [
+     748.82,
+     48.24
+    ],
+    [
+     746.29,
+     53.68
+    ],
+    [
+     742.57,
+     51.95
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-06",
+    "floors": 3,
+    "lower": {
+     "mat": "block",
+     "color": "#a09a8e"
+    },
+    "part": {
+     "at": "f1",
+     "h": [
+      3,
+      2.8,
+      2.4
+     ],
+     "m": [
+      "block #a09a8e",
+      "block #9a8468",
+      "block #a09a8e"
+     ],
+     "t": "#8f8b83",
+     "roof": "deck #a5a29a raw",
+     "age": 0.55,
+     "k": "home",
+     "w": {
+      "f": [
+       "open 8 92 0 2.7 d400",
+       "open 6 94 0 2.6 d300; band 12 16 0 2.6 #8a6a48; band 32 36 0 2.6 #8a6a48; band 54 58 0 2.6 #8a6a48; band 78 82 0 2.6 #8a6a48",
+       "open 6 94 .8 2.2 d200"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 4.100000000000002,
+    "roof": {
+     "form": "deck",
+     "color": "#a5a29a",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "where": "added in fixes_t15e6",
+   "what": "wall",
+   "poly": [
+    [
+     1144.66,
+     269.74
+    ],
+    [
+     1139.45,
+     265.37
+    ],
+    [
+     1139.64,
+     265.14
+    ],
+    [
+     1144.85,
+     269.51
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-06",
+    "floors": 1,
+    "lower": {
+     "mat": "sheet",
+     "color": "#4f6488"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      2.9
+     ],
+     "m": [
+      "sheet #4f6488"
+     ],
+     "t": "#8f8b83",
+     "roof": "none",
+     "age": 0.55,
+     "k": "wall",
+     "w": {
+      "f": [
+       ""
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 6.799999999999961,
+    "roof": {
+     "form": "none",
+     "color": "#888888",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}

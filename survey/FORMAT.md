@@ -80,7 +80,7 @@ export function unpackHouses(D) { if (D?.grammar !== 2) return D; const all = o 
 ```
 ## More marks and fields since the first version
 - `sign a b y0 y1 #board #ink oN`: a flat name board; the name comes from "n". `jal` jalousie, `louv` louvres, `bal` a rail in the wall.
-- Roof: `shade yN` = canopy on four posts, N m high (petrol station: "h":[.15], "k":"wall", no walls); `deck ... shade slat` = a pergola of slats over the deck; `none` = no roof.
+- Roof: `shade yN` = canopy on four posts, N m high (petrol station: "h":[.15], "k":"wall", no walls); with `thin` a thin sheet roof on steel posts (car park, tent), `eN` = it reaches N m out in front; `deck ... shade slat` = a pergola of slats over the deck; `none` = no roof.
 - "n" also says what stands in an open shop (INSIDE in js/houses.js, store() in js/facade.js): store, hardware, food, fruit, clothes and laundry, parts and gas, drugs phone photo print, rice, fish and meat, bakery; any other word: bare room with a counter; no "n": a store or an empty dark room.
 - A price board at a petrol station is made of yard walls: `l .4 | wall 111 118 0 4.6 #2f66c4` (l runs from the back to the front, so more than 100 % is before the front; a negative distance goes under the canopy) and two thinner lines 4 cm to each side of it for the panels.
 ## Corrections: fixes*.json in the survey folder, read in name order, a later file corrects field by field
