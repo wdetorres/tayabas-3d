@@ -799,7 +799,8 @@
      "color": "#7a4238",
      "mat": "sheet"
     }
-   }
+   },
+   "own": true
   },
   {
    "where": "added in fixes_t15n4",

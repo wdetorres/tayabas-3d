@@ -1090,7 +1090,8 @@
      "color": "#888888",
      "mat": "sheet"
     }
-   }
+   },
+   "own": true
   },
   {
    "where": "added in fixes_t16c02b",
