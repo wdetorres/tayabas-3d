@@ -34,7 +34,7 @@ Never edit `data/houses.json` by hand. Correct the survey and build it again (th
 python3 tools/houses.py survey data/houses.json
 ```
 
-The comparison of the streets with Street View is unfinished: `docs/street-check/README.md` says what is done, what is open and how to go on.
+The comparison of the streets with Street View is paused: do not go on with it unless asked. `docs/street-check/README.md` says what is done and what is open.
 
 `survey/FORMAT.md` explains the output. `survey/fixes*.json` correct earlier notes and are read in name order, so the last one wins. Put a new correction in a new file that sorts last.
 
