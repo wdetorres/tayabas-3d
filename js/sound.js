@@ -93,7 +93,7 @@ let music = true, song = null, songAt = Infinity, turns = 0;
 try { music = localStorage.getItem('music') !== 'off'; } catch {}
 async function sing(night) {
   const list = SONGS[+night], name = list[turns % list.length], mine = ++turns; songAt = Infinity;
-  const b = await fetch(`data/music/${name}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new OfflineAudioContext(1, 1, RATE).decodeAudioData(b)).catch(() => null);
+  const b = await fetch(`data/music/${name}.mp3`, { priority: 'low' }).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new OfflineAudioContext(1, 1, RATE).decodeAudioData(b)).catch(() => null);
   if (!music || song || mine !== turns) return; if (!b) { songAt = A.currentTime + PAUSE; return; }      // switched off, or off and on again, while it was loading
   const s = song = A.createBufferSource(); s.buffer = b; s.connect(S.music); s.onended = () => { s.disconnect(); if (song === s) { song = null; songAt = A.currentTime + PAUSE; } }; s.start();
 }
@@ -103,8 +103,24 @@ export function setMusic(on) {
   if (!on) { const s = song; song = null; songAt = Infinity; try { s?.stop(); } catch {} } else if (A && !song) songAt = A.currentTime;
 }
 // people speaking, one at a time: the file of a voice is fetched once somebody with that voice is near. Words that arrive too late are left out, they are on the screen
-const SAID = {}; let mouth = null, turn = 0;
-export const warm = voice => muted ? null : SAID[voice] ||= fetch(`data/voices/${voice}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new OfflineAudioContext(1, 1, RATE).decodeAudioData(b)).catch(() => { setTimeout(() => delete SAID[voice], 30000); });
+// Decoded speech is much larger than the recording. Keep recent speakers and let the
+// browser cache hold the rest. A playing source keeps its own buffer until it ends.
+const SAID = new Map();
+let voiceLimit = 12;
+export const limitVoices = count => { voiceLimit = count; };
+let mouth = null, turn = 0;
+export function warm(voice) {
+  if (muted) return null;
+  let pack = SAID.get(voice);
+  if (pack) SAID.delete(voice);
+  else pack = fetch(`data/voices/${voice}.mp3`, { priority: 'high' })
+    .then(r => r.ok ? r.arrayBuffer() : Promise.reject())
+    .then(b => new OfflineAudioContext(1, 1, RATE).decodeAudioData(b))
+    .catch(() => { setTimeout(() => { if (SAID.get(voice) === pack) SAID.delete(voice); }, 30000); });
+  SAID.set(voice, pack);
+  if (SAID.size > voiceLimit) SAID.delete(SAID.keys().next().value);
+  return pack;
+}
 const hush = () => { turn++; try { mouth?.stop(); } catch {} mouth = null; };
 export async function speak(voice, from, long) {
   hush(); const mine = turn, t = performance.now(), b = await warm(voice); if (!b || !A || mine !== turn || performance.now() - t > 1200) return;

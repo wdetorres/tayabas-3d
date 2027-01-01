@@ -1,5 +1,5 @@
 // node tools/check_traffic.mjs [tricycle|motorcycle|jeepney] : ten minutes of traffic in three places, then a player parked in the lane. Fails on jams, overlaps, bad numbers, sideways sliding, turning on the spot or cars driving into the player.
-import fs from 'fs'; import assert from 'assert'; import { asked } from './sizes.mjs';
+import fs from 'fs'; import assert from 'assert'; import { asked, SIZES } from './sizes.mjs';
 import * as M from '../js/world.js'; import * as T from '../js/traffic.js';
 const D = {}; for (const f of ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses']) D[f] = JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
 const W = M.build(D); let t0 = performance.now(); T.initTraffic(); console.log('lanes built in', Math.round(performance.now() - t0), 'ms');
@@ -34,4 +34,39 @@ console.log('frames in which a parked player was pushed', (100 * hit / frames).t
   const o = street[Math.floor(M.hash(t, 5) * street.length)], i = Math.floor(o.p.length / 6) * 3 || 3, dx = o.p[i] - o.p[i - 3], dz = o.p[i + 1] - o.p[i - 2], q = Math.hypot(dx, dz), car = away(o.p[i] + dz / q * .2, o.p[i + 1] - dx / q * .2); if (o.hw < 3) continue; car.h = Math.atan2(dx, -dz); T.fillTraffic(car, 50);
   const seen = new Map(); for (let k = 0; k < 30 * 60; k++) { const { x, z } = car; T.updateTraffic(dt, car, 50); car.x = x; car.z = z; for (const g of T.agents) if (Math.hypot(g.x - x, g.z - z) < 9 && Math.cos(g.h - car.h) < -.8) seen.set(g, Math.max(seen.get(g) || 0, g.honk)); } for (const w of seen.values()) { met++; if (w > 15) long++; }
   T.fillTraffic(car, 50); for (let k = 0; k < 300; k++) T.updateTraffic(dt, car, 50); const g = T.agents.filter(g => Math.hypot(g.x - car.x, g.z - car.z) < 70 && g.v > 5 && !g.pass && g.l.L - g.s > 60 && g.l.o.hw - g.l.off - g.kind.wide / 2 > .5)[0]; if (!g) continue; tried++; car.horn = 1; const was = g.out; let most = 0; for (let k = 0; k < 90; k++) { const s = Math.sin(g.h), c = Math.cos(g.h); Object.assign(car, { x: g.x - s * 11, z: g.z + c * 11, h: g.h, vx: s * g.v, vz: -c * g.v, speed: g.v }); T.updateTraffic(dt, car, 50); most = Math.max(most, was - g.out); } if (most > .25) room++; }
-console.log(`nose to nose: ${met} met, ${long} kept waiting over 15 s; made room for the horn: ${room} of ${tried}`); assert(long / met < .2 && room / tried > .6); } console.log('ok');
+console.log(`nose to nose: ${met} met, ${long} kept waiting over 15 s; made room for the horn: ${room} of ${tried}`); assert(long / met < .2 && room / tried > .6); }
+// One-way General Luna Street. Dismount on the right and stay beside the parked tricycle.
+// Let traffic go round on the left, with room for both full outlines throughout the turn.
+if (size === SIZES.tricycle) {
+  const r = M.nearestRoad(230, 150, 25, 7, M.street), h = Math.atan2(r.dx, -r.dz);
+  assert(r.way.one && r.way.name === 'General Luna Street');
+  const parked = { ...away(r.x, r.z), h };
+  const walker = { ...away(r.x - r.dz * (size.half + .5), r.z + r.dx * (size.half + .5)),
+    h, left: parked, foot: true, size: { front: .25, back: .25, half: .25 } };
+  const outlines = [parked, walker].map(o => ({ sx: o.x, sz: o.z, sh: o.h,
+    len: Math.max(o.size.front, o.size.back) * 2, kind: { wide: o.size.half * 2 } }));
+  for (const count of [T.wanted(parked, true, 1), 60]) {
+    let longest = 0, overlap = 0;
+    const passed = new Set();
+    for (let attempt = 0; attempt < 5; attempt++) {
+      T.fillTraffic(walker, count);
+      const nearest = T.agents.map(g => Math.hypot(g.x - walker.x, g.z - walker.z)).sort((a, b) => a - b).slice(0, 4);
+      const audible = T.nearest(walker, 4);
+      assert(audible.length === nearest.length && audible.every((g, i) => Math.abs(g.d - nearest[i]) < 1e-8));
+      for (let k = 0; k < 90 * 30; k++) {
+        T.updateTraffic(dt, walker, count);
+        for (const g of T.agents) {
+          const d = Math.hypot(g.sx - parked.x, g.sz - parked.z);
+          if (d > 40) continue;
+          // The 40 m radius also includes a queue on J. P. Rizal Street.
+          if (g.l.o === r.way) longest = Math.max(longest, g.wait);
+          if (d < 8) for (const o of outlines) overlap = Math.max(overlap, depth(g, o));
+          if (d < 5 && (g.sx - parked.x) * r.dx + (g.sz - parked.z) * r.dz > 0) passed.add(g);
+        }
+      }
+    }
+    console.log('General Luna', { count, passed: passed.size, longest: +longest.toFixed(2), overlap });
+    assert(passed.size > 0 && longest > 0 && longest < 20 && !overlap);
+  }
+}
+console.log('ok');

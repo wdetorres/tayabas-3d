@@ -41,7 +41,13 @@ export function waterMaterial(uMap) {
 function sortWater() {
   for (const r of W.rivers) { const q = r.p, n = q.length / 2; let s = 0; for (let i = 0; i + 1 < n; i++) { const L = Math.hypot(q[2 * i + 2] - q[2 * i], q[2 * i + 3] - q[2 * i + 1]), k = Math.floor((q[2 * i] + q[2 * i + 2]) / 2 / SQ) + ',' + Math.floor((q[2 * i + 1] + q[2 * i + 3]) / 2 / SQ); let c = squares.get(k); if (!c) { const [a, b] = k.split(',').map(Number); squares.set(k, c = { x: (a + .5) * SQ, z: (b + .5) * SQ, list: [], mesh: null }); } c.list.push([r, i, s, L]); s += L; } }
 }
-function buildWater(c) {
+function buildWater(c, left) {
+  const local = pools.filter(q => Math.floor(q.x / SQ) * SQ + SQ / 2 === c.x && Math.floor(q.z / SQ) * SQ + SQ / 2 === c.z);
+  // The rapids under the old bridges share this frame's terrain budget.
+  for (const q of local) if (q.job) {
+    while (left()) if (q.job.next().done) { delete q.job; break; }
+    if (q.job || !left()) return false;
+  }
   const pos = [], flow = [], idx = [];
   for (const [r, i, s0, L] of c.list) {
     const q = r.p, n = q.length / 2, P = j => [q[2 * j], q[2 * j + 1]], dir = j => { const a = P(Math.max(j - 1, 0)), b = P(Math.min(j + 1, n - 1)), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; }, a = P(i), b = P(i + 1), da = dir(i), db = dir(i + 1), wide = r.wide || r.w, w = wide[i], w1 = wide[i + 1], big = Math.max(w, w1) > 9, m = Math.max(1, Math.ceil(L / (big ? 2.4 : 7))), A = big ? 33 : 5, fall = Math.min(1.4, Math.max(0, r.y[i] - r.y[i + 1]) / (L || 1));
@@ -50,8 +56,8 @@ function buildWater(c) {
       for (let j = 0; j < A; j++) { const o = (j / (A - 1) * 2 - 1) * h, X = x - uz * o, Z = z + ux * o; pos.push(X, y, Z); flow.push(s0 + L * t, o, y - height(X, Z), fall); if (k && j) idx.push(v + j - 1 - A, v + j - A, v + j - 1, v + j - 1, v + j - A, v + j); }
     }
   }
-  for (const q of pools) if (Math.floor(q.x / SQ) * SQ + SQ / 2 === c.x && Math.floor(q.z / SQ) * SQ + SQ / 2 === c.z) { const v = pos.length / 3; pos.push(...q.pos); flow.push(...q.flow); idx.push(...q.idx.map(i => i + v)); }   // dammed water at the weirs
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('flow', new THREE.Float32BufferAttribute(flow, 4)); g.setIndex(idx); g.computeBoundingSphere(); c.mesh = new THREE.Mesh(g, water); c.mesh.receiveShadow = true; c.mesh.renderOrder = 60; c.mesh.matrixAutoUpdate = false;
+  for (const q of local) { const v = pos.length / 3; pos.push(...q.pos); flow.push(...q.flow); idx.push(...q.idx.map(i => i + v)); }   // dammed water at the weirs
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('flow', new THREE.Float32BufferAttribute(flow, 4)); g.setIndex(idx); g.computeBoundingSphere(); c.mesh = new THREE.Mesh(g, water); c.mesh.receiveShadow = true; c.mesh.renderOrder = 60; c.mesh.matrixAutoUpdate = false; return true;
 }
 
 // ---------- boulders: one shape, turned and stretched, laid along the river near the camera
@@ -112,7 +118,7 @@ export function updateExtras(terrain, cam, frame, budget) {
   if (!ready) { ready = true; if (Q.low) [MANY, NEAR, SEEN, REACH] = [260, 0, 90, 900]; water = waterMaterial(terrain.map); sortWater(); makeRocks(); spans = bridgeMeshes(terrain.mat); terrain.group.add(...rocks, ...spans); }
   const t0 = performance.now(), left = () => performance.now() - t0 < budget; let todo = 0;
   for (const m of spans) { const s = m.userData.at; m.visible = !s || Math.hypot(s.x - cam.x, s.z - cam.z) < REACH + s.r && cam.y - s.y < 900; }
-  for (const c of squares.values()) { const d = Math.hypot(c.x - cam.x, c.z - cam.z, cam.y * .5) - SQ * .7; if (d < REACH) { if (c.mesh) c.mesh.visible = true; else if (left()) { buildWater(c); terrain.group.add(c.mesh); } else todo++; } else if (c.mesh) { c.mesh.visible = false; if (d > REACH * 2) { terrain.group.remove(c.mesh); c.mesh.geometry.dispose(); c.mesh = null; } } }
+  for (const c of squares.values()) { const d = Math.hypot(c.x - cam.x, c.z - cam.z, cam.y * .5) - SQ * .7; if (d < REACH) { if (c.mesh) c.mesh.visible = true; else if (left() && buildWater(c, left)) terrain.group.add(c.mesh); else todo++; } else if (c.mesh) { c.mesh.visible = false; if (d > REACH * 2) { terrain.group.remove(c.mesh); c.mesh.geometry.dispose(); c.mesh = null; } } }
   if (Math.hypot(cam.x - rockAt[0], cam.z - rockAt[1]) > 25) { rockAt = [cam.x, cam.z]; layRocks(cam.x, cam.z); }
   if (!Q.low) {
     const near = cam.y < 420 && kerbed(cam.x, cam.z, 1100), i0 = Math.floor(cam.x / KS), j0 = Math.floor(cam.z / KS); if (kerbJob) { while (left()) if (kerbJob.next().done) { if (kerbJob.c.mesh) terrain.group.add(kerbJob.c.mesh); kerbJob = null; break; } }

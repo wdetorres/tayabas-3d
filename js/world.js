@@ -42,7 +42,10 @@ export function build(D) {
   // the grounds of the new city hall are graded nearly level, which the 25 m grid does not know: local metres u along the front, v out of it (HALL in js/landmarks/sights-lmbridges.js)
   const yard = (x, z, y) => { if (Math.hypot(x + 455, z - 1110) > 190) return y; const a = x + 489.4, b = z - 1091.25, u = -.866 * a - .5 * b, v = .5 * a - .866 * b, d = Math.hypot(Math.max(0, -158 - u, u - 84), Math.max(0, -60 - v, v - (u < -30 ? 36 : 52))); return y + (188.6 + .006 * u - .045 * Math.max(0, -60 - u) - y) * (1 - smooth(d / 24)); };
   // the grid also has the roof of the mall in it: P. Nadera Street and General Luna Street beside it lie about 1 and 2 m above the forecourt, not 2 and 3.5
-  const block = (x, z, y) => { y = yard(x, z, y) - 2.2 * (1 - smooth(Math.hypot(x - 276, z - 116) / 80)); const a = x + 36.4, b = z + 28.3, X = a * .5878 - b * .809, Z = a * .809 + b * .5878; return Math.abs(X) < 62 && Z > -135 && Z < 45 ? Math.min(y, 199.15 - .037 * Math.min(Z, 0)) : y; };
+  const block = (x, z, y) => {
+    // All three local corrections are in the centre or at City Hall. Most of the elevation grid is countryside.
+    if (x < -650 || x > 360 || z < -210 || z > 1300) return y;
+    y = yard(x, z, y) - 2.2 * (1 - smooth(Math.hypot(x - 276, z - 116) / 80)); const a = x + 36.4, b = z + 28.3, X = a * .5878 - b * .809, Z = a * .809 + b * .5878; return Math.abs(X) < 62 && Z > -135 && Z < 45 ? Math.min(y, 199.15 - .037 * Math.min(Z, 0)) : y; };
   const [w, h, x0, z0, px, pz] = D.terrain[0], dem = new Float32Array(w * h), run = new Int32Array(w);                 // each number: how much the step from its left neighbour differs from the same step one row up (tools/build_data.py)
   for (let j = 0; j < h; j++) { let v = 0; const r = D.terrain[j + 1]; for (let i = 0; i < w; i++) { v += run[i] += r[i]; dem[j * w + i] = block(x0 + (i + .5) * px, z0 + (j + .5) * pz, v / 10); } }
   Object.assign(W, { dem, dw: w, dh: h, x0, z0, px, pz, x1: x0 + w * px, z1: z0 + h * pz });

@@ -5,10 +5,11 @@ import { Line2 } from 'three/addons/lines/Line2.js';
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { W, CLASS, PATH, build, ground, height, nearestRoad, street, barangayAt, coverAt, wall, clamp, smooth } from './world.js';
+import { makeSurfaces } from './surfaces.js';
 import { U, groundTextures, satellite, initPaint, updatePaint, redrawGround, terrain, initTerrain, updateTerrain } from './ground.js';
-import { city, TAKEN, initCity, updateCity, buildLandmarks, at } from './city.js';
+import { city, TAKEN, resetHouseTexture, initCity, updateCity, buildLandmarks, at } from './city.js';
 import { nature, initNature, updateNature, redrawNature } from './nature.js';
-import { car, input, pad, buildCar, place, choose, rides, wear, mount, drive, view, follow, VIEWS, seat, gaze, lights, whole, sight as clearBehind } from './drive.js';
+import { car, input, pad, buildCar, place, choose, rides, wear, mount, dismount, drive, view, follow, VIEWS, seat, gaze, lights, whole, sight as clearBehind } from './drive.js';
 import { PLACES } from './places.js';
 import { Q, AIR, makeRenderer, initLight, updateLight, day, bakeSky, skyBusy, lostContext, setAO, NOW, lampLight } from './light.js';
 import { initRain, updateRain } from './rain.js';
@@ -34,8 +35,9 @@ import { setupShops } from './shops.js';
 import { LOOKS } from './figure.js';
 import { chat, voiceOf, warm as fetchVoice } from './talk.js';
 import { tier, chip } from './device.js';
+import { posts } from './posts.js';
 import { getOff, stroll, trail } from './walk.js';
-import { startSound, stopSound, updateSound, mute, tune, coin, hasMusic, setMusic } from './sound.js';
+import { startSound, stopSound, updateSound, mute, tune, coin, limitVoices, hasMusic, setMusic } from './sound.js';
 
 const $ = id => document.getElementById(id), canvas = $('view'), touch = matchMedia('(pointer: coarse)').matches, thumbs = matchMedia('(pointer: coarse), (max-width: 860px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
 const kept = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch { return null; } };      // for this tab only; not every browser allows it
@@ -43,60 +45,143 @@ const kept = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k
 const alive = () => kept('alive', document.hidden ? null : '1'); if (touch && kept('alive')) kept('light', 2); alive(); addEventListener('pagehide', () => kept('alive', null)); addEventListener('pageshow', alive); document.addEventListener('visibilitychange', alive);
 const want = new URLSearchParams(location.search).get('q'), slow = v => { try { if (v) localStorage.setItem('slow', JSON.stringify([v, Date.now()])); const [n, at] = JSON.parse(localStorage.getItem('slow') || '[0,0]'); return Date.now() - at < 14 * 864e5 ? n : 0; } catch { return 0; } };      // slow: what this device could not keep up with the last time (adapt); tried again after two weeks
 // after the picture was lost (gone): where it was, and lighter from then on in this tab
-const back = JSON.parse(kept('back') || 'null'), TIER = tier({ want, touch, gpu: want ? '' : chip(), cores: navigator.hardwareConcurrency, memory: navigator.deviceMemory, least: Math.max(kept('light') ? +kept('light') + 1 : 0, want ? 0 : slow()) }), LITE = TIER > 1, LIGHT = TIER > 2; kept('back', null);
+function recovery() {
+  try {
+    const p = JSON.parse(kept('back'));
+    if (p && [p.x, p.z, ...(p.street ? [p.h] : [p.y, p.d, p.el, p.from])].every(Number.isFinite)) return p;
+  } catch {} // A bad recovery record must not block entry.
+  return null;
+}
+let back = recovery(); if (!back) kept('back', null);
+const TIER = tier({ want, touch, gpu: want ? '' : chip(), cores: navigator.hardwareConcurrency, memory: navigator.deviceMemory, least: Math.max(kept('light') ? +kept('light') + 1 : 0, want ? 0 : slow()) }), LITE = TIER > 1, LIGHT = TIER > 2;
 if (LITE) Object.assign(Q, { low: true, shadow: 1536, reach: 90, sky: [1536, 384], pixels: 1.3e6 }); else if (TIER) Object.assign(Q, { ao: false, reach: 220, pixels: 2.1e6 });
-if (LIGHT) Object.assign(Q, { smooth: false, shadow: 1024, reach: 70, sky: [1024, 256], pixels: 7.5e5 });
+if (LIGHT) Object.assign(Q, { smooth: false, shadow: 896, reach: 60, sky: [1024, 256], pixels: 7.5e5 });
+
+limitVoices(LIGHT ? 4 : LITE ? 6 : 12);
 
 // ---------- loading
-const FILES = ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses'], TOTAL = 5.8;
-let got = 0, failed = false; let raising = false; const progress = n => { got += n; if (!failed && !raising) { came = -1; loading(.4 + .6 * Math.min(1, got / 1e6 / TOTAL)); } };      // came, loading, loadFailed: in index.html
+const FILES = ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses'];
+// Progress by completed files, independent of compression and the size of the survey.
+let loaded = 0, failed = false, raising = false;
+function progress() {
+  if (!failed && !raising) { came = -1; loading(.3 + .3 * loaded / FILES.length); }
+}
 async function bytes(path, tries = 2) {                     // a connection that breaks off gets two more chances
-  let n = 0; try {
-    const r = await fetch(path); if (!r.ok) throw new Error(`${path} answered ${r.status}`); const parts = [], rd = r.body.getReader();
-    for (;;) { const { done, value } = await rd.read(); if (done) return new Blob(parts); parts.push(value); n += value.length; progress(value.length); }
-  } catch (e) { if (!tries) throw e; got -= n; await new Promise(r => setTimeout(r, 4500 / tries - 1000)); return bytes(path, tries - 1); }
+  try {
+    const r = await fetch(path, { priority: path.endsWith('.jpg') ? 'low' : 'auto' });
+    if (!r.ok) throw new Error(`${path} answered ${r.status}`);
+    if (!r.body || raising) return await r.blob();
+    const parts = [], rd = r.body.getReader();
+    for (;;) { const { done, value } = await rd.read(); if (done) return new Blob(parts); parts.push(value); progress(); }
+  } catch (e) { if (!tries) throw e; await new Promise(r => setTimeout(r, 4500 / tries - 1000)); return bytes(path, tries - 1); }
 }
 let small; const ground2 = async big => createImageBitmap(big ? await bytes('data/satellite.jpg') : small ??= await bytes('data/satellite-small.jpg'));      // the small picture of the ground is a fifth of the download and looks the same behind the first words
-async function finer() { if (LIGHT || navigator.connection?.saveData) return; try { satellite(await ground2(true), LITE); wake(); } catch {} sharper = 0; }
-let ready = false, sharper = LIGHT || navigator.connection?.saveData ? 0 : 1;
+// Keep the connection free for the first passenger. On phones, upgrade the
+// ground picture only when the visitor actually examines the map.
+let ready = false, lost = false, sharper = 0, requested = LIGHT || navigator.connection?.saveData, upgraded = false;
+async function finer() {
+  if (requested) return;
+  requested = true; sharper = 1;
+  try { satellite(await ground2(true), LITE); upgraded = true; wake(); } catch {}
+  finally { sharper = 0; }
+}
 const pause = () => new Promise(r => setTimeout(r)); let rested = 0; const rest = async () => { if (performance.now() - rested < 30) return; await pause(); rested = performance.now(); };      // between two pieces of work, so that the page never stands still for long
 function fail(text) { failed = true; loadFailed(text); }
 
 let renderer, scene, camera, controls, mode = 'map', frame = 0, awake = 90, last = 0;
 async function start() {
   try { renderer = makeRenderer(canvas); } catch { $('welcome').classList.add('still'); return fail('This browser cannot show the 3D map. Update it, or open this page in Chrome or Safari.'); }
-  canvas.addEventListener('webglcontextlost', () => setTimeout(gone, 3000)); let missed = false; canvas.addEventListener('webglcontextrestored', () => { missed ||= !ready; });
+  canvas.addEventListener('webglcontextlost', () => { lost = true; stopSound(); setTimeout(gone, 3000); });
+  let missed = false;
+  canvas.addEventListener('webglcontextrestored', () => {
+    lost = false; missed ||= !ready;
+    if (mode === 'drive' && !halt && !document.hidden) startSound();
+  });
   const D = {}; let picture;
   try {
-    const jobs = FILES.map(async f => { D[f] = JSON.parse(await (await bytes(`data/${f}.json`)).text()); });
+    const jobs = FILES.map(async f => {
+      D[f] = JSON.parse(await (await bytes(`data/${f}.json`)).text());
+      loaded++; progress();
+    });
+    picture = ground2(); picture.catch(() => {});
     // what needs no data is made while that is on its way
     scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(45, 1, 10, 60000); await pause(); initLight(scene, camera); day('afternoon'); bakeSky(); await pause(); drawMasonry(renderer);
-    await Promise.all(jobs); picture = ground2(); picture.catch(() => {});      // and this one comes while the city is built
+    await pause(); makeSurfaces(renderer);
+    await pause(); scene.add(buildCar()); car.body.visible = false;
+    await pause(); scene.add(initVehicles());
+    await Promise.all(jobs);
   } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
-  raising = true; clearTimeout(stalled); $('load-text').textContent = 'Building the city'; await pause();
-  build(D); for (const f of FILES) delete D[f]; await pause();
+  raising = true; const buildingCity = fraction => loading(fraction, 'Building the city');
+  buildingCity(.61); await pause();
+  build(D); for (const f of FILES) delete D[f]; buildingCity(.66); await pause();
   groundTextures(); await pause(); initPaint(renderer, LIGHT ? 512 : LITE ? 1024 : 2048); await pause(); initTerrain(); scene.add(terrain.group); await pause();
-  await initCity(rest); await buildLandmarks(rest); scene.add(city.group); await pause(); initNature(LIGHT ? 1000 : LITE ? 1800 : 5000, renderer); if (LITE) { nature.reach = 420; terrain.detail = 1.2; } scene.add(nature.group); Q.built = true; await pause(); initPeople(); scene.add(folk.group);
-  await pause(); initRain(scene, LITE); scene.add(buildCar(city.mat)); car.body.visible = false; await pause(); initTraffic(); await pause(); scene.add(initVehicles(), initStreet(), route, ...initLine());
+  buildingCity(.71); await initCity(rest);
+  buildingCity(.79); await buildLandmarks(rest); scene.add(city.group); await pause();
+  buildingCity(.85); initNature(LIGHT ? 1000 : LITE ? 1800 : 5000, renderer); if (LITE) { nature.reach = LIGHT ? 330 : 420; terrain.detail = 1.2; } scene.add(nature.group); Q.built = true; await pause(); initPeople(); scene.add(folk.group);
+  buildingCity(.91); await pause(); initRain(scene, LITE); await pause(); initTraffic(); await pause(); scene.add(initStreet(), route, ...initLine());
   for (const o of [scene, terrain.group, city.group, nature.group]) o.matrixAutoUpdate = false;       // they stay where they are (the people's group does not); otherwise every picture works out the place of everything in them again
   controls = new MapControls(camera, canvas); Object.assign(controls, { enableDamping: true, dampingFactor: .14, zoomToCursor: true, minDistance: 45, maxDistance: 36000, maxPolarAngle: 1.5, rotateSpeed: .6 });
   controls.addEventListener('change', wake); controls.addEventListener('start', still);
   canvas.addEventListener('wheel', e => { if (mode === 'drive' || e === fed || e.ctrlKey) return; e.preventDefault(); e.stopImmediatePropagation(); roll = clamp(roll + e.deltaY * (e.deltaMode ? 30 : 1) * 2.6, -1500, 1500); rollAt = { clientX: e.clientX, clientY: e.clientY }; wake(); }, { capture: true, passive: false });       // a notch goes a good step nearer, spread over a few pictures
   for (const b of W.barangays) for (const r of b.rings) for (let i = 0; i < r.length; i += 2) { EDGE[0] = Math.min(EDGE[0], r[i]); EDGE[1] = Math.min(EDGE[1], r[i + 1]); EDGE[2] = Math.max(EDGE[2], r[i]); EDGE[3] = Math.max(EDGE[3], r[i + 1]); }
   const h = OPEN(); setPose({ ...h, d: h.d * 2.4, el: h.el + 12 * deg, from: h.from + .35 }); resize(); addEventListener('resize', resize); updatePaint(0, 0, true);
-  const redraw = () => { $('lost').close(); lostContext(); drawMasonry(renderer); redrawNature(); redrawPeople(); if (LITE && U.uSat.value) { U.uSat.value = null; ground2(!LIGHT && !navigator.connection?.saveData).catch(() => ground2()).then(b => { satellite(b, true); wake(); }); } const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); }; canvas.addEventListener('webglcontextrestored', redraw); ready = true; if (missed) redraw();   // phones drop the context in the background, and the street pictures with it
-  try { raising = false; loading(1); const image = await picture; raising = true; clearTimeout(stalled); $('load-text').textContent = 'Building the city'; satellite(image, LITE); } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
-  ui(); await Promise.race([shaders(), new Promise(r => setTimeout(r, 8000))]);
-  requestAnimationFrame(t => { try { last = t; tick(t); warm(); } catch (e) { console.error(e); return fail('Something went wrong while building the map.'); } setTimeout(finer, 1500); $('loader').remove(); $('doors').hidden = false; $('welcome').classList.remove('loading'); if (back) again(); else flyTo(OPEN(), 7000, { turn: .004 }); });
+  const redraw = () => { $('lost').close(); lostContext(); resetHouseTexture(); drawMasonry(renderer); redrawNature(); redrawPeople(); if (LITE && U.uSat.value) { U.uSat.value = null; ground2(upgraded).catch(() => ground2()).then(b => { satellite(b, true); wake(); }); } const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); }; canvas.addEventListener('webglcontextrestored', redraw); if (missed) redraw();   // phones drop the context in the background, and the street pictures with it
+  try { if (!small) loading(.94); satellite(await picture, LITE); loading(.96, 'Getting ready'); } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
+  ui(); ready = true; await Promise.race([shaders(), new Promise(r => setTimeout(r, 8000))]);
+  requestAnimationFrame(t => { try { last = t; tick(t); warm(); } catch (e) { console.error(e); return fail('Something went wrong while building the map.'); } if (!LITE) setTimeout(finer, 1500); loading(1); $('loader').remove(); $('doors').hidden = false; $('welcome').classList.remove('loading'); if (back) { again(); kept('back', null); back = null; } else flyTo(OPEN(), 7000, { turn: .004 }); });
 }
 // some devices take the picture away when graphics memory runs short, and not all give it back: open again at the same place in a lighter version. When that is not possible, say so instead of leaving a blank screen with only the names
 function gone() {
   if (!renderer.getContext().isContextLost() || $('lost').open) return; if (!ready || document.hidden || $('wrong').open) return setTimeout(gone, 3000);
-  const next = LITE ? 2 : 1, reopen = () => { kept('back', JSON.stringify(mode === 'drive' ? { street: true, x: car.x, z: car.z, h: car.h } : controls ? pose() : null)); location.reload(); };
+  const next = LITE ? 2 : 1, reopen = () => { if (!back) kept('back', JSON.stringify(checkpoint())); location.reload(); };
   if (!LIGHT && +kept('light') < next) { kept('light', next); if (+kept('light') === next) return reopen(); }       // once for each version, so it can never go round in circles
   show('lost'); $('lost-again').onclick = reopen; $('lost').onclose = () => setTimeout(gone, 3000);
 }
-function again() { enter(); if (back.street) startDrive(back.x, back.z, null, back.h); else setPose(back); }
+// Only a graphics recovery reopens a trip. Normal visits still start at the welcome screen.
+// Rebuild the route and shop offer from identifiers. The saved wallet stays authoritative.
+function checkpoint() {
+  if (!driven) return pose();
+  const { x, z, h, ride } = car.left || car;
+  return {
+    street: true, x, z, h, ride, hour, yaw: view.yaw, tilt: view.tilt, seat: seat(),
+    walker: car.foot && { x: car.x, z: car.z, h: car.h },
+    map: mode === 'map' && pose(), auto: mode === 'map' ? driver : ferry,
+    trip: pasada.snapshot(), dish: errand?.dish, shop: errand?.id, added: invitation?.added,
+    route: goal && !goal.quiet && { x: goal.x, z: goal.z, name: goal.name, place: goal.p?.id,
+      food: goal.food, outing: goal.outing, fromStall: !!goal.stall }
+  };
+}
+function again() {
+  enter();
+  const inTown = p => p && Number.isFinite(p.x) && Number.isFinite(p.z) &&
+    p.x >= W.x0 && p.x <= W.x1 && p.z >= W.z0 && p.z <= W.z1;
+  if (!back.street) return setPose(inTown(back) && back.d > 0 ? back : OPEN());
+  if (!inTown(back)) return startDrive(...DRIVE_FROM);
+  startDrive(back.x, back.z, null, back.h);
+  if (mode !== 'drive') return startDrive(...DRIVE_FROM);
+  if (rides.includes(back.ride) && back.ride !== car.ride) choose(back.ride);
+  if (HOURS.some(([name]) => name === back.hour) && back.hour !== hour) setHour(back.hour);
+  const w = back.walker, r = back.route;
+  if (inTown(w) && Number.isFinite(w.h) && wall(w.x, w.z).d > .1) dismount(w.x, w.z, w.h);
+  if (Number.isInteger(back.seat) && VIEWS[back.seat]) seat(back.seat);
+  if (Number.isFinite(back.yaw) && Number.isFinite(back.tilt)) {
+    view.yaw = back.yaw; view.tilt = back.tilt; view.fresh = true;
+  }
+  if (!pasada.restore(back.trip)) {
+    if (back.dish) errand = shops.door(back.dish, back.shop) || shops.door(back.dish);
+    if (r?.food && errand) fetchFrom(errand.dish, errand);
+    else if (inTown(r) && !r.food && typeof r.name === 'string') {
+      lead({ x: r.x, z: r.z, name: r.name, look: PLACES.find(p => p.id === r.place), outing: !!r.outing });
+      if (goal && w && r.fromStall) goal.stall = { x: w.x, z: w.z };
+    }
+    const state = pasada.afternoon();
+    if (state.done.includes(back.added)) afternoonStep({ ...state, added: back.added, key: 'afternoon' });
+  }
+  if (goal && back.auto) ride(true);
+  if (inTown(back.map) && [back.map.d, back.map.el, back.map.from, back.map.y].every(Number.isFinite)) {
+    leaveDrive(); still(); setPose(back.map);
+  }
+}
 
 // what only a drive shows is hidden on the map: have its shaders made in the background now, not all at once on the first metre
 function warm() { car.body.visible = folk.group.visible = true; renderer.render(scene, camera); car.body.visible = folk.group.visible = false; setTimeout(tune, 400); shaders(); }
@@ -143,7 +228,7 @@ function mapStep(dt) {
 }
 
 // ---------- every frame
-let lod = 0, blend = null; const perf = { list: [], busy: 0, at: 0, step: 0, ratio: 1, max: 1, cap: 0, trial: null, calm: 0, wait: 2, work: 0, bad: 0, full: 0, eased: false }, SHARP = [1, .82, .66, ...(LIGHT ? [] : [.58])], WORK = [1, .75, .55];
+let lod = 0, blend = null, pausedFrames = 0; const perf = { list: [], busy: 0, at: 0, step: 0, ratio: 1, max: 1, cap: 0, trial: null, calm: 0, wait: 2, work: 0, bad: 0, full: 0, eased: false }, SHARP = [1, .82, .66, ...(LIGHT ? [] : [.58])], WORK = [1, .75, .55];
 const beside = () => innerWidth > 860 || innerHeight <= 520 && innerWidth >= 600;              // the panel stands at the side; otherwise it is a sheet at the bottom (style.css)
 const room = [0, 0], slid = [0, 0], offset = k => { if (k && (slid[0] || slid[1])) camera.setViewOffset(innerWidth, innerHeight, slid[0] * k, slid[1] * k, innerWidth, innerHeight); else { camera.clearViewOffset(); camera.updateProjectionMatrix(); } };
 function frameView() {                                     // keep the subject in the part of the screen the panels leave free
@@ -152,7 +237,7 @@ function frameView() {                                     // keep the subject i
 function resize() { fitGuide(); perf.max = Math.min(devicePixelRatio || 1, 2, Math.sqrt(Q.pixels / (innerWidth * innerHeight))); perf.ratio = perf.max * SHARP[perf.step]; miniN = 0; renderer.setPixelRatio(perf.ratio); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; frameView(); if (mode === 'drive') { camera.clearViewOffset(); camera.updateProjectionMatrix(); } else { slid[0] = room[0]; slid[1] = room[1]; } }
 const setRatio = r => { perf.ratio = r; renderer.setPixelRatio(r); renderer.setSize(innerWidth, innerHeight, false); };
 // fewer pixels, or things closer by, only when that really makes frames faster; some screens are simply capped at 30 a second. When nothing helps enough, the next visit starts a version lighter: never a reload
-const ease = k => { perf.work = k; if (LITE) nature.reach = 420 * WORK[k]; Q.reach = perf.shade * WORK[k]; };
+const ease = k => { perf.work = k; if (LITE) nature.reach = (LIGHT ? 330 : 420) * WORK[k]; Q.reach = perf.shade * WORK[k]; };
 function adapt(ms, now, loading) {
   if (perf.mode !== mode) { perf.mode = mode; perf.list = []; perf.busy = 0; perf.at = now + 5000; } if (now < perf.at) return;      // the first seconds of the map and of a ride are all loading
   perf.list.push(ms); if (loading) perf.busy++; const n = perf.list.length; if (now - perf.at < 5000 || n < 20) return; const avg = perf.list.sort((a, b) => a - b)[Math.floor(n * .7)], skip = perf.busy > n / 2 && avg < 45; perf.list = []; perf.busy = 0; perf.at = now; if (skip) return;      // seven of ten frames are at least this fast, so single hitches do not count; loading work is not slowness, though it never takes 45 ms by itself
@@ -165,20 +250,27 @@ function adapt(ms, now, loading) {
 }
 function tick(now) {
   requestAnimationFrame(tick); const ms = now - last, dt = Math.min(ms / 1000, .1); last = now;
-  const driving = mode === 'drive'; padKeys(); if (!driving && !flight && awake <= 0) { controls.update(); if (awake <= 0) return; } awake--; frame++;
+  if (lost) return; // Freeze the ride as soon as the picture disappears.
+  const driving = mode === 'drive'; padKeys();
+  // Menus do not need a new street picture every frame. Keep controller input,
+  // settings previews, resizes, the moving workshop and context recovery alive.
+  if (driving && halt && !$('mine').open && !staged && !skyBusy() && !held) {
+    if (pausedFrames++ >= 2 && awake < 45) return;
+  } else pausedFrames = 0;
+  if (!driving && !flight && awake <= 0) { controls.update(); if (awake <= 0) return; } awake--; frame++;
   let d, fx, fz;
   if (driving && halt) { fx = car.x; fz = car.z; d = 60; } else if (driving) {        // a menu or the large map is open: everything waits
-    car.horn = car.foot ? 0 : horn || pad.horn || input.horn || 0; car.bump = Math.max(car.bump, updateTraffic(dt, car, wanted(car, LITE, busy()))); if (car.foot) stroll(dt); else { chauffeur(); drive(dt); } pasada.step(dt); noteVisit(dt); shops.step(dt, car.x, car.z, placePeople); updatePeople(dt, car, AIR.uNight.value, Math.round((LITE ? 18 : 60) * WORK[perf.work])); car.foot ? trail(camera, dt) : follow(camera, dt); hear(dt); fx = car.x; fz = car.z; d = 60;
+    car.horn = car.foot ? 0 : horn || pad.horn || input.horn || 0; car.bump = Math.max(car.bump, updateTraffic(dt, car, wanted(car, LITE, busy()))); if (car.foot) stroll(dt); else { chauffeur(dt); drive(dt); } pasada.step(dt); noteVisit(dt); shops.step(dt, car.x, car.z, placePeople); updatePeople(dt, car, AIR.uNight.value, Math.round((LITE ? 18 : 60) * WORK[perf.work])); car.foot ? trail(camera, dt) : follow(camera, dt); frameArrival(); hear(dt); fx = car.x; fz = car.z; d = 60;
     if (blend) { blend.t = Math.min(1, blend.t + dt / 1.8); const e = 1 - (1 - blend.t) ** 4 * (1 + 4 * blend.t), p = camera.position.clone(); camera.position.lerpVectors(blend.p, p, e).y = Math.max(blend.p.y + (p.y - blend.p.y) * e ** 3, p.y); camera.lookAt(V.lerpVectors(blend.look, view.look, e)); { const to = camera.fov; camera.fov = blend.fov + (to - blend.fov) * e; offset(1 - e); camera.fov = to; } if (blend.t > .55 && U.uMap.value) { U.uMap.value = 0; updatePaint(car.x, car.z, true); } if (blend.t === 1) { blend = null; slid.fill(0); } }      // over the roofs first, then down to the street
-  } else { d = mapStep(dt); fx = controls.target.x; fz = controls.target.z; if (!U.uMap.value && !(flight?.low && flight.t < .3)) { U.uMap.value = 1; updatePaint(fx, fz, true); } }
+  } else { d = mapStep(dt); if (LITE && !requested && !$('top').hidden && !flight && d < 1500) finer(); fx = controls.target.x; fz = controls.target.z; if (!U.uMap.value && !(flight?.low && flight.t < .3)) { U.uMap.value = 1; updatePaint(fx, fz, true); } }
   if (!driving || !halt) showLine(driving && !held && !document.body.classList.contains('clean') ? way : null, dt, pasada.now?.is !== 'ride', !!goal?.dark);      // a passenger says where to stop
   if (halt && driving && !held) stage(dt); if (held) { camera.clearViewOffset(); camera.position.set(...held.p); camera.fov = held.fov; camera.near = 1; camera.far = 32000; camera.lookAt(...held.look); camera.updateProjectionMatrix(); }
   camera.updateMatrixWorld(); updateVehicles(camera, driving && !halt ? dt : 0); const c = camera.position, low = c.y - ground(clamp(c.x, W.x0, W.x1), clamp(c.z, W.z0, W.z1));
   updatePaint(fx, fz, false, d); lod = updateTerrain(c, frame, driving ? 4 : 7);
-  const more = updateCity(c, driving ? (LIGHT ? 900 : LITE ? 1500 : 2600) * WORK[perf.work] : (LIGHT ? 2200 : LITE ? 3200 : 6500), driving ? 3 : 7), trees = updateNature(driving ? fx + Math.sin(car.h) * 180 : fx, driving ? fz - Math.cos(car.h) * 180 : fz, driving || d < 2600, driving ? 3 : 7, camera);
+  const more = updateCity(c, driving ? (LIGHT ? 700 : LITE ? 1300 : 2600) * WORK[perf.work] : (LIGHT ? 2200 : LITE ? 3200 : 6500), driving ? 3 : 7), trees = updateNature(driving ? fx + Math.sin(car.h) * 180 : fx, driving ? fz - Math.cos(car.h) * 180 : fz, driving || d < 2600, driving ? 3 : 7, camera);
   const walls = updateStreet(fx, fz, driving ? 0 : d, driving ? 2 : 5); lampLight([...lamps, ...church, ...square, ...chapels, ...outside, ...gardens], driving ? fx + Math.sin(car.h) * 16 : fx, driving ? fz - Math.cos(car.h) * 16 : fz); nature.near = folk.group.visible = driving || !!flight?.low; pending = lod + more + trees + walls + building() + (blend || flight ? 1 : 0) + skyBusy() + sharper; if (pending > sharper) awake = Math.max(awake, 12); updateLight(driving && !blend, d, low, calm.matches ? 0 : now / 1000);
   updateRain(camera, driving ? car.vx : 0, driving ? car.vz : 0); if (!calm.matches) nature.time.value = now / 1000;
-  if (ms < 400 && !document.hidden) adapt(ms, now, lod || more || trees || walls);   // resizing clears the canvas, so do it before drawing
+  if (!halt && ms < 400 && !document.hidden) adapt(ms, now, lod || more || trees || walls);   // resizing clears the canvas, so do it before drawing
   renderer.render(scene, camera); if (driving) hud(now); labels(driving, d);
 }
 
@@ -297,7 +389,7 @@ function ui() {
   $('panel-close').onclick = shut; $('card-drive').onclick = () => { pasada.end(); startDrive(spot.x, spot.z, spot.look, spot.look ? null : pose().from + Math.PI); };
   $('card-way').onclick = () => { pasada.end(); if (car.foot) { mount(); const s = stop(spot.x, spot.z, spot.look); trial = s && findWay(car.x, car.z, s.x, s.z) || trial; } const to = spot, [x, z] = from(), [, , dx, dz] = point(trial, 3); startDrive(x, z, null, Math.atan2(dx, -dz)); lead(to); if (goal) ride(true); };      // set down facing the way, with someone who drives
   $('panel').addEventListener('keydown', e => { if (e.key === 'Escape' && e.target !== box) { e.preventDefault(); shut(); } }); sheet(); $('to-street').onclick = toStreet; $('mini-open').onclick = leaveDrive; $('door-tour').onclick = () => { enter(); setGroup(MUST); showPlace(setOf(MUST)[0]); $('card-title').focus({ preventScroll: true }); }; $('door-map').onclick = () => { enter(); home(); canvas.focus({ preventScroll: true }); }; $('door-street').onclick = () => { enter(); pasada.start(true); };
-  let down = null; canvas.addEventListener('pointerdown', e => { down = e.isPrimary || mode === 'drive' ? { x: e.clientX, y: e.clientY, X: e.clientX, Y: e.clientY, t: e.timeStamp, id: e.pointerId } : null; if (mode === 'drive') { if (!free) canvas.setPointerCapture(e.pointerId); view.idle = -1e9; } });
+  let down = null; canvas.addEventListener('pointerdown', e => { down = e.isPrimary || mode === 'drive' ? { x: e.clientX, y: e.clientY, X: e.clientX, Y: e.clientY, t: e.timeStamp, id: e.pointerId } : null; if (mode === 'drive') { arrival = null; if (!free) canvas.setPointerCapture(e.pointerId); view.idle = -1e9; } });
   canvas.addEventListener('pointermove', e => {
     if (mode === 'drive') { const held = down?.id === e.pointerId && e.buttons; if (free === 'lock') gaze(clamp(e.movementX, -150, 150) * .003, clamp(e.movementY, -150, 150) * .0024); else if (held || free && e.pointerType === 'mouse') { const o = held ? down : free, k = e.pointerType === 'mouse' ? .005 : .008; gaze((e.clientX - (o.x ?? e.clientX)) * k, (e.clientY - (o.y ?? e.clientY)) * k * .8); for (const q of [down, free]) if (q) { q.x = e.clientX; q.y = e.clientY; } } }
     else if (!e.buttons) canvas.style.cursor = named(e) ? 'pointer' : '';
@@ -370,7 +462,7 @@ let free = null, freed = 0, tipTill = 0, taught = false; const NEARER = [3, 0, 1
 const unlook = () => { if (!free) return; if (free === 'lock') document.exitPointerLock(); free = null; freed = performance.now(); document.body.classList.remove('looking'); tip('Click the picture to look around.', 2.5); };
 const lookFree = () => { free = {}; document.body.classList.add('looking'); tip('<kbd>Esc</kbd> to stop looking around.', 3); try { canvas.requestPointerLock()?.catch(() => {}); } catch {} };
 document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement === canvas) { if (free) free = 'lock'; else document.exitPointerLock(); } else if (free === 'lock') unlook(); });
-const sit = n => { seat(n); choices(); };
+const sit = n => { arrival = null; seat(n); choices(); wake(); };
 const DRIVE_FROM = [-60, -160, null, 4.29], KEYS = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', Space: 'hand', KeyB: 'back', ShiftLeft: 'run', ShiftRight: 'run' };
 // the street where one stops for a landmark or any other spot
 function stop(x, z, look, ways = street) {
@@ -378,10 +470,18 @@ function stop(x, z, look, ways = street) {
   const on = look && nearestRoad(x, z, 8, 7, ways), before = on && Array.from({ length: 32 }, (_, i) => nearestRoad(x + Math.sin(i / 5.1) * 32, z - Math.cos(i / 5.1) * 32, 6, 7, ways)).filter(r => r && r.way.c === on.way.c).sort((a, b) => Math.abs(b.dx * (x - b.x) + b.dz * (z - b.z)) - Math.abs(a.dx * (x - a.x) + a.dz * (z - a.z)))[0];      // a bridge: some way before it on its own street
   return before || front || nearestRoad(x, z, 25, 7, ways) || nearestRoad(x, z, 130, 5, ways) || nearestRoad(x, z, 1500, 7, ways);
 }
-function startDrive(x, z, look, want) {
-  const near = look ? null : street, walks = car.foot && !look && x === car.x && z === car.z, r = walks ? car : stop(x, z, look, near), again = mode === 'drive'; if (!r) return; if (look && look.at) { const [a, b] = at(...look.at); want = Math.atan2(a - r.x, -(b - r.z)); } if (!walks && !place(r.x, r.z, want, near)) return;      // to look at a landmark also on its footpath
-  enter(); closeAll(); closeCard(); setGroup(null); panel(null); still(); keys.clear(); mode = 'drive'; driven = true; lead(null); errand = null; ride(false); if (me) { unmark(me); me = null; } layer(); if (again) clearTraffic(); frameView(); controls.enabled = false; car.body.visible = true; car.travelled = 0; U.uSel.value = -1; Object.keys(input).forEach(k => input[k] = 0); view.tilt = 0; view.yaw = look && Math.hypot(x - car.x, z - car.z) > 8 ? wrap(Math.atan2(x - car.x, car.z - z) - car.h) : 0; tipTill = 0; blend = calm.matches || again ? null : { t: 0, fov: camera.fov, p: camera.position.clone(), look: controls.target.clone() }; if (!blend) { U.uMap.value = 0; slid.fill(0); offset(0); }
-  if (walks) { view.yaw = car.h; view.fresh = true; trail(camera, 0); view.fresh = true; } else for (const a of [view.yaw, view.yaw / 2, 0]) { view.yaw = a; view.fresh = true; follow(camera, 0); if (Math.hypot(view.p.x - car.x, view.p.z - car.z) > 3) break; } view.fresh = true;      // it looks at the landmark; with a house right behind the camera has no room, so then less far aside, or ahead
+function startDrive(x, z, look, want, resume = false) {
+  const near = look ? null : street, walks = car.foot && !look && x === car.x && z === car.z, r = walks || resume ? car : stop(x, z, look, near), again = mode === 'drive'; if (!r) return; if (look && look.at) { const [a, b] = at(...look.at); want = Math.atan2(a - r.x, -(b - r.z)); } if (!resume && !walks && !place(r.x, r.z, want, near)) return;      // to look at a landmark also on its footpath
+  arrival = null; enter(); closeAll(); closeCard(); setGroup(null); panel(null); still(); keys.clear(); mode = 'drive'; driven = true;
+  if (!resume) { lead(null); errand = invitation = null; ride(false); }
+  else {
+    // Reuse the same curb, route and offer. Don't roll into traffic while
+    // the map camera is descending or silently advance past a stop.
+    car.vx = car.vz = car.speed = car.w = car.steer = 0;
+    trace();
+  }
+  if (me) { unmark(me); me = null; } layer(); if (again) clearTraffic(); frameView(); controls.enabled = false; car.body.visible = true; if (!resume) car.travelled = 0; U.uSel.value = -1; Object.keys(input).forEach(k => input[k] = 0); if (!resume) { view.tilt = 0; view.yaw = look && Math.hypot(x - car.x, z - car.z) > 8 ? wrap(Math.atan2(x - car.x, car.z - z) - car.h) : 0; } tipTill = 0; blend = calm.matches || again ? null : { t: 0, fov: camera.fov, p: camera.position.clone(), look: controls.target.clone() }; if (!blend) { U.uMap.value = 0; slid.fill(0); offset(0); }
+  if (walks) { if (!resume) view.yaw = car.h; view.fresh = true; trail(camera, 0); view.fresh = true; } else for (const a of [view.yaw, view.yaw / 2, 0]) { view.yaw = a; view.fresh = true; follow(camera, 0); if (Math.hypot(view.p.x - car.x, view.p.z - car.z) > 3) break; } view.fresh = true;      // it looks at the landmark; with a house right behind the camera has no room, so then less far aside, or ahead
   // Leave room for the controls in a tight portrait view. At the Patyo,
   // keep the tree at the edge and the church behind the bandstand.
   if (!walks && look && camera.aspect < 1 && Math.abs(view.yaw) < 1.2 &&
@@ -389,24 +489,28 @@ function startDrive(x, z, look, want) {
        clearBehind(car.x, car.z, car.h + view.yaw / 2, 9, [])[1] > 5.2)) {
     view.yaw /= 2; view.fresh = true; follow(camera, 0); view.fresh = true;
   }
+  if (look && !walks && !view.mode) {
+    view.yaw = wrap(openAngle(car.h + view.yaw) - car.h);
+    view.fresh = true; follow(camera, 0); view.fresh = true;
+  }
   fillTraffic(car, wanted(car, LITE, busy())); updatePaint(car.x, car.z, true); $('map-ui').hidden = true; $('drive-ui').hidden = false; tipTill = 0; startSound(); resize(); canvas.focus({ preventScroll: true }); met = null; metTill = 0; if (look?.group) meet(look, performance.now() + 1000);
 }
 function leaveDrive() {                                     // up over the vehicle, which waits there; so does the way it was on
-  if (mode !== 'drive') return; invitation = null; dismissNotice(); pasada.hint(); closeAll(); driver = ferry; ride(false); unlook(); mode = 'map'; stopSound(); clearTraffic(); horn = 0; for (const k in input) input[k] = 0; frameView(); controls.enabled = true; car.body.visible = false; blend = null; $('drive-ui').hidden = true; $('map-ui').hidden = false; layer(); me = mark('l-place', 'You are here', car.x, car.z, 3, -1.5, toStreet); me.me = true; me.el.classList.add('me'); trace(); if (calm.matches) camera.fov = 45; controls.target.copy(view.look); flyTo({ x: car.x, z: car.z, d: 300, el: 38 * deg }, 2600, { low: true }); if (!flight) { U.uMap.value = 1; updatePaint(car.x, car.z, true); } canvas.focus({ preventScroll: true });
+  if (mode !== 'drive') return; progressNotice(performance.now()); dismissNotice(); pasada.hint(); closeAll(); driver = ferry; ride(false); unlook(); mode = 'map'; stopSound(); clearTraffic(); horn = 0; for (const k in input) input[k] = 0; frameView(); controls.enabled = true; car.body.visible = false; blend = null; $('drive-ui').hidden = true; $('map-ui').hidden = false; layer(); me = mark('l-place', 'You are here', car.x, car.z, 3, -1.5, toStreet); me.me = true; me.el.classList.add('me'); trace(); if (calm.matches) camera.fov = 45; controls.target.copy(view.look); flyTo({ x: car.x, z: car.z, d: 300, el: 38 * deg }, 2600, { low: true }); if (!flight) { U.uMap.value = 1; updatePaint(car.x, car.z, true); } canvas.focus({ preventScroll: true });
 }
 let me = null, driver = false; const MAPWORDS = canvas.ariaLabel, layer = () => { document.body.dataset.layer = mode === 'drive' ? 'street' : 'map'; canvas.ariaLabel = mode === 'drive' ? 'Street of Tayabas City. Arrow keys drive, M goes up to the map.' : MAPWORDS; };
 function toStreet(then) {                                       // back to the vehicle when it is on its way or in view, down to the place on the card, or to the street under the middle of the map
-  if (mode === 'drive') return; const busy = driven && (goal || pasada.on); if (!busy && !$('card').hidden && !$('card-drive').hidden) { $('card-drive').click(); return then?.call?.(); } const p = pose(), back = busy || driven && Math.hypot(p.x - car.x, p.z - car.z) < Math.max(80, p.d * .35), to = back && goal, [x, z, , h] = back ? [car.x, car.z, , car.h] : barangayAt(p.x, p.z) && nearestRoad(p.x, p.z, 1500, 7) ? [p.x, p.z, , p.from + Math.PI] : DRIVE_FROM;
-  const land = () => { startDrive(x, z, null, h); if (to) { lead({ ...to, look: to.p }); if (goal && driver) ride(true); } then?.call?.(); }; if (p.d > 1000 || Math.hypot(p.x - x, p.z - z) > 600) flyTo({ x, z, d: 420, el: 32 * deg }, 1500, { end: land }); else land();
+  if (mode === 'drive') return; const busy = driven && !!(goal || errand || invitation || pasada.on); if (!busy && !$('card').hidden && !$('card-drive').hidden) { $('card-drive').click(); return then?.call?.(); } const p = pose(), back = busy || driven && Math.hypot(p.x - car.x, p.z - car.z) < Math.max(80, p.d * .35), [x, z, , h] = back ? [car.x, car.z, , car.h] : barangayAt(p.x, p.z) && nearestRoad(p.x, p.z, 1500, 7) ? [p.x, p.z, , p.from + Math.PI] : DRIVE_FROM;
+  const land = () => { startDrive(x, z, null, h, !!back); if (back && goal && driver) ride(true); then?.call?.(); }; if (p.d > 1000 || Math.hypot(p.x - x, p.z - z) > 600) flyTo({ x, z, d: 420, el: 32 * deg }, 1500, { end: land }); else land();
 }
 // ---------- the one who drives: follows the way on the right-hand side, slows for corners, stops behind others, and gives way the moment the player touches anything
 let ferry = false, parking = false, waiting = 0, stuck = 0, best = [null, 0, 0]; const mine = () => { if (ferry || parking) { ride(false); tip('You drive now.', 2.5); } };
 function ride(on) {
   if (on && car.foot) { mount(); if (goal) seek(); }
   if (on && way && car.road && !street(car.road.way)) { const [, , dx, dz] = point(way, 3); place(car.x, car.z, Math.atan2(dx, -dz)); }      // no turning between the walls of a footpath: the driver starts on the street
-  if (ferry || parking) for (const k in input) input[k] = 0; ferry = on; parking = false; waiting = stuck = 0; $('ferry').textContent = on ? 'I will drive' : 'Drive me there'; if (on) { taught = true; $('pads').classList.remove('new', 'stop'); tip(by === 'touch' ? 'Sit back. Touch the controls to drive.' : 'Sit back. Any arrow key to drive.', 4); } }
+  if (ferry || parking) for (const k in input) input[k] = 0; ferry = on; parking = false; waiting = stuck = 0; best[0] = null; $('ferry').textContent = on ? 'I will drive' : 'Drive me there'; if (on) { taught = true; $('pads').classList.remove('new', 'stop'); tip(by === 'touch' ? 'Sit back. Touch the controls to drive.' : 'Sit back. Any arrow key to drive.', 4); } }
 const blocked = (wide, e = 0) => { const S = Math.sin(car.h), C = Math.cos(car.h); let gap = 1e9; for (const g of agents) { const f = (g.x - car.x) * S - (g.z - car.z) * C, r = (g.x - car.x) * C + (g.z - car.z) * S; if (f > 0 && f < 26 && Math.abs(r - Math.sin(e) * f * .6) < wide) gap = Math.min(gap, f - g.kind.L / 2 - 3.2); } return gap; };       // metres to who drives ahead
-function chauffeur() {
+function chauffeur(dt = 1 / 60) {
   if (!ferry && !parking) return; if (Math.abs(pad.gas) > .2 || Math.abs(pad.steer) > .2) return mine(); const v = car.speed; input.hand = input.up = input.down = input.left = input.right = 0;
   if (parking) { if (v > .5) input.down = 1; else ride(false); return; } if (!way) return ride(false);
   const left = way.L - way.at;
@@ -415,14 +519,14 @@ function chauffeur() {
     if (v > .5) input.down = 1;
     return;
   }
-  if (best[0] !== goal || left < best[1] - 1 || left > best[1] + 60) best = [goal, left, 0]; else if (++best[2] > 900) { const [x, z, dx, dz] = point(way, Math.min(way.L, way.at + 6)); best = [null, 0, 0]; stuck = 0; if (place(x, z, Math.atan2(dx, -dz))) view.fresh = true; return; }      // fifteen seconds without getting nearer, also when it circles and the way is looked up anew: set down again a little farther on
+  if (best[0] !== goal || left < best[1] - 1 || left > best[1] + 60) best = [goal, left, 0]; else if ((best[2] += dt) > 15) { const [x, z, dx, dz] = point(way, Math.min(way.L, way.at + 6)); best = [null, 0, 0]; stuck = 0; if (place(x, z, Math.atan2(dx, -dz))) view.fresh = true; return; }      // fifteen seconds without getting nearer, also when it circles and the way is looked up anew: set down again a little farther on
   const wide = car.ride === 'jeepney' ? 2 : 1.5, ahead = Math.min(way.L, way.at + 3.5 + Math.abs(v) * .7), [x, z, dx, dz] = point(way, ahead), hw = car.road?.way.hw || 3, off = way.L - way.at < 8 ? 0 : clamp(Math.min(hw * .42, hw - wide), 0, 1.7) * (car.road?.way.one ? .4 : 1);
   let keep = off, room = 0; for (const k of [0, -.3, .3, -.6, .6, -.9, .9, -1.3, 1.3, -1.7]) { const o = clamp(off + k, 0, Math.max(off, hw - 1)), d = Math.min(wide + .1, wall(x - dz * o, z + dx * o, 'hard').d); if (d > room + .05) { room = d; keep = o; } }      // on the right, or a little beside that where a wall, a post or a guard house stands
   const X = x - dz * keep, Z = z + dx * keep, e = wrap(Math.atan2(X - car.x, car.z - Z) - car.h);
   let top = Math.hypot(car.x, car.z) < 1500 ? 8 : 13; for (const s of [6, 14, 24, 36]) { const [, , a, b] = point(way, Math.min(way.L, way.at + s)), bend = Math.abs(wrap(Math.atan2(a, -b) - car.h)); top = Math.min(top, Math.sqrt((3.2 / (1 + bend * 1.6)) ** 2 + Math.max(0, s - 5) * 2.6 + (bend < .25 ? 1e3 : 0))); }
   const gap = blocked(wide, e);
-  waiting = gap < 2 ? waiting + 1 : 0; if (waiting < 300) top = Math.min(top, Math.max(0, gap - 1) * .55); else if (waiting > 420) waiting = 0;      // after five seconds behind something that does not move it squeezes past
-  stuck = stuck < 0 ? stuck + 1 : top > .5 && Math.abs(v) < .4 ? stuck + 1 : 0; if (stuck > 90) stuck = -110; if (stuck < 0) { input.down = .7; input.left = e > 0 ? 1 : 0; input.right = e > 0 ? 0 : 1; return; }      // against a wall in a tight bend: back a little with the wheel the other way
+  waiting = gap < 2 ? waiting + dt : 0; if (waiting < 5) top = Math.min(top, Math.max(0, gap - 1) * .55); else if (waiting > 7) waiting = 0;      // after five seconds behind something that does not move it squeezes past
+  stuck = stuck < 0 ? Math.min(0, stuck + dt) : top > .5 && Math.abs(v) < .4 ? stuck + dt : 0; if (stuck > 1.5) stuck = -1.8; if (stuck < 0) { input.down = .7; input.left = e > 0 ? 1 : 0; input.right = e > 0 ? 0 : 1; return; }      // against a wall in a tight bend: back a little with the wheel the other way
   top = Math.max(top / (1 + Math.abs(e) * 1.6), top > .5 ? 1.8 : 0); input.left = clamp(-e * 2.6, 0, 1); input.right = clamp(e * 2.6, 0, 1); input.up = v < top ? clamp((top - v) * .8, .25, 1) : 0; input.down = v > top + .8 && v > .4 ? clamp((v - top) * .4, .2, 1) : 0;
 }
 const busy = () => AIR.uNight.value > .5 ? .45 : NOW.wet > .5 ? .7 : NOW.el > 55 ? .75 : 1;   // fewer vehicles at midday, in rain and at night
@@ -432,7 +536,7 @@ function hear(dt) {                                        // what the ears need
   around.road = car.under; around.others = nearest(car, 4); updateSound(car, around, car.horn, dt);
 }
 const toRoad = () => { closeAll(); const [, , a, b] = way && way.off < 30 ? point(way, way.at + 3) : []; place(car.x, car.z, a === undefined ? car.h : Math.atan2(a, -b)); }, nextView = () => sit((seat() + 1) % VIEWS.length),
-  takeRide = name => { if (pasada.now?.is === 'ride' && name !== 'tricycle') return tip('First bring the passenger there.', 3); choose(name); choices(); }, nextRide = () => takeRide(rides[(rides.indexOf(car.ride) + 1) % rides.length]),
+  takeRide = name => { if (pasada.now?.is === 'ride' && name !== 'tricycle') return tip('First bring the passenger there.', 3); if (name !== 'tricycle' && pasada.now?.is === 'fetch') pasada.cancelPickup(); arrival = null; choose(name); choices(); wake(); }, nextRide = () => takeRide(rides[(rides.indexOf(car.ride) + 1) % rides.length]),
   choices = () => { const dull = WEATHER.some(w => w[0] === hour); if (!dull) sun = hour; for (const [id, v] of [['hours', dull ? '' : hour], ['weather', dull ? hour : 'clear'], ['ride', car.ride], ['cam', seat()]]) { let now = ''; for (const b of $(id).children) { const on = b.dataset.v === `${v}`; b.setAttribute('aria-pressed', on); if (on) now = b.title; } $(id + '-now').textContent = now || 'Daytime'; } };
 function driveUi() {
   const pick = (id, list, f) => $(id).append(...list.map(([v, name]) => { const b = Object.assign(document.createElement('button'), { type: 'button', title: name, innerHTML: `<svg viewBox="0 0 ${id === 'ride' ? 40 : 24} 24" aria-hidden="true">${ART[v]}</svg><span class="heard">${name}</span>`, onclick: () => f(v) }); b.dataset.v = v; return b; })); pick('ride', rides.map(n => [n, n[0].toUpperCase() + n.slice(1)]), takeRide); pick('cam', VIEWS.map((n, i) => [i, n]), sit); pick('hours', HOURS.filter(h => !WEATHER.includes(h)), setHour); pick('weather', [['clear', 'Clear'], ...WEATHER], v => setHour(v === 'clear' ? sun : v));
@@ -498,14 +602,69 @@ function greet(now) {
 const route = new Line2(new LineGeometry(), new LineMaterial({ color: '#f6cb55', linewidth: 6, depthTest: false, transparent: true, toneMapped: false })); route.frustumCulled = route.visible = false; route.renderOrder = 50;
 function trace() { const w = mode === 'map' && (trial && driven ? trial : way); route.visible = !!w && w.s.length > 1; if (route.visible) { route.geometry.dispose(); route.geometry = new LineGeometry(); route.geometry.setPositions(w.x.flatMap((x, i) => [x, ground(x, w.z[i]) + 1.5, w.z[i]])); } wake(); }
 function lead(to) {                                         // to: { x, z, look, name }, or null for no way; food: it is a stall
-  if (to) invitation = null;
+  if (to) { invitation = null; arrival = null; }
   if (to && !to.food) errand = null;
   const old = marks.findIndex(m => m.goal); if (old >= 0) marks.splice(old, 1)[0].el.remove(); goal = way = null; there = lostAt = backAt = 0; $('guide').hidden = true; $('guide').classList.remove('done'); trace(); if (!to) return;
-  const s = stop(to.x, to.z, to.look); goal = { x: to.x, z: to.z, name: to.name, p: to.look, s, quiet: to.quiet, up: to.up, dark: !!to.dark, food: to.food, outing: to.outing }; if (!seek()) { lead(null); return tip('No street leads there.', 4); }
+  const s = stop(to.x, to.z, to.look);
+  if (!s) return tip('No street leads there.', 4);
+  goal = { x: to.x, z: to.z, name: to.name, p: to.look, s, quiet: to.quiet, up: to.up, dark: !!to.dark, food: to.food, outing: to.outing }; if (!seek()) { lead(null); return tip('No street leads there.', 4); }
   const m = mark('l-place', goal.name, goal.x, goal.z, to.up || 12, -1); m.near = !!to.up; m.el.classList.add('goal'); m.goal = true; $('say').textContent = `The way to ${goal.name}: ${span(way.L)}`;
 }
 const seek = (now = performance.now()) => { const t = performance.now(); foundAt = now; lostAt = 0; way = findWay(car.x, car.z, goal.s.x, goal.s.z, car.h); perf.way = performance.now() - t; return way; };
-const face = (x, z) => { const a = Math.atan2(x - car.x, car.z - z); if ([3, 6].some(k => wall(car.x - Math.sin(a) * k, car.z + Math.cos(a) * k).d < .4)) return; view.yaw = wrap(a - (car.foot ? 0 : car.h)); view.idle = 0; };      // the player's eyes turn to a place, unless a wall stands where the camera would go
+// The drop-off is beside a wall. At these two stops, use the open side of
+// the plaza while the player is stopped. Steering or looking takes over immediately.
+const plazaViews = {
+  basilica: [26, 15, -18, -49, 11, -33],
+  glorietta: [60, 16, -11, -16, 6, -38]
+};
+let arrival = null;
+// Prefer the original direction. Move aside just enough to avoid the nearest
+// wall, tree or electricity pole when looking back at a landmark.
+function openAngle(heading, curb = false) {
+  const obstacles = posts(car.x, car.z), angles = [0, .25, -.25, .48, -.48, .65, -.65];
+  if (curb) angles.push(.92, -.92); // a narrow stop may only be clear looking along the street
+  let best = heading, score = -Infinity;
+  for (const offset of angles) {
+    const a = heading + offset, s = Math.sin(a), c = Math.cos(a);
+    let room = clearBehind(car.x, car.z, a, 8, [])[1];
+    for (const [x, z, radius] of obstacles) {
+      const dx = x - car.x, dz = z - car.z, depth = dz * c - dx * s;
+      if (depth > 0 && Math.abs(dx * c + dz * s) < radius + .65) room = Math.min(room, depth - radius);
+    }
+    if (room >= 6.5) return a;
+    if (room - Math.abs(offset) * 2 > score) { best = a; score = room - Math.abs(offset) * 2; }
+  }
+  return best;
+}
+function face(x, z) {
+  const place = PLACES.find(p => {
+    if (!plazaViews[p.id]) return false;
+    const [a, b] = at(...p.at);
+    return Math.hypot(a - x, b - z) < 1;
+  });
+  if (place && !car.foot && !view.mode && view.idle >= 0 && (parking || Math.abs(car.speed) < .6)) {
+    arrival = { shot: plazaViews[place.id], x: car.x, z: car.z };
+    return;
+  }
+  const curb = !car.foot && !view.mode && view.idle >= 0 && Math.abs(car.speed) < .6;
+  const a = openAngle(Math.atan2(x - car.x, car.z - z), curb);
+  if (clearBehind(car.x, car.z, a, 7, [])[1] < 3) return;
+  // At the curb a pan can sweep through a wall and leave the camera pressed
+  // against the tricycle. Cut straight to the clear view when stopped.
+  if (curb) view.fresh = true;
+  view.yaw = wrap(a - (car.foot ? 0 : car.h)); view.idle = 0;
+}
+function frameArrival() {
+  if (!arrival || parking) return;
+  if (car.foot || view.mode || view.idle < 0 || goal || blend || input.up || input.down || input.left ||
+      input.right || input.back || pad.back || Math.abs(pad.gas) > .1 || Math.abs(pad.steer) > .1 ||
+      Math.hypot(car.x - arrival.x, car.z - arrival.z) > 6) { arrival = null; return; }
+  if (Math.abs(car.speed) > .6) return;
+  const [x, y, z, a, b, c] = arrival.shot, h = height(x, z);
+  camera.position.set(x, h + y, z); camera.lookAt(a, h + b, c);
+  camera.fov = 2 * Math.atan(Math.tan(27 * deg) * Math.max(.74, .64 / camera.aspect)) / deg;
+  camera.updateProjectionMatrix();
+}
 // words that would run off the screen (large text on a small phone) go below the arrow instead of beside it
 const fitGuide = () => { const g = $('guide'); g.classList.remove('big'); g.classList.toggle('big', $('guide-text').getBoundingClientRect().right > innerWidth - 4); };
 function guide(now) {
@@ -544,6 +703,7 @@ function postcard(key) {
   closeAll(); show('postcard'); prepareCard(key);
 }
 const pasada = setupPasada({ $, postcard, requestPassenger,
+  synced: () => { seenStops = collected(pasada.book); },
   canSuggest: () => !goal && !errand && !(car.eating > 0),
   suggest: to => mode === 'drive' ? lead({ ...to, outing: true }) : showPlace(to.look),
   lead, stop, tip, show, closeAll, goal: () => goal || there, face, press: k => { $('pads').classList.toggle('stop', k === 'down'); $('pads').classList.toggle('new', k === 'up'); }, idle: () => performance.now() > tipTill, left: () => goal && way ? way.L - way.at : null, dark: on => { if (goal) goal.dark = on; if (on) $('guide').hidden = true; }, led: () => ferry || parking, stopDriver: () => ride(false), blocked: () => blocked(2) < 4, food: dish => { const go = () => { if (car.foot) mount(); fetchFrom(dish); }; mode === 'drive' ? go() : toStreet(go); }, tricycle: look => { const { ride } = car.left || car; if (mode !== 'drive' || ride === 'tricycle') return; if (look) before = ride; takeRide('tricycle'); }, down: then => mode !== 'drive' && (toStreet(() => requestAnimationFrame(() => requestAnimationFrame(then))), true), ring: () => { before = null; startSound(); coin(); setTimeout(() => (halt || mode !== 'drive') && stopSound(), 700); }, stall: dish => { const s = shops.door(dish); if (!s) return ''; const n = nearestRoad(s.x, s.z, 40, 3)?.way.name, d = Math.hypot(s.x - car.x, s.z - car.z), far = d < 950 ? `${Math.max(10, Math.round(d / 10) * 10)}\u00a0m` : `${(d / 1000).toFixed(1)}\u00a0km`; return mode === 'drive' ? n ? `${n}, ${far}` : far : n || ''; }, street: () => mode === 'drive' && !car.foot, flag: c => { const i = marks.findIndex(m => m.hail); if (i >= 0) marks.splice(i, 1)[0].el.remove(); if (c) { const m = mark('l-place', '', c.X, c.Z, 2.1, -1); m.hail = m.near = true; m.el.classList.add('bare', 'hail'); m.el.append($('find-passenger').querySelector('svg').cloneNode(true)); } }, ahead: () => { if (!car.foot) view.yaw = view.tilt = 0; }, keys: () => by === 'pad' ? ['<kbd>RT</kbd>', '<kbd>LT</kbd>'] : ['<kbd>↑</kbd>', '<kbd>↓</kbd>'], turn: () => { if (!way) return; const [, , dx, dz] = point(way, 3); if (dx * Math.sin(car.h) - dz * Math.cos(car.h) < -.2) place(car.x, car.z, Math.atan2(dx, -dz)); }, begin: () => { if (mode !== 'drive' || Math.hypot(car.x, car.z) > 700) startDrive(...DRIVE_FROM); ride(false); takeRide('tricycle'); canvas.focus({ preventScroll: true }); }, place: p => { leaveDrive(); showPlace(p); } });      // the game with passengers
@@ -565,7 +725,7 @@ function afternoonStep(update) {
   const action = update.complete
     ? { text: 'See your postcard', run: () => postcard('afternoon') }
     : { text: 'Visit the Patyo', run: visitPatyo };
-  invitation = { ...action, caption, x: car.x, z: car.z };
+  invitation = { ...action, added: update.added, caption, x: car.x, z: car.z };
   return true;
 }
 function dismissNotice() {
@@ -603,7 +763,7 @@ function progressNotice(now) {
 
 const shops = setupShops({ pasada, wear, turnTo });
 // at the door of what one came for the button buys it at once: he gets off, stands before it and eats
-const ate = () => { errand = null; if (goal?.food) lead(null); }, fetchFrom = dish => { errand = shops.door(dish); if (!errand) { ate(); return tip(`No open stall for ${dish.toLowerCase()} here.`, 4); } if (Math.hypot(errand.x - car.x, errand.z - car.z) > 14) lead({ x: errand.x, z: errand.z, name: dish, food: true }); };
+const ate = () => { errand = null; if (goal?.food) lead(null); }, fetchFrom = (dish, shop = shops.door(dish)) => { errand = shop; if (!errand) { ate(); return tip(`No open stall for ${dish.toLowerCase()} here.`, 4); } if (Math.hypot(errand.x - car.x, errand.z - car.z) > 14) lead({ x: errand.x, z: errand.z, name: dish, food: true }); };
 const fetchFood = () => { const s = errand; if (!s) return null; const o = shops.offer(s); return { ...o, run: () => { ride(false); if (shops.takes(s) || pasada.book.money < s.price) return o.run(); if (!getOff()) return tip('No room to get off here.', 2.5); const d = wall(s.x + Math.sin(s.h) * .9, s.z - Math.cos(s.h) * .9).d > .3 ? .9 : 0, x = s.x + Math.sin(s.h) * d, z = s.z - Math.cos(s.h) * d, l = car.left, free = a => { let m = 9; for (let k = 1; k < 4; k += .5) { const X = x - Math.sin(a) * k, Z = z + Math.cos(a) * k; m = Math.min(m, Math.hypot(X - l.x, Z - l.z) - 1.6, wall(X, Z).d * 2 - .6); } return m; };       // seen from where neither the tricycle nor a wall stands between
     Object.assign(car, { x, z, h: s.h }); view.yaw = [0, .8, -.8, 1.3, -1.3].map(a => s.h + Math.PI + a).reduce((a, b) => free(a) > 0 || free(a) >= free(b) ? a : b); view.fresh = true; o.run(); } }; };
 // the one button of the street: what one can do right here, or nothing
@@ -657,7 +817,7 @@ function offer() {                                          // riding: get off, 
   else if (!stopped) stood = 0;
   else if (!clean && goal && (goal.outing || goal.food ||
     pasada.now?.is === 'fetch' && pasada.now.led && !pasada.now.stopping ||
-    pasada.learning && pasada.now.is === 'ride' && !pasada.now.near)) to = offerDriver;
+    pasada.now?.is === 'ride' && !pasada.now.near)) to = offerDriver;
   else if (pasada.on && pasada.now.is !== 'paid') stood = 0;
   else if (++stood > 8) to = () => !clean && !pasada.on && shops.stall(car.x, car.z) || ({ text: 'Walk', run: () => { ride(false); if (!getOff()) return tip('No room to get off here.', 2.5); if (by === 'keys' && !thumbs.matches) tip('<kbd>Shift</kbd> to run.', 3); else tipTill = 0; } });
   if (document.body.classList.contains('foot') !== car.foot) { document.body.classList.toggle('foot', car.foot); for (const k in input) input[k] = 0; }

@@ -11,7 +11,9 @@ const DARK = hex('#2a2521'), SLAB = hex('#b5b1a6'), WHITE = hex('#d8d6cc'), STEE
 export const isSurveyed = id => !!W.houses && id in W.houses;
 
 // ---------- the table: two texels an item, lists start at even numbers so that 16 bits reach 131072 items
-export const TABLE = { value: null }; let rows = [], seen = new Map();
+export const TABLE = { value: null };
+const STRIDE = 2048 * 4;                       // words per row of the RGBA32UI texture
+let rows, used, uploaded, seen, progressive;
 const KD = { band: 0, trim: 1, pane: 2, shell: 3, jal: 4, louv: 5, leaf: 6, open: 7, shop: 8, roll: 9, fold: 10, show: 11, vent: 12, sign: 13, cloth: 14, prop: 15, grid: 7, gate: 7, fan: 2 };
 const INKS = ['#efece0', '#262421', '#b02c24', '#efca45', '#24428a', '#1c6f3f', '#d0b184', '#5a3a26'].map(hex), bits = c => c[0] << 16 | c[1] << 8 | c[2], cm = v => clamp(Math.round(v * 100) + LEFT, 0, 65535);
 const light = c => c[0] * .3 + c[1] * .6 + c[2] * .1, far2 = (a, b) => a.reduce((s, v, i) => s + (v - b[i]) ** 2, 0), inkOf = (c, on) => c ? INKS.reduce((p, q, i) => far2(q, c) < far2(INKS[p], c) ? i : p, 0) : light(on) > 120 ? 1 : 0;
@@ -25,7 +27,30 @@ function row(q, U, F, Y, wall) {
     kd | (q.m ?? U.now) << 5 | Math.min(l, 15) << 9 | Math.min(r, 15) << 13 | head << 17 | (q.cur ? 1 << 19 : 0) | (gk === undefined ? 0 : gk << 20 | 1 << 23) | (q.boxed ? 1 << 24 : 0) | (c2 && kd !== 13 ? 1 << 25 : 0) | (q.see || q.net ? 1 << 26 : 0) | (q.wood || q.stripe ? 1 << 27 : 0) | (kd === 0 && (q.p ?? 0) > 1 && q.b - q.a > .5 ? 1 << 28 : 0),
     bits(c) | Math.min(255, Math.round(deep * 100)) << 24, c2 ? bits(c2) : 0, gc ? bits(gc) : 0, cm((q.g0 ?? q.y0) - U.base) | cm((q.g1 ?? q.y1) - U.base) << 16, art | clamp(Math.round((q.y0 - Y) / .02), 0, 255) << 8].map(v => v >>> 0);
 }
-function store(list) { const key = list.join(); let at = seen.get(key); if (at === undefined) { if (rows.length / 8 & 1) rows.push(0, 0, 0, 0, 0, 0, 0, 0); seen.set(key, at = rows.length / 8); for (const v of list) for (const n of v) rows.push(n); } return at; }
+function store(list) {
+  const key = list.join(), old = seen.get(key); if (old !== undefined) return old;
+  if (used / 8 & 1) used += 8;
+  const at = used / 8; seen.set(key, at);
+  for (const v of list) { rows.set(v, used); used += 8; }
+  return at;
+}
+// Preallocate the addressable range on phones. Once a mesh refers to a row it
+// must stay put, including after its plan is evicted or the GL context is lost.
+export function resetHouseTexture() {
+  uploaded = 0;
+  const t = TABLE.value; t.clearUpdateRanges(); t.needsUpdate = true;
+}
+export function flushHouseTexture() {
+  if (!progressive || TABLE.items === used / 8) return;
+  TABLE.items = used / 8;
+  const t = TABLE.value; t.clearUpdateRanges();
+  // Three uploads a range as a single scanline. Do a full upload the first
+  // time and after a restore, even if the camera has moved in the meantime.
+  if (uploaded) for (let i = uploaded; i < used;) {
+    const n = Math.min(STRIDE - i % STRIDE, used - i); t.addUpdateRange(i, n); i += n;
+  }
+  t.needsUpdate = true;
+}
 
 // ---------- signs: invented names of the right trade, numbered as in BOARDS of js/facade.js
 const TRADE = { food: [5, 29, 51, 33, 42, 16], bakery: [2, 25], store: [0, 26, 39, 23], drugs: [6], hardware: [1, 48, 43], salon: [4, 12], phone: [19], clothes: [17, 49, 15], office: [53], clinic: [27, 52], dental: [27], bank: [40], gas: [18], school: [14, 55], parts: [10, 24, 32, 3], laundry: [50], water: [7], rice: [9, 18], pawn: [40], fish: [34], meat: [34, 42], fruit: [22], print: [38, 14], photo: [38], gym: [41], hotel: [20], church: [55] };
@@ -69,7 +94,17 @@ function settle(b, parts, id) {
   for (const S of parts) if (S.in) S.in = S.in.map((v, i) => v - by[i]);
 }
 const made = new Map(), DEEP = ['open', 'shop', 'grid', 'gate'], LEVEL = [...DEEP, 'leaf', 'louv', 'roll', 'fold', 'iron', 'stall'];
-export function surveyPlans(b, id) { let l = made.get(id); if (!l) made.set(id, l = W.houses[id].map((S, part, all) => plan(b, id, S, part, all))); return l; }
+export function surveyPlans(b, id) {
+  let l = made.get(id);
+  if (!l) {
+    l = W.houses[id].map((S, part, all) => plan(b, id, S, part, all));
+    // Shells keep their own vertices. Keep only a neighbourhood of plans for
+    // close-up work, shop fronts and door/fence queries on memory-limited phones.
+    if (progressive && made.size >= 1024) made.delete(made.keys().next().value);
+    made.set(id, l);
+  }
+  return l;
+}
 function plan(b, id, S, part, all) {
   // the whole footprint, seen from its main front
   let V = corners(b).map(p => p.slice(0, 2)); const at = +(S.at || all[0].at || 'f0').slice(1) || 0; V = V.map((_, i) => V[(i + at) % V.length]); const A = side(...V[0], ...V[1]), far = (u, v) => [A.x + A.tx * u - A.nx * v, A.z + A.tz * u - A.nz * v];
@@ -274,7 +309,17 @@ export function surveyFine(k, U) {                             // what is only w
   if (U.sv.state === 'ruin') for (let i = 0; i < 12; i++) { const F = U.ups[i % U.ups.length], u = F.L * hash(U.seed, i), p = P(F, u, 0, i & 1 ? -.6 : -.1); bush(k, p[0], i & 1 ? height(p[0], p[2]) : F.sheet[U.floors - 1].top - .1, p[2], i & 1 ? 1.3 : .6, hash(U.seed, i + 30)); }
   let sx = 0, sz = 0, safe = 0; if (U.lows.some(F => F.road < 1.5)) for (let i = from * 3; i < k.n * 3; i += 3) { const x = k.P[i], z = k.P[i + 2]; if (Math.hypot(x - sx, z - sz) < safe) continue; const d = safe = kerb(sx = x, sz = z); if (d < 0) { k.P[i] -= (kerb(x + .05, z) - d) * 20 * d; k.P[i + 2] -= (kerb(x, z + .05) - d) * 20 * d; } }   // leaves and pots bend back from the traffic
 }
-export async function initHouses(rest) {
-  if (TABLE.value) TABLE.value.dispose(); rows = []; seen = new Map(); made.clear(); if (W.houses) { const ids = Object.keys(W.houses).filter(id => !isOld(+id) && !TAKEN.has(+id) && W.bld[id] && !W.bld[id].gone); for (const id of ids) settle(W.bld[id], W.houses[id], +id); for (const id of ids) { surveyPlans(W.bld[id], +id); if (rest) await rest(); } }
-  const h = Math.max(1, Math.ceil(rows.length / 8192)), a = new Uint32Array(8192 * h); a.set(rows); TABLE.items = rows.length / 8; const t = TABLE.value = new THREE.DataTexture(a, 2048, h, THREE.RGBAIntegerFormat, THREE.UnsignedIntType); t.internalFormat = 'RGBA32UI'; t.needsUpdate = true; rows = []; seen = new Map();
+export async function initHouses(rest, lazy = false) {
+  TABLE.value?.dispose(); made.clear(); seen = new Map(); progressive = lazy;
+  rows = new Uint32Array(131072 * 8); used = 0;
+  if (W.houses) {
+    const ids = Object.keys(W.houses).filter(id => !isOld(+id) && !TAKEN.has(+id) && W.bld[id] && !W.bld[id].gone);
+    // All neighbouring footprints must be final before the first plan or collision query.
+    for (const id of ids) settle(W.bld[id], W.houses[id], +id);
+    if (!progressive) for (const id of ids) { surveyPlans(W.bld[id], +id); if (rest) await rest(); }
+  }
+  if (!progressive) { rows = rows.slice(0, Math.max(1, Math.ceil(used / STRIDE)) * STRIDE); seen.clear(); }
+  TABLE.items = used / 8;
+  const t = TABLE.value = new THREE.DataTexture(rows, 2048, rows.length / STRIDE, THREE.RGBAIntegerFormat, THREE.UnsignedIntType);
+  t.internalFormat = 'RGBA32UI'; t.onUpdate = () => { uploaded = TABLE.items * 8; }; resetHouseTexture();
 }

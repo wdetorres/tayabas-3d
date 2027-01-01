@@ -98,7 +98,7 @@ function next(p, k) {                                  // at a corner: go on, or
 const E = { x: 0, z: 0, dx: 0, dz: 0, i: 0 };
 function plan(p, car) {                                     // a few times a second: where to put the feet next
   const g = surface(p.x, p.z, p.y + 1), f = surface(p.x + Math.sin(p.h) * .6, p.z - Math.cos(p.h) * .6, p.y + 1); p.gy = g; p.tilt = clamp((f - g) / .6, -.35, .35); p.went = 0;
-  p.sx = p.sz = 0; const shy = q => { const x = p.x - q.x, z = p.z - q.z, d = Math.hypot(x, z), r = p.still ? .46 : q.still ? .8 : .68; if (d < r && d > .01) { p.sx += x / d * (r - d) * 3; p.sz += z / d * (r - d) * 3; } else if (!p.still && d < 2.4) { const s = Math.sin(p.h), c = -Math.cos(p.h), a = -(x * s + z * c), l = -x * -c - z * s; if (a > .3 && Math.abs(l) < .55 && q !== p.lead && q.lead !== p) { const k = (l > 0 ? -1 : 1) * (.55 - Math.abs(l)) * 1.4; p.sx += -c * k; p.sz += s * k; } } }, t = p.o && pole(p.o, p.s);
+  p.sx = p.sz = 0; const shy = q => { const x = p.x - q.x, z = p.z - q.z; if (x * x + z * z >= 2.4 * 2.4) return; const d = Math.hypot(x, z), r = p.still ? .46 : q.still ? .8 : .68; if (d < r && d > .01) { p.sx += x / d * (r - d) * 3; p.sz += z / d * (r - d) * 3; } else if (!p.still && d < 2.4) { const s = Math.sin(p.h), c = -Math.cos(p.h), a = -(x * s + z * c), l = -x * -c - z * s; if (a > .3 && Math.abs(l) < .55 && q !== p.lead && q.lead !== p) { const k = (l > 0 ? -1 : 1) * (.55 - Math.abs(l)) * 1.4; p.sx += -c * k; p.sz += s * k; } } }, t = p.o && pole(p.o, p.s);
   for (const q of people.list) if (q !== p) shy(q); if (t) shy(t); if (self) shy(self);
   if (p.umb !== undefined) kit(p); if (p.post || p.alarm > 0) return;
   if (p.still) { p.wait -= .2; if (p.wait <= 0) { if (p.lead && p.lead.still) { p.wait = 1; return; } if (p.o) go(p); } return; }
@@ -178,12 +178,20 @@ function calm(p, dt, car) { p.alarm -= dt; p.v = Math.max(0, p.v - 8 * dt); if (
 
 function pose(p, dt, car, near) {
   p.fade = Math.max(0, p.fade - dt / .38); const moving = p.v > .12 && !(p.hop > 0), size = p.size; if (moving !== p.moving) { p.moving = moving; if (!(p.hop > 0)) turn(p); }
-  if (moving) { const v = Math.min(p.pacing ?? p.v, p.v * 1.15) / (size * p.girth), L = p.len += (stride(v) - p.len) * (1 - Math.exp(-12 * dt)); p.t = (p.t + v * dt / (2 * L)) % 1; walk(p.q, p.t, L, p.style); if (p.run) { p.q[9] += .12; p.q[18] += .7; p.q[23] += .7; } }
+  // Keep movement, avoidance and stride timing at full rate. On low settings only rebuild
+  // distant, non-interactive skeletons at 15 Hz. Stagger the work by person.
+  const y = p.gy + p.tilt * p.went; p.y += (y - p.y) * (1 - Math.exp(-14 * dt));
+  const distant = Q.low && near >= 60 && !p.post && !p.alarm && !p.fade && p.show === 1 && !p.gone;
+  const frame = distant ? Math.floor(clock * 15 + p.seed) : -1;
+  const reuse = distant && frame === p.poseFrame;
+  p.poseFrame = frame;
+  if (moving) { const v = Math.min(p.pacing ?? p.v, p.v * 1.15) / (size * p.girth), L = p.len += (stride(v) - p.len) * (1 - Math.exp(-12 * dt)); p.t = (p.t + v * dt / (2 * L)) % 1; if (reuse) return; walk(p.q, p.t, L, p.style); if (p.run) { p.q[9] += .12; p.q[18] += .7; p.q[23] += .7; } }
+  else if (reuse) return;
   else if (p.hop > 0) { idle(p.q, 'stand', clock, p.style); const k = Math.sin(Math.PI * p.hop); p.q[1] += -.06 + .02 * k; p.q[26] += .06 * k; p.q[31] += .10 * k; p.q[15] = .5; p.q[20] = .4; p.q[16] = p.q[21] = .55; p.q[18] = p.q[23] = 1.0; }
   else idle(p.q, p.still ? p.kind : 'stand', clock + p.seed * 60, p.style);
   if (near < 12 && !p.umb && p.kind !== 'phone') { const a = wrap(Math.atan2(car.x - p.x, p.z - car.z) - p.h), k = Math.abs(a) < 1.9 && (p.seed > .35 || p.alarm > 0) && Math.abs(car.speed) > .5 ? clamp(a, -1, 1) : 0; p.gaze += (k - p.gaze) * (1 - Math.exp(-4 * dt)); } else p.gaze *= Math.exp(-4 * dt); p.q[13] = p.q[13] * (1 - Math.abs(p.gaze)) - p.gaze * .85; p.q[10] -= p.gaze * .15;
   if (p.fade > 0) { const k = smooth(p.fade); for (let i = 0; i < POSE; i++) p.q[i] += (p.from[i] - p.q[i]) * k; }
-  const y = p.gy + p.tilt * p.went; p.y += (y - p.y) * (1 - Math.exp(-14 * dt)); bend(p.w, p.look, p.q, p.x - people.group.position.x, p.y + (p.air || 0) - people.group.position.y, p.z - people.group.position.z, p.h, size, p.girth, p.tilt * size, p.stool ? [p.stool[0] - people.group.position.x, p.stool[1] - people.group.position.y, p.stool[2] - people.group.position.z, p.stool[3]] : null, p.show, p.y - people.group.position.y);
+  bend(p.w, p.look, p.q, p.x - people.group.position.x, p.y + (p.air || 0) - people.group.position.y, p.z - people.group.position.z, p.h, size, p.girth, p.tilt * size, p.stool ? [p.stool[0] - people.group.position.x, p.stool[1] - people.group.position.y, p.stool[2] - people.group.position.z, p.stool[3]] : null, p.show, p.y - people.group.position.y);
 }
 
 // somebody within reach to talk to, and what they do then: they stop and turn to the player for so many seconds
@@ -202,7 +210,7 @@ function guard(car, count) {                                 // only the closest
 let sortAt = 0, n = 0, order = [[], [], []];
 export function updatePeople(dt, car, night, count) {
   outline((car.left || car).size); if (!car.foot !== !self || self && self.shirt !== car.shirt) walker(car);
-  clock += dt; const g = people.group; if (Math.hypot(car.x - g.position.x, car.z - g.position.z) > 400) { g.position.set(Math.round(car.x), Math.round(car.y), Math.round(car.z)); g.updateMatrixWorld(); }   // positions are drawn relative to a nearby point, so they do not shake far from the plaza
+  clock += dt; const g = people.group; if (Math.hypot(car.x - g.position.x, car.z - g.position.z) > 400) { g.position.set(Math.round(car.x), Math.round(car.y), Math.round(car.z)); g.updateMatrixWorld(); for (const p of people.list) p.poseFrame = -1; }   // positions are drawn relative to a nearby point, so they do not shake far from the plaza
   if (clock >= sortAt || first) {
     sortAt = clock + .12; n = Math.round(count * clamp((crowd(car.x, car.z, 2) / 130) ** .9, .05, 1) * (1 - .86 * night) * (1 - .4 * AIR.uWet.value)); if (posts.length) guard(car, count);
     for (const p of people.list.slice()) { const d = Math.hypot(p.x - car.x, p.z - car.z), back = (p.x - car.x) * Math.sin(car.h) - (p.z - car.z) * Math.cos(car.h) < 0; if (!p.post && (d > REACH + 12 || d > SAFE + 4 && (people.list.length > n || back && Math.abs(car.speed) > 3 && R() < .1) || d > 35 && R() < .03 && !seen(car, p.x, p.z))) p.gone = true; if (p.gone && p.show <= 0 || d > REACH + 40) leave(p); }

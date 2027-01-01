@@ -29,7 +29,8 @@ import { tchi } from './landmarks/sights-tchi.js';
 import { eastFronts, eastPlaces } from './landmarks/sights-p2.js';
 import { ngcp, calumpang, ilasan } from './landmarks/sights-ng.js';
 import { isOld, oldPlans, oldShell, oldDetails, HINTS, hinted, words } from './oldhouses.js';
-import { isSurveyed, surveyPlans, surveyShell, surveyDetails, surveyFine, hangs, initHouses } from './houses.js';
+import { isSurveyed, surveyPlans, surveyShell, surveyDetails, surveyFine, hangs, initHouses, flushHouseTexture } from './houses.js';
+export { resetHouseTexture } from './houses.js';
 import { Q } from './light.js';
 export const at = (lat, lon) => [(lon - LO) * KX, -(lat - LA) * KY];
 export const TAKEN = new Set([16909, 16910, 16915, 16918, 18111, 21188, 21189, 21190, 22164, 22190, 22206, 22241, 22315, 22322, 21204, 16801, 22640, 17419, 17420, 17421, 22318, 22316, 20720, 21215, 18051, 22034, 22002, 15830, 16965, 21165, 16946, 21205, 22265].concat(K2));   // buildings in the map data that a landmark model replaces
@@ -318,10 +319,19 @@ const id_ = (b, fl) => 9000 + b + fl * 64, pickCloth = v => CLOTH[Math.floor(v *
 let SIZE = 800; const tier = (size, far, draw) => ({ size, far, draw, cells: new Map(), live: [], mat: null }), small = tier(100, gone, details), fine = tier(64, { value: 90 }, surveyFine), TIERS = [small, fine];   // fine: pots, plants and goods of the surveyed houses
 export async function initCity(rest) {                        // with rest it pauses now and then; without, all is done when it returns
   if (Q.low) SIZE = 300;                                   // smaller cells: fewer walls drawn a second time for the shadows
-  city.mat = solidMaterial(); city.far = solidMaterial(false, true); gone.value = Q.low ? 55 : 170; fine.far.value = Q.low ? 40 : 90; for (const t of TIERS) t.mat = solidMaterial(true, false, null, t.far); census(); if (rest) await initHouses(rest); else initHouses(); const put = (map, size, b, i) => { const x = Math.floor(b.x / size), z = Math.floor(b.z / size), key = size * 1e8 + x * 4096 + z; let c = map.get(key); if (!c) map.set(key, c = { x: (x + .5) * size, z: (z + .5) * size, y: 0, size, list: [], mesh: null, kit: null, i: 0 }); c.list.push(i); };
+  city.mat = solidMaterial(); city.far = solidMaterial(false, true); gone.value = Q.low ? 55 : 170; fine.far.value = Q.low ? 40 : 90; for (const t of TIERS) t.mat = solidMaterial(true, false, null, t.far); census(); if (rest) await initHouses(rest, Q.low); else initHouses(); const put = (map, size, b, i) => { const x = Math.floor(b.x / size), z = Math.floor(b.z / size), key = size * 1e8 + x * 4096 + z; let c = map.get(key); if (!c) map.set(key, c = { x: (x + .5) * size, z: (z + .5) * size, y: 0, size, list: [], mesh: null, kit: null, i: 0 }); c.list.push(i); };
   W.bld.forEach((b, i) => { if (TAKEN.has(i) || b.gone) return; const far = Math.max(Math.abs(b.x), Math.abs(b.z)); put(city.cells, far < 400 ? Math.min(SIZE, 200) : far < 800 ? Math.min(SIZE, 400) : far < 1600 || Q.low ? SIZE : 1600, b, i); put(small.cells, small.size, b, i); if (isSurveyed(i)) put(fine.cells, fine.size, b, i); });
   for (const m of [city.cells, small.cells, fine.cells]) for (const c of m.values()) c.y = height(c.x, c.z);
+  if (rest && Q.low) {
+    // Build both blocks along the opening street (DRIVE_FROM in main.js)
+    // before the first frame, even while the welcome camera is still far away.
+    for (const c of city.cells.values()) if (distance(c, { x: -60, y: c.y, z: -160 }, c.size) < gone.value) {
+      while (!work(c, shell, city.mat, performance.now() + 6)) await rest();
+    }
+    flushHouseTexture();
+  }
 }
+const distance = (c, cam, size) => Math.hypot(Math.max(0, Math.abs(c.x - cam.x) - size / 2), c.y - cam.y, Math.max(0, Math.abs(c.z - cam.z) - size / 2));
 // the walls are drawn first as bare depth, a hair farther back: their long shader then runs once a pixel and not for every house behind a house
 const DEPTH = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
 // carries on with a cell where the last frame stopped; true when it is finished
@@ -331,7 +341,7 @@ function work(c, draw, mat, end) {
 }
 export function updateCity(cam, reach, budget = 6) {
   for (const s of city.sights || []) for (const o of s.children) if (o.matrixAutoUpdate) still(o);
-  const end = performance.now() + budget, todo = [], off = (c, size) => Math.hypot(Math.max(0, Math.abs(c.x - cam.x) - size / 2), c.y - cam.y, Math.max(0, Math.abs(c.z - cam.z) - size / 2));
+  const end = performance.now() + budget, todo = [], off = (c, size) => distance(c, cam, size);
   for (const c of city.cells.values()) { const d = off(c, c.size); if (d < reach) { if (c.mesh) { c.mesh.visible = true; c.mesh.material = d > 180 ? city.far : city.mat; if (c.first) c.first.visible = d <= 100; c.mesh.castShadow = d < (Q.low ? 120 : 250); } else todo.push([d, c, false]); } else if (c.mesh) c.mesh.visible = false; }
   for (const t of TIERS) {
     const far = t.far.value, P = t.size, [i0, i1] = [cam.x - far, cam.x + far].map(v => Math.floor(v / P)), [j0, j1] = [cam.z - far, cam.z + far].map(v => Math.floor(v / P));
@@ -340,6 +350,7 @@ export function updateCity(cam, reach, budget = 6) {
   }
   todo.sort((a, b) => a[0] - b[0]); let left = todo.length;
   for (const [, c, part] of todo) { if (!work(c, part ? part.draw : shell, part ? part.mat : city.mat, end)) break; if (part) part.live.push(c); left--; if (performance.now() > end) break; }
+  flushHouseTexture();
   return left;
 }
 const SIGHTS = [tchi, basilica, crossing, casa, glorietta, rizalPark, oldHall, silungan, sanAgustin, sunYatSen, legaspi, palad, primark, ermita, santuario, mortuario, alitao, esplanade, mallari, callebudin, malagonlong, puli, cityhall, cityroad, labanan, isabel, lakawan, ese, despedidas, princesa, gibanga, mate, bai, baawin, ubli, baguio, rio, malao, putol, asis, urbiztondo, anos, bend, themePark, kamayan, paraiso, mainit, graceland, airsummit, candyfarm, terraces, cloudcap, luisPalad, eastCentral, playground, schoolLane, market, sumilang, recto, hospital, alfamart, station, bakery, substation, pagasa, chapel, west, iglesia, westOne, westThree, pttCorner, bdo, lucbanStalls, arches, funeralHouse, fronts, polito, cornerHouse, poblacionWest, eastFronts, eastPlaces, taaw, calumpang, ilasan, ngcp];   // each returns a group with its near and far versions

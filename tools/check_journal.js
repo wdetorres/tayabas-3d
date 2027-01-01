@@ -120,6 +120,27 @@ export async function journey() {
   return { bad };
 }
 
+// Detouring to the map must not start a new drive or lose a pending purchase.
+export async function mapDetours() {
+  const bad = [], roundTrip = () => { m.leaveDrive(); m.toStreet(); m.offer(); };
+  $('door-street').click(); passenger(); drop(); step(400); m.offer(); m.act();
+  const fare = P.book.money, s = m.shops.door(dish);
+  if (!m.goal?.food) throw Error('missing stall route');
+  m.ride(true); roundTrip();
+  if (!m.ferry || !m.goal?.food || !m.way) bad.push('lost driver or food route');
+  m.ride(false);
+  place(s.x + Math.sin(s.h) * 4, s.z - Math.cos(s.h) * 4, s.h + Math.PI / 2);
+  m.lead(null); roundTrip(); roundTrip();
+  if (!primary(dish) || m.deal?.price !== 30 || P.book.money !== fare) return { bad: [...bad, 'lost purchase at the door'] };
+  m.act(); await until(() => !car.eating && m.deal);
+  const { view } = await import('../js/drive.js'), yaw = view.yaw;
+  roundTrip();
+  if (!car.foot || view.yaw !== yaw || !primary('Visit the Patyo', 'Habhab · 2/3')) bad.push('walking camera or invitation reset');
+  m.act(); roundTrip();
+  if (!primary('Drive for me') || !m.goal?.stall || P.book.money !== fare - 30) bad.push('lost Patyo ride or charged twice');
+  return { bad };
+}
+
 export async function interruptions() {
   const bad = [];
   $('door-map').click(); P.open(); next().click();
@@ -318,7 +339,9 @@ export function easyPickup() {
   if (!m.ferry || m.deal) bad.push('driver did not take over');
   passenger();
   if (!m.ferry || P.now.is !== 'ride' || !P.now.helped) bad.push('assisted boarding');
-  drop(); step(400); m.offer();
+  m.ride(false); m.offer();
+  if (!primary('Drive for me')) bad.push('cannot resume second ride');
+  m.act(); drop(); step(400); m.offer();
   if (m.ferry || P.tally()[0] || $('find-passenger').hidden) bad.push('assistance or invitation after fare');
   return { bad };
 }

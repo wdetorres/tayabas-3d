@@ -116,3 +116,34 @@ export async function workshop() {
   const day = m.renderer.toneMappingExposure; m.day('night'); await w(300); const dark = m.renderer.toneMappingExposure; await open('night'); if (!(m.renderer.toneMappingExposure > dark * 2)) bad.push('dark workshop'); await shut('night', 'tricycle'); if (Math.abs(m.renderer.toneMappingExposure - dark) > .001) bad.push(['night stays bright', dark, m.renderer.toneMappingExposure]);
   return { bad, day };
 }
+
+// Run in a fresh page. Replay JSON as a graphics reload would, with real people and routes.
+export function recovery() {
+  const m = inside(), P = m.pasada, bad = [];
+  if (P.book.rides || P.now) return { bad: ['run in a fresh browser'] };
+  const step = n => { for (let i = 0; i < n; i++) P.step(1 / 60); };
+  const snapshot = () => JSON.parse(JSON.stringify(P.snapshot()));
+  const stopAt = ({ x, z }) => { Object.assign(car, { x, z, speed: 0, bump: 0 }); step(35); };
+  document.getElementById('door-street').click();
+  const pickup = snapshot(), destination = P.now.p.id, look = P.now.look;
+  P.cancelPickup(); choose('motorcycle'); step(60);
+  if (P.now || m.goal || P.restore(pickup)) bad.push('pickup on motorcycle');
+  choose('tricycle');
+  if (!P.restore(pickup) || P.now?.look !== look || P.now?.p.id !== destination || !m.way) return { bad: [...bad, 'pickup lost'] };
+  stopAt(P.now.c);
+  if (P.now?.is !== 'ride') return { bad: [...bad, 'boarding lost'] };
+  P.now.hits = 1;
+  const ride = snapshot();
+  P.end();
+  if (!P.restore(ride) || P.now?.p.id !== destination || P.now?.hits !== 1 || !m.way) return { bad: [...bad, 'ride lost'] };
+  stopAt(P.now.s);
+  if (P.book.rides !== 1 || P.now?.is !== 'paid') bad.push('fare lost');
+  const paid = snapshot(), money = P.book.money;
+  P.end();
+  if (P.restore(ride) || P.restore(pickup)) bad.push('paid ride restarted');
+  if (P.restore(paid)) bad.push('paid ride still active');
+  step(60 * 18);
+  if (P.book.money !== money || P.book.rides !== 1 || !P.treat?.caption) bad.push('extra fare or no first merienda');
+  if (m.shops.door('Budin', 's2')?.id !== 's2' || m.shops.door('Budin', 'missing')) bad.push('wrong door');
+  return { bad, destination, money };
+}

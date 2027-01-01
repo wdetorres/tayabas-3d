@@ -102,7 +102,13 @@ kbd { font: 650 14px/1 var(--text); display: inline-block; min-width: 27px; padd
 #pads { display: none; }
 
 @media (max-width: 599px) { #now { max-width: calc(100vw - 2 * var(--gap) - 176px); } #drive-ui:has(#guide.done:not([hidden])) #money { visibility: hidden; } }
-@media (min-width: 861px) and (min-height: 521px) { #drive-ui:has(#fare.paid) #now { opacity: 0; } #signs { width: clamp(300px, 100% - 960px, 620px); } #signs:has(.paid) { width: min(760px, 100% - 520px); } }
+@media (min-width: 861px) and (min-height: 521px) {
+  #drive-ui:has(#fare.paid, #guide.done:not([hidden])) #now { visibility: hidden; }
+  #signs { width: clamp(300px, 100% - 960px, 620px); }
+  #signs:has(#fare.paid, #help:not(.off) + #fare[hidden]) {
+    top: calc(var(--gap) + var(--st)); bottom: auto; width: min(660px, 100% - 520px);
+  }
+}
 
 /* ---------- windows: a dark column at the left, the town beside it. What lies on the picture steps back while one is open */
 body:has(dialog[open]) :is(#top, #labels, #map-ui, #drive-ui) { opacity: 0; } #top, #map-ui, #drive-ui { transition: opacity .3s; }

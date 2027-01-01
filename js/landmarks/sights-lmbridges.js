@@ -96,13 +96,37 @@ export function bar(m, a, b, r, col, type = PAINT, n = 5, wear = .2) { if (m.lo 
 export const boulder = (m, own, far = 3) => (x, z, r) => { const p = m.world(x, 0, z), q = river(p[0], p[2]); if (!q || q.d > far || height(p[0], p[2]) > q.y + 1.2) return; own.push([x, z, r]); boulders.push([p[0], p[2], r, q.y, Math.max(height(p[0], p[2]), q.y - r * .55)]); };
 // one sheet of quick water from z0 down to z1: smooth tongues, and foam below every stone of `own` that stands in the way. more(x, z) adds white water, dry(x, z) leaves a hole
 export function rapids(m, own, [x0, x1, z0, z1], [A, B], more = () => 0, dry = () => false) {
-  const pos = [], flow = [], idx = [], s = Math.sign(z1 - z0), c = m.world(0, 0, (z0 + z1) / 2);
-  for (let j = 0; j <= B; j++) for (let i = 0; i <= A; i++) {
-    const x = lerp(x0, x1, i / A), z = lerp(z0, z1, j / B), p = m.world(x, 0, z), q = river(p[0], p[2]) || { y: -1e3 }, edge = Math.min(1, i / 3, (A - i) / 3, j / 6, (B - j) / 9), dep = q.y - height(p[0], p[2]); let f = 0, up = 0;
-    for (const [a, b, r] of own) { const dz = (z - b) * s; if (dz <= -r * 1.4 || dz >= 7 * r + 1.5) continue; const dx = (x - a) / (r * 1.1 + .25 + Math.max(0, dz) * .12); if (Math.abs(dx) < 2) { const w = Math.exp(-dx * dx) * (dz > 0 ? 1 - dz / (7 * r + 1.5) : .7 + dz / r / 2); f = Math.max(f, w * Math.min(1, .1 + r)); if (dz < 0) up = Math.max(up, w * .1); } }
-    f = Math.max(f, .34 * smooth((rnd(Math.round(i / 4), Math.round(j / 3)) - .8) * 6) * smooth((B - j) / 5), more(x, z)); const run = dry(x, z) ? 0 : smooth((dep + .15) / .16);
-    pos.push(p[0], q.y + (.03 + up + .07 * f * rnd(i, j)) * run * edge - .06 * (1 - edge), p[2]); flow.push(Math.abs(z - z0), x * s, dep > -.13 && run ? Math.max(dep, .1) * (edge > .05 ? 1 : 0) - .03 : -.1, edge * run * (.012 + .5 * f ** 1.6)); if (i && j) { const k = j * (A + 1) + i; idx.push(...(s < 0 ? [k - A - 2, k - A - 1, k - 1, k - 1, k - A - 1, k] : [k - A - 2, k - 1, k - A - 1, k - A - 1, k - 1, k])); }
-  } pools.push({ x: c[0], z: c[2], pos, flow, idx });
+  // The terrain requests these only when it builds the matching water tile.
+  // Capture the local axes before the builder moves on to the next bridge part.
+  const c = m.world(0, 0, (z0 + z1) / 2), q = { x: c[0], z: c[2] };
+  pools.push(q);
+  const frame = { o: m.o, s: m.s, c: m.c, world: m.world };
+  const job = riverSheet(q, frame, own, x0, x1, z0, z1, A, B, more, dry);
+  if (Q.low) q.job = job; else for (const _ of job);
+}
+function* riverSheet(pool, m, own, x0, x1, z0, z1, A, B, more, dry) {
+  const pos = [], flow = [], idx = [], s = Math.sign(z1 - z0);
+  for (let j = 0; j <= B; j++) {
+    // Accumulate each stone's wake only where it can reach this row. This
+    // avoids scanning more than a thousand stones at every vertex under Malagonlong.
+    const z = lerp(z0, z1, j / B), foam = new Float64Array(A + 1), lift = new Float64Array(A + 1);
+    for (const [a, b, r] of own) {
+      const dz = (z - b) * s; if (dz <= -r * 1.4 || dz >= 7 * r + 1.5) continue;
+      const radius = r * 1.1 + .25 + Math.max(0, dz) * .12, centre = (a - x0) * A / (x1 - x0), span = 2 * radius * A / Math.abs(x1 - x0);
+      for (let i = Math.max(0, Math.floor(centre - span)); i <= Math.min(A, Math.ceil(centre + span)); i++) {
+        const dx = (lerp(x0, x1, i / A) - a) / radius; if (Math.abs(dx) >= 2) continue;
+        const w = Math.exp(-dx * dx) * (dz > 0 ? 1 - dz / (7 * r + 1.5) : .7 + dz / r / 2);
+        foam[i] = Math.max(foam[i], w * Math.min(1, .1 + r)); if (dz < 0) lift[i] = Math.max(lift[i], w * .1);
+      }
+    }
+    for (let i = 0; i <= A; i++) {
+      const x = lerp(x0, x1, i / A), p = m.world(x, 0, z), q = river(p[0], p[2]) || { y: -1e3 }, edge = Math.min(1, i / 3, (A - i) / 3, j / 6, (B - j) / 9), dep = q.y - height(p[0], p[2]), up = lift[i];
+      const f = Math.max(foam[i], .34 * smooth((rnd(Math.round(i / 4), Math.round(j / 3)) - .8) * 6) * smooth((B - j) / 5), more(x, z)); const run = dry(x, z) ? 0 : smooth((dep + .15) / .16);
+      pos.push(p[0], q.y + (.03 + up + .07 * f * rnd(i, j)) * run * edge - .06 * (1 - edge), p[2]); flow.push(Math.abs(z - z0), x * s, dep > -.13 && run ? Math.max(dep, .1) * (edge > .05 ? 1 : 0) - .03 : -.1, edge * run * (.012 + .5 * f ** 1.6)); if (i && j) { const k = j * (A + 1) + i; idx.push(...(s < 0 ? [k - A - 2, k - A - 1, k - 1, k - 1, k - A - 1, k] : [k - A - 2, k - 1, k - A - 1, k - A - 1, k - 1, k])); }
+    }
+    if (j % 4 === 3) yield;
+  }
+  Object.assign(pool, { pos, flow, idx });
 }
 
 // ---------- Malagonlong. Local axes: X along the bridge to the town (north), Z upstream (east), 0 = top of the pier aprons, half a metre above the river

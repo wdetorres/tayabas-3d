@@ -11,7 +11,7 @@ const DISHES = { food: [['Lugaw', 35], ['Pansit habhab', 30], ['Tapsilog', 85], 
 const KNOWN = { 21321: ['Lugaw', 35], 20836: ['Burger', 45], 22109: ['Pansit Lucban', 95], 20700: ['Budin', 45], 20697: ['Suman', 20], 22105: ['Yema cake', 100], 20956: ['Burger', 45] }, SELLERS = { food: ['duster', 'polo', 'bob', 'big'], bakery: ['duster', 'capri'], clothes: ['skirt', 'long'] };
 // landmarks that sell: x, z of the counter, trade, dish and price
 const SPOTS = [[90.7, 26, 'bakery', 'Pandesal', 10], [-157.6, -260.6, 'food', 'Kape', 70], [310, -24.4, 'bakery', 'Budin', 45], [338, 185.5, 'food', 'Buko', 40], [296, 141, 'clothes'], [226, -66, 'food', 'Ice cream', 25]];
-const TAKE = new Set(['Budin', 'Suman', 'Yema cake']);       // bought to take along, and to give to somebody; everything else is eaten at the door
+export const TAKE = new Set(['Budin', 'Suman', 'Yema cake']);       // bought to take along, and to give to somebody; everything else is eaten at the door
 const FAR = 760, OPENINGS = ['shop', 'open', 'fold', 'grid', 'leaf'];      // a front with nothing but shutters was closed when it was seen
 
 // one can walk there: nothing stands between the street and the door
@@ -37,22 +37,50 @@ export function shops() {
 
 // g: the pasada (its book, purse and the one line of speech), wear(colour) and turnTo(person, seconds)
 export function setupShops({ pasada, wear, turnTo }) {
-  const { book } = pasada; let sellers = new Map(), wait = 0; const dress = () => wear(book.shirt ? SHIRTS[book.shirt][1] : null), any = a => a[Math.floor(Math.random() * a.length)]; if (!SHIRTS[book.shirt]) book.shirt = 0; dress();
-  const carry = what => { book.bag = what; car.bag = !!what; pasada.keep(); }; carry(TAKE.has(book.bag) ? book.bag : '');
+  const { book } = pasada; let sellers = new Map(), wait = 0; const dress = () => wear(book.shirt ? SHIRTS[book.shirt][1] : null), any = a => a[Math.floor(Math.random() * a.length)]; dress();
+  car.bag = !!book.bag;
   // the nearest door within reach, and what the button there says and does. One bag at a time: with a full hand the stalls of things to take along are passed over
   const near = (x, z, reach, only = () => true) => { let best = null, least = reach; for (const s of listed()) { if (book.bag && TAKE.has(s.dish) || !only(s)) continue; const d = Math.hypot(s.x - x, s.z - z); if (d < least) { least = d; best = s; } } return best; };
   function offer(s) {
-    if (s.shirt && book.shirts.includes(s.shirt)) { const n = book.shirt === s.shirt ? 0 : s.shirt; return { text: `Wear ${SHIRTS[n][0].toLowerCase()}`, dot: SHIRTS[n][1], run: () => { book.shirt = n; pasada.keep(); dress(); } }; }      // the one that is worn is changed for his own
+    const change = n => { book.shirt = n; pasada.keep(); dress(); };
+    if (s.shirt && book.shirts.includes(s.shirt)) {
+      const n = book.shirt === s.shirt ? 0 : s.shirt;
+      return { text: `Wear ${SHIRTS[n][0].toLowerCase()}`, dot: SHIRTS[n][1], run: () => {
+        pasada.refresh();
+        if (book.shirts.includes(n)) change(n);
+      } };
+    }
     return { text: s.dish, price: s.price, dot: s.shirt && SHIRTS[s.shirt][1], run: () => {
-      if (!pasada.spend(s.price)) return pasada.say(tell(voiceOf(s.look), 'poor'), 3); if (TAKE.has(s.dish) && !book.bag) { book.tried[s.dish] = 1; carry(s.dish); pasada.say(tell(voiceOf(s.look), 'thanks'), 3); return s; } if (s.shirt) { book.shirts.push(s.shirt); book.shirt = s.shirt; pasada.keep(); dress(); } else { car.eating = 5; car.eats = s.dish; book.tried[s.dish] = 1; pasada.keep(); } pasada.say(tell(voiceOf(s.look), s.shirt ? 'shirt' : 'food', !s.shirt && !COLD.has(s.dish) && 'hot', 'thanks'), 3); return s; } };
+      pasada.refresh();
+      if (s.shirt && book.shirts.includes(s.shirt)) return change(s.shirt);
+      const take = TAKE.has(s.dish) && !book.bag;
+      const bought = pasada.spend(s.price, () => {
+        if (s.shirt && book.shirts.includes(s.shirt) || take && book.bag) return false;
+        if (s.shirt) { book.shirts.push(s.shirt); book.shirt = s.shirt; }
+        else { book.tried[s.dish] = 1; if (take) book.bag = s.dish; }
+      });
+      if (!bought) { if (book.money < s.price) pasada.say(tell(voiceOf(s.look), 'poor'), 3); return; }
+      if (take) { car.bag = true; pasada.say(tell(voiceOf(s.look), 'thanks'), 3); }
+      else {
+        if (s.shirt) dress();
+        else { car.eating = 5; car.eats = s.dish; }
+        pasada.say(tell(voiceOf(s.look), s.shirt ? 'shirt' : 'food', !s.shirt && !COLD.has(s.dish) && 'hot', 'thanks'), 3);
+      }
+      return s;
+    } };
   }
   // from the seat: a stall of things to take along, when one has stopped beside it and can pay
   const stall = (x, z) => { const s = near(x, z, 5.5, s => TAKE.has(s.dish) && s.price <= book.money); return s && offer(s); };
-  const door = dish => { shops(); let best = null, least = 1e9; for (const s of listed()) { const d = Math.hypot(s.x - car.x, s.z - car.z); if (s.dish === dish && d < least) { least = d; best = s; } } return best; };       // the nearest that sells it
+  const door = (dish, id) => { shops(); let best = null, least = 1e9; for (const s of listed()) { const d = Math.hypot(s.x - car.x, s.z - car.z); if (s.dish === dish && (id === undefined || s.id === id) && d < least) { least = d; best = s; } } return best; };       // the nearest that sells it
   // what is in the bag is given to a grown-up who stands or walks there. No reward: it is a kindness, and only for those who can say thank you
   function give(p) {
     if (!book.bag || !p || p.bag || p.stool || p.post && !p.post.voice) return null; const { id } = LOOKS[p.look], voice = p.post?.voice || voiceOf(id); if (id === 'boy' || id === 'girl') return null;
-    return { text: `Give ${book.bag.toLowerCase()}`, run: () => { p.bag = true; carry(''); turnTo(p, 5); pasada.say(tell(voice, 'gift'), 4); } };
+    const gift = book.bag;
+    return { text: `Give ${gift.toLowerCase()}`, run: () => {
+      pasada.refresh();
+      if (book.bag !== gift || p.bag) return;
+      p.bag = true; book.bag = ''; car.bag = false; pasada.keep(); turnTo(p, 5); pasada.say(tell(voice, 'gift'), 4);
+    } };
   }
   // somebody stands at the three nearest doors
   function step(dt, x, z, placePeople) {

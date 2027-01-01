@@ -60,15 +60,17 @@ export class Kit {
     for (let i = 0; i < n; i++) { const a = i / n * 6.28319, b = (i + 1) / n * 6.28319, q = (r, t, y) => [x + Math.cos(t) * r, y, z + Math.sin(t) * r], h = Math.hypot(y1 - y0, r0 - r1); this.quad(q(r0, b, y0), q(r0, a, y0), q(r1, a, y1), q(r1, b, y1), col, type, 0, [[-b * r0, 0], [-a * r0, 0], [-a * r1, h], [-b * r1, h]]); if (r1 > .02) this.tri([x, y1, z], q(r1, b, y1), q(r1, a, y1), col, type); }
   }
   dome(x, z, y, r, h, col, n = 16) { for (let j = 0, m = 5; j < m; j++) { const a = j / m * 1.5708, b = (j + 1) / m * 1.5708; for (let i = 0; i < n; i++) { const s = i / n * 6.28319, e = (i + 1) / n * 6.28319, q = (t, u) => [x + Math.cos(t) * Math.cos(u) * r, y + Math.sin(u) * h, z + Math.sin(t) * Math.cos(u) * r]; this.quad(q(e, a), q(s, a), q(s, b), q(e, b), col, ROOF, 0, [[-e * r, a * r], [-s * r, a * r], [-s * r, b * r], [-e * r, b * r]]); } } }
-  geometry() {
-    const g = new THREE.BufferGeometry(), n = this.n, set = (name, a, k, norm) => g.setAttribute(name, new THREE.BufferAttribute(a.slice(0, n * k), k, norm)); set('position', this.P, 3, false); set('normal', this.N, 4, true); set('tint', this.C, 4, true); set('face', this.F, 4, false); set('more', this.M, 4, true);
+  geometry(position) {
+    const g = new THREE.BufferGeometry(), n = this.n, set = (name, a, k, norm) => g.setAttribute(name, new THREE.BufferAttribute(a.slice(0, n * k), k, norm)); if (position) g.setAttribute('position', position); else set('position', this.P, 3, false); set('normal', this.N, 4, true); set('tint', this.C, 4, true); set('face', this.F, 4, false); set('more', this.M, 4, true);
     g.setIndex(new THREE.BufferAttribute(n > 65535 ? this.I.slice(0, this.t) : new Uint16Array(this.I.subarray(0, this.t)), 1)); return g;
   }
   // around: a middle to store the corners from, in steps of 1/64 m, or coarser where a cell reaches further than 511 m (they would come out on its other side); saves a third of their memory
   mesh(mat, around) {
-    const m = new THREE.Mesh(this.geometry(), mat); m.castShadow = m.receiveShadow = true; if (!around) return m;
+    const mesh = position => { const m = new THREE.Mesh(this.geometry(position), mat); m.castShadow = m.receiveShadow = true; return m; };
+    if (!around) return mesh();
     const { x, y, z } = around, P = this.P, q = new Int16Array(this.n * 4); let far = 511; for (let a = 0; a < this.n * 3; a += 3) far = Math.max(far, Math.abs(P[a] - x), Math.abs(P[a + 1] - y), Math.abs(P[a + 2] - z)); const u = Math.min(64, 32767 / far);
     for (let i = 0, a = 0; i < q.length; i += 4, a += 3) { q[i] = Math.round((P[a] - x) * u); q[i + 1] = Math.round((P[a + 1] - y) * u); q[i + 2] = Math.round((P[a + 2] - z) * u); }
-    m.geometry.setAttribute('position', new THREE.BufferAttribute(q, 4, true)); m.position.set(x, y, z); m.scale.setScalar(32767 / u); return m;
+    // Supply the packed positions directly, avoiding a discarded copy of the float array.
+    const m = mesh(new THREE.BufferAttribute(q, 4, true)); m.position.set(x, y, z); m.scale.setScalar(32767 / u); return m;
   }
 }

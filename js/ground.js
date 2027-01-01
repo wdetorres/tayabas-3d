@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { W, ground, height, river, wall, smooth, clamp, barangayAt, PATH } from './world.js';
 import { lit, Q } from './light.js';
-import { makeSurfaces, redrawSurfaces, SURF, TILE } from './surfaces.js';
+import { redrawSurfaces, SURF, TILE } from './surfaces.js';
 import { FIELD, LOOP, fieldCells, paving } from './roads.js';
 import { updateExtras } from './extras.js';
 import { gap } from './resort-ground.js';
@@ -40,7 +40,7 @@ export const paint = { levels: [], near: [], ext: [4200, 0] };
 const RIVER = '.17,.25,.23';                                // rivers on the map
 const LIST = 1024;
 export function initPaint(renderer, res) {
-  paint.ext[1] = Math.max(W.x1 - W.x0, W.z1 - W.z0) * 1.01; paint.r = renderer; makeSurfaces(renderer);
+  paint.ext[1] = Math.max(W.x1 - W.x0, W.z1 - W.z0) * 1.01; paint.r = renderer;
   for (let i = 0; i < 2; i++) {
     const rt = new THREE.WebGLRenderTarget(res, res, { depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, anisotropy: renderer.capabilities.getMaxAnisotropy() });
     paint.levels.push({ rt, x: 1e9, z: 1e9, ext: paint.ext[i], res }); U.uP.value.push(rt.texture);

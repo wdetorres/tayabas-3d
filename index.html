@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tayabas City in 3D</title>
+<link rel="icon" type="image/svg+xml" href="tricycle.svg">
 <meta name="claude:search" content="Interactive 3D map of Tayabas City, Quezon, Philippines, with real terrain, all 66 barangays, about 31,000 buildings, rivers, heritage bridges and landmarks such as the Tayabas Basilica and Malagonlong Bridge. Take a guided look around, search for barangays and streets, then go down and ride a tricycle, a motorcycle or a jeepney on the real street network among made-up traffic and people, by day, at night or in rain.">
 <meta name="description" content="Fly over Tayabas City, Quezon, then ride a tricycle through its streets. The Basilica, the old Spanish bridges and the town, in 3D and in your browser.">
 <link rel="canonical" href="https://tayabas.wilsondetorres.com/">
@@ -91,6 +92,7 @@
 <link rel="modulepreload" href="js/nature.js">
 <link rel="modulepreload" href="js/nav.js">
 <link rel="modulepreload" href="js/oldhouses.js">
+<link rel="modulepreload" href="js/pasada-save.js">
 <link rel="modulepreload" href="js/pasada.js">
 <link rel="modulepreload" href="js/people.js">
 <link rel="modulepreload" href="js/photos.js">
@@ -129,6 +131,7 @@
 <link rel="preload" as="fetch" crossorigin href="data/grid-cover.json">
 <link rel="preload" as="fetch" crossorigin href="data/houses.json">
 <!-- /preload -->
+<link rel="preload" as="fetch" crossorigin href="data/satellite-small.jpg" fetchpriority="low">
 </head>
 <body data-layer="map">
 <canvas id="view" tabindex="0" aria-label="3D map of Tayabas City. Arrow keys move the map, plus and minus zoom, comma and period turn it, page up and page down tilt it."></canvas>
@@ -355,15 +358,16 @@
 <script>
   // the bar while loading, first by the files that have arrived and then, from js/main.js, by their bytes. When nothing arrives for 20 seconds it says so
   const loader = id => document.getElementById(id), files = document.querySelectorAll('link[rel=modulepreload]').length; let stalled = 0, came = 0; loader('retry').onclick = () => location.reload();
-  function loading(share) {
-    clearTimeout(stalled); if (!loader('bar')) return; loader('retry').hidden = true; loader('load-text').textContent = 'Loading ' + Math.round(share * 100) + '%'; loader('bar').firstElementChild.style.transform = 'scaleX(' + share + ')';
+  function loading(share, stage) {
+    clearTimeout(stalled); if (!loader('bar')) return; loader('retry').hidden = true; loader('load-text').textContent = (stage || 'Loading') + ' ' + Math.round(share * 100) + '%'; loader('bar').firstElementChild.style.transform = 'scaleX(' + share + ')';
+    if (stage || share === 1) return;
     stalled = setTimeout(() => { for (const id of ['load-text', 'say']) loader(id).textContent = 'The connection is slow. Wait a little, or try again.'; loader('retry').hidden = false; }, 20000);
   }
   const MAPS = HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'), OLD = 'This browser is too old for the 3D map. Update it, or open this page in Chrome or Safari on a newer phone or computer.';
   function loadFailed(text = MAPS ? 'The 3D map did not load. Check your connection.' : OLD) { clearTimeout(stalled); came = -1; for (const id of ['load-text', 'say']) loader(id).textContent = text; loader('bar').hidden = true; loader('retry').hidden = false; }
   // an old browser finds no three.js and says so only here; so does a file that breaks off half way. No newer grammar in this script, or the oldest cannot read it
   addEventListener('error', e => { if (came >= 0 && (!e.filename || e.filename.indexOf(location.origin) === 0)) loadFailed(); });
-  loading(0); if (!MAPS) loadFailed(); else if (window.PerformanceObserver) new PerformanceObserver((l, o) => { if (came < 0) return o.disconnect(); const n = l.getEntries().filter(e => /\.js$/.test(e.name)).length; came += n; if (n) loading(.4 * Math.min(1, came / files)); }).observe({ type: 'resource', buffered: true });
+  loading(0); if (!MAPS) loadFailed(); else if (window.PerformanceObserver) new PerformanceObserver((l, o) => { if (came < 0) return o.disconnect(); const n = l.getEntries().filter(e => /\.js$/.test(e.name)).length; came += n; if (n) loading(.3 * Math.min(1, came / files)); }).observe({ type: 'resource', buffered: true });
 </script>
 <script type="module" src="js/main.js" onerror="loadFailed()"></script>
 <script>
