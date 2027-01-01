@@ -107,6 +107,21 @@ dialog h2 { font: 750 26px/1.15 var(--text); letter-spacing: -.01em; } dialog h3
 .rows i { margin-left: auto; width: 46px; height: 26px; border-radius: 14px; border: 1.5px solid #fff; position: relative; } .rows i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 17px; height: 17px; border-radius: 50%; background: #fff; transition: transform .15s; } #sound[aria-checked="true"] i { background: var(--sun); border-color: var(--sun); } #sound[aria-checked="true"] i::after { transform: translateX(20px); background: var(--night); } #sound .off, #sound[aria-checked="false"] .on { display: none; } #sound[aria-checked="false"] .off { display: inline; }
 #menu .faint, .faint { opacity: .65; } #hours [data-v="noon"] circle { fill: currentColor; }
 [data-layer="map"] .in-drive, [data-layer="street"] .in-map { display: none; }
+#postcard { margin: auto; height: fit-content; max-height: 100%; padding: calc(60px + var(--st)) calc(20px + var(--sr)) calc(12px + var(--sb)) calc(20px + var(--sl)); border-radius: 14px; text-align: center; }
+#postcard::backdrop { background: var(--plate); }
+#postcard .shut { position: absolute; top: calc(6px + var(--st)); right: calc(8px + var(--sr)); margin: 0; }
+#souvenir { width: 100%; max-height: max(210px, 100dvh - 255px - var(--st) - var(--sb)); object-fit: contain; -webkit-touch-callout: default; user-select: auto; }
+#card-status { font-size: 15px; margin: 12px 0 16px; }
+#postcard-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+#save-card { flex: auto; border-radius: 8px; padding: 8px 12px; text-decoration: none; }
+#share-card { flex: 1; background: var(--wash); }
+#keep-going { margin-top: 4px; }
+@media (orientation: landscape) and (max-height: 520px) {
+  #postcard { width: min(640px, 100%); padding-top: calc(12px + var(--st)); }
+  #postcard[open] { display: grid; grid-template-columns: 46% 1fr; align-content: center; column-gap: 20px; }
+  #souvenir { grid-row: 1 / 4; max-height: calc(100dvh - 28px - var(--st) - var(--sb)); align-self: center; }
+  #card-status { margin: 48px 0 12px; }
+}
 #outing-note { pointer-events: auto; background: var(--plate); padding: 8px 15px; min-height: 44px; max-width: 100%; }
 #outing-note::after { content: ' ›'; margin-left: 6px; color: var(--sun); }
 #signs:has(#outing-note:not([hidden])) #help, body.clean #outing-note { display: none; }

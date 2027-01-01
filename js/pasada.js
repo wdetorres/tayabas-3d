@@ -123,7 +123,13 @@ export function setupPasada(g) {
       tick.setAttribute('aria-label', got ? 'Done' : 'Still to do');
       row.classList.toggle('done', got);
     }
-    const suggest = next && !busy() && g.canSuggest();
+    if (!next) {
+      button.textContent = button.ariaLabel = 'View postcard';
+      button.className = 'go';
+      button.onclick = g.postcard;
+      return;
+    }
+    const suggest = !busy() && g.canSuggest();
     button.textContent = suggest ? 'Show me' : 'Resume';
     const item = $('outing').querySelector(`[data-stop="${next}"] span`);
     button.ariaLabel = suggest ? `Show me · ${item.firstChild.textContent}` : 'Resume';

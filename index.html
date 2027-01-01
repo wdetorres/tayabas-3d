@@ -96,6 +96,7 @@
 <link rel="modulepreload" href="js/photos.js">
 <link rel="modulepreload" href="js/places.js">
 <link rel="modulepreload" href="js/plants.js">
+<link rel="modulepreload" href="js/postcard.js">
 <link rel="modulepreload" href="js/posts.js">
 <link rel="modulepreload" href="js/props.js">
 <link rel="modulepreload" href="js/rain.js">
@@ -254,6 +255,18 @@
   <p id="book-how" class="soft">Bring somebody there without the yellow line, and the picture gets its colour.</p>
   <ul id="book-list" class="pics"></ul>
   <button id="book-go" class="go" type="button"></button>
+</dialog>
+
+<dialog id="postcard" class="sheet" aria-labelledby="postcard-title">
+  <h2 id="postcard-title" class="heard" tabindex="-1" autofocus>An afternoon in Tayabas</h2>
+  <button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <img id="souvenir" alt="An afternoon in Tayabas City, Quezon. The Simbahan and Patyo, with a stop for pansit habhab." hidden>
+  <p id="card-status" class="soft" role="status"></p>
+  <div id="postcard-actions">
+    <a id="save-card" class="go" hidden>Save postcard</a>
+    <button id="share-card" type="button" hidden>Share</button>
+  </div>
+  <button id="keep-going" type="button">Keep exploring</button>
 </dialog>
 
 <dialog id="keys" class="sheet" aria-labelledby="keys-title">

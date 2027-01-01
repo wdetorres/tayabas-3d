@@ -121,3 +121,67 @@ export async function merienda() {
   if (m.goal || m.deal?.text !== dish) bad.push(['arrived out of reach', Math.hypot(car.x - stall.x, car.z - stall.z), stall.x, stall.z]);
   return { bad };
 }
+
+export async function postcard() {
+  const bad = [], B = P.book;
+  if (performance.getEntriesByType('resource').some(e => /afternoon\.jpg/.test(e.name))) bad.push('loaded early');
+  $('door-street').click(); passenger();
+  const goal = m.goal, ride = P.now, before = [car.x, car.z, B.money];
+  let calls = 0;
+  const sharing = supported => {
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => supported });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async () => { calls++; throw new DOMException('', 'AbortError'); } });
+  };
+  const show = async () => {
+    P.open();
+    if (next().textContent !== 'View postcard') throw Error('missing postcard');
+    next().click();
+    for (let n = 0; n < 100 && !$('souvenir').getAttribute('src'); n++) await pause(60);
+    await $('souvenir').decode();
+    if (!$('postcard').open || !$('save-card').href) bad.push('no postcard');
+  };
+  sharing(false);
+  for (const last of ['glorietta', 'habhab', 'basilica']) {
+    B.visits = {}; B.tried = {}; B.stamps = {};
+    const earn = id => id === 'habhab' ? (B.tried[dish] = 1) : P.visit(id);
+    for (const id of ['basilica', 'habhab', 'glorietta']) if (id !== last) earn(id);
+    if (P.afternoon().complete) bad.push('too soon');
+    earn(last); P.keep(); await show();
+    if (!$('share-card').hidden || $('souvenir').naturalWidth !== 1080 || $('souvenir').naturalHeight !== 1350) bad.push('size or unsupported share');
+    $('keep-going').click(); await pause(80);
+    if ($('postcard').open || $('souvenir').getAttribute('src')) bad.push('close');
+  }
+  sharing(true); await show();
+  if (calls || $('share-card').hidden) bad.push('unexpected share state');
+  $('share-card').click(); await pause(50);
+  if (calls !== 1 || !$('postcard').open || !$('save-card').href) bad.push('cancelled share');
+  $('keep-going').click();
+  const proto = HTMLCanvasElement.prototype, save = proto.toBlob;
+  try {
+    proto.toBlob = cb => cb(null);
+    await show();
+    if (!$('souvenir').src.endsWith('/data/afternoon.jpg')) bad.push('export fallback');
+  } finally { proto.toBlob = save; $('keep-going').click(); }
+  if (!P.afternoon().complete || P.now !== ride || m.goal !== goal || B.money !== before[2] || Math.hypot(car.x - before[0], car.z - before[1]) > 1) bad.push('trip changed');
+  return { bad };
+}
+
+export async function withoutGraphics() {
+  const bad = [];
+  street('glorietta');
+  P.visit('basilica'); P.visit('glorietta'); P.book.tried[dish] = 1;
+  P.open();
+  const get = m.renderer.getContext;
+  try {
+    m.renderer.getContext = () => ({ isContextLost: () => true });
+    next().click();
+  } finally { m.renderer.getContext = get; }
+  for (let n = 0; n < 100 && !$('souvenir').getAttribute('src'); n++) await pause(60);
+  await $('souvenir').decode();
+  if (!performance.getEntriesByType('resource').some(e => /afternoon\.jpg/.test(e.name)) || !P.afternoon().complete) bad.push('missing fallback');
+  $('keep-going').click();
+  P.open(); next().click(); $('keep-going').click();
+  await pause(400);
+  if ($('souvenir').getAttribute('src')) bad.push('late result');
+  return { bad };
+}

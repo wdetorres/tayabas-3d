@@ -9,6 +9,14 @@ export const STATES = {
   map: toMap, list: async () => { await toMap(); M.openSet('Bridges'); }, search: async () => { await toMap(); await type('mal'); }, card: async () => { await toMap(); list('rizal'); }, spot: async () => { await toMap(); await type('quezon avenue'); key('Enter', 'Enter', $('find')); }, mapmenu: async () => { await toMap(); $('menu-open').click(); }, mapkeys: async () => { await toMap(); $('keys-open').click(); }, about: async () => { await toMap(); $('about-open').click(); }, cardreport: async () => { await toMap(); list('rizal'); await rest(2200); $('card-wrong').click(); }, streetreport: async (id = 'basilica') => { await toMap(); list(id); await rest(2400); $('card-drive').click(); await rest(3500); $('wrong').click(); }, mapreport: async () => { await toMap(); $('wrong').click(); },
   drive: toDrive, menu: async () => { await toDrive(); $('menu-open').click(); }, keys: async () => { await toDrive(); $('keys-open').click(); }, report: async () => { await toDrive(); $('wrong').click(); }, above: async () => { await toDrive(); $('mini-open').click(); await rest(300); },
   settings: async () => { await toDrive(); $('menu-open').click(); $('settings-open').click(); }, mapsettings: async () => { await toMap(); $('menu-open').click(); $('settings-open').click(); }, book: async () => { await toDrive(); $('menu-open').click(); $('book-open').click(); if (!$('outing-next').offsetWidth) throw new Error('missing outing'); }, mine: async () => { await toDrive(); $('menu-open').click(); $('mine-open').click(); },
+  postcard: async () => {
+    await toDrive();
+    const B = M.pasada.book, { visits, tried } = B;
+    B.visits = { basilica: 1, glorietta: 1 }; B.tried = { ...tried, 'Pansit habhab': 1 };
+    M.pasada.open(); $('outing-next').click();
+    B.visits = visits; B.tried = tried;
+    if (!$('postcard').open) throw new Error('missing postcard');
+  },
   ask: async () => { await toDrive(); M.pasada.start(); await rest(600); const c = M.pasada.now.c; M.startDrive(c.x, c.z, null); await rest(1500); if (M.pasada.now.is !== 'ride' || $('fare').hidden) throw new Error('the passenger says nothing'); }, ride: async () => { await STATES.ask(); await rest(6000); if (!$('fare').hidden) throw new Error('the words stay'); }, paid: async () => { await STATES.ask(); const s = M.pasada.now.s; M.startDrive(s.x, s.z, null); await rest(1500); if (M.pasada.now.is !== 'paid') throw new Error('nobody pays'); }, afterride: async () => { M.pasada.end(); await toDrive(); },
   here: async () => { await toMap(); list('rizal'); $('card-drive').click(); await rest(2000); }, way: async () => { await toMap(); list('santuario'); $('card-way').click(); await rest(200); }, wayabove: async () => { await STATES.way(); $('mini-open').click(); await rest(300); }, arrived: async () => { await STATES.way(); const g = M.goal.s; place(g.x, g.z, car.h); view.fresh = true; await rest(300); }
 };

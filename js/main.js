@@ -27,6 +27,7 @@ import { findWay, keepUp, point, drawMini } from './nav.js';
 import { initLine, showLine } from './line.js';
 import { searcher } from './search.js';
 import { setupReport } from './report.js';
+import { setupPostcard } from './postcard.js';
 import { setupPasada } from './pasada.js';
 import { setupShops } from './shops.js';
 import { LOOKS } from './figure.js';
@@ -349,7 +350,7 @@ const closeAll = () => { for (const d of [...document.querySelectorAll('dialog[o
 function windows() {
   for (const d of document.querySelectorAll('dialog')) { d.addEventListener('close', () => { if (!--halt && mode === 'drive') startSound(); wake(); }); d.addEventListener('click', e => { const r = d.getBoundingClientRect(); if (e.target.closest('.shut') || e.target === d && e.detail && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close(); }); }
   const opens = (list, f) => { for (const b of list) b.onclick = e => { if (mode === 'drive' && !halt && e.detail) canvas.focus({ preventScroll: true }); f(); }; };       // after a click the keys go back to the vehicle, not to the button
-  opens([$('outing-note')], () => pasada.open());
+  opens([$('outing-note')], () => pasada.afternoon().complete ? postcard() : pasada.open());
   opens([$('menu-open')], () => show('menu')); opens([$('pasada-open')], () => { closeAll(); pasada.on ? pasada.quit() : pasada.start(); }); opens([$('book-open')], () => pasada.open()); opens([$('mine-open')], () => pasada.mine()); opens([$('food-open')], () => pasada.food()); opens([$('money')], () => pasada.purseOpen()); for (const at of ['mine', 'food', 'book']) { const n = document.createElement('nav'); n.className = 'tabs'; n.ariaLabel = 'What money is for'; n.append(...[['mine', 'Tricycle', () => pasada.mine()], ['food', 'Food', () => pasada.food()], ['book', 'Places', () => pasada.open()]].map(([id, textContent, run]) => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent, onclick: () => id === at || run() }); if (id === at) b.setAttribute('aria-current', 'page'); return b; })); $(at).prepend(n); } $('mine').addEventListener('close', () => { if ($('mine').open) return; pasada.dressed(); unstage(); if (before) takeRide(before); before = null; }); opens([$('settings-open')], () => { closeAll(); show('settings'); }); opens([$('menu-other')], () => { closeAll(); mode === 'drive' ? leaveDrive() : toStreet(); }); opens([$('keys-open')], () => { closeAll(); show('keys'); }); opens([$('about-open')], () => { closeAll(); show('about'); }); $('about-close').onclick = () => $('about').close(); const wrong = setupReport(snapshot, show); if (wrong) { opens([$('wrong'), $('menu-wrong')], () => { closeAll(); wrong(); }); opens([$('card-wrong')], () => { closeAll(); wrong(true); }); }
   const full = $('full'); full.hidden = !document.fullscreenEnabled; full.onclick = () => { closeAll(); (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); }; document.addEventListener('fullscreenchange', () => { full.lastElementChild.textContent = document.fullscreenElement ? 'Small screen' : 'Full screen'; });
   addEventListener('pointerdown', e => { by = e.pointerType === 'touch' ? 'touch' : by === 'touch' ? 'keys' : by; }, true); addEventListener('keydown', e => { if (!/INPUT|TEXTAREA/.test(e.target.tagName)) by = 'keys'; }, true); addEventListener('gamepadconnected', () => { by = 'pad'; });
@@ -378,6 +379,13 @@ function startDrive(x, z, look, want) {
   const near = look ? null : street, walks = car.foot && !look && x === car.x && z === car.z, r = walks ? car : stop(x, z, look, near), again = mode === 'drive'; if (!r) return; if (look && look.at) { const [a, b] = at(...look.at); want = Math.atan2(a - r.x, -(b - r.z)); } if (!walks && !place(r.x, r.z, want, near)) return;      // to look at a landmark also on its footpath
   enter(); closeAll(); closeCard(); setGroup(null); panel(null); still(); keys.clear(); mode = 'drive'; driven = true; lead(null); errand = null; ride(false); if (me) { unmark(me); me = null; } layer(); if (again) clearTraffic(); frameView(); controls.enabled = false; car.body.visible = true; car.travelled = 0; U.uSel.value = -1; Object.keys(input).forEach(k => input[k] = 0); view.tilt = 0; view.yaw = look && Math.hypot(x - car.x, z - car.z) > 8 ? wrap(Math.atan2(x - car.x, car.z - z) - car.h) : 0; tipTill = 0; blend = calm.matches || again ? null : { t: 0, fov: camera.fov, p: camera.position.clone(), look: controls.target.clone() }; if (!blend) { U.uMap.value = 0; slid.fill(0); offset(0); }
   if (walks) { view.yaw = car.h; view.fresh = true; trail(camera, 0); view.fresh = true; } else for (const a of [view.yaw, view.yaw / 2, 0]) { view.yaw = a; view.fresh = true; follow(camera, 0); if (Math.hypot(view.p.x - car.x, view.p.z - car.z) > 3) break; } view.fresh = true;      // it looks at the landmark; with a house right behind the camera has no room, so then less far aside, or ahead
+  // Leave room for the controls in a tight portrait view. At the Patyo,
+  // keep the tree at the edge and the church behind the bandstand.
+  if (!walks && look && camera.aspect < 1 && Math.abs(view.yaw) < 1.2 &&
+      (look.id === 'glorietta' || Math.hypot(view.p.x - car.x, view.p.z - car.z) < 5.2 &&
+       clearBehind(car.x, car.z, car.h + view.yaw / 2, 9, [])[1] > 5.2)) {
+    view.yaw /= 2; view.fresh = true; follow(camera, 0); view.fresh = true;
+  }
   fillTraffic(car, wanted(car, LITE, busy())); updatePaint(car.x, car.z, true); $('map-ui').hidden = true; $('drive-ui').hidden = false; tipTill = 0; startSound(); resize(); canvas.focus({ preventScroll: true }); met = null; metTill = 0; if (look?.group) meet(look, performance.now() + 1000);
 }
 function leaveDrive() {                                     // up over the vehicle, which waits there; so does the way it was on
@@ -502,7 +510,31 @@ function guide(now) {
   const side = dx * Math.cos(car.h) + dz * Math.sin(car.h); if (wrong || Math.abs(side) < .8 || t && t.s - way.at < 9) sideAt = 0; else sideAt ||= now;      // it stands across the street
   if (pasada.now?.near) sign('end', false, '', goal.name); else if (wrong) sign('back', false, '', 'Turn round'); else if (sideAt && now - sideAt > 500) sign('turn', side < 0, '', side < 0 ? 'Left' : 'Right'); else if (t && t.s - way.at < 70) { const u = Math.abs(t.a) > 2.6, side = t.a < 0 ? 'left' : 'right'; if (t.ring && way.at > t.s) sign('turn', false, span(Math.max(0, t.e - way.at)), 'Leave the circle'); else sign(t.ring && Math.abs(t.a) < .6 ? 'on' : u ? 'back' : 'turn', t.a < 0, span(t.s - way.at), t.ring ? 'Round the circle' : u ? 'Turn round' : t.soft ? `Keep ${side}` : t.a < 0 ? 'Left' : 'Right'); } else if (t) sign('on', false, span(t.s - way.at), 'Straight'); else left < 14 ? sign('end', false, '', goal.name) : sign(left < 60 ? 'end' : 'on', false, span(left), 'Straight');
 }
-const pasada = setupPasada({ $,
+// Render the Patyo once at the current hour. Copy the pixels synchronously
+// before restoring the street. Keep the live camera and drawing buffer size.
+function capturePatyo(compose) {
+  if (mode !== 'drive' || goal || Math.hypot(car.x - 20, car.z + 27) > 48 || renderer.getContext().isContextLost()) return;
+  const shot = camera.clone(), surface = renderer.domElement, h = height(21, -26);
+  shot.clearViewOffset();
+  shot.aspect = surface.width / surface.height;
+  shot.fov = 2 * Math.atan(Math.tan(27.5 * deg) * Math.max(.72, .8 / shot.aspect)) / deg;
+  shot.near = 1;
+  shot.position.set(60, h + 16, -11);
+  shot.lookAt(-16, h + 6, -38);
+  shot.updateProjectionMatrix();
+  try {
+    renderer.render(scene, shot);
+    if (!renderer.getContext().isContextLost()) return compose(surface);
+  } finally {
+    renderer.render(scene, camera);
+  }
+}
+const prepareCard = setupPostcard($, capturePatyo);
+function postcard() {
+  if (!pasada.afternoon().complete) return;
+  closeAll(); show('postcard'); prepareCard();
+}
+const pasada = setupPasada({ $, postcard,
   canSuggest: () => !goal && !errand && !(car.eating > 0),
   suggest: to => mode === 'drive' ? lead({ ...to, outing: true }) : showPlace(to.look),
   lead, stop, tip, show, closeAll, goal: () => goal || there, face, press: k => { $('pads').classList.toggle('stop', k === 'down'); $('pads').classList.toggle('new', k === 'up'); }, idle: () => performance.now() > tipTill, left: () => goal && way ? way.L - way.at : null, dark: on => { if (goal) goal.dark = on; if (on) $('guide').hidden = true; }, led: () => ferry || parking, stopDriver: () => ride(false), blocked: () => blocked(2) < 4, food: dish => { const go = () => { if (car.foot) mount(); fetchFrom(dish); }; mode === 'drive' ? go() : toStreet(go); }, tricycle: look => { const { ride } = car.left || car; if (mode !== 'drive' || ride === 'tricycle') return; if (look) before = ride; takeRide('tricycle'); }, down: then => mode !== 'drive' && (toStreet(() => requestAnimationFrame(() => requestAnimationFrame(then))), true), ring: () => { before = null; startSound(); coin(); setTimeout(() => (halt || mode !== 'drive') && stopSound(), 700); }, stall: dish => { const s = shops.door(dish); if (!s) return ''; const n = nearestRoad(s.x, s.z, 40, 3)?.way.name, d = Math.hypot(s.x - car.x, s.z - car.z), far = d < 950 ? `${Math.max(10, Math.round(d / 10) * 10)}\u00a0m` : `${(d / 1000).toFixed(1)}\u00a0km`; return mode === 'drive' ? n ? `${n}, ${far}` : far : n || ''; }, street: () => mode === 'drive' && !car.foot, flag: c => { const i = marks.findIndex(m => m.hail); if (i >= 0) marks.splice(i, 1)[0].el.remove(); if (c) { const m = mark('l-place', '', c.X, c.Z, 2.1, -1); m.hail = m.near = true; m.el.classList.add('bare', 'hail'); } }, ahead: () => { if (!car.foot) view.yaw = view.tilt = 0; }, keys: () => by === 'pad' ? ['<kbd>RT</kbd>', '<kbd>LT</kbd>'] : ['<kbd>↑</kbd>', '<kbd>↓</kbd>'], turn: () => { if (!way) return; const [, , dx, dz] = point(way, 3); if (dx * Math.sin(car.h) - dz * Math.cos(car.h) < -.2) place(car.x, car.z, Math.atan2(dx, -dz)); }, begin: () => { if (mode !== 'drive' || Math.hypot(car.x, car.z) > 700) startDrive(...DRIVE_FROM); ride(false); takeRide('tricycle'); canvas.focus({ preventScroll: true }); }, place: p => { leaveDrive(); showPlace(p); } });      // the game with passengers
@@ -522,7 +554,7 @@ function progressNotice(now) {
   if (added) {
     notice = { until: 0 };
     button.hidden = true;
-    button.textContent = complete ? 'Afternoon complete · My Tayabas' : `${stopNames[added]} · ${done.length}/${total}`;
+    button.textContent = complete ? 'Afternoon complete · View postcard' : `${stopNames[added]} · ${done.length}/${total}`;
   }
   if (!notice) return;
   const waiting = pasada.busy || car.eating > 0 || now < tipTill;
