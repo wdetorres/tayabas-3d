@@ -29,6 +29,7 @@ import { searcher } from './search.js';
 import { setupReport } from './report.js';
 import { setupPostcard } from './postcard.js';
 import { setupPasada } from './pasada.js';
+import { collected, newProgress, progress as outingProgress, outings, places as journalPlaces, stops as items } from './journal.js';
 import { setupShops } from './shops.js';
 import { LOOKS } from './figure.js';
 import { chat, voiceOf, warm as fetchVoice } from './talk.js';
@@ -350,7 +351,9 @@ const closeAll = () => { for (const d of [...document.querySelectorAll('dialog[o
 function windows() {
   for (const d of document.querySelectorAll('dialog')) { d.addEventListener('close', () => { if (!--halt && mode === 'drive') startSound(); wake(); }); d.addEventListener('click', e => { const r = d.getBoundingClientRect(); if (e.target.closest('.shut') || e.target === d && e.detail && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close(); }); }
   const opens = (list, f) => { for (const b of list) b.onclick = e => { if (mode === 'drive' && !halt && e.detail) canvas.focus({ preventScroll: true }); f(); }; };       // after a click the keys go back to the vehicle, not to the button
-  opens([$('outing-note')], () => pasada.afternoon().complete ? postcard() : pasada.open());
+  opens([$('outing-note')], () => {
+    if (notice) notice.complete ? postcard(notice.key) : pasada.open(notice.key);
+  });
   opens([$('menu-open')], () => show('menu')); opens([$('pasada-open')], () => { closeAll(); pasada.on ? pasada.quit() : requestPassenger(); }); opens([$('book-open')], () => pasada.open()); opens([$('mine-open')], () => pasada.mine()); opens([$('food-open')], () => pasada.food()); opens([$('money')], () => pasada.purseOpen()); for (const at of ['mine', 'food', 'book']) { const n = document.createElement('nav'); n.className = 'tabs'; n.ariaLabel = 'What money is for'; n.append(...[['mine', 'Tricycle', () => pasada.mine()], ['food', 'Food', () => pasada.food()], ['book', 'Places', () => pasada.open()]].map(([id, textContent, run]) => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent, onclick: () => id === at || run() }); if (id === at) b.setAttribute('aria-current', 'page'); return b; })); $(at).prepend(n); } $('mine').addEventListener('close', () => { if ($('mine').open) return; pasada.dressed(); unstage(); if (before) takeRide(before); before = null; }); opens([$('settings-open')], () => { closeAll(); show('settings'); }); opens([$('menu-other')], () => { closeAll(); mode === 'drive' ? leaveDrive() : toStreet(); }); opens([$('keys-open')], () => { closeAll(); show('keys'); }); opens([$('about-open')], () => { closeAll(); show('about'); }); $('about-close').onclick = () => $('about').close(); const wrong = setupReport(snapshot, show); if (wrong) { opens([$('wrong'), $('menu-wrong')], () => { closeAll(); wrong(); }); opens([$('card-wrong')], () => { closeAll(); wrong(true); }); }
   const full = $('full'); full.hidden = !document.fullscreenEnabled; full.onclick = () => { closeAll(); (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); }; document.addEventListener('fullscreenchange', () => { full.lastElementChild.textContent = document.fullscreenElement ? 'Small screen' : 'Full screen'; });
   addEventListener('pointerdown', e => { by = e.pointerType === 'touch' ? 'touch' : by === 'touch' ? 'keys' : by; }, true); addEventListener('keydown', e => { if (!/INPUT|TEXTAREA/.test(e.target.tagName)) by = 'keys'; }, true); addEventListener('gamepadconnected', () => { by = 'pad'; });
@@ -466,7 +469,7 @@ function noteVisit(dt) {
     if (Math.hypot(car.x - lastDrop.x, car.z - lastDrop.z) < 8) return;
     lastDrop = null;
   }
-  visitPoints ||= PLACES.filter(p => p.id === 'basilica' || p.id === 'glorietta').map(p => {
+  visitPoints ||= PLACES.filter(p => journalPlaces.has(p.id)).map(p => {
     const [x, z] = at(...p.at);
     return { id: p.id, x, z, curb: stop(x, z, p) };
   });
@@ -474,7 +477,8 @@ function noteVisit(dt) {
   for (const p of visitPoints) {
     // Walking directions also end at the curb, often well outside a large building.
     const curb = p.curb ? Math.hypot(car.x - p.curb.x, car.z - p.curb.z) : Infinity;
-    const center = car.foot ? Math.hypot(car.x - p.x, car.z - p.z) : Infinity;
+    // The bridge and the cake stalls are on the road itself, well beyond the approach curb.
+    const center = car.foot || p.id === 'alitao' || p.id === 'callebudin' ? Math.hypot(car.x - p.x, car.z - p.z) : Infinity;
     const d = Math.min(curb, center <= 12 ? center : Infinity);
     if (d <= distance) { best = p; distance = d; }
   }
@@ -533,31 +537,35 @@ function capturePatyo(compose) {
   }
 }
 const prepareCard = setupPostcard($, capturePatyo);
-function postcard() {
-  if (!pasada.afternoon().complete) return;
-  closeAll(); show('postcard'); prepareCard();
+function postcard(key) {
+  if (!outingProgress(pasada.book, key).complete) return;
+  closeAll(); show('postcard'); prepareCard(key);
 }
 const pasada = setupPasada({ $, postcard, requestPassenger,
   canSuggest: () => !goal && !errand && !(car.eating > 0),
   suggest: to => mode === 'drive' ? lead({ ...to, outing: true }) : showPlace(to.look),
   lead, stop, tip, show, closeAll, goal: () => goal || there, face, press: k => { $('pads').classList.toggle('stop', k === 'down'); $('pads').classList.toggle('new', k === 'up'); }, idle: () => performance.now() > tipTill, left: () => goal && way ? way.L - way.at : null, dark: on => { if (goal) goal.dark = on; if (on) $('guide').hidden = true; }, led: () => ferry || parking, stopDriver: () => ride(false), blocked: () => blocked(2) < 4, food: dish => { const go = () => { if (car.foot) mount(); fetchFrom(dish); }; mode === 'drive' ? go() : toStreet(go); }, tricycle: look => { const { ride } = car.left || car; if (mode !== 'drive' || ride === 'tricycle') return; if (look) before = ride; takeRide('tricycle'); }, down: then => mode !== 'drive' && (toStreet(() => requestAnimationFrame(() => requestAnimationFrame(then))), true), ring: () => { before = null; startSound(); coin(); setTimeout(() => (halt || mode !== 'drive') && stopSound(), 700); }, stall: dish => { const s = shops.door(dish); if (!s) return ''; const n = nearestRoad(s.x, s.z, 40, 3)?.way.name, d = Math.hypot(s.x - car.x, s.z - car.z), far = d < 950 ? `${Math.max(10, Math.round(d / 10) * 10)}\u00a0m` : `${(d / 1000).toFixed(1)}\u00a0km`; return mode === 'drive' ? n ? `${n}, ${far}` : far : n || ''; }, street: () => mode === 'drive' && !car.foot, flag: c => { const i = marks.findIndex(m => m.hail); if (i >= 0) marks.splice(i, 1)[0].el.remove(); if (c) { const m = mark('l-place', '', c.X, c.Z, 2.1, -1); m.hail = m.near = true; m.el.classList.add('bare', 'hail'); m.el.append($('find-passenger').querySelector('svg').cloneNode(true)); } }, ahead: () => { if (!car.foot) view.yaw = view.tilt = 0; }, keys: () => by === 'pad' ? ['<kbd>RT</kbd>', '<kbd>LT</kbd>'] : ['<kbd>↑</kbd>', '<kbd>↓</kbd>'], turn: () => { if (!way) return; const [, , dx, dz] = point(way, 3); if (dx * Math.sin(car.h) - dz * Math.cos(car.h) < -.2) place(car.x, car.z, Math.atan2(dx, -dz)); }, begin: () => { if (mode !== 'drive' || Math.hypot(car.x, car.z) > 700) startDrive(...DRIVE_FROM); ride(false); takeRide('tricycle'); canvas.focus({ preventScroll: true }); }, place: p => { leaveDrive(); showPlace(p); } });      // the game with passengers
 // Compare with this session's last observation. Purchases and visits are saved by their owners.
-let seenStops = pasada.afternoon().done, notice = null;
-const stopNames = { basilica: 'Simbahan', habhab: 'Habhab', glorietta: 'Patyo' };
+let seenStops = collected(pasada.book), notice = null;
 function dismissNotice() {
   notice = null;
   $('outing-note').hidden = true;
-  seenStops = pasada.afternoon().done;
+  seenStops = collected(pasada.book);
 }
 function progressNotice(now) {
-  const { done, total, complete } = pasada.afternoon();
-  const added = done.find(id => !seenStops.includes(id));
+  const done = collected(pasada.book);
+  const update = newProgress(seenStops, pasada.selected, pasada.book, done);
   seenStops = done;
   const button = $('outing-note');
-  if (added) {
-    notice = { until: 0 };
+  // A purchase may finish Food trip while lingering at the same stall adds Calle Budin.
+  // Keep the postcard invitation while the vendor is speaking or the player is eating.
+  if (update && (!notice?.complete || update.complete && update.key === pasada.selected)) {
+    const { key, added, done, total, complete } = update;
+    const name = outings[key].short;
+    notice = { key, complete, until: 0 };
     button.hidden = true;
-    button.textContent = complete ? 'Afternoon complete · View postcard' : `${stopNames[added]} · ${done.length}/${total}`;
+    button.textContent = complete ? `${name} complete · View postcard`
+      : `${key === 'afternoon' ? items[added].name : name} · ${done.length}/${total}`;
   }
   if (!notice) return;
   const waiting = pasada.busy || car.eating > 0 || now < tipTill;
@@ -612,6 +620,7 @@ function offer() {                                          // riding: get off, 
   else if (!clean && pasada.treat) to = () => pasada.treat;
   else if (!clean && errand && !errand.shut && pasada.now?.is !== 'ride' && Math.abs(car.speed) < .6 && Math.hypot(errand.x - car.x, errand.z - car.z) < 14) to = fetchFood;
   else if (Math.abs(car.speed) > .3 || ferry || parking || pasada.now?.is === 'ride' || pasada.learning) stood = 0;
+  else if (!clean && (goal?.outing || goal?.food)) to = () => ({ text: 'Drive for me', run: () => ride(true) });
   else if (!clean && goal && pasada.now?.is === 'fetch' && pasada.now.led) {
     if (!pasada.now.stopping) to = () => ({ text: 'Drive for me', run: () => ride(true) });
   } else if (++stood > 8) to = () => !clean && !pasada.on && shops.stall(car.x, car.z) || ({ text: 'Walk', run: () => { ride(false); if (!getOff()) return tip('No room to get off here.', 2.5); if (by === 'keys' && !thumbs.matches) tip('<kbd>Shift</kbd> to run.', 3); else tipTill = 0; } });

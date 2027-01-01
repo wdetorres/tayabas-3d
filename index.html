@@ -249,13 +249,10 @@
 <dialog id="book" class="sheet" aria-labelledby="book-title">
   <h2 id="book-title" class="heard" tabindex="-1" autofocus>My Tayabas</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <section id="outing" aria-labelledby="outing-title">
-    <h3 id="outing-title">An afternoon in Tayabas <span id="outing-count"></span></h3>
-    <ul>
-      <li data-stop="basilica"><i></i><span>Stop by the Simbahan<small>Basilica of St. Michael the Archangel</small></span><b></b></li>
-      <li data-stop="habhab"><i class="pic"></i><span>Have pansit habhab<small>Merienda on a banana leaf</small></span><b></b></li>
-      <li data-stop="glorietta"><i></i><span>Linger at the Patyo<small>Glorietta, by the Simbahan</small></span><b></b></li>
-    </ul>
+    <h3 id="outing-title" tabindex="-1"><span id="outing-name"></span><span id="outing-count"></span></h3>
+    <ul id="outing-stops"></ul>
     <button id="outing-next" type="button"></button>
+    <nav id="other-outings" aria-label="Other outings"></nav>
   </section>
   <p class="sum" id="book-sum"></p>
   <p id="book-how" class="soft">Bring somebody there without the yellow line, and the picture gets its colour.</p>

@@ -283,3 +283,109 @@ export function easyPickup() {
   if (m.ferry || P.tally()[0] || $('find-passenger').hidden) bad.push('assistance or invitation after fare');
   return { bad };
 }
+
+async function until(ready, ms = 8500) {
+  const end = performance.now() + ms;
+  while (!ready() && performance.now() < end) await pause(100);
+}
+const changePage = key => {
+  const button = document.querySelector(`[data-outing="${key}"]`);
+  if (!button) throw Error('Missing outing ' + key);
+  button.click();
+};
+async function checkCard(key, bad) {
+  next().click();
+  for (let n = 0; n < 100 && !$('souvenir').getAttribute('src'); n++) await pause(60);
+  await $('souvenir').decode();
+  if (!$('postcard').open || !$('save-card').download.includes(key) || $('souvenir').naturalWidth !== 1080) bad.push('wrong postcard for ' + key);
+  $('keep-going').click(); await pause(80);
+}
+
+// Arrive via the real directions, with a previous Simbahan fare and an existing paint goal.
+export async function heritage() {
+  const bad = [], b = P.book;
+  b.stamps.basilica = 1; b.want = 'paint:2'; b.money = 90;
+  $('door-map').click(); P.open(); changePage('old'); next().click();
+  if ($('card').hidden || !$('card-title').textContent.includes('Casa')) bad.push('map card');
+  street('glorietta');
+  for (const id of ['casa', 'alitao']) {
+    P.open(); next().click();
+    if (m.goal?.p?.id !== id || !m.way) throw Error('missing route to ' + id);
+    m.offer();
+    if (m.deal?.text !== 'Drive for me') bad.push('no driver for ' + id);
+    const goal = m.goal;
+    P.open(); changePage('pasalubong');
+    if (next().textContent !== 'Resume') bad.push('route interrupted');
+    changePage('old'); next().click();
+    if (m.goal !== goal) bad.push('replaced route');
+    place(goal.s.x, goal.s.z, car.h); await until(() => b.visits?.[id] && !m.goal && !progress().hidden);
+    if (!b.visits?.[id] || m.goal) bad.push(['not visited', id, b.visits]);
+  }
+  if (progress().hidden || !progress().textContent.includes('Old Tayabas complete')) bad.push('wrong completion');
+  P.open(); await checkCard('old', bad);
+  if (b.money !== 90 || b.want !== 'paint:2' || P.tally()[0] || P.afternoon().complete) bad.push('unexpected reward');
+  return { bad };
+}
+
+export async function foodTrip() {
+  const bad = [], b = P.book;
+  $('door-street').click(); passenger(); drop(); step(400); P.end();
+  b.tried[dish] = 1; b.want = 'rails'; b.money = 0;
+  P.open(); changePage('food');
+  if ($('outing-count').textContent !== '1/3' || !next().textContent.includes('₱20')) bad.push('missing prior purchase or price');
+  next().click();
+  if (!P.on || !m.way || b.want !== 'rails') throw Error('no earning route');
+  passenger(); drop(); m.offer();
+  if (m.deal?.text !== 'Go for suman' || b.want !== 'rails') bad.push('missing suman after fare');
+  const pay = b.money;
+  m.act();
+  const s = m.shops.door('Suman');
+  if (b.money !== pay || !s || b.tried.Suman) throw Error('no seller or early purchase');
+  place(s.x, s.z, car.h); m.guide(performance.now()); m.offer(); m.act();
+  if (!b.tried.Suman || b.money !== pay - 20 || b.bag !== 'Suman') bad.push('suman purchase');
+  P.end(); b.money = 145;
+  for (const [name, price] of [['Budin', 45], ['Yema cake', 100]]) {
+    P.open(); next().click();
+    const stall = m.shops.door(name);
+    if (!stall || m.goal && m.goal.name !== name) throw Error('wrong stall for ' + name);
+    const before = b.money;
+    place(stall.x + Math.sin(stall.h) * 4, stall.z - Math.cos(stall.h) * 4, stall.h + Math.PI / 2);
+    m.guide(performance.now()); m.offer(); m.act();
+    if (b.money !== before - price || !b.tried[name] || b.bag !== 'Suman') bad.push(['buy with full bag', name, m.deal?.text]);
+    await until(() => !car.eating && !progress().hidden);
+    const title = name === 'Budin' ? 'Food trip' : 'Pasalubong';
+    if (progress().hidden || !progress().textContent.includes(title + ' complete')) bad.push(['notice', name, progress().textContent]);
+    P.open();
+    if (name === 'Budin') {
+      await checkCard('food', bad);
+      P.open(); changePage('pasalubong');
+      if (!document.querySelector('[data-stop="budin"].done')) bad.push('shared purchase');
+      if (!b.visits?.callebudin) {
+        next().click();
+        if (m.goal?.p?.id !== 'callebudin') throw Error(JSON.stringify(['missing cake street', m.goal?.name, next().ariaLabel, b.visits, b.tried, car.eating, bad]));
+        car.x = m.goal.s.x; car.z = m.goal.s.z;
+        await until(() => b.visits?.callebudin && !m.goal);
+        if (!b.visits?.callebudin) bad.push('Calle Budin visit');
+      } else m.closeAll();
+    } else await checkCard('pasalubong', bad);
+  }
+  if (b.want !== 'rails' || b.money !== 0) bad.push('lost savings goal or wrong total');
+  return { bad };
+}
+
+export async function outingStops() {
+  const bad = [], b = P.book;
+  $('door-street').click(); P.end();
+  for (const id of ['callebudin', 'alitao']) {
+    const [x, z] = at(...landmark(id).at);
+    place(x, z, car.h);
+    await until(() => b.visits?.[id]);
+    if (!b.visits?.[id]) bad.push(['missed stop on road', id, Math.hypot(car.x - x, car.z - z)]);
+  }
+  b.want = 'rails'; b.tried.Budin = 1;
+  P.open(); changePage('pasalubong'); next().click();
+  if (P.wish()?.id !== 'Yema cake' || !P.on || b.want !== 'rails') bad.push('temporary target');
+  $('menu-open').click(); $('pasada-open').click();
+  if (P.wish()?.id !== 'rails' || P.on || m.goal) bad.push('cancel did not restore rails');
+  return { bad };
+}

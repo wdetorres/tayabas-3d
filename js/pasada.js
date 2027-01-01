@@ -6,7 +6,7 @@ import { findWay, point } from './nav.js';
 import { placePeople, rider } from './people.js';
 import { at } from './city.js';
 import { tell, voiceOf, fareVoice, warm } from './talk.js';
-import { afternoon, visit, meriendaBonus } from './journal.js';
+import { afternoon, visit, meriendaBonus, progress, outings, stops as items } from './journal.js';
 import { coin } from './sound.js';
 
 export const ZONE = /^(Angeles|Angustias|San Diego|San Isidro|San Roque) Zone/;       // the poblacion: passengers wait only here
@@ -44,13 +44,14 @@ export function setupPasada(g) {
   let left = 0; const hush = () => { left = 0; el.hidden = true; el.classList.remove('paid'); }, say = (words, s, note = '') => { hush(); $('fare-say').textContent = words; $('fare-note').textContent = note; $('fare-heart').textContent = $('fare-tip').textContent = ''; el.hidden = false; left = s; };      // one line, and for how many seconds
   // the money stays on the screen with the one thing it is saved for, and a bar that fills
   const has = id => id === 'paint' ? book.paints.some(i => i && i < PAINTS.length - 1) : id.startsWith('paint:') ? book.paints.includes(+id.slice(6)) : PARTS.some(p => p[0] === id) ? book.parts.includes(id) : !!book.tried[id];
-  function wish() { const id = book.want && !has(book.want) ? book.want : LADDER.find(id => !has(id)); if (!id) return null; const part = PARTS.find(p => p[0] === id), taste = TASTES.find(t => t[0] === id), paint = PAINTS[id.split(':')[1]], [name, price] = part ? part.slice(1) : taste || (paint ? [`${paint[0]} paint`, paint[2]] : ['New paint', PAINTS[1][2]]); return { id, paint: paint ? +id.slice(6) : 0, name, price, taste: !!taste, part: !!part, ready: book.money >= price }; }
+  let savingFor = null; // Only until the outing purchase or cancellation. Keep the player's own goal in book.want.
+  function wish() { const id = savingFor && !has(savingFor) ? savingFor : book.want && !has(book.want) ? book.want : LADDER.find(id => !has(id)); if (!id) return null; const part = PARTS.find(p => p[0] === id), taste = TASTES.find(t => t[0] === id), paint = PAINTS[id.split(':')[1]], [name, price] = part ? part.slice(1) : taste || (paint ? [`${paint[0]} paint`, paint[2]] : ['New paint', PAINTS[1][2]]); return { id, paint: paint ? +id.slice(6) : 0, name, price, taste: !!taste, part: !!part, ready: book.money >= price }; }
   let seen = book.money, shown = ''; function purse(dt = 0) {
     seen = !dt || Math.abs(book.money - seen) < 1 ? dt ? book.money : seen : seen + (book.money - seen) * Math.min(1, dt * 5); const w = wish(), n = Math.round(seen), on = !!(book.rides || book.money || now?.is === 'ride'), key = [n, w?.id, book.money, on].join(); if (key === shown) return; shown = key;
     const e = $('money'), bar = e.querySelector('u'); e.hidden = !on; e.classList.toggle('ready', !!w?.ready && n === book.money); e.querySelector('strong').textContent = `₱${n}`; e.querySelector('span').textContent = w ? w.ready ? w.name : `${w.name} ₱${w.price}` : ''; bar.parentNode.hidden = !w; $('money-pic').hidden = !w; if (w) { bar.style.width = `${Math.min(100, 100 * seen / w.price)}%`; picture($('money-pic'), w.id); } e.ariaLabel = `My money: ${book.money} pesos${w ? `. Saving for ${w.name}, ${w.price} pesos` : ''}`;
   }
   // the thing one saved for is within reach: right after the fare the one button of the street offers it, until one drives on
-  let treat = null; const go = w => { treat = null; if (w.taste && now?.is === 'ride') { if (!has(w.id)) { book.want = w.id; keep(); } say('First bring the passenger there.', 3); } else if (w.taste) { end(); g.food(w.id); } else if (w.part) buyPart(w.id); else if (w.paint) buyPaint(w.paint); else mine(); };
+  let treat = null; const go = w => { treat = savingFor = null; if (w.taste && now?.is === 'ride') { if (!has(w.id)) { book.want = w.id; keep(); } say('First bring the passenger there.', 3); } else if (w.taste) { end(); g.food(w.id); } else if (w.part) buyPart(w.id); else if (w.paint) buyPaint(w.paint); else mine(); };
   const buyPart = id => { const [, name, price] = PARTS.find(p => p[0] === id); if (book.parts.includes(id) || !spend(price)) return; book.parts.push(id); keep(); fit(book.parts); g.tricycle(); g.tip(`${name} fitted. ₱${MORE} more for every ride.`, 6); };
   const buyPaint = i => { const [name, hex, price] = PAINTS[i]; if (!book.paints.includes(i)) { if (!spend(price)) return; book.paints.push(i); } book.paint = i; keep(); coat(hex); if (now?.is !== 'ride') g.tricycle(); g.tip(`${name} it is.`, 4); };
   const off = soft => { away?.(soft); away = null; };      // soft: they fade, as others do who leave
@@ -116,11 +117,11 @@ export function setupPasada(g) {
       if (!g.goal() && d > 45) guide();
     } else if (far(now.x, now.z) > 12) next();
   }
-  const leave = () => { g.press(''); fetch(false); g.tip('Just look around. Passengers wait here and there.', 6); };
+  const leave = () => { savingFor = null; g.press(''); fetch(false); g.tip('Just look around. Passengers wait here and there.', 6); };
   function next() { const first = now.first; fetch(false); g.ahead(); if (first) g.tip('That is <b>pasada</b>: rides for a fare. Give another any time, or just look around.', 9); }
   function start(free) { const led = lesson || free !== true; if (now) end(); g.begin(); if (led) g.tip('Stop beside the <b>passenger</b>.', 5); fetch(led, free === true && lesson && !afternoon(book).done.includes('basilica')); g.turn(); }
   function end() { if (!now) return; g.stopDriver(); now = null; off(); g.flag(null); rider(null); hush(); g.tip('', 0); g.press(''); g.lead(null); treat = null; }
-  const quit = () => { end(); if (g.street()) fetch(false); };      // from the menu: people wait again, as after a fare
+  const quit = () => { savingFor = null; end(); if (g.street()) fetch(false); };      // from the menu: people wait again, as after a fare
   const busy = () => !!now && (now.is !== 'fetch' || now.led);       // somebody rides or is being fetched; not when people only wait around
   // the places as small pictures, the visited ones first; data/visited.jpg holds them in the order of targets(), see tools/placepics.js
   const tally = () => { const all = stops(); return [all.filter(p => book.known[p.id]).length, all.length]; };       // by heart, of all
@@ -129,50 +130,84 @@ export function setupPasada(g) {
     const on = targets(), all = stops().map(p => ({ p, i: on.indexOf(p), got: !!book.stamps[p.id] + !!book.known[p.id] })); all.sort((a, b) => b.got - a.got || a.i - b.i);
     to.replaceChildren(...all.map(({ p, i, got }) => { const e = document.createElement('li'), t = Object.assign(document.createElement('button'), { type: 'button', onclick: () => { g.closeAll(); g.place(p); } }), b = document.createElement('i'); b.className = got ? got > 1 ? 'got heart' : 'got' : ''; b.style.backgroundPosition = tile(i, on.length); t.append(b, p.short, Object.assign(document.createElement('span'), { className: 'heard', textContent: got > 1 ? ', by heart' : got ? ', visited' : ', not yet' })); e.append(t); return e; }));
   }
-  function outing() {
-    const { done, total, next } = afternoon(book), button = $('outing-next');
-    $('outing-count').textContent = `${done.length}/${total}`;
+  // Only the open page is session state. Every outing reads the same visits and purchases.
+  let selected = 'afternoon';
+  function outing(key) {
+    selected = key;
+    const { done, total, next } = progress(book, key), button = $('outing-next');
     const places = targets();
-    for (const row of $('outing').querySelectorAll('li')) {
-      const id = row.dataset.stop, tick = row.querySelector('b'), got = done.includes(id);
-      const i = places.findIndex(p => p.id === id);
-      if (i !== -1) row.querySelector('i').style.backgroundPosition = tile(i, places.length);
-      tick.textContent = got ? '✓' : '';
+    const photo = id => {
+      const icon = make('i'), { dish } = items[id];
+      if (dish) return picture(icon, dish);
+      icon.style.backgroundPosition = tile(places.findIndex(p => p.id === id), places.length);
+      return icon;
+    };
+    $('outing-name').textContent = outings[key].title;
+    $('outing-count').textContent = `${done.length}/${total}`;
+    $('outing-stops').replaceChildren(...outings[key].order.map(id => {
+      const { action, detail, dish } = items[id], got = done.includes(id);
+      const row = make('li'), label = make('span', { textContent: action });
+      const price = dish && !got && TASTES.find(t => t[0] === dish)[1];
+      label.append(make('small', { textContent: price ? `₱${price} · ${detail}` : detail }));
+      const tick = make('b', { textContent: got ? '✓' : '' });
       tick.setAttribute('role', 'img');
       tick.setAttribute('aria-label', got ? 'Done' : 'Still to do');
+      row.dataset.stop = id;
       row.classList.toggle('done', got);
-    }
+      row.append(photo(id), label, tick);
+      return row;
+    }));
+    $('other-outings').replaceChildren(...Object.keys(outings).filter(id => id !== key).map(id => {
+      const page = outings[id], state = progress(book, id);
+      const link = make('button', { type: 'button', onclick: () => {
+        outing(id);
+        $('book').scrollTop = 0;
+        $('outing-title').focus({ preventScroll: true });
+      } });
+      link.dataset.outing = id;
+      link.append(photo(page.cover), page.title, make('span', {
+        textContent: state.complete ? 'Postcard' : `${state.done.length}/${state.total}`
+      }));
+      return link;
+    }));
     if (!next) {
       button.textContent = button.ariaLabel = 'View postcard';
       button.className = 'go';
-      button.onclick = g.postcard;
+      button.onclick = () => g.postcard(key);
       return;
     }
     const suggest = !busy() && g.canSuggest();
-    button.textContent = suggest ? 'Show me' : 'Resume';
-    const item = $('outing').querySelector(`[data-stop="${next}"] span`);
-    button.ariaLabel = suggest ? `Show me · ${item.firstChild.textContent}` : 'Resume';
+    const item = items[next], price = item.dish && TASTES.find(t => t[0] === item.dish)[1];
+    const short = price > book.money && key !== 'afternoon';
+    const show = key === 'afternoon' ? 'Show me' : `Show me · ${item.name}`;
+    button.textContent = !suggest ? 'Resume' : short ? `Find passenger · ₱${price - book.money} more` : show;
+    button.ariaLabel = suggest && (short || key === 'afternoon') ? `${button.textContent} · ${item.action}` : button.textContent;
     button.className = suggest ? 'go' : '';
     button.onclick = () => {
       g.closeAll();
       if (!suggest || busy() || !g.canSuggest()) return;
-      if (next === 'habhab') {
-        const [id, price] = TASTES[0];
-        return book.money < price ? food() : go({ id, taste: true });
+      savingFor = null;
+      if (item.dish) {
+        if (short) {
+          // Offer the chosen dish after enough fares, without changing a saved workshop goal.
+          savingFor = item.dish;
+          return g.requestPassenger();
+        }
+        return book.money < price ? food() : go({ id: item.dish, taste: true });
       }
       const p = places.find(p => p.id === next), [x, z] = at(...p.at);
       // Retire the optional hail so its next refresh cannot clear these directions.
       if (now?.is === 'fetch' && !now.led) end();
-      g.suggest({ x, z, look: p, name: next === 'basilica' ? 'Simbahan' : 'Patyo' });
+      g.suggest({ x, z, look: p, name: item.name });
     };
   }
-  function open() {
-    outing();
+  function open(key = selected) {
+    outing(key);
     g.closeAll(); const [have, all] = tally(); $('book-sum').textContent = have === all ? `All ${all} by heart` : `${have} of ${all} by heart`; $('book-how').hidden = have === all; pictures($('book-list'));
     const on = busy(); $('book-go').textContent = now?.is === 'ride' ? 'End this ride' : on ? 'End Pasada' : 'Find passenger'; $('book-go').className = on ? '' : 'go'; $('book-go').onclick = () => { g.closeAll(); on ? quit() : g.requestPassenger(); }; g.show('book');
   }
   // what money is for, in two windows. Food: where the nearest stall is, and the way there. Tricycle: the town stays in view, whatever is tapped is on it at once, and it stays only if it is bought
-  const make = (tag, more) => Object.assign(document.createElement(tag), more), choose = id => { book.want = id; keep(); shown = ''; purse(); };
+  const make = (tag, more) => Object.assign(document.createElement(tag), more), choose = id => { savingFor = null; book.want = id; keep(); shown = ''; purse(); };
   function food() {
     g.closeAll(); $('food-money').textContent = `₱${book.money}`; const w = wish();
     $('food-list').replaceChildren(...TASTES.map(([name, price]) => { const e = make('li'), b = make('button', { type: 'button', onclick: () => { if (book.money >= price) { g.closeAll(); go({ id: name, name, taste: true }); } else { choose(name); food(); } } }), t = make('span', { textContent: name }), at = g.stall(name), can = book.money >= price; t.append(make('small', { textContent: at || 'No open stall near here' })); if (w?.id === name) b.setAttribute('aria-current', 'true'); b.append(picture(make('i'), name), t, make('b', { textContent: `₱${price}` }), make('em', { textContent: can ? book.tried[name] ? 'Tasted' : 'Go' : w?.id === name ? 'Saving' : `₱${price - book.money} more` })); if (can && !book.tried[name]) b.classList.add('can'); e.append(b); return e; })); g.show('food');
@@ -193,5 +228,5 @@ export function setupPasada(g) {
   }
   const purseOpen = () => wish()?.taste ? food() : mine();        // the money on the screen opens what it is saved for
   const record = id => { if (!visit(book, id)) return false; keep(); return true; };
-  return { afternoon: () => afternoon(book), visit: record, mine, food, purseOpen, dressed, get behind() { return pick === 'flaps'; }, hint, quit, wish, go, get treat() { const w = treat && wish(); return w?.ready ? { text: w.taste ? `Go for ${w.name.toLowerCase()}` : w.part || w.paint ? `Buy ${w.name.toLowerCase()}` : 'Choose a paint', price: w.part || w.paint ? w.price : 0, run: () => go(w) } : null; }, get hails() { return now?.is === 'fetch' && !now.led ? now.c : null; }, get learning() { return lesson && busy(); }, get on() { return busy(); }, get hail() { return now?.is === 'fetch' && !now.led && now.still > .4; }, take: board, findPassenger, start, end, open, step, tally, say, spend, keep, get now() { return now; }, get busy() { return left > 0; }, book };
+  return { get selected() { return selected; }, afternoon: () => afternoon(book), visit: record, mine, food, purseOpen, dressed, get behind() { return pick === 'flaps'; }, hint, quit, wish, go, get treat() { const w = treat && wish(); return w?.ready ? { text: w.taste ? `Go for ${w.name.toLowerCase()}` : w.part || w.paint ? `Buy ${w.name.toLowerCase()}` : 'Choose a paint', price: w.part || w.paint ? w.price : 0, run: () => go(w) } : null; }, get hails() { return now?.is === 'fetch' && !now.led ? now.c : null; }, get learning() { return lesson && busy(); }, get on() { return busy(); }, get hail() { return now?.is === 'fetch' && !now.led && now.still > .4; }, take: board, findPassenger, start, end, open, step, tally, say, spend, keep, get now() { return now; }, get busy() { return left > 0; }, book };
 }

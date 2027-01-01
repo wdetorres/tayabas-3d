@@ -133,8 +133,8 @@ dialog h2 { font: 750 26px/1.15 var(--text); letter-spacing: -.01em; } dialog h3
 #outing-note::after { content: ' ›'; margin-left: 6px; color: var(--sun); }
 #signs:has(#outing-note:not([hidden])) #help, body.clean #outing-note { display: none; }
 #outing { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-#outing h3 { display: flex; align-items: baseline; gap: 12px; justify-content: space-between; font-size: 23px; line-height: 1.12; letter-spacing: -.02em; font-weight: 800; margin: 6px 0 16px; }
-#outing-count { font-stretch: 88%; font-size: 19px; color: var(--soft); }
+#outing h3 { outline: none; display: flex; align-items: baseline; gap: 12px; justify-content: space-between; font-size: 23px; line-height: 1.12; letter-spacing: -.02em; font-weight: 800; margin: 6px 0 16px; }
+#outing-count { flex: none; font-stretch: 88%; font-size: 19px; color: var(--soft); }
 #outing ul { list-style: none; padding: 0; }
 #outing li { display: flex; gap: 12px; align-items: center; margin: 12px 0; font-weight: 650; line-height: 1.2; }
 #outing small { display: block; margin-top: 3px; color: var(--soft); font-size: 14px; font-weight: 450; }
@@ -144,6 +144,11 @@ dialog h2 { font: 750 26px/1.15 var(--text); letter-spacing: -.01em; } dialog h3
 #outing .done b { background: var(--ink); color: var(--night); }
 #outing-next { width: 100%; margin-top: 5px; }
 #outing-next:not(.go) { background: var(--wash); }
+#other-outings { display: grid; gap: 2px; margin-top: 16px; }
+#other-outings button { display: flex; min-width: 0; overflow-wrap: anywhere; gap: 12px; align-items: center; text-align: left; padding: 6px 0; border-top: 1px solid var(--line); border-radius: 0; font-size: 17px; }
+#other-outings i { width: 36px; height: 36px; }
+#other-outings span { margin-left: auto; color: var(--soft); font-size: 15px; font-stretch: 88%; }
+#other-outings button::after { content: ''; flex: none; width: 8px; height: 8px; border-top: 2px solid var(--soft); border-right: 2px solid var(--soft); transform: rotate(45deg); margin: 0 5px 0 1px; }
 #book-list { grid-template-columns: repeat(3, 1fr); gap: 16px 8px; margin: 16px 0; } #book-list li { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.25; color: var(--soft); } #book-list button { display: block; width: 100%; padding: 0; font: inherit; color: inherit; text-align: left; } #book-list i { margin-bottom: 6px; } #book-list li:has(.got) { color: #fff; } #book-go { margin: 12px 0 0; }
 #book-list i.got { filter: grayscale(1) brightness(.85); } #book-list i.heart { filter: none; }      /* been there with help; in colour once it is known by heart */
 .tabs { order: -3; position: sticky; top: 0; z-index: 1; display: flex; gap: 4px; margin: -4px 40px 0 -12px; } .tabs button { position: relative; font-size: 19px; font-weight: 700; color: #98a3b8; } .tabs [aria-current] { color: #fff; } .tabs [aria-current]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 3px; border-radius: 2px; background: #fff; } .tabs ~ .shut { margin: -48px -14px 14px 0; }
