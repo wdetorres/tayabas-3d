@@ -1,39 +1,4 @@
 {
- "517.6,717.9": {
-  "floors": 1,
-  "lower": {
-   "mat": "plaster",
-   "color": "#9a7a58"
-  },
-  "state": "kept",
-  "place": 0.8,
-  "src": "SV",
-  "date": "2024-05",
-  "part": [
-   {
-    "at": "f2",
-    "h": [
-     2.9
-    ],
-    "m": [
-     "plaster #9a7a58"
-    ],
-    "roof": "gable side #a07a50 16 .5",
-    "age": 0.55,
-    "w": {
-     "f": [
-      "open 3 97 0 2.5 d300 #4a4a48"
-     ]
-    },
-    "sure": 0.42,
-    "src": "SV 2024-05",
-    "t": "#8f8b83",
-    "k": "open",
-    "x": [],
-    "y": []
-   }
-  ]
- },
  "531.9,736.4": {
   "floors": 1,
   "lower": {
@@ -265,65 +230,6 @@
   ]
  },
  "footprints": [
-  {
-   "where": "added in fixes_t13zx",
-   "what": "house",
-   "poly": [
-    [
-     571.82,
-     753.34
-    ],
-    [
-     565.85,
-     747.16
-    ],
-    [
-     571.24,
-     741.95
-    ],
-    [
-     577.22,
-     748.13
-    ]
-   ],
-   "record": {
-    "src": "SV",
-    "date": "2024-05",
-    "floors": 1,
-    "lower": {
-     "mat": "plaster",
-     "color": "#8f8a80"
-    },
-    "part": {
-     "at": "f0",
-     "h": [
-      2.9
-     ],
-     "m": [
-      "plaster #8f8a80"
-     ],
-     "t": "#8f8b83",
-     "roof": "shed #7a7670 7 .6",
-     "age": 0.55,
-     "k": "home",
-     "w": {
-      "f": [
-       "open 6 62 0 2.4 d250 #4a4a48; pane 74 92 1 2 l2"
-      ]
-     },
-     "x": [
-      "skirt f 2.4 1.8 .3 #9a9c9c"
-     ],
-     "y": []
-    },
-    "wide": 8.600000000000092,
-    "roof": {
-     "form": "shed",
-     "color": "#7a7670",
-     "mat": "sheet"
-    }
-   }
-  },
   {
    "where": "added in fixes_t13zx",
    "what": "house",
