@@ -1,0 +1,117 @@
+{
+ "22544": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside the road as Street View shows it"
+ },
+ "22613": {
+  "floors": 1,
+  "lower": {
+   "mat": "concrete",
+   "color": "#5f5a54"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     2.9
+    ],
+    "m": [
+     "concrete #5f5a54"
+    ],
+    "t": "#5d5953",
+    "roof": "gable side #9a4a3a 14 .6",
+    "age": 0.75,
+    "w": {
+     "f": [
+      "leaf 10 22 0 2.1 r3 #7a5a44; pane 30 50 1 2 l2 + iron h; leaf 62 74 0 2.1 r3 #7a5a44; pane 80 94 1 2 l2 + iron h"
+     ]
+    },
+    "k": "home",
+    "x": [
+     "skirt f8-34 2.4 .9 .3 #8a4a42",
+     "skirt f58-92 2.4 .9 .3 #8a4a42"
+    ],
+    "par": 0.4
+   }
+  ]
+ },
+ "22580": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d5d6b4"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3
+    ],
+    "m": [
+     "plaster #d5d6b4"
+    ],
+    "t": "#b9c8ab",
+    "roof": "deck #a9a79c",
+    "age": 0.6,
+    "w": {
+     "f": [
+      "band 0 100 2.6 3 #7f9a78; open 4 44 0 2.5 d160 #6a6a58; band 4 7 0 2.5 #dcd8b8; band 22 25 0 2.5 #dcd8b8; band 42 45 0 2.5 #dcd8b8; pane 54 72 .9 2.1 l3 + iron #e8e8dc; pane 80 96 .9 2.1 l3 + iron #e8e8dc"
+     ]
+    },
+    "k": "home",
+    "par": 0.8
+   }
+  ]
+ },
+ "446.52,504.36": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#ecebe8"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f0",
+    "in": [
+     3.2
+    ],
+    "h": [
+     2.9,
+     2.8
+    ],
+    "m": [
+     "plaster #ecebe8",
+     "plaster #ecebe8"
+    ],
+    "t": "#4a5260",
+    "roof": "deck #4a5260 room #e9ebeb shade",
+    "age": 0.5,
+    "k": "home",
+    "w": {
+     "f": [
+      "pane 14 32 .9 2.3 l2 + iron #6a4a34; pane 50 70 .9 2.3 l2 + iron #6a4a34; band 0 100 2.75 3.1 #4a5260",
+      "pane 10 30 .8 2 l2; leaf 40 52 0 2.1 #4a3a30; pane 64 88 .8 2 l2; balc 0 92 0 1 #3a3f48 bars; band 0 100 2.6 2.9 #4a5260"
+     ]
+    },
+    "x": [],
+    "sure": 0.81,
+    "src": "SV 2024-05",
+    "y": []
+   }
+  ]
+ }
+}

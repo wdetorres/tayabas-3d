@@ -1,0 +1,104 @@
+{
+ "793.5,959.0": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#eeeeea"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     2.9,
+     2.9
+    ],
+    "m": [
+     "plaster #eeeeea",
+     "plaster #eeeeea"
+    ],
+    "roof": "gable side #4a4a4c 17 .6",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "pane 6 22 .8 2.1 l2; open 30 80 0 2.3 d150",
+      "pane 10 30 .9 2.1 l2 #4a342a; open 50 96 0 2.4 d150; balc 48 98 0 1 #8fa8b0 bars"
+     ]
+    },
+    "sure": 0.42,
+    "src": "SV 2024-05",
+    "t": "#8f8b83",
+    "k": "home",
+    "y": [
+     "f .5 | gate 4 96 0 1.6 #7a8490 bars"
+    ],
+    "x": []
+   }
+  ]
+ },
+ "footprints": [
+  {
+   "where": "added in fixes_t13zg",
+   "what": "house",
+   "poly": [
+    [
+     799.5,
+     942.69
+    ],
+    [
+     794.35,
+     937.25
+    ],
+    [
+     803.06,
+     929.0
+    ],
+    [
+     808.22,
+     934.44
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 2,
+    "lower": {
+     "mat": "plaster",
+     "color": "#8f8c86"
+    },
+    "part": {
+     "at": "f1",
+     "h": [
+      2.9,
+      2.9
+     ],
+     "m": [
+      "plaster #8f8c86",
+      "plaster #8f8c86"
+     ],
+     "t": "#8f8b83",
+     "roof": "deck #dccfae",
+     "age": 0.55,
+     "k": "home",
+     "w": {
+      "f": [
+       "gate 8 78 0 2.3 #d8d6d0 bars; band 84 100 0 2.6 #a5a29a",
+       "open 20 60 .8 2.2 d150"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 7.500000000000016,
+    "roof": {
+     "form": "deck",
+     "color": "#dccfae",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}

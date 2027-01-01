@@ -1,0 +1,75 @@
+{
+ "741.2,826.1": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside it"
+ },
+ "23074": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside the road as Street View shows it"
+ },
+ "footprints": [
+  {
+   "where": "added in fixes_t13zp",
+   "what": "house",
+   "poly": [
+    [
+     772.0,
+     848.05
+    ],
+    [
+     765.17,
+     840.88
+    ],
+    [
+     770.96,
+     835.36
+    ],
+    [
+     777.79,
+     842.54
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e4d8b4"
+    },
+    "part": {
+     "at": "f0",
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #e4d8b4"
+     ],
+     "t": "#8f8b83",
+     "roof": "hip #7a4a3a 20 1",
+     "age": 0.55,
+     "k": "home",
+     "w": {
+      "f": [
+       "pane 8 26 .9 2.1 l3; leaf 34 44 0 2.1 #5a3a2a; pane 52 70 .9 2.1 l3"
+      ]
+     },
+     "y": [
+      "f 2 | wall 0 60 0 1 #e4d8b4; gate 62 98 0 1.8 #4a3028 solid"
+     ],
+     "x": []
+    },
+    "wide": 9.907734811996404,
+    "roof": {
+     "form": "hip",
+     "color": "#7a4a3a",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}

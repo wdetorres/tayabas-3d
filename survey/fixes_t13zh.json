@@ -1,0 +1,221 @@
+{
+ "23081": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#8e9094"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     2.9,
+     2.9
+    ],
+    "m": [
+     "plaster #8e9094",
+     "plaster #8e9094"
+    ],
+    "roof": "hip #dcd4a8 20 .6",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "pane 8 30 .9 2.1 l2; leaf 42 54 0 2.1 #6a4a3a; pane 66 90 .9 2.1 l2",
+      "open 6 94 0 2.3 d150; band 6 94 0 .9 #3a3c40"
+     ]
+    },
+    "t": "#8f8b83",
+    "k": "home",
+    "y": [
+     "f 2 | wall 0 60 0 1.5 #c4c4c0; gate 62 96 0 1.9 #2a2c2e bars"
+    ]
+   }
+  ]
+ },
+ "23115": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside the road as Street View shows it"
+ },
+ "footprints": [
+  {
+   "where": "added in fixes_t13zh",
+   "what": "house",
+   "poly": [
+    [
+     766.45,
+     909.96
+    ],
+    [
+     762.67,
+     905.96
+    ],
+    [
+     767.03,
+     901.84
+    ],
+    [
+     770.81,
+     905.83
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#8a8478"
+    },
+    "part": {
+     "at": "f1",
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #8a8478"
+     ],
+     "t": "#8f8b83",
+     "roof": "shed #2f5a44 5 .5",
+     "age": 0.55,
+     "k": "garage",
+     "w": {
+      "f": [
+       "gate 3 97 0 2.3 #2a3242 solid"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 5.499999999999945,
+    "roof": {
+     "form": "shed",
+     "color": "#2f5a44",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "where": "added in fixes_t13zh",
+   "what": "house",
+   "poly": [
+    [
+     699.89,
+     855.24
+    ],
+    [
+     707.12,
+     862.85
+    ],
+    [
+     700.23,
+     869.39
+    ],
+    [
+     693.0,
+     861.78
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 2,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e2d8bc"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      2.9,
+      2.9
+     ],
+     "m": [
+      "plaster #e2d8bc",
+      "plaster #e2d8bc"
+     ],
+     "t": "#8f8b83",
+     "roof": "gable front #8fa08a 22 .7",
+     "age": 0.55,
+     "k": "home",
+     "w": {
+      "f": [
+       "gate 6 88 0 2.5 #5a4636 bars",
+       "open 10 50 .3 2.3 d120; balc 6 54 0 1 #e2d8bc; pane 64 88 .8 2 l3"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 10.499999999999961,
+    "roof": {
+     "form": "gable",
+     "color": "#8fa08a",
+     "mat": "sheet"
+    }
+   }
+  },
+  {
+   "where": "added in fixes_t13zh",
+   "what": "house",
+   "poly": [
+    [
+     722.71,
+     861.84
+    ],
+    [
+     714.24,
+     852.92
+    ],
+    [
+     717.86,
+     849.48
+    ],
+    [
+     726.33,
+     858.4
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "plaster",
+     "color": "#8f8c84"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      2.9
+     ],
+     "m": [
+      "plaster #8f8c84"
+     ],
+     "t": "#8f8b83",
+     "roof": "shed #8a4a3a 7 .6",
+     "age": 0.55,
+     "k": "garage",
+     "w": {
+      "f": [
+       "gate 2 32 0 2.2 #b43c34 solid; open 38 97 .9 2.3 d250 #3a3530; iron 38 97 .9 2.3 #a8403a"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 12.299999999999953,
+    "roof": {
+     "form": "shed",
+     "color": "#8a4a3a",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}

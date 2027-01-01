@@ -1,0 +1,82 @@
+{
+ "22677": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside the road as Street View shows it"
+ },
+ "22633": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside the road as Street View shows it"
+ },
+ "723.1,863.9": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside it"
+ },
+ "footprints": [
+  {
+   "where": "added in fixes_t13w",
+   "what": "house",
+   "poly": [
+    [
+     712.51,
+     867.66
+    ],
+    [
+     720.08,
+     875.64
+    ],
+    [
+     714.65,
+     880.8
+    ],
+    [
+     707.07,
+     872.83
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 2,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e6e8ea"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      2.9,
+      2.9
+     ],
+     "m": [
+      "plaster #e6e8ea",
+      "plaster #eceef0"
+     ],
+     "t": "#8f8b83",
+     "roof": "parapet #2f3032",
+     "age": 0.55,
+     "k": "home",
+     "w": {
+      "f": [
+       "band 0 34 0 5.8 #6f7478 stone; pane 6 28 3.4 5.4 l3 #2a2a2c; leaf 44 58 0 2.2 #2a2a2c; pane 66 92 .9 2.1 l3 + iron #2a2a2c; pane 44 60 3.6 5 l2; pane 70 90 3.6 5 l2; balc 0 40 2.9 3.9 #2a2a2c d9 bars",
+       "pane 12 41 0.9 2.1 l3 + iron #e8e8e4; pane 59 88 0.9 2.1 l3 + iron #e8e8e4"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 10.999999999999906,
+    "roof": {
+     "form": "parapet",
+     "color": "#2f3032",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}

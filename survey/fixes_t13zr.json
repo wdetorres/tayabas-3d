@@ -1,0 +1,362 @@
+{
+ "476.9,471.6": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d9c48a"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "s": [
+     0,
+     36
+    ],
+    "at": "f0",
+    "h": [
+     2.9,
+     2.7
+    ],
+    "m": [
+     "plaster #d9c48a",
+     "boards #dcc06a"
+    ],
+    "t": "#4f5a5a",
+    "roof": "shed #7a5648 8 .5",
+    "age": 0.5,
+    "k": "shop",
+    "n": "store",
+    "w": {
+     "f": [
+      "open 6 46 0 2.4 d300 #2a2622; pane 54 94 .6 2.2 l4 + iron #eceae4",
+      "pane 20 80 .8 2 l5"
+     ]
+    },
+    "x": [
+     "skirt f2-34 2.6 1.4 .4 #8a5a44"
+    ],
+    "sure": 0.81,
+    "src": "SV 2024-05",
+    "y": []
+   },
+   {
+    "s": [
+     36,
+     100
+    ],
+    "h": [
+     3.2,
+     2.9
+    ],
+    "m": [
+     "plaster #e6e3da",
+     "plaster #e6e3da"
+    ],
+    "t": "#4a3a34",
+    "roof": "gable front #4a3a34 32 .7 n2",
+    "age": 0.2,
+    "k": "garage",
+    "w": {
+     "f": [
+      "grid 2 30 0 2.4 #2a2622 slat; grid 36 60 0 2.4 #2a2622 slat; band 8 10 .05 2.35 #c8702a p6; band 21 23 .05 2.35 #c8702a p6; band 43 45 .05 2.35 #c8702a p6; band 52 54 .05 2.35 #c8702a p6; band 31 35 0 3.2 #e6e3da p8; open 64 99 0 2.7 d260; band 65 68 0 2.9 #eeeeee round p25; band 95 98 0 2.9 #eeeeee round p25; leaf 78 88 0 2.1 r3 #664433 o-258; steps 68 95 0 .6",
+      "balc 0 100 0 .95 #d8d0c0 d110 solid; pane 8 40 .3 2.2 l5 #eeeeee + iron #222222; pane 52 78 .3 2.2 l4 #eeeeee + iron #222222; leaf 86 94 0 2.1 r3 #664433"
+     ]
+    },
+    "y": [
+     "f 1.3 | plant 2 60 0 n6"
+    ],
+    "x": []
+   }
+  ],
+  "parts": [
+   {
+    "share": 0.36,
+    "floors": 2
+   },
+   {
+    "share": 0.64,
+    "floors": 2
+   }
+  ]
+ },
+ "462.6,489.8": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b9dcc0"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f0",
+    "in": [
+     1.5,
+     1.5,
+     0,
+     0
+    ],
+    "h": [
+     3,
+     2.8
+    ],
+    "m": [
+     "plaster #b9dcc0",
+     "plaster #a9d3b2"
+    ],
+    "t": "#6fa583",
+    "roof": "gable side #90ac94 18 .6",
+    "age": 0.5,
+    "k": "garage",
+    "w": {
+     "f": [
+      "open 2 80 0 2.4 d400; iron 2 80 0 2.1 #333322; leaf 82 95 0 2.1 r3",
+      "pane 4 46 .2 2.6 l5 + iron #eeeeee h; pane 60 90 .85 2.15 l3"
+     ]
+    },
+    "x": [
+     "ac n2",
+     "skirt f 3 1.2 .34 #447755"
+    ],
+    "sure": 0.81,
+    "src": "SV 2024-05",
+    "y": [
+     "f .9 | wall 0 60 0 1.2 #eedddd; iron 0 60 1.2 1.7 #444444; gate 62 98 0 1.7 #444444 bars"
+    ]
+   }
+  ]
+ },
+ "545.4,573.4": {
+  "floors": 1,
+  "lower": {
+   "mat": "boards",
+   "color": "#ddd2ba"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f2",
+    "h": [
+     2.9
+    ],
+    "m": [
+     "boards #ddd2ba"
+    ],
+    "t": "#e6e2d6",
+    "roof": "gable side #c9c5bb 12 .8",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "pane 10 34 .9 2 l3 + iron #eceae4; leaf 44 54 0 2.1 #3a2a22; pane 58 74 .9 2 l3 + iron #2a2a2a; pane 80 94 .9 2 l3"
+     ]
+    },
+    "sure": 0.24,
+    "src": "photo 2026",
+    "k": "home",
+    "y": []
+   }
+  ]
+ },
+ "23236": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside the road as Street View shows it"
+ },
+ "23240": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside the road as Street View shows it"
+ },
+ "23235": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#dcc3c4"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3,
+     2.8
+    ],
+    "m": [
+     "plaster #dcc3c4",
+     "plaster #dcc3c4"
+    ],
+    "t": "#5b4a42",
+    "roof": "hip #7a4a40 12 1.1",
+    "age": 0.35,
+    "w": {
+     "f": [
+      "band 4 18 0 2.9 #7d6a5c split p10; pane 24 50 .7 2.2 l3 #3a302c; leaf 56 68 0 2.1 #5b3d2b r3; band 72 84 0 2.9 #7d6a5c split p10; pane 86 98 .8 2.1 l2 #3a302c",
+      "pane 4 22 .7 2.1 l3 #3a302c; band 26 42 0 2.8 #7d6a5c split p12; pane 48 70 1.2 2.1 l4 #3a302c; pane 78 94 1.2 2.1 l3 #3a302c"
+     ]
+    },
+    "k": "home",
+    "x": [
+     "skirt f 2.9 1.5 .15 #8b8478 deck"
+    ],
+    "y": []
+   }
+  ]
+ },
+ "641.6,668.2": {
+  "floors": 1,
+  "lower": {
+   "mat": "block",
+   "color": "#7a766c"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     2.9
+    ],
+    "m": [
+     "block #7a766c"
+    ],
+    "t": "#e6e2d6",
+    "roof": "deck #7a766c",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "band 0 100 0 .2 #6f6c64"
+     ]
+    },
+    "sure": 0.24,
+    "src": "photo 2026",
+    "k": "home"
+   }
+  ]
+ },
+ "679.9,681.2": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside it"
+ },
+ "23129": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Drawn again beside the road as Street View shows it"
+ },
+ "676.7,709.5": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d6b690"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f2",
+    "h": [
+     2.9
+    ],
+    "m": [
+     "plaster #d6b690"
+    ],
+    "roof": "deck #c9a884",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "pane 8 34 .9 2.1 l4; leaf 44 54 0 2.1 #8a2a24; pane 62 92 .9 2.1 l4"
+     ]
+    },
+    "sure": 0.42,
+    "src": "SV 2024-05",
+    "t": "#8f8b83",
+    "k": "home",
+    "x": [
+     "skirt f .8 .3 .3 #a4433a"
+    ],
+    "y": []
+   }
+  ]
+ },
+ "footprints": [
+  {
+   "where": "added in fixes_t13zr",
+   "what": "house",
+   "poly": [
+    [
+     557.89,
+     579.0
+    ],
+    [
+     564.12,
+     584.78
+    ],
+    [
+     560.04,
+     589.18
+    ],
+    [
+     553.81,
+     583.39
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 2,
+    "lower": {
+     "mat": "plaster",
+     "color": "#e6e4dc"
+    },
+    "part": {
+     "at": "f0",
+     "h": [
+      2.9,
+      2.9
+     ],
+     "m": [
+      "plaster #e6e4dc",
+      "sheet #2f5f4c"
+     ],
+     "t": "#8f8b83",
+     "roof": "gable side #6a7a70 17",
+     "age": 0.55,
+     "k": "home",
+     "w": {
+      "f": [
+       "open 6 44 0 2.4 d260 #4a4640; leaf 54 66 0 2.1 #6a3a2c; open 74 96 0 2.3 d200 #4a4640",
+       "pane 12 40 .8 2 l4; pane 58 88 .8 2 l4"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 8.500000000000012,
+    "roof": {
+     "form": "gable",
+     "color": "#6a7a70",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}
