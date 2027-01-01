@@ -1,0 +1,94 @@
+{
+ "18257": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e6dccb"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2016-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3.2
+    ],
+    "m": [
+     "plaster #e6dccb"
+    ],
+    "roof": "gable front #3f5f52 22 .7 n2",
+    "age": 0.2,
+    "w": {
+     "f": [
+      "pane 18 34 .9 2.15 l3 round + iron #eeeeee; leaf 38 48 0 2.1 r3 #5a2f2c; pane 60 84 .9 2.15 l3 + iron #eeeeee"
+     ],
+     "r": [
+      "pane 30 50 .9 2.15 l2"
+     ]
+    },
+    "x": [],
+    "y": [
+     "l 1 | wall 0 100 0 .5 #c9968a; iron 0 100 .5 2 #2f9a80 h",
+     "f 1.2 | gate 4 60 0 2.1 #2f9a80 bars; wall 62 100 0 1.7 #d8a896"
+    ],
+    "t": "#2f5a44",
+    "in": [
+     0.8
+    ]
+   }
+  ]
+ },
+ "trees": [
+  [
+   -488.1,
+   739.7,
+   4,
+   0.75
+  ],
+  [
+   -480.8,
+   733.3,
+   18,
+   0.6
+  ]
+ ],
+ "-631.8,967.6": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d6a65c"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f2",
+    "h": [
+     0.10999999999999999
+    ],
+    "m": [
+     "plaster #d6a65c"
+    ],
+    "roof": "deck #d6a65c shade y.05 #d6a65c",
+    "age": 0.55,
+    "w": {
+     "f": [
+      ""
+     ]
+    },
+    "sure": 0.42,
+    "src": "SV 2024-06",
+    "t": "#8f8b83",
+    "k": "wall",
+    "y": [
+     "f 1.3 | gate 0 42 0 1.95 #8a4a34 solid; wall 42 63 0 .45 #5c5850; iron 42 63 .5 2.4 #d06a2c h; gate 65 71 0 2.4 #d06a2c bars"
+    ],
+    "x": []
+   }
+  ]
+ }
+}
