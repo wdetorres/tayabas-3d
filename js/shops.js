@@ -23,13 +23,13 @@ export function shops() {
   if (all) return all; all = [];
   const add = (id, x, z, h, what) => { if (Math.hypot(x, z) < FAR && open(x, z) && !all.some(s => Math.hypot(s.x - x, s.z - z) < 3)) all.push({ id, x, z, h, ...what }); };
   SPOTS.forEach(([x, z, ...what], i) => { const r = nearestRoad(x, z, 40, 7, street); if (!r) return; const d = Math.hypot(x - r.x, z - r.z) || 1, dx = (x - r.x) / d, dz = (z - r.z) / d; let k = 0; while (k < d && wall(r.x + dx * k, r.z + dz * k).d > .55) k += .2; k = Math.max(0, k - .2); add('s' + i, r.x + dx * k, r.z + dz * k, Math.atan2(-dx, dz), sells(900 + i, ...what)); });
-  KNOWN[W.bld.findIndex((b, i) => b.rect && Math.hypot(b.rect[0] - 61.2, b.rect[1] + 125.9) < 3 && W.houses[i]?.some(S => S.n === 'food'))] = ['Pansit habhab', 30];      // the red stall: found by its place, because the numbers of added houses change
+  KNOWN[W.bld.findIndex((b, i) => b.rect && Math.hypot(b.rect[0] - 61.2, b.rect[1] + 125.9) < 3 && W.houses[i]?.some(S => S.n === 'food'))] = ['Pansit habhab', 30];      // the red stall: found by its place, because the numbers of added houses change; it stands at the edge of the road, and so do its customers
   for (const id in W.houses) {
     const b = W.bld[id]; if (!b || b.gone || !W.houses[id].some(S => S.n in SELLERS)) continue;
     surveyPlans(b, +id).forEach((U, part) => {
       if (!(U.sv.n in SELLERS) || U.sv.state) return; let best = null;
       for (const F of U.lows) if (F.front) for (const q of F.sheet?.[0]?.all || []) if (OPENINGS.includes(q.kind) && q.y0 < U.base + 1.2) { const w = q.b - q.a - OPENINGS.indexOf(q.kind) * .3; if (!best || w > best.w) best = { F, w, u: (q.a + q.b) / 2 }; }
-      if (!best) return; const { F, u } = best; for (const n of [.6, .9, 1.4, 2]) { const [x, , z] = P(F, u, 0, n); if (wall(x, z).d < .32) continue; if (kerb(x, z) > -.1) add(+id + part / 10, x, z, Math.atan2(F.nx, -F.nz), sells(+id + part, U.sv.n, ...(!part && KNOWN[id] || []))); break; }
+      if (!best) return; const { F, u } = best; for (const n of [.6, .9, 1.4, 2]) { const [x, , z] = P(F, u, 0, n); if (wall(x, z).d < .32) continue; if (kerb(x, z) > (KNOWN[id] ? -.5 : -.1)) add(+id + part / 10, x, z, Math.atan2(F.nx, -F.nz), sells(+id + part, U.sv.n, ...(!part && KNOWN[id] || []))); break; }
     });
   }
   return all;
