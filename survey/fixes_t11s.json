@@ -1,0 +1,140 @@
+{
+ "17310": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#a9a69e"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3.2
+    ],
+    "m": [
+     "plaster #a9a69e"
+    ],
+    "roof": "gable side #2f66b4 12 .8",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "band 0 100 0 1 #98948c; open 6 44 .9 2.6 d150; iron 6 44 .9 2 #2a3f66 scroll; pots 10 40 .9 n4; leaf 52 62 0 2.1 r2 #6a4a36; pane 72 92 .9 2.1 l3 + iron #2a3f66"
+     ]
+    },
+    "k": "home",
+    "t": "#2f66b4",
+    "x": [
+     "ac n2",
+     "dish",
+     "skirt f 2.5 2.4 .25 #d8935f post"
+    ]
+   }
+  ]
+ },
+ "17334": {
+  "gone": true,
+  "src": "SV",
+  "date": "2024-05",
+  "record": "Thick bananas stand here on the 2016 picture"
+ },
+ "17339": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#9a948a"
+  },
+  "state": "kept",
+  "place": 0.8,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     2.9
+    ],
+    "m": [
+     "plaster #9a948a"
+    ],
+    "roof": "gable side #3f5f9a 17 .6",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "pane 10 34 .8 2.1 l3 + iron #d8b83a; leaf 44 56 0 2.1 #6a4a36; pane 64 90 .8 2.1 l3 + iron #d8b83a"
+     ]
+    },
+    "t": "#8f8b83",
+    "k": "home",
+    "x": [
+     "skirt f 2.5 2 .4 #8f9ab0 post"
+    ],
+    "y": [
+     "f 3 | iron 0 100 0 1.5 #c9a63a"
+    ]
+   }
+  ]
+ },
+ "footprints": [
+  {
+   "where": "added in fixes_t11s",
+   "what": "house",
+   "poly": [
+    [
+     -300.16,
+     505.35
+    ],
+    [
+     -297.64,
+     507.79
+    ],
+    [
+     -299.31,
+     509.51
+    ],
+    [
+     -301.82,
+     507.08
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "lower": {
+     "mat": "woven",
+     "color": "#b09a68"
+    },
+    "part": {
+     "at": "f2",
+     "h": [
+      2.3
+     ],
+     "m": [
+      "woven #b09a68"
+     ],
+     "t": "#8f8b83",
+     "roof": "shed #2f62c0 6 .5",
+     "age": 0.55,
+     "k": "shop",
+     "w": {
+      "f": [
+       "open 6 94 1 2.1 d120"
+      ]
+     },
+     "x": [],
+     "y": []
+    },
+    "wide": 3.50000000000002,
+    "roof": {
+     "form": "shed",
+     "color": "#2f62c0",
+     "mat": "sheet"
+    }
+   }
+  }
+ ]
+}
