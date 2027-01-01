@@ -32,12 +32,19 @@ function rows(i, j, step, salt, jit, f) {
     if (x >= x0 && x < x0 + C && z >= z0 && z < z0 + C) f(x, z, h);
   }
 }
+// is the point in one of these rings [x, z, ...]? Asked for every tuft of grass, so only the rings of its own square of 64 m are measured; the lists only grow
+const ringMap = new WeakMap();
+export function within(list, x, z) {
+  if (!list) return false; let q = ringMap.get(list);
+  if (q?.n !== list.length) { q = { n: list.length, m: new Map() }; ringMap.set(list, q); for (const r of list) { const X = r.filter((_, i) => !(i % 2)), Z = r.filter((_, i) => i % 2), at = v => Math.floor(v / 64); for (let i = at(Math.min(...X)); i <= at(Math.max(...X)); i++) for (let j = at(Math.min(...Z)); j <= at(Math.max(...Z)); j++) { const k = i * 4096 + j; (q.m.get(k) || q.m.set(k, []).get(k)).push(r); } } }
+  return !!q.m.get(Math.floor(x / 64) * 4096 + Math.floor(z / 64))?.some(r => gap(r, x, z) < 0);
+}
 // crop land is cut into rice fields with low grass banks between them: 7 to 10 = rice from young to ripe, 2 = bank or resting field
 const FA = .5, fc = Math.cos(FA), fs = Math.sin(FA);
-function crop(x, z) { const n = vn(x / 70, z / 70 + 5) * 9, u = (x * fc + z * fs + n) / 44, v = (z * fc - x * fs - n) / 29, i = Math.floor(u), j = Math.floor(v), q = hash(i * 7 + 3, j), du = Math.min(u - i, 1 - u + i) * 44, dv = Math.min(v - j, 1 - v + j) * 29; return q < .16 || du < .75 || dv < .75 ? 2 : RIPE.some(r => gap(r, x, z) < 0) ? 10 : 7 + Math.floor(hash(i, j * 5 + 1) ** 1.3 * 3.99); }
+function crop(x, z) { const n = vn(x / 70, z / 70 + 5) * 9, u = (x * fc + z * fs + n) / 44, v = (z * fc - x * fs - n) / 29, i = Math.floor(u), j = Math.floor(v), q = hash(i * 7 + 3, j), du = Math.min(u - i, 1 - u + i) * 44, dv = Math.min(v - j, 1 - v + j) * 29; return q < .16 || du < .75 || dv < .75 ? 2 : within(RIPE, x, z) ? 10 : 7 + Math.floor(hash(i, j * 5 + 1) ** 1.3 * 3.99); }
 // what the land is for the plants: satellite cover, but fields split into paddies, and the town centre paved (5) or mown (11)
 const patio = (x, z) => Math.hypot(x + 12, z + 14) < 33;                                                 // in front of the basilica: a mown lawn, without trees or utility poles
-const rice = (x, z) => W.rice?.some(r => gap(r, x, z) < 0);                                              // W.rice: rice fields seen from the street that the satellite picture takes for woods
+const rice = (x, z) => within(W.rice, x, z);                                              // W.rice: rice fields seen from the street that the satellite picture takes for woods
 export function land(x, z) { const g = patio(x, z) ? 2 : rice(x, z) ? 3 : coverAt(x, z); return g === 3 ? crop(x, z) : (g === 4 || g === 2) && (x * x + z * z < 5e5 || kept(x, z)) ? (g === 4 ? 5 : 11) : g; }
 const pick = (r, ...w) => { for (const [i, p] of w) if ((r -= p) < 0) return i; return w[0][0]; };
 const GAP = [2.4, 1.7, 1.5, 1.5, 2.6, 2.4, 2.8, 2, 2.2, 1.8, 2.4, 2.2, 2.4, 2.2], ROOM = [3.4, 1.5, 1.2, 1.2, 4.2, 3.6, 5, 2.9, 3.2, 3, 5, 4, 2.4, 2];   // free ground a trunk needs beside a road, and beside a wall
@@ -46,16 +53,16 @@ export const onMark = (x, z, r) => { if (patio(x, z)) return true; for (let j = 
 function bed(out, i, j, tree) { for (const [k, [m, s, x, z]] of bedded(i, j).entries()) if (m < 14 === tree) out.push(x, height(x, z) - .1, z, s, hash(k, x | 0) * 6.2832, hash(k, z | 0), .95, m); }   // gardens of the resorts
 const sown = (out, i, j, trees) => { for (const [x, z, m, s, tone] of planted) if (m < 14 === trees && Math.floor(x / C) === i && Math.floor(z / C) === j) { const h = x * 37 + z * 11 | 0; out.push(x, height(x, z) - .06, z, s, hash(h, 7) * 6.2832, tone ?? hash(h, 8), .95, m); } };   // the gardens of the landmarks
 // W.bed: ground [x, z, ...] without wild grass and herbs either, a river bed. W.clear: ground [x, z, ...] whose trees and bushes are known: only what the landmarks and the survey put there stands on it
-export const cleared = (x, z) => W.clear?.some(r => gap(r, x, z) < 0) || rice(x, z);
+export const cleared = (x, z) => within(W.clear, x, z) || rice(x, z);
 const grove = (x, z) => smooth(vn(x / 230 + 31, z / 230) * 2.2 - .55);
 function tall(i, j) {
-  const out = [], f = (x, z, h) => {
+  const known = (W.planted || []).filter(p => p[0] > i * C - 14 && p[0] < i * C + C + 14 && p[1] > j * C - 14 && p[1] < j * C + C + 14), out = [], f = (x, z, h) => {
     const r = hash(h, 3), q = hash(h, 4), t = hash(h, 5), c = coverAt(x, z), lawn = c === 2 && land(x, z) === 11, y0 = W.dem[clamp(Math.floor((z - W.z0) / W.pz), 0, W.dh - 1) * W.dw + clamp(Math.floor((x - W.x0) / W.px), 0, W.dw - 1)], high = smooth((y0 - 430) / 330), town = c === 4 ? smooth(1 - (Math.hypot(x, z) - 500) / 700) : 0;
     let p = [0, .97, .05, .02, mix(.26, .09, town), .04, 0][c]; const river = riverGap(x, z); if (river < 1.3 || patio(x, z) || open(x, z)) return; if (c === 1) p -= .5 * smooth(vn(x / 90, z / 90 + 57) * 5 - 3.7) * (1 - high); else if (river < 9 && c < 4) p = .8;
     else if (lawn) p = .1; else if (c === 2 || c === 3) for (const [a, b] of [[13, 0], [-13, 0], [0, 13], [0, -13]]) if (coverAt(x + a, z + b) === 1) { p = .5; break; }                             // tree lines along the edges of the fields
     if (r > p || cleared(x, z)) return; const g = grove(x, z), coco = (c === 1 ? mix(.24, .86, g) : c === 4 ? .34 : .55) * (1 - high) * (river < 9 ? .4 : 1) * (leafy(x, z) ? .12 : 1);
     const m = q < coco ? pick(t, [1, .36], [2, .33], [3, .17], [0, .14]) : river < 10 && t < .5 ? 12 + (h & 1) : pick(t, [4, .17], [5, .15], [6, .12], [7, .15], [8, .15], [9, .13], [10, high ? .02 : .035], [11, .035], [12, high ? 0 : .04], [13, high ? 0 : .025]);
-    const s = (m < 4 ? .84 : .74) + .42 * hash(h, 6) + high * .2; if (roadGap(x, z) < GAP[m] + (leafy(x, z) ? 4 : 0) || wall(x, z, false).d < ROOM[m] * s || onMark(x, z, ROOM[m] * s + 1.5) || decked(x, z) < ROOM[m] * s || W.planted?.some(p => Math.hypot(p[0] - x, p[1] - z) < 14)) return; out.push(x, height(x, z) - .1, z, s, hash(h, 7) * 6.2832, hash(h, 8), c === 1 ? .55 : .9, m);
+    const s = (m < 4 ? .84 : .74) + .42 * hash(h, 6) + high * .2; if (roadGap(x, z) < GAP[m] + (leafy(x, z) ? 4 : 0) || wall(x, z, false).d < ROOM[m] * s || onMark(x, z, ROOM[m] * s + 1.5) || decked(x, z) < ROOM[m] * s || known.some(p => Math.hypot(p[0] - x, p[1] - z) < 14)) return; out.push(x, height(x, z) - .1, z, s, hash(h, 7) * 6.2832, hash(h, 8), c === 1 ? .55 : .9, m);
   };
   for (const [x, z, m, s] of W.planted || []) if (m < 14 && Math.floor(x / C) === i && Math.floor(z / C) === j) out.push(x, height(x, z) - .1, z, s, hash(x | 0, z | 0) * 6.2832, hash(z | 0, x | 0), .95, m);   // trees that landmarks know by place
   f.wild = (x, z) => 1 - .8 * grove(x, z); rows(i, j, 8.4, 11, 3.6, f); sown(out, i, j, true); bed(out, i, j, true); return new Float32Array(out);
@@ -125,8 +132,8 @@ function mow(q) {
   const n = Math.ceil(q[2] / TX) + 1, a = Math.round(q[0] / TX), b = Math.round(q[1] / TX); for (let j = b - n; j <= b + n; j++) for (let i = a - n; i <= a + n; i++) if (i >= field.ox && j >= field.oz && i < field.ox + N && j < field.oz + N) sample(i, j); if (field.tex) field.tex.needsUpdate = true; for (const r of rings) r.seen.clear();
 }
 function sample(i, j) {
-  const x = i * TX, z = j * TX, k = ((j & N - 1) * N + (i & N - 1)) * 4; if (W.lush?.some(r => gap(r, x, z) < 0)) { const y = height(x, z), e = y - (river(x, z)?.y ?? y - 1); table[k] = clamp((y + 50) * 28, 0, 65535); table[k + 1] = (clamp(e * 2.5 - .3, -5, 40) + 5) * 100; table[k + 2] = 1400; table[k + 3] = 12; return; }      // W.lush: a river island and its banks, full of grass wherever they stand out of the water
-  const c = marks.has(spot(x, z)) ? 6 : land(x, z), road = roadGap(x, z, false), free = paved.has(spot(x, z)) || W.bed?.some(r => gap(r, x, z) < 0) ? -1 : Math.min(road, riverGap(x, z) - .2, wall(x, z, false).d - .1, decked(x, z), ...mown.map(q => Math.hypot(x - q[0], z - q[1]) - q[2]));
+  const x = i * TX, z = j * TX, k = ((j & N - 1) * N + (i & N - 1)) * 4; if (within(W.lush, x, z)) { const y = height(x, z), e = y - (river(x, z)?.y ?? y - 1); table[k] = clamp((y + 50) * 28, 0, 65535); table[k + 1] = (clamp(e * 2.5 - .3, -5, 40) + 5) * 100; table[k + 2] = 1400; table[k + 3] = 12; return; }      // W.lush: a river island and its banks, full of grass wherever they stand out of the water
+  const c = marks.has(spot(x, z)) ? 6 : land(x, z), road = roadGap(x, z, false), free = paved.has(spot(x, z)) || within(W.bed, x, z) ? -1 : Math.min(road, riverGap(x, z) - .2, wall(x, z, false).d - .1, decked(x, z), ...mown.map(q => Math.hypot(x - q[0], z - q[1]) - q[2]));
   table[k] = clamp((height(x, z) + 50) * 28, 0, 65535); table[k + 1] = (clamp(free, -5, 40) + 5) * 100; table[k + 2] = (clamp(road, -5, 40) + 5) * 100; table[k + 3] = c;
 }
 function slide(x, z, budget) {
