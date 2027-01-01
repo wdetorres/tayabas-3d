@@ -22,3 +22,30 @@ export async function visits() {
   if (P.book.money || P.book.rides || Object.keys(P.book.stamps).length || P.tally()[0] || P.book.paints.length !== 1) bad.push('free visit changed Pasada');
   return { bad };
 }
+
+function passenger() {
+  const { c } = P.now;
+  Object.assign(car, { x: c.x, z: c.z, speed: 0, bump: 0 });
+  step(40);
+}
+function drop() {
+  const { s } = P.now;
+  Object.assign(car, { x: s.x, z: s.z, speed: 0, bump: 0 });
+  step(40);
+}
+export async function assisted() {
+  const bad = [], help = () => { $('menu-open').click(); if ($('ferry').hidden || !$('way-end').hidden) bad.push('driver unavailable or double cancel'); $('ferry').click(); };
+  $('door-street').click(); help();
+  passenger();
+  if (!m.ferry || !P.now.helped || P.now.p.id !== 'basilica') bad.push('lost assistance at pickup');
+  await pause(100);
+  dispatchEvent(new KeyboardEvent('keydown', { code: 'ArrowUp' }));
+  dispatchEvent(new KeyboardEvent('keyup', { code: 'ArrowUp' }));
+  if (m.ferry) bad.push('manual takeover');
+  help(); P.now.hits = 5; drop();
+  if (P.book.money !== 30 || P.tally()[0] || m.ferry || !/merienda/i.test($('fare-tip').textContent)) bad.push(['assisted payout', P.book.money]);
+  step(400); $('menu-open').click(); if (!$('ferry').hidden) bad.push('driver without a goal');
+  $('pasada-open').click(); help(); $('menu-open').click(); $('pasada-open').click();
+  if (m.ferry || P.on || m.goal) bad.push('driver after cancellation');
+  return { bad };
+}

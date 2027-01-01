@@ -1,3 +1,7 @@
+export function meriendaBonus(rides, earned, price) {
+  return rides === 0 ? Math.max(0, price - earned) : 0;
+}
+
 // One collection, with the same evidence as the Places and Food sheets.
 const order = ['basilica', 'habhab', 'glorietta'];
 const credited = (book, id) => id === 'habhab' ? !!book.tried?.['Pansit habhab']

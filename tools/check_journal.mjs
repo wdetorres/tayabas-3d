@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { afternoon, visit } from '../js/journal.js';
+import { afternoon, visit, meriendaBonus } from '../js/journal.js';
 
 const empty = { done: [], total: 3, next: 'basilica', complete: false };
 assert.deepEqual(afternoon({ money: 800, rides: 50 }), empty);
@@ -23,4 +23,7 @@ for (const visits of [null, [], 'bad', 42, { basilica: 'no' }]) {
   assert.equal(visit(book, 'basilica'), true);
   assert.equal(afternoon(book).next, 'habhab');
 }
-console.log('ok, progress in any order and old saves');
+for (const [rides, fare, total] of [[0,15,30],[0,29,30],[0,35,35],[1,15,15]]) {
+  assert.equal(fare + meriendaBonus(rides, fare, 30), total);
+}
+console.log('ok, progress in any order, old saves and merienda');

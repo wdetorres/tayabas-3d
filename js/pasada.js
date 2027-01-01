@@ -6,7 +6,7 @@ import { findWay, point } from './nav.js';
 import { placePeople, rider } from './people.js';
 import { at } from './city.js';
 import { tell, voiceOf, fareVoice, warm } from './talk.js';
-import { afternoon, visit } from './journal.js';
+import { afternoon, visit, meriendaBonus } from './journal.js';
 import { coin } from './sound.js';
 
 export const ZONE = /^(Angeles|Angustias|San Diego|San Isidro|San Roque) Zone/;       // the poblacion: passengers wait only here
@@ -55,14 +55,14 @@ export function setupPasada(g) {
   const buyPaint = i => { const [name, hex, price] = PAINTS[i]; if (!book.paints.includes(i)) { if (!spend(price)) return; book.paints.push(i); } book.paint = i; keep(); coat(hex); if (now?.is !== 'ride') g.tricycle(); g.tip(`${name} it is.`, 4); };
   const off = soft => { away?.(soft); away = null; };      // soft: they fade, as others do who leave
   let told = ''; const coach = (k, text, key = '') => { if (!lesson || told === k && !g.idle()) return; told = k; g.tip(text, 60); g.press(key); };
-  function fetch(led) {                                       // led: the way to the passenger is shown; otherwise somebody waits near and that is all
+  function fetch(led, opening = false) {                                       // led: the way to the passenger is shown; otherwise somebody waits near and that is all
     hush(); told = ''; const c = lesson && (corner(26, 60, true, 0) || corner(26, 60, true, 0) || corner(26, 75, true, 0)) || corner(35, 120, true, 1) || corner(30, 150, true) || corner(30, 150) || corner(30, 220) || corner(30, 450) || corner(30, 2200); if (!c) { if (led) g.tip('Drive into the town: passengers wait there.', 5); now = { is: 'fetch', led, c: null, wait: led ? 4 : 10 }; return g.lead(null); }
-    const all = stops().map(p => { const [x, z] = at(...p.at), s = g.stop(x, z, p), w = s && Math.hypot(s.x - c.x, s.z - c.z) > 150 && !recent.includes(p.id) && findWay(c.x, c.z, s.x, s.z); return w && w.L < 1900 && { p, s, L: w.L }; }).filter(Boolean), short = all.filter(q => q.L < 700), fresh = book.rides < 2 && short.length ? short : all.filter(q => !book.known[q.p.id]), q = any(fresh.length && Math.random() < .8 ? fresh : all);
+    const all = stops().map(p => { const [x, z] = at(...p.at), s = g.stop(x, z, p), w = s && Math.hypot(s.x - c.x, s.z - c.z) > 150 && !recent.includes(p.id) && findWay(c.x, c.z, s.x, s.z); return w && w.L < 1900 && { p, s, L: w.L }; }).filter(Boolean), short = all.filter(q => q.L < 700), fresh = book.rides < 2 && short.length ? short : all.filter(q => !book.known[q.p.id]), q = opening && short.find(q => q.p.id === 'basilica') || any(fresh.length && Math.random() < .8 ? fresh : all);
     const look = any(['tee', 'polo', 'duster', 'cap', 'jeans', 'long', 'capri', 'bob']), who = fareVoice(look); warm(who); off(true); away = placePeople([{ x: c.X, z: c.Z, h: c.h, look, voice: voiceOf(look), pose: 'phone' }]); now = { is: 'fetch', led, c, ...q, look, who };
     if (led) g.lead({ x: c.X, z: c.Z, name: 'Passenger', quiet: true, up: 2.1 }); else { g.lead(null); g.flag(c); }
   }
   function board() {
-    const { p, look, who } = now; off(); g.flag(null); rider(look); recent = [p.id, ...recent].slice(0, 5); g.press(''); g.tip('', 0); Object.assign(now, { is: 'ride', open: lesson || book.lost > 1 && !book.stamps[p.id], dark: false, helped: false, best: 1e9, idle: 0, near: false, still: 0, hit: true, hits: 0, rough: 0, hurt: 0, pace: 0 }); guide(); g.turn(); say(tell(who, 'to:' + p.id) || `Sa ${p.short} po.`, 6);
+    const { p, look, who } = now; off(); g.flag(null); rider(look); recent = [p.id, ...recent].slice(0, 5); g.press(''); g.tip('', 0); Object.assign(now, { is: 'ride', open: lesson || book.lost > 1 && !book.stamps[p.id], dark: false, helped: g.led(), best: 1e9, idle: 0, near: false, still: 0, hit: true, hits: 0, rough: 0, hurt: 0, pace: 0 }); guide(); g.turn(); say(tell(who, 'to:' + p.id) || `Sa ${p.short} po.`, 6);
   }
   function guide() { const [x, z] = at(...now.p.at); g.lead({ x, z, look: now.p, name: now.p.short, quiet: true, dark: now.dark }); }
   // the way is shown for the first metres only, and the rest one knows. Who stands still, goes wrong or looks at the map gets it back, and the name of the place once more, in writing: nobody can be lost or fail
@@ -76,9 +76,9 @@ export function setupPasada(g) {
   const astray = dt => { if ((now.check = (now.check || 0) - dt) > 0) return false; now.check = 1; const w = findWay(car.x, car.z, now.s.x, now.s.z); return !w || w.L > now.best + 100; };       // not when one only has to turn round
   const hint = () => { if (now?.is !== 'ride') return; now.helped = true; now.dark = false; g.dark(false); };
   function pay() {
-    const { p, L, hits, rough } = now, heart = !!now.dark && !now.helped, first = heart && !book.known[p.id], smooth = clamp(1 - hits * .25 - rough * .2, 0, 1), f = fare(L), t = tipFor(smooth) + (heart ? 20 : 0) + MORE * book.parts.length; rider(null); if (heart) book.known[p.id] = 1; if (!lesson) book.lost = heart ? 0 : book.lost + 1; g.lead(null); book.stamps[p.id] = (book.stamps[p.id] || 0) + 1; book.rides++; book.money += f + t; keep();
+    const { p, L, hits, rough } = now, heart = !!now.dark && !now.helped, first = heart && !book.known[p.id], smooth = clamp(1 - hits * .25 - rough * .2, 0, 1), f = fare(L), t = tipFor(smooth) + (heart ? 20 : 0) + MORE * book.parts.length, bonus = meriendaBonus(book.rides, f + t, TASTES[0][1]); g.stopDriver(); rider(null); if (heart) book.known[p.id] = 1; if (!lesson) book.lost = heart ? 0 : book.lost + 1; g.lead(null); book.stamps[p.id] = (book.stamps[p.id] || 0) + 1; book.rides++; book.money += f + t + bonus; keep();
     const s = Math.sin(car.h), c = -Math.cos(car.h); for (const e of [1.9, -1.9]) { const x = car.x - c * e, z = car.z + s * e; if (wall(x, z).d < .4) continue; const [a, b] = at(...p.at); off(); away = placePeople([{ x, z, h: Math.atan2(a - x, z - b), look: now.look, voice: voiceOf(now.look) }]); break; }      // gets out and looks at the place
-    const bye = tell(now.who, 'bye', smooth === 1 && 'bye:good'); now = { is: 'paid', x: car.x, z: car.z, first: lesson }; lesson = false; g.press(''); g.tip('', 0); coin(); treat = wish()?.ready ? { x: car.x, z: car.z, t: 15 } : null; g.face(...at(...p.at)); const [have, all] = tally(), done = first && have === all; if (done && !book.paints.includes(PAINTS.length - 1)) { book.paints.push(PAINTS.length - 1); keep(); } say(bye, done ? 10 : 6, `+₱${f + t}`); $('fare-tip').textContent = hits || rough > 1 ? t ? `₱${t} of it is a tip. A smooth ride brings more` : 'No tip for a rough ride' : `₱${t} of it is a tip for the smooth ride`; $('fare-heart').textContent = done ? `You know all ${all} by heart. Gold paint is yours.` : first ? `${p.short} by heart, ${have} of ${all}` : ''; el.classList.add('paid');
+    const bye = tell(now.who, 'bye', smooth === 1 && 'bye:good'); now = { is: 'paid', x: car.x, z: car.z, first: lesson }; lesson = false; g.press(''); g.tip('', 0); coin(); treat = wish()?.ready ? { x: car.x, z: car.z, t: 15 } : null; g.face(...at(...p.at)); const [have, all] = tally(), done = first && have === all; if (done && !book.paints.includes(PAINTS.length - 1)) { book.paints.push(PAINTS.length - 1); keep(); } say(bye, done ? 10 : 6, `+₱${f + t + bonus}`); $('fare-tip').textContent = hits || rough > 1 ? t ? `₱${t} of it is a tip. A smooth ride brings more` : 'No tip for a rough ride' : `₱${t} of it is a tip for the smooth ride`; if (bonus) $('fare-tip').textContent += ` · ₱${bonus} merienda bonus`; $('fare-heart').textContent = done ? `You know all ${all} by heart. Gold paint is yours.` : first ? `${p.short} by heart, ${have} of ${all}` : ''; el.classList.add('paid');
   }
   const spend = n => { if (book.money < n) return false; book.money -= n; keep(); return true; };
   function step(dt) {                                        // once per frame while driving
@@ -98,8 +98,8 @@ export function setupPasada(g) {
   }
   const leave = () => { g.press(''); fetch(false); g.tip('Just look around. Passengers wait here and there.', 6); };
   function next() { const first = now.first; fetch(false); g.ahead(); if (first) g.tip('That is <b>pasada</b>: rides for a fare. Give another any time, or just look around.', 9); }
-  function start(free) { const led = lesson || free !== true; if (now) end(); g.begin(); if (led) g.tip('Stop beside the <b>passenger</b>.', 5); fetch(led); g.turn(); }
-  function end() { if (!now) return; now = null; off(); g.flag(null); rider(null); hush(); g.tip('', 0); g.press(''); g.lead(null); treat = null; }
+  function start(free) { const led = lesson || free !== true; if (now) end(); g.begin(); if (led) g.tip('Stop beside the <b>passenger</b>.', 5); fetch(led, free === true && lesson && !afternoon(book).done.includes('basilica')); g.turn(); }
+  function end() { if (!now) return; g.stopDriver(); now = null; off(); g.flag(null); rider(null); hush(); g.tip('', 0); g.press(''); g.lead(null); treat = null; }
   const quit = () => { end(); if (g.street()) fetch(false); };      // from the menu: people wait again, as after a fare
   const busy = () => !!now && (now.is !== 'fetch' || now.led);       // somebody rides or is being fetched; not when people only wait around
   // the places as small pictures, the visited ones first; data/visited.jpg holds them in the order of targets(), see tools/placepics.js
