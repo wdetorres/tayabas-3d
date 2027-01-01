@@ -1,4 +1,4 @@
-// Every sound is made in code: the engine of each vehicle, tyres, wind, horn, birds, crickets, rain, the church bell and passing traffic.
+// Every sound but the voices and the music is made in code: the engine of each vehicle, tyres, wind, horn, birds, crickets, rain, the church bell and passing traffic.
 let A = null, out, S = {}, muted = false, birdAt = 0, bellAt = 0, jointAt = 0, pace = 0, seed = 7;
 const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 // turning speeds that are rendered, cylinders, note of the exhaust pipe and of the bang, how loud; two notes of the horn; how much wind, tyres and rain on the roof are heard
@@ -46,6 +46,7 @@ export function buildSound(ctx) {
   S.wind = gain(0); S.windLow = filter('lowpass', 300, .4, S.wind); play(rumble, S.windLow); S.air = gain(.02); play(rumble, filter('lowpass', 420, .3, S.air), 2);
   S.rain = gain(0); play(hiss, filter('highpass', 1700, .3, filter('lowpass', 7000, .3, S.rain)), 1.4); S.roof = gain(0); play(hiss, filter('bandpass', 2600, 1.6, S.roof), .6); S.weir = gain(0); play(hiss, filter('bandpass', 950, .35, S.weir), .9); play(rumble, filter('lowpass', 520, .4, S.weir), 1.1);
   const c = new Float32Array(RATE * 2); for (let i = 0; i < c.length; i++) { const t = i / RATE, p = t * 5 % 1; c[i] = p < .42 ? Math.sin(TAU * 4600 * t) * Math.sin(p / .42 * Math.PI) * (.5 + .5 * Math.sin(TAU * 40 * t)) * .3 : 0; } S.crickets = gain(0); play(buffer(c), S.crickets);
+  S.music = gain(0);
   S.horn = gain(0); S.notes = [0, 1].map(() => { const o = A.createOscillator(); o.type = 'sawtooth'; o.connect(filter('lowpass', 2400, 1.2, S.horn)); o.start(); return o; });
   const small = loop('small'), big = loop('big');                         // passing traffic: the nearest four vehicles each get a voice
   S.voices = Array.from({ length: 4 }, () => { const pan = A.createStereoPanner(), g = gain(0, pan), f = filter('lowpass', 1800, .4, g), a = gain(0, f), b = gain(0, f); pan.connect(out); return { pan, g, a, b, sa: play(small, a, rnd() * .3), sb: play(big, b, rnd() * .3) }; });
@@ -81,19 +82,35 @@ export function updateSound(car, at, horn, dt) {
   if (!car.foot && at.road === 'concrete' && v > 2 && (jointAt += v * dt) > 4.5) { jointAt = 0; thump(.02 + v * .004); } if (car.bump > .25 && now > (S.hit || 0)) { S.hit = now + .12; thump(car.bump * .35); }
   if (now > birdAt) { birdAt = now + (.35 + rnd() * 3.2) / (.25 + at.trees); if (at.night < .3 && at.rain < .5 && at.trees > .05) chirp(.4 + .6 * at.trees); }
   if (at.bell < 700 && now > bellAt) { bellAt = now + 240; bell(at.bell); }
+  const level = car.foot ? .2 : .32 + Math.min(.16, v * .012); glide(S.music.gain, mouth ? level * .35 : level, mouth ? .15 : .9); if (music && !muted && !song && now > songAt) sing(at.night > .5);      // about 12 dB under the engine, softer while somebody speaks
   S.voices.forEach((o, i) => { const c = at.others[i]; if (!c) return glide(o.g.gain, 0, .2); glide(o.g.gain, .34 / (1 + (c.d / 7) ** 1.6), .1); glide(o.pan.pan, clamp(c.side, -.9, .9), .1); glide(o.a.gain, c.small ? 1 : 0, .1); glide(o.b.gain, c.small ? 0 : 1, .1); glide(o.sa.playbackRate, .55 + c.v / 13, .15); glide(o.sb.playbackRate, .55 + c.v / 16, .15); });
 }
 // two bright notes when money comes in
 export function coin() { if (!A || muted) return; const t = A.currentTime; for (const [f, at] of [[1319, 0], [1760, .09]]) { const o = A.createOscillator(), g = gain(0), s = t + at; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(.09, s + .005); g.gain.exponentialRampToValueAtTime(1e-4, s + .4); o.connect(g); o.start(s); o.stop(s + .42); o.onended = () => g.disconnect(); } }
+// music: one quiet piece, then a minute of only the town. By day and at night it is another set; a piece is fetched when it is its turn and dropped when it ends
+const SONGS = [['harana', 'umaga'], ['kundiman', 'gabi']], PAUSE = 60;
+let music = true, song = null, songAt = Infinity, turns = 0;
+try { music = localStorage.getItem('music') !== 'off'; } catch {}
+async function sing(night) {
+  const list = SONGS[+night], name = list[turns % list.length], mine = ++turns; songAt = Infinity;
+  const b = await fetch(`data/music/${name}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new OfflineAudioContext(1, 1, RATE).decodeAudioData(b)).catch(() => null);
+  if (!music || song || mine !== turns) return; if (!b) { songAt = A.currentTime + PAUSE; return; }      // switched off, or off and on again, while it was loading
+  const s = song = A.createBufferSource(); s.buffer = b; s.connect(S.music); s.onended = () => { s.disconnect(); if (song === s) { song = null; songAt = A.currentTime + PAUSE; } }; s.start();
+}
+export const hasMusic = () => music;
+export function setMusic(on) {
+  music = on; try { localStorage.setItem('music', on ? 'on' : 'off'); } catch {}
+  if (!on) { const s = song; song = null; songAt = Infinity; try { s?.stop(); } catch {} } else if (A && !song) songAt = A.currentTime;
+}
 // people speaking, one at a time: the file of a voice is fetched once somebody with that voice is near. Words that arrive too late are left out, they are on the screen
 const SAID = {}; let mouth = null, turn = 0;
 export const warm = voice => muted ? null : SAID[voice] ||= fetch(`data/voices/${voice}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new OfflineAudioContext(1, 1, RATE).decodeAudioData(b)).catch(() => { setTimeout(() => delete SAID[voice], 30000); });
 const hush = () => { turn++; try { mouth?.stop(); } catch {} mouth = null; };
 export async function speak(voice, from, long) {
   hush(); const mine = turn, t = performance.now(), b = await warm(voice); if (!b || !A || mine !== turn || performance.now() - t > 1200) return;
-  const s = mouth = A.createBufferSource(), g = gain(.95); s.buffer = b; s.connect(g); s.onended = () => g.disconnect(); s.start(0, from, long);
+  const s = mouth = A.createBufferSource(), g = gain(.95); s.buffer = b; s.connect(g); s.onended = () => { g.disconnect(); if (mouth === s) mouth = null; }; s.start(0, from, long);
 }
 // browsers allow sound only after a click, so this is called from one
-export function startSound() { try { if (!A) buildSound(new AudioContext()); A.resume().catch(() => {}); } catch { A = null; } }
+export function startSound() { try { if (!A) { buildSound(new AudioContext()); if (music) songAt = 6; } A.resume().catch(() => {}); } catch { A = null; } }
 export const stopSound = () => { hush(); A?.suspend().catch(() => {}); };
 export const mute = (on = !muted) => { muted = on; if (A) glide(out.gain, on ? 0 : .7, .03); return muted; };
