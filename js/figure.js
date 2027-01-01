@@ -307,11 +307,12 @@ function limb(j, a, b, c, q, f, splay, e) {                 // a thigh, b shin, 
 export function bend(w, look, q, x, y, z, h, size, girth, tilt = 0, stool = null, solid = 1, ground = y) {
   const j = J[look], g0 = G[0]; euler(g0, -q[PT], q[PYAW], q[PROL]); g0[9] = q[PX]; g0[10] = .93 + q[PY]; g0[11] = q[PZ];
   child(1, 0, j, euler(R_, -q[ST], q[SY], q[SR])); child(2, 1, j, euler(R_, -q[CT], q[CY], q[CR])); child(3, 2, j, euler(R_, -q[HT], q[HY], q[HR]));
+  const skirt = LOOKS[look].skirt && q[PY] < -.3;              // in a skirt one sits with the knees together and the hands on top
   for (let e = 0; e < 2; e++) { const o = RA + e * 5, b = 4 + e * 3, s = e ? -1 : 1, out = e ? OUTL : OUT, back = e ? BACKL : BACK;
-    euler(m1, q[o], 0, 0); euler(m2, 0, 0, s * q[o + 1]); mul(m3, m1, m2); euler(m1, 0, -s * q[o + 2], 0); mul(m2, m3, m1); child(b, 2, j, mul(m1, m2, back)); euler(m1, q[o + 3], 0, 0); mul(m2, out, m1); child(b + 1, b, j, mul(m3, m2, back)); euler(m1, q[o + 4], 0, 0); mul(m2, out, m1); child(b + 2, b + 1, j, mul(m3, m2, back)); }
-  const r0 = q[RF], l0 = q[LF], r1 = q[RF + 1], l1 = q[LF + 1], knees = LOOKS[look].skirt && q[PY] < -.3 ? 0 : 1; q[RF + 1] -= tilt * q[RF + 2]; q[LF + 1] -= tilt * q[LF + 2]; if (!knees) { q[RF] *= .6; q[LF] *= .6; }      // in a skirt one sits with the knees together
-  limb(j, 10, 11, 12, q, RF, q[KR] * knees, 1); limb(j, 13, 14, 15, q, LF, q[KR + 1] * knees, -1); q[RF] = r0; q[LF] = l0; q[RF + 1] = r1; q[LF + 1] = l1;
-  if (LOOKS[look].skirt) for (const g of [G[10], G[13]]) { const k = 1 - .42 * smooth((.75 - g[4]) / .5); g[2] *= k; g[5] *= k; g[8] *= k; }      // a skirt lies flat over the thighs of somebody who sits
+    euler(m1, q[o], 0, 0); euler(m2, 0, 0, s * q[o + 1]); mul(m3, m1, m2); euler(m1, 0, -s * q[o + 2], 0); mul(m2, m3, m1); child(b, 2, j, mul(m1, m2, back)); euler(m1, q[o + 3] + (skirt ? .15 : 0), 0, 0); mul(m2, out, m1); child(b + 1, b, j, mul(m3, m2, back)); euler(m1, q[o + 4], 0, 0); mul(m2, out, m1); child(b + 2, b + 1, j, mul(m3, m2, back)); }
+  const r0 = q[RF], l0 = q[LF], r1 = q[RF + 1], l1 = q[LF + 1]; q[RF + 1] -= tilt * q[RF + 2]; q[LF + 1] -= tilt * q[LF + 2]; if (skirt) { q[RF] *= .6; q[LF] *= .6; }
+  limb(j, 10, 11, 12, q, RF, skirt ? -.16 : q[KR], 1); limb(j, 13, 14, 15, q, LF, skirt ? -.16 : q[KR + 1], -1); q[RF] = r0; q[LF] = l0; q[RF + 1] = r1; q[LF + 1] = l1;
+  if (LOOKS[look].skirt) for (const g of [G[10], G[13]]) { const b = smooth((.75 - g[4]) / .5), k = 1 - .58 * b, w = 1 - .4 * b; for (const i of [0, 3, 6]) { g[i] *= w; g[i + 2] *= k; } }      // a skirt lies flat over the thighs of somebody who sits
   const grip = (b, k, tx, ty, tz) => { const a = G[b], g = G[k], s = b > 6 ? -1 : 1, X = s * DX * .075, Y = DY * .075; g[9] = a[9] + a[0] * X + a[1] * Y; g[10] = a[10] + a[3] * X + a[4] * Y; g[11] = a[11] + a[6] * X + a[7] * Y; let ux = tx - g[9], uy = ty - g[10], uz = tz - g[11]; const l = hypot(ux, uy, uz); ux /= l; uy /= l; uz /= l; g[1] = ux; g[4] = uy; g[7] = uz; const a2 = hypot(uy, uz); g[0] = a2; g[3] = -ux * uy / a2; g[6] = -ux * uz / a2; g[2] = 0; g[5] = -uz / a2; g[8] = uy / a2; };
   grip(6, 16, .02, 2.02, -.06); { const a = G[9]; grip(9, 17, a[9] * 1.02, a[10] + 3, a[11] + q[LA_] * .4); }
   const c = Math.cos(h), s = Math.sin(h), a = size * girth, o = w * COLS * 4;
