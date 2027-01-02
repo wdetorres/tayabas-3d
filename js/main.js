@@ -37,6 +37,7 @@ import { chat, voiceOf, warm as fetchVoice } from './talk.js';
 import { tier, chip } from './device.js';
 import { posts } from './posts.js';
 import { getOff, stroll, trail } from './walk.js';
+import { at as file, unpack } from './files.js';
 import { startSound, stopSound, silent, updateSound, mute, tune, coin, limitVoices, hasMusic, setMusic } from './sound.js';
 
 const $ = id => document.getElementById(id), canvas = $('view'), touch = matchMedia('(pointer: coarse)').matches, thumbs = matchMedia('(pointer: coarse), (max-width: 860px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -60,7 +61,7 @@ if (LIGHT) Object.assign(Q, { smooth: false, shadow: 896, reach: 60, sky: [1024,
 limitVoices(LIGHT ? 4 : LITE ? 6 : 12);
 
 // ---------- loading
-const FILES = ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses'];
+const FILES = ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'barangays', 'grid-barangay', 'grid-cover', 'houses'], PACKED = ['terrain', 'buildings'];      // packed: tools/pack.mjs
 // Progress by completed files, independent of compression and the size of the survey.
 let loaded = 0, failed = false, raising = false;
 function progress() {
@@ -68,14 +69,14 @@ function progress() {
 }
 async function bytes(path, tries = 2) {                     // a connection that breaks off gets two more chances
   try {
-    const r = await fetch(path, { priority: path.endsWith('.jpg') ? 'low' : 'auto' });
+    const r = await fetch(file(path), { priority: /satellite/.test(path) ? 'low' : 'auto' });
     if (!r.ok) throw new Error(`${path} answered ${r.status}`);
     if (!r.body || raising) return await r.blob();
     const parts = [], rd = r.body.getReader();
     for (;;) { const { done, value } = await rd.read(); if (done) return new Blob(parts); parts.push(value); progress(); }
   } catch (e) { if (!tries) throw e; await new Promise(r => setTimeout(r, 4500 / tries - 1000)); return bytes(path, tries - 1); }
 }
-let small; const ground2 = async big => createImageBitmap(big ? await bytes('data/satellite.jpg') : small ??= await bytes('data/satellite-small.jpg'));      // the small picture of the ground is a fifth of the download and looks the same behind the first words
+let small; const ground2 = async big => createImageBitmap(big ? await bytes('data/satellite.avif') : small ??= await bytes('data/satellite-small.jpg'));      // the small picture of the ground is a fifth of the download and looks the same behind the first words
 // Keep the connection free for the first passenger. On phones, upgrade the
 // ground picture only when the visitor actually examines the map.
 let ready = false, lost = false, sharper = 0, requested = LIGHT || navigator.connection?.saveData, upgraded = false;
@@ -100,7 +101,7 @@ async function start() {
   const D = {}; let picture;
   try {
     const jobs = FILES.map(async f => {
-      D[f] = JSON.parse(await (await bytes(`data/${f}.json`)).text());
+      D[f] = PACKED.includes(f) ? await unpack(await (await bytes(`data/${f}.bin`)).arrayBuffer(), rest) : JSON.parse(await (await bytes(`data/${f}.json`)).text());
       loaded++; progress();
     });
     picture = ground2(); picture.catch(() => {});

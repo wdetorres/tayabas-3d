@@ -1,5 +1,7 @@
 /survey
-/tools
+/tools/*
+!/tools/pack.mjs
+!/tools/stamp.mjs
 /AGENTS.md
 /README.md
 .env*

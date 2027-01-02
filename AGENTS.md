@@ -7,6 +7,7 @@ People from Tayabas should recognise the place. The real look of the town centre
 ## How it works
 
 - Static site with ES modules and three.js 0.187.0 through the import map in `index.html`. No build step. Do not add a bundler or minify.
+- What is sent to visitors costs money and time. `data/terrain.bin` and `data/buildings.bin` are the packed form of the `.json` files of the same name, which stay the source: after changing one run `node tools/pack.mjs` (a release with an old `.bin` fails). Fetch files of `data/` through `at()` of `js/files.js`. On each release Vercel runs `tools/stamp.mjs`, which gives every file an address made from its content, so browsers keep it for a month and still get every change at once; never commit an `index.html` with `?v=` in it. Files in `tex/`, `data/load-*` and `share.jpg` are kept for a month under their plain name: a new picture needs a new name.
 - World frame in metres: `x` is east, `z` is south, `y` is up. `x = (lon - 121.5913) * 108021.95`, `z = -(lat - 14.0256) * 110638.86`. A vehicle with heading `h` faces `(sin h, -cos h)`.
 - `js/main.js` starts the page: map camera, labels, cards, menus, small map, and the driver of "Ride there" (`chauffeur`). `#top` (menu, name, the way to the other view) stays in both views; `#map-ui` and `#drive-ui` belong to one each. The sets and the order of the walk are `group[0]` and `top` in `js/places.js`.
 - `js/world.js` has terrain and solid objects. `js/city.js` places buildings and landmarks. `js/roads.js` and `js/street.js` draw the streets.

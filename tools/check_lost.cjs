@@ -10,10 +10,10 @@ const { chromium } = require(process.env.PLAYWRIGHT || 'playwright-core'), url =
     await p.locator('#fare:not([hidden])').waitFor({ timeout: 30000 });
     const was = await state(); ok(was.driver && was.to === 'basilica', 'first driver missing ' + JSON.stringify(was));
     // A connection failure during the automatic reboot must not consume the trip.
-    await p.route('**/data/terrain.json', r => r.abort());
+    await p.route('**/data/terrain.bin*', r => r.abort());
     await Promise.all([p.waitForEvent('load', { timeout: 20000 }), lose()]);
     await p.locator('#retry:visible').waitFor();
-    await p.unroute('**/data/terrain.json');
+    await p.unroute('**/data/terrain.bin*');
     await p.locator('#retry').tap();
     await p.waitForFunction(() => document.body.dataset.layer === 'street' && !document.getElementById('loader'), null, { timeout: 30000 }); await p.waitForTimeout(500);
     const is = await state(); ok(is.trip === 'ride' && is.to === was.to && is.driver, `lost passenger or driver ${JSON.stringify([was, is])}`); ok(is.light === '2', 'not the lighter version'); ok(Math.hypot(is.x - was.x, is.z - was.z) < 8, `came back somewhere else ${JSON.stringify([was, is])}`);

@@ -1,4 +1,5 @@
 // Every sound but the voices and the music is made in code: the engine of each vehicle, tyres, wind, horn, birds, crickets, rain, the church bell and passing traffic.
+import { at as file } from './files.js';
 let A = null, out, S = {}, muted = false, birdAt = 0, bellAt = 0, jointAt = 0, pace = 0, seed = 7;
 const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 // turning speeds that are rendered, cylinders, note of the exhaust pipe and of the bang, how loud; two notes of the horn; how much wind, tyres and rain on the roof are heard
@@ -93,7 +94,7 @@ let music = true, song = null, songAt = Infinity, turns = 0;
 try { music = localStorage.getItem('music') !== 'off'; } catch {}
 async function sing(night) {
   const list = SONGS[+night], name = list[turns % list.length], mine = ++turns; songAt = Infinity;
-  const b = await fetch(`data/music/${name}.mp3`, { priority: 'low' }).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new OfflineAudioContext(1, 1, RATE).decodeAudioData(b)).catch(() => null);
+  const b = await fetch(file(`data/music/${name}.mp3`), { priority: 'low' }).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new OfflineAudioContext(1, 1, RATE).decodeAudioData(b)).catch(() => null);
   if (!music || song || mine !== turns) return; if (!b) { songAt = A.currentTime + PAUSE; return; }      // switched off, or off and on again, while it was loading
   const s = song = A.createBufferSource(); s.buffer = b; s.connect(S.music); s.onended = () => { s.disconnect(); if (song === s) { song = null; songAt = A.currentTime + PAUSE; } }; s.start();
 }
@@ -113,7 +114,7 @@ export function warm(voice) {
   if (muted) return null;
   let pack = SAID.get(voice);
   if (pack) SAID.delete(voice);
-  else pack = fetch(`data/voices/${voice}.mp3`, { priority: 'high' })
+  else pack = fetch(file(`data/voices/${voice}.mp3`), { priority: 'high' })
     .then(r => r.ok ? r.arrayBuffer() : Promise.reject())
     .then(b => new OfflineAudioContext(1, 1, RATE).decodeAudioData(b))
     .catch(() => { setTimeout(() => { if (SAID.get(voice) === pack) SAID.delete(voice); }, 30000); });

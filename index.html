@@ -53,6 +53,7 @@
 <link rel="modulepreload" href="js/extras.js">
 <link rel="modulepreload" href="js/facade.js">
 <link rel="modulepreload" href="js/figure.js">
+<link rel="modulepreload" href="js/files.js">
 <link rel="modulepreload" href="js/garage.js">
 <link rel="modulepreload" href="js/ground.js">
 <link rel="modulepreload" href="js/houses.js">
@@ -122,10 +123,10 @@
 <link rel="modulepreload" href="js/verge.js">
 <link rel="modulepreload" href="js/walk.js">
 <link rel="modulepreload" href="js/world.js">
-<link rel="preload" as="fetch" crossorigin href="data/terrain.json">
+<link rel="preload" as="fetch" crossorigin href="data/terrain.bin">
 <link rel="preload" as="fetch" crossorigin href="data/roads.json">
 <link rel="preload" as="fetch" crossorigin href="data/rivers.json">
-<link rel="preload" as="fetch" crossorigin href="data/buildings.json">
+<link rel="preload" as="fetch" crossorigin href="data/buildings.bin">
 <link rel="preload" as="fetch" crossorigin href="data/footprints.json">
 <link rel="preload" as="fetch" crossorigin href="data/barangays.json">
 <link rel="preload" as="fetch" crossorigin href="data/grid-barangay.json">
@@ -381,7 +382,7 @@
     pic.src = 'data/load-' + shot[0] + '.webp';
   }
   setTimeout(() => nextShot(1 + Math.floor(Math.random() * 4)), 4500);
-  loading(0); if (!MAPS) loadFailed(); else if (window.PerformanceObserver) new PerformanceObserver((l, o) => { if (came < 0) return o.disconnect(); const n = l.getEntries().filter(e => /\.js$/.test(e.name)).length; came += n; if (n) loading(.3 * Math.min(1, came / files)); }).observe({ type: 'resource', buffered: true });
+  loading(0); if (!MAPS) loadFailed(); else if (window.PerformanceObserver) new PerformanceObserver((l, o) => { if (came < 0) return o.disconnect(); const n = l.getEntries().filter(e => /\.js(\?|$)/.test(e.name)).length; came += n; if (n) loading(.3 * Math.min(1, came / files)); }).observe({ type: 'resource', buffered: true });
 </script>
 <script type="module" src="js/main.js" onerror="loadFailed()"></script>
 <script>

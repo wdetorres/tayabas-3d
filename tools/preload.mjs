@@ -8,7 +8,7 @@ async function walk(url) {
   await Promise.all([...text.matchAll(/^(?:import\b[^'";(]*|export\s*[*{][^'";]*from\s*)['"]([^'"]+)['"]/gm)].map(([, from]) => walk(find(from, url))));
 }
 await walk(file('js/main.js').href);
-const data = read(file('js/main.js'), 'utf8').match(/const FILES = \[([^\]]+)\]/)[1].match(/[\w-]+/g).map(f => `<link rel="preload" as="fetch" crossorigin href="data/${f}.json">`), code = [...seen].map(u => u.replace(root.href, '')).sort().map(f => `<link rel="modulepreload" href="${f}">`);
+const main = read(file('js/main.js'), 'utf8'), list = n => main.match(new RegExp(`\\b${n} = \\[([^\\]]+)\\]`))[1].match(/[\w-]+/g), data = list('FILES').map(f => `<link rel="preload" as="fetch" crossorigin href="data/${f}.${list('PACKED').includes(f) ? 'bin' : 'json'}">`), code = [...seen].map(u => u.replace(root.href, '')).sort().map(f => `<link rel="modulepreload" href="${f}">`);
 const lines = [...code, ...data], next = page.replace(/<!-- preload -->[^]*<!-- \/preload -->/, () => `<!-- preload -->\n${lines.join('\n')}\n<!-- /preload -->`);
 if (!next.includes(lines[0])) throw new Error('index.html has no <!-- preload --> marks');
 if (process.argv[2] !== 'check') writeFileSync(file('index.html'), next); else if (next !== page) { console.log('index.html is out of date: run node tools/preload.mjs'); process.exit(1); } console.log(`ok, ${lines.length} files`);

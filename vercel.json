@@ -1,5 +1,11 @@
 {
   "regions": ["sin1"],
+  "buildCommand": "node tools/pack.mjs check && node tools/stamp.mjs",
+  "outputDirectory": ".",
   "functions": { "api/report.js": { "maxDuration": 10 } },
-  "headers": [{ "source": "/tex/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }]
+  "headers": [
+    { "source": "/(js|data)/(.*)", "has": [{ "type": "query", "key": "v" }], "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, immutable" }] },
+    { "source": "/style.css", "has": [{ "type": "query", "key": "v" }], "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, immutable" }] },
+    { "source": "/(share\\.jpg|data/load-.*|tex/.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }
+  ]
 }
