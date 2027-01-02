@@ -4,7 +4,7 @@ import { MapControls } from 'three/addons/controls/MapControls.js';
 import { Line2 } from 'three/addons/lines/Line2.js';
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
-import { W, CLASS, PATH, build, ground, height, nearestRoad, street, barangayAt, coverAt, wall, clamp, smooth } from './world.js';
+import { W, CLASS, PATH, raise, ground, height, nearestRoad, street, barangayAt, coverAt, wall, clamp, smooth } from './world.js';
 import { makeSurfaces } from './surfaces.js';
 import { U, groundTextures, satellite, initPaint, updatePaint, redrawGround, terrain, initTerrain, updateTerrain } from './ground.js';
 import { city, TAKEN, resetHouseTexture, initCity, updateCity, buildLandmarks, at } from './city.js';
@@ -114,22 +114,24 @@ async function start() {
   } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
   raising = true; const buildingCity = fraction => loading(fraction, 'Building the city');
   buildingCity(.61); await pause();
-  build(D); for (const f of FILES) delete D[f]; buildingCity(.66); await pause();
-  groundTextures(); await pause(); initPaint(renderer, LIGHT ? 512 : LITE ? 1024 : 2048); await pause(); initTerrain(); scene.add(terrain.group); await pause();
+  for (const _ of raise(D)) await rest(); for (const f of FILES) delete D[f]; buildingCity(.66); await pause();
+  groundTextures(); await pause(); await initPaint(renderer, LIGHT ? 512 : LITE ? 1024 : 2048, rest); await pause(); initTerrain(); scene.add(terrain.group); await pause();
   buildingCity(.71); await initCity(rest);
   buildingCity(.79); await buildLandmarks(rest); scene.add(city.group); await pause();
-  buildingCity(.85); initNature(LIGHT ? 1000 : LITE ? 1800 : 5000, renderer); if (LITE) { nature.reach = LIGHT ? 330 : 420; terrain.detail = 1.2; } scene.add(nature.group); Q.built = true; await pause(); initPeople(); scene.add(folk.group);
-  buildingCity(.91); await pause(); initRain(scene, LITE); await pause(); initTraffic(); await pause(); scene.add(initStreet(), route, ...initLine());
+  buildingCity(.85); await initNature(LIGHT ? 1000 : LITE ? 1800 : 5000, renderer, rest); if (LITE) { nature.reach = LIGHT ? 330 : 420; terrain.detail = 1.2; } scene.add(nature.group); await pause(); await initPeople(rest); Q.built = true; scene.add(folk.group);
+  buildingCity(.91); await pause(); initRain(scene, LITE); await pause(); await initTraffic(rest); await pause(); scene.add(initStreet(), route, ...initLine()); await pause();
   for (const o of [scene, terrain.group, city.group, nature.group]) o.matrixAutoUpdate = false;       // they stay where they are (the people's group does not); otherwise every picture works out the place of everything in them again
   controls = new MapControls(camera, canvas); Object.assign(controls, { enableDamping: true, dampingFactor: .14, zoomToCursor: true, minDistance: 45, maxDistance: 36000, maxPolarAngle: 1.5, rotateSpeed: .6 });
   controls.addEventListener('change', wake); controls.addEventListener('start', still);
   canvas.addEventListener('wheel', e => { if (mode === 'drive' || e === fed || e.ctrlKey) return; e.preventDefault(); e.stopImmediatePropagation(); roll = clamp(roll + e.deltaY * (e.deltaMode ? 30 : 1) * 2.6, -1500, 1500); rollAt = { clientX: e.clientX, clientY: e.clientY }; wake(); }, { capture: true, passive: false });       // a notch goes a good step nearer, spread over a few pictures
   for (const b of W.barangays) for (const r of b.rings) for (let i = 0; i < r.length; i += 2) { EDGE[0] = Math.min(EDGE[0], r[i]); EDGE[1] = Math.min(EDGE[1], r[i + 1]); EDGE[2] = Math.max(EDGE[2], r[i]); EDGE[3] = Math.max(EDGE[3], r[i + 1]); }
-  const h = OPEN(); setPose({ ...h, d: h.d * 2.4, el: h.el + 12 * deg, from: h.from + .35 }); resize(); addEventListener('resize', resize); updatePaint(0, 0, true);
+  const h = OPEN(); setPose({ ...h, d: h.d * 2.4, el: h.el + 12 * deg, from: h.from + .35 }); resize(); addEventListener('resize', resize); await pause(); updatePaint(0, 0, true); await pause();
   const redraw = () => { $('lost').close(); lostContext(); resetHouseTexture(); drawMasonry(renderer); redrawNature(); redrawPeople(); if (LITE && U.uSat.value) { U.uSat.value = null; ground2(upgraded).catch(() => ground2()).then(b => { satellite(b, true); wake(); }); } const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); }; canvas.addEventListener('webglcontextrestored', redraw); if (missed) redraw();   // phones drop the context in the background, and the street pictures with it
   try { if (!small) loading(.94); satellite(await picture, LITE); loading(.96, 'Getting ready'); } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
-  ui(); ready = true; await Promise.race([shaders(), new Promise(r => setTimeout(r, 8000))]);
-  requestAnimationFrame(t => { try { last = t; tick(t); warm(); } catch (e) { console.error(e); return fail('Something went wrong while building the map.'); } if (!LITE) setTimeout(finer, 1500); loading(1); $('loader').remove(); $('doors').hidden = false; $('welcome').classList.remove('loading'); if (back) { again(); kept('back', null); back = null; } else flyTo(OPEN(), 7000, { turn: .004 }); });
+  ui(); ready = true; await pause(); updateTerrain(camera.position, 0, 7); updateCity(camera.position, LIGHT ? 2200 : LITE ? 3200 : 6500, 7); await pause();       // the first houses and bridges: their shaders are then made in the background too
+  await Promise.race([shaders(), new Promise(r => setTimeout(r, 8000))]);
+  for (const p of renderer.info.programs) { p.getUniforms(); await rest(); }       // asking the chip about all of them in the first picture would hold the page
+  requestAnimationFrame(async t => { try { last = t; tick(t); await pause(); warm(); } catch (e) { console.error(e); return fail('Something went wrong while building the map.'); } if (!LITE) setTimeout(finer, 1500); loading(1); $('loader').remove(); $('doors').hidden = false; $('welcome').classList.remove('loading'); if (back) { again(); kept('back', null); back = null; } else flyTo(OPEN(), 7000, { turn: .004 }); });
 }
 // some devices take the picture away when graphics memory runs short, and not all give it back: open again at the same place in a lighter version. When that is not possible, say so instead of leaving a blank screen with only the names
 function gone() {
@@ -229,7 +231,7 @@ function mapStep(dt) {
 }
 
 // ---------- every frame
-let lod = 0, blend = null, pausedFrames = 0; const perf = { list: [], busy: 0, at: 0, step: 0, ratio: 1, max: 1, cap: 0, trial: null, calm: 0, wait: 2, work: 0, bad: 0, full: 0, eased: false }, SHARP = [1, .82, .66, ...(LIGHT ? [] : [.58])], WORK = [1, .75, .55];
+let lod = 0, blend = null, pausedFrames = 0; const perf = { list: [], busy: 0, at: 0, step: 0, ratio: 1, max: 1, cap: 0, trial: null, calm: 0, wait: 2, work: 0, bad: 0, full: 0, eased: false, gap: LITE ? 10 : 0 }, SHARP = [1, .82, .66, ...(LIGHT ? [] : [.58])], WORK = [1, .75, .55];      // gap: milliseconds between two pictures at least: a light version never draws 120 a second, which only costs battery
 const beside = () => innerWidth > 860 || innerHeight <= 520 && innerWidth >= 600;              // the panel stands at the side; otherwise it is a sheet at the bottom (style.css)
 const room = [0, 0], slid = [0, 0], offset = k => { if (k && (slid[0] || slid[1])) camera.setViewOffset(innerWidth, innerHeight, slid[0] * k, slid[1] * k, innerWidth, innerHeight); else { camera.clearViewOffset(); camera.updateProjectionMatrix(); } };
 function frameView() {                                     // keep the subject in the part of the screen the panels leave free
@@ -240,17 +242,19 @@ const setRatio = r => { perf.ratio = r; renderer.setPixelRatio(r); renderer.setS
 // fewer pixels, or things closer by, only when that really makes frames faster; some screens are simply capped at 30 a second. When nothing helps enough, the next visit starts a version lighter: never a reload
 const ease = k => { perf.work = k; if (LITE) nature.reach = (LIGHT ? 330 : 420) * WORK[k]; Q.reach = perf.shade * WORK[k]; };
 function adapt(ms, now, loading) {
-  if (perf.mode !== mode) { perf.mode = mode; perf.list = []; perf.busy = 0; perf.at = now + 5000; } if (now < perf.at) return;      // the first seconds of the map and of a ride are all loading
-  perf.list.push(ms); if (loading) perf.busy++; const n = perf.list.length; if (now - perf.at < 5000 || n < 20) return; const avg = perf.list.sort((a, b) => a - b)[Math.floor(n * .7)], skip = perf.busy > n / 2 && avg < 45; perf.list = []; perf.busy = 0; perf.at = now; if (skip) return;      // seven of ten frames are at least this fast, so single hitches do not count; loading work is not slowness, though it never takes 45 ms by itself
-  const was = perf.trial, set = k => { perf.step = k; setAO(Q.ao && k < 2); setRatio(perf.max * SHARP[k]); }; perf.shade ??= Q.reach; perf.avg = avg;
-  if (was) { perf.trial = null; if (avg > was * .92) { if (perf.eased) { ease(perf.work - 1); perf.full = was; } else { perf.cap = was; set(perf.step - 1); } } }
-  else if (avg > Math.max(20, perf.cap * 1.25) && perf.step < SHARP.length - 1) { perf.trial = avg; perf.eased = false; perf.calm = 0; perf.wait *= 2; set(perf.step + 1); }
+  if (perf.mode !== mode) { perf.mode = mode; perf.list = []; perf.busy = 0; perf.at = now + 5000; perf.trial = null; perf.gap = LITE ? 10 : 0; } if (now < perf.at) return;      // the first seconds of the map and of a ride are all loading
+  perf.list.push(ms); if (loading) perf.busy++; const n = perf.list.length; if (now - perf.at < (perf.avg > 24 ? 2500 : 5000) || n < 20) return; const m = Math.ceil(n * .8), avg = perf.list.sort((a, b) => a - b).slice(0, m).reduce((a, b) => a + b) / m, skip = perf.busy > n / 2 && avg < 40; perf.list = []; perf.busy = 0; perf.at = now; if (skip) return;      // the mean without the slowest fifth, so single hitches do not count; loading work is not slowness, though it never takes 40 ms by itself
+  const was = perf.trial, set = k => { perf.step = k; setAO(Q.ao && k < 2); setRatio(perf.max * SHARP[k]); }; perf.shade ??= Q.reach; perf.avg = avg; perf.trial = null;
+  if (was && avg > was * .92) { if (perf.eased) { ease(perf.work - 1); perf.full = was; } else { perf.cap = was; set(perf.step - 1); } }
+  else if (perf.gap > 20 && avg < 36) perf.calm = 0;
+  else if (avg > Math.max(19, perf.cap * 1.25) && perf.step < SHARP.length - 1) { perf.trial = avg; perf.eased = false; perf.calm = 0; perf.wait *= 2; set(perf.step + 1); }
   else if (avg > Math.max(24, perf.full * 1.25) && perf.work < 2) { perf.trial = avg; perf.eased = true; perf.calm = 0; perf.wait *= 2; ease(perf.work + 1); }
+  else if (LITE && avg > 24) perf.gap = 28;      // nothing left to take away: an even 30 a second looks calmer than 25 to 40 in turns
   else if (avg < 17.5 && (perf.step || perf.work) && ++perf.calm > perf.wait) { perf.calm = 0; if (perf.work) ease(perf.work - 1); else set(perf.step - 1); }
-  perf.bad = avg > 40 && !perf.trial ? perf.bad + 1 : 0; if (perf.bad === 4 && !want && !LIGHT) slow(TIER + 1);
+  perf.bad = avg > 40 && !perf.trial ? perf.bad + 1 : 0; if (perf.bad === 8 && !want && !LIGHT) slow(TIER + 1);
 }
 function tick(now) {
-  requestAnimationFrame(tick); const ms = now - last, dt = Math.min(ms / 1000, .1); last = now;
+  requestAnimationFrame(tick); const ms = now - last, dt = Math.min(ms / 1000, .1); if (ms && ms < perf.gap) return; last = now;
   if (lost) return; // Freeze the ride as soon as the picture disappears.
   const driving = mode === 'drive'; padKeys();
   // Menus do not need a new street picture every frame. Keep controller input,

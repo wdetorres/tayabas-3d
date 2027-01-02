@@ -36,7 +36,8 @@ function buckets(n, box) {
 const unrle = rows => { const [w, h] = rows[0], out = new Uint8Array(w * h); let p = 0; for (let j = 1; j <= h; j++) { const r = rows[j]; for (let i = 0; i < r.length; i += 2) { out.fill(r[i], p, p + r[i + 1]); p += r[i + 1]; } } return { w, h, a: out }; };
 const gridAt = (g, x, z) => { const i = Math.floor((x - W.x0) / (W.x1 - W.x0) * g.w), j = Math.floor((z - W.z0) / (W.z1 - W.z0) * g.h); return i < 0 || j < 0 || i >= g.w || j >= g.h ? 0 : g.a[j * g.w + i]; };
 
-export function build(D) {
+export function build(D) { for (const _ of raise(D)); return W; }
+export function* raise(D) {                                // in steps, so that the page can breathe between them
   // ground
   // the elevation data has the basilica itself in it, as a hill 6 m high: inside its block the ground follows the streets round it, which climb 1 in 27 towards the back
   // the grounds of the new city hall are graded nearly level, which the 25 m grid does not know: local metres u along the front, v out of it (HALL in js/landmarks/sights-lmbridges.js)
@@ -49,7 +50,7 @@ export function build(D) {
   const [w, h, x0, z0, px, pz] = D.terrain[0], dem = new Float32Array(w * h), run = new Int32Array(w);                 // each number: how much the step from its left neighbour differs from the same step one row up (tools/build_data.py)
   for (let j = 0; j < h; j++) { let v = 0; const r = D.terrain[j + 1]; for (let i = 0; i < w; i++) { v += run[i] += r[i]; dem[j * w + i] = block(x0 + (i + .5) * px, z0 + (j + .5) * pz, v / 10); } }
   Object.assign(W, { dem, dw: w, dh: h, x0, z0, px, pz, x1: x0 + w * px, z1: z0 + h * pz });
-  W.ids = unrle(D['grid-barangay']); W.cover = unrle(D['grid-cover']); relandscape(W.cover, W.x0, W.z0, (W.x1 - W.x0) / W.cover.w, (W.z1 - W.z0) / W.cover.h);
+  yield; W.ids = unrle(D['grid-barangay']); W.cover = unrle(D['grid-cover']); relandscape(W.cover, W.x0, W.z0, (W.x1 - W.x0) / W.cover.w, (W.z1 - W.z0) / W.cover.h);
   for (const [x, z] of [[152, 18], [146, 28], [164, 26], [138, 38], [156, 38], [174, 38], [150, 48], [166, 52]]) W.cover.a[Math.floor((z - W.z0) / (W.z1 - W.z0) * W.cover.h) * W.cover.w + Math.floor((x - W.x0) / (W.x1 - W.x0) * W.cover.w)] = 4;   // Rizal Park is bare earth and worn concrete; the satellite grid calls it woodland
   for (let a = -32; a < 11; a += 4) for (let b = 25; b < 54; b += 4) { const x = -36.4 + a * .5878 + b * .809, z = -28.3 - a * .809 + b * .5878; W.cover.a[Math.floor((z - W.z0) / (W.z1 - W.z0) * W.cover.h) * W.cover.w + Math.floor((x - W.x0) / (W.x1 - W.x0) * W.cover.w)] = 2; }   // and so is the lawn of the basilica's patio; the two ways across it (`walk` below) are garden paths
   W.barangays = D.barangays; W.footprints = D.footprints;
@@ -58,7 +59,7 @@ export function build(D) {
   // the others as they were seen: the lanes that are narrower than the map says, and the streets that are wider, as far as the houses beside them leave room
   const HALF = { 60: 7.2, 996: 1.9, 158: 1.75, 910: 7.2, 64: 4.6, 2047: 5.4, 2118: 4.6, 122: 1.25, 279: 2.25, 306: 2.4, 809: 2.4, 810: 2.25, 834: 2.4, 1089: 1.5, 1112: 1.5, 1117: 2.2, 1440: 1.5, 1441: 2.25, 1442: 2, 1443: 2, 1444: 2, 1445: 2, 1450: 2.25, 1705: 2, 2441: 1.75, 2520: 1.6, 2552: 2, 2651: 2.1, 2690: 1.25,
     290: 5.4, 1479: 6.2, 2591: 6.2, 2232: 6.6, 1484: 1.3, 1494: 6.6, 124: 5.2, 1391: 3, 55: 3.35, 110: 3.7, 118: 2.7, 125: 2.7, 134: 2.7, 258: 2.7, 259: 2.7, 262: 2.7, 297: 2.65, 907: 2.7, 1607: 3.2, 2138: 9, 2139: 9, 2558: 9, 1501: 3.7, 1343: 7.6, 2380: 7.6, 2381: 7.6};   // 2138, 2139, 2558: the ring at the end of the Sariaya road is one open field of concrete
-  const names = D.roads[0]; let n = 0;
+  const names = D.roads[0]; let n = 0; yield;
   W.ways = D.roads.slice(1).map((r, id) => {
     let x = 0, z = 0, y = 0, s = 0, p = []; const cuts = stretches(id).map(q => q.to);
     for (let i = 6; i < r.length; i += 3) {
@@ -101,6 +102,7 @@ export function build(D) {
   if (CITY) W.ways[2681].bridge = 0;                                 // A. Mabini Street is plain concrete here; the gully below it is covered
   if (CITY) for (const { p } of W.ways) for (let i = 0; i < p.length; i += 3) if (Math.hypot(p[i] + 99.4, p[i + 1] - 7.7) < 7) p[i + 1] -= 3.8;     // the soldier's island before the convent lies nearer to the convent wall than the map says (satellite, street view)
   n = 0; for (const o of W.ways) { o.first = n; n += o.p.length / 3 - 1; }
+  yield;
   // old bridges over gullies that the 25 m elevation grid smooths away: metres from the deck down to the water
   if (CITY) for (const [x, z, h] of [[-1114, 1748, 8.2], [3986, 1965, 8], [-828, -1226, 4.3], [-2187, -2544, 9.4], [...BAI, 7.8], [...MATE, 6.4], [-449, 531.6, 6], [-378.4, 385.6, 5.8], [-692.2, 1075.7, 5.4], [-799.9, 1374.5, 3.4], [-1399.1, 1958.2, 5.4], [-1674.8, 2233.9, 8.6], [...PUTOL, 2.9], [-3016.9, 4407.7, 18], [-4609.2, 6337.2, 9.2], [-2052.4, -4396.1, 10.4], [1264.8, .5, 1.9]]) W.ways.find(o => o.bridge && Math.hypot((o.p[0] + o.p.at(-3)) / 2 - x, (o.p[1] + o.p.at(-2)) / 2 - z) < 3).dig = h;
   if (CITY) W.ways[58].stub = 1;                                             // the old deck of Ese ends beside the highway: ground carries on there
@@ -114,7 +116,7 @@ export function build(D) {
     S.len[k] = Math.max(Math.hypot(p[i + 3] - p[i], p[i + 4] - p[i + 1]), .01); S.s[k] = o.len; o.len += S.len[k]; S.way[k] = o.id;
   }
   const segBox = (A, m) => i => [Math.min(A.ax[i], A.bx[i]) - m, Math.min(A.az[i], A.bz[i]) - m, Math.max(A.ax[i], A.bx[i]) + m, Math.max(A.az[i], A.bz[i]) + m];
-  W.segB = buckets(n, segBox(S, 24));
+  yield; W.segB = buckets(n, segBox(S, 24)); yield;
 
   // how many street pieces meet at each point: more than two is a junction
   const key = (x, z) => Math.round(x * 10) * 400000 + Math.round(z * 10); W.deg = new Map(); W.key = key;
@@ -135,14 +137,14 @@ export function build(D) {
   if (CITY) { const r = W.rivers.find(r => r.name === 'Iyam River' && r.p.some((v, i) => v === -1096 && r.p[i + 1] === 1764)); if (r) r.p.splice(r.p.findIndex((v, i) => v === -1096 && r.p[i + 1] === 1764), 2, -1100.9, 1723.0, -1102.4, 1733.6, -1099.8, 1743.8, -1099.3, 1751.9, -1096, 1764); }      // the bend at the arch of Isabel II, after the satellite picture
   if (CITY) { const at = r => r.p.findIndex((v, i) => v === 3970 && r.p[i + 1] === 1977), r = W.rivers.find(r => at(r) > 0); if (r) r.p.splice(at(r), 0, 3990.9, 1959.1, 3985.8, 1965.5, 3981, 1971.9); }      // the map draws the stream 3 m beside the arch of Lakawan
   if (CITY) { const r = W.rivers[163], i = r.p.findIndex((v, k) => v === 1241 && r.p[k + 1] === 12); r.p.splice(i, 4, 1233, 11.6, 1245, 6, 1256.4, -.8, 1264.8, .5, 1272.5, 4.6, 1284, -1.5); }      // the stream of Mateuna runs close beside the lane before it goes under the small bridge (Street View)
-  levels(); if (CITY) { const al = W.rivers.find(r => r.name === 'Alitao'), n0 = al.p.findIndex((v, i) => !(i % 2) && Math.hypot(v + 170.1, al.p[i + 1] + 7) < 3);      // the river at the Alitao Bridge: a level pool behind the small dam, 1.2 m down over it, 1 m down over the lip under the bridge
+  yield; levels(); yield; if (CITY) { const al = W.rivers.find(r => r.name === 'Alitao'), n0 = al.p.findIndex((v, i) => !(i % 2) && Math.hypot(v + 170.1, al.p[i + 1] + 7) < 3);      // the river at the Alitao Bridge: a level pool behind the small dam, 1.2 m down over it, 1 m down over the lip under the bridge
     const L = [[.2, -113.9, 2.85], [.2, -97, 2.74], [4, -66.1, 2.7], [4, -65.1, 1.08], [4.5, -44, .585], [2, -8, .02], [1.6, 2.85, -.095], [1.6, 3.3, -1.5], [.2, 28.9, -1.62]], k = n0 / 2; al.p.splice(2 * k - 4, 8, ...L.flatMap(([X, Z]) => [-128.6 + .7071 * (X + Z), 37.7 + .7071 * (Z - X)])); al.y.splice(k - 2, 4, ...L.map(q => 194.73 + q[2])); al.y[k - 3] = Math.min(al.y[k - 3], 199.2); al.wide = al.y.map((_, i) => i === k + 2 ? 12 : i === k + 3 ? 9.5 : al.hw); }
   for (const r of W.rivers) { ford(r); if (CITY) { sill(r); course(r); } for (let i = 0; i + 3 < r.p.length; i += 2) { const w = (r.w[i / 2] + r.w[i / 2 + 1]) / 2; R.push([r.p[i], r.p[i + 1], r.p[i + 2], r.p[i + 3], w, r.kind ? .45 : w > 9 ? .62 : 1.1, r.y[i / 2], r.y[i / 2 + 1], i / 2 === r.deep]); } }
-  W.rv = R; W.rvB = buckets(R.length, i => { const r = R[i], m = r[4] + 15; return [Math.min(r[0], r[2]) - m, Math.min(r[1], r[3]) - m, Math.max(r[0], r[2]) + m, Math.max(r[1], r[3]) + m]; });
+  yield; W.rv = R; W.rvB = buckets(R.length, i => { const r = R[i], m = r[4] + 15; return [Math.min(r[0], r[2]) - m, Math.min(r[1], r[3]) - m, Math.max(r[0], r[2]) + m, Math.max(r[1], r[3]) + m]; });
 
   // buildings: every footprint as a ring of corners
   const add = (kind, h, floors, ring, rect) => W.bld.push({ kind, h, floors, ring, rect, x: 0, z: 0 });
-  W.bld = [];
+  W.bld = []; yield;
   for (const r of D.buildings) {
     if (r.length === 8) {
       const x = r[3] / 10, z = r[4] / 10, a = r[5] / 20, b = r[6] / 20, t = r[7] * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
@@ -150,7 +152,7 @@ export function build(D) {
     } else { const q = []; let x = 0, z = 0; for (let i = 3; i < r.length; i += 2) { x += r[i]; z += r[i + 1]; q.push(x / 10, z / 10); } add(r[0], r[1] / 10, r[2], q, null); }
   }
   // the street survey (data/houses.json): buildings that the map lacks come last, so no number changes; one that is gone keeps its number but has no walls
-  const survey = unpackHouses(D.houses); W.mapped = W.bld.length; W.houses = survey && { ...survey.houses }; W.planted = (survey?.trees || []).filter(([x, z]) => !(river(x, z)?.d < .8));
+  yield; const survey = unpackHouses(D.houses); yield; W.mapped = W.bld.length; W.houses = survey && { ...survey.houses }; W.planted = (survey?.trees || []).filter(([x, z]) => !(river(x, z)?.d < .8));
   for (const q of survey?.add || []) { let ring = q.ring, rect = null; if (q.rect) { const [x, z, a, b, deg] = q.rect, t = deg * Math.PI / 180, c = Math.cos(t), s = Math.sin(t); rect = [x, z, a, b, t]; ring = [[-a, -b], [a, -b], [a, b], [-a, b]].flatMap(([u, v]) => [x + u * c - v * s, z + u * s + v * c]); } W.houses[W.bld.length] = q.parts; add(0, 2.8 * (q.parts[0].h?.length || 1), q.parts[0].h?.length || 1, ring, rect); }
   // the old Malagonlong bridge is closed to vehicles: its deck line, and one solid block from end to end
   const A = [2744.5, 1331.1], Z = [2765.1, 1436.6], ux = (Z[0] - A[0]) / 107.5, uz = (Z[1] - A[1]) / 107.5; W.old = [[...A, 0], [...Z, 0]];
@@ -212,10 +214,10 @@ export function build(D) {
   // js/landmarks/sights-ng.js: wall of the substation (its two gates stand back from the road), then the chapel at Calumpang with its yard, then San Roque at Ilasan
   if (CITY) { for (const P of NGCP) boxes(0, 0, Math.PI / 2, banks(P));
   boxes(-4543.2, 6251.6, .98, [[-6, 6, -24.5, 2.6], [-26, 8.1, 28.1, 28.7], [12.3, 13.1, 28, 28.8], [13.4, 16.8, 23.6, 27.3], [13.3, 13.7, -5, 23.4], [-21, 6.4, 16.1, 16.9], [-21, 6.4, 22.1, 22.9]]); boxes(4520, -4124.4, .84, [[-11.5, 11.5, -2.4, 0], [-11.5, -2.4, 11.5, -2.4, 6.9, -26.8, -6.9, -26.8], ...[-8.6, -5.4, -2.2, 2.2, 5.4, 8.6].map(x => [x - .2, x + .2, .6 + 3.3 * (1 - (x / 9.4) ** 2) - .2, .6 + 3.3 * (1 - (x / 9.4) ** 2) + .2])]); }
-  for (const b of W.bld) { let x = 0, z = 0; for (let i = 0; i < b.ring.length; i += 2) { x += b.ring[i]; z += b.ring[i + 1]; } b.x = 2 * x / b.ring.length; b.z = 2 * z / b.ring.length; }
+  yield; for (const b of W.bld) { let x = 0, z = 0; for (let i = 0; i < b.ring.length; i += 2) { x += b.ring[i]; z += b.ring[i + 1]; } b.x = 2 * x / b.ring.length; b.z = 2 * z / b.ring.length; }
   for (const i of [...GONE, ...(survey?.gone || [])]) if (W.bld[i]) { W.bld[i].gone = true; W.bld[i].lot = W.bld[i].ring; W.bld[i].ring = W.solid[i] = []; W.bld[i].rect = null; }
   if (CITY) for (const i of CLEARED) Object.assign(W.bld[i], { gone: true, ring: W.solid[i] = [], rect: null }); W.solid.push(...SOLID);   // the resorts bring their own buildings
-  W.box = new Float64Array(W.solid.length * 4); W.solid.forEach((_, i) => limitsOf(i)); W.bldB = buckets(W.solid.length, i => { const [a, b, c, d] = W.box.subarray(i * 4, i * 4 + 4); return [a - 3, b - 3, c + 3, d + 3]; });
+  yield; W.box = new Float64Array(W.solid.length * 4); W.solid.forEach((_, i) => limitsOf(i)); W.bldB = buckets(W.solid.length, i => { const [a, b, c, d] = W.box.subarray(i * 4, i * 4 + 4); return [a - 3, b - 3, c + 3, d + 3]; });
   for (const e of W.old) e[2] = height(e[0], e[1]);
   return W;
 }

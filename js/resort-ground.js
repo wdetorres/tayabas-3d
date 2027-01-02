@@ -108,7 +108,7 @@ const OPEN = [[2, [-706, 1142, -653, 1165, -600, 1190, -583, 1213, -560, 1260, -
   [2, [4536.7, 2300.6, 4573.6, 2320.7, 4575.4, 2317.3, 4538.5, 2297.2]], [3, [-2112, -3800, -2095.6, -3838, -2085, -3867, -2140, -3890, -2175, -3850, -2160, -3800]], [2, [-1072, 1712, -1036, 1680, -1016, 1658, -1004, 1640, -1030, 1610, -1080, 1625, -1095, 1660, -1092, 1690]]];
 LAND.push(...OPEN, [5, [-2836, 6823, -2806, 6852, -2786, 6872, -2764, 6892, -2738, 6914, -2754, 6920, -2764, 6934, -2769, 6931, -2789, 6899, -2817, 6848]], ...COVER); // green land without the coconut groves of the plains: [x, z, radius]
 const LEAFY = [[-1110, 1745, 170], [-785, -1190, 75], [-2052, -4362, 90], [-2205, -2535, 60]]; export const leafy = (x, z) => LEAFY.some(c => Math.hypot(x - c[0], z - c[1]) < c[2]);
-export const open = (x, z) => OPEN.some(o => gap(o[1], x, z) < 0);
+const opened = new Map(); for (const [, r] of OPEN) spread(opened, r, 0, r); export const open = (x, z) => !!opened.get(Math.floor(x / 64) * 65536 + Math.floor(z / 64))?.some(r => gap(r, x, z) < 0);
 export function relandscape(cover, x0, z0, dx, dz) { for (const [v, r] of LAND) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < r.length; i += 2) { a = Math.min(a, r[i]); c = Math.max(c, r[i]); b = Math.min(b, r[i + 1]); d = Math.max(d, r[i + 1]); } for (let j = Math.floor((b - z0) / dz); j <= (d - z0) / dz; j++) for (let i = Math.floor((a - x0) / dx); i <= (c - x0) / dx; i++) if (gap(r, x0 + (i + .5) * dx, z0 + (j + .5) * dz) < 0) cover.a[j * cover.w + i] = v; } }
 
 const lawns = new Map(); for (const [v, r] of LAND) if (v === 2) spread(lawns, r, 0, r);

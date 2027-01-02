@@ -102,7 +102,7 @@ export function surveyPlans(b, id) {
     // close-up work, shop fronts and door/fence queries on memory-limited phones.
     if (progressive && made.size >= 1024) made.delete(made.keys().next().value);
     made.set(id, l);
-  }
+  } else if (progressive) { made.delete(id); made.set(id, l); }     // asked for again: it stays longest, or a street would work out its own houses anew
   return l;
 }
 function plan(b, id, S, part, all) {
@@ -166,7 +166,9 @@ function lists(U, S) {
     }
     const top = Y + h + (last ? U.wallTop - dip : 0), rise = u => last && U.form === 'gable' && U.ridge === (F.key === 'f' || F.key === 'b') ? Math.max(0, Math.min(u % (F.L / U.many), F.L / U.many - u % (F.L / U.many)) * U.slope - .12) : 0;
     for (let i = all.length; i--;) {                          // nothing sticks out above the roof: it moves down, in a gable it gets smaller too
-      const q = all[i]; if (!last || q.y1 <= top + .03 || q.kind === 'band' || q.kind === 'sign' || q.kind === 'blade') continue; if (['balc', 'pots', 'rail'].includes(q.kind)) { if (U.form !== 'deck' && U.form !== 'parapet') all.splice(i, 1); continue; }
+      const q = all[i];
+      if (q.kind === 'posts' && U.roofer.shade && q.y0 >= U.top && q.y1 <= U.top + U.roofer.y) continue;
+      if (!last || q.y1 <= top + .03 || q.kind === 'band' || q.kind === 'sign' || q.kind === 'blade') continue; if (['balc', 'pots', 'rail'].includes(q.kind)) { if (U.form !== 'deck' && U.form !== 'parapet') all.splice(i, 1); continue; }
       const m = (q.a + q.b) / 2, w = (q.b - q.a) / 2; let s = 1; while (s > .4 && q.y1 > top + Math.min(rise(m - w * s), rise(m + w * s))) s -= .1; q.a = m - w * s; q.b = m + w * s; const by = q.y1 - Math.max(top - .05, top + Math.min(rise(q.a), rise(q.b))); if (by > 0) { q.y1 -= by; q.y0 -= by * .6; if (q.y1 - q.y0 < .15) all.splice(i, 1); }
     }
     for (const q of all) if (q.kind === 'sign') for (const c of U.spec.c) {  // a board that a canopy would cut stands on it, or under it where the wall ends
@@ -206,11 +208,49 @@ function fences(U) {
 const skin = (k, U, m, age = U.age) => k.look(m, age, (U.seed >> 8) / 31.875 + .005, (U.seed & 255) / 31.875 + .005, U.high + U.wallTop), face = (k, U, F, u0, u1, y0, y1, n, col, list) => panel(k, F, u0, u1, y0, y1, n, col, SKIN + 16 * (list?.n || 0), (list?.at || 0) / 2, u0, u1, y0 - U.base, y1 - U.base);
 const boxed = (k, U, F, u0, u1, y0, y1, n, m, col) => { skin(k, U, m); face(k, U, F, u0, u1, y0, y1, n, col); for (const G of [turned(F, u1, n, 1), turned(F, u0, 0, -1)]) face(k, U, G, 0, n, y0, y1, 0, col); k.look(1, U.age); strip(k, F, u0, u1, y1, n, y1 + 1e-3, 0, col, PLAIN); strip(k, F, u0, u1, y0, 0, y0 + 1e-3, n, mix(col, DARK, .3), PLAIN); };
 // the line a balcony rail follows, as short walls that look outwards
-function rails(U, F, q) {
-  const d = reachOf(U, F, q), pts = q.round && d > .1 ? Array.from({ length: 7 }, (_, i) => { const t = Math.PI * (1 - i / 6); return [(q.a + q.b) / 2 + Math.cos(t) * (q.b - q.a) / 2, .02 + d * Math.sin(t) ** .6]; }) : d > .1 ? [[q.a, 0], [q.a, d], [q.b, d], [q.b, 0]] : [[q.a, q.inset], [q.b, q.inset]];
+function rails(F, q, d) {
+  let pts;
+  if (d <= .1) pts = [[q.a, q.inset], [q.b, q.inset]];
+  else if (q.round && q.corner) {   // straight front with just the right-hand return rounded
+    const r = Math.min(d * .65, (q.b - q.a) / 2);
+    pts = [[q.a, 0], [q.a, d]];
+    for (let i = 0; i <= 5; i++) {
+      const t = i * Math.PI / 10;
+      pts.push([q.b - r + r * Math.sin(t), d - r + r * Math.cos(t)]);
+    }
+    pts.push([q.b, 0]);
+  } else if (q.round) pts = Array.from({ length: 7 }, (_, i) => { const t = Math.PI * (1 - i / 6); return [(q.a + q.b) / 2 + Math.cos(t) * (q.b - q.a) / 2, .02 + d * Math.sin(t) ** .6]; });
+  else pts = [[q.a, 0], [q.a, d], [q.b, d], [q.b, 0]];
   return pts.slice(1).map((p, i) => side(...[pts[i], p].flatMap(([u, n]) => { const v = P(F, u, 0, n); return [v[0], v[2]]; }))).filter(G => G.L > .05);
 }
 const reachOf = (U, F, q) => { const d = (q.d || 0) / 100; return d && q.y0 - .2 - F.g < 4.2 ? Math.min(d, Math.max(0, free(F, q.a, q.b))) : d; };
+// A level rail can stand on a low masonry parapet. The slab, parapet and rail
+// follow the same outline, including where the kerb limits the projection.
+const parapetHeight = q => q.level && q.p > 0 ? Math.min(q.p / 100, q.y1 - q.y0) : 0;
+function balcony(k, U, F, q, c) {
+  const d = reachOf(U, F, q), slabCol = q.c[1] || U.trim || SLAB;
+  const h = parapetHeight(q), solid = h || q.solid || q.m !== undefined && q.m !== 9;
+  const walls = q.round || solid ? rails(F, q, d) : null;
+  if (d > .1) {
+    k.look(1, U.age);
+    if (q.round) {
+      const end = walls.at(-1), ring = walls.flatMap(f => [f.x, f.z]).concat(end.x + end.tx * end.L, end.z + end.tz * end.L);
+      k.cap(ring, q.y0, slabCol);
+      k.cap(ring, q.y0 - .12, mix(slabCol, DARK, .2));
+      for (const f of walls) panel(k, f, 0, f.L, q.y0 - .12, q.y0, 0, slabCol);
+    } else slab(k, F, q.a, q.b, q.y0 - .12, q.y0, 0, d, slabCol);
+  }
+  if (!solid) return;
+  const top = h ? q.y0 + h : q.y1, wall = h ? slabCol : c;
+  for (const f of walls) {
+    skin(k, U, q.m ?? 0);
+    face(k, U, f, 0, f.L, q.y0, top, 0, wall);
+    face(k, U, turnBack(moved(f, -.09)), 0, f.L, q.y0, top, 0, wall);
+    k.look(1, U.age);
+    if (h && q.c[2]) slab(k, f, -.01, f.L + .01, top - .06, top + .02, -.105, .02, q.c[2]);
+    else strip(k, f, 0, f.L, top, 0, top + 1e-3, -.09, mix(wall, WHITE, .2), PLAIN);
+  }
+}
 export function surveyShell(k, U) {
   const S = U.sv; for (let fl = 0; fl < U.floors; fl++) for (const F of fl ? U.ups : U.lows) {
     const s = F.sheet[fl], foot = fl ? s.Y : Math.min(F.lo - 1, U.base - .3), { m, col } = s; if (F.L < .05) continue;
@@ -220,8 +260,19 @@ export function surveyShell(k, U) {
     for (const q of s.high) { skin(k, U, m); face(k, U, F, q.a, q.b, q.y0, q.y1, .025, col, q.list); }
     for (const q of s.solids) {
       const c = q.c[0] || U.trim || col;
-      if (q.kind === 'band') { const e = Math.min((q.p ?? 12) / 100, Math.max(.05, F.clear)); if (q.round && q.b - q.a < 1.2) { const p = P(F, (q.a + q.b) / 2, 0, e / 2); k.look(q.m ?? 0, U.age, 3, 3, 0); k.cyl(p[0], p[2], fl ? q.y0 : q.y0 - .4, q.y1, (q.b - q.a) / 2, (q.b - q.a) / 2, c, 10); } else boxed(k, U, F, q.a, q.b, !fl && q.y0 < s.Y + .05 ? foot : q.y0, q.y1, e, q.m ?? m, c); }
-      else if (q.kind === 'balc') { const d = reachOf(U, F, q), G = q.c[1] || U.trim || SLAB; if (d > .1) { if (q.round) { const l = rails(U, F, q), r = l.flatMap(f => [f.x, f.z]).concat(l.at(-1).x + l.at(-1).tx * l.at(-1).L, l.at(-1).z + l.at(-1).tz * l.at(-1).L); k.look(1, U.age); k.cap(r, q.y0, G); k.cap(r, q.y0 - .12, mix(G, DARK, .2)); for (const f of l) panel(k, f, 0, f.L, q.y0 - .12, q.y0, 0, G); } else { k.look(1, U.age); slab(k, F, q.a, q.b, q.y0 - .12, q.y0, 0, d, G); } } if (q.solid || q.m !== undefined && q.m !== 9) for (const f of rails(U, F, q)) { skin(k, U, q.m ?? 0); face(k, U, f, 0, f.L, q.y0, q.y1, 0, c); face(k, U, turnBack(moved(f, -.09)), 0, f.L, q.y0, q.y1, 0, c); k.look(1, U.age); strip(k, f, 0, f.L, q.y1, 0, q.y1 + 1e-3, -.09, mix(c, WHITE, .2), PLAIN); } }
+      if (q.kind === 'band') {
+        const e = Math.min((q.p ?? 12) / 100, Math.max(.05, F.clear));
+        if (q.round && q.b - q.a < 1.2) {
+          const p = P(F, (q.a + q.b) / 2, 0, e / 2);
+          k.look(q.m ?? 0, U.age, 3, 3, 0);
+          k.cyl(p[0], p[2], fl ? q.y0 : q.y0 - .4, q.y1, (q.b - q.a) / 2, (q.b - q.a) / 2, c, 10);
+        } else {
+          // Carry foundation bands down the slope unless that would cover a lower window.
+          const extend = !fl && q.y0 < s.Y + .05 && !s.all.some(p => p.cut && p.y1 < q.y0 && p.a < q.b && p.b > q.a);
+          boxed(k, U, F, q.a, q.b, extend ? foot : q.y0, q.y1, e, q.m ?? m, c);
+        }
+      }
+      else if (q.kind === 'balc') balcony(k, U, F, q, c);
       else if (q.kind === 'dormer') { q.c[0] ??= U.roof; dormer(k, U, F, q); } else if (q.kind === 'bay') solid(k, U, F, q, col);
       else { const d = Math.min((q.d || 50) / 100, q.y0 - F.g > 4.2 ? 9 : F.clear); if (d > .12) hood(k, F, { ...q, at: 0, d: d * 100 }, c); }
     }
@@ -267,6 +318,14 @@ function extrasUp(k, U) {
   }
 }
 function rail(k, U, G, q, c, h) {
+  const base = parapetHeight(q);
+  if (base) {
+    const foot = q.y0 + base;
+    k.look(1, U.age);
+    each(foot, q.y1, .13, (_, y) => slab(k, G, -.006, G.L + .006, y - .036, y, -.062, -.018, c));
+    each(0, G.L, 1.3, u => slab(k, G, u, u + .038, foot, q.y1, -.085, -.045, c));
+    return;
+  }
   const r = { a: 0, b: G.L, y0: q.y0, y1: q.y1 }, H = q.y1 - q.y0; k.look(1, .4); if (q.bare) return; if (q.m === 9) { panel(k, G, 0, G.L, q.y0 + .06, q.y1 - .05, 0, hex('#8fa3a3'), GLASS); slab(k, G, 0, G.L, q.y1 - .05, q.y1, -.03, .02, c); }
   else if (q.solid || q.m !== undefined) return; else if (q.block) vents(k, G, r, 0, c); else if (q.turned || q.slat) balusters(k, G, { ...r, slat: q.slat }, 0, c);
   else if (q.level) each(q.y0 + .12, q.y1, .13, y => slab(k, G, 0, G.L, y, y + .025, -.012, .012, c)); else if (q.mesh) { for (const y of [q.y0 + .05, q.y1 - .04]) slab(k, G, 0, G.L, y, y + .04, -.02, .02, c); panel(k, G, 0, G.L, q.y0 + .05, q.y1, 0, mix(c, SLAB, .4), PLAIN); }
@@ -276,7 +335,13 @@ function rail(k, U, G, q, c, h) {
 function small(k, U, F, q, i, s) {
   if (q.at > .12 && q.y0 - 1.3 - F.g < 4.2) q = { ...q, at: Math.min(q.at, Math.max(.03, free(F, q.a, q.b) - .05)) };   // what stands on a balcony follows its edge
   const { a, b, y0, y1, kind } = q, c = q.c[0] || U.trim || WHITE, r = j => hash(U.seed + i, 700 + j), low = y0 - F.g < 4.8, room = low ? F.clear : 9;
-  if (kind === 'balc') { for (const G of rails(U, F, q)) rail(k, U, G, q, c, s.Y + s.h); return; }
+  if (kind === 'band' && q.ribbed && q.p >= 8) {
+    const n = Math.min(q.p / 100, Math.max(.05, F.clear)), tint = mix(c, WHITE, .34);
+    k.look(1, U.age);
+    each(y0, y1, .13, y => slab(k, F, a, b, y, y + .055, n, n + .038, tint));
+    return;
+  }
+  if (kind === 'balc') { for (const G of rails(F, q, reachOf(U, F, q))) rail(k, U, G, q, c, s.Y + s.h); return; }
   if (kind === 'iron' || kind === 'bal') { if (q.box || q.belly) { const d = Math.min(q.d || 22, room * 100); if (d > 4) grille(k, F, { ...q, box: true, d, ring: q.ring || q.scroll, dia: q.dia || q.lattice }, 0, c); } else if (!q.merged) q.slat || q.turned || kind === 'bal' && !q.iron ? balusters(k, F, q, q.at, c) : grille(k, F, { ...q, ring: q.ring || q.scroll, dia: q.dia || q.lattice }, q.inside ? -q.inside.deep : q.at - .03, c); return; }
   if (kind === 'sign') { const e = Math.min(q.p ? q.p / 100 : Math.max(.07, ...s.all.filter(o => o.kind === 'band' && o.p >= 8 && o.p < 35 && o.a > q.a && o.b < q.b && o.y0 < q.y1 && o.y1 > q.y0).map(o => o.p / 100 + .03)), room); if (e < .03 || q.plain) return; k.look(1, .7); slab(k, F, a, b, y0, y1, Math.max(0, e - .08), e, mix(c, DARK, .4)); q.y1 - q.y0 > .1 && art(k, U, F, q, a, b, y0, y1, e + .004, c); return; }
   if (kind === 'blade') { const w = Math.min(b - a, room - .1), G = f => turned(F, a + f * .03, f > 0 ? .1 : .1, f); if (w < .2) return; k.look(1, .7); slab(k, F, a - .03, a + .03, y0, y1, .08, .1 + w, mix(c, DARK, .4)); for (const f of [1, -1]) { const E = turned(F, a + f * .034, f > 0 ? .1 + w : .1, f); art(k, U, E, q, 0, w, y0, y1, 0, c); } return; }

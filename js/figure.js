@@ -230,15 +230,15 @@ function patches() {
       void main(){ float d=dot(q,q), k=(1.-foot(F.xy,H.z))*(1.-foot(F.zw,H.w))*(1.-.30*exp(-d*7.)*smoothstep(.62,.4,d)); gl_FragColor=vec4(0.,0.,0.,(1.-k)*S); }` });
   const q = new THREE.Mesh(g, m); q.frustumCulled = false; return q;
 }
-export function buildFigures() {
-  face = painted(); fold = folds(); body_ = new THREE.DataTexture(rows, COLS, MAX, THREE.RGBAFormat, THREE.FloatType); body_.needsUpdate = true;
-  meshes = LEVEL.map((_, lv) => {
-    const M = { data: [], index: [] }; let size = 0; for (const [i, v] of LOOKS.entries()) { body(M, v, lv); if (!i) { size = M.data.length / 12; M.fixed = M.index; M.index = null; } } if (M.data.length !== size * 12 * LOOKS.length) throw new Error('outfits differ in points');
+export async function buildFigures(rest) {
+  face = painted(); if (rest) await rest(); fold = folds(); body_ = new THREE.DataTexture(rows, COLS, MAX, THREE.RGBAFormat, THREE.FloatType); body_.needsUpdate = true;
+  meshes = []; for (const lv of LEVEL.keys()) {
+    const M = { data: [], index: [] }; let size = 0; for (const [i, v] of LOOKS.entries()) { if (rest) await rest(); body(M, v, lv); if (!i) { size = M.data.length / 12; M.fixed = M.index; M.index = null; } } if (M.data.length !== size * 12 * LOOKS.length) throw new Error('outfits differ in points');
     const W = 2048, H = Math.ceil(M.data.length / 4 / W), a = new Float32Array(W * H * 4); a.set(M.data); const shp = new THREE.DataTexture(a, W, H, THREE.RGBAFormat, THREE.FloatType); shp.needsUpdate = true;
     const g = new THREE.InstancedBufferGeometry(), id = new Float32Array(size * 3); for (let i = 0; i < size; i++) id[i * 3] = i; const nr = new THREE.BufferAttribute(id, 3); g.setAttribute('position', nr); g.setAttribute('normal', nr);   // three.js shades flat when a mesh has no normals
     g.setIndex(M.fixed); const who = new THREE.InstancedBufferAttribute(new Float32Array(MAX), 1); who.setUsage(THREE.DynamicDrawUsage); g.setAttribute('who', who); g.instanceCount = 0;
-    const [m, d] = material(size, shp), q = new THREE.Mesh(g, m); q.customDepthMaterial = d; q.frustumCulled = false; q.castShadow = q.receiveShadow = false; return q;
-  });
+    const [m, d] = material(size, shp), q = new THREE.Mesh(g, m); q.customDepthMaterial = d; q.frustumCulled = false; q.castShadow = q.receiveShadow = false; meshes.push(q);
+  }
   meshes[0].receiveShadow = meshes[1].receiveShadow = true; const mid = meshes[1]; mid.castShadow = true;                        // the middle figures cast the shadows of the near ones too
   mid.onBeforeShadow = () => { mid.geometry.instanceCount = mid.cast; }; mid.onAfterShadow = () => { mid.geometry.instanceCount = mid.shown; }; mid.cast = mid.shown = 0;
   meshes.push(patches()); return meshes;

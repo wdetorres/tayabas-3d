@@ -41,7 +41,9 @@ const LAMPS = new Set([1343]);                              // steel lamps on bo
 // ---------- poles: one every 42 m on one side; js/people.js walks round the same places
 const PLACES = [[1, 1.3, .8, .42], [-1, 1.1, .42]].flatMap(([e, ...l]) => [0, 3, -3, 6, -6, 9, -9].flatMap(by => l.map(off => [e, off, by])));   // which side, how far from the edge, how far along: the first spot with nothing above it
 const poles = new Map(), pick = (a, r) => Math.floor(a + r);
-const FIXED = { [89 * 1024 + 2]: [-1, .65, 0], [292 * 1024 + 2]: [-1, .65, -2], [292 * 1024 + 3]: [1, 1.13, 8], [140 * 1024 + 1]: [1, .9, 16], [140 * 1024 + 2]: [1, 4.1, -3], [140 * 1024 + 3]: [1, 2.3, -15], [140 * 1024 + 4]: [1, .4, -20], [140 * 1024 + 5]: [-1, 1, 1], [996 * 1024 + 1]: [-1, 1.3, -3.95], [62 * 1024 + 2]: [-1, .42, 19], [272 * 1024 + 1]: [1, .3, -6.3], [1600 * 1024 + 1]: [-1, .42, -14.1], [55 * 1024 + 1]: [1, .4, 16], [1299 * 1024 + 1]: [-1, 3, -17], [1299 * 1024 + 2]: [-1, 3, -11.5], [1299 * 1024 + 3]: [-1, 3, 20], [1299 * 1024 + 4]: [1, 5.5, -15], [1299 * 1024 + 5]: [-1, 5, 20], [1299 * 1024 + 6]: [-1, 5, 20] };                      // poles that stand elsewhere in street view (2024): which side, how far from the edge, metres along (less than half a step)
+const FIXED = {
+  [112 * 1024 + 4]: [1, 1.3, 4.1],  // Trese: beside the downhill garden, clear of the balconies
+  [89 * 1024 + 2]: [-1, .65, 0], [292 * 1024 + 2]: [-1, .65, -2], [292 * 1024 + 3]: [1, 1.13, 8], [140 * 1024 + 1]: [1, .9, 16], [140 * 1024 + 2]: [1, 4.1, -3], [140 * 1024 + 3]: [1, 2.3, -15], [140 * 1024 + 4]: [1, .4, -20], [140 * 1024 + 5]: [-1, 1, 1], [996 * 1024 + 1]: [-1, 1.3, -3.95], [62 * 1024 + 2]: [-1, .42, 19], [272 * 1024 + 1]: [1, .3, -6.3], [1600 * 1024 + 1]: [-1, .42, -14.1], [55 * 1024 + 1]: [1, .4, 16], [1299 * 1024 + 1]: [-1, 3, -17], [1299 * 1024 + 2]: [-1, 3, -11.5], [1299 * 1024 + 3]: [-1, 3, 20], [1299 * 1024 + 4]: [1, 5.5, -15], [1299 * 1024 + 5]: [-1, 5, 20], [1299 * 1024 + 6]: [-1, 5, 20] };                      // poles that stand elsewhere in street view (2024): which side, how far from the edge, metres along (less than half a step)
 export function poleAt(o, k) {
   const key = o.id * 1024 + k; let p = poles.get(key); if (p !== undefined) return p; p = null; const s = k * STEP, r = i => hash(key, i), side = o.id & 1 ? 1 : -1;
   if (LAMPS.has(o.id)) { if (k > 0 && s < o.len - 3) { const f = spot(o, s, side, 1.2); if (riverGap(f.x, f.z) > .6) p = { ...f, y: foot(f.x, f.z, f), o, k, e: side, s, seed: key % 60000, kind: 4, h: 7.6, lampY: 7.7, dead: r(11) < .06 }; }
@@ -67,11 +69,11 @@ function span(out, p, q, n) {
   put(at(p, .1, .3, p.y + 5.7), .019, at(q, .1, .3, q.y + 5.7), .02 + .011 * n, 0, 1); put(at(p, .1, .5, top(p, .3)), .013, at(q, .1, .5, top(q, .3)), .035, 0, 1);
 }
 const clearLine = (p, q) => { for (const t of [.15, .3, .5, .7, .85]) if (wall(p.x + (q.x - p.x) * t, p.z + (q.z - p.z) * t, false).d < 0) return false; return true; };
-function around(i, j) { const all = []; for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) all.push(...polesIn(i + u, j + v).poles); return all; }
-function cablesIn(i, j) {
+function around(i, j, end) { const all = []; for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) { const known = lines.has(id(i + u, j + v)); all.push(...polesIn(i + u, j + v).poles); if (!known && performance.now() > end) return null; } return all; }      // null: one square was new and the time is up, go on in the next frame
+function cablesIn(i, j, end) {
   const c = polesIn(i, j); if (c.cables) return c; const out = []; let all;
   for (const p of c.poles) { if (p.kind > 2) continue; const n = [2, 4, 6, 9, 12][p.lv] + pick(0, [1.5, 2.5, 3, 5, 6][p.lv] * hash(p.seed, 70)), next = d => poleAt(p.o, p.k + d) || poleAt(p.o, p.k + 2 * d); const q = next(1); if (q && clearLine(p, q)) span(out, p, q, Math.min(n, [3, 5, 8, 14, 18][q.lv]));
-    if (!q || !next(-1)) { all ??= around(i, j); let best = null, m = 48; for (const o of all) if (o.o !== p.o && o.kind < 3) { const d = Math.hypot(o.x - p.x, o.z - p.z); if (d < m && d > 3 && clearLine(p, o)) { m = d; best = o; } } if (best) span(out, p, best, Math.ceil(n * .7)); } }   // at a corner the wires go over to the next street
+    if (!q || !next(-1)) { if (!(all ??= around(i, j, end))) return null; let best = null, m = 48; for (const o of all) if (o.o !== p.o && o.kind < 3) { const d = Math.hypot(o.x - p.x, o.z - p.z); if (d < m && d > 3 && clearLine(p, o)) { m = d; best = o; } } if (best) span(out, p, best, Math.ceil(n * .7)); } }   // at a corner the wires go over to the next street
   c.cables = out; return c;
 }
 
@@ -122,7 +124,12 @@ const bays = new Map(); let pumps = null;
 // long rows of motorcycles that stood there in every year: side, from metre to metre, metres from the road edge
 const ROWS = { 93: [[1, 168.2, 173.8, 1]], 135: [[-1, 273.5, 284.9, 1.1], [1, 171, 182, 1]] }, rowAt = (o, s, e, r = 0) => ROWS[o.id]?.some(q => q[0] === e && s > q[1] - r && s < q[2] + r);
 const BUYERS = { 831: [[-1, 15.4, 24.6, 25.5, 29.3, 32.4, 33.3, 35.6]], 6: [[-1, [98.5, .5], [105.4, .7], [111.2, .9], [112, 1], [116.4, 1.2]]], 807: [[1, [104.6, 1.3]]] };      // people before the stalls of Calle Budin and before the Polito stores: side, metres along the street or [metres, metres from its edge]
+// These frontages already have their own planting. Keep vendors and loose props out of the gates.
+export const clearFront = (id, e, s) =>
+  id === 112 && e === -1 && s >= 161 && s < 168 || // 150 Trese
+  id === 284 && e === 1 && s >= 48 && s < 63;     // 66 Tayabas–Sariaya
 function bayAt(o, b, e) {
+  if (clearFront(o.id, e, (b + .5) * BAY)) return null;
   const key = (o.id * 1024 + b) * 2 + (e > 0); let v = bays.get(key); if (v !== undefined) return v; v = null; const r = i => hash(key, 300 + i), s = b * BAY + BAY / 2 + (r(1) - .5) * 1.2, [x, z] = along(o, s), lv = level(x, z), share = o.id === 856 && s > 70 && s < 105 || o.id === 2690 || o.id === 996 /* the lane beside the open lots: beds and gates, nothing parked */ || KNOWN.has(o.id) && Math.min(Math.hypot(x - 28, z + 90), Math.hypot(x + 35, z - 34) * 2) < 56 || reserved(x, z) ? [] : lv > 3 && MARKET.some(m => Math.hypot(x - m[0], z - m[1]) < m[2]) ? BUSY : SHARE[lv]; let q = r(0), kind = null; for (let i = 0; i < 9; i++) if ((q -= share[i]) < 0) { kind = KIND[i]; break; }
   if (kind && paved(x, z) < 9 || kind === 'tent' && wallAt(o.id, s, e) >= 0) kind = null;      // a wall seen in the photos stays; a tent would take its place
   pumps ??= Object.keys(W.houses || {}).filter(i => W.houses[i].some(S => S.n === 'gas')).map(i => W.bld[i]).concat([[333, 284], [348, 300], [368, 312], [380, 322], [647, 562], [670, 584], [661, 594], [945, 112], [960, 122], [882, 89]].map(([x, z]) => ({ x, z }))); if (kind && pumps.some(B => Math.hypot(B.x - x, B.z - z) < 16)) kind = null;      // the way to the pumps stays free
@@ -307,6 +314,6 @@ export function updateStreet(x, z, d, budget) {
   if (panels.size > 3e4) for (const m of [panels, lots, bays, poles, levels]) m.clear();                    // plans can be made again, a long drive must not collect them
   for (const c of cells.values()) { const e = off(c.i, c.j); if (e > near + 60) { drop(c); continue; } if (c.mesh) { c.mesh.visible = e < near; c.mesh.castShadow = !Q.low && e < 32; c.near = !e; c.mesh.geometry.setDrawRange(0, e > (Q.low ? 0 : 50) ? c.t : Infinity); } }
   const n = Math.ceil(reach / C); for (let j = j0 - n; j <= j0 + n; j++) for (let i = i0 - n; i <= i0 + n; i++) { const e = off(i, j), k = id(i, j); if (e < near && !cells.get(k)?.done) todo.push([e, i, j, true]); if (e < reach && !lines.get(k)?.cables) todo.push([e + 60, i, j, false]); } todo.sort((a, b) => a[0] - b[0]); let left = todo.length;
-  for (const [, i, j, all] of todo) { if (performance.now() > end) break; const k = id(i, j); if (!all) { cablesIn(i, j); stale = true; left--; continue; } if (job && job.c.key !== k) { cells.delete(job.c.key); job = null; } if (!job) { const c = { i, j, key: k }; cells.set(k, c); job = { c, run: build(c) }; } let r; do r = job.run.next(); while (!r.done && performance.now() < end); if (r.done) { job = null; left--; } else break; }
+  for (const [, i, j, all] of todo) { if (performance.now() > end) break; const k = id(i, j); if (!all) { if (!cablesIn(i, j, end)) break; stale = true; left--; continue; } if (job && job.c.key !== k) { cells.delete(job.c.key); job = null; } if (!job) { const c = { i, j, key: k }; cells.set(k, c); job = { c, run: build(c) }; } let r; do r = job.run.next(); while (!r.done && performance.now() < end); if (r.done) { job = null; left--; } else break; }
   if (stale && !left || Math.hypot(x - seenAt[0], z - seenAt[1]) > 24) { seenAt = [x, z]; refresh(x, z, reach); } return left;
 }

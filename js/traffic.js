@@ -9,7 +9,7 @@ const PINCH = { 53: -1.55 }, SHIFT = 16;                      // Puente de Isabe
 export const agents = [], parked = new Map();                // parked: group name -> vehicles that stand still (filled by vehicles.js)
 let lanes = [], nodes, byWay, into, seed = 1, clock = 0, late = 0, at = [0, 0], reach = 380; const STEP = 1 / 20, R = () => hash(seed++, 9), use = o => o.c < 7 && !(o.c === 6 && o.len < 60) && street(o);
 
-export function initTraffic() {                              // each street is cut at its junctions into one lane per direction
+export async function initTraffic(rest) {                              // each street is cut at its junctions into one lane per direction
   const deg = new Map(), key = W.key; lanes = []; nodes = new Map(); byWay = new Map(); into = new Map();
   for (const o of W.ways) if (use(o)) for (let i = 0; i < o.p.length; i += 3) { const k = key(o.p[i], o.p[i + 1]); deg.set(k, (deg.get(k) || 0) + (i && i + 3 < o.p.length ? 2 : 1)); }
   const node = (x, z) => { const k = key(x, z); let n = nodes.get(k); if (!n) nodes.set(k, n = { x, z, out: [], deg: deg.get(k), hold: null }); return n; }, push = (m, k, v) => { const l = m.get(k); if (l) l.push(v); else m.set(k, [v]); };
@@ -24,9 +24,11 @@ export function initTraffic() {                              // each street is c
     if (deg.get(key(o.p[i], o.p[i + 1])) === 2 && i + 3 < o.p.length) continue;
     const f = Array.from(o.p.slice(from, i + 3)), back = []; for (let q = f.length - 3; q >= 0; q -= 3) back.push(f[q], f[q + 1], f[q + 2]); const A = node(f[0], f[1]), B = node(o.p[i], o.p[i + 1]); if (o.one !== -1) lane(o, f, A, B); if (o.one !== 1) lane(o, back, B, A); from = i;
   }
+  if (rest) await rest();
   for (const l of lanes) l.back = l.b.out.find(m => m.b === l.a && m.o === l.o);
   for (const l of lanes) if (PINCH[l.o.id]) { l.off = PINCH[l.o.id] * (l.a.x === l.o.p[0] && l.a.z === l.o.p[1] ? 1 : -1); for (const m of into.get(l.a)) if (m.o !== l.o) m.end = l.off; for (const m of l.b.out) if (m.o !== l.o) m.start = l.off; }
   for (const l of lanes) l.next = l.b.out.filter(m => !(m.b === l.a && m.o === l.o)).map(m => { const [a, b] = dir(l, true), [c, d] = dir(m), t = a * c + b * d; return [m, (t < -.7 ? .02 : 1 + t) * (t < .4 && wall(l.b.x, l.b.z).d < 2.6 ? .02 : 1) * [3, 3, 2.5, 2, 1.4, .8, .3][m.o.c]]; });
+  if (rest) await rest();
   for (const l of lanes) { l.room = l.next.length ? 1e9 : wall(l.b.x, l.b.z).d; for (const [s, v] of l.slow) if (v < 6) { const [x, z] = on(l, s, 0, []); l.room = Math.min(l.room, wall(x, z).d); } }   // free space where it has to turn: too little for a long vehicle, and it keeps out
 }
 const dir = (l, end) => { const p = l.p, i = end ? p.length - 6 : 0, x = p[i + 3] - p[i], z = p[i + 4] - p[i + 1], q = Math.hypot(x, z) || 1; return [x / q, z / q]; };

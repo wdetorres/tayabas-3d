@@ -39,7 +39,7 @@ export function groundTextures() {
 export const paint = { levels: [], near: [], ext: [4200, 0] };
 const RIVER = '.17,.25,.23';                                // rivers on the map
 const LIST = 1024;
-export function initPaint(renderer, res) {
+export async function initPaint(renderer, res, rest) {
   paint.ext[1] = Math.max(W.x1 - W.x0, W.z1 - W.z0) * 1.01; paint.r = renderer;
   for (let i = 0; i < 2; i++) {
     const rt = new THREE.WebGLRenderTarget(res, res, { depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, anisotropy: renderer.capabilities.getMaxAnisotropy() });
@@ -59,14 +59,16 @@ export function initPaint(renderer, res) {
       const a = v(x, z, nx, nz, 1, hw, c, s, pv); v(x, z, -nx, -nz, -1, hw, c, s, pv); s += L; v(X, Z, nx, nz, 1, hw, c, s, pv); v(X, Z, -nx, -nz, -1, hw, c, s, pv); idx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3);
     }
   };
-  for (const r of W.rivers) strip(r.p, 2, r.hw, 20 + r.kind, 1);
+  for (const r of W.rivers) strip(r.p, 2, r.hw, 20 + r.kind, 1); if (rest) await rest();
   const order = W.ways.slice().sort((a, b) => b.c - a.c);
   for (const o of order) if (o.c === PATH) strip(o.p, 3, o.hw, 8, o.paved);
   for (const o of order) if (o.c !== PATH && !o.bridge) strip(o.p, 3, o.hw + .7, 30, o.paved);                  // dusty shoulder
+  if (rest) await rest();
   for (const o of order) if (o.c !== PATH) strip(o.p, 3, o.hw, o.c + (o.bridge ? 40 : 0), o.paved);
   for (const b of W.barangays) for (const r of b.rings) for (let i = 0; i + 3 < r.length; i += 2) {              // the city's own border is the stronger line: nothing of the city lies on its other side
     const [x, z, X, Z] = r.slice(i, i + 4), L = Math.hypot(X - x, Z - z) || 1, a = (Z - z) / L * 45, e = (x - X) / L * 45, mx = (x + X) / 2, mz = (z + Z) / 2; strip([x, z, X, Z], 2, 0, barangayAt(mx + a, mz + e) && barangayAt(mx - a, mz - e) ? 50 : 51, 1);
   }
+  if (rest) await rest();
   const g = new THREE.BufferGeometry(), F = (n, a, k, whole) => g.setAttribute(n, new THREE.BufferAttribute(a, k, whole)); F('position', new Float32Array(pos), 3); F('off', new Int16Array(off), 4, true); F('dat', new Uint16Array(dat), 2); g.setIndex(idx);
   paint.mat = new THREE.ShaderMaterial({
     uniforms: { c: { value: new THREE.Vector3() }, texel: { value: 1 }, uMap: U.uMap, lvl: { value: 0 }, mask: { value: 0 } }, depthTest: false, depthWrite: false, transparent: true, premultipliedAlpha: true, side: THREE.DoubleSide,
@@ -92,17 +94,17 @@ export function initPaint(renderer, res) {
   paint.near = [32, 72].map((cells, i) => { const list = new Float32Array(LIST * (i ? 144 : 24) * 4); return { x: 1e9, z: 1e9, ext: 0, cells, list, tex: data(list, LIST, list.length / 4 / LIST, THREE.RGBAFormat, THREE.NearestFilter, THREE.FloatType) }; });
   paint.fmat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, uniforms: { uList: { value: null }, uAt: { value: new THREE.Vector3() }, uN: { value: 0 } }, vertexShader: 'out vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: FIELD });
   paint.fscene = new THREE.Scene(); const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), paint.fmat); q.frustumCulled = false; paint.fscene.add(q);
-  const a = new THREE.Mesh(aprons(), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, transparent: true, side: THREE.DoubleSide, uniforms: { uAt: paint.fmat.uniforms.uAt }, blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.OneFactor, blendEquationAlpha: THREE.MaxEquation,       // only the last number of the second picture changes
+  const a = new THREE.Mesh(await aprons(rest), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, transparent: true, side: THREE.DoubleSide, uniforms: { uAt: paint.fmat.uniforms.uAt }, blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.OneFactor, blendEquationAlpha: THREE.MaxEquation,       // only the last number of the second picture changes
     vertexShader: 'uniform vec3 uAt; out float h; void main(){ h=position.y; gl_Position=vec4((position.xz-uAt.xy)/uAt.z*2.-1.,0.,1.); }', fragmentShader: 'precision highp float; in float h; layout(location=0) out vec4 o0; layout(location=1) out vec4 o1; void main(){ o0=vec4(0.,0.,0.,-9.); o1=vec4(0.,0.,0.,h*.5); }' })); a.frustumCulled = false; a.renderOrder = 1; paint.fscene.add(a);
 }
 // the concrete between the streets of the town and the first wall, gate or garden wall; at an empty lot only a strip that frays out. W.apron: the same for the grass, as points
-function aprons() {
+async function aprons(rest) {
   const S = W.seg, pos = [], idx = []; W.apron = [];
   const reach = (x, z, nx, nz) => {
     let m = .1, w, by = 0, most = 7; for (let i = 0; i < 12 && m < most; i++) { w = wall(x + nx * m, z + nz * m, false); if (w.d < .05) break; if (W.houses?.[w.i]?.some(S => S.x?.includes('paved'))) most = 14; if (w.d < 1) by = Math.min(m, 3); m += w.d; } if (m >= most) return by;       // past the corner of a house: along its side
     const S = W.houses?.[w.i]?.[0], r = W.bld[w.i]?.rect, k = +(S?.at || 'f0').slice(1), t = r && r[4] - k * Math.PI / 2, away = r && nz * Math.cos(t) - nx * Math.sin(t) > -.6;                    // the fence is at the front of the house, not along its other sides
     const yard = most > 7 || away ? [] : (S?.y || []).map(t => t.split('|')).filter(([h, l]) => h[0] === 'f' && /wall|iron|gate|bam/.test(l)).map(([h]) => +h.slice(2)); if (yard.length) return Math.max(.4, m - Math.max(...yard)) + .2; let q = m; while (q < m + 3 && wall(x + nx * (q + 1), z + nz * (q + 1), false).d < 0) q += 1; return Math.max(.4, q) + .2; };       // under the house too: many ground floors stand back behind posts
-  for (const o of W.ways) if (o.c < PATH && !o.bridge && Math.hypot(o.p[0], o.p[1] + 60) < 1500) for (const e of [1, -1]) {
+  for (const o of W.ways) if (o.c < PATH && !o.bridge && Math.hypot(o.p[0], o.p[1] + 60) < 1500) for (const e of [1, -1]) { if (rest) await rest();
     const run = []; for (let k = o.first, end = k + o.p.length / 3 - 1; k < end; k++) {
       const L = S.len[k], nx = -(S.bz[k] - S.az[k]) / L * e, nz = (S.bx[k] - S.ax[k]) / L * e, side = paving(o, S.ax[k], S.az[k], S.s[k] + L / 2)[e > 0 ? 'right' : 'left'] & 7, n = Math.max(1, Math.round(L / 1.5));
       for (let i = 0; i <= n; i++) { const x = S.ax[k] + (S.bx[k] - S.ax[k]) * i / n + nx * o.hw, z = S.az[k] + (S.bz[k] - S.az[k]) * i / n + nz * o.hw; run.push(side && side < 6 ? [x, z, nx, nz, reach(x, z, nx, nz)] : null); }

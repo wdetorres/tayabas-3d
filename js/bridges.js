@@ -63,10 +63,10 @@ function approach(o, e) {
   for (let j = i; left > 0 && P[j + step] !== undefined; j += step) { const L = Math.hypot(P[j + step] - P[j], P[j + step + 1] - P[j + 1]), t = Math.min(1, left / (L || 1)), up = left > L ? .03 : -.05; if (L) out.push([P[j] + (P[j + step] - P[j]) * t, P[j + 2] + (P[j + step + 2] - P[j + 2]) * t + up, P[j + 1] + (P[j + step + 1] - P[j + 1]) * t]); left -= L; }
   const z = out.at(-1), y = out.at(-2), L = Math.hypot(z[0] - y[0], z[2] - y[2]); if (L > 1) out.splice(-1, 0, y.map((v, a) => v + (z[a] - v) * (1 - .8 / L) + (a === 1 ? .08 * (1 - .8 / L) : 0))); return out;
 }
-export function bridges() {
+export async function bridges(rest) {
   const span = SPANS.map(([a, b, n, c, edge, e = c]) => [...at(a, b), n, hex(c), edge, hex(e)]), grey = hex('#a9a59a'), rail = hex('#d9d7ce'), ink = hex('#2e2d2b');
   for (const o of W.ways) {
-    if (!o.bridge || o.c > 7) continue; const path = []; for (let i = 0; i < o.p.length; i += 3) path.push([o.p[i], o.p[i + 2] + .03, o.p[i + 1]]);
+    if (!o.bridge || o.c > 7) continue; if (rest) await rest(); const path = []; for (let i = 0; i < o.p.length; i += 3) path.push([o.p[i], o.p[i + 2] + .03, o.p[i + 1]]);
     const mid = path[path.length >> 1], end = path[path.length - 1], h = span.find(s => Math.hypot((path[0][0] + end[0]) / 2 - s[0], (path[0][2] + end[2]) / 2 - s[1]) < 10), w = o.hw + .45, r = river(mid[0], mid[2]); wet = r ? r.y : -999; decks.push([path, w, o.snug || o.id === 2746 ? 2.4 : .5]); for (const e of [0, 1]) { const way = approach(o, e); if (way) decks.push([way, w + (Q.low && o.snug ? 1.4 : .3), 0]); }          // the drawn ground sinks a cell or two before the deck begins: a slab along the road covers that
     if (ownFace(o) || h === span[0]) continue; begin();                      // the Alitao Bridge has its own stone and concrete too, in js/landmarks/sights-river.js
     if (h) { const w1 = o.len / (h[2] * 2.9); arches(0, path, w, Array.from({ length: h[2] }, (_, i) => [o.len * (i + 1) / (h[2] + 1), Math.min(w1, 7)]), h[3], .8); for (const e of [-1, 1]) {
