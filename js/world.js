@@ -157,7 +157,7 @@ export function* raise(D) {                                // in steps, so that 
   // the old Malagonlong bridge is closed to vehicles: its deck line, and one solid block from end to end
   const A = [2744.5, 1331.1], Z = [2765.1, 1436.6], ux = (Z[0] - A[0]) / 107.5, uz = (Z[1] - A[1]) / 107.5; W.old = [[...A, 0], [...Z, 0]];
   const bar = m => { const x = A[0] + ux * m, z = A[1] + uz * m; return [x + uz * 3.2, z - ux * 3.2, x + uz * 3.2 + ux * .5, z - ux * 3.2 + uz * .5, x - uz * 3.2 + ux * .5, z + ux * 3.2 + uz * .5, x - uz * 3.2, z + ux * 3.2]; };
-  // what stands in the basilica's patio, as boxes in the church's own axes: terrace and steps, convento terrace, bandstand, two statues, patio wall, piers of the two gates and of the way out to the street (PATIO in js/landmarks/basilica.js), then the walls of the church block (BOUNDS there); the school beside it stands where its model does; 18111 is a hut that is gone: its place takes one of the walls, as that of 22241 by the river takes the monument of the esplanade; at 21215 stand the low stalls beside the San Agustin ruin
+  // what stands in the basilica's patio, as boxes in the church's own axes: terrace and steps, convento terrace, bandstand, two statues, patio wall, piers of the two gates and of the way out to the street (PATIO in js/landmarks/basilica.js), then the walls of the church block (BOUNDS there); the school beside it stands where its model does; 18111 is a hut that is gone: its place takes one of the walls, 22241 is now the open River Walk gazebo; at 21215 stand the low stalls beside the San Agustin ruin
   const box = ([a, b, c, d]) => [[a, c], [b, c], [b, d], [a, d]].flatMap(([x, z]) => [-36.4 + x * .5878 + z * .809, -28.3 - x * .809 + z * .5878]), line = ([a, b, c, d]) => { const l = Math.hypot(c - a, d - b) / .22, u = (d - b) / l, v = (c - a) / l; return [[a + u, b - v], [c + u, d - v], [c - u, d + v], [a - u, b + v]].flatMap(([x, z]) => [-36.4 + x * .5878 + z * .809, -28.3 - x * .809 + z * .5878]); }, patio = [[-8.2, 18.4, -1, 14.9], [-46.2, -8.2, -1, 2.9], [-14, -8.2, -1, 3.4], [-13.9, -3.9, 27.4, 36.8], [.9, 4.3, 46.1, 49.5], [-22.6, -21, 47.5, 49.1], [15.4, 16, 23.7, 57.7], [-33.8, -33.2, 25.7, 57.7], [4.6, 10, 29, 33.6], [-45.9, -44.9, 17.1, 21.05], [-45.9, -44.9, 24.75, 28.7], [25.3, 26.3, 16, 19.95], [25.3, 26.3, 23.65, 27.6], [23.4, 25.9, 15.5, 17.1], [-47.2, -45.9, 31.2, 33.6], [-47, -46, 35.4, 37.2], [-15.1, -13.9, 64.3, 65.5], [-4.5, -3.3, 64.3, 65.5]].map(box)
     .concat([[-45.2, 28.8, -46.9, 64.9], [-46.9, 64.9, -14.6, 64.9], [-14.6, 64.9, -10.8, 64.9], [-8, 64.9, -3.9, 64.9], [-3.9, 64.9, 13.8, 64.6], [-46.6, .9, -46.9, 16.8], [41.4, -134.9, 2.6, -141.6], [61.2, 14.6, 63.6, -2], [63.6, -2, 67, -23.2], [67, -23.2, 70, -42], [70, -42, 72.9, -60.8], [72.9, -60.8, 75.9, -79.7]].map(line));
   // the town square (js/landmarks/sights-lmtown*.js): monument, gazebos, flagpole, statue, pool as squares [x, z, half size]; walls as [x, z, x, z]; the public hall, the ruin and the school as rings
@@ -165,9 +165,17 @@ export function* raise(D) {                                // in steps, so that 
     .concat([[147.9, 4.6, 138.7, 15.9], [136.1, 19.1, 124.4, 33.3], [188.3, 36.9, 147.9, 4.6], [167.2, 66.75, 188.3, 36.9], [124.4, 33.3, 143.5, 48.2], [148.2, 51.9, 167.2, 66.75], [124.2, 38.5, 127, 40.7], [158.3, 65.1, 155.5, 62.9], [115.3, 48.7, 106, 57.8], [156.2, 74.8, 149.7, 69.7], [152.2, 77.4, 156.2, 74.8], [46.1, -20.8, 20, -41.4], [38.3, -16, 33, -10], [33, -10, 20.5, -5.2], [20, -41.4, 1.4, -33.1], [146.6, -62.5, 143.8, -59.4], [142.4, -57.9, 129.6, -43.7], [160.4, -51.7, 158, -53.6], [156.5, -54.8, 146.6, -62.5], [158.5, -25, 172.9, -42.8], [268.7, -59.1, 262.5, -50.9], [258.1, -62.1, 259.6, -63.3], [199.4, -22.3, 197.6, -24.4]].map(([a, b, c, d]) => { const l = Math.hypot(c - a, d - b) * 5, u = (d - b) / l, v = (c - a) / l; return [a + u, b - v, c + u, d - v, c - u, d + v, a - u, b + v]; }),
       [[91.4, 73.7, 104.9, 58.7, 133, 80, 121, 96], [65.8, -20, 76.25, -11.53, 77.65, -13.23, 67.2, -21.7], [146.8, -61, 158.8, -50.5, 146.3, -32.3, 133.8, -46.9], [120.5, 45.5, 118.1, 43.7, 114.3, 47.6, 116.7, 49.5]]);
   const MALL = q => q.flatMap(([x, z]) => [296.6 + x * .5885 + z * .8085, 173.1 - x * .8085 + z * .5885]);         // walls of the mall behind its walks (js/landmarks/sights-primark.js), x along the front, z out of it
-  W.solid = W.bld.map((b, i) => [22164, 22190, 22206, 22315].includes(i) ? [] : i === 16915 ? box([24.5, 33, -41.5, 14.8]) : i === 18111 ? [-93.42, -5.64, -93.18, -5.96, -80.18, 3.44, -80.42, 3.76] : i === 22241 ? [-6.2, 152.2, -3.7, 152.2, -3.7, 154.7, -6.2, 154.7] : i === 22034 ? MALL([[0, 0], [.3, 0], [.3, -4], [34.6, -4], [34.6, -48.5], [39.3, -48.5], [39.1, -52], [0, -52]]) : i === 22265 ? [42.66, 49.06, 39.50, 52.66, 39.08, 52.29, 33.02, 59.19, 38.25, 63.78, 47.47, 53.29] : i === 21205 ? [101.47, -12.60, 89.70, 1.42, 94.83, 5.73, 106.60, -8.29] : i === 21215 ? [75.2, -9.5, 80.4, -5.3, 83.5, -9.2, 78.4, -13.4] : b.ring).concat(square, Object.entries(D.footprints).filter(([k]) => k !== 'bandstand').map(([, r]) => r.flat()), [[...bar(3).slice(0, 2), ...bar(104).slice(2, 6), ...bar(3).slice(6)]], patio);
+  W.solid = W.bld.map((b, i) => [22164, 22190, 22206, 22241, 22315].includes(i) ? [] : i === 16915 ? box([24.5, 33, -41.5, 14.8]) : i === 18111 ? [-93.42, -5.64, -93.18, -5.96, -80.18, 3.44, -80.42, 3.76] : i === 22034 ? MALL([[0, 0], [.3, 0], [.3, -4], [34.6, -4], [34.6, -48.5], [39.3, -48.5], [39.1, -52], [0, -52]]) : i === 22265 ? [42.66, 49.06, 39.50, 52.66, 39.08, 52.29, 33.02, 59.19, 38.25, 63.78, 47.47, 53.29] : i === 21205 ? [101.47, -12.60, 89.70, 1.42, 94.83, 5.73, 106.60, -8.29] : i === 21215 ? [75.2, -9.5, 80.4, -5.3, 83.5, -9.2, 78.4, -13.4] : b.ring).concat(square, Object.entries(D.footprints).filter(([k]) => k !== 'bandstand').map(([, r]) => r.flat()), [[...bar(3).slice(0, 2), ...bar(104).slice(2, 6), ...bar(3).slice(6)]], patio);
   // walls, gates, stalls and islands of js/landmarks/sights-chapels.js and js/landmarks/sights-river.js, as boxes [x0, x1, z0, z1] or outlines in the axes of each place
   const boxes = (ox, oz, yaw, list) => W.solid.push(...list.map(q => q.length > 4 ? q : [q[0], q[2], q[1], q[2], q[1], q[3], q[0], q[3]]).map(q => q.map((_, i) => { const x = q[i & ~1], z = q[i | 1]; return i & 1 ? oz - x * Math.cos(yaw) + z * Math.sin(yaw) : ox + x * Math.sin(yaw) + z * Math.cos(yaw); })));
+  // Walk straight through the gazebo. Only its columns and the railing on the river side are solid.
+  boxes(0, 0, Math.PI / 2, GAZEBO.columns.map(([x, z]) => [x - .16, x + .16, z - .16, z + .16]));
+  for (const edge of [GAZEBO.rail, RIVER_WALK_BANK]) for (let i = 1; i < edge.length; i++) {
+    const [x, z] = edge[i - 1], p = edge[i], dx = p[0] - x, dz = p[1] - z;
+    if (edge === RIVER_WALK_BANK && (i === 4 || i === 5)) continue; // the gazebo projects out over the bank
+    boxes(x, z, Math.atan2(dx, -dz), [[0, Math.hypot(dx, dz), -.09, .09]]);
+  }
+  boxes(39.6, 226, Math.PI / 2 + 2.36, [[-2.3, 2.3, -3.2, 0]]);  // white shelter opposite the vine tunnel
   boxes(-99.7, -184.7, Math.PI / 4, [[-8.7, 11.7, 8.2, 8.6], [-8.7, -8.3, -1.9, 8.4], [11.3, 11.7, -20, 8.4], [11.3, -20, 11.7, -20, 11, -36.4, 10.6, -36], [10.8, -36, 10.8, -36.4, -8, -33.6, -8, -33.2]]); boxes(508, 467.8, -Math.PI * .75, [[-17.4, -49, -16.4, -49, -18.5, 10.3, -19.5, 10.3], [-19.5, 15.7, -18.5, 15.7, -21, 106.2, -22, 106.2], [-20, -19, 10.3, 15.7], [-2.6, 2.6, 14.4, 19.6]]);
   boxes(445.2, 354.1, .6458, [[5, 38.3, 2.7, 3.72], [1.5, 37.5, -9.15, -9], ...Array.from({ length: 6 }, (_, i) => [7.4 + i * 6, 10.4 + i * 6, 6.28, 6.42]), [18.4, 21.6, 10, 13.2]]);      // East Central School: planter, green wall, notice boards and the ring of the play corner
   boxes(-592.066, 345.576, .3082, [[-2.45, -2, 3, 202], [2, 2.45, 3, 202], [-59, 196.2, -42.2, 199.2, -42.2, 199.6, -59, 196.6], [-41, 196.6, -13.2, 200.3, -13.2, 203.4, -41, 199.7], [-13, -2.15, 203.1, 204.1], [2.15, 9.2, 203.1, 204.1], [-.3, .3, 203.8, 204.2]]); boxes(-592.03, 345.43, .244, [[-26.9, -6.7, -2, -.1], [6.7, 28.1, -2, -.1], [-26.9, -25, 0, 23], [26.2, 28.1, 0, 23.6], [-27.4, -22.8, -8.6, -2.3], [-14.6, -8.4, -12.5, -5]]);
@@ -254,6 +262,16 @@ function levels() {
   const mid = new Map(); for (const r of list) for (let i = 1; i + 1 < r.y.length; i++) mid.set(key(r.p[2 * i], r.p[2 * i + 1]), r.y[i]);
   for (const r of list) { const n = r.y.length, end = mid.get(key(r.p[2 * n - 2], r.p[2 * n - 1])); if (end != null) for (let i = 0; i < n; i++) r.y[i] = Math.max(r.y[i], end); }
 }
+// River Walk at Alitao, in world metres. The landing, roof and collision model share the same plan.
+export const RIVER_WALK_BANK = [[-62.2, 106.4], [-34.8, 128.3], [-23.8, 136.6], [-14.4, 142.8], [-5.4, 146.4], [3.6, 147.8],
+  [18.6, 152.6], [30, 159], [38, 171], [44, 182.4], [48, 194], [49, 203.9]];
+const gazeboX = -1.7, gazeboZ = 152.5;
+const circle = (r, a) => [gazeboX + r * Math.cos(a), gazeboZ + r * Math.sin(a)];
+export const GAZEBO = {
+  x: gazeboX, z: gazeboZ, y: 191.54, r: 7.45,
+  columns: Array.from({ length: 8 }, (_, i) => circle(2.27, (i + .5) * Math.PI / 4)),
+  rail: Array.from({ length: 14 }, (_, i) => circle(7.24, -.86 * Math.PI + i * Math.PI / 12)),
+};
 // ---- ground height
 // smooth (quadratic) surface through the 25 m elevation grid
 export function ground(x, z) {
@@ -265,7 +283,12 @@ export function ground(x, z) {
 }
 // ground with river beds cut in and road beds levelled
 // cell: the drawn ground asks with the size of its cells, so that the trenches at the old bridges are open wide enough for them; the walls and turf of js/landmarks/sights-lmspans.js close the rest
-export function height(x, z, cell = 0) { const y = forecourt(x, z, bed(x, z, cell)); return x > 2700 && x < 2815 && z > 1333 && z < 1450 ? dumacaa(x, z, y) : x > -240 && x < -178 && z > 278 && z < 336 ? pad(x, z, y) : x > -206 && x < -61 && z > -50 && z < 66 ? alitao(x, z, y) : x > -1145 && x < -1060 && z > 1690 && z < 1775 ? isabank(x, z, gorge(x, z, y, ISAB)) : x > 3955 && x < 4020 && z > 1935 && z < 1995 ? lakawan(x, z, gorge(x, z, y, LAKA, 2.2 * smooth((.8 * (z - 1965.5) - .6 * (x - 3985.8) - 3.5) / 3))) : x > 123 && x < 189 && z > 4 && z < 67 ? terrace(x, z, y) : x > -52 && x < 26 && z > -26 && z < 48 ? yard(x, z, y) : x > -12 && x < 110 && z > 126 && z < 242 ? stones(x, z, y) : x > 315 && x < 389 && z > 160 && z < 230 ? marketFill(x, z, y) : y; }
+export function height(x, z, cell = 0) { const y = forecourt(x, z, bed(x, z, cell));
+  if (x > -12 && x < 9 && z > 142 && z < 163) {
+    const d = Math.hypot(x - GAZEBO.x, z - GAZEBO.z) - GAZEBO.r;
+    if (d < 2) return y + (GAZEBO.y - y) * smooth(1 - d / 2);
+  }
+  return x > 2700 && x < 2815 && z > 1333 && z < 1450 ? dumacaa(x, z, y) : x > -240 && x < -178 && z > 278 && z < 336 ? pad(x, z, y) : x > -206 && x < -61 && z > -50 && z < 66 ? alitao(x, z, y) : x > -1145 && x < -1060 && z > 1690 && z < 1775 ? isabank(x, z, gorge(x, z, y, ISAB)) : x > 3955 && x < 4020 && z > 1935 && z < 1995 ? lakawan(x, z, gorge(x, z, y, LAKA, 2.2 * smooth((.8 * (z - 1965.5) - .6 * (x - 3985.8) - 3.5) / 3))) : x > 123 && x < 189 && z > 4 && z < 67 ? terrace(x, z, y) : x > -52 && x < 26 && z > -26 && z < 48 ? yard(x, z, y) : x > -12 && x < 110 && z > 126 && z < 242 ? stones(x, z, y) : x > 315 && x < 389 && z > 160 && z < 230 ? marketFill(x, z, y) : y; }
 // the hall of the public market and its forecourt lie on one even slope between the lane and the side street (js/landmarks/sights-mk.js); the coarse ground would dip half a metre under them
 function marketFill(x, z, y) { const k = (x - 345.7) * -.629 + (z - 173.65) * .7774, t = (x - 345.7) * .7779 + (z - 173.65) * .6283, e = Math.min(k, 28 - k, t + 19, 54 - t); return e <= 0 ? y : y + Math.max(0, 182.57 - .032 * t - (.27 + .002 * t) * k / 28 - y) * smooth(e / 1.5); }
 // the floor of the covered court beside the city college is level (TA, TB in js/landmarks/sights-k2.js); from the street above it a ramp of concrete leads down
@@ -293,8 +316,8 @@ function lakawan(x, z, y) {
   const X = .8 * (x - 3985.8) + .6 * (z - 1965.5), Z = .8 * (z - 1965.5) - .6 * (x - 3985.8), a = Math.abs(Z); if (Z < 0 && X < 4.5 || X < -26 || X > 18) return y;
   return y - Math.max(0, y - 112.58 - table(LAKF, X)) * smooth((a - (X > 6.5 ? 5.6 : X > -7 ? 3.5 : 3.8 - .1 * X)) / .5) * smooth(((X < 0 ? 17 : 12) - a) / 5);
 }
-// by Mabini Street the river is a bed of boulders with threads of water; only one pool above the bridge is deep
-function stones(x, z, y) { const r = river(x, z); return !r || r.d > 1 ? y : Math.max(y, y + (r.y - .06 + .34 * (.5 + .5 * Math.sin(x * .9 + 2 * Math.sin(z * .4)) * Math.sin(z * .7 + x * .3)) - y) * smooth((Math.hypot((x - 55) / 8.5, (z - 189) / 10) - .8) / .3)); }
+// Keep the shallows beside the River Walk below the waterline between the exposed boulders.
+function stones(x, z, y) { const r = river(x, z); return !r || r.d > 1 ? y : Math.max(y, y + (r.y - .34 + .38 * (.5 + .5 * Math.sin(x * .9 + 2 * Math.sin(z * .4)) * Math.sin(z * .7 + x * .3)) - y) * smooth((Math.hypot((x - 55) / 8.5, (z - 189) / 10) - .8) / .3)); }
 // the basilica's garden is level too: behind its walls (js/landmarks/basilica.js) it stands up to a metre above C. M. Recto and A. dela Cruz Street
 function yard(x, z, y) { const r = (x + 36.4) * .5878 - (z + 28.3) * .809, o = (x + 36.4) * .809 + (z + 28.3) * .5878, d = Math.min(r + 43.84 + .047 * o, 64.9 - o, 15.7 - r); return d <= 0 || o < 24 || y > 199 ? y : y + (199 - y) * smooth((o - 24) / 8) * (d > 2.2 ? 1 : smooth((d - 1.7) / .5)); }
 // the Glorietta's yard lies about 0.7 m above Rizal Street, behind its balustrade and up the steps (patioRail in js/landmarks/sights-lmtown.js); at the corner of the casa it comes down to the street

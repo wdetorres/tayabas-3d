@@ -1,11 +1,11 @@
 // The river side of Tayabas: the Alitao Bridge with its weirs and the soldier's traffic island, the river esplanade, the Mallari corner and Calle Budin.
 import * as THREE from 'three';
-import { W, W as LOW, height, surface, hash, table, quay, river as water, BACKS, LANE, RUN } from '../world.js';
+import { W, W as LOW, height, surface, hash, table, GAZEBO, RIVER_WALK_BANK, quay, river as water, BACKS, LANE, RUN } from '../world.js';
 import { hex } from '../kit.js';
 import { Q } from '../light.js';
 import { gap } from '../resort-ground.js';
 import { along } from '../verge.js';
-import { LIME, BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW, LAWN, RUBBLE, COAT, opening, rim } from '../masonry.js';
+import { LIME, BLOCK, TRIM, WOOD, SHEET, DARK, PAVE, PAINT, GLOW, BOND, LAWN, RUBBLE, STONES, COAT, opening, rim } from '../masonry.js';
 import { lamps, place, soil, line, letters, limb, floor, plant, post, tuft } from './sights-chapels.js';
 import { bar as rod, leaves, lerp, shade } from './sights-lmtown.js';
 
@@ -359,58 +359,307 @@ export const alitao = () => {
   const g = new THREE.Group(), shade = f => !/^(hang|bed|wires|backs|yard|terrace|terminal|down|front|convent)$/.test(f.name); g.add(place('alitao', ALITAO, alitaoParts.filter(shade), 60, 110), place('alitaobed', ALITAO, [...alitaoParts.filter(f => !shade(f)), ...litter], 60, 110, false), place('ubli', [-372, 199, 372, 0], [archParts[0]], 45), place('baawin', [-450, 198, 528, 0], [archParts[1]], 45)); return g;
 };
 
-// ---------- Alitao River Esplanade, measured from satellite pictures (no street view reaches it): a tan walk 5.6 m wide with a winding dark red band between white lamps, a green tunnel at Mabini Street, a pale ledge with slab benches, a round place with a stone basin, two pergolas, and bare earth down to the river. Heights come from shadows.
-const ESPLANADE = [0, 190.6, 165, PI / 2], flat = P => P.map(p => p.map((v, i) => i % 2 ? v - 165 : v)), P0 = { path: hex('#8f6a56'), band: hex('#cfc4ab'), tan: hex('#a8946f'), olive: hex('#aba063'), earth: hex('#9a8a6c'), stone: hex('#c6bfae'), disc: hex('#b9ad98'), post: hex('#dcd9d0'), moss: hex('#4d4b40') };
-// the walk: its land side and its river side, [x, z, x, z] in world metres; the pale ledge above the river bed; the open ground between the two and Mabini Street
-const PROM = flat([[-67.5, 115.5, -64.2, 111.3], [-41, 139.4, -37.3, 135.1], [-19.7, 158.2, -15.9, 154.1], [-7.6, 169.5, -4, 164.8], [16.6, 193.5, 21.2, 190.2]]), LEDGE = flat([[-62.2, 106.4], [-34.8, 128.3], [-23.8, 136.6], [-14.4, 142.8], [-10.4, 149.2], [-3.1, 160.7], [8.5, 176], [20.6, 189.1], [35.5, 203.1]]);
-const GROUND = flat([[-64.2, 111.3], [-37.3, 135.1], [-15.9, 154.1], [-4, 164.8], [21.2, 190.2], [34.8, 204], [31.4, 207.8], [33, 210.5], [41, 208.5], [47, 203], [49, 194], [44.4, 181.4], [38.8, 171.1], [30.4, 158.5], [21.4, 151], [5, 147], [-8, 143.5], [-14.4, 142.8], [-23.8, 136.6], [-34.8, 128.3], [-62.2, 106.4]]);
-const TRACK = flat([[37.5, 208], [35, 191], [29, 178], [20, 160], [12, 151]]), within = (P, x, z) => { let c = false; P.forEach(([a, b], i) => { const [d, e] = P.at(i - 1); if (b > z !== e > z && x < (d - a) * (z - b) / (e - b) + a) c = !c; }); return c; }, off = (P, x, z) => Math.min(...P.slice(1).map(([c, d], i) => { const [a, b] = P[i], t = Math.max(0, Math.min(1, ((x - a) * (c - a) + (z - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2))); return Math.hypot(x - a - t * (c - a), z - b - t * (d - b)); }));
+// ---------- Tayabas River Walk (Alitao Esplanade). Plan in world metres. Ground views:
+// https://www.youtube.com/watch?v=88UFAoCIEBc (entrance 0:35, river 2:17, walk 9:42, dome 13:33)
+// https://www.youtube.com/watch?v=5_gVyZoXX7s (earlier view of the arch frames and paving).
+const ESPLANADE = [0, 190.6, 165, PI / 2];
+const RW = {
+  brick: hex('#ae6a56'), straw: hex('#ba995f'), border: hex('#e1d3b8'), base: hex('#dfe1d7'),
+  steel: hex('#889592'), dark: hex('#313335'), sill: hex('#716f60'), stone: hex('#afa693'),
+  ivory: hex('#f6f1db'), dome: hex('#888685'), glass: hex('#fff1cd'), rail: hex('#a9b4ad'),
+};
+// Paired edges of the paving from the upstream end to Mabini Street.
+const PROM = [[-67.5, 115.5, -64.2, 111.3], [-41, 139.4, -37.3, 135.1], [-19.7, 158.2, -15.9, 154.1],
+  [-7.6, 169.5, -4, 164.8], [16.6, 193.5, 21.2, 190.2], [31.5, 207.9, 35.3, 203.3], [39.1, 213.7, 42.8, 209.3]];
 // points every `step` metres along a line: fn(x, z, metres so far, direction x, z)
 const every = (P, step, fn) => { let s = 0, next = 0; for (let i = 0; i + 1 < P.length; i++) { const [a, b] = P[i], [c, d] = P[i + 1], l = Math.hypot(c - a, d - b); for (; next <= s + l; next += step) { const t = (next - s) / l; fn(a + (c - a) * t, b + (d - b) * t, next, (c - a) / l, (d - b) / l); } s += l; } };
+// A black single lantern on the walk, grey three-light standards on the river wall.
+// Keep the lights in the existing night pass and both distances in the same landmark mesh.
+function lantern(m, x, z, triple = false, y = height(x, z) + .09, angle = 0) {
+  const simple = Q.low || m.lo;
+  const c = triple ? RW.steel : RW.dark, h = triple ? 3.84 : 3.06;
+  m.in(x, y, z, angle);
+  m.box(-.23, .23, -.28, .45, -.23, .23, RW.base, TRIM, .12, 'fblrt');
+  if (!m.lo) m.box(-.28, .28, .43, .53, -.28, .28, WHITE, PAINT, .05, 'fblrt');
+  if (simple) m.box(-.065, .065, .44, h, -.065, .065, c, PAINT, .1, 'fblr');
+  else m.lathe(0, 0, 0, [[.14, .45], [.14, .6], [.09, .68], [.07, 1.05], [.055, 1.15], [.045, h]], c, PAINT, 6, .06);
+  for (const i of triple && !m.lo ? [-1, 0, 1] : [0]) {
+    const a = i * .46, b = h - (i ? .42 : 0);
+    if (i) {
+      rod(m, [0, b - .17, 0], [a, b - .17, 0], .057, c);
+      rod(m, [0, b - .61, 0], [a, b - .17, 0], .046, c);
+      rod(m, [a, b - .17, 0], [a, b, 0], .056, c);
+    }
+    const age = m.age; m.age = .85;
+    if (m.lo) {
+      m.box(a - .13, a + .13, b, b + .36, -.13, .13, RW.glass, GLOW, 0, 'fblrt');
+      lamps.push(m.world(a, b - .08, 0));
+    } else {
+      m.lathe(a, b, 0, [[.08, 0], [.16, .37]], RW.glass, GLOW, simple ? 4 : 6, 0);
+      if (!simple) m.lathe(a, b, 0, [[.045, -.07], [.11, 0], [.11, .04]], c, PAINT, 6, .08);
+      m.lathe(a, b, 0, simple ? [[.22, .35], [0, .49]] : [[.19, .34], [.19, .38], [.04, .48], [0, .55]], c, PAINT, simple ? 4 : 6, .08);
+    }
+    m.age = age;
+  }
+  m.out();
+}
+// White curb with the two nested chevrons seen on the rail panels.
+function railPanel(m, a, b, ya, yb, col = RW.rail) {
+  m.along(a, b, l => {
+    const y = x => ya + (yb - ya) * x / l;
+    bar(m, 0, l, y, -.09, .12, -.1, .1, RW.base, TRIM, .2);
+    bar(m, 0, l, y, .92, 1.02, -.065, .065, col, PAINT, .1);
+    m.box(-.06, .06, ya, ya + 1, -.06, .06, col, PAINT, .1, 'fblr');
+    if (!m.lo) for (const e of [0, 1]) for (const k of Q.low ? [0] : [0, .22]) {
+      const u = e * l + (1 - 2 * e) * k * l, v = l / 2;
+      rod(m, [u, y(u) + .12, 0], [v, y(v) + (k ? .59 : .95), 0], .085, col);
+    }
+  });
+}
+// Flat caps use world UVs. A turned profile pinches the stone grain into spokes at its centre.
+function landing(m, x, y, z, radius, n, color) {
+  const p = i => [x - radius * Math.sin(i * 2 * PI / n), y, z - radius * Math.cos(i * 2 * PI / n)];
+  for (let i = 0; i < n; i++) m.quad(p(i), p(i + 1), [x, y, z], [x, y, z], color, TRIM, .12);
+}
 const esplanadeParts = [
-  function* walk(m) {                                                        // a dark red band winds from side to side between pale lines over tan and olive paving
-    const top = (x, z) => [x, soil(m, x, z) + .1, z], C = []; m.age = .1; m.damp = .3; let s = 0;
-    PROM.slice(1).forEach((q, i) => { const p = PROM[i], l = Math.hypot(q[0] + q[2] - p[0] - p[2], q[1] + q[3] - p[1] - p[3]) / 2, n = Math.ceil(l / 1.1); for (let k = 0; k < n; k++) C.push([p.map((v, j) => v + (q[j] - v) * k / n), s + l * k / n]); s += l; }); C.push([PROM.at(-1), s]);
-    const cut = d => { const c = .5 + .42 * Math.sin(d / 26 * 2 * PI + 2), k = v => Math.max(0, Math.min(1, v)); return [0, k(c - .2), k(c - .18), k(c + .18), k(c + .2), 1]; }, P = (q, u) => top(q[0] + (q[2] - q[0]) * u, q[1] + (q[3] - q[1]) * u);
-    for (let i = 0; i + 1 < C.length; i++) { const [p, a] = C[i], [q, b] = C[i + 1], A = cut(a), B = cut(b), f = Math.max(0, 1 - a / 45), base = P0.tan.map((v, j) => v + (P0.olive[j] - v) * f); for (let k = 0; k < 5; k++) if (A[k + 1] - A[k] + B[k + 1] - B[k] > .004) { const E = [P(p, A[k]), P(q, B[k]), P(q, B[k + 1]), P(p, A[k + 1])]; m.quad(...E, (k === 2 ? P0.path : k % 2 ? P0.band : base).map(v => v * (.84 + .24 * hash(i, k))), LIME, .35 + .3 * hash(i, k + 9));
-        if (!m.lo && i % 2) { const J = (a, b) => a.map((v, j) => v + (b[j] - v) * .025 + (j === 1 ? .004 : 0)); m.quad(J(E[0], E[0]), J(E[0], E[1]), J(E[3], E[2]), J(E[3], E[3]), [66, 60, 48], LIME, .5); if (hash(i, k + 20) < .3) tuft(m, ...E[0], .1, i * 6 + k, [120, 122, 62]); } }
-      for (const [u, e] of [[0, 0], [1, 1]]) { const x = P(p, u), y = P(q, u); m.along(e ? [y[0], y[2]] : [x[0], x[2]], e ? [x[0], x[2]] : [y[0], y[2]], l => m.box(0, l, Math.min(x[1], y[1]) - .3, Math.max(x[1], y[1]) + .07, -.12, 0, P0.moss, TRIM, .7, 'ft')); } } yield;
-    for (const e of [0, 2]) every(PROM.map(p => [p[e], p[e + 1]]), 5.9, (x, z, d) => { if (d > 1) post(m, x, soil(m, x, z), z, 2.5, P0.post); });
-    // low mossy wall with wire behind the lamps on the land side, trees close behind it
-    m.age = .4; m.damp = 1; every(PROM.map(p => [p[0] - .95, p[1] + 1.05]), 2.9, (x, z, d, u, v) => { if (d > 118) return; const y = soil(m, x, z), X = x + u * 2.9, Z = z + v * 2.9; m.ground = m.o[1] + y; m.along([x, z], [X, Z], l => { m.box(0, l, y - .5, y + .7, -.16, 0, P0.moss, BLOCK, .8, 'fbt'); if (!m.lo) { m.box(-.03, .03, y + .7, y + 1.7, -.1, -.04, IRON, PAINT, .3, 'fblr'); for (const h of [1, 1.3, 1.65]) m.box(0, l, y + h, y + h + .015, -.08, -.065, IRON, PAINT, .3, 'fb'); } }); const i = Math.round(d); plant(m, x - v * (2.5 + 3 * hash(i, 1)), z + u * (2.5 + 3 * hash(i, 1)), [8, 17, 5, 15, 7, 16, 9][i % 7], .75 + .4 * hash(i, 2)); if (i % 3) plant(m, x + v * .5, z - u * .5, [18, 15, 17][i % 3], .35 + .2 * hash(i, 3)); });
+  function* gazebo(m) {
+    earth(m);
+    const { x, z, r, y, columns, rail } = GAZEBO, top = y + .085, n = m.lo ? 8 : 32;
+    m.age = .08;
+    m.flood = [[x, top + 2.9, z, 4.5], ...rail.filter((_, i) => [1, 5, 9, 12].includes(i)).map(([a, b]) => [a, top + 4, b, 5])];
+    m.lathe(x, top, z, [[r, -2], [r, -.14], [r + .06, -.14], [r + .06, 0]], RW.stone, STONES, 52, .25);
+    landing(m, x, top, z, r + .06, m.lo ? 8 : 52, RW.stone);
+    m.lathe(x, top, z, [[2.8, 0], [2.8, .06], [2.63, .06], [2.63, .115]], RW.ivory, TRIM, n, .1);
+    landing(m, x, top + .115, z, 2.63, n, RW.ivory);
+    for (const [X, Z] of columns) m.lathe(X, top, Z, [[.22, .1], [.22, .24], [.17, .29], [.15, 2.94], [.22, 3], [.22, 3.12]], RW.ivory, PAINT, 10, .06);
+    // Octagonal cornice, closed grey cupola with raised ribs and an underside.
+    m.lathe(x, top, z, [[0, 3.06], [2.57, 3.06], [2.57, 3.38], [2.72, 3.43], [2.72, 3.54], [2.3, 3.54]], RW.ivory, TRIM, 8, .1);
+    const shell = [[2.4, 3.49], [2.27, 3.96], [2.02, 4.49], [1.61, 5.01], [1.07, 5.4], [.5, 5.6], [0, 5.66]];
+    m.lathe(x, top, z, shell, RW.dome, PAINT, n, .22);
+    if (!m.lo) for (let i = 0; i < 16; i++) {
+      const pt = ([r, y]) => [x + r * Math.cos(i * PI / 8), top + y, z + r * Math.sin(i * PI / 8)];
+      for (let k = 1; k < shell.length; k++) rod(m, pt(shell[k - 1]), pt(shell[k]), .052, RW.stone);
+    }
+    m.flood = null;
+    for (let i = 1; i < rail.length; i++) railPanel(m, rail[i - 1], rail[i], top, top);
+    for (const i of [1, 5, 9, 12]) lantern(m, ...rail[i], true, top, i * PI / 12 - .86 * PI + PI / 2);
+    m.out();
   },
-  function* ground(m) {                                                      // dry grass, rubble and a dirt track: nothing here is mown
-    const G = GROUND, [hx, hz] = [19.3, 15.9], y = (x, z) => soil(m, x, z) + .06, s = m.lo ? 2 : 1.1, soft = (x, z) => .5 + .27 * Math.sin(x * .13 + 2 * Math.sin(z * .11)) + .23 * Math.sin(z * .19 - x * .09 + 1.7 * Math.sin(x * .15)); m.age = 0; m.ground = -1e9;
-    for (let x = -64, i = 0; x < 50; x += s, i++) { for (let z = -60, j = 0; z < 47; z += s, j++) { const X = x + s / 2, Z = z + s / 2; if (!within(G, X, Z)) continue; const track = off(TRACK, X, Z), bed = Math.hypot(X - hx, Z - hz), r = hash(i * 131 + j, 1), rubble = X > -10 && bed > 7.4 && track > 1.8, g = bed < 7 || track < 1.8 ? 0 : Math.max(0, soft(X, Z) * 1.3 - .8), c = [168, 148, 122].map((v, k) => (v + ([112, 110, 66][k] - v) * g) * (track < 1.8 ? 1.06 : 1));
-      m.quad([x, y(x, z + s), z + s], [x + s, y(x + s, z + s), z + s], [x + s, y(x + s, z), z], [x, y(x, z), z], c, TRIM, .25, null, [[x, z + s], [x + s, z + s], [x + s, z], [x, z]]); if (track < 1.8 || bed < 6.5) continue; if (!m.lo && r < .06 + g * 1.4) tuft(m, X, y(X, Z), Z, .12 + .2 * hash(i, j), i * 90 + j, [132, 126, 62]); if (rubble && r > .72) boulder(m, X, Z, .25 + .5 * hash(i, j + 3) ** 2, y(X, Z) - .1); } if (i % 14 === 13) yield; }
-    for (let i = 0; i < 26; i++) { const a = i / 26 * 2 * PI; if (a < 3.4 || a > 5.6) boulder(m, hx + Math.sin(a) * 7.1, hz + Math.cos(a) * 7.1, .4 + .2 * hash(i, 5), soil(m, hx + Math.sin(a) * 7.1, hz + Math.cos(a) * 7.1) - .05); }
-    for (const [x, z, k, h] of flat([[17.3, 178.6, 15, .8], [35.8, 184.2, 8, .7], [32.5, 187, 15, .9], [-67.4, 117.7, 10, 1.15], [-72.4, 103.3, 4, 1.2], [-57.3, 117.7, 15, .6], [-53.4, 120.7, 18, .7], [-49.1, 124.1, 15, .5], [-18, 144.4, 18, .6], [-13.3, 149.8, 15, .7]]).map(([x, z, k, h]) => [x, z, k, h + 165])) plant(m, x, z, k, h);
+  function* walk(m) {
+    earth(m);
+    const lights = [];
+    for (const k of [0, 2]) every(PROM.slice(0, 5).map(p => p.slice(k, k + 2)), 5.95, (x, z, d, u, v) => {
+      if (d > 1) { lantern(m, x, z); lights.push([x, height(x, z) + 3.2, z, 3.25]); }
+      if (!k && d % 12 < 6) plant(m, x - v * 1.05, z + u * 1.05, 0, .42 + .16 * hash(d, 2));
+    });
+    const paving = [RW.straw, RW.border, RW.brick, RW.border, RW.straw];
+    const row = ([x, z, X, Z], d) => {
+      const c = .5 + .405 * Math.sin(d * PI / 13 + 2);
+      return [0, c - .2, c - .177, c + .177, c + .2, 1].map(t => {
+        const f = Math.max(0, Math.min(1, t)), a = lerp(x, X, f), b = lerp(z, Z, f);
+        return [a, height(a, b) + .105, b];
+      });
+    };
+    // One continuous herringbone pattern through the curves and under the vine tunnel.
+    let d = 0, a = row(PROM[0], 0);
+    for (let i = 1; i < PROM.length; i++) {
+      const p = PROM[i - 1], q = PROM[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.ceil(l / (m.lo ? 1.9 : .82));
+      for (let j = 1; j <= n; j++) {
+        d += l / n;
+        const b = row(p.map((v, k) => lerp(v, q[k], j / n)), d);
+        if (j === 1 || j % 4 === 0) m.flood = lights.filter(([x, , z]) => Math.abs(x - b[0][0]) < 12 && Math.abs(z - b[0][2]) < 12);
+        for (let k = 0; k < 5; k++) m.quad(a[k], b[k], b[k + 1], a[k + 1], paving[k], k % 2 ? TRIM : BOND, .1);
+        for (const k of [0, 5]) {
+          const [x, y, z] = a[k], [X, Y, Z] = b[k];
+          m.along([x, z], [X, Z], L => bar(m, 0, L, t => lerp(y, Y, t / L), -.24, .016, -.075, .075, RW.border, TRIM, .15, 'fbt'));
+        }
+        a = b;
+      }
+    }
+    m.flood = null;
+    yield;
+    const back = PROM.slice(0, 6).map(([x, z]) => [x - 1.68, z + 1.82]);
+    let last;
+    every(back, 2.8, (x, z, d, u, v) => {
+      const y = height(x, z) + .08;
+      if (last) railPanel(m, last.p, [x, z], last.y, y);
+      last = { p: [x, z], y };
+      const f = 3.7 + 2 * hash(d, 1);
+      plant(m, x - v * f, z + u * f, [5, 17, 8, 15, 7, 16, 9][Math.round(d) % 7], .74 + .4 * hash(d, 2));
+      plant(m, x - v, z + u, 17, .65, .3);
+    });
+    m.out();
   },
-  function* river(m) {                                                       // grey boulders from bank to bank above and below the bridge (stones() in js/world.js), one dark pool; the street goes on over the bridge as a wide pale slab
-    const at = (x, z) => { const r = water(x, z), y = height(x, z); return r && r.d < 1.5 && y > r.y - .12 && [x, y, z, r.d]; };
-    for (let i = 0; i < 1500; i++) { const q = at(-10 + 110 * hash(i, 21), 128 + 110 * hash(i, 22)); if (q) boulder(m, q[0] - m.o[0], q[2] - m.o[2], .28 + .8 * hash(i, 23) ** 3, q[1] - m.o[1] + .05); } yield;
-    earth(m); m.age = .2; m.damp = .2; for (const e of [-1, 1]) strip(m, [2, 9, 16, 22].map(d => beside(2648, d, e * 2.9)), [2, 9, 16, 22].map(d => beside(2648, d, e * (d < 5 ? 4 : 6))), (x, z) => near(x, z) + .05, [186, 181, 168], 2);
-    strip(m, [[37, 219], [22, 221.5], [8, 222.5], [-1, 222.5]], [[39, 222.5], [22, 224.7], [8, 225.5], [-1, 225.3]], (x, z) => near(x, z) + .05, [170, 158, 134], 2); m.out();
+  function* shadeWalk(m) {
+    earth(m);
+    // The two shade shelters have deep white uprights and projecting timber beams.
+    for (const [x, z, yaw] of [[-26.7, 142.1, .73], [-10.4, 166.5, .78]]) {
+      const y = height(x, z);
+      m.in(x, y, z, yaw);
+      for (const t of [-3.1, 3.1]) {
+        m.box(t - .25, t + .25, -.48, 1, -.27, .27, RW.rail, PAINT, .14, 'fblr');
+        m.box(t - .25, t + .25, 1, 2.97, -.27, .27, RW.ivory, PAINT, .08, 'fblr');
+        m.box(t - .19, t + .19, 2.79, 3.03, -1.76, 1.76, RW.ivory, PAINT, .08, 'fblru');
+      }
+      m.box(-3.4, 3.4, 2.72, 3.06, -.24, .24, RW.ivory, PAINT, .08, 'fblru');
+      const wood = hex('#934728');
+      for (const t of [-1.35, 1.35]) m.box(-4.18, 4.18, 2.98, 3.18, t - .08, t + .08, wood, WOOD, .1, 'fblrtu');
+      if (m.lo) m.box(-4.18, 4.18, 3.17, 3.3, -1.9, 1.9, wood, WOOD, .1, 'fblrtu');
+      else for (let i = -9; i <= 9; i++) m.box(i * .44 - .08, i * .44 + .08, 3.14, 3.34, -2.05, 2.05, wood, WOOD, .12, 'fblrtu');
+      m.out();
+    }
+    yield;
+    m.along([18.9, 191.85], [33.4, 205.6], l => {
+      const g = x => soil(m, x, 0) + .1, ribs = ['#506f67', '#b88336', '#a44f37', '#618393'].map(hex);
+      const arch = (x, t, r = 2.67) => [x, g(x) + 1.94 + 1.96 * Math.sin(t), r * Math.cos(t)];
+      const n = m.lo ? 6 : 12;
+      for (let j = 0; j <= 12; j++) {
+        const x = l * j / 12, c = ribs[j % 4], w = m.lo ? .12 : .061;
+        for (const e of [-1, 1]) rod(m, [x, g(x) - .15, e * 2.67], [x, g(x) + 1.94, e * 2.67], w, c);
+        for (let i = 0; i < n; i++) rod(m, arch(x, PI * i / n), arch(x, PI * (i + 1) / n), w, c);
+      }
+      // The crown is dense, the mesh sides let the river and the light show through.
+      for (let j = 0; j < 8; j++) {
+        const a = j * l / 8, b = (j + 1) * l / 8;
+        for (let i = 0; i < n; i++) {
+          const p = i * PI / n, q = (i + 1) * PI / n;
+          const leaf = [arch(a, p), arch(a, q), arch(b, q), arch(b, p)];
+          m.quad(...leaf, LEAF[(i + j) % 5], PAINT, .36);
+          if (!m.lo) m.quad(...leaf.reverse(), hex('#38542a'), PAINT, .35);
+        }
+      }
+      if (!m.lo) {
+        for (const e of [-1, 1]) for (let j = 0; j < 7; j++) bar(m, 0, l, g, .17 + j * .28, .19 + j * .28, e * 2.67 - .01, e * 2.67 + .01, IRON);
+        for (const e of [-1, 1]) m.twice(() => vine(m, 0, l, g(l) - .12, g(0) + 2.65, e * 2.65, 1460,
+          (x, y) => .45 + .34 * Math.cos(x * 2.6) + .32 * (y - g(x)) / 2, { s: .26, out: .32, seed: 6 + e }));
+        for (let i = 0; i < 950; i++) {
+          const x = l * hash(i, 11), t = PI * hash(i, 12), [X, Y, Z] = arch(x, t), s = .09 + .18 * hash(i, 13);
+          const y = Y + .3 - (i % 3 ? 0 : .24 + hash(i, 14) * .52);
+          m.twice(() => m.quad([X - s, y, Z], [X, y - s * hash(i, 15), Z + s], [X + s, y + .04, Z], [X, y + s * hash(i, 16), Z - s], LEAF[i % LEAF.length], PAINT, .28));
+        }
+      }
+    });
+    m.out();
   },
-  function* ledge(m) {
-    m.age = .3; m.damp = 1.4; every(LEDGE, 2, (x, z, d, u, v) => { if (d > 138) return; const y = Math.max(soil(m, x, z), soil(m, x + u * 2, z + v * 2)) + .16, high = d < 58; m.ground = m.o[1] + y - 1.5; m.along([x + u * 2, z + v * 2], [x, z], l => { m.box(0, l, y - (high ? 3 : .6), y, -1.1, 0, P0.stone.map(q => q * (.86 + .16 * hash(d, 3))), TRIM, .55, 'ft'); m.box(0, l, y - .5, y, -1.1, 0, P0.stone, TRIM, .5, 'b'); }); });
-    every(LEDGE.slice(0, 4), 4.3, (x, z, d, u, v) => { if (d < 7 || d > 55) return; const X = x - v * 2.4, Z = z + u * 2.4, y = soil(m, X, Z), k = 2.3 + 1.1 * hash(d, 1); m.along([X + u * k, Z + v * k], [X, Z], l => m.box(0, l, y - .3, y + .42, -.8, 0, P0.stone, TRIM, .6, 'fblrt')); }); yield;
-    // grey-red square between walk and disc, with a pale ramp
-    const Q = flat([[-16, 154.1], [-8.3, 161], [-5.8, 158.3], [-11.6, 149]]).map(([x, z]) => [x, soil(m, x, z) + .13, z]); m.quad(...Q, hex('#8f8479'), TRIM, .4); m.along([-14.6, -11.8], [-11.2, -15], l => { const y = soil(m, -13, -13.5); m.box(0, l, y - .4, y + .24, -1.1, 0, P0.stone, TRIM, .5, 'fblrt'); });
-    // the round terrace with short balusters along its river half and a round stone basin; what stands in the basin is assumed
-    { const x = -1.7, z = -12.5, y = Math.max(soil(m, -5, -9), soil(m, x, z)) + .18, n = m.lo ? 20 : 48, R = Array.from({ length: n }, (_, i) => [Math.sin(i / n * 2 * PI), Math.cos(i / n * 2 * PI)]); m.in(x, y, z, 0); m.ground = m.o[1] - .8; m.damp = 1.5; m.age = .2; for (const [a, b] of [[0, 2.4], [2.4, 4.6], [4.6, 6.4], [6.4, 7.5]]) R.forEach((p, i) => { const q = R[(i + 1) % n]; m.quad([p[0] * b, 0, p[1] * b], [q[0] * b, 0, q[1] * b], [q[0] * a, 0, q[1] * a], [p[0] * a, 0, p[1] * a], P0.disc.map(v => v * (.86 + .16 * hash(i, b * 9 | 0)) * (b > 7 ? 1.08 : 1)), TRIM, .3 + .4 * hash(i, a * 7 | 0)); });
-      R.forEach((p, i) => { const q = R[(i + 1) % n]; m.along([p[0] * 7.5, p[1] * 7.5], [q[0] * 7.5, q[1] * 7.5], l => m.box(0, l, -3, .02, -.2, 0, P0.stone, TRIM, .8, 'f')); });
-      for (let i = 0; i < 20; i++) { const a = i / 19 * PI, X = Math.sin(a) * 6.7, Z = -Math.cos(a) * 6.7; m.in(X, 0, Z, a); m.box(-.26, .26, 0, .5, -.16, .16, P0.stone, TRIM, .5, 'fblrt'); m.out(); }
-      m.in(0, 0, -1.4, 0); m.age = .4; m.lathe(0, 0, 0, [[2.4, 0], [2.4, .5], [2.05, .52], [2, .3], [1.7, .28], [1.55, .9], [1.1, 1.3], [.5, 1.5], [0, 1.52]], hex('#8c8478'), BLOCK, m.lo ? 8 : 24, .7); for (let i = 0; i < 6; i++) if (!m.lo) m.fern(Math.sin(i) * 1.3, .9, Math.cos(i) * 1.3, .4, i); m.out(); m.out(); } yield;
-    // curved white steps at the upper end
-    { const c = [-57.3, -33.3], y = soil(m, -54.5, -37) + .1; m.age = .2; for (let k = 0; k < 3; k++) { const r = 6.4 - k * .75; for (let i = 0; i < 9; i++) { const a = -.45 + i * .23, b = a + .23, P = (q, t) => [c[0] + Math.cos(t) * q, c[1] - Math.sin(t) * q], h = y + .2 + k * .32; m.along(P(r, a), P(r, b), l => m.box(0, l, y - .5, h, -.75, 0, [214, 210, 198], TRIM, .4, 'fblrt')); } } }
+  function* gardens(m) {
+    earth(m);
+    // Terrace, lawn and side paths. The paved band and the approach meet without a dirt gap.
+    // Curved pale steps at the upper end.
+    const steps = [-57.3, 131.7], base = height(-54.5, 128);
+    for (let k = 0; k < 3; k++) {
+      const r = 6.4 - k * .75, point = t => [steps[0] + Math.cos(t) * r, steps[1] - Math.sin(t) * r];
+      for (let i = 0; i < 9; i++) m.along(point(-.45 + i * .23), point(-.45 + (i + 1) * .23),
+        l => m.box(0, l, base - .48, base + .3 + k * .32, -.75, 0, RW.base, TRIM, .32, 'fblrt'));
+    }
+    const land = [[-64.2, 111.3], [-37.3, 135.1], [-26, 145.1], [-15.9, 154.1], [-10, 159.6], [-4, 164.8],
+      [4, 172.8], [10, 179], [17, 186], [24, 192.9], [30, 198.4], [40, 207.4]];
+    const lawn = hex('#849a4b'), size = m.lo ? 2.6 : 1.55;
+    strip(m, land, RIVER_WALK_BANK, (x, z) => height(x, z) + .035, lawn, size);
+    strip(m, PROM.map(p => p.slice(0, 2)), PROM.map(p => [p[0] - 2, p[1] + 2.1]), (x, z) => height(x, z) + .04, lawn, 1.7);
+    const path = (a, b, c) => strip(m, a, b, (x, z) => height(x, z) + .078, c, 1.2);
+    path([[-16, 154.1], [-10, 149.5], [-7.9, 149]], [[-8.6, 160.8], [-5.8, 158], [-4, 157.1]], hex('#a29881'));
+    path([[3, 156], [11.5, 166.5], [21.6, 171.3], [28.2, 178], [31.7, 186.5], [39.8, 201], [41.4, 208.9]],
+      [[.5, 158.2], [8.7, 168.6], [19.6, 174.2], [25.2, 179.9], [28.6, 188.6], [36.8, 202.5], [38.2, 208]], hex('#bcb39c'));
+    path([[4.1, 173.1], [21, 157]], [[6.4, 175.4], [23, 159]], RW.stone);
+    const y = height(19.3, 180.9);
+    m.lathe(19.3, y, 180.9, [[4.7, -.3], [4.7, .16], [4.25, .16], [4.25, .32], [3.68, .32]], hex('#a46b50'), BOND, 32, .18);
+    m.lathe(19.3, y, 180.9, [[3.7, .32], [0, .32]], lawn, LAWN, 32, .1);
+    for (const [x, z, k, h] of [[19, 181, 5, .54], [16, 182, 17, .55], [21.6, 180, 18, .6], [30, 174, 0, .68],
+      [37.8, 180, 5, .87], [37, 194, 0, .67], [23, 165, 8, .45], [10, 158, 0, .62], [-12, 150, 8, .39],
+      [-22.3, 142.4, 5, .37], [-34.5, 132.5, 0, .6], [-46, 124, 0, .53], [-68, 117, 8, 1.12], [-72, 103, 4, 1.15]]) plant(m, x, z, k, h);
+    yield;
+    // Low, paired rails on the accessible approach.
+    for (const [a, b] of [[[-15.7, 154.4], [-9.8, 149.6]], [[-9, 160.3], [-5.1, 157.9]]]) {
+      m.along(a, b, l => {
+        for (const x of [0, l / 2, l]) {
+          const y = soil(m, x, 0);
+          m.box(x - .032, x + .032, y, y + .96, -.032, .032, RW.steel, PAINT, .09, 'fblrt');
+        }
+        if (!m.lo) for (const h of [.58, .96]) rod(m, [0, soil(m, 0, 0) + h, 0], [l, soil(m, l, 0) + h, 0], .055, RW.rail);
+      });
+    }
+    // Dark garden wall between the walk and lower lawn. Leave a crossing at each end.
+    const wall = [[-1, 164], [11, 176.5], [23.7, 189.4], [33.2, 198.4]];
+    every(wall, 1.12, (x, z, d, u, v) => {
+      if (d > 5.2 && d < 10) return;
+      const y = height(x, z);
+      m.along([x, z], [x + 1.12 * u, z + 1.12 * v], l => {
+        m.box(0, l, y - .18, y + .26, -.26, .26, RW.sill, STONES, .35, 'fbt');
+        m.box(.14, .96, y + .25, y + .61, -.19, .19, RW.sill, TRIM, .36, 'fblrt');
+      });
+    });
+    m.out();
   },
-  function* covers(m) {                                                      // the green tunnel at Mabini Street, and two pergolas under pink and white: seen from above only, their height comes from the shadows
-    const leaf = (P, i, n, s, cols) => { const x = hash(i, 1), t = hash(i, 2), p = P(x, t), a = hash(i, 3) * 6.3, l = s * (.7 + .7 * hash(i, 4)), u = Math.cos(a) * l, w = Math.sin(a) * l, q = cols[hash(i, 5) * cols.length | 0], N = n(t); m.quad([p[0] - u, p[1] - l * .4, p[2] - w], [p[0] + w * .4, p[1] + .05, p[2] - u * .4], [p[0] + u, p[1] + l * .3, p[2] + w], [p[0] - w * .4, p[1] + .08, p[2] + u * .4], q, PAINT, 0, [N, N, N, N]); };
-    m.age = 0; { const a = [16.9, 29.3], b = [31.4, 42.8], y0 = Math.min(soil(m, ...a), soil(m, ...b)); m.along(a, b, l => { const W = 5.7, arc = t => { const c = t * PI, k = Math.sin(c); return [2.35 * Math.min(1, k * 2.2) + .55 * k, -W / 2 + Math.cos(c) * W / 2 * Math.min(1, 1.12 - .12 * k)]; }, g = x => soil(m, x, -W / 2), n = m.lo ? 8 : 14; if (m.lo) { const p = m.world(0, 0, -W / 2), q = m.world(l, 0, -W / 2); LOW.low.push([p[0], p[2], q[0], q[2], W / 2, 2.35]); } const N = t => { const [h, z] = arc(t); return [0, .3 + .7 * Math.sin(t * PI), Math.cos(t * PI)]; }, k = m.lo ? 2 : 10;
-      const dark = hex('#33502a'); for (let j = 0; j < k; j++) { const x0 = l * j / k, x1 = l * (j + 1) / k, ya = g(x0), yb = g(x1); for (let i = 0; i < n; i++) { const [h, z] = arc(i / n), [H, Z] = arc((i + 1) / n), c = dark.map(v => v * (.85 + .3 * hash(i, j))), A = [N(i / n), N((i + 1) / n)]; m.quad([x0, ya + h, z], [x1, yb + h, z], [x1, yb + H, Z], [x0, ya + H, Z], c, TRIM, 0, [A[0], A[0], A[1], A[1]]); m.quad([x0, ya + H, Z], [x1, yb + H, Z], [x1, yb + h, z], [x0, ya + h, z], [74, 96, 48], TRIM, .2); } m.quad([x0, ya + .1, 0], [x1, yb + .1, 0], [x1, yb + .1, -W], [x0, ya + .1, -W], [138, 126, 106], TRIM, .4); }
-      if (!m.lo) { for (let i = 0; i < 2600; i++) leaf((x, t) => { const [h, z] = arc(t); return [x * l, g(x * l) + h, z]; }, i, N, .27, ['#47682f', '#5a7d38', '#3a5a2a', '#6b8a3e', '#7f9a45'].map(hex)); for (const x of [.05, l / 2, l - .05]) { let o; for (let i = 0; i <= 10; i++) { const [h, z] = arc(i / 10), p = [x, g(x) + h - .06, z * .985]; if (o) limb(m, [o, p], [.035, .035], P0.post, 5); o = p; } } } }); }
-    yield; for (const [x, z, l, w] of [[-26.7, -22.9, 9, 3.8], [-10.4, 1.5, 8.5, 4]]) { const y = soil(m, x, z); m.in(x, y, z, -.835); m.age = .1; for (const e of [-1, 0, 1]) for (const f of [-1, 1]) m.box(f * (w / 2 - .2) - .07, f * (w / 2 - .2) + .07, -.3, 2.35, e * (l / 2 - .3) - .07, e * (l / 2 - .3) + .07, P0.post, TRIM, .4, 'fblr'); for (let i = 0; !m.lo && i <= 16; i++) m.box(-w / 2, w / 2, 2.35, 2.45, (i / 16 - .5) * l - .05, (i / 16 - .5) * l + .05, P0.post, TRIM, .4, 'fblru'); for (const f of [-1, 1]) m.box(f * (w / 2 - .2) - .06, f * (w / 2 - .2) + .06, 2.2, 2.35, -l / 2, l / 2, P0.post, TRIM, .4, 'fblru'); if (m.lo) m.box(-w / 2, w / 2, 2.45, 2.7, -l / 2, l / 2, hex('#c9b0a8'), TRIM, .3, 'fblrt'); else for (let i = 0; i < 700; i++) leaf((u, t) => [(u - .5) * (w + .3), 2.45 + .35 * hash(i, 8) - (Math.abs(u - .5) > .47 ? .4 * hash(i, 9) : 0), (t - .5) * (l + .3)], i, () => [0, 1, .2], .2, ['#e6dcd6', '#d9a7b4', '#cf8ea2', '#efe9e2', '#8a9a5a', '#b98a86'].map(hex)); m.out(); }
+  function* waterfront(m) {
+    earth(m);
+    let last;
+    every(RIVER_WALK_BANK, 2.45, (x, z, d, u, v) => {
+      const y = height(x - v * 1.4, z + u * 1.4) + .14;
+      if (Math.hypot(x - GAZEBO.x, z - GAZEBO.z) < GAZEBO.r) { last = null; return; }
+      if (last) {
+        m.along(last.p, [x, z], l => {
+          const slope = t => lerp(last.y, y, t / l);
+          bar(m, 0, l, slope, -3.5, -.1, 0, 1.16, RW.sill, STONES, .5, 'fb');
+          bar(m, 0, l, slope, -.19, 0, -.1, 1.22, RW.stone, TRIM, .35, 'fbt');
+        });
+        if (d > 76 && d < 122) railPanel(m, last.p, [x, z], last.y, y);
+        else if (!m.lo) {
+          for (const h of [.48, .94]) rod(m, [last.p[0], last.y + h, last.p[1]], [x, y + h, z], .042, RW.steel);
+          rod(m, [x, y, z], [x, y + .97, z], .05, RW.steel);
+        }
+      }
+      if (Math.round(d / 2.45) % 2 === 0) lantern(m, x - v * .3, z + u * .3, true, y, Math.atan2(v, u));
+      last = { p: [x, z], y };
+      if (d > 112) plant(m, x + v * 2, z - u * 2, 17, .76);
+    });
+    yield;
+    // The rock bed still shows through the shallow water. Keep boulders off the paved lookouts.
+    for (let i = 0; i < 1350; i++) {
+      const x = -60 + 158 * hash(i, 21), z = 108 + 128 * hash(i, 22), r = water(x, z);
+      if (r && r.d < .45 && height(x, z) < r.y + .46 && Math.hypot(x - GAZEBO.x, z - GAZEBO.z) > 8)
+        boulder(m, x, z, .31 + .95 * hash(i, 23) ** 3, r.y - .11);
+    }
+    for (const [x, z] of [[-42, 109], [-30, 118], [-14, 126], [2, 128], [18, 130], [37, 135], [48, 142], [58, 151], [64, 159], [66, 174], [70, 184]]) {
+      plant(m, x, z, x % 3 ? 5 : 8, 1.12, .4);
+      for (let i = 0; i < 4; i++) plant(m, x - 5 + i * 2, z + 3.6, 17, 1.35);
+    }
+    m.out();
+  },
+  function* entrance(m) {
+    earth(m);
+    strip(m, [[31, 209], [38, 217.1], [44, 211.5], [50, 205.6]], [[27.8, 212.1], [37, 221], [46, 214], [52, 208]], (x, z) => height(x, z) + .055, RW.stone, 1.4);
+    // Gold letters on a light frame, across Mabini from the mouth of the vine tunnel.
+    const y = height(47.5, 219.1), gold = hex('#ffda84');
+    m.flood = [[44, y + 2.65, 217, 5]];
+    m.in(47.5, y, 219.1, .79 + PI / 2);
+    for (const x of [-2.66, 0, 2.66]) {
+      m.box(x - .18, x + .18, -.4, .62, -.18, .18, RW.base, TRIM, .15, 'fblrt');
+      m.box(x - .024, x + .024, .62, 2.24, -.03, .03, RW.steel, PAINT, .1, 'fblr');
+    }
+    for (const h of [.95, 1.6, 2.22]) m.box(-2.68, 2.68, h, h + .034, -.04, .04, RW.steel, PAINT, .1, 'fbtu');
+    m.twice(() => {
+      letters(m, 'RIVER-WALK', 0, .94, .065, 1.25, gold, .104, .397);
+      letters(m, 'TAYABAS', 0, 2.39, .065, .42, gold, .075, .29);
+    });
+    m.out();
+    m.flood = null;
+    plant(m, 52.4, 219.5, 0, 1.18);
+    for (let i = 0; i < 6; i++) plant(m, 46 + i * 1.35, 224 - i * 1.2, 17, 1.1);
+    lantern(m, 44.5, 221.3);
+    // Short white shelter and turquoise awning by the sign.
+    m.in(39.6, height(39.6, 226), 226, 2.36);
+    m.box(-2.3, 2.3, -.8, 2.86, -3.2, 0, RW.ivory, COAT, .35, 'fblrt');
+    m.box(-2.52, 2.52, 2.84, 3.04, -3.42, .2, RW.base, TRIM, .12, 'fblrtu');
+    m.box(1.15, 2.04, -.2, 2.15, 0, .04, RW.sill, PAINT, .3, 'f');
+    for (const x of [-1.55, -.38]) m.box(x - .48, x + .48, .93, 2.12, 0, .05, RW.dark, DARK, .05, 'f');
+    for (const x of [-6.5, -2.65]) for (const z of [-2.65, .7]) m.box(x - .04, x + .04, -.62, 2.39, z - .04, z + .04, IRON, PAINT, .2, 'fblr');
+    m.box(-6.76, -2.41, 2.27, 2.52, -2.86, .92, hex('#28aa9a'), PAINT, .11, 'fblrtu');
+    m.out();
+    for (const e of [-1, 1]) for (let i = 0; i < 3; i++) {
+      const x = 49.1 + i * 3.65 + e * 2.62, z = 210.1 - i * 3.51 + e * 2.62;
+      lantern(m, x, z, true, surface(x, z), -.77);
+    }
+    m.out();
   },
 ];
 export const esplanade = () => place('esplanade', ESPLANADE, esplanadeParts, 80, 150);
