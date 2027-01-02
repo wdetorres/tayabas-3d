@@ -79,7 +79,7 @@ Frame time is typical / worst 5 %. Times in ms, triangles in thousands, pixels i
 - **Memory.** `low` and `light` build the near version of a landmark only within 190 m and let it go beyond 420 m. Road paint is packed. Raw data is freed after building.
 - **Drawing.** `low` and `light` draw one shadow map instead of two. The shade of clouds is worked out only beyond 400 m, and nothing that faces away from the sun looks at the shadow map (the same picture, about a tenth less work for the chip).
 - **Choosing a version.** By the name of the chip, so a Windows laptop with many cores and weak graphics gets a light one.
-- **Slow frames.** The page first lowers sharpness, then the reach of shadows, plants, houses and people. A step that does not help is undone. Each step is judged after 2.5 seconds. When nothing is left to lower, `low` and `light` draw an even 30 pictures a second; they never draw more than about 60 on a 120 Hz screen. If it stays slow, the next visit starts one version lighter. It never reloads by itself.
+- **Slow frames.** The page first lowers sharpness, then the reach of shadows, plants, houses and people. A step that does not help is undone. Each step is judged after 2.5 seconds. When nothing is left to lower, `low` and `light` draw an even 30 pictures a second and try full speed again about once a minute; they never draw more than about 60 on a 120 Hz screen. If it stays slow, the next visit starts one version lighter. It never reloads by itself.
 - **A phone that closes the page** for lack of memory gets the lightest version when it comes back.
 - **Failures.** No WebGL 2, an old browser, a broken or silent connection, a lost graphics context: each ends in a short text and a button.
 

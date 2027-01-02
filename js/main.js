@@ -246,7 +246,7 @@ function adapt(ms, now, loading) {
   perf.list.push(ms); if (loading) perf.busy++; const n = perf.list.length; if (now - perf.at < (perf.avg > 24 ? 2500 : 5000) || n < 20) return; const m = Math.ceil(n * .8), avg = perf.list.sort((a, b) => a - b).slice(0, m).reduce((a, b) => a + b) / m, skip = perf.busy > n / 2 && avg < 40; perf.list = []; perf.busy = 0; perf.at = now; if (skip) return;      // the mean without the slowest fifth, so single hitches do not count; loading work is not slowness, though it never takes 40 ms by itself
   const was = perf.trial, set = k => { perf.step = k; setAO(Q.ao && k < 2); setRatio(perf.max * SHARP[k]); }; perf.shade ??= Q.reach; perf.avg = avg; perf.trial = null;
   if (was && avg > was * .92) { if (perf.eased) { ease(perf.work - 1); perf.full = was; } else { perf.cap = was; set(perf.step - 1); } }
-  else if (perf.gap > 20 && avg < 36) perf.calm = 0;
+  else if (perf.gap > 20 && avg < 36) { if (++perf.calm > 24) { perf.calm = 0; perf.gap = 10; } }      // about once a minute it tries full speed again: the phone may only have been busy
   else if (avg > Math.max(19, perf.cap * 1.25) && perf.step < SHARP.length - 1) { perf.trial = avg; perf.eased = false; perf.calm = 0; perf.wait *= 2; set(perf.step + 1); }
   else if (avg > Math.max(24, perf.full * 1.25) && perf.work < 2) { perf.trial = avg; perf.eased = true; perf.calm = 0; perf.wait *= 2; ease(perf.work + 1); }
   else if (LITE && avg > 24) perf.gap = 28;      // nothing left to take away: an even 30 a second looks calmer than 25 to 40 in turns
