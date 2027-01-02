@@ -20,6 +20,7 @@
 <meta property="og:image:alt" content="The Tayabas Basilica above the roofs of the town in 3D, with Mount Banahaw behind it">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" as="image" href="data/load-dusk.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..115,400..900&display=swap" rel="stylesheet">
@@ -348,9 +349,10 @@
 
 <!-- the opening: one screen from the first byte to the first choice -->
 <main id="welcome" class="loading">
+  <div id="shots" aria-hidden="true" style="background-image:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASoYABgAPtFWpk0oJKOiMBgIAQAaCWMAuyiAANSdSbVjx9Zmr1nHMCaG0QY4gAD+kIH4O4pNf5Rin6bv3MXYczXjlYbB8XOmmRejTI4kkHru6muH/ELkgNkxDRCXRU2t+dY7Gxqf7pmxmuconn1Az+jr5L9aqSbjbYDniRmZAk6QVPgKqbpi90NA0gsmMfSWh8Nk75UoSMUzZKb9oAA=)"><img src="data/load-dusk.webp" fetchpriority="high" alt=""></div>
   <div>
     <h1>Tayabas</h1>
-    <div id="loader"><div id="bar"><i></i></div><p id="load-text">Loading</p><button id="retry" class="go" type="button" hidden>Try again</button></div>
+    <div id="loader"><div><span id="load-place" aria-hidden="true">Poblacion</span><p id="load-text">Loading</p></div><div id="bar"><i></i></div><button id="retry" class="go" type="button" hidden>Try again</button></div>
     <div id="doors" hidden><p>Our town in 3D. Drive a tricycle, give people a ride, or just look around.</p><button id="door-street" class="go" type="button">Start exploring</button><div><button id="door-map" type="button">Map</button><button id="door-tour" type="button">Guided walk</button></div></div>
   </div>
 </main>
@@ -359,7 +361,7 @@
   // the bar while loading, first by the files that have arrived and then, from js/main.js, by their bytes. When nothing arrives for 20 seconds it says so
   const loader = id => document.getElementById(id), files = document.querySelectorAll('link[rel=modulepreload]').length; let stalled = 0, came = 0; loader('retry').onclick = () => location.reload();
   function loading(share, stage) {
-    clearTimeout(stalled); if (!loader('bar')) return; loader('retry').hidden = true; loader('load-text').textContent = (stage || 'Loading') + ' ' + Math.round(share * 100) + '%'; loader('bar').firstElementChild.style.transform = 'scaleX(' + share + ')';
+    clearTimeout(stalled); if (!loader('bar')) return; loader('retry').hidden = true; loader('load-text').textContent = Math.round(share * 100) + '%'; loader('bar').firstElementChild.style.transform = 'scaleX(' + share + ')';
     if (stage || share === 1) return;
     stalled = setTimeout(() => { for (const id of ['load-text', 'say']) loader(id).textContent = 'The connection is slow. Wait a little, or try again.'; loader('retry').hidden = false; }, 20000);
   }
@@ -367,6 +369,18 @@
   function loadFailed(text = MAPS ? 'The 3D map did not load. Check your connection.' : OLD) { clearTimeout(stalled); came = -1; for (const id of ['load-text', 'say']) loader(id).textContent = text; loader('bar').hidden = true; loader('retry').hidden = false; }
   // an old browser finds no three.js and says so only here; so does a file that breaks off half way. No newer grammar in this script, or the oldest cannot read it
   addEventListener('error', e => { if (came >= 0 && (!e.filename || e.filename.indexOf(location.origin) === 0)) loadFailed(); });
+  // pictures of the town while it is built, each fetched only when the one before it is up, so that they never hold up the map (the first one starts as a blur inside this page): file, name, and what stays in view on a wide screen
+  const SHOTS = [['dusk', 'Poblacion', 25], ['glorietta', 'Glorietta', 8], ['alitao', 'Alitao Bridge', 50], ['regidor', 'Regidor Street', 75], ['night', 'Casa Comunidad', 85]];
+  function nextShot(i) {
+    const shot = SHOTS[i % SHOTS.length], pic = new Image(); pic.alt = ''; pic.style.objectPosition = '50% ' + shot[2] + '%';
+    pic.onload = () => {
+      const all = loader('shots'); if (!all || !loader('load-place')) return;
+      all.append(pic); loader('load-place').textContent = shot[1]; while (all.children.length > 2) all.firstElementChild.remove();
+      setTimeout(() => nextShot(i + 1), 4500);
+    };
+    pic.src = 'data/load-' + shot[0] + '.webp';
+  }
+  setTimeout(() => nextShot(1 + Math.floor(Math.random() * 4)), 4500);
   loading(0); if (!MAPS) loadFailed(); else if (window.PerformanceObserver) new PerformanceObserver((l, o) => { if (came < 0) return o.disconnect(); const n = l.getEntries().filter(e => /\.js$/.test(e.name)).length; came += n; if (n) loading(.3 * Math.min(1, came / files)); }).observe({ type: 'resource', buffered: true });
 </script>
 <script type="module" src="js/main.js" onerror="loadFailed()"></script>

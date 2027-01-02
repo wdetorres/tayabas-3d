@@ -90,7 +90,7 @@ function fail(text) { failed = true; loadFailed(text); }
 
 let renderer, scene, camera, controls, mode = 'map', frame = 0, awake = 90, last = 0;
 async function start() {
-  try { renderer = makeRenderer(canvas); } catch { $('welcome').classList.add('still'); return fail('This browser cannot show the 3D map. Update it, or open this page in Chrome or Safari.'); }
+  try { renderer = makeRenderer(canvas); } catch { return fail('This browser cannot show the 3D map. Update it, or open this page in Chrome or Safari.'); }
   canvas.addEventListener('webglcontextlost', () => { lost = true; stopSound(); setTimeout(gone, 3000); });
   let missed = false;
   canvas.addEventListener('webglcontextrestored', () => {
