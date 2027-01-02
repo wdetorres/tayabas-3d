@@ -34,7 +34,7 @@ async function check(browser, entry, phone = false) {
     await page.locator('#welcome').waitFor({ state: 'detached', timeout: 60000 });
     await page.locator(({ street: '#mini-open', map: '#find-open', tour: '#card-title' })[entry]).waitFor();
     const result = await page.evaluate(async () => {
-      const { Q } = await import('/js/light.js');
+      const { Q } = await import('./js/light.js');
       return { light: !Q.smooth, gl: window.glCalls, drawn: document.querySelector('#view').width > 0 };
     });
     assert(result.gl && result.drawn);

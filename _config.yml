@@ -1,0 +1,11 @@
+# GitHub Pages publishes the public dev preview. Keep only the static site.
+exclude:
+  - AGENTS.md
+  - README.md
+  - api
+  - docs
+  - package.json
+  - package-lock.json
+  - survey
+  - tools
+  - vercel.json
