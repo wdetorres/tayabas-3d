@@ -8,7 +8,7 @@ import { hex } from './kit.js';
 import { roadGap, onMark, filled } from './nature.js';
 import { paved } from './resort-ground.js';
 import { posts } from './posts.js';
-import { lightNear, lift } from './street.js';
+import { clearFront, lightNear, lift } from './street.js';
 import { parked } from './traffic.js';
 import { people } from './people.js';
 const C = 32, FAR = 62, KIN = [], slots = [], cells = new Map(); let pose, mesh, near = [], ask = 0, few = 1;       // few: 2 on phones, half as many, with fewer sides
@@ -60,6 +60,7 @@ function plan(i, j) {
   for (let q = B.start[c]; q < B.start[c + 1]; q++) {
     const s = B.items[q], o = W.ways[S.way[s]]; if (seen.has(s) || o.bridge || o.c > 6 || NOSHED.has(o.id)) continue; seen.add(s); const L = S.len[s], dx = (S.bx[s] - S.ax[s]) / L, dz = (S.bz[s] - S.az[s]) / L;
     for (let k = Math.ceil(S.s[s] / 1.3); k * 1.3 < S.s[s] + L; k++) for (const e of [-1, 1]) {
+      if (clearFront(o.id, e, k * 1.3)) continue;
       const h = o.id * 9176 + k * 2 + (e + 1) / 2, group = hash(o.id * 31 + e, Math.floor(k / 5)); if (hash(h, 71) > (group < .42 ? .62 : .06)) continue; const t = k * 1.3 - S.s[s], x = S.ax[s] + dx * t - dz * e * (o.hw + 1.3), z = S.az[s] + dz * t + dx * e * (o.hw + 1.3); if (x < x0 || z < z0 || x >= x0 + C || z >= z0 + C) continue;
       const w = wall(x, z); if (w.d > 4 || w.d < -.5) continue; const kin = LIST[Math.floor(hash(o.id + 7 * e, Math.floor(k / 5) + 40 + (hash(h, 72) < .35 ? k : 0)) * 40) % 23 % 8], gap = kin.r + .06 + .25 * hash(h, 73), X = x - w.nx * (w.d - gap), Z = z - w.nz * (w.d - gap), g = surface(X, Z);
       if (wall(X, Z).d < kin.r || paved(X, Z) < 1 || roadGap(X, Z) < .75 + kin.r || Math.abs(surface(X + .5, Z) - g) + Math.abs(surface(X, Z + .5) - g) > .16 || onMark(X, Z, 1) || filled(X, Z, kin.r + .1) !== false || out.some(p => Math.hypot(p.x - X, p.z - Z) < p.k.r + kin.r + .03) || posts(X, Z).some(p => Math.hypot(p[0] - X, p[1] - Z) < p[2] + kin.r + .3)) continue;

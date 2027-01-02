@@ -1,0 +1,32 @@
+{
+  "18277": {
+    "src": "SV",
+    "date": "2024-06",
+    "record": "66 Tayabas–Sariaya Rd, by Ubli bridge. Slatted double gate, white and natural wood shutter, recessed parking bay, window and door, then the short sheet fence. Four groups of sliding capiz windows above turned wood ventanillas. Pots along the sill under a braced sheet awning.",
+    "floors": 2,
+    "part": {
+      "at": "f0",
+      "k": "home",
+      "in": [0.9, 1.9, 0, -1.9],
+      "out": [0.32, 0, 0, 0],
+      "h": [2.55, 3.25],
+      "m": ["boards #e8e3d7", "planks #624d3e"],
+      "t": "#594433",
+      "so": "#48372b",
+      "age": 0.31,
+      "roof": "hip #544641 20 .92 g",
+      "w": {
+        "f": [
+          "band 0 1.3 0 2.55 #7e6651 p10; open 1.3 22 0 2.32 d120 #211e1c; iron 1.3 22 0 2.32 #796650 slat braced; band 22 23 0 2.42 #72583f p11; band 23.2 26.5 1.14 1.5 #373533 plaster p14; band 23.8 25.9 1.41 1.44 #bdab83 p15; band 30 43 2.17 2.25 #231e1a; band 30 36.5 .62 2.17 #eee9de planks p8; band 36.5 43 .62 2.17 #675244 planks p8; band 29.8 43.2 .56 .62 #d4cbb9 p14; band 29.8 43.2 2.25 2.3 #887461 p13; meter 51 54 1.82 2.16 n2; open 55 75 0 2.25 d340 #b6a995; band 55 75 0 2.25 #52483e o-340; band 54 76 2.25 2.44 #d9cdb1 plaster p9; band 75 76 0 2.25 #d9cdb1 plaster p9; pane 79 89 .72 2.16 l3 r3 #786553 #58504a; leaf 92 98 0 1.85 r4 #6a5140; pane 92 98 1.86 2.17 l2 #6a5140; pipe 0 1 0 2.55 #6c4b3d; pipe 99 100 0 2.55 #614337",
+          "band 0 100 -.18 .02 #6b5440 boards p11; band 0 100 .02 .1 #402d22 p14; band 2 98 .04 .058 #b9b1a1 plaster p16; band 0 100 .84 .92 #503d2e boards p31; band 2 98 .85 .866 #b9b1a1 plaster p32; band 0 100 2.64 2.74 #4a392b p11; band 0 1 .09 2.75 #513b2d p12; band 99 100 .09 2.75 #513b2d p12; pipe 0 1 -.2 3.15 #6c4b3d; pipe 99 100 -.2 3.15 #614337; band 6 22 .1 .84 #36271f; iron 6 22 .1 .84 #77624f turned o9; band 30 49 .1 .84 #33261d; iron 30 49 .1 .84 #6b5541 turned o9; band 58 75 .1 .84 #36271f; iron 58 75 .1 .84 #6f5641 turned o9; band 82 97 .1 .84 #33261e; iron 82 97 .1 .84 #6b523d turned o9; band 1 6 .11 .84 #725842 planks p8; band 22 30 .11 .84 #705844 planks p8; band 49 58 .11 .84 #68513d planks p8; band 75 82 .11 .84 #6c5240 planks p8; band 6 17 1.27 1.32 #54412e p8; leaf 6 17 .92 1.27 l3 #775f49; shell 6 17 1.32 2.64 l3 #57412e #dbcfac; open 17 22 .92 2.64; cloth 20 22 .94 2.58 #ae9758; leaf 30 40 .92 1.27 l2 #6f5541; shell 30 40 1.27 2.64 l2 #4b392b #cfc2a7; open 40 43 .92 2.64; leaf 43 49 .92 1.27 l2 #715645; shell 43 49 1.27 2.64 l2 #4d382b #c8bda3; open 58 75 .92 2.64; cloth 58 75 2.19 2.64 #e5ded0 net; shell 82 85 .92 2.64 l1 #493529 #c6b89a; open 85 88 .92 2.64; leaf 88 97 .92 1.27 l2 #664c39; shell 88 97 1.27 2.64 l2 #4e392a #c1b495; posts 22 30 .09 2.68 n1 o6 #57412f; posts 49 58 .09 2.68 n1 o6 #57412f; posts 75 82 .09 2.68 n1 o6 #57412f; pots 5 7 1 n1 o19 pink trailing #d2ad68; pots 21 23 1 n1 o19 trailing #d2ad68; pots 30 32 1 n1 o19 pink trailing #d2ad68; pots 50 52 1 n1 o19 trailing #d2ad68; pots 58 60 1 n1 o19 trailing #d2ad68; pots 76 78 1 n1 o19 trailing #d2ad68; pots 82 84 1 n1 o19 trailing #d2ad68; pots 96 98 1 n1 o19 trailing #d2ad68"
+        ],
+        "r": [
+          "band 0 100 0 2.55 #8f8d86 block p2; louv 20 28 2.15 2.5 l1; louv 60 68 2.15 2.5 l1",
+          "pane 12 28 .8 2.1 l2 #5a3a28; pane 42 58 .8 2.1 l2 #5a3a28; wash 10 80 2.2 n5 o60"
+        ]
+      },
+      "x": ["gutter #483932", "skirt f 5.43 1.18 .32 #52443e #564234 strut n4 t10"],
+      "y": ["f .42 | plant 27 53 0 n5 spiky"]
+    }
+  }
+}
