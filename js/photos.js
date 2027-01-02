@@ -17,10 +17,27 @@ export function initPhotos(renderer, ground, layers) {
   if (Q.low) return; R = renderer; walls = makeStack(896, WALLS.length, { anisotropy: 4 }); WALL.uWall.value = walls.textures[0]; WALL.uWallN.value = walls.textures[1];
   plan = [...['asphalt', 'concrete', 'damage', 'dry', 'stone'].map(f => [f, ground, layers.indexOf(f)]), ...WALLS.map((f, i) => [f, walls, i])];
 }
-function painter(u, main) {                                  // draws one picture into both halves of one layer
+function painter(u, main, renderer = R) {                                  // draws one picture into both halves of one layer
   const mat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, uniforms: u, vertexShader: 'out vec2 q; void main(){ q=vec2(uv.x,1.-uv.y); gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: `precision highp float; in vec2 q; uniform sampler2D uA,uB; uniform float uFlat; layout(location=0) out vec4 oC; layout(location=1) out vec4 oN; void main(){ ${main} }` });
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat), scene = new THREE.Scene(), cam = new THREE.Camera(); quad.frustumCulled = false; scene.add(quad);
-  return { draw(target, layer) { const old = R.getRenderTarget(); R.setRenderTarget(target, layer); R.render(scene, cam); R.setRenderTarget(old); }, end() { mat.dispose(); quad.geometry.dispose(); } };
+  return { draw(target, layer) { const old = renderer.getRenderTarget(); renderer.setRenderTarget(target, layer); renderer.render(scene, cam); renderer.setRenderTarget(old); }, end() { mat.dispose(); quad.geometry.dispose(); } };
+}
+// Each pair of tiles holds colour, then slope and height. Reuse the photo
+// uploader so higher resolution photos can still replace individual layers.
+export function preparedGround(renderer, target, atlas, count) {
+  const u = { uA: { value: atlas }, uFlat: { value: 0 } };
+  const copy = painter(u, `
+    vec2 st=clamp(vec2(q.x,1.-q.y),vec2(.5/256.),vec2(1.-.5/256.));
+    vec2 p=(vec2(mod(uFlat,2.)*2.,floor(uFlat*.5))+st)/vec2(4.,6.);
+    vec3 n=texture(uA,p+vec2(.25,0.)).rgb;
+    oC=vec4(texture(uA,p).rgb,n.b); oN=vec4(n.rg,0.,1.);`, renderer);
+  for (let i = 0; i < count; i++) {
+    u.uFlat.value = i;
+    for (const t of target.textures) t.mipmapsAutoUpdate = i === count - 1;
+    copy.draw(target, i);
+  }
+  copy.end();
+  atlas.dispose();
 }
 export function clearPhotos() {                              // flat walls and whole asphalt: the look without photos
   if (Q.low) return; const u = { uFlat: { value: 0 } }, p = painter(u, 'oC=vec4(vec3(uFlat),0.); oN=vec4(.5,.5,0.,1.);');

@@ -2,7 +2,7 @@
 // Each one is built from the things it is made of (stones, blades, leaves), so it holds up at arm's length.
 import * as THREE from 'three';
 import { Q } from './light.js';
-import { makeStack, initPhotos, clearPhotos, loadPhotos, photos } from './photos.js';
+import { makeStack, preparedGround, initPhotos, clearPhotos, loadPhotos, photos } from './photos.js';
 
 export const LAYERS = ['asphalt', 'concrete', 'gravel', 'dry', 'lush', 'soil', 'paddy', 'forest', 'river', 'stone', 'marks', 'damage'];    // damage: broken asphalt, empty until its photo comes
 export const TILE = [2, 2.4, 2, 1.8, 2, 2.4, 2, 2, 4, 2, 16, 2.4];                                       // metres one picture covers
@@ -86,9 +86,15 @@ const BAKE = `layout(location=0) out vec4 oC; layout(location=1) out vec4 oN; in
 let arr, R;
 export function makeSurfaces(renderer) {
   R = renderer; if (Q.low) LAYERS.pop(); arr = makeStack(Q.low ? 512 : 768, LAYERS.length, { anisotropy: Q.low ? 2 : 8 }); SURF.uCol.value = arr.textures[0]; SURF.uSlope.value = arr.textures[1];
-  initPhotos(renderer, arr, LAYERS); redrawSurfaces();
+  initPhotos(renderer, arr, LAYERS); redrawSurfaces(); return arr;
 }
 export function redrawSurfaces() {
+  if (Q.prepared) {
+    preparedGround(R, arr, Q.prepared.ground, LAYERS.indexOf('marks') + 1);
+    clearPhotos();
+    if (photos.begun) loadPhotos();
+    return;
+  }
   const n = arr.width, u = { uL: { value: 0 }, T: { value: 1 }, px: { value: 1 }, uT: { value: null }, uDeep: { value: 0 }, uRaw: { value: 0 } }, old = R.getRenderTarget();
   const tmp = new THREE.WebGLRenderTarget(n, n, { type: THREE.HalfFloatType, depthBuffer: false, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true }); u.uT.value = tmp.texture;
   const mat = (vs, fs, v) => new THREE.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, ...v, vertexShader: vs, fragmentShader: fs }), VS = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }';

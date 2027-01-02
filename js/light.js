@@ -79,8 +79,8 @@ export function lit(m, edit, key = '') { m.onBeforeCompile = s => { Object.assig
 class HalfAO extends GTAOPass { setSize(w, h) { super.setSize(w >> 1, h >> 1); } }
 class HalfBloom extends UnrealBloomPass { setSize(w, h) { super.setSize(w >> 1, h >> 1); } }
 let R, S, gtao, bloom, sun, hemi, pm, env, skyMat, skyMesh, envScene, clouds;
-export function makeRenderer(canvas) {
-  const context = canvas.getContext('webgl2', { antialias: Q.low && Q.smooth, alpha: false, powerPreference: 'high-performance' }); if (!context) throw new Error('no WebGL2');
+export function makeRenderer(canvas, context = canvas.getContext('webgl2', { antialias: Q.low && Q.smooth, alpha: false, powerPreference: 'high-performance' })) {
+  if (!context) throw new Error('no WebGL2');
   R = new THREE.WebGLRenderer({ canvas, context, antialias: Q.smooth, alpha: false, outputBufferType: Q.low ? THREE.UnsignedByteType : THREE.HalfFloatType });
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.CustomToneMapping; return R;
 }
@@ -93,13 +93,20 @@ function oneShadow(s) {
 export function initLight(scene, camera) {
   S = scene; scene.fog = new THREE.FogExp2(0xffffff, 1); sun = new SunLight(0xffffff, 1); sun.castShadow = true; sun.shadow.mapSize.setScalar(Q.shadow); Object.assign(sun.shadow, { bias: -.00025, normalBias: .16, radius: 1.6 }); if (Q.low) { sun.shadow.bias = -.0001; oneShadow(sun.shadow); } scene.add(sun);
   if (Q.low) { hemi = new THREE.HemisphereLight(); scene.add(hemi); } else pm = new THREE.PMREMGenerator(R);
-  clouds = new THREE.WebGLRenderTarget(Q.sky[0], Q.sky[1], { type: THREE.HalfFloatType, depthBuffer: false, wrapS: THREE.RepeatWrapping, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
-  skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { ...AIR, uSky: { value: clouds.texture }, uEnv: { value: 0 }, uDown: v3(), uNight: AIR.uNight }, vertexShader: 'varying vec3 d; void main(){ d=position; vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position=vec4(p.xy,p.w*.999999,p.w); }',
-    fragmentShader: `varying vec3 d; uniform sampler2D uSky; uniform float uEnv,uNight; uniform vec3 uDown; ${AIRGL}
+  // Desktop uses the eight skies drawn by tools/bake_start.cjs. The left half
+  // holds the square root of cloud light, the right half the fraction of sky seen.
+  if (!Q.prepared) clouds = new THREE.WebGLRenderTarget(Q.sky[0], Q.sky[1], { type: THREE.HalfFloatType, depthBuffer: false, wrapS: THREE.RepeatWrapping, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+  skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { ...AIR, uSky: { value: Q.prepared?.sky || clouds.texture }, uBand: { value: 0 }, uEnv: { value: 0 }, uDown: v3(), uNight: AIR.uNight }, vertexShader: 'varying vec3 d; void main(){ d=position; vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position=vec4(p.xy,p.w*.999999,p.w); }',
+    fragmentShader: `varying vec3 d; uniform sampler2D uSky; uniform float uEnv,uNight,uBand; uniform vec3 uDown; ${AIRGL}
       void main(){ vec3 v=normalize(d); vec3 c=skyLight(v); float e=asin(clamp(v.y,-1.,1.))/1.5707963;
         if(uNight>0.&&v.y>0.){ vec3 g=v*230., i=floor(g); float s=fract(sin(dot(i,vec3(12.9,78.2,37.7)))*43758.5); c+=uNight*smoothstep(.9965,1.,s)*smoothstep(.45,.0,length(fract(g)-.5))*smoothstep(.05,.3,v.y)*.8; }
         float m=dot(v,uSun); if(uEnv<.5) c+=uSunCol*mix(9.*smoothstep(.99995,.99997,m),1.6*smoothstep(.99990,.99993,m),uNight);
-        if(v.y>0.){ vec4 k=texture2D(uSky,vec2(atan(v.x,-v.z)/6.2831853+.5,sqrt(e))); c=c*k.a+k.rgb; } else if(uEnv>.5) c=mix(c,uDown,smoothstep(0.,-.12,v.y)); else c*=1.-.35*smoothstep(0.,-.7,v.y);
+        if(v.y>0.){ vec2 uv=vec2(atan(v.x,-v.z)/6.2831853+.5,sqrt(e));
+          ${Q.prepared ? `uv=clamp(uv,vec2(.5/1024.,.5/256.),vec2(1.-.5/1024.,1.-.5/256.));
+          uv=vec2(uv.x*.5,(uv.y+uBand)/8.);
+          vec3 light=texture2D(uSky,uv).rgb;
+          c=c*texture2D(uSky,uv+vec2(.5,0.)).r+4.*light*light;`
+          : 'vec4 k=texture2D(uSky,uv); c=c*k.a+k.rgb;'} } else if(uEnv>.5) c=mix(c,uDown,smoothstep(0.,-.12,v.y)); else c*=1.-.35*smoothstep(0.,-.7,v.y);
         gl_FragColor=vec4(min(c,vec3(60.)),1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -143,6 +150,7 @@ function strip(i) { const w = Q.sky[0] / STRIPS, old = R.getRenderTarget(); clou
 function bakeEnv() {
   if (!pm) return; skyMat.uniforms.uEnv.value = 1; const t = pm.fromScene(envScene, 0, .1, 10, { size: 128 }); skyMat.uniforms.uEnv.value = 0; env?.dispose(); env = t; S.environment = t.texture;
 }
+export const SKY_HOURS = ['dawn', 'morning', 'noon', 'afternoon', 'golden', 'night', 'overcast', 'rain'];
 // set the hour and the weather: a name from DAYS, or any of its values
 export function day(p) {
   Object.assign(NOW, typeof p === 'string' ? { falling: 0, gain: 1, fill: 1, ...DAYS[p] } : p); const g = NOW.gloom, [, col, power, zen, hz, hzs, ex] = hour(NOW.el), night = Math.min(1, Math.max(0, -NOW.el / 8)), el = Math.max(NOW.el < -4 ? 42 : NOW.el, 2.5) * deg, az = (NOW.el < -4 ? NOW.az - 150 : NOW.az) * deg;   // after dusk the moon takes over
@@ -152,9 +160,15 @@ export function day(p) {
   sun.color.setRGB(...mix(col, [.92, .96, 1], g)); sun.intensity = lum; sun.position.copy(AIR.uSun.value); R.toneMappingExposure = ex * (1 + .15 * g) * (NOW.gain || 1);
   const bounce = [.145, .132, .085], sky = AIR.uHz.value, down = bounce.map((b, i) => b * (sun.color.toArray()[i] * lum * Math.sin(el) / Math.PI + sky.getComponent(i) * .8)); skyMat.uniforms.uDown.value.set(...down);
   if (hemi) { const s = AIR.uZen.value.clone().lerp(sky, .4).multiplyScalar(Math.PI); hemi.color.setRGB(s.x, s.y, s.z); hemi.groundColor.setRGB(...down.map(v => v * Math.PI)); hemi.intensity = .9 * (NOW.fill || 1); } S.environmentIntensity = 1 + ((NOW.fill || 1) - 1) * .3;
+  if (Q.prepared) {
+    const band = SKY_HOURS.indexOf(p);
+    if (band >= 0) skyMat.uniforms.uBand.value = band;
+    bakeEnv();
+    return;
+  }
   const u = cloudMat.uniforms; u.uCover.value = NOW.cover; u.uGloom.value = g; u.uSteps.value = Q.low ? 30 : 60; job = 0;
 }
-export const bakeSky = () => { while (job >= 0) skyStep(4); }, skyBusy = () => job >= 0 ? 1 : 0;
+export const bakeSky = () => { while (job >= 0) skyStep(4); return clouds; }, skyBusy = () => job >= 0 ? 1 : 0;
 function skyStep(n) { for (let i = 0; i < n && job >= 0; i++) { strip(job); if (++job === STRIPS) { job = -1; bakeEnv(); } } }
 // once per frame, before drawing: d = how far the map camera is, low = metres above the ground
 export function updateLight(driving, d, low, time) {
@@ -168,6 +182,10 @@ export function lampLight(list, x, z) {
   if (!on) { L[0].w = 0; return; } const near = list.map(p => [(p[0] - x) ** 2 + (p[2] - z) ** 2, p]).sort((a, b) => a[0] - b[0]), end = near.length > LAMPS ? Math.sqrt(near[LAMPS][0]) : 1e4;
   L.forEach((v, i) => { const n = near[i]; if (n) v.set(...n[1], 62 * on * Math.min(1, Math.max(0, (end - Math.sqrt(n[0])) / 14))); else v.w = 0; });
 }
-export function lostContext() { clouds.dispose(); env = null; job = 0; }                                                 // redraw what only lived on the graphics card
+export function lostContext() {
+  env = null;
+  if (Q.prepared) bakeEnv();
+  else { clouds.dispose(); job = 0; }
+}                                                 // redraw what only lived on the graphics card
 export const parts = () => ({ gtao, bloom, sun });
 export const setAO = on => { if (gtao) gtao.enabled = on; };

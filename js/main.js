@@ -55,7 +55,16 @@ function recovery() {
   return null;
 }
 let back = recovery(); if (!back) kept('back', null);
-const TIER = tier({ want, touch, gpu: want ? '' : chip(), cores: navigator.hardwareConcurrency, memory: navigator.deviceMemory, least: Math.max(kept('light') ? +kept('light') + 1 : 0, want ? 0 : slow()) }), LITE = TIER > 1, LIGHT = TIER > 2;
+// Use one context on desktop, including when choosing quality automatically.
+// Paint the step before a potentially slow call into the graphics driver.
+const desktop = !touch || /Windows/.test(navigator.userAgent);
+const direct = desktop && !back && $('doors').dataset.entry === 'door-street';
+const painted = () => new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+came = -1;
+loading(.31, 'Starting graphics');
+await painted();
+const context = desktop ? canvas.getContext('webgl2', { alpha: false, antialias: false }) : undefined;
+const TIER = tier({ want, touch, gpu: want ? '' : chip(context), cores: navigator.hardwareConcurrency, memory: navigator.deviceMemory, least: Math.max(kept('light') ? +kept('light') + 1 : 0, want ? 0 : slow()) }), LITE = TIER > 1, LIGHT = TIER > 2;
 if (LITE) Object.assign(Q, { low: true, shadow: 1536, reach: 90, sky: [1536, 384], pixels: 1.3e6 }); else if (TIER) Object.assign(Q, { ao: false, reach: 220, pixels: 2.1e6 });
 if (LIGHT) Object.assign(Q, { smooth: false, shadow: 896, reach: 60, sky: [1024, 256], pixels: 7.5e5 });
 
@@ -66,7 +75,7 @@ const FILES = ['terrain', 'roads', 'rivers', 'buildings', 'footprints', 'baranga
 // Progress by completed files, independent of compression and the size of the survey.
 let loaded = 0, failed = false, raising = false;
 function progress() {
-  if (!failed && !raising) { came = -1; loading(.3 + .3 * loaded / FILES.length); }
+  if (!failed && !raising) { came = -1; loading(.34 + .16 * loaded / (FILES.length + (desktop ? 3 : 0))); }
 }
 async function bytes(path, tries = 2) {                     // a connection that breaks off gets two more chances
   try {
@@ -91,8 +100,19 @@ const pause = () => new Promise(r => setTimeout(r)); let rested = 0; const rest 
 function fail(text) { failed = true; loadFailed(text); }
 
 let renderer, scene, camera, controls, mode = 'map', frame = 0, awake = 90, last = 0;
+async function preparedTextures() {
+  const tiles = {};
+  await Promise.all(['sky', 'stone', 'ground'].map(async name => {
+    const image = await createImageBitmap(await bytes(`tex/${name}-v1.webp`), { colorSpaceConversion: 'none' });
+    tiles[name] = Object.assign(new THREE.Texture(image), {
+      minFilter: THREE.LinearFilter, generateMipmaps: false, needsUpdate: true
+    });
+    loaded++; progress();
+  }));
+  Q.prepared = tiles;
+}
 async function start() {
-  try { renderer = makeRenderer(canvas); } catch { return fail('This browser cannot show the 3D map. Update it, or open this page in Chrome or Safari.'); }
+  try { renderer = makeRenderer(canvas, context); } catch { return fail('This browser cannot show the 3D map. Update it, or open this page in Chrome or Safari.'); }
   if (software(renderer.getContext())) {
     renderer.dispose();
     return fail('This browser is using software graphics. Try a browser with hardware acceleration.');
@@ -105,19 +125,33 @@ async function start() {
   });
   const D = {}; let picture;
   try {
+    loading(.34, 'Map files');
+    progress();
     const jobs = FILES.map(async f => {
       D[f] = PACKED.includes(f) ? await unpack(await (await bytes(`data/${f}.bin`)).arrayBuffer(), rest) : JSON.parse(await (await bytes(`data/${f}.json`)).text());
       loaded++; progress();
     });
     picture = ground2(); picture.catch(() => {});
-    // what needs no data is made while that is on its way
-    scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(45, 1, 10, 60000); await pause(); initLight(scene, camera); day('afternoon'); bakeSky(); await pause(); drawMasonry(renderer);
-    await pause(); makeSurfaces(renderer);
-    await pause(); scene.add(buildCar()); car.body.visible = false;
-    await pause(); scene.add(initVehicles());
+    if (desktop) jobs.push(preparedTextures());
     await Promise.all(jobs);
   } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
-  raising = true; const buildingCity = fraction => loading(fraction, 'Building the city');
+  raising = true;
+  const drawing = async (fraction, step) => { loading(fraction, step); await painted(); };
+  await drawing(.51, 'Sky');
+  scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(45, 1, 10, 60000);
+  initLight(scene, camera); day('afternoon'); if (!desktop) bakeSky();
+  await drawing(.54, 'Stonework');
+  drawMasonry(renderer);
+  await drawing(.56, 'Ground');
+  makeSurfaces(renderer);
+  if (desktop && LITE) {
+    Q.prepared.stone.image.close();
+    Q.prepared.ground.image.close();
+  }
+  await drawing(.58, 'Vehicles');
+  scene.add(buildCar()); car.body.visible = false;
+  await pause(); scene.add(initVehicles());
+  const buildingCity = fraction => loading(fraction, 'Building the city');
   buildingCity(.61); await pause();
   for (const _ of raise(D)) await rest(); for (const f of FILES) delete D[f]; buildingCity(.66); await pause();
   groundTextures(); await pause(); await initPaint(renderer, LIGHT ? 512 : LITE ? 1024 : 2048, rest); await pause(); initTerrain(); scene.add(terrain.group); await pause();
@@ -130,7 +164,7 @@ async function start() {
   controls.addEventListener('change', wake); controls.addEventListener('start', still);
   canvas.addEventListener('wheel', e => { if (mode === 'drive' || e === fed || e.ctrlKey) return; e.preventDefault(); e.stopImmediatePropagation(); roll = clamp(roll + e.deltaY * (e.deltaMode ? 30 : 1) * 2.6, -1500, 1500); rollAt = { clientX: e.clientX, clientY: e.clientY }; wake(); }, { capture: true, passive: false });       // a notch goes a good step nearer, spread over a few pictures
   for (const b of W.barangays) for (const r of b.rings) for (let i = 0; i < r.length; i += 2) { EDGE[0] = Math.min(EDGE[0], r[i]); EDGE[1] = Math.min(EDGE[1], r[i + 1]); EDGE[2] = Math.max(EDGE[2], r[i]); EDGE[3] = Math.max(EDGE[3], r[i + 1]); }
-  const h = OPEN(); setPose({ ...h, d: h.d * 2.4, el: h.el + 12 * deg, from: h.from + .35 }); resize(); addEventListener('resize', resize); await pause(); updatePaint(0, 0, true); await pause();
+  const h = OPEN(); setPose({ ...h, d: h.d * 2.4, el: h.el + 12 * deg, from: h.from + .35 }); resize(); addEventListener('resize', resize); await pause(); if (!direct) updatePaint(0, 0, true); await pause();
   const redraw = () => { $('lost').close(); lostContext(); resetHouseTexture(); drawMasonry(renderer); redrawNature(); redrawPeople(); if (LITE && U.uSat.value) { U.uSat.value = null; ground2(upgraded).catch(() => ground2()).then(b => { satellite(b, true); wake(); }); } const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); };
   // a light version let go of its shapes (shed), so it opens again at the same place: not twice in a minute, not while someone writes a report, and only when the site answers, or a phone without signal would end on an error page
   const comeBack = async () => { if ($('wrong').open) return setTimeout(comeBack, 3000); if (!await fetch(location.pathname, { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout?.(6000) }).then(r => r.ok, () => false)) return ask(); kept('redone', Date.now()); location.reload(); };
@@ -138,15 +172,35 @@ async function start() {
   const restored = () => { if (!LITE) return redraw(); lost = true; if (ready && !back) kept('back', JSON.stringify(checkpoint())); Date.now() - kept('redone') < 6e4 ? ask() : comeBack(); };
   canvas.addEventListener('webglcontextrestored', restored); if (missed) restored();   // phones drop the context in the background, and the street pictures with it
   try { if (!small) loading(.94); satellite(await picture, LITE); loading(.96, 'Getting ready'); } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
-  ui(); ready = true; await pause(); updateTerrain(camera.position, 0, 7); updateCity(camera.position, LIGHT ? 2200 : LITE ? 3200 : 6500, 7); await pause();       // the first houses and bridges: their shaders are then made in the background too
+  ui(); ready = true; await pause();
+  if (direct) await firstStreet();
+  else {
+    updateTerrain(camera.position, 0, 7);
+    updateCity(camera.position, LIGHT ? 2200 : LITE ? 3200 : 6500, 7);
+    await pause();
+  }
+  await drawing(.97, 'Preparing graphics');
   await Promise.race([shaders(), new Promise(r => setTimeout(r, 8000))]);
   for (const p of renderer.info.programs) { p.getUniforms(); await rest(); }       // asking the chip about all of them in the first picture would hold the page
+  if (direct) {
+    await drawing(.98, 'First street');
+    updateLight(true, 60, 3, 0);
+    renderer.render(scene, camera);
+  }
+  await drawing(.99, 'First view');
   requestAnimationFrame(async t => {
-    try { last = t; tick(t); await pause(); warm(); }
+    const entry = $('doors').dataset.entry;
+    try {
+      if (direct) $(entry).click();
+      last = t; tick(t);
+      if (direct) setTimeout(tune, 400);
+      else { await pause(); warm(); }
+    }
     catch (e) { console.error(e); return fail('Something went wrong while building the map.'); }
     if (!LITE) setTimeout(finer, 1500);
-    loading(1); $('loader').remove(); $('say').textContent = ''; canvas.tabIndex = 0;
-    const entry = $('doors').dataset.entry;
+    const times = loading(1); $('loader').remove(); $('say').textContent = ''; canvas.tabIndex = 0;
+    if (times) timing = measureStart(times);
+    if (direct) return;
     if (back) { again(); kept('back', null); back = null; }
     else if (entry && entry !== 'resume') $(entry).click();
     else { $('welcome').classList.remove('loading', 'waiting'); $('doors').hidden = false; flyTo(OPEN(), 7000, { turn: .004 }); }
@@ -205,6 +259,29 @@ function again() {
   }
 }
 
+// A direct start can skip the aerial map and its descent.
+// Prepare the nearest blocks in small batches while the loading screen is up.
+const driveReach = LIGHT ? 700 : LITE ? 1300 : 2600;
+async function firstStreet() {
+  const [x, z, , h] = DRIVE_FROM, y = ground(x, z) + 3;
+  camera.position.set(x, y, z);
+  camera.lookAt(x + Math.sin(h), y, z - Math.cos(h));
+  camera.near = .3;
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld();
+  U.uMap.value = 0;
+  updatePaint(x, z, true);
+  await painted();
+  car.body.visible = folk.group.visible = nature.near = true;
+  for (let i = 0; i < 8; i++) {
+    updateTerrain(camera.position, 0, 5);
+    updateCity(camera.position, driveReach, 5);
+    await pause();
+    updateNature(x + Math.sin(h) * 180, z - Math.cos(h) * 180, true, 5, camera);
+    updateStreet(x, z, 0, 5);
+    await painted();
+  }
+}
 // what only a drive shows is hidden on the map: have its shaders made in the background now, not all at once on the first metre
 function warm() { car.body.visible = folk.group.visible = true; renderer.render(scene, camera); car.body.visible = folk.group.visible = false; setTimeout(tune, 400); shaders(); }
 function shaders() { const t = LITE ? null : new THREE.WebGLRenderTarget(1, 1); renderer.setRenderTarget(t); const made = renderer.compileAsync(scene, camera).catch(() => {}); renderer.setRenderTarget(null); t?.dispose(); return made; }
@@ -272,6 +349,35 @@ function adapt(ms, now, loading) {
   else if (avg < 17.5 && (perf.step || perf.work) && ++perf.calm > perf.wait) { perf.calm = 0; if (perf.work) ease(perf.work - 1); else set(perf.step - 1); }
   perf.bad = avg > 40 && !perf.trial ? perf.bad + 1 : 0; if (perf.bad === 8 && !want && !LIGHT) slow(TIER + 1);
 }
+// Count completed game frames, including stalls. Avoid reporting a slow run
+// when the player paused or switched tabs during the eight-second sample.
+let timing;
+function measureStart(times) {
+  const report = $('start-report'), start = times.at(-1)[1], seconds = ms => (ms / 1000).toFixed(1) + ' s';
+  let slowest = '', longest = 0, early = 0, late = 0;
+  for (let i = 1; i < times.length; i++) {
+    const [name, at] = times[i - 1], ms = times[i][1] - at;
+    if (ms > longest) { longest = ms; slowest = name; }
+  }
+  const quality = ['Full', 'Medium', 'Low', 'Light'][TIER];
+  report.textContent = quality + ' · Loaded in ' + seconds(start - times[0][1]) + '\nSlowest step · ' + slowest + ' (' + seconds(longest) + ')';
+  report.hidden = false;
+  const cancel = () => {
+    document.removeEventListener('visibilitychange', cancel);
+    timing = null;
+  };
+  document.addEventListener('visibilitychange', cancel);
+  return () => {
+    if (halt || mode !== 'drive') return cancel();
+    const elapsed = performance.now() - start;
+    if (elapsed <= 3000) early++;
+    if (elapsed >= 5000 && elapsed <= 8000) late++;
+    if (elapsed >= 8000) {
+      report.textContent += '\n0–3 s · ' + Math.round(early / 3) + ' fps     5–8 s · ' + Math.round(late / 3) + ' fps';
+      cancel();
+    }
+  };
+}
 function tick(now) {
   requestAnimationFrame(tick); const ms = now - last, dt = Math.min(ms / 1000, .1); if (ms && ms < perf.gap) return; last = now;
   if (lost) return; // Freeze the ride as soon as the picture disappears.
@@ -291,11 +397,11 @@ function tick(now) {
   if (halt && driving && !held) stage(dt); if (held) { camera.clearViewOffset(); camera.position.set(...held.p); camera.fov = held.fov; camera.near = 1; camera.far = 32000; camera.lookAt(...held.look); camera.updateProjectionMatrix(); }
   camera.updateMatrixWorld(); updateVehicles(camera, driving && !halt ? dt : 0); const c = camera.position, low = c.y - ground(clamp(c.x, W.x0, W.x1), clamp(c.z, W.z0, W.z1));
   updatePaint(fx, fz, false, d); lod = updateTerrain(c, frame, driving ? 4 : 7);
-  const more = updateCity(c, driving ? (LIGHT ? 700 : LITE ? 1300 : 2600) * WORK[perf.work] : (LIGHT ? 2200 : LITE ? 3200 : 6500), driving ? 3 : 7), trees = updateNature(driving ? fx + Math.sin(car.h) * 180 : fx, driving ? fz - Math.cos(car.h) * 180 : fz, driving || d < 2600, driving ? 3 : 7, camera);
+  const more = updateCity(c, driving ? driveReach * WORK[perf.work] : (LIGHT ? 2200 : LITE ? 3200 : 6500), driving ? 3 : 7), trees = updateNature(driving ? fx + Math.sin(car.h) * 180 : fx, driving ? fz - Math.cos(car.h) * 180 : fz, driving || d < 2600, driving ? 3 : 7, camera);
   const walls = updateStreet(fx, fz, driving ? 0 : d, driving ? 2 : 5); lampLight([...lamps, ...church, ...square, ...chapels, ...outside, ...gardens], driving ? fx + Math.sin(car.h) * 16 : fx, driving ? fz - Math.cos(car.h) * 16 : fz); nature.near = folk.group.visible = driving || !!flight?.low; pending = lod + more + trees + walls + building() + (blend || flight ? 1 : 0) + skyBusy() + sharper; if (pending > sharper) awake = Math.max(awake, 12); updateLight(driving && !blend, d, low, calm.matches ? 0 : now / 1000);
   updateRain(camera, driving ? car.vx : 0, driving ? car.vz : 0); if (!calm.matches) nature.time.value = now / 1000;
   if (!halt && ms < 400 && !document.hidden) adapt(ms, now, lod || more || trees || walls);   // resizing clears the canvas, so do it before drawing
-  renderer.render(scene, camera); if (driving) hud(now); labels(driving, d);
+  renderer.render(scene, camera); if (driving) hud(now); labels(driving, d); timing?.();
 }
 
 // ---------- labels
@@ -496,6 +602,7 @@ function stop(x, z, look, ways = street) {
 }
 function startDrive(x, z, look, want, resume = false) {
   const near = look ? null : street, walks = car.foot && !look && x === car.x && z === car.z, r = walks || resume ? car : stop(x, z, look, near), again = mode === 'drive'; if (!r) return; if (look && look.at) { const [a, b] = at(...look.at); want = Math.atan2(a - r.x, -(b - r.z)); } if (!resume && !walks && !place(r.x, r.z, want, near)) return;      // to look at a landmark also on its footpath
+  const opening = direct && !driven;
   arrival = null; enter(); closeAll(); closeCard(); setGroup(null); panel(null); still(); keys.clear(); mode = 'drive'; driven = true;
   if (!resume) { lead(null); errand = invitation = null; ride(false); }
   else {
@@ -504,7 +611,7 @@ function startDrive(x, z, look, want, resume = false) {
     car.vx = car.vz = car.speed = car.w = car.steer = 0;
     trace();
   }
-  if (me) { unmark(me); me = null; } layer(); if (again) clearTraffic(); frameView(); controls.enabled = false; car.body.visible = true; if (!resume) car.travelled = 0; U.uSel.value = -1; Object.keys(input).forEach(k => input[k] = 0); if (!resume) { view.tilt = 0; view.yaw = look && Math.hypot(x - car.x, z - car.z) > 8 ? wrap(Math.atan2(x - car.x, car.z - z) - car.h) : 0; } tipTill = 0; blend = calm.matches || again ? null : { t: 0, fov: camera.fov, p: camera.position.clone(), look: controls.target.clone() }; if (!blend) { U.uMap.value = 0; slid.fill(0); offset(0); }
+  if (me) { unmark(me); me = null; } layer(); if (again) clearTraffic(); frameView(); controls.enabled = false; car.body.visible = true; if (!resume) car.travelled = 0; U.uSel.value = -1; Object.keys(input).forEach(k => input[k] = 0); if (!resume) { view.tilt = 0; view.yaw = look && Math.hypot(x - car.x, z - car.z) > 8 ? wrap(Math.atan2(x - car.x, car.z - z) - car.h) : 0; } tipTill = 0; blend = calm.matches || again || opening ? null : { t: 0, fov: camera.fov, p: camera.position.clone(), look: controls.target.clone() }; if (!blend) { U.uMap.value = 0; slid.fill(0); offset(0); }
   if (walks) { if (!resume) view.yaw = car.h; view.fresh = true; trail(camera, 0); view.fresh = true; } else for (const a of [view.yaw, view.yaw / 2, 0]) { view.yaw = a; view.fresh = true; follow(camera, 0); if (Math.hypot(view.p.x - car.x, view.p.z - car.z) > 3) break; } view.fresh = true;      // it looks at the landmark; with a house right behind the camera has no room, so then less far aside, or ahead
   // Leave room for the controls in a tight portrait view. At the Patyo,
   // keep the tree at the edge and the church behind the bandstand.
@@ -517,7 +624,7 @@ function startDrive(x, z, look, want, resume = false) {
     view.yaw = wrap(openAngle(car.h + view.yaw) - car.h);
     view.fresh = true; follow(camera, 0); view.fresh = true;
   }
-  fillTraffic(car, wanted(car, LITE, busy())); updatePaint(car.x, car.z, true); $('map-ui').hidden = true; $('drive-ui').hidden = false; tipTill = 0; startSound(); resize(); canvas.focus({ preventScroll: true }); met = null; metTill = 0; if (look?.group) meet(look, performance.now() + 1000);
+  fillTraffic(car, wanted(car, LITE, busy())); updatePaint(car.x, car.z, !opening); $('map-ui').hidden = true; $('drive-ui').hidden = false; tipTill = 0; startSound(); resize(); canvas.focus({ preventScroll: true }); met = null; metTill = 0; if (look?.group) meet(look, performance.now() + 1000);
 }
 function leaveDrive() {                                     // up over the vehicle, which waits there; so does the way it was on
   if (mode !== 'drive') return; progressNotice(performance.now()); dismissNotice(); pasada.hint(); closeAll(); driver = ferry; ride(false); unlook(); mode = 'map'; stopSound(); clearTraffic(); horn = 0; for (const k in input) input[k] = 0; frameView(); controls.enabled = true; car.body.visible = false; blend = null; $('drive-ui').hidden = true; $('map-ui').hidden = false; layer(); me = mark('l-place', 'You are here', car.x, car.z, 3, -1.5, toStreet); me.me = true; me.el.classList.add('me'); trace(); if (calm.matches) camera.fov = 45; controls.target.copy(view.look); flyTo({ x: car.x, z: car.z, d: 300, el: 38 * deg }, 2600, { low: true }); if (!flight) { U.uMap.value = 1; updatePaint(car.x, car.z, true); } canvas.focus({ preventScroll: true });

@@ -17,8 +17,9 @@ function rendererName(gl) {
 export function software(gl) {
   try { return NONE.test(rendererName(gl)); } catch { return false; }
 }
-export function chip() {
+export function chip(context) {
   try {
+    if (context !== undefined) return context ? rendererName(context) : '';
     const gl = document.createElement('canvas').getContext('webgl2'), name = rendererName(gl);
     gl.getExtension('WEBGL_lose_context')?.loseContext();
     return name;

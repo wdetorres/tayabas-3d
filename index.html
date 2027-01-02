@@ -237,6 +237,7 @@
 
 <dialog id="settings" class="sheet" aria-labelledby="settings-title">
   <h2 id="settings-title" tabindex="-1" autofocus>Settings</h2><button class="shut" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p id="start-report" hidden></p>
   <div class="sets">
     <section><h3 id="hours-title">Time</h3><output id="hours-now" aria-hidden="true"></output><div id="hours" class="track" role="group" aria-labelledby="hours-title"></div></section>
     <section><h3 id="weather-title">Weather</h3><output id="weather-now" aria-hidden="true"></output><div id="weather" class="track" role="group" aria-labelledby="weather-title"></div></section>
@@ -355,8 +356,9 @@
   <div id="shots" aria-hidden="true" style="background-image:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASoYABgAPtFWpk0oJKOiMBgIAQAaCWMAuyiAANSdSbVjx9Zmr1nHMCaG0QY4gAD+kIH4O4pNf5Rin6bv3MXYczXjlYbB8XOmmRejTI4kkHru6muH/ELkgNkxDRCXRU2t+dY7Gxqf7pmxmuconn1Az+jr5L9aqSbjbYDniRmZAk6QVPgKqbpi90NA0gsmMfSWh8Nk75UoSMUzZKb9oAA=)"><img src="data/load-dusk.webp" fetchpriority="high" alt=""></div>
   <div>
     <h1>Tayabas</h1>
-    <div id="loader" hidden><div><span id="load-place" aria-hidden="true">Poblacion</span><p id="load-text">Loading</p></div><div id="bar"><i></i></div><button id="retry" class="go" type="button" hidden>Try again</button></div>
+    <div id="loader" hidden><div><span id="load-stage"></span><p id="load-text">Loading</p></div><div id="bar"><i></i></div><button id="retry" class="go" type="button" hidden>Try again</button></div>
     <div id="doors" hidden>
+      <p id="last-load" hidden></p>
       <p>Drive a tricycle, give people a ride, or just look around.</p>
       <label for="light-graphics"><input id="light-graphics" type="checkbox">Light graphics</label>
       <button id="door-street" class="go" type="button">Start exploring</button>
@@ -366,24 +368,38 @@
 </main>
 <noscript>This 3D map needs JavaScript.</noscript>
 <script>
-  // the bar while loading, first by the files that have arrived and then, from js/main.js, by their bytes. When nothing arrives for 20 seconds it says so
+  // Track game modules, map files, then the individual steps that draw the city.
   const loader = id => document.getElementById(id), assets = loader('game-files').content, files = assets.querySelectorAll('link[rel=modulepreload]').length; let stalled = 0, came = -1; loader('retry').onclick = () => location.reload();
+  // A browser hang can end the page before it reports an error. Keep just the
+  // most recent step on this device, never a player identifier or graphics info.
+  const loadKey = 'tayabas-start';
+  // The optional test link shows a short timing report in Settings, on this page only.
+  const loadTimes = /(?:[?&])debug=1(?:&|$)/.test(location.search) ? [] : null;
+  function loadStep(step) {
+    if (loadTimes) loadTimes.push([step, performance.now()]);
+    loader('load-stage').textContent = step;
+    try {
+      if (step) localStorage.setItem(loadKey, JSON.stringify([step, Date.now()]));
+      else localStorage.removeItem(loadKey);
+    } catch {}
+  }
   function loading(share, stage) {
     clearTimeout(stalled); if (!loader('bar')) return; loader('retry').hidden = true; loader('load-text').textContent = Math.round(share * 100) + '%'; loader('bar').firstElementChild.style.transform = 'scaleX(' + share + ')';
-    if (stage || share === 1) return;
+    if (share === 1) { loadStep(''); return loadTimes; }
+    if (stage) { if (loader('load-stage').textContent !== stage) loadStep(stage); return; }
     stalled = setTimeout(() => { for (const id of ['load-text', 'say']) loader(id).textContent = 'The connection is slow. Wait a little, or try again.'; loader('retry').hidden = false; }, 20000);
   }
   const MAPS = HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'), OLD = 'This browser is too old for the 3D map. Update it, or open this page in Chrome or Safari on a newer phone or computer.';
   function loadFailed(text = MAPS ? 'The 3D map did not load. Check your connection.' : OLD) { loader('loader').hidden = false; clearTimeout(stalled); came = -1; for (const id of ['load-text', 'say']) loader(id).textContent = text; loader('bar').hidden = true; loader('retry').hidden = false; }
   // an old browser finds no three.js and says so only here; so does a file that breaks off half way. No newer grammar in this script, or the oldest cannot read it
   addEventListener('error', e => { if (came >= 0 && (!e.filename || e.filename.indexOf(location.origin) === 0)) loadFailed(); });
-  // pictures of the town while it is built, each fetched only when the one before it is up, so that they never hold up the map (the first one starts as a blur inside this page): file, name, and what stays in view on a wide screen
-  const SHOTS = [['dusk', 'Poblacion', 25], ['glorietta', 'Glorietta', 8], ['alitao', 'Alitao Bridge', 50], ['regidor', 'Regidor Street', 75], ['night', 'Casa Comunidad', 85]];
+  // pictures of the town while it is built, each fetched only when the one before it is up, so that they never hold up the map (the first one starts as a blur inside this page): file and what stays in view on a wide screen
+  const SHOTS = [['dusk', 25], ['glorietta', 8], ['alitao', 50], ['regidor', 75], ['night', 85]];
   function nextShot(i) {
-    const shot = SHOTS[i % SHOTS.length], pic = new Image(); pic.alt = ''; pic.style.objectPosition = '50% ' + shot[2] + '%';
+    const shot = SHOTS[i % SHOTS.length], pic = new Image(); pic.alt = ''; pic.style.objectPosition = '50% ' + shot[1] + '%';
     pic.onload = () => {
-      const all = loader('shots'); if (!all || !loader('load-place')) return;
-      all.append(pic); loader('load-place').textContent = shot[1]; while (all.children.length > 2) all.firstElementChild.remove();
+      const all = loader('shots'); if (!all || !loader('load-stage')) return;
+      all.append(pic); while (all.children.length > 2) all.firstElementChild.remove();
       setTimeout(() => nextShot(i + 1), 4500);
     };
     pic.src = 'data/load-' + shot[0] + '.webp';
@@ -400,6 +416,7 @@
     doors.hidden = true;
     loader('loader').hidden = false;
     came = 0;
+    loadStep('Game files');
     loading(0);
     loader('say').textContent = 'Loading the 3D map';
     // On phones the sound must be unlocked in the tap, before the download.
@@ -418,6 +435,13 @@
   }
   if (MAPS) {
     for (const button of doors.querySelectorAll('button')) button.onclick = () => begin(button.id);
+    try {
+      const [step, at] = JSON.parse(localStorage.getItem(loadKey) || '[]');
+      if (typeof step === 'string' && Date.now() - at < 3600000) {
+        loader('last-load').textContent = 'Last unfinished step — ' + step;
+        loader('last-load').hidden = false;
+      }
+    } catch {}
     doors.hidden = false;
     // A reload to recover a lost picture may resume the previous trip.
     try {

@@ -27,15 +27,23 @@ const MAPGL = `varying vec2 v; uniform float uWhat;
     h=sqrt(h); return vec3(h*(.7+.3*id)+.07*vn(u*90.,vec2(90.))+.04*vn(u*210.,vec2(210.)),id,smoothstep(.10,.48,h)); }
   void main(){ const float e=1./1024.; if(uWhat>1.5){ vec3 c=cob(v); gl_FragColor=vec4(.5+vec2(cob(v+vec2(e,0.)).x-c.x,cob(v+vec2(0.,e)).x-c.x)*5.,c.z*(.35+.65*c.x),c.y); } else if(uWhat<.5){ vec2 c=blk(v); float x=blk(v+vec2(e,0.)).x-c.x,y=blk(v+vec2(0.,e)).x-c.x; gl_FragColor=vec4(.5+vec2(x,y)*1.6,smoothstep(.3,.75,c.x),c.y); }
     else { float c=grain(v); gl_FragColor=vec4(.5+vec2(grain(v+vec2(e,0.))-c,grain(v+vec2(0.,e))-c)*5.,smoothstep(.22,.78,fb(v,vec2(5.))),smoothstep(.24,.76,.5*run(v,vec2(38.,2.))+.5*run(v+.31,vec2(11.,2.)))); } }`;
-// Draws the two surface maps on the graphics card (about 1 ms). Call once with the renderer before the first frame, and again after a lost context.
+// The desktop atlas has one row per material, with its four channels side by side.
+const unpackStone = `varying vec2 v; uniform sampler2D uStone; uniform float uWhat;
+  void main(){
+    vec2 p=vec2(v.x*.25,(v.y+uWhat)/3.);
+    gl_FragColor=vec4(texture2D(uStone,p).r,texture2D(uStone,p+vec2(.25,0.)).r,
+      texture2D(uStone,p+vec2(.5,0.)).r,texture2D(uStone,p+vec2(.75,0.)).r);
+  }`;
 export function drawMasonry(renderer) {
-  const n = Q.low ? 512 : 1024, quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { uWhat: { value: 0 } }, vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: MAPGL, depthTest: false, depthWrite: false })), was = renderer.getRenderTarget();
+  const n = Q.low || Q.prepared ? 512 : 1024, quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { uWhat: { value: 0 }, uStone: { value: Q.prepared?.stone } }, vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: Q.prepared ? unpackStone : MAPGL, depthTest: false, depthWrite: false })), was = renderer.getRenderTarget();
   quad.frustumCulled = false; const scene = new THREE.Scene(), cam = new THREE.Camera(); scene.add(quad);
   for (const [i, u] of [MAP.uBlk, MAP.uGrn, MAP.uCob].entries()) {
     u.value?.renderTarget?.dispose(); const rt = new THREE.WebGLRenderTarget(n, n, { depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, anisotropy: Q.low ? 2 : 8 });
     quad.material.uniforms.uWhat.value = i; renderer.setRenderTarget(rt); renderer.render(scene, cam); u.value = rt.texture;
   }
   renderer.setRenderTarget(was); quad.geometry.dispose(); quad.material.dispose();
+  Q.prepared?.stone.dispose();
+  return [MAP.uBlk, MAP.uGrn, MAP.uCob].map(u => u.value.renderTarget);
 }
 
 let shared;
