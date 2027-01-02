@@ -22,7 +22,7 @@ export const street = { group: new THREE.Group() }, lamps = [];   // lamps: [x, 
 // ---------- streets as rulers: s metres from the start, e = 1 right or -1 left, off metres beyond the edge
 const spot = (o, s, e, off) => { const [x, z, dx, dz] = along(o, s), w = e * (o.hw + off); return frame(x - dz * w, z + dx * w, dz * e, -dx * e); };   // N looks at the street
 // the street pieces of a square, and every step-th metre of the streets in it
-function pieces(i, j) { const B = W.segB, s = new Set(); for (const [u, v] of [[0, 0], [63.9, 0], [0, 63.9], [63.9, 63.9]]) { const c = B.cell(i * C + u, j * C + v); if (c >= 0) for (let k = B.start[c]; k < B.start[c + 1]; k++) s.add(B.items[k]); } return [...s].filter(k => { const o = W.ways[W.seg.way[k]]; return o.c < 7 && !o.bridge && o.len > 24; }); }
+function pieces(i, j) { const B = W.segB, s = new Set(); for (const [u, v] of [[0, 0], [63.9, 0], [0, 63.9], [63.9, 63.9]]) { const c = B.cell(i * C + u, j * C + v); if (c >= 0) for (let k = B.start[c]; k < B.start[c + 1]; k++) s.add(B.items[k]); } return [...s].filter(k => { const o = W.ways[W.seg.way[k]]; return o.id !== 2650 && o.c < 7 && !o.bridge && o.len > 24; }); }
 function stations(i, j, segs, step, phase, f) { const S = W.seg; for (const k of segs) { const o = W.ways[S.way[k]], end = S.s[k] + S.len[k]; for (let n = Math.ceil((S.s[k] - phase) / step); n * step + phase < end; n++) { const t = (n * step + phase - S.s[k]) / S.len[k], x = S.ax[k] + (S.bx[k] - S.ax[k]) * t, z = S.az[k] + (S.bz[k] - S.az[k]) * t; if (Math.floor(x / C) === i && Math.floor(z / C) === j) f(o, n, n * step + phase, x, z); } } }
 // how full of houses a place is: 4 old centre, 3 town, 2 middle of a barangay, 1 village, 0 open road
 const levels = new Map(); function level(x, z) { const k = id(Math.floor(x / C), Math.floor(z / C)); let l = levels.get(k); if (l === undefined) { const B = W.bldB; let n = 0; for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) { const c = B.cell(x + u * C, z + v * C); if (c >= 0) n += B.start[c + 1] - B.start[c]; } levels.set(k, l = n > 120 ? Math.hypot(x, z + 60) < 720 ? 4 : 3 : n > 35 ? 2 : n > 10 ? 1 : 0); } return l; }
@@ -45,6 +45,7 @@ const FIXED = {
   [112 * 1024 + 4]: [1, 1.3, 4.1],  // Trese: beside the downhill garden, clear of the balconies
   [89 * 1024 + 2]: [-1, .65, 0], [292 * 1024 + 2]: [-1, .65, -2], [292 * 1024 + 3]: [1, 1.13, 8], [140 * 1024 + 1]: [1, .9, 16], [140 * 1024 + 2]: [1, 4.1, -3], [140 * 1024 + 3]: [1, 2.3, -15], [140 * 1024 + 4]: [1, .4, -20], [140 * 1024 + 5]: [-1, 1, 1], [996 * 1024 + 1]: [-1, 1.3, -3.95], [62 * 1024 + 2]: [-1, .42, 19], [272 * 1024 + 1]: [1, .3, -6.3], [1600 * 1024 + 1]: [-1, .42, -14.1], [55 * 1024 + 1]: [1, .4, 16], [1299 * 1024 + 1]: [-1, 3, -17], [1299 * 1024 + 2]: [-1, 3, -11.5], [1299 * 1024 + 3]: [-1, 3, 20], [1299 * 1024 + 4]: [1, 5.5, -15], [1299 * 1024 + 5]: [-1, 5, 20], [1299 * 1024 + 6]: [-1, 5, 20] };                      // poles that stand elsewhere in street view (2024): which side, how far from the edge, metres along (less than half a step)
 export function poleAt(o, k) {
+  if (o.id === 2650) return null;  // the River Walk has its own lanterns
   const key = o.id * 1024 + k; let p = poles.get(key); if (p !== undefined) return p; p = null; const s = k * STEP, r = i => hash(key, i), side = o.id & 1 ? 1 : -1;
   if (LAMPS.has(o.id)) { if (k > 0 && s < o.len - 3) { const f = spot(o, s, side, 1.2); if (riverGap(f.x, f.z) > .6) p = { ...f, y: foot(f.x, f.z, f), o, k, e: side, s, seed: key % 60000, kind: 4, h: 7.6, lampY: 7.7, dead: r(11) < .06 }; }
   } else if (k > 0 && s < o.len - 3 && o.c < 7) {
@@ -269,7 +270,7 @@ export function* plan(i, j) {
     for (const s of ZEBRA[o.id] || []) here(s, (F, k) => P.zebra(k, on(F), o.hw - .35)); if (HUMP[o.id]) here(HUMP[o.id], (F, k) => P.hump(k, on(F), o.hw));
   } yield;
   const wires = around(i, j), seen = new Set(); for (const [u, v] of [[0, 0], [63.9, 0], [0, 63.9], [63.9, 63.9]]) { const B = W.bldB, q = B.cell(i * C + u, j * C + v); if (q >= 0) for (let k = B.start[q]; k < B.start[q + 1]; k++) seen.add(B.items[k]); }
-  for (const b of seen) { const B = W.bld[b]; if (!B || K2.includes(b) || Math.floor(B.x / C) !== i || Math.floor(B.z / C) !== j) continue; for (const U of plans(B, b)) doorstep(c, U, level(B.x, B.z), wires); yield; }
+  for (const b of seen) { const B = W.bld[b]; if (!B || b === 22241 || K2.includes(b) || Math.floor(B.x / C) !== i || Math.floor(B.z / C) !== j) continue; for (const U of plans(B, b)) doorstep(c, U, level(B.x, B.z), wires); yield; }
   return c;
 }
 // the solid ones are known to wall() as long as their square is there: lines with a radius, listed in every square of world.js they come near
