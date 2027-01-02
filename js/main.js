@@ -117,7 +117,7 @@ async function start() {
   groundTextures(); await pause(); await initPaint(renderer, LIGHT ? 512 : LITE ? 1024 : 2048, rest); await pause(); initTerrain(); scene.add(terrain.group); await pause();
   buildingCity(.71); await initCity(rest);
   buildingCity(.79); await buildLandmarks(rest); scene.add(city.group); await pause();
-  buildingCity(.85); await initNature(LIGHT ? 1000 : LITE ? 1800 : 5000, renderer, rest); if (LITE) { nature.reach = LIGHT ? 330 : 420; terrain.detail = 1.2; } scene.add(nature.group); Q.built = true; await pause(); await initPeople(rest); scene.add(folk.group);
+  buildingCity(.85); await initNature(LIGHT ? 1000 : LITE ? 1800 : 5000, renderer, rest); if (LITE) { nature.reach = LIGHT ? 330 : 420; terrain.detail = 1.2; } scene.add(nature.group); await pause(); await initPeople(rest); Q.built = true; scene.add(folk.group);
   buildingCity(.91); await pause(); initRain(scene, LITE); await pause(); await initTraffic(rest); await pause(); scene.add(initStreet(), route, ...initLine()); await pause();
   for (const o of [scene, terrain.group, city.group, nature.group]) o.matrixAutoUpdate = false;       // they stay where they are (the people's group does not); otherwise every picture works out the place of everything in them again
   controls = new MapControls(camera, canvas); Object.assign(controls, { enableDamping: true, dampingFactor: .14, zoomToCursor: true, minDistance: 45, maxDistance: 36000, maxPolarAngle: 1.5, rotateSpeed: .6 });
