@@ -128,7 +128,7 @@ export async function speak(voice, from, long) {
   const s = mouth = A.createBufferSource(), g = gain(.95); s.buffer = b; s.connect(g); s.onended = () => { g.disconnect(); if (mouth === s) mouth = null; }; s.start(0, from, long);
 }
 // browsers allow sound only after a click, so this is called from one. An iPhone on silent mutes a page that does not say it plays media
-export function startSound() { try { if (!A) { if (navigator.audioSession) navigator.audioSession.type = 'playback'; buildSound(new AudioContext()); if (music) songAt = 6; } A.resume().catch(() => {}); } catch { A = null; } }
+export function startSound() { try { if (!A) { if (navigator.audioSession) navigator.audioSession.type = 'playback'; buildSound(window.rideAudio || new AudioContext()); delete window.rideAudio; if (music) songAt = 6; } A.resume().catch(() => {}); } catch { A = null; } }
 export const silent = () => A?.state !== 'running';
 export const stopSound = () => { hush(); A?.suspend().catch(() => {}); };
 export const mute = (on = !muted) => { muted = on; if (A) glide(out.gain, on ? 0 : .7, .03); return muted; };

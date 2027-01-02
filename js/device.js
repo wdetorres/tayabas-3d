@@ -9,6 +9,18 @@ export function tier({ want, gpu = '', touch, cores = 8, memory = 8, least = 0 }
   const guess = NONE.test(gpu) || touch && (memory <= 2 || OLD.test(gpu)) ? 3 : touch || cores < 6 || memory <= 2 || SMALL.test(gpu) ? 2 : MIDDLE.test(gpu) ? 1 : 0;
   return Math.max(guess, least);
 }
-export function chip() {                                     // the name of the graphics chip; some browsers keep it to themselves
-  try { const gl = document.createElement('canvas').getContext('webgl2'), x = gl.getExtension('WEBGL_debug_renderer_info'), name = String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); gl.getExtension('WEBGL_lose_context')?.loseContext(); return name; } catch { return ''; }
+function rendererName(gl) {
+  const x = gl.getExtension('WEBGL_debug_renderer_info');
+  return String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+}
+// Even Light can stall other tabs if the CPU is drawing the city.
+export function software(gl) {
+  try { return NONE.test(rendererName(gl)); } catch { return false; }
+}
+export function chip() {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2'), name = rendererName(gl);
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return name;
+  } catch { return ''; }
 }

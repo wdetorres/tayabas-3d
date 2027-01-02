@@ -34,7 +34,7 @@ import { collected, newProgress, progress as outingProgress, outings, places as 
 import { setupShops } from './shops.js';
 import { LOOKS } from './figure.js';
 import { chat, voiceOf, warm as fetchVoice } from './talk.js';
-import { tier, chip } from './device.js';
+import { tier, chip, software } from './device.js';
 import { posts } from './posts.js';
 import { getOff, stroll, trail } from './walk.js';
 import { at as file, unpack } from './files.js';
@@ -44,7 +44,8 @@ const $ = id => document.getElementById(id), canvas = $('view'), touch = matchMe
 const kept = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch { return null; } };      // for this tab only; not every browser allows it
 // a page that ends without a word while it is being looked at was closed by the phone, short of memory: the light version from then on in this tab
 const alive = () => kept('alive', document.hidden ? null : '1'); if (touch && kept('alive')) kept('light', 2); alive(); addEventListener('pagehide', () => kept('alive', null)); addEventListener('pageshow', alive); document.addEventListener('visibilitychange', alive);
-const want = new URLSearchParams(location.search).get('q'), slow = v => { try { if (v) localStorage.setItem('slow', JSON.stringify([v, Date.now()])); const [n, at] = JSON.parse(localStorage.getItem('slow') || '[0,0]'); return Date.now() - at < 14 * 864e5 ? n : 0; } catch { return 0; } };      // slow: what this device could not keep up with the last time (adapt); tried again after two weeks
+const preset = new URLSearchParams(location.search).get('q');
+const want = $('light-graphics').checked ? 'light' : preset === 'light' ? null : preset, slow = v => { try { if (v) localStorage.setItem('slow', JSON.stringify([v, Date.now()])); const [n, at] = JSON.parse(localStorage.getItem('slow') || '[0,0]'); return Date.now() - at < 14 * 864e5 ? n : 0; } catch { return 0; } };      // slow: what this device could not keep up with the last time (adapt); tried again after two weeks
 // after the picture was lost (gone): where it was, and lighter from then on in this tab
 function recovery() {
   try {
@@ -92,6 +93,10 @@ function fail(text) { failed = true; loadFailed(text); }
 let renderer, scene, camera, controls, mode = 'map', frame = 0, awake = 90, last = 0;
 async function start() {
   try { renderer = makeRenderer(canvas); } catch { return fail('This browser cannot show the 3D map. Update it, or open this page in Chrome or Safari.'); }
+  if (software(renderer.getContext())) {
+    renderer.dispose();
+    return fail('This browser is using software graphics. Try a browser with hardware acceleration.');
+  }
   canvas.addEventListener('webglcontextlost', () => { lost = true; stopSound(); setTimeout(gone, 3000); });
   let missed = false;
   canvas.addEventListener('webglcontextrestored', () => {
@@ -136,7 +141,16 @@ async function start() {
   ui(); ready = true; await pause(); updateTerrain(camera.position, 0, 7); updateCity(camera.position, LIGHT ? 2200 : LITE ? 3200 : 6500, 7); await pause();       // the first houses and bridges: their shaders are then made in the background too
   await Promise.race([shaders(), new Promise(r => setTimeout(r, 8000))]);
   for (const p of renderer.info.programs) { p.getUniforms(); await rest(); }       // asking the chip about all of them in the first picture would hold the page
-  requestAnimationFrame(async t => { try { last = t; tick(t); await pause(); warm(); } catch (e) { console.error(e); return fail('Something went wrong while building the map.'); } if (!LITE) setTimeout(finer, 1500); loading(1); $('loader').remove(); $('doors').hidden = false; $('welcome').classList.remove('loading'); if (back) { again(); kept('back', null); back = null; } else flyTo(OPEN(), 7000, { turn: .004 }); });
+  requestAnimationFrame(async t => {
+    try { last = t; tick(t); await pause(); warm(); }
+    catch (e) { console.error(e); return fail('Something went wrong while building the map.'); }
+    if (!LITE) setTimeout(finer, 1500);
+    loading(1); $('loader').remove(); $('say').textContent = ''; canvas.tabIndex = 0;
+    const entry = $('doors').dataset.entry;
+    if (back) { again(); kept('back', null); back = null; }
+    else if (entry && entry !== 'resume') $(entry).click();
+    else { $('welcome').classList.remove('loading', 'waiting'); $('doors').hidden = false; flyTo(OPEN(), 7000, { turn: .004 }); }
+  });
 }
 // some devices take the picture away when graphics memory runs short, and not all give it back: open again at the same place in a lighter version. When that is not possible, say so instead of leaving a blank screen with only the names
 function gone() {

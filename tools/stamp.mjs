@@ -7,5 +7,5 @@ const files = [...walk('js'), ...walk('data').filter(f => /\/(music|voices)\/|sa
 let page = read(at('index.html'), 'utf8'); if (/\?v=/.test(page)) throw new Error('index.html already has marks: they belong to the release, not to the repository');
 page = page.replace(/<script type="importmap">(.*?)<\/script>/, (_, map) => { const m = JSON.parse(map); for (const f of files) m.imports['./' + f] = './' + marked.get(f); return `<script type="importmap">${JSON.stringify(m)}</script>`; });
 let n = 0; page = page.replace(/(<(?:link|script)\b[^>]*?(?:href|src)=")([^":?]+)"/g, (all, tag, f) => marked.has(f) ? (n++, `${tag}${marked.get(f)}"`) : all);
-if (n < 60 || !page.includes(`src="${marked.get('js/main.js')}"`) || !page.includes(`"./js/main.js":"./${marked.get('js/main.js')}"`)) throw new Error('the marks did not get into index.html');
+if (n < 60 || !page.includes("import('./js/main.js')") || !page.includes(`href="${marked.get('js/main.js')}"`) || !page.includes(`"./js/main.js":"./${marked.get('js/main.js')}"`)) throw new Error('the marks did not get into index.html');
 writeFileSync(at('index.html'), page); console.log(`${marked.size} files marked, ${n} places in index.html`);

@@ -26,6 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..115,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js", "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+<template id="game-files">
 <!-- preload -->
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js">
@@ -134,9 +135,10 @@
 <link rel="preload" as="fetch" crossorigin href="data/houses.json">
 <!-- /preload -->
 <link rel="preload" as="fetch" crossorigin href="data/satellite-small.jpg" fetchpriority="low">
+</template>
 </head>
 <body data-layer="map">
-<canvas id="view" tabindex="0" aria-label="3D map of Tayabas City. Arrow keys move the map, plus and minus zoom, comma and period turn it, page up and page down tilt it."></canvas>
+<canvas id="view" tabindex="-1" aria-label="3D map of Tayabas City. Arrow keys move the map, plus and minus zoom, comma and period turn it, page up and page down tilt it."></canvas>
 <div id="labels" aria-hidden="true"></div>
 
 <!-- the menu stands at the right in both layers; at the left the way down to the street, and in the street the small map in its place -->
@@ -349,25 +351,30 @@
 <p id="say" role="status"></p>
 
 <!-- the opening: one screen from the first byte to the first choice -->
-<main id="welcome" class="loading">
+<main id="welcome" class="waiting">
   <div id="shots" aria-hidden="true" style="background-image:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASoYABgAPtFWpk0oJKOiMBgIAQAaCWMAuyiAANSdSbVjx9Zmr1nHMCaG0QY4gAD+kIH4O4pNf5Rin6bv3MXYczXjlYbB8XOmmRejTI4kkHru6muH/ELkgNkxDRCXRU2t+dY7Gxqf7pmxmuconn1Az+jr5L9aqSbjbYDniRmZAk6QVPgKqbpi90NA0gsmMfSWh8Nk75UoSMUzZKb9oAA=)"><img src="data/load-dusk.webp" fetchpriority="high" alt=""></div>
   <div>
     <h1>Tayabas</h1>
-    <div id="loader"><div><span id="load-place" aria-hidden="true">Poblacion</span><p id="load-text">Loading</p></div><div id="bar"><i></i></div><button id="retry" class="go" type="button" hidden>Try again</button></div>
-    <div id="doors" hidden><p>Our town in 3D. Drive a tricycle, give people a ride, or just look around.</p><button id="door-street" class="go" type="button">Start exploring</button><div><button id="door-map" type="button">Map</button><button id="door-tour" type="button">Guided walk</button></div></div>
+    <div id="loader" hidden><div><span id="load-place" aria-hidden="true">Poblacion</span><p id="load-text">Loading</p></div><div id="bar"><i></i></div><button id="retry" class="go" type="button" hidden>Try again</button></div>
+    <div id="doors" hidden>
+      <p>Drive a tricycle, give people a ride, or just look around.</p>
+      <label for="light-graphics"><input id="light-graphics" type="checkbox">Light graphics</label>
+      <button id="door-street" class="go" type="button">Start exploring</button>
+      <div><button id="door-map" type="button">Map</button><button id="door-tour" type="button">Guided walk</button></div>
+    </div>
   </div>
 </main>
 <noscript>This 3D map needs JavaScript.</noscript>
 <script>
   // the bar while loading, first by the files that have arrived and then, from js/main.js, by their bytes. When nothing arrives for 20 seconds it says so
-  const loader = id => document.getElementById(id), files = document.querySelectorAll('link[rel=modulepreload]').length; let stalled = 0, came = 0; loader('retry').onclick = () => location.reload();
+  const loader = id => document.getElementById(id), assets = loader('game-files').content, files = assets.querySelectorAll('link[rel=modulepreload]').length; let stalled = 0, came = -1; loader('retry').onclick = () => location.reload();
   function loading(share, stage) {
     clearTimeout(stalled); if (!loader('bar')) return; loader('retry').hidden = true; loader('load-text').textContent = Math.round(share * 100) + '%'; loader('bar').firstElementChild.style.transform = 'scaleX(' + share + ')';
     if (stage || share === 1) return;
     stalled = setTimeout(() => { for (const id of ['load-text', 'say']) loader(id).textContent = 'The connection is slow. Wait a little, or try again.'; loader('retry').hidden = false; }, 20000);
   }
   const MAPS = HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'), OLD = 'This browser is too old for the 3D map. Update it, or open this page in Chrome or Safari on a newer phone or computer.';
-  function loadFailed(text = MAPS ? 'The 3D map did not load. Check your connection.' : OLD) { clearTimeout(stalled); came = -1; for (const id of ['load-text', 'say']) loader(id).textContent = text; loader('bar').hidden = true; loader('retry').hidden = false; }
+  function loadFailed(text = MAPS ? 'The 3D map did not load. Check your connection.' : OLD) { loader('loader').hidden = false; clearTimeout(stalled); came = -1; for (const id of ['load-text', 'say']) loader(id).textContent = text; loader('bar').hidden = true; loader('retry').hidden = false; }
   // an old browser finds no three.js and says so only here; so does a file that breaks off half way. No newer grammar in this script, or the oldest cannot read it
   addEventListener('error', e => { if (came >= 0 && (!e.filename || e.filename.indexOf(location.origin) === 0)) loadFailed(); });
   // pictures of the town while it is built, each fetched only when the one before it is up, so that they never hold up the map (the first one starts as a blur inside this page): file, name, and what stays in view on a wide screen
@@ -381,10 +388,43 @@
     };
     pic.src = 'data/load-' + shot[0] + '.webp';
   }
-  setTimeout(() => nextShot(1 + Math.floor(Math.random() * 4)), 4500);
-  loading(0); if (!MAPS) loadFailed(); else if (window.PerformanceObserver) new PerformanceObserver((l, o) => { if (came < 0) return o.disconnect(); const n = l.getEntries().filter(e => /\.js(\?|$)/.test(e.name)).length; came += n; if (n) loading(.3 * Math.min(1, came / files)); }).observe({ type: 'resource', buffered: true });
+  if (!MAPS) loadFailed();
 </script>
-<script type="module" src="js/main.js" onerror="loadFailed()"></script>
+<script type="module">
+  // No WebGL probe, game modules or city data until a visitor makes a choice.
+  const doors = loader('doors'), light = loader('light-graphics'), preset = new URLSearchParams(location.search).get('q');
+  light.checked = preset ? preset === 'light' : !matchMedia('(pointer: coarse)').matches || /Windows/.test(navigator.userAgent);
+  function begin(button) {
+    if (!loader('welcome').classList.replace('waiting', 'loading')) return;
+    doors.dataset.entry = button;
+    doors.hidden = true;
+    loader('loader').hidden = false;
+    came = 0;
+    loading(0);
+    loader('say').textContent = 'Loading the 3D map';
+    // On phones the sound must be unlocked in the tap, before the download.
+    if (button === 'door-street') {
+      try { window.rideAudio = new AudioContext(); window.rideAudio.resume().catch(() => {}); } catch {}
+    }
+    if (window.PerformanceObserver) new PerformanceObserver((l, o) => {
+      if (came < 0) return o.disconnect();
+      const n = l.getEntries().filter(e => /\.js(\?|$)/.test(e.name)).length;
+      came += n;
+      if (n) loading(.3 * Math.min(1, came / files));
+    }).observe({ type: 'resource', buffered: true });
+    setTimeout(() => nextShot(1 + Math.floor(Math.random() * 4)), 4500);
+    document.head.append(assets);
+    import('./js/main.js').catch(e => { console.error(e); loadFailed(); });
+  }
+  if (MAPS) {
+    for (const button of doors.querySelectorAll('button')) button.onclick = () => begin(button.id);
+    doors.hidden = false;
+    // A reload to recover a lost picture may resume the previous trip.
+    try {
+      if (performance.getEntriesByType('navigation')[0].type === 'reload' && sessionStorage.getItem('back')) begin('resume');
+    } catch {}
+  }
+</script>
 <script>
   // counts visits on the website only: the test server and the Claude page have no counter
   if (location.hostname === 'tayabas.app') document.head.append(Object.assign(document.createElement('script'), { src: '/_vercel/insights/script.js' }));

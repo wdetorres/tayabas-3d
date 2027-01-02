@@ -5,8 +5,8 @@ const { chromium } = require(process.env.PLAYWRIGHT || 'playwright-core'), A = O
   const b = await chromium.launch({ channel: 'chrome', args: ['--enable-gpu', '--use-angle=metal'] }), p = await (await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, hasTouch: touch, isMobile: touch, reducedMotion: 'reduce' })).newPage(); let bad = 0;
   try {
     await p.goto((A.url || 'http://localhost:8137') + '/?q=low'); await p.locator('#door-street').waitFor({ timeout: 40000 });
-    const names = ['welcome', ...await p.evaluate(async () => Object.keys((await import('/tools/check_nav.js')).STATES))].filter(n => !A.only || A.only.split(',').includes(n));
-    for (const name of names) {
+    const check = async name => {
+      if (A.only && !A.only.split(',').includes(name)) return;
       if (name !== 'welcome') await p.evaluate(async n => (await import('/tools/check_nav.js')).state(n), name); await p.waitForTimeout(250);
       const out = await p.evaluate(big => {
         const top = [...document.querySelectorAll('dialog[open]')].pop() || document.body, seen = e => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && e.getClientRects().length, out = [], say = e => (e.id ? '#' + e.id : e.className ? '.' + e.className : e.tagName) + ' "' + (e.textContent.trim() || e.getAttribute('aria-label') || '').slice(0, 24) + '"';
@@ -26,6 +26,13 @@ const { chromium } = require(process.env.PLAYWRIGHT || 'playwright-core'), A = O
       }, +A.text || 1);
       if (A.shots) await p.screenshot({ path: `${A.shots}/${name}-${W}-${A.text || 1}.png` }); bad += out.length; console.log(name, out.length ? '\n  ' + out.join('\n  ') : 'ok');
       await p.evaluate(() => document.querySelectorAll('[style*="font-size"]').forEach(e => e.style.fontSize = ''));
+    };
+    await check('welcome');
+    if (A.only !== 'welcome') {
+      await p.locator('#door-map').click();
+      await p.locator('#welcome').waitFor({ state: 'detached', timeout: 40000 });
+      const names = await p.evaluate(async () => Object.keys((await import('/tools/check_nav.js')).STATES));
+      for (const name of names) await check(name);
     }
   } finally { await b.close(); } console.log(bad ? `${bad} to look at` : 'ok');
 })().catch(e => { console.error(e.message); process.exit(1); });
