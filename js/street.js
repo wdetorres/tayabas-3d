@@ -67,11 +67,11 @@ function span(out, p, q, n) {
   put(at(p, .1, .3, p.y + 5.7), .019, at(q, .1, .3, q.y + 5.7), .02 + .011 * n, 0, 1); put(at(p, .1, .5, top(p, .3)), .013, at(q, .1, .5, top(q, .3)), .035, 0, 1);
 }
 const clearLine = (p, q) => { for (const t of [.15, .3, .5, .7, .85]) if (wall(p.x + (q.x - p.x) * t, p.z + (q.z - p.z) * t, false).d < 0) return false; return true; };
-function around(i, j) { const all = []; for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) all.push(...polesIn(i + u, j + v).poles); return all; }
-function cablesIn(i, j) {
+function around(i, j, end) { const all = []; for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) { const known = lines.has(id(i + u, j + v)); all.push(...polesIn(i + u, j + v).poles); if (!known && performance.now() > end) return null; } return all; }      // null: one square was new and the time is up, go on in the next frame
+function cablesIn(i, j, end) {
   const c = polesIn(i, j); if (c.cables) return c; const out = []; let all;
   for (const p of c.poles) { if (p.kind > 2) continue; const n = [2, 4, 6, 9, 12][p.lv] + pick(0, [1.5, 2.5, 3, 5, 6][p.lv] * hash(p.seed, 70)), next = d => poleAt(p.o, p.k + d) || poleAt(p.o, p.k + 2 * d); const q = next(1); if (q && clearLine(p, q)) span(out, p, q, Math.min(n, [3, 5, 8, 14, 18][q.lv]));
-    if (!q || !next(-1)) { all ??= around(i, j); let best = null, m = 48; for (const o of all) if (o.o !== p.o && o.kind < 3) { const d = Math.hypot(o.x - p.x, o.z - p.z); if (d < m && d > 3 && clearLine(p, o)) { m = d; best = o; } } if (best) span(out, p, best, Math.ceil(n * .7)); } }   // at a corner the wires go over to the next street
+    if (!q || !next(-1)) { if (!(all ??= around(i, j, end))) return null; let best = null, m = 48; for (const o of all) if (o.o !== p.o && o.kind < 3) { const d = Math.hypot(o.x - p.x, o.z - p.z); if (d < m && d > 3 && clearLine(p, o)) { m = d; best = o; } } if (best) span(out, p, best, Math.ceil(n * .7)); } }   // at a corner the wires go over to the next street
   c.cables = out; return c;
 }
 
@@ -307,6 +307,6 @@ export function updateStreet(x, z, d, budget) {
   if (panels.size > 3e4) for (const m of [panels, lots, bays, poles, levels]) m.clear();                    // plans can be made again, a long drive must not collect them
   for (const c of cells.values()) { const e = off(c.i, c.j); if (e > near + 60) { drop(c); continue; } if (c.mesh) { c.mesh.visible = e < near; c.mesh.castShadow = !Q.low && e < 32; c.near = !e; c.mesh.geometry.setDrawRange(0, e > (Q.low ? 0 : 50) ? c.t : Infinity); } }
   const n = Math.ceil(reach / C); for (let j = j0 - n; j <= j0 + n; j++) for (let i = i0 - n; i <= i0 + n; i++) { const e = off(i, j), k = id(i, j); if (e < near && !cells.get(k)?.done) todo.push([e, i, j, true]); if (e < reach && !lines.get(k)?.cables) todo.push([e + 60, i, j, false]); } todo.sort((a, b) => a[0] - b[0]); let left = todo.length;
-  for (const [, i, j, all] of todo) { if (performance.now() > end) break; const k = id(i, j); if (!all) { cablesIn(i, j); stale = true; left--; continue; } if (job && job.c.key !== k) { cells.delete(job.c.key); job = null; } if (!job) { const c = { i, j, key: k }; cells.set(k, c); job = { c, run: build(c) }; } let r; do r = job.run.next(); while (!r.done && performance.now() < end); if (r.done) { job = null; left--; } else break; }
+  for (const [, i, j, all] of todo) { if (performance.now() > end) break; const k = id(i, j); if (!all) { if (!cablesIn(i, j, end)) break; stale = true; left--; continue; } if (job && job.c.key !== k) { cells.delete(job.c.key); job = null; } if (!job) { const c = { i, j, key: k }; cells.set(k, c); job = { c, run: build(c) }; } let r; do r = job.run.next(); while (!r.done && performance.now() < end); if (r.done) { job = null; left--; } else break; }
   if (stale && !left || Math.hypot(x - seenAt[0], z - seenAt[1]) > 24) { seenAt = [x, z]; refresh(x, z, reach); } return left;
 }

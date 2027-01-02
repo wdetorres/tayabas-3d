@@ -102,7 +102,7 @@ export function surveyPlans(b, id) {
     // close-up work, shop fronts and door/fence queries on memory-limited phones.
     if (progressive && made.size >= 1024) made.delete(made.keys().next().value);
     made.set(id, l);
-  }
+  } else if (progressive) { made.delete(id); made.set(id, l); }     // asked for again: it stays longest, or a street would work out its own houses anew
   return l;
 }
 function plan(b, id, S, part, all) {
