@@ -114,20 +114,21 @@ async function start() {
   raising = true; const buildingCity = fraction => loading(fraction, 'Building the city');
   buildingCity(.61); await pause();
   build(D); for (const f of FILES) delete D[f]; buildingCity(.66); await pause();
-  groundTextures(); await pause(); initPaint(renderer, LIGHT ? 512 : LITE ? 1024 : 2048); await pause(); initTerrain(); scene.add(terrain.group); await pause();
+  groundTextures(); await pause(); await initPaint(renderer, LIGHT ? 512 : LITE ? 1024 : 2048, rest); await pause(); initTerrain(); scene.add(terrain.group); await pause();
   buildingCity(.71); await initCity(rest);
   buildingCity(.79); await buildLandmarks(rest); scene.add(city.group); await pause();
-  buildingCity(.85); initNature(LIGHT ? 1000 : LITE ? 1800 : 5000, renderer); if (LITE) { nature.reach = LIGHT ? 330 : 420; terrain.detail = 1.2; } scene.add(nature.group); Q.built = true; await pause(); initPeople(); scene.add(folk.group);
-  buildingCity(.91); await pause(); initRain(scene, LITE); await pause(); initTraffic(); await pause(); scene.add(initStreet(), route, ...initLine());
+  buildingCity(.85); await initNature(LIGHT ? 1000 : LITE ? 1800 : 5000, renderer, rest); if (LITE) { nature.reach = LIGHT ? 330 : 420; terrain.detail = 1.2; } scene.add(nature.group); Q.built = true; await pause(); await initPeople(rest); scene.add(folk.group);
+  buildingCity(.91); await pause(); initRain(scene, LITE); await pause(); await initTraffic(rest); await pause(); scene.add(initStreet(), route, ...initLine()); await pause();
   for (const o of [scene, terrain.group, city.group, nature.group]) o.matrixAutoUpdate = false;       // they stay where they are (the people's group does not); otherwise every picture works out the place of everything in them again
   controls = new MapControls(camera, canvas); Object.assign(controls, { enableDamping: true, dampingFactor: .14, zoomToCursor: true, minDistance: 45, maxDistance: 36000, maxPolarAngle: 1.5, rotateSpeed: .6 });
   controls.addEventListener('change', wake); controls.addEventListener('start', still);
   canvas.addEventListener('wheel', e => { if (mode === 'drive' || e === fed || e.ctrlKey) return; e.preventDefault(); e.stopImmediatePropagation(); roll = clamp(roll + e.deltaY * (e.deltaMode ? 30 : 1) * 2.6, -1500, 1500); rollAt = { clientX: e.clientX, clientY: e.clientY }; wake(); }, { capture: true, passive: false });       // a notch goes a good step nearer, spread over a few pictures
   for (const b of W.barangays) for (const r of b.rings) for (let i = 0; i < r.length; i += 2) { EDGE[0] = Math.min(EDGE[0], r[i]); EDGE[1] = Math.min(EDGE[1], r[i + 1]); EDGE[2] = Math.max(EDGE[2], r[i]); EDGE[3] = Math.max(EDGE[3], r[i + 1]); }
-  const h = OPEN(); setPose({ ...h, d: h.d * 2.4, el: h.el + 12 * deg, from: h.from + .35 }); resize(); addEventListener('resize', resize); updatePaint(0, 0, true);
+  const h = OPEN(); setPose({ ...h, d: h.d * 2.4, el: h.el + 12 * deg, from: h.from + .35 }); resize(); addEventListener('resize', resize); await pause(); updatePaint(0, 0, true); await pause();
   const redraw = () => { $('lost').close(); lostContext(); resetHouseTexture(); drawMasonry(renderer); redrawNature(); redrawPeople(); if (LITE && U.uSat.value) { U.uSat.value = null; ground2(upgraded).catch(() => ground2()).then(b => { satellite(b, true); wake(); }); } const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); }; canvas.addEventListener('webglcontextrestored', redraw); if (missed) redraw();   // phones drop the context in the background, and the street pictures with it
   try { if (!small) loading(.94); satellite(await picture, LITE); loading(.96, 'Getting ready'); } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
-  ui(); ready = true; await Promise.race([shaders(), new Promise(r => setTimeout(r, 8000))]);
+  ui(); ready = true; await pause(); await Promise.race([shaders(), new Promise(r => setTimeout(r, 8000))]);
+  for (const p of renderer.info.programs) { p.getUniforms(); await rest(); }       // asking the chip about all of them in the first picture would hold the page
   requestAnimationFrame(t => { try { last = t; tick(t); warm(); } catch (e) { console.error(e); return fail('Something went wrong while building the map.'); } if (!LITE) setTimeout(finer, 1500); loading(1); $('loader').remove(); $('doors').hidden = false; $('welcome').classList.remove('loading'); if (back) { again(); kept('back', null); back = null; } else flyTo(OPEN(), 7000, { turn: .004 }); });
 }
 // some devices take the picture away when graphics memory runs short, and not all give it back: open again at the same place in a lighter version. When that is not possible, say so instead of leaving a blank screen with only the names

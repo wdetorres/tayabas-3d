@@ -27,8 +27,8 @@ function kit(p, extra = 0) {                                 // what is in the h
 }
 
 // ---------- where people can go
-export function initPeople() {
-  for (const m of buildFigures()) people.group.add(m); people.group.visible = false; free = Array.from({ length: MAX }, (_, i) => MAX - 1 - i); corners = new Map();
+export async function initPeople(rest) {
+  for (const m of await buildFigures(rest)) people.group.add(m); people.group.visible = false; free = Array.from({ length: MAX }, (_, i) => MAX - 1 - i); corners = new Map();
   const mk = W.ways.find(o => o.name === 'Market Avenue'), i = mk && Math.floor(mk.p.length / 6) * 3; busy = [[0, -4], [-60, -40], ...(mk ? [[mk.p[i], mk.p[i + 1]]] : [])];                                                      // plaza, church front, market
   for (const o of W.ways) if (use(o)) for (let i = 0; i < o.p.length; i += 3) { const k = W.key(o.p[i], o.p[i + 1]); if (W.deg.get(k) === 2 && i && i + 3 < o.p.length) continue; const l = corners.get(k); if (l) l.push([o, i / 3]); else corners.set(k, [[o, i / 3]]); }
 }

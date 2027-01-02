@@ -208,11 +208,11 @@ export const MODELS = [
   M('mast', broad, { seed: 2319, R: [.8, 4.3], cy: 4.8, h0: 1.4, r: .11, limbs: 3, clumps: 30, cr: .55, cards: 11, far: 5, grow: 1.6, size: .8, reg: ['mangoB', 'roundA'], tint: [.86, .95, .9], low: -.95, taper: .75, squash: 1.2 }, -1),   // the drooping Indian mast tree of car parks and drives
 ];
 const PICS = 16;
-export function buildModels() {
-  MODELS.forEach((m, i) => {
+export async function buildModels(rest) {
+  for (const [i, m] of MODELS.entries()) { if (rest) await rest();
     m.id = i; m.row = m.pic === true ? i : m.pic; const a = m.f(true, m.o), b = m.f(false, m.o); m.g = [a.geometry(), b.geometry()]; m.tris = [a.i.length / 3, b.i.length / 3];
     let w = 0, lo = 0, hi = 0; for (let k = 0; k < a.p.length; k += 3) { w = max(w, hypot(a.p[k], a.p[k + 2])); lo = min(lo, a.p[k + 1]); hi = max(hi, a.p[k + 1]); } m.w = w; m.top = hi; m.box = [w * 1.03, (hi - .3) / 2, (hi + .3) / 2 * 1.03];   // half width, middle, half height of the picture
-  });
+  }
 }
 
 // ---------- ground plants, laid out in square patches. root = place in the patch and two random numbers
@@ -272,8 +272,8 @@ function setup() {
 }
 const frameDir = (k, r) => { const a = k / FRAME.n * 2 * PI, e = FRAME.tilt[r]; return [cos(a) * cos(e), sin(e), sin(a) * cos(e)]; };
 const halfHigh = (m, e) => m.box[2] * cos(e) + m.box[0] * sin(e) * .9;                                    // how tall a tree's picture is when seen from height angle e
-export function drawPlants(r) {
-  if (!sheets) setup(); const keep = [r.getRenderTarget(), r.autoClear, r.getClearColor(new THREE.Color()), r.getClearAlpha()], { leaf, slope, pic, picN, ink, shoot, join } = sheets, quad = one.geometry, u = shoot.uniforms; r.setClearColor(0, 0); r.autoClear = true;
+export async function drawPlants(r, rest) {
+  if (!sheets) setup(); if (rest) await rest(); const keep = [r.getRenderTarget(), r.autoClear, r.getClearColor(new THREE.Color()), r.getClearAlpha()], { leaf, slope, pic, picN, ink, shoot, join } = sheets, quad = one.geometry, u = shoot.uniforms; r.setClearColor(0, 0); r.autoClear = true;
   Object.assign(cam, { left: 0, right: SHEET[0], top: SHEET[1], bottom: 0, near: -100, far: 100 }); cam.position.set(0, 0, 0); cam.quaternion.identity(); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   for (const [t, k] of [[leaf, 0], [slope, 1]]) {           // painted smooth-edged on a scratch target, then copied: its four-sample buffers would hold 125 MB for good
     const big = new THREE.WebGLRenderTarget(t.width, t.height, { samples: 4 }); one.geometry = ink; one.material = inkMaterial(k); r.setRenderTarget(big); r.render(scene, cam); one.material.dispose();
@@ -281,7 +281,7 @@ export function drawPlants(r) {
   }
   const F = FRAME.size, S = F * 2, tmp = new THREE.WebGLRenderTarget(S * 8, S * 3, { count: 2 }); tmp.scissorTest = true;
   pic.texture.generateMipmaps = picN.texture.generateMipmaps = false; r.autoClear = false;
-  for (const m of MODELS) if (m.pic === true) {
+  for (const m of MODELS) if (m.pic === true) { if (rest) await rest();
     const g = m.g[0]; g.instanceCount = 1; one.geometry = g; one.material = shoot; tmp.viewport.set(0, 0, S * 8, S * 3); tmp.scissor.copy(tmp.viewport); r.setRenderTarget(tmp); r.clear();
     for (let j = 0; j < 3; j++) for (let k = 0; k < 8; k++) {
       const d = frameDir(k, j), h = halfHigh(m, FRAME.tilt[j]); Object.assign(cam, { left: -m.box[0], right: m.box[0], top: h, bottom: -h, near: 1, far: 200 }); cam.position.set(d[0] * 100, m.box[1] + d[1] * 100, d[2] * 100); cam.up.set(0, 1, 0); cam.lookAt(0, m.box[1], 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
