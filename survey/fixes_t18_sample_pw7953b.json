@@ -1,0 +1,98 @@
+{
+ "18270": {
+  "floors": 2,
+  "lower": {
+   "mat": "concrete",
+   "color": "#8a8578"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "in": [
+     2.2,
+     1.4,
+     0,
+     0
+    ],
+    "h": [
+     3,
+     2.8
+    ],
+    "m": [
+     "concrete #8a8578",
+     "concrete #9a9486"
+    ],
+    "t": "#6f6a60",
+    "par": 0.9,
+    "roof": "parapet #8a8578 room #9a9486",
+    "age": 0.8,
+    "w": {
+     "f": [
+      "open 1 37 0 2.55 d170 #57504a; open 64 99 0 2.57 d155 #544b48; posts 2 98 0 2.74 #9a9997 n4; wash 5 35 2.29 n4; leaf 40 61 0 2.24 #684437",
+      "pane 4 29 .85 2.15 l2 r3 #664433 + iron #664433; balc 31 100 0 .95 #eedddd d90 bars cage; leaf 43 54 0 2.1 r3; pane 66 88 .85 2.15 l2; band 0 100 2.5 2.8 #776666 p5"
+     ]
+    },
+    "y": [
+     "f 1.5 | wall 0 72 0 .15 #aaaa99; wall 87 100 0 .15 #aaaa99; iron 0 72 .15 1.5 #eedddd; iron 87 100 .15 1.5 #eedddd; gate 72 87 0 1.5 #eedddd bars"
+    ],
+    "x": [
+     "skirt f 2.89 1.64 .38 #659448",
+     "paved"
+    ]
+   }
+  ]
+ },
+ "18274": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#8a7f70"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "in": [
+     1.2,
+     1.4,
+     0,
+     0
+    ],
+    "h": [
+     2.7,
+     2.7
+    ],
+    "m": [
+     "plaster #8a7f70",
+     "boards #6f5f4f"
+    ],
+    "t": "#c9c6bd",
+    "roof": "gable side #8f8a84 18 1.1",
+    "age": 0.85,
+    "k": "shop",
+    "n": "food",
+    "w": {
+     "f": [
+      "shop 58 88 0 2.3; stall 56 84 0 .9 #8a8a84 d60; leaf 91 99 0 2.1 #9a2f2c r1; pane 6 22 .9 2.1 l2 #7a6a58; leaf 28 38 0 2.1 #5a4438; stall 9 49 0 .89 #4f8f6a d127; cloth 40 54 .1 .9 #4f9a72 o75",
+      "shell 4 28 .8 2.1 l4 #7a6a58; shell 33 56 .8 2.1 l4 #7a6a58; balc 58 98 0 .9 #d9d4c4 d50 turned; pane 62 94 .9 2.1 l3 #7a6a58"
+     ],
+     "r": [
+      "band 0 100 0 2.7 #9a9690 block p2",
+      "band 0 100 0 2.7 #9a9690 block p2"
+     ]
+    },
+    "x": [
+     "skirt f0-57 2.64 2.06 .45 #e8dccb post",
+     "skirt f56-100 2.5 1.6 .5 #5f9f7a post"
+    ]
+   }
+  ]
+ }
+}

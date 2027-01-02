@@ -1,0 +1,145 @@
+{
+ "22051": {
+  "floors": 1,
+  "lower": {
+   "mat": "sheet",
+   "color": "#dcb92e"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     3
+    ],
+    "m": [
+     "sheet #dcb92e"
+    ],
+    "t": "#8f8b83",
+    "roof": "shed #26365a 8 .8",
+    "age": 0.55,
+    "k": "shop",
+    "n": "print",
+    "w": {
+     "f": [
+      "shop 14 34 0 2.4; shop 38 58 0 2.4; band 60 61.5 0 3 #dcb92e p3; shop 63 96 0 2.4; stall 66 92 0 .8 d60; band 0 100 2.5 3 #26365a p6; band 12 58 3.1 5 #e9e9e5 p10 flat"
+     ],
+     "r": [
+      "band 0 100 2.4 3 #26365a p5; band 30 42 1 1.9 #c9a420 p3"
+     ]
+    },
+    "x": [
+     "skirt f58-100 2.75 1.43 .39 #97543a post",
+     "paved 14"
+    ],
+    "y": [],
+    "in": [
+     4.8,
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "22036": {
+  "floors": 2,
+  "lower": {
+   "mat": "sheet",
+   "color": "#7a5f52"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f0",
+    "in": [
+     1.3
+    ],
+    "h": [
+     3.3,
+     1.7
+    ],
+    "m": [
+     "sheet #7a5f52",
+     "plaster #9ca5a8"
+    ],
+    "t": "#7a3034",
+    "roof": "shed #8f959a 8 .6",
+    "age": 0.5,
+    "out": [
+     -3,
+     0,
+     0,
+     0
+    ],
+    "k": "shop",
+    "n": "clinic",
+    "w": {
+     "f": [
+      "fold 1 81 0 2.64 #702d2c; band 82 100 0 3.23 #d3d2c9 p3; hood 0 92 2.65 3.13 #878e90 d93",
+      "band 0 100 1.4 1.7 #8a9396 p15"
+     ],
+     "r": [
+      "band 2 44 0 3.3 #9ca5a8 p2; band 5 42 .3 1.7 #dfe6da p5; band 5 42 .3 .55 #3f8a4a p7; fold 46 74 0 2.6 #663322; grid 78 97 0 2.2 #333333",
+      "band 0 100 1.4 1.7 #8a9396 p15"
+     ],
+     "b": [
+      "band 0 100 0 3.3 #888888 p1; band 0 100 3.1 3.3 #333333 p4",
+      "band 0 100 0 2.8 #888888 p1"
+     ]
+    },
+    "x": [
+     "skirt fr 3.3 1.5 .42 #888888"
+    ],
+    "y": []
+   }
+  ]
+ },
+ "716.9,10.8": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#2f6fd0"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3.1,
+     2.9
+    ],
+    "m": [
+     "plaster #2f6fd0",
+     "plaster #3a7ad8"
+    ],
+    "roof": "deck #8f9294",
+    "age": 0.35,
+    "k": "shop",
+    "w": {
+     "f": [
+      "open 3 98 0 3 d158 #393339; band 1 45 0 2.15 #4385c2 sheet p14; band 56 99 0 2.15 #4584c4 sheet p14; leaf 45 56 0 1.84 #37393e o-155; band 48 51 2.16 3.1 #bac5c5 p16",
+      "open 2 98 .12 2.58 d130 #44698f; balc 1 99 0 .97 #38628b d93 bars; iron 1 99 .93 2.54 #3c6895 o91"
+     ],
+     "r": [
+      "band 0 100 0 3.4 #8f8b85 concrete",
+      "band 0 100 0 3.4 #8f8b85 concrete"
+     ]
+    },
+    "t": "#1f56b8",
+    "x": [],
+    "y": [],
+    "n": "store"
+   }
+  ]
+ }
+}

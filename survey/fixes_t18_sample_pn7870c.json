@@ -1,0 +1,63 @@
+{
+ "footprints": [
+  {
+   "where": "Pagbilao Road in the gap east of the mint green doorway",
+   "what": "Narrow green porch with three arched windows above",
+   "poly": [
+    [
+     251.79,
+     -217.82
+    ],
+    [
+     249.36,
+     -219.06
+    ],
+    [
+     247.13,
+     -214.67
+    ],
+    [
+     249.55,
+     -213.43
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 2,
+    "wide": 2.73,
+    "lower": {
+     "mat": "plaster",
+     "color": "#93af70"
+    },
+    "part": {
+     "at": "f1",
+     "k": "home",
+     "h": [
+      2.89,
+      2.68
+     ],
+     "m": [
+      "plaster #93af70",
+      "plaster #957562"
+     ],
+     "roof": "gable side #865744 17 .4 tile",
+     "age": 0.63,
+     "w": {
+      "f": [
+       "open 5 95 0 2.46 d129 #53493f; leaf 12 40 0 2.21 #574a3a o-125; pane 48 91 .91 2.18 l2 o-125",
+       "pane 6 34 .65 2.19 l1 round #bfdbca; pane 37 64 .65 2.34 l1 round #bfdbca; pane 68 94 .65 2.17 l1 round #bfdbca"
+      ]
+     },
+     "y": [
+      "f .35 | plant 1 51 0 n6 big s149; plant 54 99 0 n5 spiky s122"
+     ],
+     "x": [
+      "skirt f 2.87 1.49 .43 #a89e85 post"
+     ]
+    }
+   },
+   "own": 1
+  }
+ ]
+}

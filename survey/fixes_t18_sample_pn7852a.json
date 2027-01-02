@@ -1,0 +1,250 @@
+{
+ "20754": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d6bb52"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "s": [
+     0,
+     18
+    ],
+    "at": "f0",
+    "h": [
+     2.5
+    ],
+    "m": [
+     "plaster #d6bb52"
+    ],
+    "roof": "shed #8a5a48 8 .9",
+    "age": 0.5,
+    "k": "home",
+    "w": {
+     "f": [
+      "pane 6 94 1 2.1 l3 + iron #2f55a8"
+     ]
+    },
+    "t": "#6a7a5c",
+    "out": [
+     0.3,
+     0,
+     0,
+     0
+    ],
+    "x": []
+   },
+   {
+    "s": [
+     18,
+     45
+    ],
+    "h": [
+     3.3,
+     2.8
+    ],
+    "m": [
+     "plaster #e4e2dc",
+     "boards #dedcd6"
+    ],
+    "roof": "gable side #8a4a43 18 .6",
+    "age": 0.5,
+    "k": "shop",
+    "w": {
+     "f": [
+      "shop 2 60 0 2.6; leaf 66 88 0 2.1 r3; stall 4 50 0 .85 d60; pipe 96 98 0 3.3 #ddddbb",
+      "leaf 5 39 .85 2.15 l2 r3 #775533 + iron box d25; pots 7 37 .85 n2 d18; pots 69 93 .85 n2 d18; pane 67 95 .85 2.15 l2 + iron box d25; pipe 96 98 0 2.8 #ddddbb"
+     ],
+     "r": [
+      "band 0 100 0 3.3 #8a2f30 sheet p3",
+      "band 0 100 0 2.8 #8a2f30 sheet p3"
+     ]
+    },
+    "t": "#7a2f33",
+    "out": [
+     0.3,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "s": [
+     45,
+     80
+    ],
+    "h": [
+     3,
+     2.8
+    ],
+    "m": [
+     "plaster #e6d9a0",
+     "plaster #e9ddaa"
+    ],
+    "roof": "deck #b9b2a0",
+    "age": 0.5,
+    "k": "shop",
+    "w": {
+     "f": [
+      "leaf 8 28 0 2.1 #6a4a3a; pane 42 90 .9 2.15 l4 + iron #f0f0ec",
+      "leaf 14 32 0 2.1 r2; pane 48 86 .85 2.15 l3; balc 0 100 0 .95 #f0ead0 d90 turned"
+     ],
+     "b": [
+      "band 0 100 0 3 #958e81 block p4; vent 3 51 1.62 2.14 #807667 block",
+      "band 0 100 0 2.8 #97433d p4"
+     ]
+    },
+    "t": "#cdbb85",
+    "out": [
+     0.8,
+     0,
+     0,
+     0
+    ],
+    "x": [
+     "dish"
+    ],
+    "y": [
+     "f 1 | wall 0 40 0 .3 #ece4c4; iron 0 40 .3 1 #ece4c4; gate 40 62 0 1 #ece4c4 bars; iron 62 100 .3 1 #ece4c4",
+     "f .4 | plant 60 100 0 n3 big"
+    ]
+   },
+   {
+    "s": [
+     80,
+     100
+    ],
+    "h": [
+     3,
+     2.8
+    ],
+    "m": [
+     "plaster #5f9a6a",
+     "plaster #e6e4dc"
+    ],
+    "roof": "shed #8d5a45 8 1.2",
+    "age": 0.5,
+    "k": "shop",
+    "w": {
+     "f": [
+      "pane 8 52 .9 2.1 l2 + iron #f2f2ee; leaf 62 94 0 2.1 #33302c",
+      "band 0 100 0 .9 #f0efea p5; open 3 97 .95 2.4 d110; jal 3 40 .95 2.4 l2"
+     ],
+     "r": [
+      "band 0 100 0 3 #b6a996 p2; leaf 8 25 0 2.1 #514136; pane 38 67 .88 2.27 l3 + iron #827e72; stall 36 71 0 .87 #79604a d38",
+      "band 0 100 0 2.8 #d9d6c8 boards p2; jal 14 65 .9 2.23 l4 #81816d"
+     ],
+     "b": [
+      "band 0 100 0 3 #978d78 block p4; vent 12 87 1.6 2.19 #817764 block",
+      "band 0 100 0 2.8 #d7ccc5 p4; jal 12 85 1.01 2.21 l4 #6d7959"
+     ]
+    },
+    "t": "#9a958c",
+    "out": [
+     0.7,
+     0,
+     0,
+     0
+    ],
+    "y": [
+     "f .4 | plant 0 100 0 n4",
+     "r .1 | gate 114 186 0 .65 #21417b solid; iron 114 186 .64 1.78 #224e95; posts 114 186 0 1.84 #274678 n3",
+     "r .22 | plant 49 95 0 n4 big"
+    ],
+    "x": [
+     "skirt f 2.7 1 .28 #8a4f38",
+     "skirt r 2.7 .7 .28 #8a4f38",
+     "skirt b 2.61 1.42 .3 #8b806c post"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "share": 0.18,
+    "floors": 1,
+    "in": [
+     0
+    ]
+   },
+   {
+    "share": 0.27,
+    "floors": 2,
+    "in": [
+     0
+    ]
+   },
+   {
+    "share": 0.35,
+    "floors": 2,
+    "in": [
+     0
+    ]
+   },
+   {
+    "share": 0.2,
+    "floors": 2,
+    "in": [
+     0
+    ]
+   }
+  ]
+ },
+ "20935": {
+  "floors": 1,
+  "lower": {
+   "mat": "concrete",
+   "color": "#a59478"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     2.8
+    ],
+    "m": [
+     "concrete #a59478"
+    ],
+    "roof": "shed #9c8b7a 8 .4",
+    "age": 0.8,
+    "w": {
+     "f": [
+      "leaf 4 21 0 2.1 r1 #664433; grid 29 71 .78 2.1 #497481; band 79 99 0 2.8 #9b533f sheet p4; stall 26 57 0 .8 #977752 d34"
+     ]
+    },
+    "x": [
+     "paved",
+     "skirt f4-66 2.52 1.58 .42 #3b649d post"
+    ],
+    "in": [
+     0,
+     1.86,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "trees": [
+  [
+   20.9,
+   -467,
+   16,
+   0.84
+  ],
+  [
+   22.1,
+   -465.4,
+   18,
+   1.03
+  ]
+ ]
+}

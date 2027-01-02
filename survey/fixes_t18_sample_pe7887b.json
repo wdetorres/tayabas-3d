@@ -1,0 +1,48 @@
+{
+ "22030": {
+  "floors": 3,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e6e4dc"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f0",
+    "in": [
+     1.4
+    ],
+    "h": [
+     3.3,
+     2.8,
+     2.8
+    ],
+    "m": [
+     "plaster #e6e4dc"
+    ],
+    "t": "#6fae8c",
+    "roof": "shed #b9a49c 8 .6",
+    "age": 0.1,
+    "k": "shop",
+    "n": "pawn",
+    "w": {
+     "f": [
+      "show 2 17 .4 2.8 l3; show 18 33 .4 2.8 l3; band 34 35.5 0 3.3 #eeeeea p8; open 37 61 0 2.73 d489 #302b24; band 61 64 0 3.24 #927a63 split p19; roll 65 74 0 2.63 #604637; pane 76 94 0 2.52 l3 #e2e2d8; band 95 99 0 3.17 #917960 split p16; sign 1 21 2.95 4.3 #eeeeee o9; sign 22 34 2.95 4.3 #cc9933 o9",
+      "band 2 46 .06 2.73 #7ac592 glass; band 49 98 .06 2.73 #88c9a0 glass; band 95 100 0 2.8 #e7e6df p8",
+      "band 2 46 .06 2.73 #7ac592 glass; band 49 98 .06 2.73 #88c9a0 glass; band 95 100 0 2.8 #e7e6df p8"
+     ]
+    },
+    "x": [
+     "paved"
+    ],
+    "y": [
+     "f 1.2 | wall 1 33 0 .4 #c07a50; iron 4 30 .4 1.3 #c8ccd0 level",
+     "f .1 | wall 0 1 0 1.1 #eeeeea"
+    ]
+   }
+  ]
+ }
+}

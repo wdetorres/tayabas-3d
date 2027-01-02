@@ -1,0 +1,43 @@
+{
+ "17858": {
+  "floors": 2,
+  "lower": {
+   "mat": "concrete",
+   "color": "#a09a90"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "in": [
+     0.7
+    ],
+    "h": [
+     3.3,
+     2.8
+    ],
+    "m": [
+     "concrete #a09a90"
+    ],
+    "t": "#6f6a62",
+    "roof": "deck #8a857c raw",
+    "age": 0.6,
+    "k": "shop",
+    "n": "food",
+    "w": {
+     "f": [
+      "fold 3 21 0 2.49 wood #6a4335; open 23 74 0 2.54 d172 #3b2c21; fold 75 98 0 2.53 wood #6a4335; stall 23 69 0 1.49 #ac4236 d57 glass; iron 3 97 2.6 2.84 #403637 h",
+      "open 2 98 0 2.45 d150; balc 0 100 0 .95 #a09a90 d90 bars; leaf 15 35 0 2.1 r3 o-148; pane 50 85 .85 2.15 l2 o-148"
+     ]
+    },
+    "x": [
+     "skirt f 3.22 .97 .36 #7f6654",
+     "paved"
+    ]
+   }
+  ]
+ }
+}

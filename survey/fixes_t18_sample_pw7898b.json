@@ -1,0 +1,44 @@
+{
+ "18245": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b5ad98"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "in": [
+     1.1
+    ],
+    "h": [
+     3.3,
+     2.8
+    ],
+    "m": [
+     "plaster #b5ad98",
+     "boards #b9b8ae"
+    ],
+    "t": "#304e38",
+    "roof": "gable side #5f7f74 18 1.6",
+    "age": 0.8,
+    "k": "shop",
+    "n": "food",
+    "w": {
+     "f": [
+      "open 1 19 0 2.65 d265 #473933; band 20 33 0 2.8 #c26036 p4; band 33 46 0 2.85 #429782 p4; shop 21 44 1.03 2.04; awn 19 45 2.06 2.46 #cd6c35 d87; open 47 54 0 2.32 d147 #3c342f; band 55 100 0 3.3 #b4cfa2 p2; pane 62 77 .97 2.15 l2 r1 cur #b6b5a4 + iron mesh #6e6253; pots 61 76 .97 n4 o18; pane 80 97 .27 2.41 l3 #cdc3ac + iron dia #e3d9bf; pots 49 99 0 n7 o37",
+      "pane 3 30 .85 2.15 l3 r3 #775533 cur; pane 31 58 .85 2.15 l3 r3 #775533; pane 59 86 .85 2.15 l3 r3 #775533; open 88 99 0 2.45 d150; pots 78 96 .85 n2; pipe 98 99 0 2.8 #664433; pots 27 77 .81 n6 o30"
+     ]
+    },
+    "x": [
+     "skirt f 3.1 1.49 .62 #49786b",
+     "paved"
+    ]
+   }
+  ]
+ }
+}

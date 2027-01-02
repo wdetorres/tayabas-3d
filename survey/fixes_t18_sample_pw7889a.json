@@ -1,0 +1,163 @@
+{
+ "16692": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d9a03f"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "s": [
+     0,
+     45
+    ],
+    "at": "f3",
+    "in": [
+     0.5
+    ],
+    "h": [
+     3.0,
+     2.8
+    ],
+    "m": [
+     "plaster #d9a03f"
+    ],
+    "t": "#4f8a6a",
+    "roof": "parapet #9c8a6a",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "shop 4 29 .71 2.46 + iron #753924; open 31 51 0 2.34 d117 #58342c; shop 53 96 .76 2.49 + iron #644941; band 0 100 2.48 2.73 #a84d3b p18; wash 51 92 2.42 n6 o39",
+      "pane 7 33 .85 2.15 l1; leaf 37 63 0 2.1 r3; pane 67 93 .85 2.15 l1; balc 0 100 0 .95 #eedddd d80 turned"
+     ],
+     "l": [
+      "band 0 100 0 3 #446644 sheet p1",
+      "band 0 100 0 2.8 #446644 sheet p1"
+     ]
+    },
+    "x": [
+     "skirt f 2.94 1.38 .33 #a54936",
+     "dish"
+    ],
+    "k": "shop",
+    "n": "clothes"
+   },
+   {
+    "s": [
+     45,
+     100
+    ],
+    "h": [
+     3.0,
+     2.8
+    ],
+    "m": [
+     "concrete #a09a90"
+    ],
+    "t": "#5f8a6a",
+    "roof": "parapet #8f897f",
+    "age": 0.8,
+    "k": "shop",
+    "w": {
+     "f": [
+      "roll 2 81 0 2.6 #b9bbb8; band 0 100 2.8 3 #668866 p4",
+      "pane 6 85 .85 2.15 l5 + iron box d25 #447755"
+     ]
+    },
+    "y": [
+     "f .2 | steps 2 22 0 2.6"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "share": 0.45,
+    "floors": 2,
+    "in": [
+     0.5
+    ]
+   },
+   {
+    "share": 0.55,
+    "floors": 2,
+    "in": [
+     0
+    ]
+   }
+  ]
+ },
+ "18174": {
+  "floors": 2,
+  "lower": {
+   "mat": "concrete",
+   "color": "#97928a"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f2",
+    "h": [
+     2.6,
+     2.6
+    ],
+    "m": [
+     "concrete #97928a",
+     "sheet #8d98a2"
+    ],
+    "t": "#8a4a35",
+    "roof": "shed #7a4a3a 8 .6",
+    "age": 0.8,
+    "w": {
+     "f": [
+      "pane 14 36 .8 1.9 l3 #3f6a4a + iron #333333; open 44 58 0 2.1 d150; leaf 62 76 0 2.1 #5a4638",
+      "band 0 100 2.35 2.6 #2f5fae p3; leaf 60 78 .5 2.2 #7a4a38; band 78 100 .2 1 #a5a8a6 sheet p3"
+     ],
+     "l": [
+      "pane 22 68 .6 1.54 l3 #385b43 + iron h #554430; band 1 99 0 .35 #6b675e p4; band 21 68 .51 .63 #8a826b p12",
+      "band 0 100 0 2.6 #879198 sheet p2; band 0 100 2.4 2.6 #4b7191 p4; open 38 64 .72 2.29 d43 #403629; band 16 37 .72 2.26 #8a6d59 boards p8; band 65 81 .72 2.26 #9e7158 boards p8"
+     ],
+     "r": [
+      "pane 58 84 .8 1.9 l3 #3f6a4a + iron #333333",
+      "band 0 100 0 2.6 #8d98a2 sheet p2; band 0 100 2.35 2.6 #2f5fae p3; leaf 52 72 .5 2.1 #7a4a38"
+     ],
+     "b": [
+      "pane 12 33 .64 1.49 l3 + iron #614f41; pane 64 83 .64 1.53 l3 + iron #54453f; band 0 99 0 .29 #675f55 p5",
+      "band 0 100 0 2.56 #a1a39f sheet p2; open 63 76 .69 2.04 d64 #443933; wash 41 56 1.98 n3 o21"
+     ]
+    },
+    "x": [
+     "skirt f10-48 2.4 .8 .35 #8f8b86",
+     "skirt f48-100 2.5 .46 .27 #8a4a34",
+     "skirt l 2.62 .93 .42 #904e39",
+     "skirt l14-66 1.79 .58 .17 #948875",
+     "skirt b44-100 2.6 1.3 .4 #804a3b"
+    ],
+    "in": [
+     2.4,
+     0.6,
+     0.68,
+     0.76
+    ],
+    "y": [
+     "f .28 | pots 2 29 0 n4",
+     "l .45 | wall 69 97 0 1.82 #776f60 stone"
+    ]
+   }
+  ]
+ },
+ "trees": [
+  [
+   -103.8,
+   -303.1,
+   7,
+   0.76
+  ]
+ ]
+}

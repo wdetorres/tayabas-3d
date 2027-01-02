@@ -2,13 +2,13 @@
 
 Goal: somebody who knows the street would not object to what we draw. Needed: the poblacion, Muntimbayan up to the city hall, Mateuna, the TCHI area, and every pasada route. An area is finished when a fresh random sample gets at least **11 of 12** views right. Go on until then.
 
-State on January 1, 2027 (branch `pasada`):
+Review progress on `codex/regidor-review` is in [REVIEW.md](REVIEW.md). Counts include the reviewed stretches. Poblacion scores use the latest random sample before corrections.
 
 | Area | Stretches done | Last score |
 |---|---|---|
-| PE, poblacion east | 9 of 17 | 8 of 12 |
-| PN, poblacion north | 11 of 18 | 8 of 12 |
-| PW, poblacion west | 9 of 13 | 8 of 12 |
+| PE, poblacion east | 17 of 17 | 11 of 12 |
+| PN, poblacion north | 18 of 18 | 11 of 12 |
+| PW, poblacion west | 13 of 13 | 11 of 12 |
 | M1, Mateuna, village streets | 9 of 13 | 9 of 12 |
 | M2, Mateuna, Pagbilao road and bypass | 7 of 7 | 9 of 12 |
 | B, Muntimbayan | 8 of 14 | 9 of 12 |
@@ -16,7 +16,7 @@ State on January 1, 2027 (branch `pasada`):
 
 `STREETS.md` lists the stretches with their points, `MISTAKES.md` what the inspections found.
 
-Best order: the open mistakes of PN 10 and 11, M1 8 and 9, PW 8 and 9; then TCHI from stretch 3; then the other stretches marked TO DO. Also open: the guard house of the substation (near x 1481, z 469) should stand about 3 m further back and be about 4 m wide.
+For Poblacion, see the review log for checks that still need local evidence. Other pending checks include M1 8 and 9 and TCHI from stretch 3. Also open: the guard house of the substation (near x 1481, z 469) should stand about 3 m further back and be about 4 m wide.
 
 ## One stretch
 

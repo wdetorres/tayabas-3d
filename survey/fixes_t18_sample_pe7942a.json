@@ -1,0 +1,55 @@
+{
+ "22162": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d3d0c6"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     3.0,
+     2.8
+    ],
+    "m": [
+     "plaster #d3d0c6",
+     "plaster #e8e6de"
+    ],
+    "t": "#5e2a26",
+    "so": "#e6e4dc",
+    "roof": "gable front #cfc9bd 18 1",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "wall 0 31 0 1.66 #e0d9cb; iron 2 31 1.68 2.17 #61524a; open 32 48 0 2.3 d147 #412e29; iron 32 48 0 2.28 #6b463e bars; band 50 99 .18 2.12 #984f46 planks p5; iron 50 99 0 .18 #733834; iron 50 99 2.1 2.39 #642f29; posts 51 99 0 2.38 #75453a n3 o12",
+      "band 0 100 .55 .63 #513d2e p6; shell 24 76 .65 2.12 l5 #493932; posts 24 76 0 2.54 #4f3425 n2 o7; vent 83 95 1.23 1.9 #5c3b2e"
+     ],
+     "r": [
+      "",
+      "shell 19 29 .85 2.15 l3 #6a4a3a; pane 47 54 .85 2.15 l2; pane 72 81 .85 2.15 l2"
+     ]
+    },
+    "y": [
+     "r .21 | plant 1 23 0 n7 big s135"
+    ],
+    "x": [
+     "skirt f 2.68 .91 .36 #9d4639",
+     "skirt r 2.65 .62 .31 #9d4639"
+    ]
+   }
+  ]
+ },
+ "trees": [
+  [
+   639.8,
+   176.8,
+   6,
+   0.76
+  ]
+ ]
+}

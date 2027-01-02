@@ -1,0 +1,61 @@
+{
+ "22100": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d9b23a"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3.3
+    ],
+    "m": [
+     "plaster #d9b23a"
+    ],
+    "t": "#8f3f40",
+    "par": 0.9,
+    "roof": "parapet #7a4a48",
+    "age": 0.5,
+    "k": "shop",
+    "n": "clothes",
+    "w": {
+     "f": [
+      "shop 1 79 0 2.6; stall 4 60 0 .8 d120 #5577aa; wash 7 74 2.45 n8; roll 82 96 0 2.6 #3a302c; band 0 100 3.3 4.2 #8a3b33 sheet p6 flat; band 0 80 3.05 3.3 #7a332c sheet p14"
+     ],
+     "l": [
+      "band 0 100 0 3.3 #a09c94 p1; band 0 100 3.3 4.2 #8a3b33 p2 flat"
+     ]
+    },
+    "x": [
+     "skirt f0-80 3 3.2 .87 #8dcbac post"
+    ]
+   }
+  ]
+ },
+ "trees": [
+  [
+   820.3,
+   67.8,
+   18,
+   0.65
+  ],
+  [
+   822.5,
+   68.7,
+   18,
+   1.27
+  ],
+  [
+   817.1,
+   67.2,
+   17,
+   1.22
+  ]
+ ]
+}

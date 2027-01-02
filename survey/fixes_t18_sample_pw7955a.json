@@ -1,0 +1,38 @@
+{
+ "17929": {
+  "floors": 2,
+  "lower": {
+   "mat": "concrete",
+   "color": "#8f8d88"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     3.0,
+     2.8
+    ],
+    "m": [
+     "concrete #8f8d88",
+     "planks #a09584"
+    ],
+    "t": "#4f4a45",
+    "roof": "shed #6a625a 8 .6",
+    "age": 0.8,
+    "w": {
+     "f": [
+      "open 2 52 0 2.43 d178 #392f29; posts 1 53 0 2.49 #704933 n3; cloth 17 29 .4 1.91 #dfb63a o11; grid 57 71 0 2.3 #d8d9d7 h; grid 76 95 0 2.32 #e0e2df h",
+      "leaf 30 50 .5 2 r1 #9a8d7a; open 50 72 .5 2 d150 #433831; leaf 72 88 .5 2 r1 #9a8d7a; cloth 20 26 1.1 2 #e9e9e6; cloth 52 59 .57 1.41 #efefeb o6; ac 84 95 .47 1.15"
+     ]
+    },
+    "x": [
+     "skirt f 2.72 1.16 .41 #88786e"
+    ]
+   }
+  ]
+ }
+}

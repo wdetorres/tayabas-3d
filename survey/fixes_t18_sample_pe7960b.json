@@ -1,0 +1,51 @@
+{
+ "248.3,254.5": {
+  "floors": 1,
+  "lower": {
+   "mat": "block",
+   "color": "#797b77"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f2",
+    "h": [
+     3
+    ],
+    "m": [
+     "block #797b77"
+    ],
+    "t": "#8a6a4a",
+    "roof": "parapet #8f8c86 raw",
+    "age": 0.3,
+    "k": "wall",
+    "w": {
+     "f": [
+      "band 0 32 0 1.1 #8a8881 block p3; band 33 99 0 .78 #41684b sheet p6; band 0 100 2.39 2.54 #93785e p10; posts 2 99 0 3 #91765a n6; iron 32 98 .77 2.22 #777b75 mesh"
+     ],
+     "r": [
+      "band 0 100 0 2.2 #3f6f52 sheet p4"
+     ],
+     "l": [
+      "band 0 100 0 2.2 #3f6f52 sheet p4"
+     ]
+    },
+    "state": "works",
+    "par": 0.4,
+    "x": [],
+    "y": [
+     "f .37 | wall 3 31 0 1.21 #92918a block; wall 32 96 0 .72 #44634a; iron 32 96 .72 2.16 #78857f mesh; posts 32 96 0 2.18 #9c9889 n4"
+    ],
+    "in": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ }
+}

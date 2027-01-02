@@ -1,0 +1,135 @@
+{
+ "17213": {
+  "floors": 1,
+  "lower": {
+   "mat": "block",
+   "color": "#a39a8c"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f2",
+    "in": [
+     1.2,
+     0,
+     0,
+     2.5
+    ],
+    "h": [
+     2.8
+    ],
+    "m": [
+     "block #a39a8c"
+    ],
+    "t": "#e6e4dc",
+    "roof": "gable side #b9b6a8 18 .6",
+    "age": 0.8,
+    "w": {
+     "f": [
+      "pane 11 38 .93 2.22 l2 + iron #54483e; hood 9 40 2.14 2.45 #9a7660 d57; leaf 43 61 0 2.19 #635448; pane 66 94 .88 2.17 l2 + iron #494337"
+     ],
+     "l": [
+      "band 0 100 0 2.8 #999488 block p1"
+     ],
+     "r": [
+      "band 0 100 0 2.8 #999488 block p1"
+     ]
+    },
+    "x": [
+     "skirt f 2.72 1.3 .39 #adaca4"
+    ],
+    "y": [
+     "f .22 | plant 13 39 0 n6 big s118"
+    ]
+   }
+  ]
+ },
+ "17205": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#a99f8f"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "s": [
+     0,
+     42
+    ],
+    "at": "f1",
+    "h": [
+     2.8
+    ],
+    "m": [
+     "plaster #a99f8f"
+    ],
+    "roof": "shed #8a5238 8 .6",
+    "age": 0.8,
+    "w": {
+     "f": [
+      "grid 1 26 0 2.19 #4f3b38; pane 31 95 .82 2.2 l3 + iron #aa3333; cloth 31 97 .71 2.23 #b45345 stripe o18; cloth 1 26 1.65 2.2 #d0c7bb stripe o12"
+     ],
+     "l": [
+      "cloth 78 100 .13 2.12 #b45345 stripe o11; band 76 78 0 2.71 #998d7d p7"
+     ]
+    },
+    "x": [
+     "skirt f 2.3 1 .28 #885533"
+    ]
+   },
+   {
+    "s": [
+     42,
+     100
+    ],
+    "in": [
+     2.3
+    ],
+    "h": [
+     3.0
+    ],
+    "m": [
+     "plaster #cdbfb0"
+    ],
+    "t": "#a85f42",
+    "roof": "gable front #b0623f 12 .6",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "pane 8 48 .9 2.15 l2 + iron ring #eedddd; pane 52 92 .9 2.15 l2 + iron ring #eedddd; wash 9 95 2.1 n5"
+     ]
+    },
+    "y": [
+     "f 3 | wall 0 100 0 1 #888888; iron 0 100 1 1.9 #cc7733",
+     "f 2.79 | wash 2 94 1.89 n7"
+    ],
+    "x": [
+     "paved"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "share": 0.42,
+    "floors": 1,
+    "in": [
+     0
+    ]
+   },
+   {
+    "share": 0.58,
+    "floors": 1,
+    "in": [
+     2.3
+    ]
+   }
+  ]
+ }
+}

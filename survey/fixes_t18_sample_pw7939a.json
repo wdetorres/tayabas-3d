@@ -1,0 +1,51 @@
+{
+ "-124.6,-159.4": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#86bb90"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3
+    ],
+    "m": [
+     "plaster #86bb90"
+    ],
+    "t": "#3f6a54",
+    "roof": "gable side #7a6a5a 14 .9",
+    "age": 0.6,
+    "w": {
+     "f": [
+      "leaf 36 47 0 2.17 #56362a; pane 54 90 .91 2.14 l4 + iron #dcdbce"
+     ],
+     "r": [
+      "pane 12 34 .9 2.15 l3 #f0f0ec; jal 58 80 .9 2.15 l3 #888888"
+     ],
+     "l": [
+      "band 0 100 0 3 #a09c94 block p2"
+     ]
+    },
+    "y": [
+     "f 1.64 | gate 1 21 0 1.95 #78a582 bars; wall 22 100 0 1.37 #996f50 concrete; iron 22 100 1.37 2.08 #6fab85 turned; posts 22 100 0 2.08 #91684f n3",
+     "r .47 | wall 0 100 0 1.37 #996f50 concrete; iron 0 100 1.37 1.96 #6fab85 bars",
+     "f .18 | plant 17 26 0 n4 big s124"
+    ],
+    "x": [
+     "lamp n1",
+     "paved"
+    ],
+    "in": [
+     1.03
+    ],
+    "k": "home"
+   }
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "22059": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#a59f90"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     3.3,
+     2.8
+    ],
+    "m": [
+     "plaster #a59f90",
+     "plaster #e4e1d8"
+    ],
+    "t": "#2f5a48",
+    "roof": "hip #4f7a68 20 .6",
+    "age": 0.5,
+    "k": "office",
+    "n": "store",
+    "w": {
+     "f": [
+      "pane 3 19 .9 2.2 l2 + iron h #333333; band 0 23 0 2.42 #a18062 p186; band 0 23 0 .85 #e6af50 p189; band 0 23 .24 .67 #faf6e6 p191; band 0 23 .3 .61 #d05c2c p193; sign 0 23 1.91 2.36 #ede4cb o194; band 0 23 1.6 1.92 #d25c30 p189; band 23 100 0 3.05 #d9bf45 p5; pane 30 40 .8 2.3 l1 #2b2b2b; roll 46 74 0 2.6 #e8e8e4; pane 81 91 .8 2.3 l1 #2b2b2b; steps 24 100 0 .5",
+      "pane 4 20 .85 2.15 l2 + iron #333333; pane 48 72 .85 2.15 l2 + iron #333333; balc 23 100 0 .95 #e6e6e2 d90 solid; ac 84 91 1.6 2.1"
+     ],
+     "r": [
+      "band 0 100 0 1 #dcae3a p3; roll 5 48 0 2.6 #a9adad; band 51 60 .9 2.5 #c9a98a p4; pane 63 96 1 2.4 l4 + iron #333333",
+      "balc 0 62 0 .95 #e6e6e2 d80 solid; pane 26 44 .85 2.15 l2 + iron #333333; pane 70 90 .85 2.15 l2"
+     ]
+    },
+    "x": [
+     "skirt f28-100 3.3 1 .28 #335544",
+     "dish",
+     "skirt r52-100 2.9 .8 .28 #6a4a3a",
+     "skirt f0-28 2.78 2.18 .36 #6e4834 post"
+    ]
+   }
+  ]
+ }
+}

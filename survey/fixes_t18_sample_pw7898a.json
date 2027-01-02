@@ -1,0 +1,45 @@
+{
+ "17824": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e2d9c2"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     3.8
+    ],
+    "m": [
+     "plaster #e2d9c2"
+    ],
+    "t": "#6a6068",
+    "roof": "parapet #6a6068",
+    "age": 0.5,
+    "k": "home",
+    "n": "",
+    "w": {
+     "f": [
+      "leaf 12 28 0 2.1 r2 + iron dia #eeeeea; pane 34 54 .4 2.1 l2 #eeeeea; band 0 60 2.5 3.8 #d6ceba p6"
+     ]
+    },
+    "x": [
+     "skirt f 2.6 1.4 .2 #3a3a3a post",
+     "paved"
+    ],
+    "in": [
+     2
+    ],
+    "y": [
+     "f 1.8 | wall 0 6 0 1.9 #e2d9c2; gate 6 40 0 1.9 #4a3a34 bars h; wall 40 48 0 1.9 #e2d9c2; wall 48 92 0 1 #e2d9c2; iron 48 92 1 1.9 #4a3a34; wall 92 100 0 1.9 #e2d9c2",
+     "f 1.79 | gate -29 2 0 1.92 #372f2a bars"
+    ]
+   }
+  ]
+ }
+}

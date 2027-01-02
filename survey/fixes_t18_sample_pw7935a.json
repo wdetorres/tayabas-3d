@@ -1,0 +1,41 @@
+{
+ "-248.2,261.4": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#debe93"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3.3,
+     2.8
+    ],
+    "m": [
+     "plaster #debe93"
+    ],
+    "t": "#d8c9ae",
+    "roof": "deck #8a857c room #c39a58",
+    "age": 0.1,
+    "k": "shop",
+    "w": {
+     "f": [
+      "roll 8 65 0 2.6 #2a2a2a; leaf 74 89 0 2.1 r2 #4a4038 + iron #333322; band 12 88 3 3.3 #eeebe2 p6",
+      "balc 2 97 0 1.01 #e4c497 d110 solid; open 7 94 .9 2.3 d64 #65574a; band 3 98 0 .16 #ebdece p113"
+     ]
+    },
+    "y": [
+     "f 2 | wall 0 72 0 .15 #aaaa99; wall 90 100 0 .15 #aaaa99; iron 0 72 .15 1.4 #333322; iron 90 100 .15 1.4 #333322; gate 72 90 0 1.4 #333322 bars"
+    ],
+    "x": [
+     "paved"
+    ]
+   }
+  ]
+ }
+}

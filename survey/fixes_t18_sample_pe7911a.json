@@ -1,0 +1,83 @@
+{
+ "22135": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e4ddcb"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "in": [
+     0.5
+    ],
+    "h": [
+     3.8,
+     5
+    ],
+    "m": [
+     "plaster #e4ddcb",
+     "plaster #eeece6"
+    ],
+    "t": "#4a3b42",
+    "roof": "parapet #c27a50",
+    "age": 0.1,
+    "out": [
+     0.6,
+     0,
+     0,
+     0
+    ],
+    "k": "school",
+    "n": "church",
+    "w": {
+     "f": [
+      "band 5 24 0 .9 #a9cfc4 sheet p3; grid 5 24 .9 2.6 #a9cfc4; grid 38 63 0 2.6 #a9cfc4; band 29 33 0 3.2 p10; band 68 73 0 3.2 p10; pane 78 94 .9 2.15 l3 round #338888; band 0 3 0 3.2 #ddddbb p8 round; band 97 100 0 3.2 #ddddbb p8 round; band 0 100 3.01 3.61 #ede9e0 p12; vine 68 74 .61 2.58; vine 93 99 .54 2.89; band 68 99 0 .52 #ece4d6 p21; vine 75 90 .41 1.52",
+      "pane 8 24 1.02 3.7 l1 point #353237; pane 32 48 1.02 3.7 l1 point #343137; pane 56 72 1.02 3.7 l1 point #38343a; pane 80 94 1.02 3.7 l1 point #352d32; band 0 100 0 .19 #493942 p6"
+     ],
+     "l": [
+      "band 0 100 0 3.8 #46584a p1",
+      "band 0 100 0 5 #46584a p1"
+     ]
+    },
+    "y": [
+     "f .1 | plant 1 32 .12 n10 big s127; plant 72 95 .18 n10 big s161; plant 94 100 .12 n3 tall s152"
+    ],
+    "x": [
+     "ac n1",
+     "paved"
+    ]
+   }
+  ]
+ },
+ "trees": [
+  [
+   627.2,
+   154.9,
+   8,
+   0.9
+  ],
+  [
+   629.5,
+   153,
+   17,
+   1.84
+  ],
+  [
+   630.3,
+   152.4,
+   4,
+   0.81
+  ],
+  [
+   631.8,
+   151.1,
+   18,
+   1.66
+  ]
+ ]
+}

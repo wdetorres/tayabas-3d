@@ -1,0 +1,57 @@
+{
+ "387.3,48.5": {
+  "floors": 2,
+  "lower": {
+   "mat": "boards",
+   "color": "#6b5a4c"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     2.72,
+     2.52
+    ],
+    "m": [
+     "boards #6b5a4c",
+     "boards #6b4a38"
+    ],
+    "t": "#5a4030",
+    "roof": "gable side #8a5238 18 .7",
+    "age": 0.8,
+    "w": {
+     "f": [
+      "leaf 10 26 0 2.1 r3 #6b4a38; sign 33 58 1 2.1 #d8d4c8 o4; open 60 73 0 2.1 d80; band 77 100 0 3 #8f8c86 concrete p2; plant 15 86 0 n7 big s102",
+      "shell 26 69 .85 2.1 l4 #6b4a38; wash 28 66 2.1 n5"
+     ]
+    },
+    "y": [
+     "f .3 | pots 0 100 0 n5"
+    ],
+    "x": [
+     "skirt f 3 1.2 .35 #6f7a5c",
+     "gutter #8f8f8a"
+    ],
+    "k": "home"
+   }
+  ]
+ },
+ "trees": [
+  [
+   648.3,
+   -3.1,
+   15,
+   1.26
+  ],
+  [
+   646.9,
+   -3.8,
+   8,
+   0.85
+  ]
+ ]
+}

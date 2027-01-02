@@ -1,0 +1,48 @@
+{
+ "72.3,133.5": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#dcdad4"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f0",
+    "in": [
+     0.5
+    ],
+    "h": [
+     3.0,
+     2.8
+    ],
+    "m": [
+     "plaster #dcdad4",
+     "tiles #6f2430"
+    ],
+    "t": "#c9c4b8",
+    "roof": "shed #8a8178 8 .6",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "open 3 60 .5 2.2 d120 #5f5a50; band 3 60 0 .5 #92877c p5; iron 3 60 .5 2.2 belly d25 #f2f2ee; leaf 68 90 0 2.1 #8f8c84; band 0 100 2.45 3 #a8453a tiles p6",
+      "balc 0 100 0 .5 #eeeeea d60 solid; ac 42 58 1.95 2.4; pane 26 74 .85 2.15 l3 #eeeeea"
+     ],
+     "r": [
+      "band 0 100 0 3 #897867 block p3; pane 2 55 .67 2.02 l3 + iron #eceae4 h; hood 1 56 2.08 2.37 #b2ada1 d56",
+      "band 0 100 0 2.8 #746854 stone p2"
+     ]
+    },
+    "x": [
+     "skirt f 2.35 1 .25 #eeeeea"
+    ],
+    "y": [
+     "r .68 | plant 12 68 0 n8 big s106"
+    ]
+   }
+  ]
+ }
+}

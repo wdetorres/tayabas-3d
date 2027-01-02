@@ -1,0 +1,44 @@
+{
+ "22327": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#ecebe6"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3.3
+    ],
+    "m": [
+     "plaster #ecebe6"
+    ],
+    "t": "#4a4a4a",
+    "par": 1.2,
+    "roof": "parapet #8a7a70",
+    "age": 0.5,
+    "k": "shop",
+    "n": "food",
+    "w": {
+     "f": [
+      "roll 2 79 0 2.58 #323033; grid 80 98 0 2.32 #ebebe6"
+     ],
+     "l": [
+      "band 0 100 0 3.3 #b0553f p1; band 0 100 3.3 4.4 #b0553f p1 flat"
+     ]
+    },
+    "x": [
+     "skirt f 2.87 1.2 .27 #3e4042 scal"
+    ],
+    "y": [
+     "f .41 | plant 1 42 0 n8 big s137; plant 55 75 0 n5 big s121"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "footprints": [
+  {
+   "where": "F. Baltazar, between the tan balcony and the older house with the red awning",
+   "what": "Three floors in white plaster and stone, pale metal garage with bars across the top",
+   "poly": [
+    [
+     182.13,
+     -188.09
+    ],
+    [
+     178.25,
+     -190.65
+    ],
+    [
+     174.39,
+     -184.81
+    ],
+    [
+     178.27,
+     -182.25
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 3,
+    "wide": 4.6,
+    "lower": {
+     "mat": "plaster",
+     "color": "#92989d"
+    },
+    "part": {
+     "at": "f3",
+     "k": "garage",
+     "h": [
+      3.05,
+      2.91,
+      2.83
+     ],
+     "m": [
+      "plaster #92989d",
+      "plaster #edefee"
+     ],
+     "roof": "deck #b5afa2",
+     "age": 0.25,
+     "w": {
+      "f": [
+       "fold 8 96 0 1.91 #e7e6de; band 8 96 1.91 2.64 #363735 p3; iron 8 96 1.91 2.64 #ededeb o6; band 2 6 0 3 #989ea4 p21; meter 1 7 1.14 1.57 n2",
+       "band 0 47 0 2.91 #a59c89 split p7; pane 8 35 .38 2.41 l2 #324341; pane 47 91 .81 2.48 l3 #3f4c49",
+       "band 0 47 0 2.83 #a59c89 split p7; pane 8 35 .38 2.41 l2 #324341; pane 47 91 .81 2.48 l3 #3f4c49"
+      ]
+     },
+     "x": [
+      "paved",
+      "skirt f 3.09 .76 .05 #eceeed deck"
+     ],
+     "y": [
+      "f .97 | iron 1 98 .03 .69 #e7e5de h; posts 1 99 0 .74 #c2c2b8 n4"
+     ]
+    }
+   },
+   "own": 1
+  }
+ ]
+}

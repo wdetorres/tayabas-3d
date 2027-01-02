@@ -98,6 +98,14 @@ export function fence(k, A, B, f, s, ends) {                 // ends: 1 = a pill
   else if (type === 'clad') { low(k, A, B, h * .47, .09, [104, 102, 94], BLOCK, seed, s); k.look(0, .8, 3, 3, 0); const n = Math.max(1, Math.round(L / .3)), y = h * .47; for (let i = 0; i < n; i++) { const a = i * L / n, b = (i + 1) * L / n, o = i % 3 ? 0 : .02, c = shade(col, (i % 3 ? .8 : 1.25) + .25 * r(20 + i)), q = [P([a, o, y]), P([b, o, y]), P([b, o, h]), P([a, o, h])]; k.quad(...q, c, PLAIN); } k.look(.6, .5); for (const e of [1, -1]) { const q = [P([0, e * .14, h - .02]), P([L, e * .14, h - .02]), P([L, 0, h + .1]), P([0, 0, h + .1])]; k.quad(...(e > 0 ? q : [q[1], q[0], q[3], q[2]]), [176, 180, 182], PLAIN); } }      // brown ribbed sheets on a wall of blocks, with a tin ridge
   else if (type === 'pierced') { low(k, A, B, h, .07, col, CONCRETE, seed, s); k.look(1, .8); if (Math.round(s / 2) % 3) for (const o of [.09, -.09]) { const a = L * .16, w = L * .68 / 4, b = h * .42, t = h * .4 / 2; k.quad(P([a, o, b]), P([a + w * 4, o, b]), P([a + w * 4, o, b + t * 2]), P([a, o, b + t * 2]), shade([168, 112, 98], .8 + .25 * r(3)), PLAIN); for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { const u = a + w * (i + .5), v = b + t * (j + .5), q = o * 1.4; for (const e of [-1, 1]) k.quad(P([u + e * w * .08, q, v]), P([u + e * w * .24, q, v - t * .34]), P([u + e * w * .42, q, v]), P([u + e * w * .24, q, v + t * .34]), [38, 34, 30], PLAIN); } } }
   else if (type === 'grille') { low(k, A, B, h * .42, .08, col, hard, seed, s); iron(k, A, B, h * .5, h * .42 + .07, seed % 3, f.iron, .6); }
+  else if (type === 'striped') {  // sliding gate on Recto, with two light horizontal panels
+    low(k, A, B, h, .04, col, PLASTER, seed, s);
+    k.look(1, .5);
+    for (const y of [.21, .66]) {
+      const a = h * y, b = a + h * .13;
+      k.quad(P([0, .052, a]), P([L, .052, a]), P([L, .052, b]), P([0, .052, b]), [203, 186, 151], PLAIN);
+    }
+  }
   else if (type === 'sheet') { k.look(f.bare ? 1 : 0, .5 + .5 * r(0), 3, 3, 0); const n = Math.max(1, Math.round(L / .8)); for (let i = 0; i < n; i++) { const a = i * L / n, b = (i + 1) * L / n + .03, t = h + (r(1 + i) - .5) * .14, o = i % 2 * .012; k.quad(P([a, o, -.05]), P([b, o, -.05]), P([b, o, t]), P([a, o, t]), col, ROOF, seed * 4, [[s + a, 0], [s + b, 0], [s + b, t], [s + a, t]]); } k.look(1, .8); tube(k, [P([0, -.05, -.3]), P([0, -.05, h - .1])], .035, TIMBER[1], 4); for (const v of [.4, h - .3]) tube(k, [P([0, -.03, v]), P([L, -.03, v])], .025, TIMBER[0], 4); }
   else if (type === 'bamboo') { k.look(1, .7); const n = Math.round(L / .15); for (let i = 0; i < n; i++) { const u = (i + .5 + (r(i) - .5) * .4) * L / n, t = h * (.86 + .22 * r(20 + i)), e = (r(40 + i) - .5) * .06; tube(k, [P([u, 0, -.2]), P([u + e, 0, t])], [.026, .02], BAMBOO[i * 7 % 4], 4); } for (const v of [.35, h - .25]) tube(k, [P([0, .035, v]), P([L, .035, v + .03])], .024, BAMBOO[v > 1 ? 1 : 2], 5); }
   else if (type === 'picket') { k.look(1, .8); const n = Math.round(L / .16); for (let i = 0; i < n; i++) { const u = (i + .5) * L / n, t = h + (i % 2 ? -.03 : .02); k.quad(P([u - .045, .02, .06]), P([u + .045, .02, .06]), P([u + .045, .02, t]), P([u - .045, .02, t]), shade(col, .85 + .3 * r(i)), PLAIN); k.tri(P([u - .045, .02, t]), P([u + .045, .02, t]), P([u, .02, t + .06]), col); } for (const v of [.3, h - .22]) k.quad(P([0, -.005, v]), P([L, -.005, v]), P([L, -.005, v + .07]), P([0, -.005, v + .07]), shade(col, .7), PLAIN); tube(k, [P([0, -.05, -.3]), P([0, -.05, h])], .04, shade(col, .6), 4); }
@@ -146,6 +154,32 @@ export function grate(k, F, y) { k.look(1, .9); slab(k, F, -.42, .42, y - .1, y 
 // paint on the road: `on` gives the point u metres across and n metres along
 const PAINT = hex('#cfcdc4');
 const flat = (k, on, a, b, w, col = PAINT) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = -(b[1] - a[1]) / l * w, z = (b[0] - a[0]) / l * w; k.quad(on(a[0] - x, a[1] - z), on(a[0] + x, a[1] + z), on(b[0] + x, b[1] + z), on(b[0] - x, b[1] - z), col, PLAIN); };
+// A short painted court on the sloping lane. Split the paint into strips so it follows the grade.
+export function streetCourt(k, on) {
+  const blue = hex('#427fa7'), gold = hex('#deb449'), line = (u, n) => { const p = on(u, n); p[1] += .012; return p; };
+  k.look(1, .75);
+  for (let n = -12; n < 12; n++) {
+    const end = n < -7 || n >= 7;
+    for (const side of [-1, 1]) {
+      const w = end ? 1.5 : 2.5, u = side * w / 2;
+      flat(k, on, [u, n], [u, n + 1], w / 2, n >= 7 ? blue : gold);
+      if (end) flat(k, on, [2 * side, n], [2 * side, n + 1], .5, n >= 7 ? gold : PAINT);
+    }
+    for (const u of [-2.39, 2.39, ...(end ? [-1.5, 1.5] : [])]) flat(k, line, [u, n], [u, n + 1], .043);
+  }
+  for (const e of [-1, 1]) {
+    for (const [d, w] of [[11.94, 2.42], [7, 1.54]]) flat(k, line, [-w, e * d], [w, e * d], .045);
+    for (const u of [-1.58, 1.58]) for (let d = 8; d < 11; d++) flat(k, line, [u, d * e], [u, (d + .1) * e], .11);
+  }
+  const arc = (r, a) => line(r * Math.cos(a), r * Math.sin(a));
+  for (let i = 0; i < 24; i++) {
+    const a = i * Math.PI / 12, b = (i + 1) * Math.PI / 12;
+    k.quad(arc(.7, a), arc(.7, b), arc(1.45, b), arc(1.45, a), blue, PLAIN);
+    k.tri(line(0, 0), arc(.7, b), arc(.7, a), hex('#b7563d'), PLAIN);
+    k.quad(arc(1.45, a), arc(1.45, b), arc(1.54, b), arc(1.54, a), PAINT, PLAIN);
+  }
+  for (const u of [-2.4, 1.54]) flat(k, line, [u, 0], [u + .86, 0], .045);
+}
 export function zebra(k, on, half) { k.look(1, .8); for (let u = -half + .25; u < half; u += .95) for (const n of [-1.3, 0]) flat(k, on, [u, n], [u, n + 1.3], .24); }
 export function hump(k, on, half) { k.look(1, .7); const up = (u, n, h) => { const p = on(u, n); p[1] += h; return p; }, Y = hex('#c99a1e'), H = [[-.35, -.03], [-.12, .045], [.12, .045], [.35, -.03]]; for (let u = -half; u < half - .01; u += half / 3) for (let i = 0; i < 3; i++) { const [a, b] = [H[i], H[i + 1]]; k.quad(up(u, b[0], b[1]), up(u + half / 3, b[0], b[1]), up(u + half / 3, a[0], a[1]), up(u, a[0], a[1]), Y, PLAIN); } }
 
@@ -201,9 +235,27 @@ export function shed(k, F, y, s) {                           // a waiting shed: 
 // a lattice mast for telephones, 30 m high, and the steel arch over a street with a sun on it: F lies along the street, half = half the span
 export function lattice(k, F, y) { const h = 30, r = t => 1.5 - .7 * t, col = i => i % 4 < 2 ? hex('#a9c3d6') : hex('#e4e6e4'), p = (i, t) => at(F, (i === 1 || i === 2 ? 1 : -1) * r(t), (i > 1 ? 1 : -1) * r(t), y + h * t); k.look(1, .4); for (let i = 0; i < 4; i++) for (let j = 0; j < 12; j++) { const a = j / 12, b = (j + 1) / 12, q = (i + 1) % 4; tube(k, [p(i, a), p(i, b)], .07, col(j), 5); tube(k, [p(i, b), p(q, b)], .035, col(j), 4); tube(k, j & 1 ? [p(i, a), p(q, b)] : [p(q, a), p(i, b)], .03, col(j), 4); } for (const [u, n] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) slab(k, F, u - .16, u + .16, y + h - 2.6, y + h - .4, n - .16, n + .16, WHITE); }
 // two square pillars and a beam, all in woven straw, over a street
-export function wovenArch(k, F, y, half) { const c = hex('#b59d74'), p = (u, n = 0) => at(F, u, n, y); for (const e of [-1, 1]) pillar(k, p(e * half), p(0), 7, .6, c, WOVEN, 41); for (const n of [-.4, .4]) low(k, p(-half, n), p(half, n), 6.9, .05, c, WOVEN, 41, 0, 5.4); k.look(1, .5); k.quad(at(F, -half, .45, y + 5.4), at(F, -half, -.45, y + 5.4), at(F, half, -.45, y + 5.4), at(F, half, .45, y + 5.4), c, PLAIN); }
+export function wovenArch(k, F, y, half, clearance = 5.4, depth = 1.5) { const c = hex('#b59d74'), p = (u, n = 0) => at(F, u, n, y); for (const e of [-1, 1]) pillar(k, p(e * half), p(0), clearance + depth + .1, .4 * depth, c, WOVEN, 41); for (const n of [-.4, .4]) low(k, p(-half, n), p(half, n), clearance + depth, .05, c, WOVEN, 41, 0, clearance); k.look(1, .5); k.quad(at(F, -half, .45, y + clearance), at(F, -half, -.45, y + clearance), at(F, half, -.45, y + clearance), at(F, half, .45, y + clearance), c, PLAIN); }
+// Light steel gateway on the Pagbilao road. The posts stand outside the travelled width.
+export function trussArch(k, F, y, half) {
+  const pipe = (u, a, v, b, r) => tube(k, [at(F, u, 0, y + a), at(F, v, 0, y + b)], r, STEEL, 5);
+  k.look(1, .6);
+  for (const u of [-half, half]) pipe(u, -.5, u, 6.1, .075);
+  for (const h of [5.12, 6.04]) pipe(-half, h, half, h, .047);
+  for (let i = 0; i < 12; i++) {
+    const u = (i / 6 - 1) * half;
+    pipe(u, i % 2 ? 6.04 : 5.12, u + half / 6, i % 2 ? 5.12 : 6.04, .023);
+  }
+}
 export function sunArch(k, F, y, half) { const b = hex('#2f6fb5'), Y = y + 6.5; k.look(1, .3); for (const u of [-half, half]) for (const n of [-.25, .25]) tube(k, [at(F, u, n, y - .3), at(F, u, n, Y)], .07, b, 7); for (const q of [0, .9]) tube(k, [at(F, -half, 0, Y - q), at(F, half, 0, Y - q)], .06, b, 6); const o = [], g = hex('#e3b23a'); for (let i = 0; i <= 12; i++) { const a = i * .5236; o.push(at(F, Math.cos(a) * .2, 0, Y - .45 + Math.sin(a) * .2)); if (i) tube(k, [o[i], at(F, Math.cos(a) * 1.1, 0, Y - .45 + Math.sin(a) * .42)], .03, g, 4); } tube(k, o, .06, g, 6); }
-export function hoop(k, F, y) { k.look(1, .6); tube(k, [at(F, 0, 0, y - .4), at(F, 0, 0, y + 2.6), at(F, 0, .55, y + 3.25)], .055, STEEL, 7); slab(k, F, -.9, .9, y + 2.8, y + 3.9, .55, .59, WHITE); for (const [a, b, c, d] of [[-.3, .3, 3.05, 3.09], [-.3, .3, 3.45, 3.49], [-.3, -.26, 3.05, 3.49], [.26, .3, 3.05, 3.49]]) panel(k, F, a, b, y + c, y + d, .594, hex('#a8322c'), PLAIN); const pts = []; for (let i = 0; i <= 12; i++) pts.push(at(F, Math.cos(i * .5236) * .23, .84 + Math.sin(i * .5236) * .23, y + 3.05)); tube(k, pts, .012, hex('#c4552a'), 4); k.look(2, .2, 3, 3, .4); for (let i = 0; i < 12; i++) { const a = pts[i], b = pts[i + 1], c = at(F, 0, .84, y + 2.65), n = (p, q) => p.map((v, j) => j === 1 ? c[1] : c[j] + (p[j] - c[j]) * q); k.quad(n(a, .55), n(b, .55), b, a, WHITE, GRILLE, 0, [[i * .12, 0], [i * .12 + .12, 0], [i * .12 + .12, .4], [i * .12, .4]]); } }
+export function hoop(k, F, y, side = 0, stoneWall = false) {
+  k.look(1, .6);
+  const steel = side ? hex('#c75e36') : stoneWall ? hex('#67988b') : STEEL;
+  tube(k, [at(F, side, 0, y - .4), at(F, side, 0, y + 2.6), at(F, 0, .55, y + 3.25)], .055, steel, 7);
+  if (side) tube(k, [at(F, side, 0, y + 2.55), at(F, side, 0, y + 3.66), at(F, 0, .55, y + 3.46)], .05, steel, 7);
+  slab(k, F, -.9, .9, y + 2.8, y + 3.9, .55, .59, side || stoneWall ? hex('#415a8b') : WHITE);
+  if (side || stoneWall) panel(k, F, -.84, .84, y + 2.86, y + 3.84, .607, side ? hex('#ddb956') : hex('#d4d4bf'), PLAIN);
+  for (const [a, b, c, d] of [[-.3, .3, 3.05, 3.09], [-.3, .3, 3.45, 3.49], [-.3, -.26, 3.05, 3.49], [.26, .3, 3.05, 3.49]]) panel(k, F, a, b, y + c, y + d, .62, stoneWall ? hex('#344c89') : hex('#a8322c'), PLAIN); const pts = []; for (let i = 0; i <= 12; i++) pts.push(at(F, Math.cos(i * .5236) * .23, .84 + Math.sin(i * .5236) * .23, y + 3.05)); tube(k, pts, .012, hex('#c4552a'), 4); k.look(2, .2, 3, 3, .4); for (let i = 0; i < 12; i++) { const a = pts[i], b = pts[i + 1], c = at(F, 0, .84, y + 2.65), n = (p, q) => p.map((v, j) => j === 1 ? c[1] : c[j] + (p[j] - c[j]) * q); k.quad(n(a, .55), n(b, .55), b, a, WHITE, GRILLE, 0, [[i * .12, 0], [i * .12 + .12, 0], [i * .12 + .12, .4], [i * .12, .4]]); } }
 // straw stars, bamboo and leaves on strings across the street, as for the May festival
 const STRAW = list('#c9ae6a', '#d8c48a', '#a8904e', '#7f9a4a', '#c8a03a'), PENNANTS = list('#d2483a', '#3f8f4a', '#3a62b8', '#e8e4da', '#dc8aa8'), PINKS = list('#e27fae', '#efece6', '#e27fae', '#efece6', '#e8a06a');
 export function festoon(k, A, B, s, plastic) { const L = Math.hypot(B[0] - A[0], B[2] - A[2]), n = Math.floor(L / .4), F = { x: A[0], z: A[2], tx: (B[0] - A[0]) / L, tz: (B[2] - A[2]) / L, nx: -(B[2] - A[2]) / L, nz: (B[0] - A[0]) / L };

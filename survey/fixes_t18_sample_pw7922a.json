@@ -1,0 +1,153 @@
+{
+ "-258.2,144.2": {
+  "floors": 1,
+  "lower": {
+   "mat": "boards",
+   "color": "#6f665a"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f0",
+    "in": [
+     2.4,
+     0,
+     0,
+     0
+    ],
+    "h": [
+     2.8
+    ],
+    "m": [
+     "boards #6f665a"
+    ],
+    "t": "#5a4638",
+    "roof": "gable side #8a7a70 18 .6",
+    "age": 0.9,
+    "k": "open",
+    "w": {
+     "f": [
+      "vine 0 59 .55 2.71; open 62 87 0 2.3 d115 #3c322d; iron 62 87 0 2.3 #68544b ring; band 87 100 0 2.32 #768578 sheet p6"
+     ]
+    },
+    "y": [
+     "f 1.03 | wall 0 59 0 1.64 #807b6d stone; wall 55 62 0 1.95 #8f897b stone; gate 62 87 0 1.34 #72564a ring; wall 87 112 0 2.27 #6e9283 sheet; vine 7 53 .22 1.68",
+     "f .13 | plant 2 61 .21 n9 big s165; plant 19 56 1.29 n5 big s128"
+    ],
+    "x": [
+     "skirt f57-100 2.65 1.1 .24 #883f39"
+    ]
+   }
+  ]
+ },
+ "-422.2,222.2": {
+  "floors": 2,
+  "lower": {
+   "mat": "concrete",
+   "color": "#9c9992"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     2.9,
+     2.8
+    ],
+    "m": [
+     "concrete #9c9992",
+     "concrete #9c9992"
+    ],
+    "roof": "shed #7f7c76 5 .4",
+    "age": 0.6,
+    "w": {
+     "f": [
+      "open 3 97 0 2.6 d150; pane 34 62 .9 2 l3 + iron #1f1f1f o-148; leaf 68 88 0 2.1 #1c1c1e o-148",
+      "balc 0 100 0 .95 #222326 d54 bars; leaf 14 34 0 2.1 #2a2a2a; pane 46 80 .8 2.1 l3 #2a2a2a"
+     ],
+     "l": [
+      "band 0 100 0 2.9 #a3a09a concrete p1",
+      "band 0 100 0 2.8 #a3a09a concrete p1"
+     ],
+     "r": [
+      "band 0 100 0 2.9 #a3a09a concrete p1",
+      "band 0 100 0 2.8 #a3a09a concrete p1"
+     ]
+    },
+    "t": "#7f7c76",
+    "k": "home",
+    "x": [
+     "paved"
+    ],
+    "y": []
+   }
+  ]
+ },
+ "-427.1,224.1": {
+  "floors": 1,
+  "lower": {
+   "mat": "concrete",
+   "color": "#8f8b84"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f2",
+    "h": [
+     0.15
+    ],
+    "m": [
+     "concrete #8f8b84"
+    ],
+    "roof": "deck #8f8b84 #8f8b84 shade y.2",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "vine 0 98 .84 2.31"
+     ]
+    },
+    "y": [
+     "f .02 | wall 0 100 0 1.9 #8a867c stone; vine 0 100 0 2; posts 0 99 0 2.43 #968f7d n2; vine 1 97 .78 2.48"
+    ],
+    "t": "#8f8b83",
+    "k": "wall",
+    "x": []
+   }
+  ]
+ },
+ "trees": [
+  [
+   -260.4,
+   145.9,
+   8,
+   0.52
+  ],
+  [
+   -260.7,
+   145.9,
+   15,
+   1.48
+  ],
+  [
+   -426.1,
+   223.4,
+   8,
+   0.45
+  ],
+  [
+   -432,
+   220.4,
+   17,
+   1.31
+  ]
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "202.7,-118.2": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#8fb84a"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "s": [
+     0,
+     50
+    ],
+    "at": "f0",
+    "h": [
+     3.3
+    ],
+    "m": [
+     "plaster #8fb84a"
+    ],
+    "t": "#3f8f5a",
+    "roof": "shed #8a4a3a 8 .4",
+    "age": 0.5,
+    "k": "shop",
+    "w": {
+     "f": [
+      "pane 6 40 1.05 2.35 l3 #3f8f5a; pane 42 74 1.05 2.35 l3 #3f8f5a; band 0 100 .9 1.05 #3f9a63 p35; band 0 100 0 .9 #e3d24a p25; band 0 6 0 3.3 #4f9a4f p6; band 40 42 0 2.6 #4f9a4f p20; louv 8 34 2.5 2.95 l5; louv 40 66 2.5 2.95 l5; cloth 5 78 1.25 2.6 #4fae96 stripe o95; grid 78 96 0 2.2 #ddbb44"
+     ]
+    },
+    "y": [
+     "f .3 | wall 0 100 0 .15 #aaaa99; iron 0 100 .15 1 #ddbb44",
+     "f .5 | plant 0 100 0 n4 big"
+    ],
+    "x": [
+     "skirt f 2.79 1.12 .43 #69a483",
+     "paved"
+    ],
+    "n": "food"
+   },
+   {
+    "s": [
+     50,
+     100
+    ],
+    "h": [
+     2.8
+    ],
+    "m": [
+     "plaster #e3d24a"
+    ],
+    "t": "#c9a53f",
+    "roof": "shed #a9b0b4 7 .4",
+    "age": 0.5,
+    "k": "shop",
+    "w": {
+     "f": [
+      "open 1 26 0 2.45 d119 #3e372a; grid 28 49 0 2.39 #d1ae42 #38362e; open 53 98 .92 2.42 d117 #483c2d; iron 54 98 .92 2.45 #caa73a mesh o6; sign 1 50 2.15 2.73 #93b853 o8"
+     ],
+     "r": [
+      "open 2 48 .89 2.4 d98 #52493a; open 51 98 .89 2.4 d98 #47392a; iron 1 99 .9 2.4 #b59842 mesh o8; cloth 34 65 1.45 2.35 #cd8767 stripe o12"
+     ]
+    },
+    "n": "food",
+    "x": [
+     "skirt fr 2.68 .71 .14 #a1a5a1",
+     "paved"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "share": 0.5,
+    "floors": 1,
+    "in": [
+     0
+    ]
+   },
+   {
+    "share": 0.5,
+    "floors": 1,
+    "in": [
+     0
+    ]
+   }
+  ]
+ },
+ "20838": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#dddbd8"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f0",
+    "in": [
+     0.7
+    ],
+    "h": [
+     3.3,
+     2.8
+    ],
+    "m": [
+     "plaster #dddbd8",
+     "plaster #e6e4e2"
+    ],
+    "t": "#3a3633",
+    "roof": "shed #a9adae 5 .9",
+    "age": 0.5,
+    "k": "shop",
+    "n": "water",
+    "w": {
+     "f": [
+      "roll 4 24 0 2.6 #9a9da0; fold 26 31 0 2.6 #ddbb44; roll 33 53 0 2.6 #9a9da0; fold 55 60 0 2.6 #ddbb44; open 62 82 0 2.6 d157 #423932; fold 84 97 0 2.6 #ddbb44; stall 8 22 0 .8 #7a5a40 d90; awn 1 60 1.95 3.25 #b0382f d230; sign 37 63 2.7 3.25 #eedd99 o6; sign 61 85 2.58 3.16 #e1c650 o18",
+      "pane 4 24 .85 2.15 l3; louv 36 64 .3 2.5 l4 #6a4030; pane 74 94 .85 2.15 l3"
+     ],
+     "r": [
+      "band 0 7 0 3.3 #8f5a44 brick p12; open 9 60 0 2.75 d300; stall 14 40 0 .95 #4a6a9a d70; fold 63 74 0 2.6 #ddbb44; pane 80 96 .9 2.15 l2; band 0 100 2.85 3.3 #b0382f p10",
+      "pane 3 18 .85 2.15 l2 + iron; pane 68 97 .85 2.15 l3 r3"
+     ]
+    },
+    "x": [
+     "paved"
+    ]
+   }
+  ]
+ }
+}

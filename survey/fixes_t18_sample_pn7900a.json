@@ -1,0 +1,237 @@
+{
+ "15.3,-90.9": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e5dcc3"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     3.2
+    ],
+    "m": [
+     "plaster #e5dcc3"
+    ],
+    "t": "#cfccc2",
+    "roof": "hip #7a4a44 18 .5",
+    "age": 0.7,
+    "w": {
+     "f": [
+      "louv 8 24 .9 2.05 l2 + iron #bab1a0; leaf 34 42 0 2.1 #5b4a3c; louv 52 66 .9 2.05 l2 + iron #bab1a0; louv 76 92 .9 2.05 l2 + iron #bab1a0"
+     ],
+     "r": [
+      "louv 12 26 .9 2.05 l2 #cfcdc4; louv 44 58 .9 2.05 l2 #cfcdc4; louv 74 88 .9 2.05 l2 #cfcdc4"
+     ],
+     "l": [
+      "pane 6 33 .87 2.29 l3 + iron #a49b8a; pane 46 81 .8 2.34 l4 + iron #aca68d"
+     ]
+    },
+    "y": [
+     "f 5 | gate 42 55 0 2.5 #55554e bars; gate 42 55 0 1.4 #8f8f86 solid; wall 0 42 0 1.1 #7d7a72 concrete; plant 0 42 0 n12 big",
+     "l 1.1 | plant 53 95 0 n22 big s129; plant 8 44 0 n15 big s96",
+     "l 1.72 | plant 63 93 0 n12 big s112"
+    ],
+    "x": [],
+    "n": "",
+    "base": "",
+    "out": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "in": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "21011": {
+  "floors": 1,
+  "lower": {
+   "mat": "boards",
+   "color": "#4f6f98"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "s": [
+     0,
+     32
+    ],
+    "at": "f0",
+    "in": [
+     1.5
+    ],
+    "h": [
+     2.4
+    ],
+    "m": [
+     "boards #4f6f98"
+    ],
+    "t": "#7a4a34",
+    "roof": "shed #9a5a44 8 .7",
+    "age": 0.8,
+    "w": {
+     "f": [
+      "open 4 50 0 2.1 d200; leaf 56 72 0 2; band 76 100 0 2.4 #6a4a3a p2; posts 4 96 0 2.2 #6a5a48 n3"
+     ]
+    },
+    "y": [
+     "f 1.18 | picket 1 45 0 1.42 #827450; wall 57 96 0 1 #7fb4a6; posts 2 96 0 2.17 #74533c n3"
+    ],
+    "x": [
+     "paved",
+     "skirt f 2.53 1.46 .31 #ac654a post"
+    ],
+    "d": [
+     0,
+     43
+    ],
+    "k": "home"
+   },
+   {
+    "s": [
+     34,
+     62
+    ],
+    "in": [
+     1.5
+    ],
+    "h": [
+     2.47
+    ],
+    "m": [
+     "block #8f8b83"
+    ],
+    "t": "#7a4a34",
+    "roof": "shed #8f4f3c 10 .8",
+    "age": 0.9,
+    "w": {
+     "f": [
+      "open 10 93 .59 2.39 d106 #483629"
+     ]
+    },
+    "d": [
+     0,
+     43
+    ],
+    "k": "home",
+    "x": [
+     "paved"
+    ],
+    "y": [
+     "f .49 | wall 0 57 0 2.53 #aaa9a5 sheet; wall 57 100 0 3.11 #b4b2a9 sheet; wall 37 63 0 1.91 #c9b7a7 planks; posts 0 98 0 2.65 #66564a n4"
+    ]
+   },
+   {
+    "s": [
+     0,
+     65
+    ],
+    "in": [
+     1.5
+    ],
+    "h": [
+     3.0,
+     2.8
+    ],
+    "m": [
+     "block #a9a59c",
+     "block #a19d93"
+    ],
+    "t": "#8a8780",
+    "roof": "shed #a5674a 8 .6 raw",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "grid 4 22 0 2.2 #664433; band 26 50 0 2.4 #885533 sheet p3; open 58 78 .9 2.2 d120; leaf 86 95 0 2.1 r3",
+      "open 20 38 .85 2.1 d120; open 60 80 .85 2.1 d120"
+     ]
+    },
+    "x": [],
+    "state": "works",
+    "d": [
+     45,
+     100
+    ]
+   },
+   {
+    "s": [
+     65,
+     100
+    ],
+    "in": [
+     1.5
+    ],
+    "h": [
+     3.0,
+     2.8
+    ],
+    "m": [
+     "plaster #a9a8a4",
+     "plaster #b3b2ad"
+    ],
+    "t": "#a53a34",
+    "roof": "shed #a53a34 8 .6",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "leaf 8 28 0 2.1 r3; pane 42 84 .9 2.15 l3; trim 40 86 .8 2.25 #eeeeee p5; awn 2 98 2.4 2.75 #aa3333 d90",
+      "pane 10 38 .85 2.15 l2; trim 8 40 .75 2.25 #eeeeee p5; pane 56 88 .85 2.15 l2; trim 54 90 .75 2.25 #eeeeee p5"
+     ]
+    },
+    "state": "",
+    "x": [
+     "skirt f 2.92 1.88 .4 #ab4842 post",
+     "paved"
+    ],
+    "y": [
+     "f .1 | plant 1 15 0 n5 big s128"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "share": 0.32,
+    "floors": 1,
+    "in": [
+     1.5
+    ]
+   },
+   {
+    "share": 0.28,
+    "floors": 1,
+    "in": [
+     1.5
+    ]
+   },
+   {
+    "share": 0.65,
+    "floors": 2,
+    "in": [
+     1.5
+    ]
+   },
+   {
+    "share": 0.35,
+    "floors": 2,
+    "in": [
+     1.5
+    ]
+   }
+  ]
+ }
+}

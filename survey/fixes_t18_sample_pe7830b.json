@@ -1,0 +1,145 @@
+{
+ "22141": {
+  "floors": 4,
+  "lower": {
+   "mat": "plaster",
+   "color": "#dcdcda"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f0",
+    "in": [
+     1.6,
+     0,
+     0,
+     0
+    ],
+    "h": [
+     3.0,
+     2.8,
+     2.8,
+     2.8
+    ],
+    "m": [
+     "plaster #dcdcda",
+     "plaster #e3e4e3"
+    ],
+    "t": "#2a2c30",
+    "roof": "deck #b0aeaa room #e3e4e3",
+    "age": 0.1,
+    "k": "garage",
+    "w": {
+     "f": [
+      "roll 7 44 0 2.6 #333322; louv 52 66 0 2.1 l1 #333322; pane 73 91 .9 2.15 l2",
+      "pane 30 70 .85 2.15 l4 r1 #333322; pots 32 68 .85 n4 d18; band 78 94 0 2.8 #373837 p5",
+      "pane 30 70 .85 2.15 l4 r1 #333322; pots 32 68 .85 n4 d18",
+      "band 0 100 0 2.8 #dddddd p2; balc 0 100 2.8 3.75 #888888 glass"
+     ]
+    },
+    "y": [
+     "f 1.81 | wall 49 100 0 .33 #c7c7ba; iron 49 100 .31 1.34 #332f29 mesh",
+     "f .15 | plant 50 99 0 n12 big s167; plant 93 100 0 n3 tall s185"
+    ],
+    "x": [
+     "paved"
+    ]
+   }
+  ]
+ },
+ "22116": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d7d5cd"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f1",
+    "in": [
+     2.3,
+     0,
+     0,
+     0
+    ],
+    "h": [
+     3.3,
+     2.8
+    ],
+    "m": [
+     "plaster #d7d5cd",
+     "planks #7a5a44"
+    ],
+    "t": "#2f5f4a",
+    "roof": "gable side #7a2f30 18 .6",
+    "age": 0.5,
+    "k": "home",
+    "n": "food",
+    "w": {
+     "f": [
+      "leaf 5 27 0 2.21 #ada9a2; pane 62 96 1 2.34 l3 + iron #5b5449; wash 42 72 2.23 n3 o104",
+      "band 0 49 0 2.8 #e2e2dc plaster p3; pane 6 40 .85 2.15 l3 #664433; open 50 100 0 2.5 d100; pane 60 90 .9 2.1 l3 #3f3028 o-95; pots 50 99 .1 n5"
+     ]
+    },
+    "x": [
+     "skirt f 3.1 2.27 .8 #305e52 tile"
+    ],
+    "y": []
+   }
+  ]
+ },
+ "22115": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#dcdad2"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f1",
+    "in": [
+     1.9,
+     0,
+     0,
+     0
+    ],
+    "h": [
+     3,
+     2.8
+    ],
+    "m": [
+     "plaster #dcdad2",
+     "tiles #c4693c"
+    ],
+    "t": "#304e38",
+    "roof": "gable front #4f5f55 18 .6",
+    "age": 0.5,
+    "k": "garage",
+    "w": {
+     "f": [
+      "open 2 98 0 2.52 d313 #43403b",
+      "balc 0 100 0 .95 #c4693c d60 solid tiles; iron 0 100 .95 2.5 belly o60 #f4f4f0; leaf 13 38 0 2.1 r3; pane 52 87 .85 2.15 l2"
+     ]
+    },
+    "x": [
+     "lamp n2",
+     "skirt f 3 1 .28 #eedddd #eedddd"
+    ],
+    "y": [
+     "f 1.86 | gate 4 96 0 2.47 #b5b6b2 bars; iron 4 96 0 2.42 #a8aeaa level; posts 4 96 0 2.55 #bfbdaf n3"
+    ]
+   }
+  ]
+ }
+}

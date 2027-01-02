@@ -1,0 +1,131 @@
+{
+ "22179": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#dcdcd8"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3.2,
+     2.45
+    ],
+    "m": [
+     "plaster #dcdcd8",
+     "plaster #dcdcd8"
+    ],
+    "t": "#dcdcd8",
+    "par": 0,
+    "roof": "hip #6a8a76 11 .81",
+    "age": 0.6,
+    "k": "shop",
+    "n": "salon",
+    "w": {
+     "f": [
+      "show 3 24 0 2.3 l3; shop 30 48 0 2.5; roll 52 73 0 2.5 #a3a8a8; roll 78 98 0 2.5 #a3a8a8",
+      "band 0 36 0 1.3 #a88d70 stone; sign 40 70 .15 1.2 #b02a2a; sign 78 98 .3 .9 #e4e4e4; open 2 98 1.34 2.4 d216 #5a5147; posts 1 99 1.26 2.4 #e5e4d6 n5"
+     ],
+     "r": [
+      "",
+      "open 2 98 0 2.42 d300 #45382c; balc 2 98 0 .95 #d6c6a6 turned; posts 1 99 0 2.43 #e7e3dd n7"
+     ]
+    },
+    "y": [
+     "f .4 | gate 101 182 0 2.85 #8f9499 solid"
+    ],
+    "x": [
+     "skirt f 3 1.3 .12 #e4e4e0",
+     "paved"
+    ]
+   }
+  ]
+ },
+ "21884": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b9bec4"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     3.3,
+     2.8
+    ],
+    "m": [
+     "plaster #b9bec4",
+     "plaster #bcc1c6"
+    ],
+    "t": "#e4e4e2",
+    "roof": "parapet #a5a8a6",
+    "age": 0.5,
+    "k": "shop",
+    "n": "clothes",
+    "w": {
+     "f": [
+      "shop 4 32 0 2.32; roll 4 32 2.32 2.62 #999999; shop 36 70 0 2.55; wash 6 30 2.1 n5 o36; wash 37 68 2.42 n6 o34; open 74 97 0 2.63 d400 #2e2725; band 0 100 3.1 3.3 #deddd9 p4",
+      "louv 3 20 .85 2.15 l2; jal 77 97 .85 2.15 l2 #888887 + iron h #9c9c9a"
+     ]
+    },
+    "in": [
+     0.74
+    ],
+    "x": [
+     "skirt f3-74 2.89 .81 .18 #c4c6c6"
+    ]
+   }
+  ]
+ },
+ "21887": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c9cacb"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3.3,
+     2.8
+    ],
+    "m": [
+     "plaster #c9cacb",
+     "plaster #d9dadb"
+    ],
+    "t": "#5a5d60",
+    "roof": "deck #8f9294",
+    "age": 0.1,
+    "k": "office",
+    "n": "clinic",
+    "w": {
+     "f": [
+      "show 6 61 0 2.6 #ecece4 l3; leaf 62 79 0 2.4 r3 #d7d7ce; roll 81 98 0 2.61 #999999; band 4 61 2.46 3.24 #8e8986 p15",
+      "open 4 95 0 2.6 d160 #6f6c65; pane 12 53 .85 2.15 l4 #333333 o-156; leaf 68 86 0 2.15 #635348 o-156; balc 1 99 0 .95 #333333 d97 bars"
+     ]
+    },
+    "y": [
+     "f 1.2 | plant 4 62 0 n5"
+    ],
+    "x": [
+     "paved"
+    ]
+   }
+  ]
+ }
+}

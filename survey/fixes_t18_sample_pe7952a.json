@@ -1,0 +1,36 @@
+{
+ "22174": {
+  "floors": 1,
+  "lower": {
+   "mat": "planks",
+   "color": "#e4dfcf"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     2.8
+    ],
+    "m": [
+     "planks #e4dfcf"
+    ],
+    "t": "#b9a68c",
+    "roof": "gable front #874e38 20 .82 n2",
+    "age": 0.8,
+    "w": {
+     "f": [
+      "pane 10 36 .82 2.09 l3 + iron #746856 h; pane 62 87 .82 2.09 l3 + iron #746856 h"
+     ]
+    },
+    "y": [
+     "f .78 | plant 1 98 0 n8 tall s149"
+    ],
+    "x": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "21877": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d08a2c"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2015-08",
+  "part": [
+   {
+    "s": [
+     0,
+     61
+    ],
+    "at": "f0",
+    "in": [
+     0.6
+    ],
+    "h": [
+     3,
+     2.8
+    ],
+    "m": [
+     "plaster #d08a2c"
+    ],
+    "t": "#e6e4dc",
+    "roof": "gable side #8a3f35 18 .6",
+    "age": 0.1,
+    "w": {
+     "f": [
+      "pane 22 48 .85 2.15 l2 r3 #333322; band 18.5 22 .75 2.25 #eeeeee p6; band 48 51.5 .75 2.25 #eeeeee p6; band 18 52 2.15 2.3 #eeeeee p8; band 18 52 .68 .82 #eeeeee p10; leaf 60 76 0 2.15 r1 #333322; band 57 60 0 2.3 #eeeeee p6; band 76 79 0 2.3 #eeeeee p6; band 57 79 2.15 2.3 #eeeeee p6; leaf 85 97 0 2.1 r3 #664433",
+      "pane 26 56 .8 2.1 l3 r3 #333322; band 22.5 26 .7 2.2 #eeeeee p6; band 56 59.5 .7 2.2 #eeeeee p6; band 22 60 2.1 2.25 #eeeeee p8; band 22 60 .65 .8 #eeeeee p10; open 74 100 0 2.4 d130; balc 74 100 0 .95 #d08a2c solid; band 73 100 .9 1.02 #eeeeee p8; leaf 82 94 0 2.1 r3 #664433 o-128; cloth 80 92 .1 1.15 #335566 o10"
+     ]
+    },
+    "x": [
+     "skirt f 3.02 .45 .16 #d9b98a #d9b98a tile"
+    ],
+    "y": [
+     "f .5 | wall 0 50 0 .5 #d08a2c; iron 0 50 .5 1.1 #222222"
+    ]
+   },
+   {
+    "s": [
+     61,
+     100
+    ],
+    "in": [
+     0.6
+    ],
+    "h": [
+     3,
+     2.8
+    ],
+    "m": [
+     "plaster #f1e5ae",
+     "plaster #f5e9b6"
+    ],
+    "t": "#e6e4dc",
+    "roof": "shed #d8d6cc 8 1",
+    "age": 0.3,
+    "w": {
+     "f": [
+      "open 2 98 0 2.7 d220 #514735; iron 2 98 0 2.6 #4a2a26; wash 30 95 2.3 n8",
+      "open 0 100 0 2.5 d140; balc 0 100 0 .9 #e0d880 solid; band 12 13.6 .08 .8 #c9c9c4 p5; band 24 25.6 .08 .8 #c9c9c4 p5; band 36 37.6 .08 .8 #c9c9c4 p5; band 48 49.6 .08 .8 #c9c9c4 p5; band 60 61.6 .08 .8 #c9c9c4 p5; band 72 73.6 .08 .8 #c9c9c4 p5; band 84 85.6 .08 .8 #c9c9c4 p5; band 0 100 .38 .46 #c9c9c4 p5; band 0 100 .86 .98 #c9c9c4 p8; pane 8 24 1 2 l2 #333322 o-138; pane 46 74 1 2 l2 #333322 o-138"
+     ],
+     "r": [
+      "pane 5 21 .84 2.15 l2 + iron #392d27 h; hood 2 23 2.15 2.46 #c89a72 d34; pane 32 47 .84 2.15 l2 + iron #392d27 h; hood 30 49 2.15 2.46 #c89a72 d41; pane 55 71 .84 2.15 l2 + iron #392d27 h; hood 53 73 2.15 2.46 #c89a72 d42; wash 6 20 1.92 n3 o13; band 0 100 0 .56 #fff2c1 p6; iron 0 100 .57 .86 #514239",
+      "pane 9 25 .8 2.14 l2 #e6e2dd; pane 43 58 .8 2.14 l2 #e6e2dd; pane 68 86 .8 2.14 l2 #e6e2dd"
+     ]
+    },
+    "x": [
+     "skirt f 3.02 .7 .22 #d9b98a #d9b98a tile",
+     "skirt r 2.53 .45 .29 #ded0bd tile"
+    ],
+    "at": "f0",
+    "so": "#8a7a60",
+    "y": []
+   }
+  ],
+  "parts": [
+   {
+    "share": 0.61,
+    "floors": 2,
+    "in": [
+     0.6
+    ]
+   },
+   {
+    "share": 0.39,
+    "floors": 2,
+    "in": [
+     0.6
+    ]
+   }
+  ]
+ }
+}

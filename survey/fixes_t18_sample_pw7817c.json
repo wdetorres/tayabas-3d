@@ -1,0 +1,63 @@
+{
+ "footprints": [
+  {
+   "where": "I. Alandy garage beside the red wall",
+   "what": "Open concrete garage, low steel panels with wire above",
+   "poly": [
+    [
+     -199.4,
+     -112.1
+    ],
+    [
+     -195.7,
+     -117.3
+    ],
+    [
+     -199.94,
+     -120.32
+    ],
+    [
+     -203.64,
+     -115.12
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "wide": 6.38,
+    "lower": {
+     "mat": "concrete",
+     "color": "#857f73"
+    },
+    "part": {
+     "at": "f0",
+     "k": "garage",
+     "h": [
+      3.22
+     ],
+     "m": [
+      "concrete #857f73"
+     ],
+     "age": 0.66,
+     "roof": "shed #918977 5 .43",
+     "w": {
+      "f": [
+       "open 2 98 0 2.86 d414 #48423c; band 0 100 2.87 3.18 #999080 p12; wash 2 95 1.99 n10 o19"
+      ],
+      "r": [
+       "vent 2 95 1.64 2.84 #514940"
+      ]
+     },
+     "y": [
+      "f .37 | wall 0 100 0 .89 #a7b4b9 sheet; iron 0 100 .89 1.91 #aeb7ba mesh; posts 0 100 0 1.91 #a7b2b6 n4"
+     ],
+     "x": [
+      "paved"
+     ]
+    }
+   },
+   "own": 1
+  }
+ ]
+}
