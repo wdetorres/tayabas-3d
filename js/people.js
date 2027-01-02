@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { W, PATH, hash, clamp, smooth, surface, wall, nearestRoad } from './world.js';
 import { Q, AIR } from './light.js';
 import { agents } from './traffic.js';
-import { poleAt } from './street.js';
+import { clearFront, poleAt } from './street.js';
 import { LOOKS, HAS, MAX, POSE, buildFigures, show, dress, bend, walk, idle, stride } from './figure.js';
 
 export const people = { group: new THREE.Group(), list: [] };
@@ -77,6 +77,7 @@ function arrive(car, near) {
     const o = h.way, d = Math.hypot(h.x - car.x, h.z - car.z); if (d < (near ? 12 : 32) || d > REACH) continue; const c = Math.min(1, crowd(h.x, h.z, 1) / 40), star = busy.some(b => Math.hypot(h.x - b[0], h.z - b[1]) < 170) ? 1.7 : 1; if (R() * 1.7 > CLASS[o.c] * (.12 + .88 * c) * star) continue; const plain = seen(car, h.x, h.z); if (plain ? !near && d < SAFE : d < 32 || R() < .8) continue;   // they step in far away or behind a corner
     const side = R() < .5 ? 1 : -1, s = W.seg.s[h.seg] + h.t * W.seg.len[h.seg]; if (s < 4 || s > o.len - 4) continue; const off = lane(o, s, side, .65); if (!off) continue; const q = spot(o, s, side * off), X = q.x, Z = q.z, along = Math.atan2(q.dx, -q.dz), nx = -q.dz * side, nz = q.dx * side; if (!settled(X, Z, o, s)) continue;
     const kind = R(), toRoad = Math.atan2(-nx, nz);
+    if (kind < .52 && clearFront(o.id, side, s)) continue; // no stools or standing groups among the front steps and pots
     if (kind < .36 && off > o.hw) {                          // standing or sitting with the back to a wall, facing the street
       let bx = 0, bz = 0, ok = false; for (let e = .3; e < 3.6 && !ok; e += .3) { bx = X + nx * e; bz = Z + nz * e; const g = wall(bx, bz); if (g.d < .62 + .3) { bx += g.nx * (.45 - g.d); bz += g.nz * (.45 - g.d); ok = kerb(bx, bz) > .7 && settled(bx, bz, o, s, .3); if (ok) { const k = any(['sit', 'sit', 'lean', 'phone', 'folded', 'behind', 'stand']), p = person(bx, bz, Math.atan2(g.nx, -g.nz), any(k === 'sit' ? CAST.sit : CAST.chat)); if (!p) return false; if (k === 'lean') { p.x += g.nx * -.13; p.z += g.nz * -.13; } if (k === 'sit') { p.stool = [p.x, p.y, p.z, p.h]; } Object.assign(p, { o, s, side, dir: R() < .5 ? 1 : -1, off }); rest(p, k, 40 + R() * 200); p.fade = 0; return true; } break; } } continue;
     }

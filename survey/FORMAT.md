@@ -40,14 +40,18 @@ Grammar 1, settled by tools/houses.py (Dec 25). Everything here reads with words
 - `fold a b y0 y1 #c` HOLE .12: folding steel gate, closed: upright folded panels every .12 m. Mark `see`: scissor grille, dark behind. Mark `wood`: boards in a frame.
 - `balc a b y0 y1 #rail [#slab] dN STYLE` no hole: a balcony. y0 = floor of the balcony (slab .12 m under it), y1 = top of the rail. d > 0: it stands N cm out of the wall, with a rail on three sides. No d: the rail stands in the wall line before a recess, which is an own `open a b 0 h dNN` item before it. Marks: `round` (bowed in plan), `cage` (bars go on to the ceiling, h - .15), `belly` (rail swells out), `bare` (slab with roof posts only).
   STYLE, one of: `bars` upright bars, `slat` upright boards, `turned` balusters, `solid` plastered or stone parapet (a material word may follow), `glass`, `scroll` curled iron, `level` level rails, `block` pierced blocks, `lattice` crossed slats, `mesh`.
+  With `level pN`, the rails start on a low wall N cm high. The slab colour and optional material cover this wall. A third colour adds a coping. Use `round corner` for a straight front curving into the right return.
 - `iron` has the same STYLE words for its field: none = upright bars, `h` with cross bars (square grid), `dia`, `ring` (scrolls), `level`, `mesh`; `box` + dN stands out as a cage, `belly` + dN swells out at the foot. `grid` takes the same ones.
+  Use `iron ... slat braced` before a deep opening for a double gate with timber slats, crosspieces and diagonal braces.
 - `cloth a b y0 y1 #c` a cloth, tarpaulin or blind hanging before an opening, o cm before the wall; marks `net` (half see-through), `stripe`.
 - `blade a b y0 y1 #c` a sign board square to the wall at a%; (b - a) is its reach in % of the wall, so it reads as other items.
 - `stall a b y0 y1 #c dN` counter or table with goods before the wall; mark `glass` (glass case), `fruit`.
+- `pots a b y nN trailing #c` puts N pots of colour #c on the sill with leaves hanging over the edge. Add `pink` for flowers.
 - `pipe a b y0 y1 #c` rain pipe. `meter a b y0 y1 nN` electric meters. `vine a b y0 y1` creeper on the wall. `trim a b y0 y1 #c pN` moulded surround of an opening (frame .1 wide).
 - `band ... round pN` round column. Materials for band and "m": also `tiles` (glazed tiles about .2 m), `glass`, `brick`, `split` (split stone cladding), `chip` (washed pebble plaster); "stone" stays old masonry.
+- `band ... pN ribbed` adds raised horizontal ribs to the face of a projecting band (N at least 8 cm).
 ### x: things of the whole house
-- `skirt KEY y d drop #c [#edge] [marks]` sheet strip roof, exactly a `c` line of oldhouses (KEY f, fr, f20-60 ..; marks g scal strut t26), y above the base. Mark `deck`: a flat concrete canopy slab. Mark `tile`: tiles. Mark `post`: on posts, because it reaches far.
+- `skirt KEY y d drop #c [#edge] [marks]` sheet strip roof, exactly a `c` line of oldhouses (KEY f, fr, f20-60 ..; marks g scal strut t26, or strut nN for long diagonal supports at the edges of N equal bays), y above the base. Mark `deck`: a flat concrete canopy slab. Mark `tile`: tiles. Mark `post`: on posts, because it reaches far.
 - `gutter #c`, `tank n1 #c` (steel tank on the roof; `tower`: on a lattice stand), `dish`, `mast`, `ac n3` (boxes whose place nobody wrote down: put them where the wall is free), `lamp n2`, `wash` (lines on the roof deck).
 - `roofsign W H #c` a sign board on posts on the roof edge of f, W x H metres; `cross` a cross on the ridge (chapels).
 ### More keys of PART
