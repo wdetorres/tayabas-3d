@@ -4,7 +4,7 @@ import { MapControls } from 'three/addons/controls/MapControls.js';
 import { Line2 } from 'three/addons/lines/Line2.js';
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
-import { W, CLASS, PATH, build, ground, height, nearestRoad, street, barangayAt, coverAt, wall, clamp, smooth } from './world.js';
+import { W, CLASS, PATH, raise, ground, height, nearestRoad, street, barangayAt, coverAt, wall, clamp, smooth } from './world.js';
 import { makeSurfaces } from './surfaces.js';
 import { U, groundTextures, satellite, initPaint, updatePaint, redrawGround, terrain, initTerrain, updateTerrain } from './ground.js';
 import { city, TAKEN, resetHouseTexture, initCity, updateCity, buildLandmarks, at } from './city.js';
@@ -113,7 +113,7 @@ async function start() {
   } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
   raising = true; const buildingCity = fraction => loading(fraction, 'Building the city');
   buildingCity(.61); await pause();
-  build(D); for (const f of FILES) delete D[f]; buildingCity(.66); await pause();
+  for (const _ of raise(D)) await rest(); for (const f of FILES) delete D[f]; buildingCity(.66); await pause();
   groundTextures(); await pause(); await initPaint(renderer, LIGHT ? 512 : LITE ? 1024 : 2048, rest); await pause(); initTerrain(); scene.add(terrain.group); await pause();
   buildingCity(.71); await initCity(rest);
   buildingCity(.79); await buildLandmarks(rest); scene.add(city.group); await pause();
