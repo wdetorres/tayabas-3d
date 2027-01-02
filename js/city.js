@@ -31,7 +31,7 @@ import { ngcp, calumpang, ilasan } from './landmarks/sights-ng.js';
 import { isOld, oldPlans, oldShell, oldDetails, HINTS, hinted, words } from './oldhouses.js';
 import { isSurveyed, surveyPlans, surveyShell, surveyDetails, surveyFine, hangs, initHouses, flushHouseTexture } from './houses.js';
 export { resetHouseTexture } from './houses.js';
-import { Q } from './light.js';
+import { Q, shed } from './light.js';
 export const at = (lat, lon) => [(lon - LO) * KX, -(lat - LA) * KY];
 export const TAKEN = new Set([16909, 16910, 16915, 16918, 18111, 21188, 21189, 21190, 22164, 22190, 22206, 22241, 22315, 22322, 21204, 16801, 22640, 17419, 17420, 17421, 22318, 22316, 20720, 21215, 18051, 22034, 22002, 15830, 16965, 21165, 16946, 21205, 22265].concat(K2));   // buildings in the map data that a landmark model replaces
 export const city = { group: new THREE.Group(), cells: new Map(), mat: null, far: null };
@@ -337,7 +337,7 @@ const DEPTH = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.Doubl
 // carries on with a cell where the last frame stopped; true when it is finished
 function work(c, draw, mat, end) {
   const k = c.kit ??= new Kit(c.list.length * (draw === shell ? 70 : 500)); while (c.i < c.list.length) { const i = c.list[c.i++]; for (const U of plans(W.bld[i], i)) draw(k, U); if (performance.now() > end) return false; }
-  c.mesh = k.mesh(mat, draw === shell && c); c.kit = null; c.i = 0; c.mesh.updateMatrix(); c.mesh.matrixAutoUpdate = false; if (draw === shell && !Q.low) { c.first = new THREE.Mesh(c.mesh.geometry, DEPTH); c.first.renderOrder = -1; c.mesh.add(c.first); } city.group.add(c.mesh); return true;
+  c.mesh = k.mesh(mat, draw === shell && c); shed(c.mesh.geometry); c.kit = null; c.i = 0; c.mesh.updateMatrix(); c.mesh.matrixAutoUpdate = false; if (draw === shell && !Q.low) { c.first = new THREE.Mesh(c.mesh.geometry, DEPTH); c.first.renderOrder = -1; c.mesh.add(c.first); } city.group.add(c.mesh); return true;
 }
 export function updateCity(cam, reach, budget = 6) {
   for (const s of city.sights || []) for (const o of s.children) if (o.matrixAutoUpdate) still(o);

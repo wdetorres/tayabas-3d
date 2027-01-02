@@ -59,7 +59,7 @@ node tools/check_survey.mjs <three folder>
 
 `tools/check_*.js` run inside the page. Import one from the browser console while the site is served, for example `(await import('/tools/check_drive.js')).run()`. After a change to `js/pasada.js` or `js/shops.js` run `check_pasada.js` (`run`, `buys`, `gives`, `money`, `near`, `heart`, and `first` in a fresh browser); after a change to walking, doors or traffic `check_walk.js` (`doors`, `streets`, `traffic`); after a change to streets, walls or houses of the town run `check_town.js` (`run` drives every street both ways, `turns` every turn; share them between three browsers with `(part, 3)`). After a change to the page or its menus run `check_nav.js` (desktop and phone sizes) and `check_map.js`; after a change to the driver `check_ride.js`.
 
-For weak devices: `js/device.js` chooses the quality by the name of the graphics chip, `adapt()` in `js/main.js` lowers it while running, never by a reload. `tools/speed.cjs` measures loading, frames and memory on a slowed phone, `tools/check_access.cjs` looks at text twice as large, touch targets and names, `tools/check_lost.cjs` takes the graphics away. Numbers and limits are in `docs/speed.md`.
+For weak devices: `js/device.js` chooses the quality by the name of the graphics chip, `adapt()` in `js/main.js` lowers it while running, never by a reload. `tools/speed.cjs` measures loading, frames and memory on a slowed phone, `tools/check_access.cjs` looks at text twice as large, touch targets and names, `tools/check_lost.cjs` takes the graphics away. `check_bridges.js` and `check_camera.js` read shapes that `low` and `light` free: run them with `?q=med`. Numbers and limits are in `docs/speed.md`.
 
 ## Rules
 

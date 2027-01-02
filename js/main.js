@@ -11,7 +11,7 @@ import { city, TAKEN, resetHouseTexture, initCity, updateCity, buildLandmarks, a
 import { nature, initNature, updateNature, redrawNature } from './nature.js';
 import { car, input, pad, buildCar, place, choose, rides, wear, mount, dismount, drive, view, follow, VIEWS, seat, gaze, lights, whole, sight as clearBehind } from './drive.js';
 import { PLACES } from './places.js';
-import { Q, AIR, makeRenderer, initLight, updateLight, day, bakeSky, skyBusy, lostContext, setAO, NOW, lampLight } from './light.js';
+import { Q, AIR, makeRenderer, unshed, initLight, updateLight, day, bakeSky, skyBusy, lostContext, setAO, NOW, lampLight } from './light.js';
 import { initRain, updateRain } from './rain.js';
 import { people as folk, initPeople, updatePeople, placePeople, redrawPeople, beside as company, greet as turnTo } from './people.js';
 import { initTraffic, fillTraffic, clearTraffic, updateTraffic, wanted, nearest, agents } from './traffic.js';
@@ -126,7 +126,12 @@ async function start() {
   canvas.addEventListener('wheel', e => { if (mode === 'drive' || e === fed || e.ctrlKey) return; e.preventDefault(); e.stopImmediatePropagation(); roll = clamp(roll + e.deltaY * (e.deltaMode ? 30 : 1) * 2.6, -1500, 1500); rollAt = { clientX: e.clientX, clientY: e.clientY }; wake(); }, { capture: true, passive: false });       // a notch goes a good step nearer, spread over a few pictures
   for (const b of W.barangays) for (const r of b.rings) for (let i = 0; i < r.length; i += 2) { EDGE[0] = Math.min(EDGE[0], r[i]); EDGE[1] = Math.min(EDGE[1], r[i + 1]); EDGE[2] = Math.max(EDGE[2], r[i]); EDGE[3] = Math.max(EDGE[3], r[i + 1]); }
   const h = OPEN(); setPose({ ...h, d: h.d * 2.4, el: h.el + 12 * deg, from: h.from + .35 }); resize(); addEventListener('resize', resize); await pause(); updatePaint(0, 0, true); await pause();
-  const redraw = () => { $('lost').close(); lostContext(); resetHouseTexture(); drawMasonry(renderer); redrawNature(); redrawPeople(); if (LITE && U.uSat.value) { U.uSat.value = null; ground2(upgraded).catch(() => ground2()).then(b => { satellite(b, true); wake(); }); } const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); }; canvas.addEventListener('webglcontextrestored', redraw); if (missed) redraw();   // phones drop the context in the background, and the street pictures with it
+  const redraw = () => { $('lost').close(); lostContext(); resetHouseTexture(); drawMasonry(renderer); redrawNature(); redrawPeople(); if (LITE && U.uSat.value) { U.uSat.value = null; ground2(upgraded).catch(() => ground2()).then(b => { satellite(b, true); wake(); }); } const t = mode === 'drive' ? car : controls.target; redrawGround(t.x, t.z); wake(); };
+  // a light version let go of its shapes (shed), so it opens again at the same place: not twice in a minute, not while someone writes a report, and only when the site answers, or a phone without signal would end on an error page
+  const comeBack = async () => { if ($('wrong').open) return setTimeout(comeBack, 3000); if (!await fetch(location.pathname, { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout?.(6000) }).then(r => r.ok, () => false)) return ask(); kept('redone', Date.now()); location.reload(); };
+  const ask = () => { $('lost-again').onclick = comeBack; $('lost').onclose = () => setTimeout(ask, 3000); addEventListener('online', comeBack, { once: true }); if (!$('lost').open) show('lost'); };
+  const restored = () => { if (!LITE) return redraw(); lost = true; if (ready && !back) kept('back', JSON.stringify(checkpoint())); Date.now() - kept('redone') < 6e4 ? ask() : comeBack(); };
+  canvas.addEventListener('webglcontextrestored', restored); if (missed) restored();   // phones drop the context in the background, and the street pictures with it
   try { if (!small) loading(.94); satellite(await picture, LITE); loading(.96, 'Getting ready'); } catch (e) { console.error(e); return fail('The map data did not load. Check your connection.'); }
   ui(); ready = true; await pause(); updateTerrain(camera.position, 0, 7); updateCity(camera.position, LIGHT ? 2200 : LITE ? 3200 : 6500, 7); await pause();       // the first houses and bridges: their shaders are then made in the background too
   await Promise.race([shaders(), new Promise(r => setTimeout(r, 8000))]);
@@ -363,7 +368,7 @@ function aim(nx, ny, eye, all) {                            // the ground or the
 }
 function pick(e) { const hit = named(e); if (hit) return hit.click(); const q = aim(e.clientX / innerWidth, e.clientY / innerHeight, camera); if (q) showSpot(q.x, q.z, false, q.house); }
 function sight(nx, ny, eye) {                               // the landmark model under a point of the picture; it has the name of the place whose walls these are, or of a place close by
-  const r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(nx * 2 - 1, 1 - ny * 2), eye); const h = r.intersectObjects(city.sights, true)[0]; if (!h) return;
+  const r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(nx * 2 - 1, 1 - ny * 2), eye); const h = unshed(city.sights, r.ray, () => r.intersectObjects(city.sights, true)[0]); if (!h) return;
   const { x, z } = h.point, beside = ring => [0, 1, 2, 3, 4, 5, 6, 7].some(k => inRing(ring, x + 3 * Math.cos(k * Math.PI / 4), z + 3 * Math.sin(k * Math.PI / 4))), near = PLACES.map(p => { const [a, b] = at(...p.at), w = wall(a, b, false); return { p, d: w.d < 0 && beside(W.solid[w.i]) ? 0 : Math.hypot(a - x, b - z) }; }).sort((a, b) => a.d - b.d)[0]; return { x, z, t: h.distance, name: near.d < 25 ? near.p.short : null };
 }
 function snapshot(card) {                                      // for js/report.js: the picture as it stands, what a point in it shows, and where the eye is

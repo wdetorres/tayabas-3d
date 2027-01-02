@@ -74,9 +74,9 @@ function shade() {                                           // the shadow pictu
 
 // ---------- batches
 function batch(kind, q, mat, depth) {
-  const a = shape(kind, q), extra = q < (Q.low ? 2 : 1) ? (q === 1 ? a : shape(kind, 1)) : null, off = a.pos.length / 3, both = extra && extra !== a, join = n => both ? a[n].concat(extra[n]) : a[n], g = new THREE.BufferGeometry(), set = (n, T, size, norm) => g.setAttribute(n[0], new THREE.BufferAttribute(new T(join(n[1])), size, norm));
+  const a = shape(kind, q), extra = q < (Q.low ? 2 : 1) ? shape(kind, q + 1) : null, off = a.pos.length / 3, join = n => extra ? a[n].concat(extra[n]) : a[n], g = new THREE.BufferGeometry(), set = (n, T, size, norm) => g.setAttribute(n[0], new THREE.BufferAttribute(new T(join(n[1])), size, norm));
   set(['position', 'pos'], Float32Array, 3); set(['normal', 'nor'], Int8Array, 4, true); set(['art', 'uv'], Float32Array, 2); set(['tint', 'tint'], Uint8Array, 4, true); set(['surf', 'surf'], Uint8Array, 4); set(['hub', 'hub'], Float32Array, 4);
-  const n = a.idx.length, all = extra ? new Uint16Array(n + extra.solid.length) : new Uint16Array(a.idx); if (extra) { all.set(a.idx); all.set(both ? extra.solid.map(i => i + off) : extra.solid, n); } g.setIndex(new THREE.BufferAttribute(all, 1)); g.setDrawRange(0, n);
+  const n = a.idx.length, all = extra ? new Uint16Array(n + extra.solid.length) : new Uint16Array(a.idx); if (extra) { all.set(a.idx); all.set(extra.solid.map(i => i + off), n); } g.setIndex(new THREE.BufferAttribute(all, 1)); g.setDrawRange(0, n);
   const data = new THREE.InstancedInterleavedBuffer(new Float32Array(CAP * 12), 12); data.setUsage(THREE.DynamicDrawUsage); ['iA', 'iB', 'iC'].forEach((k, i) => g.setAttribute(k, new THREE.InterleavedBufferAttribute(data, 4, i * 4)));
   const m = new THREE.InstancedMesh(g, mat, CAP); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.receiveShadow = true; m.matrixAutoUpdate = false; m.count = 0; m.visible = false;
   if (extra) { m.castShadow = true; m.customDepthMaterial = depth; m.onBeforeShadow = () => g.setDrawRange(n, extra.solid.length); m.onAfterShadow = () => g.setDrawRange(0, n); }   // near ones throw the shadow of their simpler shape

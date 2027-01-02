@@ -6,7 +6,7 @@ import { hex, PLAIN, STONE } from './kit.js';
 import { SPANS } from './places.js';
 import { at } from './city.js';
 import { ownFace } from './landmarks/sights-lmspans.js';
-import { lit, Q } from './light.js';
+import { lit, Q, shed } from './light.js';
 import { SURF } from './surfaces.js';
 
 const parts = [], decks = [], CEMENT = 0, BLOCK = 1, RING = 2;                 // f: metres along, metres up, kind, water level
@@ -113,9 +113,9 @@ function bushes(list) {
 // the finished meshes; road = the ground material, so a deck wears the same road as the land on both sides
 export function bridgeMeshes(road) {
   const out = [], stone = stoneMaterial(); for (const G of parts) {
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(G.p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(G.n), 4, true)); g.setAttribute('tint', new THREE.BufferAttribute(new Uint8Array(G.c), 4, true)); g.setAttribute('face', new THREE.Float32BufferAttribute(G.f, 4)); g.setIndex(G.i); g.computeBoundingSphere();
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(G.p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(G.n), 4, true)); g.setAttribute('tint', new THREE.BufferAttribute(new Uint8Array(G.c), 4, true)); g.setAttribute('face', new THREE.Float32BufferAttribute(G.f, 4)); g.setIndex(G.i); g.computeBoundingSphere(); shed(g);
     const m = new THREE.Mesh(g, stone), { center: c, radius: r } = g.boundingSphere; m.castShadow = m.receiveShadow = true; m.userData.at = { x: c.x, y: c.y, z: c.z, r }; m.matrixAutoUpdate = false; if (G.bush.length) m.add(bushes(G.bush)); out.push(m);
   }
   const p = [], nb = [], ix = []; for (const [path, w, out] of decks) { const q = dense(path, 5), a = q[0], b = q[1], y = q[q.length - 1], z = q[q.length - 2], far = (u, v) => { const L = Math.hypot(u[0] - v[0], u[2] - v[2]) || 1; return [u[0] + (u[0] - v[0]) / L * out, u[1], u[2] + (u[2] - v[2]) / L * out]; }; q[0] = far(a, b); q[q.length - 1] = far(y, z); q.forEach((v, i) => { const k = p.length / 3; for (const o of [-w + .3, w - .3]) { const [X, Z] = side(q, i, o); p.push(X, v[1] + .015, Z); nb.push(0, 127, 0, -127); } if (i) ix.push(k - 2, k - 1, k, k, k - 1, k + 1); }); }
-  const d = new THREE.BufferGeometry(); d.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); d.setAttribute('nb', new THREE.BufferAttribute(new Int8Array(nb), 4, true)); d.setIndex(ix); const e = new THREE.Mesh(d, road); e.receiveShadow = true; e.frustumCulled = false; e.renderOrder = 4; out.push(e); return out;
+  const d = new THREE.BufferGeometry(); d.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); d.setAttribute('nb', new THREE.BufferAttribute(new Int8Array(nb), 4, true)); d.setIndex(ix); const e = new THREE.Mesh(d, road); e.receiveShadow = true; e.frustumCulled = false; e.renderOrder = 4; out.push(e); parts.length = decks.length = 0; G = null; return out;
 }

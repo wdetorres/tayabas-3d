@@ -5,7 +5,7 @@
 // new Mason(true) builds the far version from the same calls: columns become posts, openings become dark shapes, small things vanish.
 // Set before drawing: m.age 0..1, m.ground = height of the soil and m.damp = metres of moss above it, m.flood = floodlights that wash the walls at night.
 import * as THREE from 'three';
-import { Q, lit } from './light.js';
+import { Q, lit, shed } from './light.js';
 
 // Surfaces, the `type` of every shape. LIME flakes to stone and BLOCK gets darker joints as m.age goes 0 to 1; GLOW and CAPIZ shine at night when age > 0.
 export const LIME = 0, BLOCK = 1, TRIM = 2, WOOD = 3, SHEET = 4, CAPIZ = 5, DARK = 6, PAVE = 7, PAINT = 8, GLOW = 9, BOND = 10, LAWN = 11, GLASS = 12, RUBBLE = 13, COAT = 14, ADOBE = 15, STONES = 16, PLASTER = 17;   // BOND: interlocking pavers in herringbone; LAWN: short dry grass; RUBBLE: rounded river stones, wear 0 to 1 = 14 to 44 cm, age = darker joints; COAT: chalky paint on concrete, algae from m.ground up over m.damp and where wear says; GLASS: a dark pane that mirrors the sky, lit from inside at night when age > 0; ADOBE: the squared blocks of the old bridges, colour = bare stone, wear = how much black growth covers it; STONES: river stones in mortar; PLASTER: ADOBE under an old coat of lime plaster, blocks show where it fell
@@ -264,8 +264,8 @@ export class Mason {
       if (wings) this.slab([[.05, 1.28], [.2, 1.62], [.42, 1.72], [.54, 1.5], [.5, 1.1], [.38, .72], [.24, .45], [.14, .85]].map(p => [x + e * p[0] * u, y + p[1] * u]), z - .2 * u, z - .12 * u, wings, PAINT, wear, true); }
   }
   geometry() {
-    const g = new THREE.BufferGeometry(), a = new THREE.InterleavedBuffer(this.F.slice(0, this.nv * 7), 7), b = new THREE.InterleavedBuffer(this.B.slice(0, this.nv * 8), 8), A = (n, s, i, o, z) => g.setAttribute(n, new THREE.InterleavedBufferAttribute(i, s, o, z));
-    A('position', 3, a, 0, false); A('face', 4, a, 3, false); A('tint', 4, b, 4, true); const s = new THREE.InterleavedBuffer(new Int8Array(b.array.buffer), 8); A('normal', 3, s, 0, true); A('flood', 1, s, 3, true); g.setIndex(new THREE.BufferAttribute(this.nv > 65535 ? this.I.slice(0, this.ni) : Uint16Array.from(this.I.subarray(0, this.ni)), 1)); return g;
+    const g = new THREE.BufferGeometry(), a = new THREE.InterleavedBuffer(this.F.slice(0, this.nv * 7), 7), b = new Uint32Array(this.B.buffer, this.B.byteOffset, this.nv * 2), half = (T, o) => { const q = new Uint32Array(this.nv); for (let i = 0; i < q.length; i++) q[i] = b[i * 2 + o]; return new THREE.InterleavedBuffer(new T(q.buffer), 4); }, A = (n, s, i, o, z) => g.setAttribute(n, new THREE.InterleavedBufferAttribute(i, s, o, z));
+    A('position', 3, a, 0, false); A('face', 4, a, 3, false); A('tint', 4, half(Uint8Array, 1), 0, true); const s = half(Int8Array, 0); A('normal', 3, s, 0, true); A('flood', 1, s, 3, true); g.setIndex(new THREE.BufferAttribute(this.nv > 65535 ? this.I.slice(0, this.ni) : Uint16Array.from(this.I.subarray(0, this.ni)), 1)); return shed(g);
   }
   mesh() { const m = new THREE.Mesh(this.geometry(), masonryMaterial()); m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; return m; }
 }

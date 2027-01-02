@@ -18,7 +18,7 @@ export async function initTraffic(rest) {                              // each s
     const d = i => { const x = p[i * 3] - p[i * 3 - 3], z = p[i * 3 + 1] - p[i * 3 - 2], q = Math.hypot(x, z) || 1; return [x / q, z / q]; }, N = new Float32Array(n * 2), turn = new Float32Array(n), slow = [];   // N: which way is right at every point, mitred so that the lane has no gaps at its corners
     for (let i = 0; i < n; i++) { const [x, z] = d(Math.max(i, 1)), [u, w] = d(Math.min(i + 1, n - 1)), t = x * u + z * w, m = 1 / Math.max(1 + t, .6); N[i * 2] = -(z + w) * m; N[i * 2 + 1] = (x + u) * m; turn[i] = Math.acos(clamp(t, -1, 1)); }
     for (let i = 1; i < n - 1; i++) { let t = 0; for (let j = i; j < n - 1 && s[j] < s[i] + 8; j++) t += turn[j]; if (t > .15) slow.push([s[i], Math.sqrt(24 / t)]); }   // how fast a corner can be taken
-    const l = { o, p, s, N, slow, bends: [new Map(), new Map()], L: s[n - 1], a, b, off: o.one ? Math.min(o.hw * .3, 1.2) : Math.min(o.hw * .5, 1.9), v0: SPEED[o.c], cars: [] }; lanes.push(l); a.out.push(l); push(byWay, o.id, l); push(into, b, l);
+    const l = { o, p, s, N, slow, bends: [], L: s[n - 1], a, b, off: o.one ? Math.min(o.hw * .3, 1.2) : Math.min(o.hw * .5, 1.9), v0: SPEED[o.c], cars: [] }; lanes.push(l); a.out.push(l); push(byWay, o.id, l); push(into, b, l);
   };
   for (const o of W.ways) if (use(o)) for (let i = 3, from = 0; i < o.p.length; i += 3) {
     if (deg.get(key(o.p[i], o.p[i + 1])) === 2 && i + 3 < o.p.length) continue;
@@ -45,7 +45,7 @@ function on(l, s, off, out) {
   out[0] = p[j - 3] + x * t + (N[k - 2] + (N[k] - N[k - 2]) * u) * off; out[1] = p[j - 2] + z * t + (N[k - 1] + (N[k + 1] - N[k - 1]) * u) * off; out[2] = x / q; out[3] = z / q; return out;
 }
 function bend(l, m, len) {                                   // the curve from r metres before a junction to r metres behind it, wider for long vehicles
-  const big = len > 5 ? 1 : 0; let c = l.bends[big].get(m); if (c) return c; const [x, z] = dir(l, true), [u, w] = dir(m), t = clamp(x * u + z * w, -1, 1), r = Math.min(t < -.9 ? 2.5 : .5 + (4 + big + l.off) * Math.tan(Math.acos(t) / 2), 10, l.L * .48, m.L * .48);
+  const big = len > 5 ? 1 : 0; let c = (l.bends[big] ??= new Map()).get(m); if (c) return c; const [x, z] = dir(l, true), [u, w] = dir(m), t = clamp(x * u + z * w, -1, 1), r = Math.min(t < -.9 ? 2.5 : .5 + (4 + big + l.off) * Math.tan(Math.acos(t) / 2), 10, l.L * .48, m.L * .48);
   const A = on(l, l.L - r, offAt(l, l.L - r), []), B = on(m, r, offAt(m, r), []), a = Math.acos(clamp(A[2] * B[2] + A[3] * B[3], -1, 1)), k = Math.hypot(B[0] - A[0], B[1] - A[1]) / (3 * Math.cos(a / 4) ** 2);
   l.bends[big].set(m, c = { r, t, p: [A[0], A[1], A[0] + A[2] * k, A[1] + A[3] * k, B[0] - B[2] * k, B[1] - B[3] * k, B[0], B[1]] }); return c;
 }

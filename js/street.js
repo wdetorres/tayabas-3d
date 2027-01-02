@@ -14,7 +14,7 @@ import { paved, yard } from './resort-ground.js';
 import { cleared, trunks, plant, onMark, riverGap, roadGap } from './nature.js';
 import { addParked, removeParked } from './vehicles.js';
 import { placePeople } from './people.js';
-import { lit, Q, AIR } from './light.js';
+import { lit, Q, AIR, shed } from './light.js';
 import * as P from './street-parts.js';
 const { at, frame, ARMS } = P, C = 64, STEP = 42, BAY = 7, id = (i, j) => (i + 4096) * 8192 + j + 4096, of = (a, r) => a[Math.floor(r * a.length * .9999)];
 export const street = { group: new THREE.Group() }, lamps = [];   // lamps: [x, y, z] of the burning ones near the player, for lampLight()
@@ -277,7 +277,7 @@ export function solids(list, on) { const { nx, nz } = W.bldB; for (const q of li
 
 // ---------- drawing
 const cells = new Map(); let mat, posts, cords, halo, job = null, stale = false, seenAt = [1e9, 1e9];
-function* draw(c) { const k = new Kit(6000); for (const big of [true, false]) { for (const f of big ? c.big : c.small) { f(k); yield; } for (const p of c.loose) if (p.big === big) { p.from = k.t; p.draw(k); p.to = k.t; p.draw = null; } if (big) c.t = k.t; yield; } if (k.t) { const m = c.mesh = k.mesh(mat, c); m.updateMatrix(); m.matrixAutoUpdate = false; m.receiveShadow = true; const g = m.geometry, all = k.t; let was; m.onBeforeShadow = () => { was = g.drawRange.count; g.setDrawRange(0, c.near ? all : c.t); }; m.onAfterShadow = () => g.setDrawRange(0, was); street.group.add(m); } c.big = c.small = null; }
+function* draw(c) { const k = new Kit(6000); for (const big of [true, false]) { for (const f of big ? c.big : c.small) { f(k); yield; } for (const p of c.loose) if (p.big === big) { p.from = k.t; p.draw(k); p.to = k.t; p.draw = null; } if (big) c.t = k.t; yield; } if (k.t) { const m = c.mesh = k.mesh(mat, c); m.updateMatrix(); m.matrixAutoUpdate = false; m.receiveShadow = true; const g = shed(m.geometry, true), all = k.t; let was; m.onBeforeShadow = () => { was = g.drawRange.count; g.setDrawRange(0, c.near ? all : c.t); }; m.onAfterShadow = () => g.setDrawRange(0, was); street.group.add(m); } c.big = c.small = null; }
 function* build(c) { Object.assign(c, yield* plan(c.i, c.j)); yield* draw(c); yield; solids(c.solids, true); for (const [a, b, u, v, r] of c.solids.filter(q => !q.low)) { const n = Math.ceil(Math.hypot(u - a, v - b)); for (let i = 0; i <= n; i++) c.no.push([a + (u - a) * i / (n || 1), b + (v - b) * i / (n || 1), r]); } for (const p of c.loose) c.no.push([p.x, p.z, .2]); plant(c.i, c.j, c.plants, c.no); for (const [kind, x, y, z, h, look] of c.parked) addParked('street' + c.key, kind, x, y, z, h, look); const folk = c.folk.filter(p => wall(p.x, p.z).d > .18); if (folk.length) c.leave = placePeople(folk); c.done = stale = true; }
 // the light things close to a spot; whoever moves one calls lift(), and its drawing is gone until the square is built again
 export function* lightNear(x, z) { for (let i = Math.floor((x - 5) / C); i <= Math.floor((x + 5) / C); i++) for (let j = Math.floor((z - 5) / C); j <= Math.floor((z + 5) / C); j++) { const c = cells.get(id(i, j)); if (c?.done) for (const p of c.loose) if (!p.gone && Math.hypot(p.x - x, p.z - z) < 5) yield Object.assign(p, { c }); } }

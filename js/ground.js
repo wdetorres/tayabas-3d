@@ -3,7 +3,7 @@
 // the satellite picture with the streets painted on.
 import * as THREE from 'three';
 import { W, ground, height, river, wall, smooth, clamp, barangayAt, PATH } from './world.js';
-import { lit, Q } from './light.js';
+import { lit, Q, shed } from './light.js';
 import { redrawSurfaces, SURF, TILE } from './surfaces.js';
 import { FIELD, LOOP, fieldCells, paving } from './roads.js';
 import { updateExtras } from './extras.js';
@@ -32,7 +32,7 @@ export function groundTextures() {
     const a = j * dw, gx = (dem[a + Math.min(i + 1, dw - 1)] - dem[a + Math.max(i - 1, 0)]) / (2 * px), gz = (dem[Math.min(j + 1, dh - 1) * dw + i] - dem[Math.max(j - 1, 0) * dw + i]) / (2 * pz), l = 1 / Math.hypot(gx, 1, gz), k = (a + i) * 4;
     n[k] = 127.5 - 127.5 * gx * l; n[k + 1] = 255 * l; n[k + 2] = 127.5 - 127.5 * gz * l; n[k + 3] = ids.a[Math.floor((j + .5) / dh * ids.h) * ids.w + Math.floor((i + .5) / dw * ids.w)] ? 255 : 0;   // slope, and inside the city or not
   }
-  U.uNor.value = data(n, dw, dh, THREE.RGBAFormat, THREE.LinearFilter);
+  U.uNor.value = data(n, dw, dh, THREE.RGBAFormat, THREE.LinearFilter); if (Q.low) for (const t of [U.uId.value, U.uNor.value]) t.onUpdate = () => { t.image.data = null; };
 }
 
 // ---------- paint: two square pictures of the streets for the distance, and two squares of road distances for close by
@@ -45,9 +45,9 @@ export async function initPaint(renderer, res, rest) {
     const rt = new THREE.WebGLRenderTarget(res, res, { depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, anisotropy: renderer.capabilities.getMaxAnisotropy() });
     paint.levels.push({ rt, x: 1e9, z: 1e9, ext: paint.ext[i], res }); U.uP.value.push(rt.texture);
   }
-  const pos = [], off = [], dat = [], idx = [];
-  const v = (x, z, ox, oz, side, hw, c, s, pv) => { pos.push(x, s, z); off.push(ox * 32767, oz * 32767, side * 32767, pv ? 32767 : 0); dat.push(hw * 64, c); return pos.length / 3 - 1; }, ROUND = Q.low ? 5 : 10, STRAIGHT = Q.low ? .998 : .9996;      // small numbers: there are a million points
-  const disc = (x, z, hw, c, pv) => { const m = v(x, z, 0, 0, 0, hw, c, 0, pv); for (let i = 0; i < ROUND; i++) { const t = i / ROUND * 6.2832; v(x, z, Math.cos(t), Math.sin(t), 0, hw, c, 0, pv); idx.push(m, m + 1 + i, m + 1 + (i + 1) % ROUND); } };
+  // one row per straight piece and per round joint, in the order they cover each other; the graphics chip makes the corners. A fan round point 0: a joint uses all of it, a piece two of its triangles
+  const seg = [], run = [], dat = [], ROUND = Q.low ? 5 : 10, STRAIGHT = Q.low ? .998 : .9996;
+  const put = (x, z, X, Z, s, hw, c, pv, round) => { seg.push(x, z, X, Z); run.push(s); dat.push(hw * 64, c, pv ? 1 : 0, round); }, disc = (x, z, hw, c, pv) => put(x, z, x, z, 0, hw, c, pv, 1);
   const strip = (p, st, hw, c, pv) => {
     let s = 0; const n = p.length / st;
     for (let i = 0; i < n; i++) {                            // round joints at the ends and wherever the line turns
@@ -55,8 +55,8 @@ export async function initPaint(renderer, res, rest) {
       disc(p[i * st], p[i * st + 1], hw, c, pv);
     }
     for (let i = 0; i + 1 < n; i++) {
-      const x = p[i * st], z = p[i * st + 1], X = p[i * st + st], Z = p[i * st + st + 1], L = Math.hypot(X - x, Z - z) || .01, nx = -(Z - z) / L, nz = (X - x) / L;
-      const a = v(x, z, nx, nz, 1, hw, c, s, pv); v(x, z, -nx, -nz, -1, hw, c, s, pv); s += L; v(X, Z, nx, nz, 1, hw, c, s, pv); v(X, Z, -nx, -nz, -1, hw, c, s, pv); idx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3);
+      const x = p[i * st], z = p[i * st + 1], X = p[i * st + st], Z = p[i * st + st + 1], L = Math.hypot(X - x, Z - z) || .01;
+      put(x, z, X, Z, s, hw, c, pv, 0); s += L;
     }
   };
   for (const r of W.rivers) strip(r.p, 2, r.hw, 20 + r.kind, 1); if (rest) await rest();
@@ -69,13 +69,14 @@ export async function initPaint(renderer, res, rest) {
     const [x, z, X, Z] = r.slice(i, i + 4), L = Math.hypot(X - x, Z - z) || 1, a = (Z - z) / L * 45, e = (x - X) / L * 45, mx = (x + X) / 2, mz = (z + Z) / 2; strip([x, z, X, Z], 2, 0, barangayAt(mx + a, mz + e) && barangayAt(mx - a, mz - e) ? 50 : 51, 1);
   }
   if (rest) await rest();
-  const g = new THREE.BufferGeometry(), F = (n, a, k, whole) => g.setAttribute(n, new THREE.BufferAttribute(a, k, whole)); F('position', new Float32Array(pos), 3); F('off', new Int16Array(off), 4, true); F('dat', new Uint16Array(dat), 2); g.setIndex(idx);
+  const g = new THREE.InstancedBufferGeometry(), fan = [0, 0, 0], idx = []; for (let i = 0; i < ROUND; i++) { const t = i / ROUND * 6.2832; fan.push(i + 1, Math.cos(t), Math.sin(t)); idx.push(0, 1 + i, 1 + (i + 1) % ROUND); }
+  g.setAttribute('position', new THREE.Float32BufferAttribute(fan, 3)); for (const [n, a, k] of [['seg', new Float32Array(seg), 4], ['run', new Float32Array(run), 1], ['dat', new Uint16Array(dat), 4]]) g.setAttribute(n, new THREE.InstancedBufferAttribute(a, k)); g.setIndex(idx); g.instanceCount = run.length; shed(g);
   paint.mat = new THREE.ShaderMaterial({
     uniforms: { c: { value: new THREE.Vector3() }, texel: { value: 1 }, uMap: U.uMap, lvl: { value: 0 }, mask: { value: 0 } }, depthTest: false, depthWrite: false, transparent: true, premultipliedAlpha: true, side: THREE.DoubleSide,
-    vertexShader: `attribute vec4 off; attribute vec2 dat; uniform vec3 c; uniform float texel,uMap,lvl; varying vec4 d; varying float s;
-      void main(){ s=position.y/texel; float k=dat.y, w=dat.x/64., m=0.; if(k<4.) m=1.15; else if(k<7.) m=mix(.62,.5,uMap); else if(k<9.) m=mix(.45,.3,uMap); else if(k>19.&&k<21.) m=mix(.9,.7,uMap); else if(k>20.&&k<30.) m=.5; if(k>=40.&&k<50.) m=k<44.?1.4:.62;
+    vertexShader: `attribute vec4 seg,dat; attribute float run; uniform vec3 c; uniform float texel,uMap,lvl; varying vec4 d; varying float s;
+      void main(){ float i=position.x, side=i>0.?1.:0., L=length(seg.zw-seg.xy); vec2 n=position.yz, at=seg.xy; s=run; if(dat.w<.5){ side=i==1.||i==2.?-1.:1.; n=vec2(seg.y-seg.w,seg.z-seg.x)/max(L,.01)*side; if(i==2.||i==3.){ at=seg.zw; s+=L; } } s/=texel; float k=dat.y, w=dat.x/64., m=0.; if(k<4.) m=1.15; else if(k<7.) m=mix(.62,.5,uMap); else if(k<9.) m=mix(.45,.3,uMap); else if(k>19.&&k<21.) m=mix(.9,.7,uMap); else if(k>20.&&k<30.) m=.5; if(k>=40.&&k<50.) m=k<44.?1.4:.62;
         if(k>49.) w=uMap*texel*(k>50.5?1.7:1.1); if(lvl>.5 && (k==30.|| (k>4.5&&k<9.))) w=k==30.?0.:w*.8; else w=max(w,m*texel);
-        vec2 p=position.xz+off.xy*w; d=vec4(w,k,off.z==0.?length(off.xy):off.z,off.w); gl_Position=vec4((p-c.xy)/c.z*2.,0.,1.); }`,
+        vec2 p=at+n*w; d=vec4(w,k,side,dat.z); gl_Position=vec4((p-c.xy)/c.z*2.,0.,1.); }`,
     fragmentShader: `precision highp float; varying vec4 d; varying float s; uniform float uMap,mask;
       void main(){ float k=floor(d.y+.5), a=1.; if(k==50.&&fract(s/11.)>.55) discard; vec3 c; if(mask>.5){ if(k==30.) discard; gl_FragColor=k>49.?vec4((1.-abs(d.z))*(k>50.5?1.:.4),0.,0.,0.):k>19.&&k<30.?vec4(0.,1.,0.,0.):vec4(0.,0.,0.,1.); return; }
         if(k>49.){ if(uMap<.5) discard; c=vec3(1.); a=(k>50.5?1.:.30)*(1.-abs(d.z)); }          // d.z runs from one side of the line to the other
@@ -319,7 +320,7 @@ function make(t) {
   }
   if (!index) { const q = []; for (let b = 0; b < n - 1; b++) for (let a = 0; a < n - 1; a++) { const v = b * n + a; q.push(v, v + n, v + 1, v + 1, v + n, v + n + 1); } index = new THREE.BufferAttribute(new Uint16Array(q), 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); if (near) g.setAttribute('nb', new THREE.BufferAttribute(nb, 4, true)); g.setIndex(index);
-  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(t.x + t.sx / 2, (lo + hi) / 2, t.z + t.sz / 2), Math.hypot(t.sx, t.sz, hi - lo + cs * 2) / 2 + 2);
+  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(t.x + t.sx / 2, (lo + hi) / 2, t.z + t.sz / 2), Math.hypot(t.sx, t.sz, hi - lo + cs * 2) / 2 + 2); shed(g, true);
   t.y0 = lo; t.y1 = hi; t.mesh = new THREE.Mesh(g, terrain.mat); t.mesh.receiveShadow = true; t.mesh.renderOrder = 5; t.mesh.matrixAutoUpdate = false; t.mesh.visible = false; terrain.group.add(t.mesh); terrain.built++;
 }
 export function initTerrain() {

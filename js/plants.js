@@ -261,7 +261,7 @@ const cam = new THREE.OrthographicCamera(), scene = new THREE.Scene(), one = new
 let sheets;
 function setup() {
   const px = Q.low ? .5 : 1, F = FRAME.size = Q.low ? 64 : 120, rt = (w, h, anisotropy) => new THREE.WebGLRenderTarget(w, h, { depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, anisotropy });
-  sheets = { leaf: rt(SHEET[0] * px, SHEET[1] * px, 8), slope: rt(SHEET[0] * px / 2, SHEET[1] * px / 2, 8), pic: rt(F * 8, F * 3 * PICS, 4), picN: rt(F * 4, F * 3 * PICS / 2, 4), ink: leafSheet() };
+  sheets = { leaf: rt(SHEET[0] * px, SHEET[1] * px, 8), slope: rt(SHEET[0] * px / 2, SHEET[1] * px / 2, 8), pic: rt(F * 8, F * 3 * PICS, 4), picN: rt(F * 4, F * 3 * PICS / 2, 4) };
   PLANTS.uLeaf.value = sheets.leaf.texture; PLANTS.uSlope.value = sheets.slope.texture; PLANTS.uPic.value = sheets.pic.texture; PLANTS.uPicN.value = sheets.picN.texture;
   const u = { ...PLANTS, uPicC: { value: null }, uPicS: { value: null } };
   sheets.shoot = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, uniforms: u, vertexShader: 'in vec4 aux,tint; out vec2 vU; out vec4 vC; out vec3 vN,vP; void main(){ vU=uv; vC=vec4(tint.rgb*2.,tint.a); vN=normal; vP=position; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }',
@@ -273,12 +273,13 @@ function setup() {
 const frameDir = (k, r) => { const a = k / FRAME.n * 2 * PI, e = FRAME.tilt[r]; return [cos(a) * cos(e), sin(e), sin(a) * cos(e)]; };
 const halfHigh = (m, e) => m.box[2] * cos(e) + m.box[0] * sin(e) * .9;                                    // how tall a tree's picture is when seen from height angle e
 export async function drawPlants(r, rest) {
-  if (!sheets) setup(); if (rest) await rest(); const keep = [r.getRenderTarget(), r.autoClear, r.getClearColor(new THREE.Color()), r.getClearAlpha()], { leaf, slope, pic, picN, ink, shoot, join } = sheets, quad = one.geometry, u = shoot.uniforms; r.setClearColor(0, 0); r.autoClear = true;
+  if (!sheets) setup(); if (rest) await rest(); const keep = [r.getRenderTarget(), r.autoClear, r.getClearColor(new THREE.Color()), r.getClearAlpha()], { leaf, slope, pic, picN, shoot, join } = sheets, ink = leafSheet(), quad = one.geometry, u = shoot.uniforms; r.setClearColor(0, 0); r.autoClear = true;
   Object.assign(cam, { left: 0, right: SHEET[0], top: SHEET[1], bottom: 0, near: -100, far: 100 }); cam.position.set(0, 0, 0); cam.quaternion.identity(); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   for (const [t, k] of [[leaf, 0], [slope, 1]]) {           // painted smooth-edged on a scratch target, then copied: its four-sample buffers would hold 125 MB for good
     const big = new THREE.WebGLRenderTarget(t.width, t.height, { samples: 4 }); one.geometry = ink; one.material = inkMaterial(k); r.setRenderTarget(big); r.render(scene, cam); one.material.dispose();
     one.geometry = quad; one.material = join[0]; u.uPicC.value = big.texture; r.setRenderTarget(t); r.render(scene, cam); big.dispose();
   }
+  ink.dispose();
   const F = FRAME.size, S = F * 2, tmp = new THREE.WebGLRenderTarget(S * 8, S * 3, { count: 2 }); tmp.scissorTest = true;
   pic.texture.generateMipmaps = picN.texture.generateMipmaps = false; r.autoClear = false;
   for (const m of MODELS) if (m.pic === true) { if (rest) await rest();
