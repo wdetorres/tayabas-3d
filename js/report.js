@@ -1,6 +1,6 @@
 // The window "Something wrong?": a still of the picture, the spot in it that is meant, and a few words. api/report.js keeps them; the picture itself stays here, the place of the eye is enough to see the same again.
 const $ = id => document.getElementById(id), KINDS = [['looks', 'Looks different'], ['missing', 'Something missing'], ['extra', 'Should not be there'], ['name', 'Wrong name'], ['broken', 'Broken or strange']];
-export const canReport = /(^|\.)wilsondetorres\.com$|^tayabas-3d[\w-]*\.vercel\.app$|^localhost$/.test(location.hostname);      // elsewhere nobody listens
+export const canReport = /^tayabas\.app$|(^|\.)wilsondetorres\.com$|^tayabas-3d[\w-]*\.vercel\.app$|^localhost$/.test(location.hostname);      // elsewhere nobody listens
 let now, spot, kind, id, sent, busy = false;
 
 export function setupReport(look, show) {                   // look: takes the still, see snapshot() in js/main.js; show: opens a window
