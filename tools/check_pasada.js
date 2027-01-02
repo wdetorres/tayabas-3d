@@ -77,7 +77,9 @@ export async function money() {
   const s = m.shops.door('Pansit habhab'), had = B.money; if (Math.hypot(s.x - car.x, s.z - car.z) > 14 && !m.goal) bad.push('not led'); m.lead(null); place(s.x + Math.sin(s.h) * 4, s.z - Math.cos(s.h) * 4, s.h + Math.PI / 2); m.offer(); if (m.deal?.text !== 'Pansit habhab' || m.deal.price !== 30) bad.push(['no button at the door', m.deal?.text]); else m.act(); if (B.money !== had - 30 || !B.tried['Pansit habhab'] || !car.foot || !(car.eating > 0)) bad.push(['not eaten', B.money, car.foot, car.eating]);
   step(1); if (!/^Budin/.test(goal())) bad.push(['next', goal()]); $('mount').click(); car.eating = 0; P.go({ id: 'Budin', taste: true }); { const b = m.shops.door('Budin'); m.lead(null); car.x = b.x + Math.sin(b.h) * 4; car.z = b.z - Math.cos(b.h) * 4; B.money = 45; m.offer(); m.act(); if (B.bag !== 'Budin' || B.money || car.foot || m.goal) bad.push(['budin', B.bag, B.money, car.foot]); }
   Object.assign(B, { paints: [0, 1], tried: { Budin: 1, 'Pansit habhab': 1, Suman: 1 }, bag: '', money: 249 }); if (P.wish().id !== 'flaps') bad.push(['flaps', P.wish()]); B.parts = ['flaps']; if (P.wish().id !== 'lights' || P.wish().ready) bad.push(['lights', P.wish()]); ride(); m.offer(); if (!/lights/.test(m.deal?.text) || m.deal.price !== 250) bad.push(['part not offered', m.deal?.text]); else { const h = B.money; m.act(); if (B.money !== h - 250 || !car.parts.includes('lights') || /lights/.test(m.deal?.text)) bad.push('not fitted'); }
-  B.known = {}; B.money = 0; ride(); const n = +$('fare-tip').textContent.match(/₱(\d+)/)?.[1], all = +$('fare-note').textContent.match(/^\+₱(\d+)$/)?.[1]; if (!(n >= 30) || all !== B.money) bad.push(['no more for the parts', n, all, B.money]);
+  B.known = {}; B.money = 0; ride();
+  const label = $('fare-tip').textContent, all = +$('fare-note').textContent.match(/^\+₱(\d+)$/)?.[1];
+  if (!label.includes('₱20 tip') || !label.includes('₱10 upgrades') || all !== B.money) bad.push(['parts mixed into tip', label, all, B.money]);
   { P.end(); P.start(); const c = P.now.c; place(c.x, c.z, car.h); step(40); B.money = 100; P.go({ id: 'Yema cake', taste: true }); if (P.now?.is !== 'ride' || P.wish().id !== 'Yema cake') bad.push('the passenger is thrown out'); B.want = ''; P.end(); }
   B.money = 10; P.food(); const pick = [...document.querySelectorAll('#food-list button')].find(b => /Yema/.test(b.textContent)); pick.click(); if (B.want !== 'Yema cake' || P.wish().id !== 'Yema cake' || !$('food').open || B.money !== 10) bad.push('not picked'); m.closeAll(); Object.assign(B, { tried: { 'Pansit habhab': 1, Budin: 1, Suman: 1, 'Yema cake': 1 }, parts: ['flaps', 'lights', 'rails'] }); if (P.wish()) bad.push('never done');
   // the workshop: what is tapped is on the tricycle at once, costs nothing until it is bought, comes off again when the window closes, and can be saved for
@@ -96,14 +98,58 @@ export async function says() {
   const { LINES } = await import('../js/lines.js'), m = inside(), P = m.pasada, B = P.book, bad = [], heard = [], was = localStorage.getItem('pasada'), old = JSON.stringify(B); m.enter(); m.hold(null);
   const text = () => document.getElementById('fare-say').textContent, shown = () => P.now?.is === 'ride' && !document.getElementById('fare').hidden, step = n => { for (let i = 0; i < n; i++) P.step(1 / 60); }, hit = (b, v) => { car.speed = v; step(60); car.bump = b; step(1); car.bump = 0; const now = shown() && text(); step(230); return now; };
   const kind = t => LINES[P.now.who].filter(l => l[1] === t).map(l => l[0]);
-  for (let n = 0; n < 8; n++) {
+  for (const voice of Object.keys(LINES).filter(id => id.endsWith('_ride'))) {
     P.end(); P.start(); const c = P.now.c; car.x = c.x; car.z = c.z; car.speed = 0; car.bump = 0; step(40); if (P.now?.is !== 'ride') { bad.push('nobody gets in'); continue; } step(420); if (shown()) bad.push(['still talking', text()]);
+    P.now.who = voice;
     const quiet = (what, t) => { if (t || shown()) bad.push([what, t || text()]); };
     car.speed = 14; for (let i = 0; i < 6; i++) { step(60); quiet('speed'); } car.speed = 0; for (let i = 0; i < 9; i++) { step(60); quiet('standing'); } quiet('light touch', hit(.3, 6)); quiet('pushed while standing', hit(.7, 0));
     for (const [b, v, ...kinds] of [[.6, 5, 'bump'], [.8, 12, 'bump', 'fast'], [.6, 6, 'drunk']]) { const t = hit(b, v); heard.push(t); if (!t || !kind(t).some(k => kinds.includes(k))) bad.push([kinds[0], t]); }
+    for (let i = 4; i <= 8; i++) quiet('repeated complaint on hit ' + i, hit(.75, 6));
   }
   for (let i = 1; i < heard.length; i++) if (heard[i] === heard[i - 1]) bad.push(['twice', heard[i]]);
   P.end(); for (const k in B) delete B[k]; Object.assign(B, JSON.parse(old)); P.keep(); if (was) localStorage.setItem('pasada', was); else localStorage.removeItem('pasada'); return { said: heard.length, different: new Set(heard).size, heard, bad };
+}
+
+// Same route length, with and without help. Check actual pesos, including a
+// reload after the third warning and impacts while a passenger is talking.
+export function crashes() {
+  const m = inside(), P = m.pasada, B = P.book, bad = [], $ = id => document.getElementById(id);
+  const step = n => { for (let i = 0; i < n; i++) P.step(1 / 60); };
+  const stop = s => { Object.assign(car, { x: s.x, z: s.z, speed: 0, bump: 0, scrape: 0 }); step(40); };
+  const hit = () => { car.speed = 6; step(3); car.bump = .18; step(1); car.bump = .75; step(5); car.bump = 0; step(1); };
+  m.enter(); m.hold(null);
+  if (P.now || localStorage.getItem('pasada')) return { bad: ['run crashes in a fresh browser'] };
+  const checks = [];
+  for (const [count, heart, parts, expected, scrape = 0] of [
+    [0, false, 0, 20], [1, false, 0, 15], [2, false, 0, 10], [3, false, 0, 5],
+    [4, false, 0, 0], [0, true, 3, 40], [1, true, 3, 30], [8, true, 3, 0], [0, false, 0, 16, 60]
+  ]) {
+    P.end();
+    Object.assign(B, { rides: 6, money: 100, told: 1, parts: ['flaps', 'lights', 'rails'].slice(0, parts) });
+    P.keep(); P.start(); stop(P.now.c);
+    Object.assign(P.now, { open: true, dark: heart, helped: !heart, L: 500 });
+    // A parked shove is free. A second of scraping while moving costs ₱4.
+    car.bump = .7; step(3); car.bump = 0; step(2);
+    if (scrape) { car.speed = 6; car.scrape = .2; step(scrape); car.scrape = 0; }
+    for (let i = 0; i < count; i++) {
+      if (i === 3 && count === 8) {
+        const trip = JSON.parse(JSON.stringify(P.snapshot())); P.end();
+        if (!P.restore(trip)) return { bad: [...bad, 'could not resume'] };
+      }
+      hit();
+      if (i >= 3 && !$('fare').hidden && count === 8) bad.push('warning repeated after recovery');
+    }
+    if (P.now.hits !== count) bad.push(['wrong impact count', count, P.now.hits]);
+    stop(P.now.s);
+    const paid = fare(500) + parts * 5 + expected, label = $('fare-tip').textContent;
+    if (B.money !== 100 + paid || JSON.parse(localStorage.pasada).money !== B.money || $('fare-note').textContent !== `+₱${paid}`)
+      bad.push(['wrong payout', count, heart, paid, B.money - 100]);
+    if (!label.includes(expected ? `₱${expected} tip` : 'No tip') || (count && /smooth ride/i.test(label)))
+      bad.push(['wrong receipt', count, heart, label]);
+    checks.push([count, B.money - 100]);
+  }
+  P.end(); localStorage.removeItem('pasada'); P.refresh();
+  return { bad, checks };
 }
 
 // the workshop shows the tricycle wherever it is opened, and only looking takes nothing away: from the map, on the way down, from a motorcycle, on foot beside one, in the Driver view, at night

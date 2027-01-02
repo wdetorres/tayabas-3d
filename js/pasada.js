@@ -21,7 +21,7 @@ export const PAINTS = [['Bare steel', null, 0], ['Red', '#a5161b', 150], ['Blue'
 export const PARTS = [['flaps', 'Mud flaps', 120], ['lights', 'Colour lights', 250], ['rails', 'Chrome rails', 350]], TASTES = [['Pansit habhab', 30], ['Budin', 45], ['Suman', 20], ['Yema cake', 100]], MORE = 5;
 const LADDER = ['Pansit habhab', 'Budin', 'flaps', 'Suman', 'paint', 'lights', 'Yema cake', 'rails'];
 const PICS = [...TASTES.map(t => t[0]), ...PARTS.map(p => p[0])], picture = (e, id) => { const i = PICS.indexOf(id), paint = i < 0 && PAINTS[+id.split(':')[1] || 1]; e.className = 'pic'; e.style.background = paint ? paint[1] : ''; e.style.backgroundPosition = paint ? '' : `${i % 4 * 100 / 3}% ${(i >> 2) * 100}%`; return e; };       // data/goods.jpg: four dishes, then the parts, see tools/foodpics.html and tools/partpics.js
-export const fare = L => 15 + 5 * Math.floor(L / 400), tipFor = smooth => Math.round(20 * smooth);       // play money
+export const fare = L => 15 + 5 * Math.floor(L / 400), tipFor = (smooth, heart = false) => Math.round((heart ? 40 : 20) * smooth);       // play money
 
 const save = openBook({
   paints: PAINTS, shirts: SHIRTS, parts: PARTS, bags: TAKE,
@@ -108,7 +108,7 @@ export function setupPasada(g) {
   }
   function board(resume) {
     if (now?.is !== 'fetch' || !now.p || car.ride !== 'tricycle') return;
-    const { p, look, who } = now; off(); g.flag(null); rider(look); recent = [p.id, ...recent].slice(0, 5); g.press(''); g.tip('', 0); Object.assign(now, { is: 'ride', open: lesson || book.lost > 1 && !book.stamps[p.id], dark: false, helped: g.led(), best: 1e9, idle: 0, near: false, still: 0, hit: true, hits: 0, rough: 0, hurt: 0, pace: 0 });
+    const { p, look, who } = now; off(); g.flag(null); rider(look); recent = [p.id, ...recent].slice(0, 5); g.press(''); g.tip('', 0); Object.assign(now, { is: 'ride', open: lesson || book.lost > 1 && !book.stamps[p.id], dark: false, helped: g.led(), best: 1e9, idle: 0, near: false, still: 0, hit: false, hits: 0, rough: 0, ouch: false, hurt: 0, pace: 0 });
     if (resume) { Object.assign(now, resume); guide(); return; }
     guide(); g.turn(); say(tell(who, 'to:' + p.id) || `Sa ${p.short} po.`, 6);
   }
@@ -130,7 +130,14 @@ export function setupPasada(g) {
       book.recovered = book.recovered.slice(-7).concat(now.recoveryId);
     }
     const before = afternoon(book).done.length;
-    const { p, L, hits, rough } = now, heart = !!now.dark && !now.helped, first = heart && !book.known[p.id], smooth = clamp(1 - hits * .25 - rough * .2, 0, 1), f = fare(L), t = tipFor(smooth) + (heart ? 20 : 0) + MORE * book.parts.length, bonus = meriendaBonus(book.rides, f + t, TASTES[0][1]); g.stopDriver(); rider(null); if (heart) book.known[p.id] = 1; if (!lesson) book.lost = heart ? 0 : book.lost + 1; g.lead(null); book.stamps[p.id] = (book.stamps[p.id] || 0) + 1; book.rides++; book.money += f + t + bonus; keep();
+    const { p, L, hits, rough } = now, heart = !!now.dark && !now.helped, first = heart && !book.known[p.id];
+    // Knowing the way doubles the potential tip. Parts earn a fixed amount
+    // even when the passenger leaves no tip.
+    const smooth = clamp(1 - hits * .25 - rough * .2, 0, 1);
+    const f = fare(L), t = tipFor(smooth, heart), parts = MORE * book.parts.length;
+    const bonus = meriendaBonus(book.rides, f + t + parts, TASTES[0][1]);
+    const total = f + t + parts + bonus;
+    g.stopDriver(); rider(null); if (heart) book.known[p.id] = 1; if (!lesson) book.lost = heart ? 0 : book.lost + 1; g.lead(null); book.stamps[p.id] = (book.stamps[p.id] || 0) + 1; book.rides++; book.money += total; keep();
     const s = Math.sin(car.h), c = -Math.cos(car.h); for (const e of [1.9, -1.9]) { const x = car.x - c * e, z = car.z + s * e; if (wall(x, z).d < .4) continue; const [a, b] = at(...p.at); off(); away = placePeople([{ x, z, h: Math.atan2(a - x, z - b), look: now.look, voice: voiceOf(now.look) }]); break; }      // gets out and looks at the place
     // No countdown for a first merienda. Driving away or choosing another ride still clears it.
     const w = wish(), state = afternoon(book);
@@ -138,7 +145,15 @@ export function setupPasada(g) {
       state.next === 'habhab' && w?.id === items.habhab.dish;
     const caption = firstMeal ? `${items[p.id].name} · ${state.done.length}/${state.total}` : '';
     treat = w?.ready ? { x: car.x, z: car.z, t: firstMeal ? Infinity : 15, caption } : null;
-    const bye = tell(now.who, 'bye', smooth === 1 && 'bye:good'); now = { is: 'paid', x: car.x, z: car.z, first: lesson && state.done.length === before }; lesson = false; g.press(''); g.tip('', 0); coin(); g.face(...at(...p.at)); const [have, all] = tally(), done = first && have === all; if (done && !book.paints.includes(PAINTS.length - 1)) { book.paints.push(PAINTS.length - 1); keep(); } say(bye, done ? 10 : 6, `+₱${f + t + bonus}`); $('fare-tip').textContent = hits || rough > 1 ? t ? `₱${t} of it is a tip. A smooth ride brings more` : 'No tip for a rough ride' : `₱${t} of it is a tip for the smooth ride`; if (bonus) $('fare-tip').textContent += ` · ₱${bonus} merienda bonus`; $('fare-heart').textContent = done ? `You know all ${all} by heart. Gold paint is yours.` : first ? `${p.short} by heart, ${have} of ${all}` : ''; el.classList.add('paid');
+    const bye = tell(now.who, 'bye', smooth === 1 && 'bye:good'); now = { is: 'paid', x: car.x, z: car.z, first: lesson && state.done.length === before }; lesson = false; g.press(''); g.tip('', 0); coin(); g.face(...at(...p.at)); const [have, all] = tally(), done = first && have === all; if (done && !book.paints.includes(PAINTS.length - 1)) { book.paints.push(PAINTS.length - 1); keep(); }
+    say(bye, done ? 10 : 6, `+₱${total}`);
+    const receipt = [`₱${f} fare`, t ? `₱${t} tip` : 'No tip'];
+    if (hits) receipt[1] += ` (${hits} ${hits === 1 ? 'hit' : 'hits'})`;
+    else if (rough && t < tipFor(1, heart)) receipt[1] += ' (rough ride)';
+    if (parts) receipt.push(`₱${parts} upgrades`);
+    if (bonus) receipt.push(`₱${bonus} merienda bonus`);
+    $('fare-tip').textContent = receipt.join(' · ');
+    $('fare-heart').textContent = done ? `You know all ${all} by heart. Gold paint is yours.` : first ? `${p.short} by heart, ${have} of ${all}` : ''; el.classList.add('paid');
   }
   // Check the latest balance and save a purchase with its deduction in one write.
   function spend(n, apply) {
@@ -167,8 +182,23 @@ export function setupPasada(g) {
       if (now.stopping) coach('stop', `Somebody needs a ride. ${stop} to stop.`, 'down'); else if (v > 2 || told && told !== 'go') coach('way', 'Follow the line to the <b>passenger</b>.'); else coach('go', `Hold ${go} to go.`, 'up'); if (d > 40 && !g.goal()) toPassenger(now.c);
     } else if (now.is === 'ride') {
       memory(dt); now.pace = Math.max(v, now.pace - 12 * dt);
-      if (car.bump > .25 && !now.hit) now.hits++; now.hit = car.bump > .12;
-      if (car.bump > HURT && !now.ouch && now.pace > 3 && ++now.hurt && spoken()) say(tell(now.who, ...now.hurt > 2 ? ['drunk'] : ['bump', now.pace > 9 && 'fast']), 3); now.ouch = car.bump > .12; if (car.scrape > .05) now.rough += dt;       // the only thing said on the way: it hurt, and it was the driver
+      // A bump can build over several frames. Latch each threshold only
+      // when crossed, then wait for the impact to subside before counting again.
+      if (car.bump <= .12) now.hit = now.ouch = false;
+      if (car.bump > .25 && !now.hit) {
+        now.hit = true;
+        if (now.pace > 1) now.hits++;
+      }
+      if (car.bump > HURT && !now.ouch) {
+        now.ouch = true;
+        if (now.pace > 3) {
+          now.hurt++;
+          // The third warning is the last. Further crashes still reduce the tip.
+          if (now.hurt === 3 && spoken()) say(tell(now.who, 'drunk'), 3);
+          else if (now.hurt < 3 && spoken()) say(tell(now.who, 'bump', now.pace > 9 && 'fast'), 3);
+        }
+      }
+      if (car.scrape > .05) now.rough += dt;
       const [x, z] = at(...now.p.at), d = Math.min(far(now.s.x, now.s.z), far(x, z) - clamp(now.p.d * .15, 6, 22)), near = d < 22; if (near && !now.near) { say(tell(now.who, 'para'), 5); if (lesson && !g.led()) g.press('down'); } now.near = near || now.near && d < 30; now.still = now.near && v < 1.2 && car.bump < .12 ? now.still + dt : 0; if (now.still > .4) return save.transaction(pay);  if (!now.near && left <= 0) coach('take', `Going to <b>${now.p.short}</b>. Follow the line.`);
       if (!g.goal() && d > 45) guide();
     } else if (far(now.x, now.z) > 12) next();
