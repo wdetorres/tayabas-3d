@@ -51,20 +51,22 @@ const GAP = [2.4, 1.7, 1.5, 1.5, 2.6, 2.4, 2.8, 2, 2.2, 1.8, 2.4, 2.2, 2.4, 2.2]
 const marks = new Set(), paved = new Set(), spot = (x, z) => (x >> 1) * 65536 + (z >> 1);                            // where the landmarks stand: some of them, like the kiosks of the plaza, are not in wall()
 export const onMark = (x, z, r) => { if (patio(x, z)) return true; for (let j = -r; j <= r; j += 2) for (let i = -r; i <= r; i += 2) if (marks.has(spot(x + i, z + j))) return true; return false; };
 function bed(out, i, j, tree) { for (const [k, [m, s, x, z]] of bedded(i, j).entries()) if (m < 14 === tree) out.push(x, height(x, z) - .1, z, s, hash(k, x | 0) * 6.2832, hash(k, z | 0), .95, m); }   // gardens of the resorts
-const sown = (out, i, j, trees) => { for (const [x, z, m, s, tone] of planted) if (m < 14 === trees && Math.floor(x / C) === i && Math.floor(z / C) === j) { const h = x * 37 + z * 11 | 0; out.push(x, height(x, z) - .06, z, s, hash(h, 7) * 6.2832, tone ?? hash(h, 8), .95, m); } };   // the gardens of the landmarks
+// the plants [x, z, ...] of a list that stand in square i, j: there are tens of thousands, and every square asks
+const squared = new WeakMap(), NONE = [], inSquare = (list, i, j) => { let q = squared.get(list); if (q?.n !== list.length) { q = { n: list.length, m: new Map() }; squared.set(list, q); for (const p of list) { const k = id(Math.floor(p[0] / C), Math.floor(p[1] / C)); (q.m.get(k) || q.m.set(k, []).get(k)).push(p); } } return q.m.get(id(i, j)) || NONE; };
+const sown = (out, i, j, trees) => { for (const [x, z, m, s, tone] of inSquare(planted, i, j)) if (m < 14 === trees) { const h = x * 37 + z * 11 | 0; out.push(x, height(x, z) - .06, z, s, hash(h, 7) * 6.2832, tone ?? hash(h, 8), .95, m); } };   // the gardens of the landmarks
 // W.bed: ground [x, z, ...] without wild grass and herbs either, a river bed. W.clear: ground [x, z, ...] whose trees and bushes are known: only what the landmarks and the survey put there stands on it
 export const cleared = (x, z) => within(W.clear, x, z) || rice(x, z);
 const grove = (x, z) => smooth(vn(x / 230 + 31, z / 230) * 2.2 - .55);
 function tall(i, j) {
-  const known = (W.planted || []).filter(p => p[0] > i * C - 14 && p[0] < i * C + C + 14 && p[1] > j * C - 14 && p[1] < j * C + C + 14), out = [], f = (x, z, h) => {
+  const known = [-1, 0, 1].flatMap(v => [-1, 0, 1].flatMap(u => inSquare(W.planted || NONE, i + u, j + v))).filter(p => p[0] > i * C - 14 && p[0] < i * C + C + 14 && p[1] > j * C - 14 && p[1] < j * C + C + 14), out = [], f = (x, z, h) => {
     const r = hash(h, 3), q = hash(h, 4), t = hash(h, 5), c = coverAt(x, z), lawn = c === 2 && land(x, z) === 11, y0 = W.dem[clamp(Math.floor((z - W.z0) / W.pz), 0, W.dh - 1) * W.dw + clamp(Math.floor((x - W.x0) / W.px), 0, W.dw - 1)], high = smooth((y0 - 430) / 330), town = c === 4 ? smooth(1 - (Math.hypot(x, z) - 500) / 700) : 0;
-    let p = [0, .97, .05, .02, mix(.26, .09, town), .04, 0][c]; const river = riverGap(x, z); if (river < 1.3 || patio(x, z) || open(x, z)) return; if (c === 1) p -= .5 * smooth(vn(x / 90, z / 90 + 57) * 5 - 3.7) * (1 - high); else if (river < 9 && c < 4) p = .8;
+    let p = [0, .97, .05, .02, mix(.26, .09, town), .04, 0][c]; if (c > 3 && r > p) return; const river = riverGap(x, z); if (river < 1.3 || patio(x, z) || open(x, z)) return; if (c === 1) p -= .5 * smooth(vn(x / 90, z / 90 + 57) * 5 - 3.7) * (1 - high); else if (river < 9 && c < 4) p = .8;
     else if (lawn) p = .1; else if (c === 2 || c === 3) for (const [a, b] of [[13, 0], [-13, 0], [0, 13], [0, -13]]) if (coverAt(x + a, z + b) === 1) { p = .5; break; }                             // tree lines along the edges of the fields
     if (r > p || cleared(x, z)) return; const g = grove(x, z), coco = (c === 1 ? mix(.24, .86, g) : c === 4 ? .34 : .55) * (1 - high) * (river < 9 ? .4 : 1) * (leafy(x, z) ? .12 : 1);
     const m = q < coco ? pick(t, [1, .36], [2, .33], [3, .17], [0, .14]) : river < 10 && t < .5 ? 12 + (h & 1) : pick(t, [4, .17], [5, .15], [6, .12], [7, .15], [8, .15], [9, .13], [10, high ? .02 : .035], [11, .035], [12, high ? 0 : .04], [13, high ? 0 : .025]);
     const s = (m < 4 ? .84 : .74) + .42 * hash(h, 6) + high * .2; if (roadGap(x, z) < GAP[m] + (leafy(x, z) ? 4 : 0) || wall(x, z, false).d < ROOM[m] * s || onMark(x, z, ROOM[m] * s + 1.5) || decked(x, z) < ROOM[m] * s || known.some(p => Math.hypot(p[0] - x, p[1] - z) < 14)) return; out.push(x, height(x, z) - .1, z, s, hash(h, 7) * 6.2832, hash(h, 8), c === 1 ? .55 : .9, m);
   };
-  for (const [x, z, m, s] of W.planted || []) if (m < 14 && Math.floor(x / C) === i && Math.floor(z / C) === j) out.push(x, height(x, z) - .1, z, s, hash(x | 0, z | 0) * 6.2832, hash(z | 0, x | 0), .95, m);   // trees that landmarks know by place
+  for (const [x, z, m, s] of inSquare(W.planted || NONE, i, j)) if (m < 14) out.push(x, height(x, z) - .1, z, s, hash(x | 0, z | 0) * 6.2832, hash(z | 0, x | 0), .95, m);   // trees that landmarks know by place
   f.wild = (x, z) => 1 - .8 * grove(x, z); rows(i, j, 8.4, 11, 3.6, f); sown(out, i, j, true); bed(out, i, j, true); return new Float32Array(out);
 }
 // what grows below the trees and beside houses; only needed close by
