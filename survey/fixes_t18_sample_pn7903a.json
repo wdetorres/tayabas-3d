@@ -1,0 +1,96 @@
+{
+ "20743": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e5dfc6"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     2.61
+    ],
+    "m": [
+     "plaster #e5dfc6"
+    ],
+    "roof": "shed #748679 4 .2 slope f",
+    "age": 0.5,
+    "k": "garage",
+    "n": "store",
+    "w": {
+     "l": [
+      "open 2 98 0 2.38 d344 #483e38; posts 1 98 0 2.56 #e6e2d9 n3; wash 64 98 2.08 n5"
+     ],
+     "f": [
+      "open 6 93 0 2.38 d120 #49433d"
+     ]
+    },
+    "y": [
+     "l 1.47 | gate -5 23 0 1.29 #ecece1 bars; wall 23 99 0 1.18 #dfd7b8; iron 23 99 1.18 1.43 #f3e4c7 ring; gate 99 166 0 1.51 #eeebdf bars; posts 23 99 0 1.59 #eee9de n2"
+    ],
+    "x": [
+     "paved"
+    ],
+    "in": [
+     2.46
+    ]
+   }
+  ]
+ },
+ "20975": {
+  "floors": 3,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e3dfd9"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f2",
+    "in": [
+     1.7
+    ],
+    "h": [
+     3.2,
+     3.1,
+     3.1
+    ],
+    "m": [
+     "plaster #e3dfd9",
+     "plaster #a59e90"
+    ],
+    "t": "#9a8d82",
+    "roof": "parapet #e6e6e6 room #e6e6e6",
+    "age": 0.1,
+    "k": "garage",
+    "w": {
+     "f": [
+      "open 2 75 0 2.4 d400; cloth 4 73 .85 2.4 #ddddbb; pane 78 95 .5 2.15 l2; band 94 100 0 3 #8a6a55 p4",
+      "pane 5 41 .85 2.15 l3 + iron h #eedddd; open 43 80 0 2.4 d130; balc 43 80 0 .95 #333333 bars; leaf 54 69 0 2.1 r3 o-128; pane 82 95 .85 2.15 l1 #eedddd; band 94 100 0 2.8 #8a6a55 p4",
+      "pane 5 39 .85 2.15 l3 + iron h #eedddd; pane 41 62 .85 2.15 l2 + iron h #eedddd; band 62 82 0 2.8 #664433 split p2; pane 82 95 .85 2.15 l1 #eedddd; band 94 100 0 2.8 #8a6a55 p4"
+     ],
+     "b": [
+      "band 0 100 2.8 3 #998888 p4"
+     ]
+    },
+    "y": [
+     "f 4.18 | gate 0 100 0 2.42 #71695e bars; iron 1 99 0 2.44 #918e86 h",
+     "f 3.3 | plant 89 97 0 n2 big s97"
+    ],
+    "x": [
+     "ac n2",
+     "paved",
+     "skirt f 2.94 4.24 .43 #d4cfc0 post"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "18025": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c69a80"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     2.9
+    ],
+    "m": [
+     "plaster #c69a80"
+    ],
+    "t": "#3f7a62",
+    "roof": "shed #3f7a62 5 1.2",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "pane 5 17 .9 2.15 l2 #eedddd; pane 22 34 .9 2.15 l2 #eedddd; band 37 40 0 3 #eedddd p20; leaf 44 53 0 2.1 r2 + iron #665544; pane 56 74 .4 2.3 l4 + iron #665544; pane 78 94 .9 2.15 l3 + iron #eedddd"
+     ],
+     "l": [
+      "ac 58 68 2.2 2.65; pane 76 94 .98 2.2 l2 #dddccc + iron #d1d8d3"
+     ]
+    },
+    "y": [],
+    "x": [],
+    "k": "home",
+    "so": "#e6e4dc"
+   }
+  ]
+ },
+ "17008": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#cfcfcb"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "in": [
+     1.1
+    ],
+    "h": [
+     3.0,
+     2.8
+    ],
+    "m": [
+     "plaster #cfcfcb",
+     "plaster #dcdcda"
+    ],
+    "t": "#8f2f38",
+    "roof": "gable side #8f3a40 18 .6",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "leaf 4 19 0 2.1 r3; pane 21 51 .9 2.15 l2 #eedddd",
+      "pane 4 42 .85 2.15 l3 #664433 + iron #664433; pane 72 96 .85 2.15 l2 #334466"
+     ]
+    },
+    "y": [
+     "f 1.5 | wall 0 72 0 .15 #aaaa99; wall 89 100 0 .15 #aaaa99; iron 0 72 .15 1.5 #664433; iron 89 100 .15 1.5 #664433; gate 72 89 0 1.5 #664433 bars"
+    ],
+    "x": [
+     "skirt f 2.81 1.74 .45 #973735",
+     "lamp n1",
+     "paved"
+    ]
+   }
+  ]
+ },
+ "17969": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c4c0b8"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3.0,
+     2.8
+    ],
+    "m": [
+     "plaster #c4c0b8",
+     "boards #d0cabb"
+    ],
+    "t": "#d87a60",
+    "roof": "gable side #b5ada0 18 .6",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "leaf 5 17 0 2.1 #447755; awn 0 46 2.2 2.75 #335544 d90; pane 21 43 .9 2.1 l2 #664433; grid 54 92 0 2.3 #447755 slat; band 0 100 2.8 3 #dd7766 p4",
+      "balc 15 38 0 .95 #664433 d90 bars; leaf 20 33 0 2.1 r3; pane 55 81 .85 2.15 l2 #664433 + iron dia #eedddd"
+     ]
+    },
+    "y": [
+     "f .08 | plant 13 49 0 n8 big s106; plant 17 49 .48 n5 big s101"
+    ]
+   }
+  ]
+ }
+}

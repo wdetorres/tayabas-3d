@@ -1,0 +1,42 @@
+{
+ "-584.1,146.5": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#3f7fc4"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     2.6
+    ],
+    "m": [
+     "plaster #3f7fc4"
+    ],
+    "roof": "shed #7f9a90 7 .5 slope f",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "pane 8 66 .64 2.16 l3 #e3dbcc; show 69 90 0 2.17 #d9d5cd l1; band 0 100 2.65 3.7 #2f5fb0 p6"
+     ],
+     "l": [
+      "band 0 100 0 2.62 #918f87 block p2"
+     ]
+    },
+    "t": "#e4e6e4",
+    "k": "office",
+    "x": [
+     "paved"
+    ],
+    "y": [
+     "f .15 | wall 2 98 2.65 3.6 #2f5fb0"
+    ]
+   }
+  ]
+ }
+}

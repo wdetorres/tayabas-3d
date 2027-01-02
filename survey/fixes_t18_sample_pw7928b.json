@@ -1,0 +1,80 @@
+{
+ "17962": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#abbda9"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3.3,
+     2.8
+    ],
+    "m": [
+     "plaster #abbda9",
+     "boards #a3bcac"
+    ],
+    "t": "#90ac94",
+    "roof": "gable side #6a5548 18 .6",
+    "age": 0.5,
+    "k": "shop",
+    "n": "food",
+    "w": {
+     "f": [
+      "shop 3 97 0 2.6; hood 1 99 2.53 2.87 #654b3a d106; stall 7 48 0 .91 #9b8f7b d39; posts 3 99 0 2.56 #615952 n2 o31",
+      "pane 8 39 .85 2.15 l2 #614c43; pane 48 92 .85 2.15 l2 #54413a; sign 44 96 .18 .93 #b04433 o8"
+     ],
+     "r": [
+      "band 0 54 0 2.5 #94b9a6 p7; open 56 94 0 2.43 d185 #2f3a2e; band 47 53 0 2.41 #3e6146 p9; hood 0 99 2.45 2.84 #488267 d85",
+      "pane 67 91 .85 2.12 l2 #574338; band 0 8 0 2.39 #eae3d2 p8"
+     ]
+    }
+   }
+  ]
+ },
+ "17942": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e0bb45"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     2.9,
+     2.6
+    ],
+    "m": [
+     "plaster #e0bb45",
+     "plaster #d9b03a"
+    ],
+    "t": "#b84a3a",
+    "roof": "shed #a83f38 8 .6",
+    "age": 0.5,
+    "k": "shop",
+    "n": "store",
+    "w": {
+     "f": [
+      "shop 3 65 0 2.37; band 67 98 0 1.09 #c9ad44 p7; pane 69 94 1.12 2.22 l2",
+      "pane 10 44 .7 2.1 l2 #3a3a3a; pane 56 90 .7 2.1 l2 #3a3a3a; sign 40 96 .02 .6 #dd8833 o6"
+     ]
+    },
+    "x": [
+     "skirt f 2.73 1.32 .42 #8c4539",
+     "paved"
+    ]
+   }
+  ]
+ }
+}

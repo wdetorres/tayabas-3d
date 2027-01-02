@@ -1,0 +1,59 @@
+{
+ "17887": {
+  "floors": 3,
+  "lower": {
+   "mat": "boards",
+   "color": "#3f4a44"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f1",
+    "in": [
+     0.5
+    ],
+    "h": [
+     2.6,
+     2.4,
+     2.4
+    ],
+    "m": [
+     "boards #3f4a44",
+     "boards #c4e0c7",
+     "boards #b9ddbe",
+     "plaster #a08a7c"
+    ],
+    "t": "#304e38",
+    "roof": "gable side #9a4f42 18 .6",
+    "age": 0.5,
+    "k": "shop",
+    "n": "store",
+    "w": {
+     "f": [
+      "shop 3 26 0 2.3; shop 29 50 0 2.3; open 59 80 0 2.36 d214 #483e39; fold 54 59 0 2.3 #375c47; fold 80 85 0 2.3 #375c47; leaf 87 97 0 2.16 #4a6656; band 0 100 2.35 2.6 #aac9b1 p6",
+      "open 1 59 .86 2.16 d126 #383932; pane 5 23 .84 1.96 l3 #334639 o-121; pane 33 56 .84 1.96 l3 #334639 o-121; open 62 97 .16 2.19 d132 #54685d; balc 0 99 0 .91 #579271 #b1d2b0 d59 level; band 0 59 0 .92 #b4d8b0 boards p65; posts 0 99 0 2.39 #b6d9b6 n4 o65; band 0 100 2.13 2.39 #accda6 p64",
+      "pane 8 28 .66 1.87 l3 #376346 + iron #35573d h; pane 37 56 .66 1.87 l3 #376346 + iron #35573d h; pane 72 92 .66 1.87 l3 #376346 + iron #35573d h"
+     ],
+     "r": [
+      "",
+      "",
+      ""
+     ],
+     "l": [
+      "band 0 100 0 2.6 #bccf8f plaster p1",
+      "band 0 100 0 2.4 #bccf8f plaster p1",
+      "band 0 100 0 2.4 #bccf8f plaster p1"
+     ]
+    },
+    "x": [
+     "skirt f0-55 2.6 1.12 .28 #88aa89",
+     "paved"
+    ],
+    "y": []
+   }
+  ]
+ }
+}

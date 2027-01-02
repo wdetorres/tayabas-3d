@@ -1,0 +1,81 @@
+{
+ "16510": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#a9c4d8"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "s": [
+     0,
+     66
+    ],
+    "at": "f1",
+    "in": [
+     0.4
+    ],
+    "h": [
+     3.0
+    ],
+    "m": [
+     "plaster #a9c4d8"
+    ],
+    "t": "#8fbf3f",
+    "roof": "gable side #8a5a44 18 .6",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "shop 17 79 .87 2.21 + iron #344235; band 16 80 0 .87 #5b9966 p7; awn 8 89 2.1 2.58 #438f53 stripe d107"
+     ]
+    },
+    "k": "shop",
+    "n": "store"
+   },
+   {
+    "s": [
+     66,
+     100
+    ],
+    "h": [
+     3.0
+    ],
+    "m": [
+     "plaster #9dbd63"
+    ],
+    "t": "#8fbf3f",
+    "roof": "gable side #8a5a44 18 .6",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "grid 4 94 .91 2.4 #654732; band 0 100 0 .91 #adc55f p4"
+     ]
+    },
+    "at": "f1",
+    "in": [
+     0.4
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "share": 0.66,
+    "floors": 1,
+    "in": [
+     0.4
+    ]
+   },
+   {
+    "share": 0.34,
+    "floors": 1,
+    "in": [
+     0.4
+    ]
+   }
+  ]
+ }
+}

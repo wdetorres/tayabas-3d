@@ -1,0 +1,70 @@
+{
+ "21170": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d9cfb0"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     3,
+     2.8
+    ],
+    "m": [
+     "plaster #d9cfb0",
+     "plaster #dfd3b0"
+    ],
+    "t": "#6b2b25",
+    "so": "#e6e4dc",
+    "roof": "hip #7a2f33 20 .6",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "pane 3 27 .9 2.15 l3 #ddbb44 + iron #eedddd; pane 60 84 .9 2.15 l3 #ddbb44 + iron #eedddd",
+      "balc 0 100 0 .95 #f1dfad d90 turned; pots 6 94 .95 n9 o90; pane 39 61 .85 2.15 l3 #664433"
+     ],
+     "r": [
+      "leaf 12 24 0 2.1 r3 #eeeeee; pane 33 58 .9 2.15 l3 + iron #eeeeee; band 0 100 2.78 2.98 #b0493f p8",
+      "balc 0 100 0 .95 #f1dfad d90 turned; leaf 14 24 0 2.1 r3 #664433; pane 50 80 .85 2.15 l3 #664433; wash 40 88 2.3 n5 o60"
+     ],
+     "b": [
+      "",
+      "balc 0 100 0 .95 d90 bars round; leaf 24 34 0 2.1 r3; pane 58 76 .85 2.15 l2"
+     ]
+    },
+    "y": [
+     "r .9 | wall 0 10 0 .43 #a85042; wall 27 99 0 .48 #b24d4e; iron 27 99 .48 .79 #d0aaa3",
+     "b 1 | wall 43 100 0 1 #bb5544",
+     "f .5 | plant 4 62 0 n6",
+     "r .08 | plant 31 96 0 n14 big s102",
+     "f .24 | plant 26 96 0 n13 big s113"
+    ],
+    "x": [
+     "skirt f 3.04 .89 .13 #ac513d deck"
+    ],
+    "n": "",
+    "base": "",
+    "par": 0,
+    "out": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "in": [
+     0.46,
+     0.52,
+     0,
+     0
+    ],
+    "state": ""
+   }
+  ]
+ }
+}

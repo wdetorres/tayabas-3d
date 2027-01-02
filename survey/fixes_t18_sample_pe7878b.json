@@ -1,0 +1,44 @@
+{
+ "191.4,235.8": {
+  "floors": 3,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d8d9d8"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3.0,
+     2.8,
+     2.8
+    ],
+    "m": [
+     "plaster #d8d9d8",
+     "plaster #c6c8c7",
+     "boards #8398a2"
+    ],
+    "t": "#3a3f45",
+    "roof": "gable front #8f959a 28 .6",
+    "age": 0.1,
+    "k": "garage",
+    "w": {
+     "f": [
+      "louv 9 91 0 2.43 #483b32; band 0 100 2.8 3 #f2eee5 p4; pots 4 96 0 n5",
+      "open 25 75 0 2.4 d130 round; balc 25 75 0 .95 #333322 bars; pane 32 47 0 2.1 r1 #eedddd o-128; pane 53 68 0 2.1 r1 #eedddd o-128; wash 26 62 1.02 n4 o21",
+      "pane 5 38 .85 2.15 l2 #eedddd; band 38 100 0 2.8 #777788 boards p2; vent 40 60 2.1 2.5"
+     ],
+     "r": [
+      "band 0 100 0 3 #eedddd p1",
+      "band 0 100 0 2.8 #eedddd p1",
+      "band 0 100 0 2.8 #eedddd p1"
+     ]
+    }
+   }
+  ]
+ }
+}

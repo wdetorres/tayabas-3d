@@ -1,0 +1,202 @@
+{
+ "22024": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#c9793f"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "s": [
+     0,
+     25
+    ],
+    "at": "f2",
+    "h": [
+     3.3
+    ],
+    "m": [
+     "plaster #c9793f"
+    ],
+    "t": "#7a3a30",
+    "roof": "parapet #8f879a",
+    "age": 0.5,
+    "k": "shop",
+    "w": {
+     "f": [
+      "leaf 1 100 0 2.2 l6 r1 #55aaaa"
+     ]
+    },
+    "in": [
+     0.6,
+     2.4,
+     0,
+     0
+    ],
+    "n": "clothes",
+    "par": 1.8,
+    "y": []
+   },
+   {
+    "s": [
+     25,
+     46
+    ],
+    "h": [
+     2.8
+    ],
+    "m": [
+     "plaster #d99a86"
+    ],
+    "t": "#7a3a30",
+    "roof": "shed #7a3a30 8 .6",
+    "age": 0.5,
+    "k": "shop",
+    "w": {
+     "f": [
+      "pane 10 90 .9 2.3 l5 + iron #5a3a34"
+     ]
+    },
+    "y": [
+     "f .3 | wall 0 100 0 1.1 #ece6da; iron 0 100 1.1 2 scroll #e6c0c0"
+    ],
+    "in": [
+     0.6
+    ],
+    "at": "f2",
+    "n": "clothes",
+    "x": [
+     "skirt f 2.75 1.1 .5 #7a3a30"
+    ]
+   },
+   {
+    "s": [
+     46,
+     100
+    ],
+    "in": [
+     0.6,
+     2.4,
+     0,
+     0
+    ],
+    "h": [
+     3.3
+    ],
+    "m": [
+     "plaster #ae704f"
+    ],
+    "t": "#7a3a30",
+    "roof": "parapet #8f879a",
+    "age": 0.5,
+    "k": "shop",
+    "w": {
+     "f": [
+      "show 8 34 .05 2.4 l3; shop 40 98 0 2.4; stall 42 97 0 .85 d70; wash 42 97 2.2 n6; cloth 43 97 1.27 2.56 #dadbc8 o139; band 40 96 .04 .68 #ab4e42 p11; band 0 100 2.52 3.29 #a67252 planks p7"
+     ],
+     "r": [
+      "band 0 100 0 2.48 #efc0b6 p7; band 0 100 2.49 3.29 #a67252 planks p8; leaf 2 16 0 2.36 l2 r1 #efdbd0; pane 24 43 1.02 2.35 l4 + iron #a55f58; grid 53 68 0 2.27 #d09d94; pane 71 93 .96 2.34 l4 + iron #b67268; posts 3 98 0 2.41 #efc8bd n6 o19"
+     ]
+    },
+    "y": [
+     "r .51 | wall 18 95 0 .76 #eec1ba; iron 18 95 .76 2.22 #b4776f h; posts 19 95 0 2.43 #e6b5a8 n6"
+    ],
+    "at": "f2",
+    "n": "clothes",
+    "par": 1.8,
+    "x": [
+     "skirt f38-100 2.6 2 .5 #b9c4c0",
+     "skirt r 2.63 .69 .21 #945647"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "share": 0.25,
+    "floors": 1,
+    "in": [
+     0.6,
+     2.4,
+     0,
+     0
+    ]
+   },
+   {
+    "share": 0.21,
+    "floors": 1,
+    "in": [
+     0.6
+    ]
+   },
+   {
+    "share": 0.54,
+    "floors": 1,
+    "in": [
+     0.6,
+     2.4,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "22238": {
+  "floors": 4,
+  "lower": {
+   "mat": "concrete",
+   "color": "#87847b"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     4.4,
+     2.9,
+     2.9,
+     2.9
+    ],
+    "m": [
+     "concrete #87847b",
+     "concrete #8f8c83"
+    ],
+    "t": "#8a877f",
+    "par": 1,
+    "roof": "deck #b8b4a6",
+    "age": 0.85,
+    "k": "office",
+    "n": "clinic",
+    "w": {
+     "f": [
+      "band 0 5 0 4.4 #7f7c74 p22; band 32 36 0 4.4 #7f7c74 p22; band 64 68 0 4.4 #7f7c74 p22; band 95 100 0 4.4 #7f7c74 p22; grid 9 28 1.2 2 #4a4d50; pane 8 29 2.6 3.9 l3 round #6fae5a; band 6 31 2.2 2.35 #9a968c p12; grid 40 60 1.2 2 #4a4d50; pane 39 61 2.6 3.9 l3 round #6fae5a; band 37 63 2.2 2.35 #9a968c p12; grid 68 95 0 4.06 #504d43 round; band 64 68 0 4.15 #837b6e stone p27; band 95 99 0 4.15 #837b6e stone p27; band 0 100 4.15 4.4 #9a968c p16; pipe 99 100 0 4.4 #3f6fa8; ac 22 28 3.5 4",
+      "leaf 11 21 .05 2.35 l2 r3 round #3c3630; balc 9 23 0 .95 #1f1f1f d70 ring; ac 25 29 1.2 1.65; leaf 43 53 .05 2.35 l2 r3 round #3c3630; balc 41 55 0 .95 #1f1f1f d70 ring; ac 57 61 1.2 1.65; pane 74 91 .07 2.48 l3 + iron h #545351; balc 72 93 0 .98 #252524 d74 bars; ac 89 93 1.2 1.65; band 0 100 2.62 2.8 #97938a p10",
+      "leaf 11 21 .05 2.35 l2 r3 round #3c3630; balc 9 23 0 .95 #1f1f1f d70 ring; ac 25 29 1.2 1.65; leaf 43 53 .05 2.35 l2 r3 round #3c3630; balc 41 55 0 .95 #1f1f1f d70 ring; ac 57 61 1.2 1.65; leaf 75 85 .05 2.35 l2 r3 round #3c3630; balc 73 87 0 .95 #1f1f1f d70 ring; ac 89 93 1.2 1.65; band 0 100 2.62 2.8 #97938a p10",
+      "leaf 11 21 .05 2.35 l2 r3 round #3c3630; balc 9 23 0 .95 #1f1f1f d70 ring; ac 25 29 1.2 1.65; leaf 43 53 .05 2.35 l2 r3 round #3c3630; balc 41 55 0 .95 #1f1f1f d70 ring; ac 57 61 1.2 1.65; leaf 75 85 .05 2.35 l2 r3 round #3c3630; balc 73 87 0 .95 #1f1f1f d70 ring; ac 89 93 1.2 1.65; band 0 100 2.62 2.8 #97938a p10"
+     ],
+     "r": [
+      "band 0 5 0 4.4 #7f7c74 p22; band 27 31 0 4.4 #7f7c74 p22; band 97 100 0 4.4 #7f7c74 p22; grid 6 26 0 3 #1f1f1f ring round; band 32 38 1.9 2.5 #8a5446 brick p2; pane 42 56 .9 2.3 l3 + iron #e6e6e2; shop 62 90 0 2.6; band 32 40 .2 1.6 #9d998f plaster p2; band 0 100 3.15 3.4 #9a968c p26; band 0 100 4.15 4.4 #9a968c p16; pipe 0 1 0 4.4 #3f6fa8; ac 44 48 3.5 4; ac 70 74 3.5 4",
+      "leaf 9 19 .05 2.35 l2 r3 round #3c3630; balc 7 21 0 .95 #1f1f1f d70 ring; ac 23 27 1.2 1.65; leaf 37 47 .05 2.35 l2 r3 round #3c3630; balc 35 49 0 .95 #1f1f1f d70 ring; ac 51 55 1.2 1.65; leaf 65 75 .05 2.35 l2 r3 round #3c3630; balc 63 77 0 .95 #1f1f1f d70 ring; ac 79 83 1.2 1.65; band 0 100 2.62 2.8 #97938a p10; pane 86 95 .85 2.1 l2 #4a443c",
+      "leaf 9 19 .05 2.35 l2 r3 round #3c3630; balc 7 21 0 .95 #1f1f1f d70 ring; ac 23 27 1.2 1.65; leaf 37 47 .05 2.35 l2 r3 round #3c3630; balc 35 49 0 .95 #1f1f1f d70 ring; ac 51 55 1.2 1.65; leaf 65 75 .05 2.35 l2 r3 round #3c3630; balc 63 77 0 .95 #1f1f1f d70 ring; ac 79 83 1.2 1.65; band 0 100 2.62 2.8 #97938a p10; pane 86 95 .85 2.1 l2 #4a443c",
+      "leaf 9 19 .05 2.35 l2 r3 round #3c3630; balc 7 21 0 .95 #1f1f1f d70 ring; ac 23 27 1.2 1.65; leaf 37 47 .05 2.35 l2 r3 round #3c3630; balc 35 49 0 .95 #1f1f1f d70 ring; ac 51 55 1.2 1.65; leaf 65 75 .05 2.35 l2 r3 round #3c3630; balc 63 77 0 .95 #1f1f1f d70 ring; ac 79 83 1.2 1.65; band 0 100 2.62 2.8 #97938a p10; pane 86 95 .85 2.1 l2 #4a443c"
+     ]
+    },
+    "x": [
+     "mast",
+     "dish",
+     "tank n1 #c9ccce",
+     "skirt r58-94 2.95 1.2 .3 #d9d9d5"
+    ],
+    "y": [
+     "f .18 | gate 67 97 0 2.58 #2a2b2a bars; posts 67 97 0 2.61 #34352e n3; iron 67 97 .34 .7 #353737 ring; iron 67 97 2.19 2.53 #353737 ring"
+    ]
+   }
+  ]
+ }
+}

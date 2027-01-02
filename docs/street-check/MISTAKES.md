@@ -2,6 +2,8 @@
 
 Written down by eye from Google Street View. Place = latitude, longitude and heading. **Some are already corrected**, mainly in M2, B and PE: look before you change anything. House numbers from 37360 up may have changed since, so find those houses by place.
 
+The [Poblacion review](REVIEW.md#previous-reports) covers all 77 earlier views in PE, PN and PW. The descriptions below record what was originally seen.
+
 ## PE: Poblacion east
 
 Stretch 8

@@ -1,0 +1,105 @@
+{
+ "131.3,186.5": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#a9c98a"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     2.7,
+     2.8
+    ],
+    "m": [
+     "plaster #a9c98a",
+     "planks #c4b699"
+    ],
+    "t": "#6a5a4a",
+    "roof": "gable front #655849 16 .94",
+    "age": 0.81,
+    "out": [
+     0.8,
+     0,
+     0,
+     0
+    ],
+    "k": "home",
+    "w": {
+     "f": [
+      "open 1 29 0 2.52 d205 #5b5546; leaf 34 46 0 2 #eee7de; pane 56 79 .86 2.1 l3 #423426",
+      "open 2 20 .8 2.4 d140; pane 26 56 .89 2.02 l4 r2 #433830; pane 64 94 .89 2.04 l4 r2 #433830"
+     ],
+     "r": [
+      "",
+      "pane 12 34 .86 2.14 l3 #553f2c"
+     ]
+    },
+    "y": [
+     "f 1.5 | wall 12 97 0 1.3 #a5a096 block; iron 0 12 0 1.3 #6a5a4c bars",
+     "f .9 | plant 0 60 0 n6 big",
+     "f .44 | steps 3 29 0 2.7",
+     "f 2 | wall 142 234 0 .49 #74854b; wall 224 227.5 0 1.75 #a5a197 concrete",
+     "f 2.9 | wall 6.1 9.9 0 9 #7f776a; wall 5.9 10.1 0.3 0.55 #1c1c1e; wall 5.9 10.1 0.6 0.80 #e8b820; wall 5.9 10.1 0.8 1.05 #1c1c1e; wall 5.9 10.1 1.1 1.30 #e8b820; wall 5.9 10.1 1.3 1.55 #1c1c1e; wall 5.9 10.1 1.6 1.80 #e8b820; wall 13.1 16.9 0 9 #7f776a; wall 12.9 17.1 0.3 0.55 #1c1c1e; wall 12.9 17.1 0.6 0.80 #e8b820; wall 12.9 17.1 0.8 1.05 #1c1c1e; wall 12.9 17.1 1.1 1.30 #e8b820; wall 12.9 17.1 1.3 1.55 #1c1c1e; wall 12.9 17.1 1.6 1.80 #e8b820",
+     "r 2.77 | wall 4 97 0 1.42 #938a77 block"
+    ],
+    "x": [
+     "paved"
+    ]
+   }
+  ]
+ },
+ "22219": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#dfdfdc"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f1",
+    "in": [
+     3.4,
+     0,
+     0,
+     0
+    ],
+    "h": [
+     3.0,
+     2.8
+    ],
+    "m": [
+     "plaster #dfdfdc",
+     "plaster #e8e8e5"
+    ],
+    "t": "#4a4440",
+    "roof": "shed #5a5452 8 .6",
+    "age": 0.1,
+    "k": "garage",
+    "n": null,
+    "w": {
+     "f": [
+      "grid 2 98 0 2.49 #e1dfda mesh; posts 1 99 0 2.7 #f7f5ed n3",
+      "pane 13 87 .85 2.15 l3 r1 #333333; hood 11 89 2.15 2.45 d90; pipe 90 95 0 2.8 #bbbbaa"
+     ],
+     "l": [
+      "grid 2 99 0 2.46 #e5e4df mesh; posts 1 99 0 2.73 #e1dfd8 n6; band 1 99 1.06 1.12 #e1dfd8 p13",
+      "pane 3 19 .85 2.15 l2 #333333; pane 50 62 .85 2.15 l2 #333333; pane 89 97 .85 2.15 l1 #333333"
+     ]
+    },
+    "x": [
+     "paved"
+    ]
+   }
+  ]
+ }
+}

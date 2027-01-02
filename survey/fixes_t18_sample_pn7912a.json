@@ -1,0 +1,110 @@
+{
+ "189.3,-104.0": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#e4d6b7"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3.0,
+     2.8
+    ],
+    "m": [
+     "plaster #e4d6b7",
+     "plaster #d3bd8d"
+    ],
+    "t": "#d9bd72",
+    "roof": "deck #cfc09a",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "grid 3 29 .97 2.09 #a5a299 h; open 36 51 0 2.24 d89 #413634; leaf 56 71 0 2.18 #a08264; grid 74 99 1.99 2.3 #685a45; wash 1 27 1.93 n3",
+      "pane 19 71 .56 2.3 l3 #68573d; band 74 100 0 2.8 #c7ad82 p6"
+     ]
+    },
+    "x": [
+     "skirt f 2.83 .95 .31 #816863"
+    ]
+   }
+  ]
+ },
+ "168.3,-113.6": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#dcdad4"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     3.0
+    ],
+    "m": [
+     "plaster #dcdad4"
+    ],
+    "t": "#3a3633",
+    "roof": "hip #3f7f6e 20 1.2",
+    "age": 0.47,
+    "w": {
+     "f": [
+      "pane 3 18 .86 2.12 l2 r3 #dbd7d0; pane 24 46 .9 2.15 l3 r3 #e7e2da; leaf 51 63 0 2.1 r3; pane 68 95 .84 2.13 l3 r3 #edeeed"
+     ]
+    },
+    "y": [],
+    "x": [
+     "skirt f 3.08 2.21 .62 #497864"
+    ],
+    "in": [
+     0.08
+    ]
+   }
+  ]
+ },
+ "211.8,-94.4": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#80bc89"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f2",
+    "h": [
+     2.8
+    ],
+    "m": [
+     "plaster #80bc89"
+    ],
+    "t": "#64544a",
+    "roof": "shed #6b4a3c 8 .8",
+    "age": 0.55,
+    "w": {
+     "f": [
+      "open 3 97 .91 2.6 d166 #534134; band 0 100 0 .95 #81c28b p6; iron 3 97 .91 2.61 #82604b h o9; posts 1 99 0 2.79 #88aa7d n3"
+     ]
+    },
+    "y": [
+     "f .24 | wall -66 2 0 1.21 #a3988a sheet; wall -15 1 0 1.31 #dcdeda; wash -39 -23 1.47 n3"
+    ],
+    "x": [],
+    "k": "garage"
+   }
+  ]
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "425.1,-20.1": {
+  "floors": 1,
+  "lower": {
+   "mat": "sheet",
+   "color": "#7a2830"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f0",
+    "in": [
+     0
+    ],
+    "h": [
+     4.2
+    ],
+    "m": [
+     "sheet #7a2830"
+    ],
+    "t": "#8a3038",
+    "roof": "gable front #7a4a46 14 .7",
+    "age": 0.5,
+    "k": "open",
+    "n": "hardware",
+    "w": {
+     "f": [
+      "open 3 97 0 3.5 d280 #453634; stall 4 18 0 .9 #b9b4a6 d90; iron 58 96 0 3.45 #aaa49b"
+     ],
+     "l": [
+      "band 0 100 0 4.2 #7a2830 sheet p1"
+     ],
+     "r": [
+      "band 0 100 0 4.2 #7a2830 sheet p1"
+     ]
+    },
+    "y": [],
+    "x": [
+     "paved"
+    ]
+   }
+  ]
+ },
+ "447.3,-5.4": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#83aa8c"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "s": [
+     0,
+     48
+    ],
+    "at": "f3",
+    "h": [
+     3.3,
+     2.8
+    ],
+    "m": [
+     "plaster #83aa8c",
+     "plaster #acd0b4"
+    ],
+    "roof": "shed #8a7a6e 8 .6",
+    "age": 0.8,
+    "w": {
+     "f": [
+      "shop 8 91 .79 2.5; iron 8 91 .8 2.47 #417c62 h o7",
+      "pane 12 44 .8 2.1 l2 #554438; pane 58 88 .8 2.1 l2 #554438"
+     ],
+     "l": [
+      "band 0 100 0 3.3 #937464 brick p1",
+      "band 0 100 0 2.8 #a39c8e stone p1"
+     ]
+    },
+    "t": "#a8a296",
+    "k": "shop",
+    "n": "parts",
+    "y": [],
+    "x": [
+     "skirt f 2.9 1.7 .35 #8f9290",
+     "paved"
+    ]
+   },
+   {
+    "s": [
+     48,
+     100
+    ],
+    "h": [
+     3.3,
+     2.8
+    ],
+    "m": [
+     "plaster #83aa8c",
+     "plaster #acd0b4"
+    ],
+    "roof": "shed #8a7a6e 8 .6",
+    "age": 0.8,
+    "w": {
+     "f": [
+      "shop 3 96 .75 2.64; stall 6 88 0 .79 #739f7e d59; sign 10 93 2.66 3 #358657 o7",
+      "balc 0 100 0 .95 #cfc4b0 d100 turned; leaf 12 36 0 2.1 #554438; pane 52 88 .8 2.1 l2 #554438"
+     ]
+    },
+    "t": "#a8a296",
+    "k": "shop",
+    "n": "store",
+    "y": [],
+    "x": [
+     "paved"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "share": 0.48,
+    "floors": 2,
+    "in": [
+     0
+    ]
+   },
+   {
+    "share": 0.52,
+    "floors": 2,
+    "in": [
+     0
+    ]
+   }
+  ]
+ }
+}

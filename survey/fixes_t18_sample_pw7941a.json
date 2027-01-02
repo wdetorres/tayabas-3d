@@ -1,0 +1,170 @@
+{
+ "16772": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#dcd6c8"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "s": [
+     0,
+     30
+    ],
+    "at": "f3",
+    "h": [
+     3.0,
+     2.8
+    ],
+    "m": [
+     "plaster #dcd6c8",
+     "plaster #ddd3bf"
+    ],
+    "roof": "deck #c9c4b8",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "grid 2 98 0 2.22 #e3ddd6 level; steps 0 100 0 .3",
+      "pane 10 90 0 2.1 l2 r1 #333333; balc 0 100 0 .95 #eedddd d90 level"
+     ]
+    },
+    "t": "#c9c9c4",
+    "k": "garage",
+    "in": [
+     1
+    ]
+   },
+   {
+    "s": [
+     30,
+     75
+    ],
+    "h": [
+     3.3,
+     2.8
+    ],
+    "m": [
+     "plaster #ded8cc",
+     "plaster #e3ddd2"
+    ],
+    "roof": "shed #8a6a4a 8 .6",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "band 9 65 .79 .95 #8e4c3b p18; open 12 62 .95 1.78 d145 #352920; roll 12 62 1.78 2.59 #8c8983; sign 24 54 2.62 3.08 #f0f0ec #3a6fb0 o6; sign 70 80 1.6 2.4 #7a4a30 o6; steps 0 100 0 .15",
+      "pane 22 78 .85 2.15 l4 r1 #333333; balc 0 100 0 .95 #eedddd d90 level; vent 41 59 2.95 3.65 flat #775533"
+     ]
+    },
+    "t": "#a8453a",
+    "par": 0.9,
+    "k": "shop",
+    "n": "food",
+    "y": [],
+    "x": [
+     "paved"
+    ],
+    "in": [
+     1
+    ]
+   },
+   {
+    "s": [
+     75,
+     100
+    ],
+    "h": [
+     3,
+     2.8
+    ],
+    "m": [
+     "plaster #6f6b66",
+     "boards #6a5a50"
+    ],
+    "roof": "gable side #4a4644 46 .9",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "pane 10 70 .9 2.15 l2 + iron #eedddd",
+      "balc 0 100 0 .95 #eeeeea d90 lattice; iron 0 100 .95 2.6 #2a2a28 mesh o90; posts 0 100 0 1 #cc7733 n2 o90; band 0 100 .95 1.05 #cc7733 p92"
+     ]
+    },
+    "at": "f3",
+    "in": [
+     1
+    ],
+    "t": "#c97f45",
+    "y": [
+     "f .6 | wall 0 100 0 .2 #4a6a4a; iron 0 100 .2 .8 #c9763a lattice; iron 0 100 .8 1.7 #3a3a38",
+     "f .4 | plant 0 100 0 n4 big"
+    ],
+    "x": [
+     "paved"
+    ],
+    "d": [
+     0,
+     48
+    ]
+   },
+   {
+    "s": [
+     75,
+     100
+    ],
+    "h": [
+     2.8
+    ],
+    "m": [
+     "concrete #8a857c"
+    ],
+    "roof": "shed #6a6460 8 .4",
+    "age": 0.5,
+    "w": {},
+    "at": "f3",
+    "in": [
+     1
+    ],
+    "t": "#c97f45",
+    "y": [],
+    "x": [],
+    "d": [
+     48,
+     100
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "share": 0.3,
+    "floors": 2,
+    "in": [
+     1
+    ]
+   },
+   {
+    "share": 0.45,
+    "floors": 2,
+    "in": [
+     1
+    ]
+   },
+   {
+    "share": 0.25,
+    "floors": 2,
+    "in": [
+     1
+    ]
+   },
+   {
+    "share": 0.25,
+    "floors": 1,
+    "in": [
+     1
+    ]
+   }
+  ]
+ }
+}

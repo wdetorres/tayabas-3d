@@ -316,7 +316,12 @@ export async function initHouses(rest, lazy = false) {
     const ids = Object.keys(W.houses).filter(id => !isOld(+id) && !TAKEN.has(+id) && W.bld[id] && !W.bld[id].gone);
     // All neighbouring footprints must be final before the first plan or collision query.
     for (const id of ids) settle(W.bld[id], W.houses[id], +id);
-    if (!progressive) for (const id of ids) { surveyPlans(W.bld[id], +id); if (rest) await rest(); }
+    if (!progressive) {
+      for (const id of ids) { surveyPlans(W.bld[id], +id); if (rest) await rest(); }
+      // The street layer also queries plans beneath custom landmarks. Cache
+      // them before trimming the texture, without moving their footprints.
+      for (const id of TAKEN) if (W.houses[id] && !isOld(id) && W.bld[id] && !W.bld[id].gone) surveyPlans(W.bld[id], id);
+    }
   }
   if (!progressive) { rows = rows.slice(0, Math.max(1, Math.ceil(used / STRIDE)) * STRIDE); seen.clear(); }
   TABLE.items = used / 8;

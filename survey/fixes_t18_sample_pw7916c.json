@@ -1,0 +1,64 @@
+{
+ "footprints": [
+  {
+   "where": "Juan Luna, between the corrugated house and the barred porch across from the overgrown lot",
+   "what": "Weathered sheet upper floor, low rusty canopy, striped blue curtain and laundry",
+   "poly": [
+    [
+     -217.16,
+     269.7
+    ],
+    [
+     -211.97,
+     273.88
+    ],
+    [
+     -208.81,
+     269.92
+    ],
+    [
+     -213.97,
+     265.76
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 2,
+    "wide": 6.6,
+    "lower": {
+     "mat": "block",
+     "color": "#908a7a"
+    },
+    "part": {
+     "at": "f0",
+     "k": "home",
+     "h": [
+      2.45,
+      2.4
+     ],
+     "m": [
+      "block #908a7a",
+      "sheet #88837b"
+     ],
+     "roof": "shed #795143 9 .37",
+     "age": 0.87,
+     "w": {
+      "f": [
+       "pane 5 18 .61 1.84 l2 + iron #453e38; leaf 26 37 0 2.02 #735342; open 60 94 0 2.26 d89 #3e3732; band 37 60 0 .72 #827b69 block p7; cloth 59 64 .21 2.16 #35588c o47; cloth 64 69 .21 2.16 #e1decc o47; cloth 69 74 .21 2.16 #bda16c o47; cloth 74 79 .21 2.16 #eae7df o47; cloth 79 84 .21 2.16 #3b6093 o47",
+       "open 26 80 .62 2.21 d65 #3c3024; wash 44 99 2.29 n7 o23; band 3 21 .32 2.18 #805846 boards p6; cloth 34 39 .08 2.13 #35588c o47; cloth 39 44 .08 2.13 #e1decc o47; cloth 44 49 .08 2.13 #bda16c o47; cloth 49 54 .08 2.13 #eae7df o47; cloth 54 59 .08 2.13 #3b6093 o47; cloth 59 64 .08 2.13 #35588c o47; cloth 64 69 .08 2.13 #e1decc o47; cloth 69 74 .08 2.13 #bda16c o47; cloth 74 79 .08 2.13 #eae7df o47; cloth 79 84 .08 2.13 #3b6093 o47"
+      ]
+     },
+     "x": [
+      "skirt f 2.39 .59 .23 #85604b",
+      "skirt f36-100 4.73 .72 .21 #595447"
+     ],
+     "y": [
+      "f .35 | plant 82 99 0 n3 big s98"
+     ]
+    }
+   },
+   "own": 1
+  }
+ ]
+}

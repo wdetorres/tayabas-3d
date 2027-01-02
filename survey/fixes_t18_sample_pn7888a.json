@@ -1,0 +1,42 @@
+{
+ "20831": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#a9b6b8"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3.2,
+     2.7
+    ],
+    "m": [
+     "plaster #a9b6b8",
+     "plaster #86b2cc"
+    ],
+    "t": "#d8d6cc",
+    "so": "#5c5750",
+    "roof": "deck #a59f95",
+    "age": 0.8,
+    "k": "shop",
+    "n": "bakery",
+    "w": {
+     "f": [
+      "shop 5 61 .4 2.41; cloth 4 40 .28 2.17 #e8e4d7 o16; cloth 3 94 2.15 3.19 #7ab88f o90 stripe; band 6 60 0 .41 #8f9490 p3; open 68 94 0 2.35 d60 #46342d round; iron 68 94 0 2.29 #635043",
+      "balc 0 100 0 .95 #d9803a d90 turned; pane 8 40 .7 2.1 l3 #4a3a30; leaf 58 84 0 2.2 #4a3a30"
+     ]
+    },
+    "x": [
+     "skirt f 3.25 .92 .15 #eeeeee deck"
+    ],
+    "y": []
+   }
+  ]
+ }
+}

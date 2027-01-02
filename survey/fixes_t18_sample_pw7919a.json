@@ -1,0 +1,76 @@
+{
+ "-199.7,-116.2": {
+  "floors": 1,
+  "lower": {
+   "mat": "concrete",
+   "color": "#857f73"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     3.22
+    ],
+    "m": [
+     "concrete #857f73"
+    ],
+    "roof": "shed #918977 5 .43",
+    "age": 0.66,
+    "w": {
+     "f": [
+      "open 2 98 0 2.86 d414 #554c44; band 0 100 2.87 3.18 #999080 p12; wash 2 95 1.98 n9 o53"
+     ],
+     "r": [
+      "vent 2 95 1.64 2.84 #514940"
+     ]
+    },
+    "k": "garage",
+    "y": [
+     "f .47 | wall 0 100 0 .9 #a8b5bd; iron 0 100 .9 1.85 #c3c9ce dia; posts 0 100 0 1.91 #afb6bc n4"
+    ],
+    "x": [
+     "paved"
+    ]
+   }
+  ]
+ },
+ "-452.8,214.3": {
+  "floors": 1,
+  "lower": {
+   "mat": "concrete",
+   "color": "#8f8b84"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f2",
+    "h": [
+     0.15
+    ],
+    "m": [
+     "concrete #8f8b84"
+    ],
+    "roof": "deck #8f8b84 #8f8b84 shade y.2",
+    "age": 0.12,
+    "w": {
+     "f": [
+      ""
+     ]
+    },
+    "t": "#8f8b83",
+    "k": "wall",
+    "y": [
+     "f .09 | wall 0 55 0 1.79 #d8dcd5 sheet; wall 55 100 0 2.04 #dce1df sheet; posts 0 100 0 1.87 #e3e5dd n7"
+    ],
+    "x": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "22290": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#a9a79c"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f3",
+    "h": [
+     3.3
+    ],
+    "m": [
+     "plaster #a9a79c"
+    ],
+    "t": "#3f7f5f",
+    "roof": "shed #4f8f6f 8 .6",
+    "age": 0.5,
+    "k": "shop",
+    "n": "store",
+    "w": {
+     "f": [
+      "shop 3 58 0 2.46; leaf 66 90 0 2.18 #655440"
+     ]
+    },
+    "y": [
+     "f 1.5 | iron 0 24 0 2.2 #80574a h; iron 36 58 0 2.2 #80574a h; wall 0 1 0 2.4 #6a4034; wall 26 27 0 2.4 #6a4034; wall 59 60 0 2.4 #6a4034; gate 61 145 0 2.2 #b5b7b9 solid"
+    ],
+    "x": [
+     "skirt f 2.6 .9 .25 #3f7f5f",
+     "skirt f0-60 2.71 1.78 .43 #895e4f scal"
+    ]
+   }
+  ]
+ }
+}

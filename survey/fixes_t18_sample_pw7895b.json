@@ -1,0 +1,132 @@
+{
+ "18268": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#6f6a62"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "s": [
+     0,
+     45
+    ],
+    "at": "f1",
+    "h": [
+     3.0,
+     2.8
+    ],
+    "m": [
+     "plaster #6f6a62",
+     "sheet #b92f33"
+    ],
+    "t": "#c23a35",
+    "roof": "shed #b92f33 8 .6",
+    "age": 0.1,
+    "w": {
+     "f": [
+      "grid 4 96 0 2.2 #333322",
+      "pane 23 77 .85 2.15 l2 r1 #333333"
+     ]
+    },
+    "x": [
+     "skirt f 3 1 .28 #aa3333 #aa3333"
+    ]
+   },
+   {
+    "s": [
+     45,
+     100
+    ],
+    "h": [
+     3.3,
+     2.8
+    ],
+    "m": [
+     "plaster #8f8878",
+     "boards #6f675c"
+    ],
+    "t": "#c23a35",
+    "roof": "shed #8a6a50 8 .6",
+    "age": 0.8,
+    "k": "shop",
+    "n": "fruit",
+    "w": {
+     "f": [
+      "shop 14 88 0 2.5; fold 1 14 0 2.51 #793d34; fold 88 99 0 2.51 #7d4038; stall 21 77 0 .64 d18 fruit; cloth 12 41 1.98 2.37 #af9c52 o103; cloth 63 89 2 2.37 #afa45b o103",
+      "pane 9 91 .85 2.15 l4; wash 15 85 2.05 n4"
+     ]
+    },
+    "x": [
+     "skirt f 2.81 1.22 .51 #845d49"
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "share": 0.45,
+    "floors": 2,
+    "in": [
+     0
+    ]
+   },
+   {
+    "share": 0.55,
+    "floors": 2,
+    "in": [
+     0
+    ]
+   }
+  ]
+ },
+ "17811": {
+  "floors": 3,
+  "lower": {
+   "mat": "glass",
+   "color": "#b9c4c9"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f1",
+    "in": [
+     2.2
+    ],
+    "h": [
+     3.3,
+     2.8,
+     2.8
+    ],
+    "m": [
+     "glass #b9c4c9",
+     "boards #7a6154"
+    ],
+    "t": "#e4e4e2",
+    "roof": "shed #4a4642 8 .6",
+    "age": 0.1,
+    "k": "shop",
+    "n": "drugs",
+    "w": {
+     "f": [
+      "show 2 24 .1 2.5 l2 #f1f1ef; show 25 38 0 2.5 #ebefea; show 40 64 .1 2.5 l2 #ebefea; band 24 25 0 2.54 #ffffff p19; band 38 40 0 2.54 #ffffff p19; fold 65 97 0 2.35 #4e352c; band 63 65 0 2.51 #e9e9e2 p23; steps 0 100 0 .3; sign 13 67 2.54 3.27 #244876 o45",
+      "balc 0 100 0 .95 #eedddd d90 level; leaf 26 34 0 2.1 r3; pane 60 74 .85 2.15 l2",
+      "band 0 46 0 2.8 #a89e90 boards p3; band 46 100 0 2.8 #ded4bf p3; pane 6 32 .42 2.41 l4 #33302f + iron level #4f4842; pane 36 51 .46 2.4 l3 #564f4c + iron #4d4139"
+     ],
+     "b": [
+      "pane 44 56 .9 2.15 l2 #333333"
+     ]
+    },
+    "x": [
+     "paved"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "16835": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#d8623c"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f3",
+    "in": [
+     1.2
+    ],
+    "h": [
+     3.3,
+     2.8
+    ],
+    "m": [
+     "plaster #d8623c",
+     "plaster #a9a7a0"
+    ],
+    "t": "#6b4a3a",
+    "roof": "hip #5a4f48 20 .6",
+    "age": 0.8,
+    "k": "shop",
+    "n": "fruit",
+    "w": {
+     "f": [
+      "shop 2 61 0 2.6; cloth 3 60 .9 2.6 #446699; shop 64 98 0 2.6 + iron #333333; stall 67 93 0 .85 d60 fruit; band 0 100 3.1 3.3 #885533 p4; cloth 30 70 1.1 2.5 #446699; band 63 96 0 .74 #ce6040 p10; band 96 100 0 3.3 #67b6a4 p6; iron 65 97 .74 2.46 #904632 o9",
+      "pane 16 43 .85 2.15 l2 + iron #333333; pots 18 41 .85 n2 d18; pane 57 84 .85 2.15 l2 + iron #333333; pots 59 82 .85 n2 d18"
+     ],
+     "r": [
+      "band 0 36 0 3.3 #68baa8 p4; shop 4 19 .52 2.3; band 21 25 0 3.3 #bc5831 p9; grid 29 48 0 2.51 #4b3f36; band 49 78 0 3.3 #695347 boards p4; open 79 88 0 2.9 d200"
+     ]
+    },
+    "x": [
+     "skirt fr 3.3 1.6 .45 #666644 post",
+     "paved"
+    ]
+   }
+  ]
+ }
+}

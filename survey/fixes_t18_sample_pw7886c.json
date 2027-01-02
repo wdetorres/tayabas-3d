@@ -1,0 +1,61 @@
+{
+ "footprints": [
+  {
+   "where": "Pedro Orias, west of the narrow lane beside the loading yard",
+   "what": "Light corrugated shed behind the white gate with a covered loading area on the right",
+   "poly": [
+    [
+     -438.3,
+     227.3
+    ],
+    [
+     -445.3,
+     223.3
+    ],
+    [
+     -449.3,
+     230.2
+    ],
+    [
+     -442.3,
+     234.2
+    ]
+   ],
+   "record": {
+    "src": "SV",
+    "date": "2024-05",
+    "floors": 1,
+    "wide": 8,
+    "lower": {
+     "mat": "sheet",
+     "color": "#c8c9bd"
+    },
+    "part": {
+     "at": "f0",
+     "k": "garage",
+     "h": [
+      4.35
+     ],
+     "m": [
+      "sheet #c8c9bd"
+     ],
+     "roof": "gable front #855345 11 .8",
+     "age": 0.34,
+     "w": {
+      "f": [
+       "band 1 99 0 4.26 #c4c6bc sheet p4"
+      ],
+      "r": [
+       "vent 14 27 2.55 2.96 #66625c; vent 62 74 2.55 2.96 #52493e"
+      ]
+     },
+     "x": [
+      "skirt r29-98 3.99 6.8 .29 #7c7e77 #aea994 post",
+      "paved"
+     ]
+    }
+   },
+   "own": 1
+  }
+ ]
+}

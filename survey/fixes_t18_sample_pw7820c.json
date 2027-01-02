@@ -1,0 +1,46 @@
+{
+ "-322.8,63.0": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#dfa9a6"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2016-06",
+  "part": [
+   {
+    "at": "f0",
+    "h": [
+     3,
+     2.8
+    ],
+    "m": [
+     "plaster #dfa9a6",
+     "plaster #dcb9bd"
+    ],
+    "t": "#3fa08f",
+    "roof": "shed #9a9f98 8 .6",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "band 0 100 0 .3 #4f7fb4 p4; open 2 84 .3 2.4 d110 #40332d; iron 2 84 .3 2.4 #3fa59a; wash 8 70 2.12 n9 o16; leaf 86 97 0 2.1 r1 #2f8a78",
+      "open 2 98 .95 2.6 d150; balc 0 100 0 .95 #dcbf4e d90 turned; iron 0 100 .95 1.25 #3fa59a o90; pots 6 94 .95 n9 o85; band 30 32 0 2.8 #dcb9bd p92; band 64 66 0 2.8 #dcb9bd p92"
+     ],
+     "r": [
+      "band 0 100 0 3 #888888 p1",
+      "band 0 100 0 2.8 #888888 p1"
+     ],
+     "l": [
+      "band 0 100 0 3 #8d8e8c concrete p1",
+      "band 0 100 0 2.8 #8d8e8c concrete p1"
+     ]
+    },
+    "x": [
+     "skirt f 3 1 .28 #44aa99 scal"
+    ]
+   }
+  ]
+ }
+}

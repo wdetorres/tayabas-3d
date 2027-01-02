@@ -1,0 +1,87 @@
+{
+ "17849": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#a9afbc"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f1",
+    "h": [
+     3.0,
+     2.8
+    ],
+    "m": [
+     "plaster #a9afbc",
+     "plaster #b9bdc6"
+    ],
+    "t": "#8f95a3",
+    "roof": "gable front #8a8078 18 .6",
+    "age": 0.5,
+    "w": {
+     "f": [
+      "pane 4 31 .78 2.3 l3 + iron #45443e; grid 34 49 0 2.34 #514638; pane 56 86 .86 2.24 l2 + iron #475346",
+      "pane 41 59 .85 2.15 l1; leaf 19 38 0 2.1 r3 #664433; pane 60 81 .85 2.15 l2; balc 0 100 0 .95 #eedddd d90 scroll"
+     ]
+    },
+    "y": [
+     "f .87 | wall 1 34 0 .88 #d3d5d0; gate 35 49 0 2.29 #453c30 bars; wall 50 99 0 .88 #d3d5d0; iron 1 34 .89 2.35 #343636 h; iron 51 98 .89 2.34 #343636 h"
+    ],
+    "x": [
+     "skirt f 2.79 1.24 .33 #966246",
+     "paved"
+    ]
+   }
+  ]
+ },
+ "17850": {
+  "floors": 2,
+  "lower": {
+   "mat": "plaster",
+   "color": "#b0a287"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-06",
+  "part": [
+   {
+    "at": "f1",
+    "in": [
+     0.4
+    ],
+    "h": [
+     3.3,
+     2.8
+    ],
+    "m": [
+     "plaster #b0a287",
+     "boards #75604a"
+    ],
+    "t": "#5f5348",
+    "roof": "gable front #775542 19 .6",
+    "age": 0.8,
+    "k": "shop",
+    "n": "fruit",
+    "w": {
+     "f": [
+      "shop 2 38 .88 2.46 + iron #755944; band 2 40 0 .88 #a79171 p7; open 43 57 0 2.34 d92 #503c30; sign 59 74 1.06 2.13; leaf 76 96 0 2.1 #66533c; pots 63 95 0 n6 big",
+      "shell 11 89 .64 1.96 l4 #866b51; band 0 99 .03 .59 #baa78f boards p4"
+     ]
+    },
+    "y": [
+     "f .4 | plant 0 100 0 n6"
+    ],
+    "x": [
+     "skirt f 2.99 1.67 .51 #965637 post",
+     "paved"
+    ]
+   }
+  ]
+ }
+}

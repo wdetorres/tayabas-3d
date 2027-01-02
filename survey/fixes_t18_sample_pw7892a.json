@@ -1,0 +1,65 @@
+{
+ "-124.5,-404.5": {
+  "floors": 1,
+  "lower": {
+   "mat": "plaster",
+   "color": "#ecebe6"
+  },
+  "state": "kept",
+  "place": 0.85,
+  "src": "SV",
+  "date": "2024-05",
+  "part": [
+   {
+    "at": "f2",
+    "in": [
+     2.2
+    ],
+    "h": [
+     3.0
+    ],
+    "m": [
+     "plaster #ecebe6"
+    ],
+    "t": "#9aa0a8",
+    "roof": "hip #b8453f 20 .6",
+    "age": 0.1,
+    "w": {
+     "f": [
+      "fold 1 35 0 2.6 wood #775533; leaf 58 67 0 2.2 r1; band 49 51 0 3 #ddcccc p8; band 73 75 0 3 #ddcccc p8; band 97 100 0 3 #ddcccc p8"
+     ]
+    },
+    "y": [
+     "f 2 | wall 0 62 0 1.55 #e3e6ea; gate 62 98 0 1.69 #835840 solid; posts 62 98 0 1.76 #f1e7da n4; iron 62 98 1.56 1.68 #f7f7ec h",
+     "r 2 | wall 0 100 0 1.5 #e3e6ea",
+     "l 2 | wall 0 100 0 1.5 #e3e6ea",
+     "r .06 | plant 3 94 0 n9 big s204; plant 11 45 0 n3 big tall s218; plant 62 94 0 n3 big tall s203"
+    ],
+    "x": [
+     "skirt f 2.5 1 .28 #aa3333",
+     "skirt f55-100 2.91 2.27 .41 #aa4b38 post"
+    ]
+   }
+  ]
+ },
+ "trees": [
+  [
+   -133.2,
+   -389.3,
+   17,
+   0.83
+  ],
+  [
+   -133.1,
+   -389.4,
+   15,
+   0.84
+  ],
+  [
+   -121.1,
+   -386.4,
+   18,
+   1.58
+  ]
+ ]
+}
