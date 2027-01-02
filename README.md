@@ -2,7 +2,7 @@
 
 A 3D map of Tayabas City, Quezon, Philippines, that runs in the browser. There are two views. **Map** shows the city from above, with the landmarks in six sets, a guided walk through ten of them and a search. **Street** puts you down there: ride a tricycle, a motorcycle or a jeepney yourself, or let a driver take you to a place. The town centre (poblacion) is the most detailed part.
 
-Live page: https://tayabas.wilsondetorres.com
+Live page: https://tayabas.app
 
 ## Run it
 
@@ -42,7 +42,7 @@ The first command checks the world, roads, search and report validation (using a
 
 ## Help to correct it
 
-You know a place better than the map does? Open the [live page](https://tayabas.wilsondetorres.com), press **Something wrong?**, point at the spot and write how it really is. You need no account. Pull requests are welcome too.
+You know a place better than the map does? Open the [live page](https://tayabas.app), press **Something wrong?**, point at the spot and write how it really is. You need no account. Pull requests are welcome too.
 
 ## Licence
 
