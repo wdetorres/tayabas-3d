@@ -307,7 +307,7 @@ const LEAFLIGHT = `#include <lights_lambert_pars_fragment>
   #define RE_Direct RE_Leaf`;
 // Haze, cloud shade and (far) sun shade are worked out once per corner of a leaf card instead of for every pixel: with leaves
 // lying five deep that is half the cost. The text comes from the shared chunks, so the plants keep the same air as the ground
-const C = THREE.ShaderChunk, HAZE = C.opaque_fragment.match(/#ifdef USE_FOG\n\{([\s\S]*)gl_FragColor\.rgb=mix\((.*),max\(gl_FragColor\.rgb,0\.\),(.*?)\);\s*\}\n#endif/), CLOUD = C.lights_fragment_begin.match(/if\(uAir\.w>0\.\)\{[^}]*\}/)?.[0], SUNSHADE = /getSunShadow\([^;]*\) : 1\.0/;
+const C = THREE.ShaderChunk, HAZE = C.opaque_fragment.match(/#ifdef USE_FOG\n\{([\s\S]*)gl_FragColor\.rgb=mix\((.*),max\(gl_FragColor\.rgb,0\.\),(.*?)\);\s*\}\n#endif/), CLOUD = C.lights_fragment_begin.match(/if\(uAir\.w>0\.[^{]*\)\{[^}]*\}/)?.[0], SUNSHADE = /getSunShadow\([^;]*\) : 1\.0/;
 const tap = () => C.shadowmap_pars_fragment.replace(/float phi = [^;]*;/g, '').replace(/shadow = \(\s*texture\( shadowMap, vec3\( shadowCoord\.xy \+ vogelDiskSample\( 0[\s\S]*?\* 0\.2;/, 'shadow = texture( shadowMap, shadowCoord.xyz );');
 export function corners(s, shade, clouds) {
   if (!HAZE || !CLOUD || !SUNSHADE.test(C.lights_fragment_begin)) { s.vertexShader = put(s.vertexShader, '#include <common>', '#include <common>\nuniform vec3 uSun;'); return; }   // the shared text changed: stay with the slower way

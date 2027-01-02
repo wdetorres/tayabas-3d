@@ -43,7 +43,7 @@ C.fog_pars_fragment = `#ifdef USE_FOG\n uniform vec3 fogColor; varying vec3 vAir
 C.opaque_fragment += `\n#ifdef USE_FOG\n gl_FragColor.rgb=rich(gl_FragColor.rgb);\n#endif\n#ifdef USE_FOG\n${HAZE}\n#endif`;                                                          // before the tone curve, so phones without the HDR picture get the same haze
 C.lights_fragment_begin = C.lights_fragment_begin.replace('RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );\n\t}\n\t#pragma unroll_loop_end\n#endif\n#if ( NUM_DIR_LIGHTS', `
   #ifdef USE_FOG
-    if(uAir.w>0.){ vec3 w=((vec4(geometryPosition,1.)-viewMatrix[3])*viewMatrix).xyz; vec2 q=(w.xz-uSun.xz/max(uSun.y,.15)*w.y)/1500.+uTime*.004; directLight.color*=1.-uAir.w*smoothstep(400.,1800.,length(geometryPosition))*smoothstep(.50,.66,cn(q)*.62+cn(q*2.7+9.)*.38); }
+    if(uAir.w>0.&&dot(geometryPosition,geometryPosition)>160000.){ vec3 w=((vec4(geometryPosition,1.)-viewMatrix[3])*viewMatrix).xyz; vec2 q=(w.xz-uSun.xz/max(uSun.y,.15)*w.y)/1500.+uTime*.004; directLight.color*=1.-uAir.w*smoothstep(400.,1800.,length(geometryPosition))*smoothstep(.50,.66,cn(q)*.62+cn(q*2.7+9.)*.38); }      // the shade of clouds begins 400 m away
   #endif
     RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );\n\t}\n\t#pragma unroll_loop_end\n#endif
 #if defined( USE_FOG ) && defined( RE_Direct )
