@@ -84,8 +84,14 @@ export function panelled(k, F, { a, b, y0, y1, l = 1, r = 3 }, n, col) {        
   const line = mix(col, DARK, .55), field = mix(col, DARK, .22); k.look(1, .5);
   each(a, b, (b - a) / l, (u, v, i) => { if (i) panel(k, F, u - .012, u + .012, y0, y1, n + .012, line); if (r > 1) each(y0 + .04, y1 - .04, (y1 - y0 - .08) / r, (s, e) => { panel(k, F, u + .07, v - .07, s + .05, e - .05, n + .008, line); panel(k, F, u + .09, v - .09, s + .07, e - .06, n + .014, field); }); else { each(u, v, .14, s => panel(k, F, s, s + .01, y0, y1, n + .008, line)); for (const s of [.18, .8]) panel(k, F, u + .02, v - .02, y0 + (y1 - y0) * s, y0 + (y1 - y0) * s + .08, n + .014, field); } });
 }
-export function balusters(k, F, { a, b, y0, y1, slat }, n, col) {
+export function balusters(k, F, { a, b, y0, y1, slat, braced }, n, col) {
   k.look(1, .5); const h = y1 - y0; panel(k, F, a, b, y1 - .05, y1, n + .02, col); panel(k, F, a, b, y0, y0 + .04, n + .02, col);
+  if (slat && braced) {
+    const mid = (a + b) / 2;
+    for (const x of [a + .04, mid, b - .04]) panel(k, F, x - .04, x + .04, y0, y1, n + .016, col);
+    for (const f of [.13, .48, .84]) panel(k, F, a, b, y0 + h * f, y0 + h * f + .065, n - .025, col);
+    for (const x of [a, b]) bar(k, F, x, y0 + h * .48, mid, y1 - .06, n - .04, .075, col);
+  }
   each(a, b, slat ? .13 : .12, (u, v) => { const m = (u + v) / 2; if (slat) return panel(k, F, m - .035, m + .035, y0 + .03, y1 - .04, n, col); panel(k, F, m - .036, m + .036, y0 + h * .16, y0 + h * .46, n, col); panel(k, F, m - .017, m + .017, y0 + .03, y1 - .04, n - .006, col); panel(k, F, m - .028, m + .028, y0 + h * .72, y0 + h * .84, n, col); });
 }
 // iron in front of an opening: upright bars, and cross bars, diamonds or rings; a box stands out from the wall
@@ -116,7 +122,13 @@ export function canopy(k, U, text, near) {
     const u0 = F.L * a / 100, u1 = F.L * b / 100, l = turn(mate(before, 'b'), a === 0), m = turn(mate(after, 'a'), b === 100), yl = Y - drop, H = Math.hypot(e, drop), A = P(F, u0 - l, yl, e), B = P(F, u1 + m, yl, e), C = P(F, u1, Y, 0), D = P(F, u0, Y, 0), under = p => [p[0], p[1] - .04, p[2]];
     if (!near) { k.look(col.bare, .35 + U.age * .5); k.quad(A, B, C, D, col, ROOF, U.seed * 4 + 1, [[u0 - l, 0], [u1 + m, 0], [u1, H], [u0, H]]); k.look(1, .7); k.quad(under(D), under(C), under(B), under(A), mix(edge, DARK, .35)); panel(k, F, u0 - l, u1 + m, yl - deep, yl + .02, e, edge); if (q.scal) scallops(k, F, u0 - l, u1 + m, yl - deep, e, edge); continue; }
     k.look(1, .6); if (q.g) slab(k, F, u0 - l, u1 + m, yl - .1, yl + .01, e + .005, e + .1, edge, METAL); each(u0, u1, .8, u => strip(k, F, u, u + .05, yl - .1, e - .02, Y - .1, 0, WOOD, PLAIN));
-    if (q.strut) each(u0 + .1, u1 - .1, 1.7, u => { const g = turned(F, u, .02, -1); bar(k, g, 0, Y - .75, e * .85, yl - .06, 0, .07, edge); bar(k, turned(F, u + .05, .02, -1), 0, Y - .75, e * .85, yl - .06, 0, .07, edge); });
+    if (q.strut) {
+      const brace = u => {
+        for (const x of [u, u + .05]) bar(k, turned(F, x, .02, -1), 0, Y - (q.n ? 1.55 : .75), e * .85, yl - (q.n ? 0 : .06), 0, .07, edge);
+      };
+      if (q.n) for (let j = 0; j <= q.n; j++) brace(u0 + .1 + (u1 - u0 - .2) * j / q.n);
+      else each(u0 + .1, u1 - .1, 1.7, brace);
+    }
   }
 }
 // a small gable over a bay or a window; it runs back into the main roof
@@ -169,6 +181,23 @@ export function solid(k, U, F, q, wall) {
   else if (kind === 'tent') { k.look(1, .3); strip(k, F, a, b, y1 - .45, .9, y1, -.9, c, PLAIN); panel(k, F, a, b, y1 - .65, y1 - .45, .9, c); }
 }
 export const turnBack = F => ({ ...F, x: F.x + F.tx * F.L, z: F.z + F.tz * F.L, tx: -F.tx, tz: -F.tz, nx: -F.nx, nz: -F.nz });
+// Small trailing plants on a window sill, with the stems and leaves in front of the rail.
+function trailingPot(k, F, u, n, y, col, seed, pink) {
+  const [x, , z] = P(F, u, 0, n), at = (dx, dy, dz) => P(F, u + dx, y + dy, n + dz);
+  k.look(1, .35);
+  k.cyl(x, z, y - .08, y + .12, .09, .14, col, 8);
+  k.cyl(x, z, y + .1, y + .14, .15, .15, col, 8);
+  for (const side of [-1, 1]) {
+    const span = .43 + .45 * hash(seed, side), drop = .16 + .6 * hash(seed, side + 10);
+    const stem = t => at(side * t * span, .13 + t * (1.25 - (1.25 + drop) * t), t * .26);
+    tube(k, [0, .25, .5, .75, 1].map(stem), .009, WOOD, 4);
+    for (let j = 1; j <= 22; j++) {
+      const [a, b, c] = stem(j / 22), angle = j * 2.4 + seed, dx = .11 * Math.cos(angle), dz = .09 * Math.sin(angle);
+      const dy = .22 * hash(seed, j) - .08, tint = pink && j % 7 === 0 ? PINK : LEAF[j % 4];
+      k.quad([a, b, c], [a + dx - dz * .4, b + dy, c + dz + dx * .4], [a + dx * 1.6, b + dy - .04, c + dz * 1.6], [a + dx + dz * .4, b + dy, c + dz - dx * .4], tint);
+    }
+  }
+}
 export function fittings(k, U, F, q, i) {
   const { a, b, y0, y1, at: n, kind, cut } = q, c = q.c[0] || WOOD, r = j => hash(U.seed + i, 700 + j), m = q.n || 3, along = f => { for (let j = 0; j < m; j++) f(a + (b - a) * (j + .3 + .4 * r(j)) / m, j); };
   if (kind === 'pane' || kind === 'shell' || kind === 'jal' || kind === 'louv') sash(k, F, q, n + .035, c);
@@ -184,6 +213,7 @@ export function fittings(k, U, F, q, i) {
   }
   else if (kind === 'posts') { k.look(1, .5); for (let j = 0; j <= m; j++) { const u = a + (b - a - .1) * j / m; slab(k, F, u, u + .1, y0, y1, n - .05, n + .05, c); } }
   else if (kind === 'ledge') { const e = q.d / 100; k.look(1, .6); slab(k, F, a, b, y0, y1, n, n + e, c); each(a + .1, b - .1, 1.1, u => bar(k, turned(F, u, n, -1), 0, y0 - e * .9, e * .9, y0, 0, .05, c)); }
+  else if (kind === 'pots' && q.trailing) along((u, j) => trailingPot(k, F, u, n, y0, c, U.seed + i * 13 + j, q.pink));
   else if (kind === 'pots') along((u, j) => pot(k, F, u, n + (q.d || 0) / 100 * .7, y0, r(j + 20) * .7));
   else if (kind === 'plant') along((u, j) => { let [x, y, z] = P(F, u, y0, n + .15 + .2 * r(j + 40)); if (U.sv && q.yard) y = height(x, z); if (q.potted) return pot(k, F, u, n + .1, y, r(j + 20) * .7); const s = q.s ? q.s / 100 * (.85 + .3 * r(j + 60)) : (q.big ? 1.5 : .6) * (.7 + .6 * r(j + 60)); if (!q.tall) return bush(k, x, y - .03, z, s, r(j + 80), q); for (const [o, t] of [[0, 1], [.14, .72], [-.12, .5]]) { k.look(1, .6); k.cyl(x + o, z + o * .6, y - .05, y + s * t - .5, .025, .018, WOOD, 5); bush(k, x + o, y + s * t - .7, z + o * .6, .9, r(j + 80) + o, { ...q, spiky: true }); } });
   else if (kind === 'hang') along((u, j) => { const [x, y, z] = P(F, u, y0 - .5, n); k.look(1, .5); k.cyl(x, z, y - .12, y + .06, .07, .1, IRON, 7); panel(k, F, u, u + .01, y, y0, n, IRON); bush(k, x, y + .05, z, .35, r(j + 80), { few: q.few }); bush(k, x, y + .04, z, -.55, r(j + 81), { few: q.few }); });
