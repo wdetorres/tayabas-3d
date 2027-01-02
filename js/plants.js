@@ -304,7 +304,8 @@ const LEAFLIGHT = `#include <lights_lambert_pars_fragment>
     o.directDiffuse+=K*(m.diffuseColor*mix(max(nl,0.),clamp((nl+.25)/1.25,0.,1.),gLeaf)+gLeaf*thru*(.22*clamp(.6-nl*.6,0.,1.)+.85*back*back*back*back));
     float s=max(dot(N,normalize(l.direction+V)),0.); s*=s; s*=s; s*=s; o.directDiffuse+=K*gLeaf*(s*s*.022+uWet*s*s*.05); }
   #undef RE_Direct
-  #define RE_Direct RE_Leaf`;
+  #define RE_Direct RE_Leaf
+  #define SUNLIT true`;
 // Haze, cloud shade and (far) sun shade are worked out once per corner of a leaf card instead of for every pixel: with leaves
 // lying five deep that is half the cost. The text comes from the shared chunks, so the plants keep the same air as the ground
 const C = THREE.ShaderChunk, HAZE = C.opaque_fragment.match(/#ifdef USE_FOG\n\{([\s\S]*)gl_FragColor\.rgb=mix\((.*),max\(gl_FragColor\.rgb,0\.\),(.*?)\);\s*\}\n#endif/), CLOUD = C.lights_fragment_begin.match(/if\(uAir\.w>0\.[^{]*\)\{[^}]*\}/)?.[0], SUNSHADE = /getSunShadow\([^;]*\) : 1\.0/;

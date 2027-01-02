@@ -54,7 +54,8 @@ C.lights_fragment_begin = C.lights_fragment_begin.replace('RE_Direct( directLigh
     float o=(.66+f*.05)*uPair, two=(exp(-pow(abs(a-o)/(.32*g),2.))+exp(-pow(abs(a+o)/(.32*g),2.)))*(.5+.5*uPair); lampLight.color=vec3(1.,.83,.60)*uBeam.w*smoothstep(.4,5.,f)*(two*smoothstep(.045,-.02,y)*smoothstep(-1.1,-.35,y)*34./(1.+f*.16+f*f*.006)+.5*exp(-f*.1)*smoothstep(.5,.0,y));
     lampLight.direction=normalize((viewMatrix*vec4(vec3(0.,1.+f*.22,0.)-q,0.)).xyz); lampLight.visible=true; RE_Direct( lampLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight ); } }
 #endif
-#if ( NUM_DIR_LIGHTS`);
+#if ( NUM_DIR_LIGHTS`).replace('( directLight.visible && receiveShadow ) ? getSunShadow(', '( directLight.visible && receiveShadow && SUNLIT ) ? getSunShadow(');
+C.shadowmap_pars_fragment += '\n#ifndef SUNLIT\n#define SUNLIT dot(geometryNormal,directLight.direction)>-.02\n#endif';      // what faces away from the sun is dark anyway: no look at the shadow map. Leaves let light through
 C.tonemapping_pars_fragment = C.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', `
 vec3 CustomToneMapping(vec3 c){
   #ifdef CUSTOM_TONE_MAPPING
@@ -62,7 +63,7 @@ vec3 CustomToneMapping(vec3 c){
   #endif
   c=pow(AgXToneMapping(max(c,0.)),vec3(1.36)); float y=dot(c,vec3(.2126,.7152,.0722)); c=clamp(mix(vec3(y),c,1.2),0.,1.);
   return c+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)*(.0012+.012*sqrt(y))*.55; }`);
-for (const [k, t] of [['lights_fragment_begin', 'uAir.w'], ['lights_fragment_begin', 'uBeamDir'], ['tonemapping_pars_fragment', '.06711056']]) if (!C[k].includes(t)) throw new Error('three.js changed: ' + k);
+for (const [k, t] of [['lights_fragment_begin', 'uAir.w'], ['lights_fragment_begin', 'uBeamDir'], ['lights_fragment_begin', 'SUNLIT'], ['tonemapping_pars_fragment', '.06711056']]) if (!C[k].includes(t)) throw new Error('three.js changed: ' + k);
 // all materials pass here: adds the air, then the material's own shader edits
 export function lit(m, edit, key = '') { m.onBeforeCompile = s => { Object.assign(s.uniforms, AIR); edit?.(s); }; m.customProgramCacheKey = () => key + (edit || ''); return m; }
 
