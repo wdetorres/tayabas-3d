@@ -230,7 +230,7 @@ function mapStep(dt) {
 }
 
 // ---------- every frame
-let lod = 0, blend = null, pausedFrames = 0; const perf = { list: [], busy: 0, at: 0, step: 0, ratio: 1, max: 1, cap: 0, trial: null, calm: 0, wait: 2, work: 0, bad: 0, full: 0, eased: false }, SHARP = [1, .82, .66, ...(LIGHT ? [] : [.58])], WORK = [1, .75, .55];
+let lod = 0, blend = null, pausedFrames = 0; const perf = { list: [], busy: 0, at: 0, step: 0, ratio: 1, max: 1, cap: 0, trial: null, calm: 0, wait: 2, work: 0, bad: 0, full: 0, eased: false, gap: LITE ? 10 : 0 }, SHARP = [1, .82, .66, ...(LIGHT ? [] : [.58])], WORK = [1, .75, .55];      // gap: milliseconds between two pictures at least: a light version never draws 120 a second, which only costs battery
 const beside = () => innerWidth > 860 || innerHeight <= 520 && innerWidth >= 600;              // the panel stands at the side; otherwise it is a sheet at the bottom (style.css)
 const room = [0, 0], slid = [0, 0], offset = k => { if (k && (slid[0] || slid[1])) camera.setViewOffset(innerWidth, innerHeight, slid[0] * k, slid[1] * k, innerWidth, innerHeight); else { camera.clearViewOffset(); camera.updateProjectionMatrix(); } };
 function frameView() {                                     // keep the subject in the part of the screen the panels leave free
@@ -241,17 +241,19 @@ const setRatio = r => { perf.ratio = r; renderer.setPixelRatio(r); renderer.setS
 // fewer pixels, or things closer by, only when that really makes frames faster; some screens are simply capped at 30 a second. When nothing helps enough, the next visit starts a version lighter: never a reload
 const ease = k => { perf.work = k; if (LITE) nature.reach = (LIGHT ? 330 : 420) * WORK[k]; Q.reach = perf.shade * WORK[k]; };
 function adapt(ms, now, loading) {
-  if (perf.mode !== mode) { perf.mode = mode; perf.list = []; perf.busy = 0; perf.at = now + 5000; perf.trial = null; } if (now < perf.at) return;      // the first seconds of the map and of a ride are all loading
+  if (perf.mode !== mode) { perf.mode = mode; perf.list = []; perf.busy = 0; perf.at = now + 5000; perf.trial = null; perf.gap = LITE ? 10 : 0; } if (now < perf.at) return;      // the first seconds of the map and of a ride are all loading
   perf.list.push(ms); if (loading) perf.busy++; const n = perf.list.length; if (now - perf.at < (perf.avg > 24 ? 2500 : 5000) || n < 20) return; const m = Math.ceil(n * .8), avg = perf.list.sort((a, b) => a - b).slice(0, m).reduce((a, b) => a + b) / m, skip = perf.busy > n / 2 && avg < 40; perf.list = []; perf.busy = 0; perf.at = now; if (skip) return;      // the mean without the slowest fifth, so single hitches do not count; loading work is not slowness, though it never takes 40 ms by itself
   const was = perf.trial, set = k => { perf.step = k; setAO(Q.ao && k < 2); setRatio(perf.max * SHARP[k]); }; perf.shade ??= Q.reach; perf.avg = avg; perf.trial = null;
   if (was && avg > was * .92) { if (perf.eased) { ease(perf.work - 1); perf.full = was; } else { perf.cap = was; set(perf.step - 1); } }
+  else if (perf.gap > 20 && avg < 36) perf.calm = 0;
   else if (avg > Math.max(19, perf.cap * 1.25) && perf.step < SHARP.length - 1) { perf.trial = avg; perf.eased = false; perf.calm = 0; perf.wait *= 2; set(perf.step + 1); }
   else if (avg > Math.max(24, perf.full * 1.25) && perf.work < 2) { perf.trial = avg; perf.eased = true; perf.calm = 0; perf.wait *= 2; ease(perf.work + 1); }
+  else if (LITE && avg > 24) perf.gap = 28;      // nothing left to take away: an even 30 a second looks calmer than 25 to 40 in turns
   else if (avg < 17.5 && (perf.step || perf.work) && ++perf.calm > perf.wait) { perf.calm = 0; if (perf.work) ease(perf.work - 1); else set(perf.step - 1); }
   perf.bad = avg > 40 && !perf.trial ? perf.bad + 1 : 0; if (perf.bad === 8 && !want && !LIGHT) slow(TIER + 1);
 }
 function tick(now) {
-  requestAnimationFrame(tick); const ms = now - last, dt = Math.min(ms / 1000, .1); last = now;
+  requestAnimationFrame(tick); const ms = now - last, dt = Math.min(ms / 1000, .1); if (ms && ms < perf.gap) return; last = now;
   if (lost) return; // Freeze the ride as soon as the picture disappears.
   const driving = mode === 'drive'; padKeys();
   // Menus do not need a new street picture every frame. Keep controller input,
